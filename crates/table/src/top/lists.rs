@@ -8,7 +8,12 @@ use crate::{
     made,
     work::{self, Asked, Bench, Go, Job, Work},
 };
-use alloc::{format, string::String, sync::Arc, vec::Vec};
+use alloc::{
+    format,
+    string::String,
+    sync::{Arc, Weak},
+    vec::Vec,
+};
 use ft_base::{sync::Try, Date, Error, Files, Res};
 use ft_drawer::{
     days::{Item, List},
@@ -37,14 +42,12 @@ pub enum Which {
 struct Slot {
     /// What is not on the card yet
     text: Option<Arc<String>>,
-    /// How often something was put here: the job of an older time goes home.
-    puts: u32,
     /// The card has answered since, and why it did not take it
     tried: bool,
     failed: Option<Error>,
 }
 impl Slot {
-    const EMPTY: Slot = Slot { text: None, puts: 0, tried: false, failed: None };
+    const EMPTY: Slot = Slot { text: None, tried: false, failed: None };
 }
 static SLOTS: [Try<Slot>; 2] = [Try::new(Slot::EMPTY), Try::new(Slot::EMPTY)];
 /// The app begins anew.
@@ -54,7 +57,8 @@ pub fn forget() {
 }
 struct Saving {
     which: Which,
-    put: u32,
+    // Only the current job has a weak reference to the current text.
+    text: Weak<String>,
 }
 impl Saving {
     /// The desk holds it for no longer than it takes to look.
@@ -69,7 +73,7 @@ impl Saving {
 }
 impl Job for Saving {
     fn step(&mut self, b: &Bench) -> Go {
-        let Some(text) = self.slot(|s| s.text.clone().filter(|_| s.puts == self.put)) else { return Go::Over };
+        let Some(text) = self.text.upgrade() else { return Go::Over };
         let list = |card: &dyn Files| {
             List::read(String::clone(&text), b.date, self.which == Which::Todo)?.save(card)?;
             // Readers use the fixed path as soon as this slot is released.
@@ -79,7 +83,7 @@ impl Job for Saving {
         let failed = saved.err();
         let again = self.slot(|s| {
             // while it was written something newer may have come, and that has a job of its own
-            if s.puts != self.put {
+            if !s.text.as_ref().is_some_and(|current| Arc::ptr_eq(current, &text)) {
                 return false;
             }
             (s.tried, s.failed) = (true, failed);
@@ -240,6 +244,9 @@ impl Lists {
         let s = &mut self.sides[i];
         if let Some(slot) = SLOTS[i].get().filter(|_| s.waits) {
             (s.waits, s.tried) = (slot.text.is_some(), slot.tried);
+            if slot.text.as_ref().is_some_and(|t| Arc::weak_count(t) == 0) {
+                s.due = Some(0);
+            }
             if s.failed != slot.failed {
                 // the first time that the card does not take it the desk stays, so that one sees it
                 self.leaving = self.leaving.filter(|_| s.failed.is_some());
@@ -259,9 +266,9 @@ impl Lists {
         let Some(text) = s.list.as_ref().map(|l| Arc::new(String::from(l.text()))) else { return };
         // the worker holds it for a few instructions at most; if not now, then with the next step
         let Some(mut slot) = (0..200).find_map(|_| SLOTS[i].get()) else { return s.due = Some(0) };
-        slot.puts = slot.puts.wrapping_add(1);
+        let job = Saving { which: s.which, text: Arc::downgrade(&text) };
         (slot.text, slot.tried) = (Some(text), false);
-        out.push(Intent::Work(Work::new(Saving { which: s.which, put: slot.puts })));
+        out.push(Intent::Work(Work::new(job)));
         (s.waits, s.tried, s.due) = (true, false, None);
     }
     fn take(&mut self, i: usize, text: String) -> Res<()> {

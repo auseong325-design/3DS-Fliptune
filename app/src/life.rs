@@ -284,6 +284,8 @@ impl Life {
         at(At::Told);
         match what {
             Told::Away => {
+                #[cfg(feature = "wireless")]
+                ft_table::wireless::radio::interrupt(ft_table::wireless::radio::Stop::Home);
                 ft_table::pc::port::interrupt(true);
                 self.ui.happened(Happened::Away);
                 let since = os::micros();
@@ -297,6 +299,8 @@ impl Life {
                 self.lights(system);
             }
             Told::Asleep => {
+                #[cfg(feature = "wireless")]
+                ft_table::wireless::radio::interrupt(ft_table::wireless::radio::Stop::Sleep);
                 ft_table::pc::port::interrupt(false);
                 self.ui.happened(Happened::Asleep);
                 system.sleeps();
@@ -317,8 +321,21 @@ impl Life {
                 self.lid_look = Now::default();
             }
         }
-        self.gfx.redraw();
+        if matches!(what, Told::Away | Told::Asleep) {
+            self.gfx.pause();
+        } else {
+            self.gfx.redraw();
+        }
         self.news = true;
+        #[cfg(debug_assertions)]
+        look::AWAY.store(
+            match what {
+                Told::Away => 1,
+                Told::Asleep => 2,
+                Told::Back | Told::Awake => 0,
+            },
+            Relaxed,
+        );
         self.gauge.back(sys::worked_now(), os::micros());
         at(At::System);
     }
@@ -329,6 +346,8 @@ impl Life {
                 if lid != self.lid {
                     self.lid = lid;
                     if lid {
+                        #[cfg(feature = "wireless")]
+                        ft_table::wireless::radio::interrupt(ft_table::wireless::radio::Stop::Lid);
                         ft_table::pc::port::interrupt(false);
                     }
                     self.ui.happened(Happened::Lid(lid));

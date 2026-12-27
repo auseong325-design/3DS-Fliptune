@@ -24,6 +24,8 @@ pub struct Options {
     pub least: f64,
     /// With names from everywhere, long ones, and files without tags
     pub odd: bool,
+    /// Use the original arrangement for tours that navigate by the direction pad.
+    pub empty_drawer: bool,
     /// The folder of `songs.py`: real files of every kind instead
     pub coded: Option<PathBuf>,
     /// A folder of this PC as the card
@@ -43,6 +45,7 @@ impl Default for Options {
             songs: 60,
             least: 20.0,
             odd: false,
+            empty_drawer: false,
             coded: None,
             card: None,
             over: None,
@@ -61,6 +64,7 @@ impl Options {
             "--old" => self.new = false,
             "--new" => self.new = true,
             "--odd" => self.odd = true,
+            "--empty-drawer" => self.empty_drawer = true,
             "--bare" => self.bare = true,
             "--no-plug" => self.plug = false,
             "--seed" => self.seed = value().and_then(|v| v.parse().map_err(|_| bad(&v)))?,
@@ -86,6 +90,7 @@ impl Options {
             _ = write!(s, " --over {}", p.display());
         }
         s += if self.odd { " --odd" } else { "" };
+        s += if self.empty_drawer { " --empty-drawer" } else { "" };
         s += if self.bare { " --bare" } else { "" };
         s + if self.plug { "" } else { " --no-plug" }
     }
@@ -117,9 +122,9 @@ impl Options {
         };
         // what somebody has made in two years: `tools/desk/drawer.py`
         let drawer = PathBuf::from(concat!(env!("CARGO_MANIFEST_DIR"), "/drawer"));
-        let mut shelf = match &self.card {
-            None => shelf.with(Shelf::folder(&drawer).map_err(|e| format!("{}: {e}", drawer.display()))?),
-            Some(_) => shelf,
+        let mut shelf = match (&self.card, self.empty_drawer) {
+            (None, false) => shelf.with(Shelf::folder(&drawer).map_err(|e| format!("{}: {e}", drawer.display()))?),
+            _ => shelf,
         };
         if let Some(p) = &self.over {
             shelf = shelf.with(Shelf::folder(p).map_err(|e| format!("{}: {e}", p.display()))?);
@@ -337,7 +342,7 @@ mod tests {
         assert_eq!(Options::from_line(&o.line()), Ok(o));
         let o = Options { card: Some("/a/b".into()), ..Options::default() };
         assert_eq!(Options::from_line(&o.line()), Ok(o));
-        let o = Options { odd: true, plug: false, ..Options::default() };
+        let o = Options { odd: true, empty_drawer: true, plug: false, ..Options::default() };
         assert_eq!(Options::from_line(&o.line()), Ok(o));
         assert!(Options::from_line("# desk --seed").is_err() && Options::from_line("# desk --sed 4").is_err());
     }
@@ -359,12 +364,7 @@ mod tests {
             }
             let w = Arc::downgrade(&m.w);
             drop(m);
-            // whoever watches over it may just be looking
-            let gone = (0..50).any(|_| {
-                std::thread::sleep(std::time::Duration::from_millis(10));
-                w.upgrade().is_none()
-            });
-            assert!(gone, "after {seconds} s, proper end: {proper}");
+            assert!(w.upgrade().is_none(), "after {seconds} s, proper end: {proper}");
         }
     }
     #[test]

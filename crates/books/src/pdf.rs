@@ -2,6 +2,11 @@
 //! PDF page tree and object index. Fall back to physical object order on torn indexes.
 use super::*;
 mod filters;
+mod inline;
+mod mono;
+mod page;
+mod paint;
+mod raster;
 mod text;
 const LIMIT: usize = 256 * 1024;
 const PACKED: u32 = 1 << 31;
@@ -31,6 +36,41 @@ fn key<'a>(d: &'a [u8], k: &[u8]) -> Option<&'a [u8]> {
         }
     }
     None
+}
+// A nested font resource may have its own /Type before the page's /Type.
+fn object_type(s: &[u8]) -> &[u8] {
+    entry(s, b"/Type")
+}
+fn entry<'a>(mut s: &'a [u8], name: &[u8]) -> &'a [u8] {
+    let mut depth = 0usize;
+    loop {
+        s = skip(s);
+        if s.starts_with(b"<<") {
+            depth += 1;
+            s = &s[2..];
+            continue;
+        }
+        if s.starts_with(b">>") {
+            depth = depth.saturating_sub(1);
+            s = &s[2..];
+            continue;
+        }
+        if s.starts_with(b"(") || s.starts_with(b"<") {
+            if text::literal(&mut s).is_err() {
+                break;
+            }
+            continue;
+        }
+        if s.starts_with(b"%") {
+            s = &s[s.iter().position(|v| matches!(v, 10 | 13)).unwrap_or(s.len())..];
+            continue;
+        }
+        let Some(t) = next(&mut s) else { break };
+        if depth == 1 && t == name {
+            return atom(skip(s));
+        }
+    }
+    &[]
 }
 fn int(s: &[u8]) -> Option<usize> {
     core::str::from_utf8(atom(skip(s))).ok()?.parse().ok()
@@ -249,7 +289,7 @@ impl Pdf {
                 d
             } else {
                 let o = object(input, off as u64).await?;
-                if val(&o.d, b"Type") != b"/XRef" {
+                if object_type(&o.d) != b"/XRef" {
                     return Err(BAD);
                 }
                 let widths = nums(&o.d, b"W")?;
@@ -310,7 +350,7 @@ impl Pdf {
                 let Some(id) = id.filter(|id| *id < 32768 && gen.is_some()) else { continue };
                 self.put(id, off as u32, true)?;
                 let o = object(input, off).await?;
-                match val(&o.d, b"Type") {
+                match object_type(&o.d) {
                     b"/Catalog" => self.catalog = id,
                     b"/XRef" => self.trailer(&o.d)?,
                     b"/ObjStm" => {
@@ -372,7 +412,7 @@ impl Pdf {
                     push(&mut todo, k, 8192)?
                 }
                 todo[start..].reverse()
-            } else if val(&o.d, b"Type") == b"/Page" {
+            } else if object_type(&o.d) == b"/Page" {
                 push(&mut self.pages, id, 4096)?
             }
         }

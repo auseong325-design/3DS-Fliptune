@@ -1,11 +1,27 @@
 // SPDX-License-Identifier: MIT
 //! Films of games and consoles: each a head, and packets behind it in their order. Pictures are track 0, sound is track 1.
 use super::*;
+mod disc;
+mod ea;
+mod mve;
+mod pages;
+mod pc;
+mod vqa;
 use ft_media::film::{rare, Rare};
 
 /// What does not change on the way
 #[allow(clippy::large_enum_variant)] // one for each film that is open
 enum Form {
+    Ea(ea::Ea),
+    Rpl(pages::Rpl),
+    Anm(pages::Anm),
+    Delphine,
+    Vmd(pc::Vmd),
+    Four(pc::Four),
+    Mve(mve::Mve),
+    Vqa(vqa::Vqa),
+    Saturn(disc::Saturn),
+    Str(disc::Str),
     /// Smacker: sizes and flags of the pictures lie at this place in the file. `palette`: what stands before the picture `painted`
     Smacker {
         pictures: u64,
@@ -182,6 +198,16 @@ impl row::Row for Game {
     fn step(&mut self, w: &mut Input<impl Source>, at: &mut At, mut out: Option<&mut Vec<u8>>) -> Res<Option<Packet>> {
         let want = [w.wants(PICTURE), w.wants(SOUND)];
         match &mut self.form {
+            Form::Ea(d) => d.step(w, at, out, self.rate),
+            Form::Rpl(d) => d.step(w, at, out, self.rate),
+            Form::Anm(d) => d.step(w, at, out),
+            Form::Delphine => pages::cin(w, at, out),
+            Form::Vmd(d) => d.step(w, at, out, self.rate),
+            Form::Four(d) => d.step(w, at, out, self.rate),
+            Form::Mve(d) => d.step(w, at, out, self.rate),
+            Form::Vqa(d) => d.step(w, at, out, self.rate),
+            Form::Saturn(d) => d.step(w, at, out, self.rate),
+            Form::Str(d) => d.step(w, at, out, self.rate),
             Form::Smacker { pictures, sizes, palette, painted, sounds } => {
                 loop {
                     if at.n >= *pictures {
@@ -563,10 +589,27 @@ impl Cdxl {
 /// Is it one of these? Two of them have no sign at the beginning, only their name.
 fn ours(name: &str, head: &[u8]) -> bool {
     let end = name.rsplit('.').next().unwrap_or("");
-    ["cin", "cdxl", "xl"].iter().any(|e| end.eq_ignore_ascii_case(e))
+    ["cin", "cdxl", "xl", "str"].iter().any(|e| end.eq_ignore_ascii_case(e))
         || matches!(
             head,
             b"RIFF"
+                | b"FILM"
+                | b"FORM"
+                | b"ARMo"
+                | b"LPF "
+                | [0, 0, 170, 85]
+                | b"MVIh"
+                | b"SEAD"
+                | b"1SNh"
+                | b"SCHl"
+                | b"kVGT"
+                | b"MADk"
+                | b"TGQs"
+                | b"pQGT"
+                | b"pIQT"
+                | b"Inte"
+                | [0x2e, 3, _, _]
+                | [0, 255, 255, 255]
                 | b"SMK2"
                 | b"SMK4"
                 | b"THP\0"
@@ -596,7 +639,7 @@ pub(super) fn open(
     name: &str,
     sign: [u8; 4],
 ) -> Res<Option<row::Reader<Game>>> {
-    if !ours(name, &sign) {
+    if !ours(name, &sign) && (w.end < 12 || w.get(8, 4)? != [0x60, 1, 1, 0x80]) {
         return Ok(None);
     }
     let head = w.get(0, 48.min(w.end) as usize)?.to_vec();
@@ -613,6 +656,66 @@ pub(super) fn open(
     };
     let mut rate = 0;
     let (form, fps) = match b {
+        _ if b.starts_with(b"ARMovie") => {
+            let (d, f, hz) = pages::Rpl::open(w, info)?;
+            rate = hz;
+            (Form::Rpl(d), (f, 1))
+        }
+        _ if &sign == b"LPF " => {
+            let (d, f) = pages::Anm::open(w, info)?;
+            (Form::Anm(d), (f, 1))
+        }
+        _ if sign == [0, 0, 170, 85] && n(12) == 22050 && b[16..18] == [16, 0] => {
+            picture(info, Video::Delphine, &[], (le(&b[8..10]) as u16, le(&b[10..12]) as u16))?;
+            rate = 22050;
+            sounds(info, rare(Rare::Delphine, rate, 1, 16, &[]))?;
+            at.p = 20;
+            (Form::Delphine, (12, 1))
+        }
+        _ if matches!(
+            &sign,
+            b"MVIh" | b"SEAD" | b"1SNh" | b"SCHl" | b"kVGT" | b"MADk" | b"TGQs" | b"pQGT" | b"pIQT"
+        ) =>
+        {
+            let (d, f, hz) = ea::Ea::open(w, info, b)?;
+            rate = hz;
+            (Form::Ea(d), f)
+        }
+        _ if b.starts_with(&[0x2e, 3]) => {
+            let (d, fps, hz) = pc::Vmd::open(w, info, &mut at)?;
+            rate = hz;
+            (Form::Vmd(d), fps)
+        }
+        _ if sign == *b"RIFF" && &b[8..12] == b"4XMV" => {
+            let (d, f, hz) = pc::Four::open(w, info, &mut at)?;
+            rate = hz;
+            (Form::Four(d), (f, 1000))
+        }
+        _ if b.starts_with(b"Interplay MVE File\x1a\0") => {
+            let (d, step, hz) = mve::Mve::open(w, info, &mut at)?;
+            rate = hz;
+            (Form::Mve(d), (1000000, step))
+        }
+        _ if sign == *b"FORM" && &b[8..16] == b"WVQAVQHD" && be(&b[16..20]) == 42 => {
+            let (d, f, hz) = vqa::Vqa::open(w, info, &mut at)?;
+            rate = hz;
+            (Form::Vqa(d), (f, 1))
+        }
+        _ if sign == *b"FILM" => {
+            let (d, f, hz) = disc::Saturn::open(w, info, &mut at, b)?;
+            rate = hz;
+            (Form::Saturn(d), f)
+        }
+        _ if sign == [0, 255, 255, 255]
+            || sign == *b"RIFF" && &b[8..12] == b"CDXA"
+            || b[8..12] == [0x60, 1, 1, 0x80]
+            || name.rsplit('.').next().is_some_and(|e| e.eq_ignore_ascii_case("str")) =>
+        {
+            let (d, hz) = disc::Str::open(w, info, &mut at, b)?;
+            rate = hz;
+            let fps = d.fps;
+            (Form::Str(d), (fps, 1))
+        }
         [b'S', b'M', b'K', b'2' | b'4', ..] => {
             let (all, step, flags) = (n(12) as u64 + (n(20) & 1) as u64, n(16) as i32, n(20));
             let step = if step < 0 { step.unsigned_abs() } else { step.unsigned_abs().saturating_mul(100) };

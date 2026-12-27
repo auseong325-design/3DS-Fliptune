@@ -1,0 +1,46 @@
+--- uds.c
++++ uds.c
+@@ -19,0 +20,2 @@
++// A failed shutdown leaves a mapping of unknown lifetime. Keep it until exit.
++static bool abandoned;
+@@ -51,0 +54 @@
++	if (abandoned) return -1;
+@@ -83 +86 @@
+-			if(ndm_state==2)NDMU_LeaveExclusiveState();
++			if(ndm_state==2 && R_FAILED(NDMU_LeaveExclusiveState()))abandoned = true;
+@@ -99 +102 @@
+-	udsipc_Shutdown();
++	abandoned = R_FAILED(udsipc_Shutdown());
+@@ -108 +111 @@
+-	free(__uds_sharedmem_addr);
++	if (!abandoned) free(__uds_sharedmem_addr);
+@@ -114 +117 @@
+-	NDMU_LeaveExclusiveState();
++	if (R_FAILED(NDMU_LeaveExclusiveState())) abandoned = true;
+@@ -138 +141 @@
+-	ret = CFGU_GetConfigInfoBlk2(sizeof(tmp), 0x000A0000, tmp);
++	if (!username) ret = CFGU_GetConfigInfoBlk2(sizeof(tmp), 0x000A0000, tmp);
+@@ -155 +158 @@
+-		if(units < 0 || units > len)ret = -2;
++		if(units < 0 || (size_t)units > len)ret = -2;
+@@ -170 +173 @@
+-	if(units < 0 || units > len)return -2;
++	if(units < 0 || (size_t)units > len)return -2;
+@@ -492 +495,3 @@
+-	hdr = (nwmBeaconDataReplyHeader*)outbuf;
++	nwmBeaconDataReplyHeader header;
++	memcpy(&header, outbuf, sizeof(header));
++	hdr = &header;
+@@ -496 +501,2 @@
+-	if(hdr->size > maxsize)return -2;
++	if(hdr->size > maxsize || hdr->size < curpos)return -2;
++	if(hdr->total_entries > (hdr->size - curpos) / sizeof(nwmBeaconDataReplyEntry))return -2;
+@@ -510 +516 @@
+-				if(curpos >= hdr->size)
++				if(hdr->size - curpos < sizeof(nwmBeaconDataReplyEntry))
+@@ -516 +522,2 @@
+-				entry = (nwmBeaconDataReplyEntry*)&outbuf[curpos];
++				entry = &networks_ptr[entpos].datareply_entry;
++				memcpy(entry, &outbuf[curpos], sizeof(*entry));
+@@ -523 +529,0 @@
+-				memcpy(&networks_ptr[entpos].datareply_entry, entry, sizeof(nwmBeaconDataReplyEntry));

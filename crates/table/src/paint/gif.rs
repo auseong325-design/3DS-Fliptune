@@ -359,6 +359,20 @@ fn part_path() -> String {
 pub fn name(n: u32) -> String {
     format!("making-{n:03}.gif")
 }
+impl Drop for Export {
+    fn drop(&mut self) {
+        if self.state.now.load(Relaxed) & DONE == 0 {
+            self.state.now.store(FAILED, Relaxed);
+        }
+    }
+}
+#[test]
+fn a_lost_export_ends_the_progress_bar() {
+    let mut out = Vec::new();
+    let state = export(&mut out, Arc::default(), 1, 1, 0);
+    out.clear();
+    assert_eq!(state.told(), How::Failed);
+}
 impl Export {
     fn go(&mut self, card: &dyn Files) -> Res<Option<u32>> {
         if let Some((trail, w, h, paper)) = self.what.take() {

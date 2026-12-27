@@ -459,6 +459,9 @@ e17e8c98	차례	Contents	word	book page	the table of contents of a book	table/re
 67810239	찾기	Find	word	book page; drawer		table/memo table/reader/mod
 d083dbe8	크게 보기	Enlarge	word	book page		table/reader/mod
 ec803cf1	넓게	Wide	word	book page	space between lines	table/reader/mod
+e0a01031	글씨	Typeface	word	book page	typeface for the pages of a book	table/reader/mod
+c687d808	점	Dots	word	book page	bitmap letters	table/reader/mod
+0fd461db	바탕	Batang	word	book page	the name of a Korean serif typeface	table/reader/mod
 f7d70fae	종이	Paper	word	book page; drawing page; drawer		table/memo table/paint/mod table/reader/mod
 440837a8	하양	White	word	book page		table/reader/mod
 58ed7e7a	미색	Cream	word	book page; drawing page	colour of paper	table/paint/mod table/reader/mod

@@ -388,7 +388,7 @@ impl Diary {
             }
         }
         if let Some(a) = &self.photo {
-            if let Some(result) = answer(a) {
+            if let Some(result) = a.take() {
                 self.photo = None;
                 let place = self.place.take().unwrap_or(0);
                 match result {
@@ -405,7 +405,7 @@ impl Diary {
             }
         }
         if let Some(a) = &self.loading {
-            if let Some(result) = answer(a) {
+            if let Some(result) = a.take() {
                 self.loading = None;
                 match result {
                     Ok(o) => {
@@ -757,9 +757,6 @@ fn spot(side: Side, right: bool, (x, y): (f32, f32)) -> Option<usize> {
         _ => None,
     }
 }
-fn answer<T>(a: &Asked<Res<T>>) -> Option<Res<T>> {
-    a.take().or_else(|| a.is_over().then(|| a.take().unwrap_or(Err(Error::Missing))))
-}
 const DAY: usize = 9;
 const OTHER: usize = 10;
 pub(crate) const ALSO: &[u16] = &[art::TABLE, ft_view::art::CASSETTE, art::PAINT];
@@ -1031,7 +1028,7 @@ impl Toy for Diary {
         }
         draw |= self.writer.moves(m.dt) | self.owner.moves(m.dt) | self.moves(m) | self.full();
         if let Some(a) = &self.marking {
-            if let Some(found) = answer(a) {
+            if let Some(found) = a.take() {
                 self.marking = None;
                 self.marks = found.unwrap_or(0);
                 draw = true

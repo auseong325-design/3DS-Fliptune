@@ -35,6 +35,14 @@ fn main() {
         d.page.given(Given::Text(list.into()));
         d.wait(400);
         d.shot("written");
+        if std::env::args().nth(2).as_deref() == Some("return") {
+            d.press(Keys::B);
+            d.wait(600);
+            d.page = d.page.bookmark().unwrap_or_else(|| ft_table::page(page::NOTE).unwrap());
+            d.wait(900);
+            d.shot("return");
+            return;
+        }
         d.tap(if rtl { 320.0 - MENU.0 } else { MENU.0 }, MENU.1);
         d.wait(300);
         d.shot("menu");
@@ -91,6 +99,9 @@ fn main() {
         d.wait(200);
         d.shot("find");
     });
+    if std::env::args().nth(2).as_deref() == Some("return") {
+        return;
+    }
     looks_with("memo-photo", two_years, |_, on| {
         let mut d = on(ft_table::page(page::NOTE).unwrap());
         d.page.given(Given::File("/3ds/Fliptune/Drawer/2025-08/0831-1111.txt".into()));

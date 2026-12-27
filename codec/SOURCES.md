@@ -55,3 +55,15 @@ evrc, truespeech, dss_sp, nellymoser, sbc, aptx, aptx_hd, qoa, osq, rka, wavarc,
 ACM 덩어리가 버퍼보다 길어 끊기던 것을 고쳤다(libacm과 모든 샘플이 같다). OKI ADPCM은 두 가지 계산법을 모두 안다. rare.h, rare.S, rare.patch는
 LGPL-2.1-or-later다. WavPack 디코더가 풀어낸 DSD 비트는 앱의 DSD 필터로 간다. ilbcdec.c에는 WebRTC에서 온
 상수와 그 BSD 고지가 있다. 파일을 읽는 쪽(crates/media)은 형식의 사실만 보고 새로 쓴 MIT 코드다.
+
+The HCOM, Westwood SND1, SDX2, CBD2 and SMPTE 302M readers and arithmetic are local Rust code under the licences of their crates. Reference for the packet fields and comparisons was FFmpeg 9.1 (libavformat and libavcodec, LGPL 2.1 or later). These five formats add no linked third-party objects. The test streams use generated noise.
+
+IMC and IAC use FFmpeg 9.1 libavcodec/imc.c (Maxim Poliakovski, Benjamin Larsson and Konstantin Shishkov, LGPL 2.1 or later, as in the FFmpeg entry above). The local build moves its 9,512 VLC entries into one shared allocation for the lifetime of the open decoders. The IMC comparison uses the public FFmpeg FATE imc/imc.avi audio, remuxed without conversion into WAV. No test recording is included.
+
+With generated mono IAC input (the IMC test blocks under WAV tag 0x0402), FFmpeg output exceeded full scale in 1,637 samples. Comparing in the player's signed PCM range after clipping, the maximum difference from FFmpeg was 3.58e-7 of full scale on both ARM and host. The corresponding IMC difference was 2.09e-7. Both comparisons covered 335,616 samples. The independent damaged-packet runs under ASan made 1,000 changes each.
+
+The AVI and FLV screen and older video decoders use the same FFmpeg 9.1 LGPL build (vp3.c, vp8.c, zmbv.c, tscc.c, cscd.c, flashsv.c, lcldec.c and mdec.c). CamStudio also uses FFmpeg's libavutil/lzo.c (Reimar Döffinger) and libavcodec/zlib_wrapper.c (Andreas Rheinhardt). DEFLATE uses the existing zlib port, including uncompr.c. The PlayStation sector and Sega FILM readers are local Rust code. Test sources are FFmpeg FATE samples and locally generated patterns. No recordings are bundled.
+
+The VP3, VP4 and Theora readers share the VLC tables in FFmpeg 9.1 vp3.c. The film build moves all 9,552 bytes to the same open-film storage as the other video VLCs.
+
+The game readers in crates/video/src/game use the container layouts in FFmpeg 9.1 libavformat as a reference. The same FFmpeg LGPL build supplies interplayvideo, vqavideo, vmdvideo, 4xm, truemotion1/2, xxan, the five EA video decoders and eaidct, escape124/130, dsicinvideo and anm. The audio additions are the Interplay and Xan paths in dpcm.c, 4XM in adpcm.c, vmdaudio.c and dsicinaudio.c. The build enforces the VQA limit of 640 × 480 directly because the expression evaluator for its default setting is omitted. It includes little-endian BGR555 for 4XM. The build moves the 4XM VLC table into 1,024 bytes allocated while movies are open. Comparisons use FFmpeg FATE files outside the source tree.

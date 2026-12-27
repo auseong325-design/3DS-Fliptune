@@ -27,6 +27,10 @@ impl Old {
 /// Apple's names for blocks that need no description
 pub(crate) fn apple(id: &[u8; 4], ch: u32) -> Option<Kind> {
     Some(match id {
+        b"SDX2" | b"CBD2" if (1..=2).contains(&ch) => {
+            let codec = if id == b"SDX2" { Codec::Sdx2 } else { Codec::Cbd2 };
+            Kind::new(codec, ch, 1).packed(1024).warm(crate::even::ALL)
+        }
         b"MAC3" if ch <= 2 => crate::even::mace(Codec::Mace3, ch),
         b"MAC6" if ch <= 2 => crate::even::mace(Codec::Mace6, ch),
         b"agsm" | b"GSM " if ch == 1 => crate::even::gsm(),

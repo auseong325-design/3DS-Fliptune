@@ -28,6 +28,46 @@ class Tests(unittest.TestCase):
         with self.assertRaises(AssertionError):
             emu.expect({"gaps": 1}, ["gaps", "0"])
 
+    def test_wait_for_state(self):
+        clock = SimpleNamespace(frame=0)
+        clock.ticks = lambda: round(clock.frame * observe.HZ / observe.FPS)
+        clock.wait = lambda n: setattr(clock, "frame", clock.frame + n)
+
+        def step(line):
+            return emu.perform(None, None, {}, clock, line)
+
+        with patch("emu.look", side_effect=lambda *_: {"shots": min(clock.frame, 2), "seen": clock.frame}):
+            step("expect shots 0 within 5s")
+            self.assertEqual(clock.frame, 0)
+            step("expect shots 2 within 2f")
+            self.assertEqual(clock.frame, 2)
+            step("expect seen changes within 3f")
+            self.assertEqual(clock.frame, 3)
+            with self.assertRaisesRegex(TimeoutError, "expected shots 1, got 2"):
+                step("expect shots 1 within 3f")
+            self.assertEqual(clock.frame, 6)
+            with self.assertRaises(ValueError):
+                step("expect missing 1 within 5s")
+            with self.assertRaises(AssertionError):
+                step("expect shots 3")
+            self.assertEqual(clock.frame, 6)
+
+    def test_tour_events(self):
+        clock = SimpleNamespace(ticks=lambda: 0, wait=lambda n: None)
+        with patch("emu.fields", side_effect=[{"ft_away": 1}, {"ft_exposures": 2}, {"ft_lcd+4": 7}]):
+            for line in ("expect away 1 within 5s", "expect exposures 2 within 5s", "expect lcd 7 within 5s"):
+                emu.perform(None, None, {}, clock, line)
+        with patch("emu.look", side_effect=[{"position_ms": n} for n in (17100, 100, 15100, 19100)]):
+            for line in ("mark", "expect position_ms start within 5s",
+                         "expect position_ms -2000 within 30s", "expect position_ms +2000 within 5s"):
+                emu.perform(None, None, {}, clock, line)
+
+    def test_a_wish_cannot_overwrite_an_unread_one(self):
+        clock = SimpleNamespace(wait=lambda n: None)
+        with patch("emu.poke"), patch("emu.fields", return_value={"ft_wish": 6}):
+            with self.assertRaises(TimeoutError):
+                emu.perform(None, None, {}, clock, "photograph picture")
+
     def test_ground(self):
         self.assertEqual(emu.ground(["0", "-1", "0"]), 513 << 10)
         self.assertEqual(emu.ground(["0", "0", "1"]), 511 << 20)

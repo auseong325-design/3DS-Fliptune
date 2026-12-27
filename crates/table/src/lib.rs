@@ -41,6 +41,7 @@ pub mod stub;
 pub mod texts;
 pub mod top;
 pub mod voice;
+pub mod wireless;
 pub mod words;
 pub mod work;
 pub mod writer;
@@ -119,6 +120,8 @@ pub fn page(number: u8) -> Option<Box<dyn Toy>> {
         page::PHOTOS => photos::new(),
         page::BOOK => reader::new(),
         page::FILM => film::new(),
+        #[cfg(all(feature = "wireless", target_os = "horizon"))]
+        page::PC if wireless::native::homebrew() => wireless::check::new(),
         page::PC => pc::new(),
         page::HEAP => heap::new(),
         page::SEARCH => search::new(),

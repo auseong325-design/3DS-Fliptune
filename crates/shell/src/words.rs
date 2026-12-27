@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
-//! The words of a song: a file `.lrc` of the same name beside it, or what is inside of it.
+//! Sidecar lyrics and CD+G pictures, including pairs inside a ZIP, and embedded lyrics.
 use crate::packs::Reading;
 use crate::trade::{News, Piece, Sent};
 use crate::worker::{Did, Job, Patience, Turn};
@@ -16,29 +16,46 @@ pub struct Words {
     key: u64,
     /// How many ways to them were tried
     way: u8,
+    lines: Option<Vec<Line>>,
     now: Option<Reading>,
     sent: Sent<u64>,
     patience: Patience,
 }
 fn open(card: &dyn Files, p: &Piece, way: u8) -> Res<Reading> {
+    let path = crate::song::file(&p.path);
+    let zip = files::ext(path) == "zip";
     let file = match way {
-        1 => {
-            let name = files::stem(files::name(&p.path));
-            card.open(&files::join(files::folder(&p.path), &format!("{name}.lrc")))?
+        1 | 3 => {
+            let ext = if way == 3 { "cdg" } else { "lrc" };
+            let beside = || {
+                let name = files::stem(files::name(path));
+                card.open(&files::join(files::folder(path), &format!("{name}.{ext}")))
+            };
+            if zip {
+                match ft_media::packed::companion(card.open(path)?, &p.path, ext) {
+                    // A separate LRC beside the archive still applies in the absence of member lyrics.
+                    Err(Error::Missing) if way == 1 => beside()?,
+                    other => other?,
+                }
+            } else {
+                beside()?
+            }
         }
-        _ if p.place.len == 0 => return Err(Error::Missing),
-        _ => ft_media::at_place(card.open(&p.path)?, p.place)?,
+        _ if p.place.len == 0 || zip => return Err(Error::Missing),
+        _ => ft_media::at_place(card.open(path)?, p.place)?,
     };
-    Reading::new(file, MAX_BYTES)
+    Reading::new(file, if way == 3 { ft_view::cdg::LIMIT } else { MAX_BYTES })
 }
 impl Job for Words {
     fn step(&mut self, t: &mut Turn) -> Did {
         let Some(p) = t.wants.words.as_ref().filter(|w| !self.sent.has(t.wants, &w.key)) else {
             self.now = None;
             self.way = 0;
+            self.lines = None;
             return Did::Nothing;
         };
         if self.key != p.key {
+            self.lines = None;
             (self.key, self.way, self.now, self.patience) = (p.key, 0, None, Patience::default());
         }
         if let Some(ms) = self.patience.left(t.now) {
@@ -54,8 +71,13 @@ impl Job for Words {
                 open(t.os.card(), p, self.way).and_then(|r| self.now.insert(r).step())
             }
         };
+        let mut graphics = None;
         let lines: Vec<Line> = match read {
             Ok(None) => return Did::Something,
+            Ok(Some(data)) if self.way == 3 => {
+                graphics = ft_view::cdg::Graphics::read(&data).ok().map(alloc::boxed::Box::new);
+                Vec::new()
+            }
             // a place inside of a song gives UTF-8 text too, with times written like in an LRC file
             Ok(Some(data)) => {
                 let ms = |at: u32| (at as u64 * 40 / 3) as u32;
@@ -78,7 +100,16 @@ impl Job for Words {
         if lines.is_empty() && self.way < 2 {
             return Did::Something;
         }
-        t.out.tell(News::Words(p.key, (!lines.is_empty()).then_some(lines)));
+        if self.way < 3 {
+            self.lines = (!lines.is_empty()).then_some(lines);
+            if p.part.is_none()
+                && matches!(files::ext(crate::song::file(&p.path)).as_str(), "mp3" | "zip" | "wav" | "flac" | "ogg")
+            {
+                self.way = 2;
+                return Did::Something;
+            }
+        }
+        t.out.tell(News::Words(p.key, self.lines.take(), graphics));
         self.sent.add(t.out, p.key);
         Did::Something
     }

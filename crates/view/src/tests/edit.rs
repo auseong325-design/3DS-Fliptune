@@ -355,3 +355,44 @@ fn the_details_of_a_song_lead_to_its_lists_and_to_its_name() {
     r.press(Keys::A);
     assert_eq!(r.view.screens.page, Page::Shelf);
 }
+
+#[test]
+fn a_row_can_be_moved_and_removed_with_buttons_alone() {
+    for list in [false, true] {
+        let mut r = rig();
+        if list {
+            lists(&mut r);
+            r.press(Keys::A);
+            assert_eq!(r.view.screens.shelf, Shelf::List(0));
+        } else {
+            r.press(Keys::DOWN);
+        }
+        let at = r.view.screens.roll().chosen;
+        let song = r.demo.row(r.view.screens.rows(&r.demo).shelf, at).unwrap().kind;
+        r.press(Keys::SELECT | Keys::DOWN);
+        assert_eq!(r.wishes(), [if list { Intent::ListMove(0, at, at + 1) } else { Intent::Move(at, at + 1) }]);
+        assert_eq!(r.view.screens.roll().chosen, at + 1);
+        assert_eq!(r.demo.row(r.view.screens.rows(&r.demo).shelf, at + 1).unwrap().kind, song);
+        r.press(Keys::SELECT | Keys::UP);
+        assert_eq!(r.wishes(), [if list { Intent::ListMove(0, at + 1, at) } else { Intent::Move(at + 1, at) }]);
+        r.place("small", KOREAN.remove);
+        r.keep(Keys::SELECT | Keys::LEFT, 800);
+        r.wait(400);
+        assert_eq!(r.wishes(), [if list { Intent::ListRemove(0, at) } else { Intent::Remove(at) }]);
+    }
+}
+
+#[test]
+fn the_playing_row_is_safe_and_select_alone_still_pushes() {
+    let mut r = rig();
+    r.tap_on(at::TABS[2]);
+    r.press(Keys::SELECT | Keys::LEFT);
+    assert!(r.wishes().is_empty());
+    r.press(Keys::DOWN);
+    r.press(Keys::SELECT);
+    assert!(matches!(r.wishes().as_slice(), [Intent::Push(..)]));
+    let at = r.view.screens.roll().chosen;
+    r.tap_name("small", KOREAN.remove);
+    r.wait(400);
+    assert_eq!(r.wishes(), [Intent::Remove(at)]);
+}

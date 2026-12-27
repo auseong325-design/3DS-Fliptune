@@ -50,11 +50,17 @@ static size_t tables(enum AVCodecID id) {
     case AV_CODEC_ID_SVQ1: return 9024;
     case AV_CODEC_ID_DVVIDEO: return 6656;
     case AV_CODEC_ID_H261: return 7312;
+    case AV_CODEC_ID_4XM: return 1024;
+    case AV_CODEC_ID_VP3: case AV_CODEC_ID_VP4: case AV_CODEC_ID_THEORA:
+        return 9552; /* (24 + 2108 + 88 + 56 + 112) VLC entries */
     default: return 0;
     }
 }
 static int enter(enum AVCodecID id, unsigned kind) {
     size_t size = tables(id);
+    /* The zero bit is free (AV_CODEC_ID_NONE). 4XM is past the end of the mask. */
+    if (id == AV_CODEC_ID_4XM) kind = 0;
+    if (size && kind >= 64) return 0;
     if (size && !(kinds & 1ull<<kind)) {
         struct Room *r = av_mallocz(sizeof *r+size);
         if (!r) return 0;
@@ -110,7 +116,13 @@ FTVideo *ftv_open(unsigned codec, int w, int h, const uint8_t *extra, int len) {
         AV_CODEC_ID_SVQ3, AV_CODEC_ID_MSVIDEO1, AV_CODEC_ID_MSRLE, AV_CODEC_ID_RPZA, AV_CODEC_ID_SMC, AV_CODEC_ID_QTRLE,
         AV_CODEC_ID_8BPS, AV_CODEC_ID_HUFFYUV, AV_CODEC_ID_FFVHUFF, AV_CODEC_ID_DVVIDEO, AV_CODEC_ID_H261, AV_CODEC_ID_MJPEGB,
         AV_CODEC_ID_AMV, AV_CODEC_ID_MOBICLIP, AV_CODEC_ID_THP, AV_CODEC_ID_SMACKVIDEO, AV_CODEC_ID_BINKVIDEO, AV_CODEC_ID_ROQ,
-        AV_CODEC_ID_IDCIN, AV_CODEC_ID_CDXL, AV_CODEC_ID_FLIC
+        AV_CODEC_ID_IDCIN, AV_CODEC_ID_CDXL, AV_CODEC_ID_FLIC,
+        AV_CODEC_ID_VP4, AV_CODEC_ID_VP7, AV_CODEC_ID_MDEC, AV_CODEC_ID_ZMBV, AV_CODEC_ID_TSCC, AV_CODEC_ID_CSCD,
+        AV_CODEC_ID_FLASHSV, AV_CODEC_ID_FLASHSV2, AV_CODEC_ID_MSZH, AV_CODEC_ID_ZLIB,
+        AV_CODEC_ID_WS_VQA, AV_CODEC_ID_INTERPLAY_VIDEO, AV_CODEC_ID_TRUEMOTION1, AV_CODEC_ID_TRUEMOTION2,
+        AV_CODEC_ID_XAN_WC4, AV_CODEC_ID_4XM, AV_CODEC_ID_VMDVIDEO,
+        AV_CODEC_ID_CMV, AV_CODEC_ID_MAD, AV_CODEC_ID_TGQ, AV_CODEC_ID_TGV, AV_CODEC_ID_TQI,
+        AV_CODEC_ID_ESCAPE124, AV_CODEC_ID_ESCAPE130, AV_CODEC_ID_DSICINVIDEO, AV_CODEC_ID_ANM
     };
     unsigned bits = codec>>8 & 255, half = codec>>16 & 3;
     codec &= 255;
@@ -132,6 +144,8 @@ FTVideo *ftv_open(unsigned codec, int w, int h, const uint8_t *extra, int len) {
      * a picture against this limit too (ff_mpv_framesize_alloc), 64 wider than its stride, which is at most the next 128: films as
      * flat as 320x64 would have no picture at all. */
     c->max_pixels = FFMAX(((w+191)&~63)*((h+191)&~63), (FFALIGN(w,128)+64)*280);
+    /* Keep the VQA limit whose formula small.sh removes from the option parser. */
+    if (ids[codec] == AV_CODEC_ID_WS_VQA) c->max_pixels = FFMIN(c->max_pixels, 640*480);
     c->thread_count = 1;
     c->pkt_timebase = (AVRational){1,1000000};
     c->bits_per_coded_sample = bits;
@@ -145,6 +159,10 @@ FTVideo *ftv_open(unsigned codec, int w, int h, const uint8_t *extra, int len) {
         if (ids[codec] == AV_CODEC_ID_BINKVIDEO && !memchr("bfghik",extra[3],6)) goto bad;
         extra += 4, len -= 4;
         break;
+    case AV_CODEC_ID_VP4:
+        /* VP3 and VP4 share the decoder. The tag chooses its quantisation and VLC tables. */
+        c->codec_tag = MKTAG('V','P','4','0');
+        break;
     case AV_CODEC_ID_MPEG4: { /* whose it is: `Track::letters`. The decoder knows the mistakes of each */
         static const uint32_t makers[] = {0, MKTAG('X','V','I','D'), MKTAG('D','I','V','X'), MKTAG('M','P','4','S'),
             MKTAG('X','V','I','X'), MKTAG('U','M','P','4'), MKTAG('W','V','1','F')};
@@ -152,9 +170,9 @@ FTVideo *ftv_open(unsigned codec, int w, int h, const uint8_t *extra, int len) {
         c->bits_per_coded_sample = 0;
         break;
     }
-    case AV_CODEC_ID_IDCIN: v->inside = 1; /* fall through */
+    case AV_CODEC_ID_INTERPLAY_VIDEO: case AV_CODEC_ID_IDCIN: v->inside = 1; /* fall through */
     case AV_CODEC_ID_MSVIDEO1: case AV_CODEC_ID_MSRLE: case AV_CODEC_ID_CINEPAK: case AV_CODEC_ID_SMC: case AV_CODEC_ID_QTRLE:
-    case AV_CODEC_ID_8BPS:
+    case AV_CODEC_ID_TSCC: case AV_CODEC_ID_CSCD: case AV_CODEC_ID_8BPS:
         if (bits > 8 && !v->inside) break;
         if (!(v->palette = av_mallocz(AVPALETTE_SIZE))) goto bad;
         if (!v->inside) memcpy(v->palette,extra,FFMIN(len,AVPALETTE_SIZE)), len = 0;
@@ -183,7 +201,13 @@ int ftv_send(FTVideo *v, const uint8_t *data, int len, int64_t pts) {
             data += 768, len -= 768;
         }
         if (v->inside) data++, len--;
+        int key = 0;
+        if (v->c->codec_id == AV_CODEC_ID_FLASHSV2) {
+            key = *data >> 4 == 1;
+            data++, len--;
+        }
         if (len < 1 || av_new_packet(v->pkt,len) < 0) return -1;
+        if (key) v->pkt->flags |= AV_PKT_FLAG_KEY;
         memcpy(v->pkt->data,data,len);
         v->pkt->pts = pts;
         uint8_t *colours = v->palette ? av_packet_new_side_data(v->pkt,AV_PKT_DATA_PALETTE,AVPALETTE_SIZE) : NULL;

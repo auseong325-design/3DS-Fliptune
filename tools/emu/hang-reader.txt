@@ -3,8 +3,7 @@ wait 11s
 touch 96 14
 wait 2s
 press A
-wait 3s
-expect playing
+expect playing within 3s
 hang reader
 wait 20s
 press B

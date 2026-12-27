@@ -108,6 +108,7 @@ pub enum Thing {
     Save,
     /// Above a list of the owner: begin to change it; put songs in; it is done
     Edit,
+    Remove(u32),
     Put,
     Done,
     /// Its name while it is changed
@@ -372,6 +373,8 @@ pub struct Screens {
     pub offers: fn() -> Vec<(i32, [&'static str; 2])>,
     /// The last one is in the hand, the others lie under it
     pub out: Vec<Out>,
+    /// The notepad left in this drawer. Never written into the player settings.
+    bookmark: Option<(u8, Box<dyn Toy>)>,
     /// Songs for the one in the hand, while the lists are open for it
     pub asked: Option<Vec<u32>>,
     /// A page of the drawer was opened from the player: how many lay open before it, and where it goes back to
@@ -401,6 +404,7 @@ pub struct Screens {
     pub tone: Tone,
     pub meter: Meter,
     pub stuck: Stuck,
+    graphics: crate::cdg::Display,
     pub wheel: Wheel,
     pub dial: Option<Dial>,
     /// The setting whose values stand in the sheet
@@ -416,6 +420,7 @@ pub struct Screens {
     pub letter: (usize, f32, f32),
     pub carried: Option<Carried>,
     pub swiped: Option<Swiped>,
+    select_tap: bool,
     /// Rows from here on close up after one has gone, 1 to 0
     pub closing: (u32, f32),
     pub sure: u32,
@@ -474,6 +479,7 @@ impl Screens {
             pages: |_| None,
             offers: skin::offers,
             out: Vec::new(),
+            bookmark: None,
             asked: None,
             home: None,
             into: None,
@@ -492,6 +498,7 @@ impl Screens {
             tone: Tone::default(),
             meter: Meter::default(),
             stuck: Stuck::default(),
+            graphics: crate::cdg::Display::default(),
             wheel: Wheel::default(),
             dial: None,
             button: 0,
@@ -502,6 +509,7 @@ impl Screens {
             letter: (0, 0.0, 0.0),
             carried: None,
             swiped: None,
+            select_tap: false,
             closing: (0, 0.0),
             sure: 0,
             told: 0,
@@ -836,6 +844,7 @@ impl Screens {
     /// Nothing in the hand goes along to another page.
     fn let_go(&mut self) {
         self.drop_it();
+        self.select_tap = false;
         self.sheet = None;
         self.dial = None;
         self.carried = None;
@@ -1093,6 +1102,8 @@ impl Screens {
                 self.stand(kind);
             }
             (Sheets::Eq, i) => out.push(Intent::Set(Setting::Eq, i as i32)),
+            // Lyrics has its own page. B brings back the picture that was saved here.
+            (Sheets::Upper, 3) => self.go(m, Page::Lyrics),
             (Sheets::Upper, i) => out.push(Intent::Set(Setting::Upper, i as i32)),
             (Sheets::Saver, i) => out.push(Intent::Set(Setting::Saver, i as i32)),
             (Sheets::Guise, i) => out.push(Intent::Set(Setting::Guise, i as i32)),
@@ -1201,7 +1212,7 @@ impl Screens {
                 Some(GLASS)
             }
             Thing::All | Thing::Mix | Thing::Clear | Thing::Save => of(self.theme.places().rows[0]),
-            Thing::Edit | Thing::Put | Thing::Done | Thing::Name => of(self.theme.places().rows[0]),
+            Thing::Remove(_) | Thing::Edit | Thing::Put | Thing::Done | Thing::Name => of(self.theme.places().rows[0]),
             Thing::Row(_) | Thing::Number(_) | Thing::Push(_) | Thing::Handle(_) | Thing::Sure(_) | Thing::List => {
                 of(self.field(m).0)
             }
@@ -1386,7 +1397,7 @@ impl Screens {
                 self.sound(if m.shuffle() { Touch::Off } else { Touch::On });
                 out.push(Intent::Shuffle(!m.shuffle()));
             }
-            Thing::Small(2) if m.lyrics().is_none() => self.sound(Touch::Stop),
+            Thing::Small(2) if m.lyrics().is_none() && m.graphics().is_none() => self.sound(Touch::Stop),
             Thing::Small(2) => {
                 self.sound(Touch::Open);
                 self.go(m, Page::Lyrics);
@@ -1423,6 +1434,7 @@ impl Screens {
             Thing::Save if self.told > 0 => {}
             Thing::Save => self.name_queue(m),
             Thing::Edit => self.edit(),
+            Thing::Remove(i) => self.remove_row(m, i),
             Thing::Put => self.put_in(m),
             Thing::Done => self.done(m),
             Thing::Name => self.name_list(m),
@@ -1912,6 +1924,9 @@ impl Screens {
         let typing = self.page == Page::Search && self.typing;
         let (roll, chosen) = (*self.roll(), self.roll().chosen);
         let side = k.again.has(Keys::RIGHT) as i32 - k.again.has(Keys::LEFT) as i32;
+        if self.row_keys(m, out) {
+            return;
+        }
         let hand = left_hand && !typing && k.down.has(Keys::LEFT | Keys::RIGHT);
         if k.down.has(Keys::A) || hand && side > 0 {
             return self.open(m, chosen, out);
@@ -2109,11 +2124,20 @@ impl Screens {
 
     /// A thing comes into the hand, over the one that is there.
     pub fn take_out(&mut self, number: u8, with: Given) {
-        let toy = if number < 32 { toy::toy(number) } else { (self.pages)(number) };
+        let toy = if self.out.len() >= Tex::DEEP as usize {
+            None
+        } else if number < 32 {
+            toy::toy(number)
+        } else {
+            self.bookmark
+                .take_if(|(page, _)| *page == number && with == Given::Nothing)
+                .map(|(_, toy)| toy)
+                .or_else(|| (self.pages)(number))
+        };
         // the same thing once more while it still goes back: the hand turns round
         let from = self.carry.as_ref().map_or(0.0, |c| c.returns(number));
         self.arrive();
-        match toy.filter(|_| self.out.len() < Tex::DEEP as usize) {
+        match toy {
             Some(mut toy) => {
                 toy.given(with);
                 let carried = self.out.is_empty() && toy.hold(true).is_some() && self.drawer.held(true).is_some();
@@ -2175,6 +2199,9 @@ impl Screens {
                 o.toy.hand_in(out);
             }
             o.toy.leave(out);
+            if let Some(next) = o.toy.bookmark() {
+                self.bookmark = Some((o.number, next));
+            }
             let answer = o.toy.answer();
             let Some(mut o) = self.out.pop() else { return true };
             if let Some(below) = self.out.last_mut() {
@@ -2235,6 +2262,8 @@ impl Screens {
         }
         self.drawer.uploads(to);
         self.stuck.uploads(m, to);
+        let graphics = m.graphics().filter(|_| self.page == Page::Lyrics && self.above() == Above::Scene);
+        self.graphics.uploads(graphics, m.now().ms, settled, to);
         let Some(level) = self.seen_out(m).filter(|_| self.page == Page::Drawer) else { return };
         let before = to.len();
         uploads(&mut *self.out[level].toy, level, to);

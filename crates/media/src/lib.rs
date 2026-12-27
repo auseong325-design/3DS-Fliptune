@@ -149,6 +149,11 @@ pub enum Codec {
     Acm,
     /// All kinds that `adpcm` does not know: the second byte of the second word tells which
     Adpcm,
+    Sdx2,
+    Cbd2,
+    Snd1,
+    Imc,
+    Iac,
 }
 pub const ALL_CODECS: bool = cfg!(ft_all_codecs);
 
@@ -164,7 +169,7 @@ impl Codec {
     }
 
     /// All of them, so that a number kept in a file finds its codec again. New ones belong here too.
-    pub const ALL: [Codec; 76] = {
+    pub const ALL: [Codec; 81] = {
         use Codec::*;
         [
             Mp3,
@@ -243,6 +248,11 @@ impl Codec {
             MsnSiren,
             Acm,
             Adpcm,
+            Sdx2,
+            Cbd2,
+            Snd1,
+            Imc,
+            Iac,
         ]
     };
 }
@@ -339,7 +349,7 @@ fn demux(mut src: Box<dyn Source>, name: &str, beside: Option<Arc<dyn render::Be
     if packed::is(name) {
         return packed::open(src, name, beside);
     }
-    let mut head = [0; render::HEAD];
+    let mut head = [0; if render::HEAD > 132 { render::HEAD } else { 132 }];
     let n = src.read_at(0, &mut head)?;
     let head = &head[..n];
     if let Some((path, num)) = render::split(name) {
@@ -427,8 +437,23 @@ pub fn probe_with(
     if src.head.starts_with(umx::MAGIC) {
         return umx::probe(&mut src);
     }
+    // .mad can also be a music module. A film announces itself with an EA key frame.
+    if src.head.starts_with(b"MADk") {
+        return Ok(Info { film: true, ..Info::default() });
+    }
     if let Some((kind, _)) = render::identify(name, &src.head) {
         return chips::probe(&mut src, kind, name);
+    }
+    if src.head.starts_with(b"SCHl") && src.head.len() >= 8 {
+        let at = u32::from_le_bytes(src.head[4..8].try_into().unwrap_or_default()) as usize;
+        if at >= 8 && at <= src.head.len().saturating_sub(4) && &src.head[at..at + 4] == b"pIQT" {
+            return Ok(Info { film: true, ..Info::default() });
+        }
+    }
+    if (odd::xa(&src.head) || name.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("str")))
+        && odd::has_picture(&mut src)?
+    {
+        return Ok(Info { film: true, ..Info::default() });
     }
     if second::known(&src.head, name) {
         return second::probe(&mut src, name);

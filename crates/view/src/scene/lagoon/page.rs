@@ -60,6 +60,9 @@ pub fn put(l: &mut List, s: &Sprite, x: f32, y: f32, c: Rgba) {
 /// A name that may run, in the middle of the height of `r`
 pub fn name(p: &mut Pen, f: Font, r: Rect, align: Align, c: Rgba, s: &str) {
     let f = if p.letters.word { p.letters.fitting(f, r.w, s) } else { f };
+    if p.letters.word && p.letters.spare && p.letters.width(f, s) as f32 > r.w + Type::RIM {
+        return;
+    }
     let y = r.y + libm::roundf((r.h - p.letters.line(f).1 as f32 - 1.0) / 2.0);
     p.text(f, Rect { y, ..r }, align, c, s);
 }

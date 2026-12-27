@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 use super::*;
-fn ascii85(b: &[u8]) -> Res<Vec<u8>> {
+pub(super) fn ascii85(b: &[u8]) -> Res<Vec<u8>> {
     let mut out = Vec::new();
     let mut v = 0u64;
     let mut k = 0;
@@ -43,7 +43,8 @@ fn ascii85(b: &[u8]) -> Res<Vec<u8>> {
     }
     Ok(out)
 }
-fn lzw(data: &[u8], early: usize) -> Res<Vec<u8>> {
+pub(super) fn lzw(data: &[u8], d: &[u8]) -> Res<(Vec<u8>, usize)> {
+    let early = num(d, b"EarlyChange").unwrap_or(1).min(1);
     let mut out = Vec::new();
     let mut starts = Vec::new();
     reserve(&mut starts, 4096)?;
@@ -83,7 +84,7 @@ fn lzw(data: &[u8], early: usize) -> Res<Vec<u8>> {
             }
         }
     }
-    Ok(out)
+    Ok((out, bit.div_ceil(8)))
 }
 pub(super) fn filters(d: &[u8], mut b: Vec<u8>) -> Res<Vec<u8>> {
     let Some(f) = key(d, b"Filter") else { return Ok(b) };
@@ -99,7 +100,7 @@ pub(super) fn filters(d: &[u8], mut b: Vec<u8>) -> Res<Vec<u8>> {
             b"/FlateDecode" | b"/Fl" => ft_image::zlib(&b, LIMIT)?,
             b"/ASCII85Decode" | b"/A85" => ascii85(&b)?,
             b"/ASCIIHexDecode" | b"/AHx" => hex(&b)?,
-            b"/LZWDecode" | b"/LZW" => lzw(&b, num(d, b"EarlyChange").unwrap_or(1).min(1))?,
+            b"/LZWDecode" | b"/LZW" => lzw(&b, d)?.0,
             _ => return Err(Error::Unsupported("PDF filter")),
         }
     }
@@ -152,5 +153,5 @@ fn streams() {
         }
     }
     b.push((word << (8 - bits)) as u8);
-    assert_eq!(lzw(&b, 1).unwrap(), b"ABAB");
+    assert_eq!(lzw(&b, b"").unwrap().0, b"ABAB");
 }

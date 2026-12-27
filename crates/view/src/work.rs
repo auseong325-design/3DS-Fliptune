@@ -6,10 +6,17 @@
 //! ```text
 //! let small = Arc::new(Try::new(None));
 //! let work = Work::new(Read { path, into: small.clone() });   // struct Read: Job
-//! out.push(Intent::Work(work.clone()));                       // and `work.stop()` when nobody wants it any more
+//! let watch = work.send(out);                               // and `watch.stop()` when nobody wants it any more
 //! ```
-use alloc::{boxed::Box, sync::Arc};
-use core::sync::atomic::{AtomicBool, Ordering::Relaxed};
+use alloc::{
+    boxed::Box,
+    sync::{Arc, Weak},
+    vec::Vec,
+};
+use core::sync::atomic::{
+    AtomicBool,
+    Ordering::{Acquire, Relaxed, Release},
+};
 use ft_base::{sync::Try, Date, Files, Res};
 
 /// What comes after a step.
@@ -96,28 +103,59 @@ pub trait Job: Send {
     fn step(&mut self, b: &Bench) -> Go;
 }
 
-/// A job that was given away. Both sides hold it.
+/// A job held by the queue. Pages can observe it with a Watch.
 #[derive(Clone)]
 pub struct Work(Arc<Inner>);
 struct Inner {
     job: Try<Option<Box<dyn Job>>>,
     stop: AtomicBool,
     over: AtomicBool,
+    read: bool,
 }
 impl Work {
     pub fn new(job: impl Job + 'static) -> Work {
+        Self::make(Box::new(job), false)
+    }
+    /// A pending read can be refused when the card is known to be gone.
+    pub fn read(job: impl Job + 'static) -> Work {
+        Self::make(Box::new(job), true)
+    }
+    // Share the allocation and dispatch code across all page-specific job types.
+    #[inline(never)]
+    fn make(job: Box<dyn Job>, read: bool) -> Work {
         Work(Arc::new(Inner {
-            job: Try::new(Some(Box::new(job))),
+            read,
+            job: Try::new(Some(job)),
             stop: AtomicBool::new(false),
             over: AtomicBool::new(false),
         }))
+    }
+    /// Move the only strong reference to the queue.
+    #[inline(never)]
+    pub fn send(self, out: &mut Vec<crate::Intent>) -> Watch {
+        let watch = self.watch();
+        out.push(crate::Intent::Work(self));
+        watch
+    }
+    pub fn watch(&self) -> Watch {
+        Watch(Arc::downgrade(&self.0))
     }
     /// Nobody wants the result any more: there will be no further step. Never for a job that is writing.
     pub fn stop(&self) {
         self.0.stop.store(true, Relaxed);
     }
     pub fn is_over(&self) -> bool {
-        self.0.over.load(Relaxed)
+        self.0.over.load(Acquire)
+    }
+    /// Only the queue calls this. A writer keeps its place for reinsertion.
+    pub fn refuse_read(&self) -> bool {
+        if !self.0.read && !self.0.stop.load(Relaxed) {
+            return false;
+        }
+        let Some(mut job) = self.0.job.get() else { return false };
+        *job = None;
+        self.0.over.store(true, Release);
+        true
     }
     /// For the worker. The job is thrown away as soon as it is over.
     pub fn step(&self, b: &Bench) -> Go {
@@ -128,9 +166,62 @@ impl Work {
         };
         if go == Go::Over {
             *job = None;
-            self.0.over.store(true, Relaxed);
+            self.0.over.store(true, Release);
         }
         go
+    }
+}
+/// Only the queue owns the job. A question cannot keep its own producer alive.
+pub struct Watch(Weak<Inner>);
+impl Watch {
+    pub fn stop(&self) {
+        if let Some(w) = self.0.upgrade() {
+            Work(w).stop();
+        }
+    }
+    pub fn is_over(&self) -> bool {
+        self.0.upgrade().is_none_or(|w| Work(w).is_over())
+    }
+}
+pub struct Asked<T> {
+    work: Watch,
+    answer: Arc<Try<Reply<T>>>,
+}
+#[derive(Default)]
+pub enum Reply<T> {
+    #[default]
+    Waiting,
+    Here(T),
+    Taken,
+}
+impl<T> Asked<T> {
+    pub fn send(work: Work, out: &mut Vec<crate::Intent>, answer: Arc<Try<Reply<T>>>) -> Self {
+        Self { work: work.send(out), answer }
+    }
+    /// Check for the last producer while holding the answer. A real answer always wins,
+    /// even if the worker finished between two pictures. Consume a cancellation only once.
+    pub fn take_or(&self, stopped: impl FnOnce() -> T) -> Option<T> {
+        let mut answer = self.answer.get()?;
+        match &*answer {
+            Reply::Taken => return None,
+            Reply::Waiting if Arc::strong_count(&self.answer) > 1 => return None,
+            _ => {}
+        }
+        match core::mem::replace(&mut *answer, Reply::Taken) {
+            Reply::Here(value) => Some(value),
+            _ => Some(stopped()),
+        }
+    }
+    pub fn stop(&self) {
+        self.work.stop();
+    }
+    pub fn is_over(&self) -> bool {
+        self.work.is_over()
+    }
+}
+impl<T> Asked<Res<T>> {
+    pub fn take(&self) -> Option<Res<T>> {
+        self.take_or(|| Err(ft_base::Error::Stopped))
     }
 }
 impl PartialEq for Work {

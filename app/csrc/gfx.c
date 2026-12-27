@@ -33,7 +33,8 @@ typedef struct {
 } Thing;
 typedef struct { u8 *mem; u32 n; Thing e[]; } Group;
 
-static C3D_RenderTarget *target[TARGETS];
+static C3D_RenderTarget *target[TARGETS], other; /* borrowed second half, not an owning target */
+static bool paired, fine;
 static DVLB_s *code; static shaderProgram_s program[2];
 static int u_eye, u_screen, u_picture, u_lens, u_gap, u_place, u_tint;
 static struct { GfxCorner *mem; u32 room; } pool[2];    /* one is read by the chip while the other is filled */
@@ -188,7 +189,9 @@ static void pictures(const Thing *a, const Thing *b)
         if (now.pic[i] == t) continue;
         now.pic[i] = t;
         fresh = true;
-        PUT_ROW(i ? GPUREG_TEXUNIT1_BORDER_COLOR : GPUREG_TEXUNIT0_BORDER_COLOR, 0, t->pic.dim, t->pic.param, t->pic.lod, t->pic.at);
+        /* A point of a letter covers two columns. Filtering between them would blur the joins. */
+        u32 param = fine && t->kind == GPU_A8 ? t->pic.param & ~(GPU_TEXTURE_MAG_FILTER(1) | GPU_TEXTURE_MIN_FILTER(1)) : t->pic.param;
+        PUT_ROW(i ? GPUREG_TEXUNIT1_BORDER_COLOR : GPUREG_TEXUNIT0_BORDER_COLOR, 0, t->pic.dim, param, t->pic.lod, t->pic.at);
         PUT(i ? GPUREG_TEXUNIT1_TYPE : GPUREG_TEXUNIT0_TYPE, t->kind);
         if (i == 0) put_vector(u_picture, t->pic.su, t->pic.sv, 0, 1);
     }
@@ -326,7 +329,9 @@ static void order_tris(const GfxList *l, const GfxCmd *c, u32 base)
 }
 static void order_clip(const GfxCmd *c, int wide)
 {
-    int x0 = c->clip.x0, y0 = c->clip.y0, x1 = c->clip.x1 < wide ? c->clip.x1 : wide, y1 = c->clip.y1 < HIGH ? c->clip.y1 : HIGH;
+    int scale = wide == TOP * 2 ? 2 : 1;
+    int x0 = c->clip.x0 * scale, y0 = c->clip.y0, x1 = c->clip.x1 * scale, y1 = c->clip.y1 < HIGH ? c->clip.y1 : HIGH;
+    if (x1 > wide) x1 = wide;
     now.hidden = x0 < 0 || y0 < 0 || x0 >= x1 || y0 >= y1;
     if (now.hidden) return;
     const u32 *from = out;
@@ -436,7 +441,8 @@ static void start_view(const C3D_RenderTarget *t, float eye, bool deep)
     static const u32 none[12 * 3];
     put_n(1, GPUREG_ATTRIBBUFFER0_OFFSET, none, 12 * 3);
     PUT(GPUREG_VSH_BOOLUNIFORM, 0x7FFF0000);
-    put_vector(u_screen, -2.f / (16 * HIGH), -2.f / (16 * f->height), 0, 0);
+    fine = f->height == TOP * 2;
+    put_vector(u_screen, -2.f / (16 * HIGH), -2.f / (16 * (fine ? TOP : f->height)), 0, 0);
     put_vector(u_eye, eye, eye / 2, 0, 0);
     put_vector(u_picture, 0, 0, 0, 1);                  /* read even when there is none */
     again(from);
@@ -751,7 +757,8 @@ bool gfx_lost(GfxLost *what)
     return true;
 }
 void gfx_try_again(void) { if (lost.what.over) { lost.what.over = false; lost.in_a_row = 1; } }
-bool gfx_back(void) { return !pretend && (!watched || __real_gxCmdQueueWait(watched, 0)); }
+/* Keep the one zero-time queue poll identifiable in the linked wait audit. */
+__attribute__((noinline)) bool gfx_back(void) { return !pretend && (!watched || __real_gxCmdQueueWait(watched, 0)); }
 uint32_t gfx_busy(void)
 {
     uint32_t parts;
@@ -797,6 +804,7 @@ static void paint(u8 *to, int wide, const GfxList *l)
 void gfx_by_hand(const GfxList *top, const GfxList *low)
 {
     gfxSet3D(two = false);
+    target[LEFT]->frameBuf.height = TOP;
     for (int i = 0; i < 4; i++) {
         gfxScreen_t s = i % 2 ? GFX_BOTTOM : GFX_TOP;
         int wide = i % 2 ? LOW : TOP;
@@ -812,17 +820,24 @@ void gfx_by_hand(const GfxList *top, const GfxList *low)
 
 /* One picture for the upper screen or two. The chip has finished the last one, and the thread that hands it to the screen has done
  * so before the next VBlank. */
-static void set_two(bool on)
+static void set_top(bool on, bool wide)
 {
     C3D_RenderTargetSetOutput(NULL, GFX_TOP, GFX_LEFT, 0);
     C3D_RenderTargetSetOutput(NULL, GFX_TOP, GFX_RIGHT, 0);
     gspWaitForVBlank();
-    gfxSet3D(on);
+    if (wide) gfxSetWide(true); else gfxSet3D(on);
+    target[LEFT]->frameBuf.height = wide ? TOP * 2 : TOP;
     C3D_RenderTargetSetOutput(target[LEFT], GFX_TOP, GFX_LEFT, TRANSFER);
     if (on) C3D_RenderTargetSetOutput(target[RIGHT], GFX_TOP, GFX_RIGHT, TRANSFER);
     two = on;
 }
-bool gfx_begin(const GfxList *top, const GfxList *low, float depth)
+/* No wait and no swap in the hook. A presentation already submitted owns its mode until VBlank.
+ * An outstanding queue still needs it for its completion callback. The next frame reconciles both. */
+void gfx_pause(void)
+{
+    if (alive && gfxIsWide() && gspHasGpuRight() && gfx_back()) gfxSetWide(false);
+}
+bool gfx_begin(const GfxList *top, const GfxList *low, float depth, bool wide)
 {
     if (!alive || lost.what.over || !gspHasGpuRight()) return false;
     u64 t = svcGetSystemTick();
@@ -854,7 +869,11 @@ bool gfx_begin(const GfxList *top, const GfxList *low, float depth)
     }
     if (last.out) lost.in_a_row = 0;
     last.out = false;
-    if (frame.list[0] && two != (frame.depth > 0)) set_two(!two);
+    if (frame.list[0]) {
+        wide = wide && paired && !frame.list[0]->n_cameras && !frame.depth;
+        if (two != (frame.depth > 0) || gfxIsWide() != wide || (target[LEFT]->frameBuf.height == TOP * 2) != wide)
+            set_top(frame.depth > 0, wide);
+    }
     turn = next;
     frame.since = svcGetSystemTick();
     return true;
@@ -911,10 +930,26 @@ bool gfx_open(void)
         memset(blank_mem, 0xFF, 128);
         blank = picture(blank_mem, GPU_RGB565, 0, 8, 8);
     }
-    for (int i = 0; i < TARGETS; i++) good = (target[i] = C3D_RenderTargetCreate(HIGH, i == BOTTOM ? LOW : TOP, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8)) && good;
+    /* One allocation per bank, exactly the old two eyes. A non-owning view of the second half is
+     * linked only for stereo. RenderQueueExit frees the original target and both complete buffers. */
+    target[LEFT] = C3D_RenderTargetCreate(HIGH, TOP * 2, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
+    paired = target[LEFT] != NULL;
+    if (paired) {
+        C3D_FrameBuf *fb = &target[LEFT]->frameBuf;
+        other = (C3D_RenderTarget){.frameBuf = *fb};
+        other.frameBuf.height = TOP;
+        other.frameBuf.colorBuf = (u8 *)fb->colorBuf + HIGH * TOP * 4;
+        other.frameBuf.depthBuf = (u8 *)fb->depthBuf + HIGH * TOP * 4;
+        target[RIGHT] = &other;
+    } else {
+        for (int i = LEFT; i <= RIGHT; i++)
+            good = (target[i] = C3D_RenderTargetCreate(HIGH, TOP, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8)) && good;
+    }
+    target[BOTTOM] = C3D_RenderTargetCreate(HIGH, LOW, GPU_RB_RGBA8, GPU_RB_DEPTH24_STENCIL8);
+    good = good && target[BOTTOM];
     if (!good) { gfx_close(); return false; }
     C3D_RenderTargetSetOutput(target[BOTTOM], GFX_BOTTOM, GFX_LEFT, TRANSFER);
-    set_two(false);
+    set_top(false, false);
     return true;
 }
 void gfx_close(void)

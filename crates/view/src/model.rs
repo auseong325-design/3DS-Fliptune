@@ -152,6 +152,8 @@ pub struct Status {
     pub new: bool,
     /// Which console it is: 0 3DS, 1 3DS XL, 2 New 3DS, 3 2DS, 4 New 3DS XL, 5 New 2DS XL. There is no other number.
     pub model: u8,
+    /// Identified hardware with an 800-column upper LCD.
+    pub wide: bool,
     /// The language of the console, what `Setting::Language` 0 stands for: its number in the settings, 0 as long as it is unknown
     pub language: i32,
 }
@@ -236,6 +238,9 @@ pub trait Model {
     fn setting(&self, s: Setting) -> i32;
     /// All words of the song that plays, `None` if it has none. The view finds the line that is sung now.
     fn lyrics(&self) -> Option<&[Line]>;
+    fn graphics(&self) -> Option<&crate::cdg::Graphics> {
+        None
+    }
     /// Loudness left and right and in 24 regions, 0 to 1. All 0 when nothing plays.
     fn needle(&self) -> [f32; 2];
     fn bands(&self) -> [f32; 24];
@@ -601,6 +606,8 @@ pub enum Setting {
     Leaflets,
     /// Sticky notes of the song that plays: 0 they unfold by themselves, 1 only their corner, 2 nothing
     Notes,
+    /// Photographs and reading on the upper screen: 0 for 400 columns, 1 for 800.
+    Wide,
 }
 /// Number of the equalizer setting that the owner has made
 pub const OWN: i32 = 7;
@@ -611,11 +618,11 @@ pub const WAVE: usize = 96;
 pub const BUTTONS: usize = 20;
 pub const DUTIES: u8 = 19;
 impl Setting {
-    pub const ALL: [Setting; 20] = {
+    pub const ALL: [Setting; 21] = {
         use Setting::*;
         [
             Theme, Language, Letters, Clicks, Depth, Tilt, LeftHand, Dim, LidKeys, Level, Eq, AutoPlay, Opening,
-            Output, Saver, Upper, Motion, Guise, Leaflets, Notes,
+            Output, Saver, Upper, Motion, Guise, Leaflets, Notes, Wide,
         ]
     };
 }

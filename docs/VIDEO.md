@@ -4,6 +4,10 @@
 
 The public build plays MPEG-4 Part 2 on both models. H.264 needs the New model’s MVD chip. If the chip fails, playback stops. WMV 9, VC-1 and Mobiclip require the full build. Earlier measurements below used that build.
 
+MPEG-TS의 BSSD 표시가 있는 SMPTE 302M 소리는 두 판에서 모두 48 kHz 스테레오(16·20·24비트)로 들을 수 있다. 잡음으로 만든 파일에서 소리를 꺼내 재생하는 데 구형 약 9%, New 약 3%가 들었다(QEMU 추정).
+
+Both builds play BSSD-tagged SMPTE 302M stereo in MPEG-TS at 48 kHz, with 16, 20 or 24 bits per sample. QEMU counts on generated noise put sound demultiplexing and decoding at about 9% of an old core and 3% of a New core.
+
 ## PC에서 변환
 
 Windows Fliptune 1.1의 3DS 설정은 변환이 필요한 영화를 MPEG-4와 MP3로 만든다. 일부 파일은 그대로 복사하므로 그때는 아래 명령을 쓴다. 이 변환기는 음악 파일만 따로 받지 않는다.
@@ -140,7 +144,72 @@ DVD 이전과 플래시, 게임기 시절의 영상이다. 그릇마다 읽기 �
 
 큰 표는 `video.c`의 `tables()`가 종류마다 크기를 알고 필름이 열려 있는 동안에만 빌린다. 소리에는 Smacker, Bink(DCT·RDFT), RoQ, FastAudio, AMV의 디코더를 더했다. 나머지는 음악 쪽 것을 그대로 쓴다.
 
-VP7(78 KB), FFV1(66 KB), VP9(1,287 KB)는 크기 때문에 이 FFmpeg 시험에서 제외했다. 이후 [libvpx로 따로 시험한 VP9](../tools/new-only/README.md)는 400×240, 초당 24장에 잡음을 넣은 영상에서 ARMv6 필터를 써도 New 두 코어의 134.2%가 필요한 것으로 추정됐다. Ut Video, Lagarith, Screen video, TSCC, ZMBV, CamStudio, Delphine CIN, SMV, VP4도 넣지 않았다. 날 DV(`.dv`)와 NSV 그릇은 읽지 않는다.
+이전 FFmpeg 시험에서는 FFV1(66 KB), VP9(1,287 KB)를 크기 때문에 제외했다. 이후 [libvpx로 따로 시험한 VP9](../tools/new-only/README.md)는 400×240, 초당 24장에 잡음을 넣은 영상에서 ARMv6 필터를 써도 New 두 코어의 134.2%가 필요한 것으로 추정됐다. SMV는 넣지 않았다. 날 DV(`.dv`)와 NSV 그릇은 읽지 않는다.
+
+### CD와 화면 녹화 · Console discs and screen recordings
+
+두 판 공통이다. STR은 2352바이트 CD 섹터(맨 앞에 RIFF/CDXA가 붙은 것도 가능)와 동기부를 뺀 2336바이트 섹터를 읽는다. 첫 영상과 첫 4비트 XA 채널을 쓴다. 처음 256섹터에서 소리 길이로 초당 장수를 추정하며, 단서가 적으면 15장으로 본다. FILM은 Cinepak과 8·16비트 PCM을 읽는다. ADX 소리는 재생하지 않는다.
+
+Both builds use the first picture stream and first 4-bit XA channel in STR. The reader accepts raw 2352-byte sectors, RIFF/CDXA and stripped 2336-byte sectors. Timing is estimated from XA in the first 256 sectors, defaulting to 15 fps. FILM accepts Cinepak with mono or stereo planar 8- or 16-bit PCM. ADX sound is skipped.
+
+QEMU ARM11 명령 수를 화소당으로 나눈 값이다. 오른쪽 두 열은 재생 전 판정의 한 코어 사용률이다. 소리와 표시 여유분을 포함한다. *는 합성 입력이다. 실기 속도는 아직 모른다.
+
+Instructions per pixel from the ARM11 test, usually pictures two through five. The last two columns are the player's estimates with sound and display allowance, in percent of one core. An asterisk marks generated input. These are not console timings.
+
+| 입력 / Input | 크기 / Size · fps | 명령 / pixel | Old % | New % |
+|---|---|---:|---:|---:|
+| VP4 | 608×256 · 24 | 83.7 | 252 | 84 |
+| VP7 * | 320×192 · 15 | 17.8 | 38 | 12 |
+| ZMBV 16-bit | 320×200 · 6 | 39.3 | 32 | 10 |
+| ZMBV * | 320×200 · 15 | 48.6 | 53 | 17 |
+| TSCC | 548×400 · 15 | 30.1 | 96 | 32 |
+| CamStudio | 300×300 · 28 | 49.3 | 124 | 41 |
+| Flash SV * | 320×200 · 15 | 48.3 | 53 | 17 |
+| Flash SV2 * | 320×200 · 15 | 57.5 | 59 | 19 |
+| MSZH | 352×240 · 30 | 44.6 | 103 | 34 |
+| ZLIB * | 320×200 · 15 | 52.3 | 55 | 18 |
+| FFVHUFF * | 320×200 · 15 | 27.4 | 37 | 12 |
+| FILM Cinepak + PCM | 320×224 · 15 | 29.2 | 41 | 13 |
+| STR MDEC + XA | 320×160 · 30 | 28.1 | 59 | 19 |
+
+VP4 24장, MDEC 59장, FFVHUFF 15장, 단색 VP7 12장은 FFmpeg와 같은 YUV였다. VP7은 실제 움직이는 표본이 없어 판정에는 최소한 VP8만큼의 여유를 둔다. RGB 입력은 색변환이 달라 밝기를 비교했다. CamStudio의 시간 단위가 초당 200개여도 작은 색인에서 실제 화면이 들어 있는 칸만 세어 판정한다.
+
+The VP4, MDEC, FFVHUFF and flat VP7 pictures matched FFmpeg exactly. For VP7 the estimate reserves at least the VP8 budget because a moving sample remains untested. For RGB sources the comparison covers luma after conversion. CamStudio retains the original timestamps while a small AVI index can identify empty slots.
+
+MSS1의 1024×768 표본과 FFV1·Ut Video·Lagarith·DNxHD·Dirac의 720p 이상 영상은 1024×512 텍스처를 넘는다. 이 해상도에서는 디코더 실행 전에 걸러지므로 따로 시간을 재지 않았다. MSS2에는 VC-1이 필요하다. Fraps·ProRes·RV60은 검토한 허용 목록에 없다.
+
+VP3·VP4·Theora의 공통 VLC 표 9,552바이트는 영상을 열 때만 확보한다. 표를 옮긴 뒤 VP4 24장과 합성 Theora 15장이 FFmpeg와 일치했다.
+
+VP3, VP4 and Theora allocate their shared 9,552 bytes of VLC tables only when opened. The 24 VP4 and 15 generated Theora pictures still matched FFmpeg after the change.
+
+### Game movies · 옛 게임 영상
+
+위와 같은 방법으로 FFmpeg FATE 영상의 앞부분을 쟀다. 720×496 MAD는 구형 기기에서 허용 범위를 넘는다. TQI는 .wve 안의 영상도 포함한다. 같은 확장자의 Psion 소리와 .mad 음악 모듈은 파일 머리로 구분한다. 4XM은 첫 화면의 소리 선행분을 빼고 16개 구간에서 소리 길이가 표시된 시간의 절반과 맞으면 초당 장수를 두 배로 보정한다.
+
+These are the same estimates for FFmpeg FATE movies. The harness can time a picture that playback would decline on the original model, such as 720×496 MAD. The EA reader handles EACS μ-law, SEAD, EA ADPCM and EA R1, where specified in the tested headers. Escape uses integer rates and unsigned 8-bit or signed 16-bit PCM. VMD with Indeo pictures is excluded. Jumping through a movie built from cumulative palette or codebook updates can require decoding from the first picture.
+
+| 입력 / Input | 크기 / Size · fps | 명령 / pixel | Old % | New % |
+|---|---|---:|---:|---:|
+| Sierra VMD | 320×240 · 10.00 | 7.6 | 30 | 10 |
+| Interplay MVE | 432×320 · 14.99 | 10.8 | 43 | 14 |
+| 4XM | 240×112 · 12.50 | 39.8 | 36 | 12 |
+| Xan WC4 | 320×165 · 15.00 | 46.3 | 53 | 17 |
+| TrueMotion 2 | 320×240 · 15.00 | 118.1 | 120 | 40 |
+| EA CMV | 200×200 · 10.00 | 28.2 | 26 | 8 |
+| EA MAD | 720×496 · 30.30 | 20.4 | 193 | 64 |
+| EA TGQ | 208×112 · 15.00 | 8.3 | 22 | 7 |
+| EA TGV | 320×200 · 15.00 | 27.7 | 46 | 15 |
+| EA TQI | 400×192 · 15.00 | 24.9 | 47 | 15 |
+| Escape 124 | 320×240 · 25.00 | 32.9 | 67 | 22 |
+| Escape 130 | 320×160 · 15.00 | 35.4 | 40 | 13 |
+| Delphine CIN | 320×160 · 12.00 | 13.2 | 32 | 10 |
+| Deluxe Paint ANM | 320×200 · 30.00 | 8.3 | 30 | 10 |
+| Westwood VQA | 320×200 · 15.00 | 17.0 | 38 | 12 |
+| TrueMotion 1 | 144×160 · 15.00 | 58.7 | 41 | 13 |
+
+따로 잰 비 PCM 음성 10개는 초당 41만~299만 명령(구형 0.4~2.7%, New 0.1~0.9%)이었다. FATE 음성 13개는 겹치는 구간에서 FFmpeg와 표본 단위 시차가 없었다. 불완전한 4XM과 Xan 파일은 마지막 소리가 각각 약 0.08초, 0.07초 짧다. 끊긴 파일에서는 헤더가 원래 전체 길이를 가리킬 수도 있다. Deluxe Paint의 마지막 반복용 화면은 건너뛴다.
+
+Measured separately, the ten compressed sound tracks took 0.41–2.99 million instructions per second (Old 0.4–2.7%, New 0.1–0.9%). The reference comparison uses all complete packets. Xan, MAD, TGQ, TQI and Escape 130 matched in YUV. TrueMotion 1, TQI and Delphine have one fewer picture than FFmpeg at a torn end. For RGB and indexed colour the worst luma comparison was 32 dB (4XM). The player omits the final ANM loop delta. The thirteen audio comparisons had zero sample offset, with shorter tails in the 4XM and Xan excerpts. Timing, sustained decoding and seeking from SD still need both consoles.
 
 ### 무게
 

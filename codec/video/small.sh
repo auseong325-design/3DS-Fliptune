@@ -27,10 +27,10 @@ same "$sc/h264_ps.c" $to/h264_ps.c 1
 
 fi
 roomy() { sed -i "$(grep -n '^#include' "$1" | tail -1 | cut -d: -f1)a #include \"$d/room.h\"" "$1"; }
-for f in msmpeg4dec mpeg4videodec ituh263dec msmpeg4_vc1_data rv10 rv34 rv40 intrax8 ivi indeo2 bink svq1dec dvdec h261dec; do cp "$sc/$f.c" $to/; roomy $to/$f.c; done
-rooms=20
+for f in msmpeg4dec mpeg4videodec ituh263dec msmpeg4_vc1_data rv10 rv34 rv40 intrax8 ivi indeo2 bink svq1dec dvdec h261dec 4xm vp3; do cp "$sc/$f.c" $to/; roomy $to/$f.c; done
+rooms=25
 if [[ $FT_CODECS == all ]]; then
- rooms=24
+ rooms=29
  for f in h264dec vc1dec mobiclip; do cp "$sc/$f.c" $to/; roomy $to/$f.c; done
  roomy $to/h264_cavlc.c
 fi
@@ -41,6 +41,7 @@ sed '/^    if (!ret)$/{N; s/^    if (!ret)\n        av_assert0(frame->buf\[0\]);
 same "$sc/decode.c" $to/decode.c 3
 # a limit written as a formula, and nothing here reads formulas
 sed 's/^    \.defaults       = idcin_defaults,$//; /^static const FFCodecDefault idcin_defaults\[\]/,/^};$/d' "$sc/idcinvideo.c" >$to/idcinvideo.c
+sed 's/^    \.defaults       = vqa_defaults,$//; /^static const FFCodecDefault vqa_defaults\[\]/,/^};$/d' "$sc/vqavideo.c" >$to/vqavideo.c
 buf='s/^    static VLCElem vlc_buf\[\(.*\)\];$/    VLCElem (*const room)[\1] = ft_room(sizeof *room);/; s/VLC_INIT_STATE(vlc_buf)/VLC_INIT_STATE((*room))/'
 sed -i "$buf" $to/{msmpeg4dec,mpeg4videodec,msmpeg4_vc1_data,intrax8}.c
 if [[ $FT_CODECS == all ]]; then
@@ -70,16 +71,20 @@ lend indeo2 ir2_init_static ir2_vlc
 lend bink binkb_calc_quant binkb_intra_quant binkb_inter_quant
 lend svq1dec svq1_static_init svq1_motion_component svq1_intra_mean svq1_inter_mean
 lend dvdec dv_init_static dv_rl_vlc
+lend 4xm init_vlcs block_type_vlc
+# The VP4 decoder extends the shared VP3 and Theora VLCs by 2,108 entries.
+sed -i '/^static VLCElem .*_vlc\[[0-9]*\];/s/; .*$/;/' $to/vp3.c
+lend vp3 init_tables_once mode_code_vlc superblock_run_length_vlc fragment_run_length_vlc motion_vector_vlc
 lend h261dec h261_decode_init_static h261_mba_vlc h261_mtype_vlc h261_mv_vlc h261_cbp_vlc
 [[ $(cat $to/*.c | grep -c 'ft_room(') == $rooms ]]
 
-seen='YUV420P\|YUV422P\|YUV444P\|YUV440P\|GRAY8\|YUVJ420P\|YUVJ422P\|YUVJ444P\|YUVJ440P\|YUV410P\|YUV411P\|YUVA420P\|PAL8\|RGB555LE\|RGB565LE\|RGB24\|BGR24\|ARGB\|BGRA\|0RGB\|BGR0\|GBRP\|GBRAP\|YUVA422P\|YUVA444P'
+seen='YUV420P\|YUV422P\|YUV444P\|YUV440P\|GRAY8\|YUVJ420P\|YUVJ422P\|YUVJ444P\|YUVJ440P\|YUV410P\|YUV411P\|YUVA420P\|PAL8\|BGR555LE\|RGB555LE\|RGB565LE\|RGB24\|BGR24\|ARGB\|BGRA\|0RGB\|BGR0\|GBRP\|GBRAP\|YUVA422P\|YUVA444P'
 sed "/^static const AVPixFmtDescriptor av_pix_fmt_descriptors/,/^};/{
  /^    \[AV_PIX_FMT_/{s/^/@/; s/^@\(    \[AV_PIX_FMT_\($seen\)\] = \)/\1/}
- /^@/,/^    },\$/d
+ /^@/,/^    [ ]\?},\$/d
  }
  s/av_pix_fmt_descriptors\[AV_PIX_FMT_NB\]/av_pix_fmt_descriptors[]/; s/AV_PIX_FMT_NB/(int)FF_ARRAY_ELEMS(av_pix_fmt_descriptors)/" "$src/libavutil/pixdesc.c" >ft/libavutil/pixdesc.c
-[[ $(grep -c '^    \[AV_PIX_FMT' ft/libavutil/pixdesc.c) == 25 ]]
+[[ $(grep -c '^    \[AV_PIX_FMT' ft/libavutil/pixdesc.c) == 26 ]]
 
 C=(-O2 -fomit-frame-pointer -fno-math-errno -fno-signed-zeros -DHAVE_AV_CONFIG_H -w -I. -I"$src" -I"$sc")
 if [[ $mode == arm ]]; then C+=(-I"$src/compat/stdbit" -mfp16-format=ieee); else C+=(-fPIC -DPIC); fi

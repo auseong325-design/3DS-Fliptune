@@ -45,6 +45,13 @@ pub static LOOK: Look = Look {
     shots: AtomicU32::new(0),
     heard: AtomicU32::new(0),
 };
+/// Checked builds only. HOME and sleep after the suspend hook, and full photographs begun.
+#[cfg(debug_assertions)]
+#[export_name = "ft_away"]
+pub static AWAY: AtomicU32 = AtomicU32::new(0);
+#[cfg(debug_assertions)]
+#[export_name = "ft_exposures"]
+pub static EXPOSURES: AtomicU32 = AtomicU32::new(0);
 /// `tools/emu` writes here what a page might want: 1 to 4 an `Eye`, 5 and 6 a `Shoot`, 7 and 8 the microphone off and on; and what
 /// may go wrong: 9 the picture chip does not come back from one frame, 10 from none until 19, 11, 12, 16 and 17 a step of the
 /// decoder, the reader, the sound or the worker never ends, 13 the screens tell no more when they begin a picture, 18 the card

@@ -85,7 +85,7 @@ pub struct Stamps {
     from: usize,
     names: Names,
     names_known: bool,
-    list: Option<Asked<Names>>,
+    list: Option<Asked<Res<Names>>>,
     reads: Option<Asked<Res<Vec<Option<Stamp>>>>>,
     shown: Vec<Option<Arc<Stamp>>>,
     press: Press<On>,
@@ -113,14 +113,14 @@ impl Default for Stamps {
         }
     }
 }
-fn names(card: &dyn Files) -> Names {
+fn names(card: &dyn Files) -> Res<Names> {
     let mut all = Vec::new();
     for place in [Place::Ctr, Place::Dsi] {
-        let mut some = stamps::list(card, place).unwrap_or_default();
+        let mut some = stamps::list(card, place)?;
         some.sort_unstable_by(|a, b| b.cmp(a));
         all.extend(some.into_iter().map(|n| (place, n)));
     }
-    all
+    Ok(all)
 }
 /// The newest of one's own, for a page that has a sheet of its own
 pub(crate) fn own(out: &mut Vec<Intent>, most: usize) -> Asked<Res<Vec<Stamp>>> {
@@ -128,7 +128,7 @@ pub(crate) fn own(out: &mut Vec<Intent>, most: usize) -> Asked<Res<Vec<Stamp>>> 
     let mut got = Vec::new();
     work::steps(out, move |card| {
         let Some(some) = &mut left else {
-            let mut all = names(card);
+            let mut all = names(card)?;
             all.truncate(most);
             all.reverse();
             left = Some(all);
@@ -199,6 +199,7 @@ impl Stamps {
         let mut draw = kit::toward(&mut self.t, self.open as u8 as f32, dt, 0.16);
         if let Some(n) = self.list.as_ref().and_then(|l| l.take()) {
             self.list = None;
+            let Ok(n) = n else { return (None, true) };
             draw = true;
             let other = n != self.names || !self.names_known;
             (self.names, self.names_known) = (n, true);

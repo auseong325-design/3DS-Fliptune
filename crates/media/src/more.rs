@@ -235,6 +235,9 @@ fn wave(s: File) -> Res<Track> {
                 let mant = r.u64be()?;
                 a.rate = mant.checked_shr(16446u32.saturating_sub(exp)).unwrap_or(0) as u32;
                 let id = r.array::<4>()?;
+                if matches!(&id, b"SDX2" | b"CBD2") {
+                    a.total = Some(count as u64);
+                }
                 if &id != b"ima4" {
                     a.even = Some(crate::quick::apple(&id, a.ch).ok_or(Error::Unsupported("AIFC encoding"))?);
                 } else {

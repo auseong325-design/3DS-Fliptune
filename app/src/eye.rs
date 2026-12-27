@@ -235,6 +235,8 @@ fn look(link: &Link) {
             1 => link.hand_out(asked >> 2, grey()),
             2 => {
                 CHANGES.store(true, Release);
+                #[cfg(debug_assertions)]
+                count(&crate::look::EXPOSURES);
                 link.hand_out(asked >> 2, photograph(open, at))
             }
             _ => {}
@@ -465,7 +467,7 @@ pub mod tests {
         looks: u32,
         /// Answers of the next looks and openings
         trouble: Vec<i32>,
-        refuses: i32,
+        refuses: bool,
         shots: i32,
         /// More than one thing open at a time, or something left
         wrong: bool,
@@ -525,8 +527,7 @@ pub mod tests {
     extern "C" fn eye_open(which: i32, _: *const Window) -> i32 {
         fake(|f| {
             f.wrong |= !f.power || !changes();
-            if f.refuses > 0 {
-                f.refuses -= 1;
+            if f.refuses {
                 return -77;
             }
             f.open = which;
@@ -700,8 +701,10 @@ pub mod tests {
         fake(|f| f.trouble = vec![-4; 3]);
         e.want(Eye::Both);
         until("over it", || matches!(e.seeing(), Seeing::Yes(n) if n > 2));
-        fake(|f| (f.trouble, f.refuses) = (vec![-3; 4], 1));
+        // Hold the refusal until the client has observed it, even if a retry runs first.
+        fake(|f| (f.trouble, f.refuses) = (vec![-3; 4], true));
         until("refused", || e.seeing() == Seeing::Failed(-77));
+        fake(|f| f.refuses = false);
         until("again", || matches!(e.seeing(), Seeing::Yes(_)));
 
         let shot = |e: &mut Eyes, s| {

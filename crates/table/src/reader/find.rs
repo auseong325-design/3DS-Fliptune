@@ -141,6 +141,7 @@ pub struct Found {
     /// Another number whenever there is something new
     pub news: u32,
     pub done: bool,
+    pub failed: bool,
 }
 pub type Shelf = Arc<Try<Found>>;
 
@@ -152,6 +153,7 @@ struct Walk {
     /// Folders still to be looked at, the next one at the end
     folders: Vec<String>,
     seen: usize,
+    failed: bool,
     now: Option<(String, Option<Box<dyn Directory>>)>,
     /// What the present folder holds
     inside: (Vec<String>, Vec<Book>),
@@ -169,6 +171,7 @@ pub fn walk(tongue: usize, out: &mut Vec<Intent>) -> (Shelf, Work) {
         out: shelf.clone(),
         folders: SENT.into_iter().chain(["/"]).map(String::from).collect(),
         seen: 0,
+        failed: false,
         now: None,
         inside: Default::default(),
         all: Vec::new(),
@@ -218,6 +221,7 @@ impl Walk {
                 f.books = books.to_vec();
                 f.news += 1;
                 f.done = done;
+                f.failed = self.failed;
                 return;
             }
             core::hint::spin_loop();
@@ -299,9 +303,12 @@ impl Job for Walk {
             return Go::On;
         }
         if self.now.is_some() {
-            // a folder that cannot be read has nothing for us
             let had = self.all.len();
-            if self.some(card).unwrap_or(true) {
+            let read = self.some(card);
+            if let Err(e) = read {
+                self.failed |= e != ft_base::Error::Missing;
+            }
+            if read != Ok(false) {
                 self.close();
                 // the list of last time is better than half of a new one
                 if self.all.len() > had && self.before.as_ref().is_some_and(|b| b.is_empty()) {
@@ -316,8 +323,10 @@ impl Job for Walk {
             self.now = Some((dir, open));
             return Go::On;
         }
-        self.tell(&self.all, true);
-        if self.before.as_ref() == Some(&self.all) {
+        // A partial scan cannot replace a good list on the card.
+        let previous = self.before.as_ref().filter(|b| self.failed && !b.is_empty());
+        self.tell(previous.unwrap_or(&self.all), true);
+        if self.failed || self.before.as_ref() == Some(&self.all) {
             return Go::Over;
         }
         self.list = Some((written(&self.all), 0));
@@ -362,6 +371,21 @@ mod tests {
         assert!(card.size(FILE).is_err());
         assert_eq!(job.step(&bench()), Go::Over);
         assert!(card.size(FILE).is_ok());
+    }
+    #[test]
+    fn one_unread_folder_cannot_empty_the_shelf() {
+        let card = Mem::new();
+        card.put("/Books/a.txt", "a");
+        assert_eq!(run(&card), ["/Books/a.txt"]);
+        let before = card.read(FILE, LARGEST).unwrap();
+        let refused = ft_base::Moody { card: &card, fails: |_: &str, p: &str| p == "/Books" };
+        let (shelf, job) = walk(0, &mut Vec::new());
+        let b = Bench::new(&refused, (true, true), Date::default(), 0, false);
+        assert!((0..100).any(|_| job.step(&b) == Go::Over));
+        let f = shelf.get().unwrap();
+        assert!(f.done && f.failed);
+        assert_eq!(f.books[0].path, "/Books/a.txt");
+        assert_eq!(card.read(FILE, LARGEST).unwrap(), before);
     }
     #[test]
     fn what_is_a_book() {

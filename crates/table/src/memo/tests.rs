@@ -579,6 +579,74 @@ fn a_slow_attachment_is_marked_and_b_still_leaves() {
 }
 
 #[test]
+fn opening_the_pad_again_returns_to_the_note() {
+    let card = Mem::new();
+    let mut h = blank();
+    write(&mut h, &card, "milk");
+    close(&mut h, &card);
+    let mut missing = Hands::new(h.page.next_opening().unwrap());
+    let mut again = Hands::new(h.page.next_opening().unwrap());
+    again.wait(&card, 700);
+    assert_eq!(text(&again), "milk");
+    assert!(!again.page.down);
+    assert!(!again.page.unsaved());
+    choose(&mut again, &card, Act::Throw);
+    again.wait(&card, 400);
+    missing.wait(&card, 700);
+    assert_eq!(text(&missing), "");
+    assert!(matches!(missing.page.state, State::Here));
+}
+
+#[test]
+fn the_same_save_slot_survives_a_slow_card_and_a_plus_tap() {
+    let card = Mem::new();
+    let mut h = blank();
+    h.may.1 = false;
+    write(&mut h, &card, "one");
+    h.press(&card, Keys::B);
+    h.wait(&card, 2000);
+    assert!(h.page.back() && h.page.unsaved());
+    h.page = h.page.next_opening().unwrap();
+    h.wait(&card, 500);
+    assert_eq!(text(&h), "one");
+    write(&mut h, &card, " more");
+    h.may.1 = true;
+    h.wait(&card, 4000);
+    for down in [false, true] {
+        if down {
+            h.press(&card, Keys::X);
+        }
+        let plus = h.page.places(down).into_iter().find(|a| a.0 == Key::New).unwrap().1;
+        h.tap(&card, plus.middle());
+        h.wait(&card, 500);
+        assert_eq!(text(&h), "");
+        assert!(!h.page.down);
+        write(&mut h, &card, "another");
+    }
+    close(&mut h, &card);
+    let all = notes(&card);
+    assert_eq!(all.len(), 3);
+    assert!(all.iter().any(|n| card.read(&n.path(), 100).unwrap() == b"one more"));
+}
+
+/// The plus stands between short words, and long ones have its room and keep their ends.
+#[test]
+fn long_words_take_the_room_of_the_plus() {
+    let t = crate::hands::letters(&[Font::Body, Font::Small]);
+    let whole = |s: &str, r: &Rect| t.width(Font::Small, s) as f32 + 18.0 <= r.w && r.x >= 1.0 && r.x + r.w <= 319.0;
+    for (words, plus) in [(["Copy", "Paste", "Keyboard", "More"], true), (["Копировать", "Вставить", "Клавиши", "Ещё"], false)] {
+        let [a, b, c, d] = words;
+        let keys = [(Key::Copy, a), (Key::Paste, b), (Key::Keys, c), (Key::New, ""), (Key::More, d)];
+        let all = draw::row(&t, &keys);
+        assert_eq!(all.len(), keys.len());
+        assert_eq!(all[3].w > 0.0, plus);
+        for ((_, s), r) in keys.iter().zip(&all).filter(|a| a.0 .0 != Key::New) {
+            assert!(whole(s, r), "{s} {r:?}");
+        }
+    }
+}
+
+#[test]
 fn a_filename_cannot_replace_unread_song_and_pin_details() {
     let card = Mem::new();
     let mut h = blank();

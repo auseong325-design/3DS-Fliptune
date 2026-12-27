@@ -19,7 +19,7 @@ LOADS = set("""
 libfliptune_app.a libftlink.a libftvideo.a libdec.a libavcodec.a libavutil.a libopus.a librender.a
 libz.a libopendsp.a libcitro3d.a libctru.a libm.a libgcc.a libg.a libc.a libsysbase.a crtend.o crtn.o
 """.split())
-FONTS = "body bold more-body more-pen more-small more-title pen small title".split()
+FONTS = "batang body bold more-body more-pen more-small more-title pen small title".split()
 SILENT = set("chart crates mix photos thumbs sticky note diary".split())
 # art/pc makes a file for each console besides its own
 POCKETS = "ctr spr n3ds ftr red jan".split()
@@ -36,9 +36,9 @@ SOURCES = ("art/savers/stars.py art/savers/hyg.csv crates/view/src/scene/saver/s
            "codec/small.sh codec/small.c codec/quiet.h codec/video/small.sh codec/video/room.h "
            "app/csrc/ndsp-waits.patch app/csrc/csnd-handles.patch tools/cia/get.sh tools/cia/makerom.patch "
            "crates/toys/c/pocket/LICENSE LICENSE app/icon-24.png app/icon-48.png app/banner.png app/banner.wav")
-TEXTS = """HYG-CC-BY-SA CC0 HivelyTracker Codec-notices FFmpeg-LGPL-2.1 Fliptune-MIT FusionPixel-OFL GCC-exception Galmuri-OFL MPL-2.0
+TEXTS = """Reading-OFL HYG-CC-BY-SA CC0 HivelyTracker Codec-notices FFmpeg-LGPL-2.1 Fliptune-MIT FusionPixel-OFL GCC-exception Galmuri-OFL MPL-2.0
 WTFPL WorldFonts-OFL Wuffs bannertool citro3d compiler-builtins libctru libm libogg libxmp makerom newlib opusfile
-MbedTLS Mechvibes MilkyTracker OpenJPEG J40 jxl-oxide dav1d NanumPen-OFL OpenDSP OpenMPT Opus Rust Tremor Unicode Unifont-OFL
+MbedTLS Mechvibes MilkyTracker Hayro OpenJPEG J40 jxl-oxide dav1d NanumPen-OFL OpenDSP OpenMPT Opus Rust Tremor Unicode Unifont-OFL
 picasso qrcodegen ymfm zlib""".split()
 
 

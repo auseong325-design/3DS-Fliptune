@@ -46,6 +46,9 @@ pub fn name(p: &mut Pen, f: Font, r: Rect, a: Align, c: Rgba, s: &str) {
     if p.letters.word && p.letters.width(f, s) as f32 <= r.w + Type::RIM {
         return label(p, f, r, a, c, s);
     }
+    if p.letters.word && p.letters.spare {
+        return;
+    }
     let r = p.letters.centre(f, r);
     p.text(f, r, a, c, s);
 }
@@ -815,6 +818,21 @@ pub(crate) fn reversed(p: &mut Pen, at: Rect, text: &str, key: &Nine, rim: Rim, 
     label(p, f, r, Align::Middle, ink, text);
 }
 
+/// Fixed baselines for both keys, including when the value changes. The tallest
+/// pair of Body and Small would need more than the 28 points available.
+pub(crate) fn stacked(script: Script, middle: f32, mut first: Rect, mut second: Rect) -> (Rect, Rect) {
+    // Offsets of two 12-point lines, allowing for marks above Thai and below Arabic.
+    let (a, b) = match script {
+        Script::Arabic => (-15., -2.),
+        Script::Thai => (-13., 1.),
+        Script::Georgian => (-14., -1.),
+        _ => (-14., 0.),
+    };
+    (first.y, second.y) = (middle + a, middle + b);
+    (first.h, second.h) = (12., 12.);
+    (first, second)
+}
+
 /// The two buttons that have a value, repeat and shuffle, stand side by side: how wide the longest of all their names with a
 /// value is, without the gap. So both have the same shape, whatever their values are, and none changes it when it is touched.
 pub fn longest_pair(p: &Pen, f: Font) -> f32 {
@@ -875,7 +893,9 @@ fn pair_of(t: &Type, w: &Words, r: Rect, name: &str, value: &str) -> ([Font; 2],
         };
         // on a low button the two lines stand a little apart: accents above and dots below would touch
         let apart = ((26.0 - r.h) / 2.0).clamp(0.0, 1.0);
-        return ([f; 2], line(name, r.y - apart), line(value, r.y + r.h / 2.0 + apart));
+        let (a, b) = (line(name, r.y - apart), line(value, r.y + r.h / 2.0 + apart));
+        let (a, b) = if w.tongue.is_tall() { stacked(w.tongue.script, r.middle().1, a, b) } else { (a, b) };
+        return ([f; 2], a, b);
     }
     let (n, v) = (t.width(f, name) as f32, t.width(f, value) as f32);
     let x = r.x + libm::floorf((r.w - n - v - gap).max(0.0) / 2.0);
@@ -1277,6 +1297,33 @@ mod tests {
     const SHAPE: RowShape =
         RowShape { sign: 13.0, name: [27.0, 32.0], end: 8.0, gap: 8.0, star: 11.0, note_right: false };
 
+    #[test]
+    fn two_lines_keep_their_marks_inside_the_key() {
+        let t = letters();
+        for (script, names, values) in [
+            (Script::Arabic, ["تكرار", "عشوائي"], ["معطل", "مفعّل", "الكل", "واحدة"]),
+            (Script::Arabic, ["تکرار", "تصادفی"], ["خاموش", "روشن", "همه", "یکی"]),
+            (Script::Thai, ["เล่นซ้ำ", "สุ่มเล่น"], ["ปิด", "เปิด", "ทั้งหมด", "หนึ่ง"]),
+            (Script::Hebrew, ["חזרה", "ערבוב"], ["כבוי", "פעיל", "הכול", "אחד"]),
+            (Script::Latin, ["Lặp lại", "Trộn bài"], ["Tắt", "Bật", "Tất cả", "Một"]),
+            (Script::Georgian, ["გამეორ.", "არევა"], ["არა", "კი", "ყველა", "ერთი"]),
+        ] {
+            let bounds = |f, r: Rect, words: &[&str]| {
+                let y = libm::roundf(t.centre(f, r).y) as i32;
+                words
+                    .iter()
+                    .map(|s| t.high(f, s))
+                    .map(|(a, b)| (y + a, y + b))
+                    .reduce(|a, b| (a.0.min(b.0), a.1.max(b.1)))
+                    .unwrap()
+            };
+            let r = Rect::new(0., 1., 60., 12.);
+            let (a, b) = if script == Script::Hebrew { (r, r.moved(0., 14.)) } else { stacked(script, 14., r, r) };
+            let (top, end) = bounds(Font::Small, a, &names);
+            let (start, foot) = bounds(Font::Small, b, &values);
+            assert!(top >= 1 && end <= start && foot <= 27, "{} {top}..{end} {start}..{foot}", names[0]);
+        }
+    }
     #[test]
     fn both_buttons_with_a_value_have_one_shape() {
         let t = letters();

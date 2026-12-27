@@ -72,6 +72,10 @@ pub trait Toy: Send {
         u32::MAX
     }
     fn top(&mut self, m: &Moment, l: &mut List, t: &mut Type);
+    /// While a sheet is in flight the two views can be painted on alternate steps.
+    fn turning_page(&self) -> bool {
+        false
+    }
     fn bottom(&mut self, m: &Moment, l: &mut List, t: &mut Type);
     /// The hand wants to put it back into the drawer (B, or the arrow in the bar).
     fn back(&self) -> bool;
@@ -112,6 +116,10 @@ pub trait Toy: Send {
     }
     /// The answer, or what a page that was opened just now begins with
     fn given(&mut self, _g: Given) {}
+    /// Passed back to this page on its next ordinary opening in this session.
+    fn bookmark(&mut self) -> Option<Box<dyn Toy>> {
+        None
+    }
     /// What the page that opened this one gets, asked for once after `leave`
     fn answer(&mut self) -> Given {
         Given::Nothing

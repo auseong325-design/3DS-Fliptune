@@ -4,16 +4,19 @@ wait 11s
 touch 96 14
 wait 2s
 press A
-wait 5s
-expect playing
+expect playing within 5s
 hang card
 touch 32 14
 wait 21s
 shot told
 away home
-wait 5s
+expect away 1 within 5s
+expect away 0 within 5s
+expect heartbeat changes within 5s
 shot after-home
 away asleep
-wait 5s
+expect away 2 within 5s
+expect away 0 within 5s
+expect heartbeat changes within 5s
 shot after-sleep
 close

@@ -230,11 +230,7 @@ fn scripts() {
 /// Every stamp in every language keeps inside of its rim, and has letters.
 #[test]
 fn stamps() {
-    let mut t = Type::new();
-    for (f, name) in [(Font::Body, "body"), (Font::Title, "title")] {
-        let file = format!("{}/../../assets/fonts/{name}.ftf", env!("CARGO_MANIFEST_DIR"));
-        t.add(f, std::fs::read(file).unwrap()).unwrap();
-    }
+    let t = crate::hands::letters(&[Font::Body, Font::Title]);
     for (kind, s) in
         ["참 잘했어요", "Weitermachen!", "Très bien fait", "よくできました", "Очень хорошо"].into_iter().enumerate()
     {

@@ -65,7 +65,8 @@ POKES |= {("battery", str(n)): (2, n + 1) for n in range(6)} | {("charging", str
 POKES |= {("volume", str(n)): (3, n + 1) for n in range(64)} | {("slider", str(n)): (4, n + 1) for n in range(101)}
 # Simulator in app/csrc/sys.c, opt-in and absent from the normal build.
 POKES |= {("lcd", cmd): (0, i) for cmd, i in (("model", 1), ("miss", 2), ("stuck", 4))}
-LCD_FIELDS = {"lcd": "ft_lcd+4:u32", "lost_wakes": "ft_lcd+8:u32", "full_wakes": "ft_lcd+12:u32"}
+STATE_FIELDS = {"away": "ft_away:u32", "exposures": "ft_exposures:u32",
+                "lcd": "ft_lcd+4:u32", "lost_wakes": "ft_lcd+8:u32", "full_wakes": "ft_lcd+12:u32"}
 # `ft_wish` in app/src/look.rs: what a page might want
 WISHES = {("camera", w): i + 1 for i, w in enumerate(("off", "outer", "both", "inner"))}
 WISHES |= {("photograph", "grey"): 5, ("photograph", "picture"): 6, ("microphone", "off"): 7, ("microphone", "on"): 8}
@@ -119,6 +120,44 @@ def expect(values, args):
         raise AssertionError(f"expected {' '.join(args)}, got {values[args[0]]}")
 
 
+def state(rpc, syms, key):
+    if key in STATE_FIELDS:
+        field = STATE_FIELDS[key]
+        return {key: fields(rpc, syms, [field])[field.split(":")[0]]}
+    return look(rpc, syms)
+
+
+def until(rpc, syms, clock, limit, words):
+    key, *args = words
+    frames = duration(limit)
+    deadline = clock.ticks() + round(frames * HZ / FPS)
+    if args == ["changes"]:
+        before = state(rpc, syms, key)[key]
+    for frame in range(frames + 1):
+        values = state(rpc, syms, key)
+        try:
+            if args == ["changes"]:
+                if values[key] == before:
+                    raise AssertionError(f"{key} stayed at {before}")
+            elif key == "position_ms" and len(args) == 1 and (args[0] == "start" or args[0].startswith(("+", "-"))):
+                if args[0] == "start":
+                    if values[key] >= 3000:
+                        raise AssertionError(f"still at {values[key]} ms")
+                else:
+                    if not hasattr(clock, "mark_ms"):
+                        raise ValueError("a relative position needs a mark")
+                    target = clock.mark_ms + int(args[0])
+                    if values[key] < target:
+                        raise AssertionError(f"expected {target} ms, got {values[key]}")
+            else:
+                expect(values, words)
+            return
+        except AssertionError as e:
+            if frame == frames or clock.ticks() >= deadline:
+                raise TimeoutError(f"after {limit}: {e}") from e
+        clock.wait(1)
+
+
 def ground(words):
     xyz = [float(w) for w in words]
     if len(xyz) != 3 or not all(abs(v) <= 1 for v in xyz) or not any(xyz):
@@ -133,11 +172,13 @@ def perform(args, rpc, syms, clock, line):
         clock.wait(duration(words[0]))
     elif op == "shot" and len(words) == 1:
         shot(rpc, args.depth, args.out, words[0])
-    elif op == "expect" and words and words[0] in LCD_FIELDS:
-        field = LCD_FIELDS[words[0]]
-        expect({words[0]: fields(rpc, syms, [field])[field.split(":")[0]]}, words)
-    elif op == "expect":
-        expect(look(rpc, syms), words)
+    elif op == "expect" and len(words) >= 3 and words[-2] == "within":
+        until(rpc, syms, clock, words[-1], words[:-2])
+    elif op == "expect" and words:
+        expect(state(rpc, syms, words[0]), words)
+    elif op == "mark" and not words:
+        clock.mark_ms = look(rpc, syms)["position_ms"]
+        return {"mark_ms": clock.mark_ms}
     elif op == "look":
         values = fields(rpc, syms, words) if words else look(rpc, syms)
         if not values:
@@ -154,6 +195,8 @@ def perform(args, rpc, syms, clock, line):
             clock.wait(1)
             if (op, *words) not in WISHES or not fields(rpc, syms, ["ft_wish:u32"])["ft_wish"]:
                 break
+        else:
+            raise TimeoutError(f"the app did not take {line}")
     elif line.startswith("stroke "):
         places = list(way(line.split()[1:]))
         try:

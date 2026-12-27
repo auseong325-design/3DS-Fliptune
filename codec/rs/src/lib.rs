@@ -7,6 +7,7 @@ use ft_base::{Error, Res};
 use ft_engine::{Decoder, Decoders};
 use ft_media::{pcm, Codec, Stream};
 
+mod delta;
 mod disc;
 mod dsd;
 pub mod render;
@@ -17,6 +18,9 @@ impl Decoders for Libs {
     fn make(&mut self, s: &Stream) -> Res<Box<dyn Decoder>> {
         if !s.codec.available() {
             return Err(Error::Unsupported("sound"));
+        }
+        if matches!(s.codec, Codec::Sdx2 | Codec::Cbd2 | Codec::Snd1) {
+            return delta::open(s);
         }
         if s.codec == Codec::Render {
             return render::decoder(s);
@@ -141,6 +145,7 @@ mod native {
             // its packets, and lists of a length that hangs on them
             Codec::Bonk => 448 * K + 24 * samples + 128 * (s.packet_frames as usize).max(2048),
             Codec::Acm => 512 * K + 10 * samples,
+            Codec::Imc | Codec::Iac => 128 * K + packet,
             Codec::Osq | Codec::WavArc | Codec::Shorten => 256 * K + 24 * samples,
             Codec::Adpcm | Codec::Qoa | Codec::Mace3 | Codec::Mace6 => 32 * K + packet + samples * 2,
             c if c as u8 >= Codec::Qcelp as u8 && c != Codec::TwinVq => 64 * K + packet + samples * 4,
@@ -352,6 +357,8 @@ mod tests {
             (Codec::Nellymoser, 65),
             (Codec::Dfpwm, 74),
             (Codec::Adpcm, 78),
+            (Codec::Imc, 82),
+            (Codec::Iac, 83),
         ] {
             assert_eq!(codec as u8, id);
         }

@@ -93,7 +93,7 @@ Closing the lid without headphones or pulling the plug out pauses the music. Wit
 Tap **Library** again or press X to choose **Albums, Songs, Artists, Genres, Folders, Playlists, Favorites** or **Recent**. The Circle Pad flips through albums quickly.
 
 - Start a song and its list becomes the **Queue**. To put a song just after the current one, tap **Next** on its row or press SELECT. Tap **Added** to undo.
-- In **Queue**, drag the handle on the right to move a song. Swipe left to remove any song except the one playing. **Save** makes a playlist of up to 5,000 songs.
+- In **Queue**, drag the handle on the right to move a song. Swipe left to remove any song except the one playing. You can also tap **Remove** above the selected song. In Queue or an open playlist, hold SELECT and press up or down to move a song, or left to remove it (right in right-to-left languages). In Queue, moves land after the playing song. Tap SELECT alone for **Next**. **Save** makes a playlist of up to 5,000 songs.
 - Start a fresh list with **Playlists → New playlist**. Open a list, choose **Edit → Add**, pick songs and press **Done**. New lists go into `/3ds/Fliptune/lists` as `.m3u8`. Existing playlists such as `.m3u`, `.pls` and `.wpl` appear alongside them.
 - In **Folders**, swipe a song left and confirm **Throw away?** to move the actual song and its matching `.lrc` to the bin. Use **Drawer → Bin → Restore** to get them back.
 
@@ -111,6 +111,8 @@ Results appear on the upper screen. Move with up and down. Press A to open or pl
 
 Put a matching `.lrc` beside the song and tap **Lyrics** on Play. The app also reads lyrics inside the song. If only some lines have times, only those lines appear. Tap a timed line to jump to it. Four seconds after you scroll by hand, the words follow the song again.
 
+For CD+G, put `song.cdg` next to `song.mp3` or put both in the same folder inside a ZIP. Open **Lyrics**. The picture follows the sound on the upper screen, including after a jump. If you also have `song.lrc`, its lines remain on the touch screen. Keep the names together when renaming or moving the files. The picture file can run for up to ten minutes.
+
 - In **Menu → Equalizer**, press X to choose **Bass, Treble, Vocal, Late night, Headphones** or **Speakers**. Drag the ten bars for **Custom**. A switches the equalizer on or off.
 - Set **Settings → Sound → Volume leveling** to **Song** or **Album** to even out loud and quiet music. The app uses ReplayGain values when present. Otherwise it measures songs as you listen all the way through. For an album it needs every song.
 - **Settings → Sound → Sound mode** offers **Radio, Tape, 8-bit** and **Karaoke**. Karaoke turns down sounds shared by the two channels. Some recordings keep much of the voice.
@@ -126,7 +128,7 @@ Choose from 26 themes in **Settings → Screen → Theme**. Some change how you 
 - In **Wheel Classic**, turn the wheel on the lower screen with the stylus. Press the middle to open.
 - In **Diner 45**, press a letter and a number from A1 to K9, then A to play.
 
-Under **Menu → Upper screen**, choose **Scene, Cover** or **Spectrum**. Raise the 3D slider for depth.
+Under **Menu → Upper screen**, choose **Scene, Cover** or **Spectrum** by tapping a line or pressing A. For a song with lyrics, choose **Lyrics** from the same list. B brings back your picture. Raise the 3D slider for depth.
 
 Both screens go dark after a minute of inactivity. **Settings → Screen → Screen off** offers **30s, 1m, 3m** and **Never**. **Screen saver** has seven choices and starts off. Tap to dismiss a saver or press X to turn it off in settings too.
 
@@ -142,7 +144,7 @@ The upper screen shows something you made earlier. If you stuck a note to the dr
 
 ![Notepad, picture diary, flipbook, photo booth, sticky notes and lyrics sheet](images/en/pages.png)
 
-- **Notepad** has buttons above the keyboard to insert a tick box, the date or the current song. X brings the page down so you can place the cursor or select text with the stylus. Y has undo, find, paper, attaching a photo and **Show QR**. You can also set **Keyboard** to **Phone**. To edit a text file up to 64 KB, open it on the bookshelf and choose Y → **Edit**.
+- **Notepad** opens the sheet you left during this session. Tap **+** for a new sheet. In languages with long words, use **New sheet** under **More**. It has buttons above the keyboard to insert a tick box, the date or the current song. X brings the page down so you can place the cursor or select text with the stylus. Y has undo, find, paper, attaching a photo and **Show QR**. You can also set **Keyboard** to **Phone**. To edit a text file up to 64 KB, open it on the bookshelf and choose Y → **Edit**.
 - In the **Crayon tin**, press X for colors, up and down for line width, left to undo and right to redo. Draw on two layers for depth on the upper screen. Press Y to change paper or layers or replay your drawing. Save the replay as a GIF or use the picture as an album cover. The song files stay as they were.
 - The **Picture diary** has one page a day. X moves between the picture on the left and the writing on the right. On the picture side, left and right change days. Tap a line for the keyboard or write directly with the pencil. Y adds weather, stamps and photos. The diary notes the song you heard as you wrote. The calendar marks the days you filled in.
 - In **Flipbook**, run the pen along the page edges to flip back and forth. A plays, left and right turn a page and X shows the neighboring pages through the paper. Press Y to add or copy pages or set the speed. When taking a frame at a time with the camera, X switches cameras. Use two colors a page and up to 300 pages. The book saves as an animated GIF. Pick an animated DSi note (`.ppm`) in **Photos** to watch it here.
@@ -177,7 +179,7 @@ All 16 toys work while music plays. A leaflet appears the first time you take on
 - **Key switches**. Try the four switches. Tap a name to swap one out. Drag the ring or the key to swing it.
 - **Pinwheel**. Blow into the microphone. The mark at the lower left adjusts sensitivity.
 - **Water ring toss**. Press the pumps to float the rings onto the pegs. Tilt the console or turn it upside down.
-- **Rainbow spring**. Swing one end over. Tap the box or press X to move to the stairs. Press A once for eight steps down. Y stops the spring when it lands. Press X again to move into two hands.
+- **Rainbow spring**. Swing one end over. Tap the box or press X to move to the stairs. Swing the spring one step to the right and let go while moving, or press A for eight steps down. Y stops the spring when it lands. Press X again to move into two hands.
 - **Tilt card**. Lean it to see the other picture. Hold one side down to see the next song's cover and press A while holding to play.
 - **Kaleidoscope**. Turn the ring or tilt the console to tumble the glass into another pattern.
 
@@ -190,6 +192,10 @@ All 16 toys work while music plays. A leaflet appears the first time you take on
 **Books** use both screens as one tall page. Left, right or A turn pages. Up and down change chapters. X changes the type size in text-only books. In illustrated books it enlarges the picture and B takes you back. Tap the lower right corner to fold it down. Each book remembers your place.
 
 Press Y for **Contents, Paper, Hold sideways** and **Auto page turn**. Books with text also have **Find** and **Text size**. In **Hold sideways**, choose which side the upper screen will be on, then turn the console to read two pages side by side.
+
+Scanned PDFs open like comics, including pages wrapped in forms or assembled from inline image strips. Press X to enlarge a page, A to move across it and B to return. Turn to a page with visible text to read it as a book. Encrypted PDFs and scores drawn as vector paths are unsupported.
+
+Choose **800** under **Settings → Screen → Upper screen** for sharper photos, comics and book text. These pages lose their 3D effect in that mode. The original 2DS does not have this setting.
 
 The shelf holds up to 4,000 books. Put `.zip` or `.tar` comics and text files with unusual endings in folders such as `Books` or `Comics`. Comics packed with RAR or 7z (including `.cbr` and `.cb7`) can appear on the shelf but need conversion. On a PC, zip the pictures and use the ending `.cbz`.
 
@@ -225,6 +231,8 @@ Open stereo films from the console's camera as they are. For other 3D films put 
 4. Press **Start listener** on the PC. Take the router out of **Drawer** on the 3DS and press A. Next time you only need this step.
 
 Music, photos, books and films arrive under `/3ds/Fliptune` and appear in the library and drawer. Once transfers finish, press X for **PC remote** and X or B to go back. If the PC has sent a position and the song is also on the card, press Y on the connection screen to **Resume** it on the 3DS. Putting the router away or closing the lid disconnects.
+
+If **Check SD** shows **Paired PC** and **Not found**, repeat step 2.
 
 If the PC doesn't appear, check whether its firewall lets Fliptune use UDP and TCP port 47731. Press Y during **Finding a PC** to enter its address. Move with left and right, change numbers with up and down and press A.
 
@@ -262,7 +270,7 @@ When reporting a problem, include your console model, app version, what you did 
 
 ## Files it opens
 
-The public build opens files with 285 audio and 38 film extensions. For patent reasons, this build leaves out some decoders. HE-AAC files play but sound dull, because the treble is left out. H.264 films play only if the video chip of a New model accepts them. If it refuses one, convert it with the MPEG-4 settings above. If only the sound is unsupported, the picture still plays. See [build differences](FORMATS.md#public-and-full-builds).
+The public build opens files with 286 audio and 54 film extensions. For patent reasons, this build leaves out some decoders. HE-AAC files play but sound dull, because the treble is left out. H.264 films play only if the video chip of a New model accepts them. If it refuses one, convert it with the MPEG-4 settings above. If only the sound is unsupported, the picture still plays. See [build differences](FORMATS.md#public-and-full-builds).
 
 Files with the same extension can use different formats inside. See [FORMATS.md](FORMATS.md#english) for details. Some rare formats have only been tried with made-up samples.
 
@@ -272,7 +280,7 @@ Files with the same extension can use different formats inside. See [FORMATS.md]
 - Put `album.cue` beside `album.flac` to see individual tracks. Keep `.bin`, `.img` or `.raw` CD data beside the sheet that describes it. Keep `_lib` files with 2SF, NCSF, GSF and PSF songs, and `.sbnk` and `.swar` with SSEQ.
 - On a PC, convert the pictures marked below to JPG and RAR or 7z comics to CBZ.
 
-**Recorded music** mp3 mp2 mp1 mpa m2a m1a aac adts m4a m4b m4r mp4 mov alac flac ogg oga opus spx wma asf wmv wav wave w64 aif aiff aifc au snd voc caf 8svx svx 16sv ircam htk avr nist sph pvf paf fap wve mka mkv webm weba
+**Recorded music** mp3 mp2 mp1 mpa m2a m1a aac adts m4a m4b m4r mp4 mov alac flac ogg oga opus spx wma asf wmv wav wave w64 aif aiff aifc au snd voc caf 8svx svx 16sv ircam htk avr hcom nist sph pvf paf fap wve mka mkv webm weba
 
 **Lossless, Musepack and DSD** tta wv ape mac tak shn osq rka wa bonk mpc mp+ mpp dsf dff
 
@@ -308,6 +316,10 @@ Files with the same extension can use different formats inside. See [FORMATS.md]
 
 **Pictures needing conversion** heic heif hif icns exr jxr wdp hdp djvu djv
 
-**Films** mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cdxl xl fli flc flx amv
+**Films** mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv
+
+Game movies include Interplay MVE, Westwood VQA, Sierra VMD, 4XM, Escape 124 and 130 in RPL, Delphine CIN, Deluxe Paint ANM, EA CMV, MAD, TGQ, TGV and TQI, and AVI with TrueMotion 1 or 2 or Wing Commander IV Xan. Movies with a single starting palette or codebook can take longer to seek.
+
+PlayStation STR plays MDEC with the first 4-bit XA sound channel. Sega FILM uses Cinepak with PCM. Screen recordings in AVI (DOSBox, CamStudio, Camtasia TSCC) and Flash Screen Video in FLV depend on size and frame rate.
 
 **Subtitles** srt smi ass ssa vtt

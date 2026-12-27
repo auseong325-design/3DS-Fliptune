@@ -2,7 +2,7 @@
 /* Draws the lists of ft_draw on the two screens. What a list means is written at the head of crates/draw/src/list.rs; the Rust
  * side of this file is app/src/gfx.rs. Everything here belongs to the main thread.
  *
- *     gfx_begin(top, low, depth)      a screen whose list is NULL keeps its picture
+ *     gfx_begin(top, low, depth, wide)      a screen whose list is NULL keeps its picture
  *     gfx_drop, gfx_group, gfx_letters, gfx_cover, gfx_swap,
  *     gfx_make, gfx_part, gfx_forget     now the chip reads no memory of ours
  *     gfx_end(&times)
@@ -66,7 +66,8 @@ void gfx_close(void);
 
 /* `depth`: 0 to 1, 0 draws one picture for both eyes. When it changes the upper list has to be given, too.
  * False: nothing was begun, the screens belong to somebody else, or the chip has not come back (`gfx_lost`). */
-bool gfx_begin(const GfxList *top, const GfxList *low, float depth);
+bool gfx_begin(const GfxList *top, const GfxList *low, float depth, bool wide);
+void gfx_pause(void);
 
 /* The chip has not come back from a frame for a whole second. `words`: what it had been given, good until the next gfx_begin;
  * `over`: this was the second time in a row, and it gets no more to do. */

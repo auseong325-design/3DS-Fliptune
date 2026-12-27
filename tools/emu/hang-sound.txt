@@ -5,8 +5,7 @@ wait 11s
 touch 96 14
 wait 2s
 press A
-wait 5s
-expect playing
+expect playing within 5s
 hang sound
 wait 14s
 touch 32 14
@@ -15,9 +14,13 @@ shot alive
 wait 10s
 shot told
 away home
-wait 6s
+expect away 1 within 5s
+expect away 0 within 5s
+expect heartbeat changes within 5s
 shot after-home
 away asleep
-wait 6s
+expect away 2 within 5s
+expect away 0 within 5s
+expect heartbeat changes within 5s
 shot after-sleep
 close

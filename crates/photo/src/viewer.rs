@@ -48,13 +48,15 @@ pub enum Layer {
     Preview,
     /// This part of the picture; so many points of it, each way, are one
     Tile([u16; 4], u8),
+    /// A 256×256 tile on the 800-column screen. Encoded area, half the vertical span, axes exchanged.
+    Detail([u16; 4], u16, bool),
 }
 impl Layer {
     fn tile(self) -> Option<u8> {
-        if let Layer::Tile(_, by) = self {
-            Some(by)
-        } else {
-            None
+        match self {
+            Layer::Tile(_, by) => Some(by),
+            Layer::Detail(..) => Some(0),
+            _ => None,
         }
     }
 }
@@ -146,6 +148,11 @@ impl Request {
         let mut fit = Fit { w: w.min(800), h: h.min(480), fill: false };
         match self.key.layer {
             Layer::Header => return Err(BAD),
+            Layer::Thumbnail if i.thumbnail.is_none() => {
+                // The JPEG decoder picks DC only when both sides are strictly below one eighth.
+                fit.w = ((w - 1) / 8).clamp(1, 800);
+                fit.h = ((h - 1) / 8).clamp(1, 480);
+            }
             Layer::Thumbnail => {
                 return Loader::open(
                     i.thumbnail.ok_or(BAD)?.source(file)?,
@@ -154,6 +161,13 @@ impl Request {
                 )
                 .map(Job::Read)
                 .map(Job::paper)
+            }
+            Layer::Detail(r, side, _) => {
+                rect = r;
+                let side = u32::from(side.max(256));
+                let samples = |n| (u32::from(n) * 256).div_ceil(side) as u16;
+                let [x, y] = [samples(r[2]), samples(r[3])];
+                (fit.w, fit.h) = if i.orientation >= 5 { (y, x) } else { (x, y) };
             }
             Layer::Tile(r, by) => {
                 rect = r;
@@ -259,6 +273,7 @@ pub struct Viewer {
     rotation: u8,
     shift: f32,
     stereo: bool,
+    wide: bool,
     dirty: bool,
     touch: Option<Touch>,
     tap: Option<(u64, Point)>,
@@ -313,6 +328,7 @@ impl Viewer {
             rotation: 0,
             shift: 0.,
             stereo: false,
+            wide: false,
             dirty: true,
             touch: None,
             tap: None,
@@ -451,6 +467,10 @@ impl Viewer {
         if x.unsigned_abs().max(y.unsigned_abs()) >= 20 {
             self.drag([-d(x), d(y)])
         }
+    }
+    pub fn wide(&mut self, on: bool) {
+        self.dirty |= self.wide != on;
+        self.wide = on;
     }
     pub fn stereo(&mut self, on: bool, shift: f32) {
         let v = if shift.is_finite() { shift.clamp(-12., 12.) } else { 0. };
@@ -618,7 +638,7 @@ impl Viewer {
         }
     }
     fn corners(&self, i: Info, layer: Layer, r: Rect) -> [Point; 4] {
-        let [x, y, w, h] = if let Layer::Tile(t, _) = layer { t } else { [0, 0, i.w, i.h] };
+        let [x, y, w, h] = if let Layer::Tile(t, _) | Layer::Detail(t, ..) = layer { t } else { [0, 0, i.w, i.h] };
         [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(|[a, b]| {
             let mut p = i.upright([a as f32 / i.w as f32, b as f32 / i.h as f32]);
             for _ in 0..self.rotation {
@@ -634,12 +654,15 @@ impl Viewer {
             !bottom && right && self.stereo && self.has(Key { index: self.index, right: true, layer: Layer::Preview });
         let r = if bottom { self.overview() } else { self.top(right) };
         // the whole of it, coarse parts, fine ones
-        for layer in [None, Some(2), Some(1)] {
+        for layer in [None, Some(2), Some(1), Some(0)] {
             if bottom && layer.is_some() {
                 break;
             }
             for s in &self.cache {
                 if s.key.index != self.index || s.key.right != right || s.key.layer.tile() != layer {
+                    continue;
+                }
+                if layer == Some(0) && !self.current_tile(s.key.layer) {
                     continue;
                 }
                 let corners = self.corners(i, s.key.layer, r);
@@ -662,7 +685,15 @@ impl Viewer {
         let preview = key(false, Layer::Preview);
         if !self.has(preview) {
             let thumb = key(false, Layer::Thumbnail);
-            if index == self.index && i.thumbnail.is_some() && self.need(thumb) {
+            // Skip the extra pass when the preview itself needs only the DC terms.
+            let [w, h] = i.size();
+            let first = matches!(i.kind, Format::Jpeg)
+                && u32::from(w) * u32::from(h) >= 3_000_000
+                && !i.stereo()
+                && !i.progressive
+                && w <= 8 * 800
+                && h <= 8 * 480;
+            if index == self.index && (i.thumbnail.is_some() || first) && self.need(thumb) {
                 return Some(thumb);
             }
             return self.need(preview).then_some(preview);
@@ -677,11 +708,21 @@ impl Viewer {
         }
         // the whole of it is as fine as the screen up to here
         let fine = self.cache.iter().find(|s| s.key == preview).map_or(1., |s| s.pixels.w as f32 / i.w as f32);
-        if self.failed.len() >= SLOTS - 3 || self.scale <= self.fit().max(fine * 1.1) || self.scale < 0.25 {
+        let detail = self.detail();
+        let enough = if detail.is_some() {
+            fine >= 1. || self.scale * 2. <= fine * 1.01
+        } else {
+            self.scale <= fine * 1.1 || self.scale < 0.25
+        };
+        if self.failed.len() >= SLOTS - 3 || self.scale <= self.fit() || enough {
             return None;
         }
         let by = self.by();
-        let side = 256 * by as u16;
+        let (sx, sy) = match detail {
+            Some((side, true)) => (side * 2, side.max(256)),
+            Some((side, false)) => (side.max(256), side * 2),
+            None => (256 * by as u16, 256 * by as u16),
+        };
         for eye in [false, true] {
             if eye && (!stereo || !self.has(right)) {
                 continue;
@@ -698,11 +739,18 @@ impl Viewer {
             let b = bounds(mapped);
             let mut best = None;
             let mut distance = f32::MAX;
-            let half = side as f32 * 0.5;
-            for y in (b.y as u16 / side * side..i.h.min((b.y + b.h + 0.999) as u16)).step_by(side as usize) {
-                for x in (b.x as u16 / side * side..i.w.min((b.x + b.w + 0.999) as u16)).step_by(side as usize) {
-                    let t = key(eye, Layer::Tile([x, y, (i.w - x).min(side), (i.h - y).min(side)], by));
-                    let d = (x as f32 + half - b.x - b.w * 0.5).abs() + (y as f32 + half - b.y - b.h * 0.5).abs();
+            for y in (b.y as u16 / sy * sy..i.h.min((b.y + b.h + 0.999) as u16)).step_by(sy as usize) {
+                for x in (b.x as u16 / sx * sx..i.w.min((b.x + b.w + 0.999) as u16)).step_by(sx as usize) {
+                    let rect = [x, y, (i.w - x).min(sx), (i.h - y).min(sy)];
+                    let t = key(
+                        eye,
+                        match detail {
+                            Some((side, turned)) => Layer::Detail(rect, side, turned),
+                            None => Layer::Tile(rect, by),
+                        },
+                    );
+                    let d = (x as f32 + sx as f32 * 0.5 - b.x - b.w * 0.5).abs()
+                        + (y as f32 + sy as f32 * 0.5 - b.y - b.h * 0.5).abs();
                     if d < distance && self.need(t) {
                         best = Some(t);
                         distance = d
@@ -714,6 +762,25 @@ impl Viewer {
             }
         }
         None
+    }
+    // One tile covers at least 128×256 logical points, so at most five by two touch the screen.
+    fn detail(&self) -> Option<(u16, bool)> {
+        let i = self.info()?;
+        // From 0.8 up ordinary tiles span at least 204.8 points, so at most three by three are seen.
+        if !self.wide || i.stereo() || self.scale >= 0.8 {
+            return None;
+        }
+        let span = (128. / self.scale).clamp(160., 32767.);
+        let floor = span as u16;
+        let side = floor + u16::from(span > floor as f32);
+        Some((side, (i.orientation >= 5) ^ (self.rotation % 2 != 0)))
+    }
+    pub fn current_tile(&self, layer: Layer) -> bool {
+        match (layer, self.detail()) {
+            (Layer::Detail(_, s, t), Some(pair)) => (s, t) == pair,
+            (Layer::Tile(_, by), None) => by == self.by(),
+            _ => false,
+        }
     }
     /// How fine the parts are that are read at this scale: so many points of the file, each way, become one
     pub fn by(&self) -> u8 {
@@ -749,6 +816,7 @@ impl Viewer {
         let info = self.info[key.index];
         let reserve = match key.layer {
             Layer::Header => 131072,
+            Layer::Thumbnail if info.is_some_and(|i| i.thumbnail.is_none()) => 1600000,
             Layer::Thumbnail => 262144,
             Layer::Preview => {
                 if info.is_some_and(|i| i.stereo()) {
@@ -757,7 +825,7 @@ impl Viewer {
                     1600000
                 }
             }
-            Layer::Tile(..) => {
+            Layer::Tile(..) | Layer::Detail(..) => {
                 if info.is_some_and(|i| i.progressive) {
                     2800000
                 } else {
@@ -779,8 +847,8 @@ impl Viewer {
                     })
                 }) else {
                     // those of another scale last: until the new ones are here they are better than nothing
-                    let by = Some(self.by());
-                    let Some(pos) = self.cache.iter().position(|s| s.key.layer.tile().is_some_and(|b| Some(b) != by))
+                    let Some(pos) =
+                        self.cache.iter().position(|s| s.key.layer.tile().is_some() && !self.current_tile(s.key.layer))
                     else {
                         break;
                     };

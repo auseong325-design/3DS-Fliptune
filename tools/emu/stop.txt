@@ -3,8 +3,7 @@ wait 9s
 touch 96 14
 wait 1s
 press A
-wait 3s
-expect playing
+expect playing within 3s
 chip stops
 press X
 wait 5s

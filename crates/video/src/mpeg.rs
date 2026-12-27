@@ -121,6 +121,8 @@ pub struct Reader {
     eof: bool,
     held: Option<(Packet, Vec<u8>)>,
     avc: bool,
+    // SMPTE 302M is private PES. Only a BSSD registration names it.
+    aes: Option<u16>,
 }
 fn clock(b: &[u8]) -> Res<i64> {
     if b.len() < 5 {
@@ -147,6 +149,66 @@ fn pes(b: &[u8]) -> Res<(usize, Option<i64>)> {
         3 => Ok((p + 10, Some(clock(&b[p..])?))),
         _ => Ok((p + 1, None)),
     }
+}
+/// Single-packet program maps. Do not mistake subtitles or AC-3 for PCM.
+fn bssd(payload: &[u8]) -> Option<u16> {
+    let p = payload.get(1 + *payload.first()? as usize..)?;
+    if p.len() < 12 || p[0] != 2 || p[1] & 0xf0 != 0xb0 || p[5] & 1 == 0 {
+        return None;
+    }
+    let end = 3 + (be(&p[1..3]) as usize & 4095);
+    let p = p.get(..end)?;
+    let mut list = p.get(12 + (be(p.get(10..12)?) as usize & 4095)..end.checked_sub(4)?)?;
+    while list.len() >= 5 {
+        let n = 5 + (be(&list[3..5]) as usize & 4095);
+        let mut fields = list.get(5..n)?;
+        while fields.len() >= 2 {
+            let data = fields.get(2..2 + fields[1] as usize)?;
+            if list[0] == 6 && fields[0] == 5 && data.starts_with(b"BSSD") {
+                return Some(be(&list[1..3]) as u16 & 8191);
+            }
+            fields = &fields[2 + data.len()..];
+        }
+        list = &list[n..];
+    }
+    None
+}
+/// One pair of samples and four control bits per channel. Wire order is low bit first.
+fn aes_header(b: &[u8]) -> Option<(Audio, u32, u32, u8, u32)> {
+    if b.len() < 4 || b[2] >> 6 != 0 {
+        return None;
+    }
+    let n = be(&b[..2]) as u32;
+    let step = 5 + ((b[3] >> 4) & 3) as u32;
+    (step <= 7 && n > 0 && n.is_multiple_of(step) && n / step <= 8192).then_some((
+        Audio::Pcm,
+        n + 4,
+        48000,
+        2,
+        n / step,
+    ))
+}
+fn aes_samples(data: &mut Vec<u8>, frames: usize) -> Res<()> {
+    let step = (data.len() - 4) / frames;
+    let bits = 4 * step - 4;
+    let mask = u32::MAX << (32 - bits);
+    data.try_reserve((frames * 8).saturating_sub(data.len())).map_err(|_| Error::NoMemory)?;
+    data.resize(data.len().max(frames * 8), 0);
+    // With a four-byte header the first few outputs could overwrite their predecessors.
+    data.copy_within(4..4 + frames * step, 0);
+    for i in (0..frames).rev() {
+        let mut pair = 0u64;
+        for &v in &data[i * step..i * step + step] {
+            pair = pair << 8 | v as u64;
+        }
+        let pair = pair.reverse_bits() >> (64 - 8 * step);
+        let l = ((pair as u32) << (32 - bits)) & mask;
+        let r = (((pair >> (bits + 4)) as u32) << (32 - bits)) & mask;
+        data[8 * i..8 * i + 4].copy_from_slice(&l.to_le_bytes());
+        data[8 * i + 4..8 * i + 8].copy_from_slice(&r.to_le_bytes());
+    }
+    data.truncate(8 * frames);
+    Ok(())
 }
 fn stream(id: u8) -> Option<usize> {
     match id {
@@ -194,9 +256,16 @@ impl Reader {
             let payload = b.get(if b[3] & 32 == 0 { 4 } else { 5 + b[4] as usize }..).ok_or(BAD)?;
             if b[1] & 64 != 0 {
                 if !payload.starts_with(&[0, 0, 1]) || payload.len() < 6 {
+                    if self.aes.is_none() && pos.pids[1] == 0 {
+                        self.aes = bssd(payload).filter(|&id| (16..8191).contains(&id));
+                    }
                     return Ok(());
                 }
-                if let Some(i) = stream(payload[3]) {
+                let which = if self.aes == Some(pid) && payload[3] == 0xbd { Some(1) } else { stream(payload[3]) };
+                if let Some(i) = which {
+                    if i == 1 && pos.pids[1] == 0 && self.aes != Some(pid) {
+                        self.aes = None;
+                    }
                     if pos.pids[i] == 0 {
                         pos.pids[i] = pid
                     }
@@ -242,7 +311,16 @@ impl Reader {
         }
         loop {
             if self.es[1].bytes.len() >= 8 {
-                let Some((_, n, hz, _, frames)) = sound(&self.es[1].bytes) else {
+                let bytes = &self.es[1].bytes;
+                let Some((_, n, hz, _, frames)) = (if self.aes.is_some() { aes_header(bytes) } else { sound(bytes) })
+                else {
+                    if self.aes.is_some() {
+                        self.es[1].bytes.clear();
+                        self.es[1].late = Some(|b| aes_header(b).map(|_| 0));
+                        self.es[1].pts = None;
+                        self.es[1].next = None;
+                        continue;
+                    }
                     // damaged, or begun in the middle: on with the next one
                     let a = &mut self.es[1];
                     let k = frame(&a.bytes[1..]).map_or(a.bytes.len() - 7, |k| k + 1);
@@ -257,7 +335,11 @@ impl Reader {
                         || v.bytes.is_empty() && self.eof
                         || us(a.frames * frames as u64, hz) <= us(v.frames * info.fps.1 as u64, info.fps.0)
                     {
-                        return self.es[1].take(n as usize, out, 1, hz, frames).map(Some);
+                        let packet = self.es[1].take(n as usize, out, 1, hz, frames)?;
+                        if self.aes.is_some() {
+                            aes_samples(out, frames as usize)?;
+                        }
+                        return Ok(Some(packet));
                     }
                 }
             }
@@ -326,7 +408,7 @@ impl Reader {
         self.held = None;
         if at != self.start.p && self.start.ae == 0 {
             self.es[0].late = Some(if self.avc { nal } else { picture });
-            self.es[1].late = Some(frame);
+            self.es[1].late = Some(if self.aes.is_some() { |b| aes_header(b).map(|_| 0) } else { frame });
         }
     }
     /// A place in the file whose pictures are not later than `t`, found by halving. `None`: the beginning is near enough.
@@ -493,10 +575,14 @@ pub fn open(w: &mut Input<impl Source>, info: &mut Info) -> Res<Reader> {
         Video::H264
     };
     info.add(Track::new(0, Kind::Picture(video)))?;
-    if let Some((codec, _, rate, channels, _)) = sound(&r.es[1].bytes) {
+    let audio = &r.es[1].bytes;
+    if let Some((codec, _, rate, channels, _)) = if r.aes.is_some() { aes_header(audio) } else { sound(audio) } {
         let mut a = Track::new(1, Kind::Sound(codec));
         a.rate = rate;
         a.channels = channels as u16;
+        if codec == Audio::Pcm {
+            a.plain(pcm::Kind::Int, 4, false);
+        }
         info.add(a)?;
     }
     if r.start.ae == 0 {
@@ -591,4 +677,38 @@ pub(super) fn sps(b: &[u8]) -> Res<(u16, u16)> {
         h = h.checked_sub(2 * (r.ue()? + r.ue()?)).ok_or(BAD)?
     }
     Ok((w.try_into().map_err(|_| BAD)?, h.try_into().map_err(|_| BAD)?))
+}
+
+#[test]
+fn private_audio() {
+    let mut p = [
+        0, 2, 0xb0, 24, 0, 1, 0xc1, 0, 0, 0xe1, 0, 0xf0, 0, 6, 0xe1, 1, 0xf0, 6, 5, 4, b'B', b'S', b'S', b'D', 0, 0, 0,
+        0,
+    ];
+    assert_eq!(bssd(&p), Some(257));
+    for n in 0..p.len() {
+        assert_eq!(bssd(&p[..n]), None);
+    }
+    p[19] = 6;
+    assert_eq!(bssd(&p), None);
+    for bits in [16, 20, 24] {
+        let mut b = alloc::vec![0, 3 * ((bits + 4) / 4), 0, (bits - 16) * 4];
+        let mut expected = Vec::new();
+        let mut byte = 0;
+        let mut left = 8;
+        for x in [12345i32, -12345, 7, -1, 0, -70] {
+            expected.extend((x << (32 - bits)).to_le_bytes());
+            for bit in 0..bits + 4 {
+                byte = byte << 1 | if bit < bits { (x >> bit) as u8 & 1 } else { 1 };
+                left -= 1;
+                if left == 0 {
+                    b.push(byte);
+                    left = 8;
+                }
+            }
+        }
+        assert_eq!(aes_header(&b), Some((Audio::Pcm, b.len() as u32, 48000, 2, 3)));
+        aes_samples(&mut b, 3).unwrap();
+        assert_eq!(b, expected);
+    }
 }

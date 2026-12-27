@@ -1224,7 +1224,8 @@ fn every_codec_has_a_number() {
             Als | Shorten | Ra144 | Ra288 | Cook | Sipr | Ralf | Qdm2 | Qdmc | Mace3 | Mace6 | Qcelp | TwinVq | Gsm => {
             }
             GsmMs | G722 | G7231 | G726 | G726Le | G728 | G729 | Ilbc | Evrc | TrueSpeech | Dss | Nellymoser | Sbc => {}
-            AptX | AptXHd | Qoa | Osq | Rka | WavArc | Bonk | Dfpwm | MsnSiren | Acm | Adpcm => {}
+            AptX | AptXHd | Qoa | Osq | Rka | WavArc | Bonk | Dfpwm | MsnSiren | Acm | Adpcm | Sdx2 | Cbd2 | Snd1
+            | Imc | Iac => {}
         }
         assert_eq!(crate::codec(c as u8), Some(c));
     }

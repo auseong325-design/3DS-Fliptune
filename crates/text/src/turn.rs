@@ -53,6 +53,10 @@ const BRACKETS: usize = 11;
 /// Is there anything in the line that is not seen as it stands in the text? Quick, because every line that is drawn is asked:
 /// only a line with a byte from CC to E3 is looked at byte by byte, and four bytes are asked at once.
 pub fn needed(s: &str) -> bool {
+    // One ASCII character or one CJK syllable is common on a justified line.
+    if s.len() <= 1 || matches!(s.as_bytes(), [0xe4..=0xef, _, _]) {
+        return false;
+    }
     let (words, rest) = s.as_bytes().as_chunks::<4>();
     let within = |w: u32| {
         let low = w & 0x7F7F_7F7F;
@@ -247,7 +251,7 @@ impl Way {
 #[rustfmt::skip]
 fn way(c: char) -> Way {
     match c {
-        'a'..='z' | 'A'..='Z' => Way::Left,
+        'a'..='z' | 'A'..='Z' | '\u{AC00}'..='\u{D7A3}' | '\u{4E00}'..='\u{9FFF}' => Way::Left,
         '0'..='9' | '\u{6F0}'..='\u{6F9}' | '²' | '³' | '¹' | '\u{2070}'..='\u{2079}' | '\u{2080}'..='\u{2089}'
             | '\u{FF10}'..='\u{FF19}' => Way::Number,
         '\u{660}'..='\u{669}' | '\u{66B}' | '\u{66C}' | '\u{600}'..='\u{605}' | '\u{6DD}' => Way::ArabNumber,

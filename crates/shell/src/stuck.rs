@@ -24,6 +24,15 @@ pub struct Stuck {
     /// The notes were known the last time.
     looked: bool,
 }
+#[test]
+fn losing_the_refresh_keeps_the_notes_on_the_same_song() {
+    let mut shown = Some(Slips { stamp: 4, ..Slips::default() });
+    let asked = Some(work::steps(&mut Vec::new(), |_| Ok(Some(Vec::new()))));
+    let mut stuck = Stuck { asked, ..Stuck::default() };
+    assert!(!stuck.read(&mut shown));
+    assert!(stuck.asked.is_none());
+    assert_eq!(shown.unwrap().stamp, 4);
+}
 impl Stuck {
     /// Another song is the present one, or something was written. True if the notes that are shown are gone.
     pub fn look(
@@ -57,11 +66,15 @@ impl Stuck {
         self.asked = Some(work::steps(out, move |card| {
             let Some(n) = notes.pop() else { return Ok(Some(core::mem::take(&mut slips))) };
             let path = n.path();
-            // one that cannot be read is not shown
-            if let Ok(look) = sticky::look(card, &n, SHOWN) {
-                let age = now.seconds() - n.date.seconds();
-                let fresh = !other && !before.contains(&path) && (0..NEW).contains(&age);
-                slips.push(Slip { path, at: n.at, color: n.color, look, fresh });
+            // A bad note can be skipped. A failed card does not mean the song has no notes.
+            match sticky::look(card, &n, SHOWN) {
+                Err(e @ (ft_base::Error::Io(_) | ft_base::Error::NoMemory | ft_base::Error::Stopped)) => return Err(e),
+                Err(_) => (),
+                Ok(look) => {
+                    let age = now.seconds() - n.date.seconds();
+                    let fresh = !other && !before.contains(&path) && (0..NEW).contains(&age);
+                    slips.push(Slip { path, at: n.at, color: n.color, look, fresh });
+                }
             }
             Ok(None)
         }));
@@ -75,7 +88,7 @@ impl Stuck {
     pub fn read(&mut self, shown: &mut Option<Slips>) -> bool {
         let Some(answer) = self.asked.as_ref().and_then(|a| a.take()) else { return false };
         self.asked = None;
-        let list = answer.unwrap_or_default();
+        let Ok(list) = answer else { return false };
         let same = |s: &Slips| {
             s.list.len() == list.len()
                 && s.list

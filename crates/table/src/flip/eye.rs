@@ -69,7 +69,7 @@ impl Camera {
         self.failed = matches!(self.seeing, Seeing::Failed(_));
         if let Some(o) = &self.dots {
             let done = o.take();
-            if done.is_some() || o.is_over() {
+            if done.is_some() {
                 self.dots = None;
                 return (done.and_then(Res::ok), true);
             }

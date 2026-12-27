@@ -362,6 +362,14 @@ fn letters_of_other_scripts() {
     assert_eq!(b.view().unwrap().found[1].1.len(), 0);
     b.fake.gone.store(false, Relaxed);
     b.until("the letters after all", |b| b.view().unwrap().found.get(1).is_some_and(|f| f.1.len() == 700));
+    let book = need(Font::BodyTwice, 9, 27_000);
+    let mut bytes = vec![0; 30_000];
+    bytes[27_000..27_700].fill(13);
+    b.fake.rom.put("/fonts/batang.ftf", bytes);
+    b.view().unwrap().missing = vec![book];
+    b.until("a block of reading letters", |b| b.view().unwrap().found.iter().any(|(n, _)| *n == book));
+    let found = &b.view().unwrap().found;
+    assert_eq!(found.iter().find(|(n, _)| *n == book).unwrap().1, vec![13; 700]);
 }
 
 #[test]

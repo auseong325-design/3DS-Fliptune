@@ -2,6 +2,8 @@
 //! The netbook and the console it runs on, with a small router between them.
 pub mod disk;
 mod paint;
+#[cfg(feature = "wireless")]
+pub(crate) use paint::POCKETS;
 pub mod player;
 pub mod port;
 use crate::{art, kit, work};
@@ -28,7 +30,7 @@ use port::*;
 /// For `Toy::also`: its crates are those of the drawer.
 pub const ALSO: &[u16] = &[art::TABLE, ft_view::art::CASSETTE, ft_view::art::CRATES];
 /// The same with the picture of one console, by `Status::model`
-const WITH: [[u16; 4]; 6] = {
+pub(crate) const WITH: [[u16; 4]; 6] = {
     let mut all = [[art::TABLE, ft_view::art::CASSETTE, ft_view::art::CRATES, art::POCKET]; 6];
     let mut i = 0;
     while i < all.len() {
@@ -80,7 +82,7 @@ struct Page {
     timeout: u64,
     check: Option<work::Asked<Stop>>,
     begun: bool,
-    /// Checked once more because somebody asked: that it was looked at can be read for a moment, however fast the card is.
+    /// An explicit Check SD. Keep its negative answer visible until the guide is opened.
     again: bool,
     cancelling: bool,
     after_pairing: bool,
@@ -520,7 +522,10 @@ impl Page {
                     self.request(out)
                 }
             }
-            Guide => self.after_pairing = !self.after_pairing,
+            Guide => {
+                self.again = false;
+                self.after_pairing = !self.after_pairing;
+            }
             Address => {
                 let mut ip = self.state.local.octets();
                 ip[3] = if ip[3] == 1 { 2 } else { 1 };
@@ -736,13 +741,15 @@ impl Toy for Page {
             }));
         }
         let early = self.again && i.now + PATIENCE < self.timeout + READ;
-        if let Some(s) = self.check.as_ref().filter(|_| !early).and_then(|q| q.take()) {
-            (self.check, self.again) = (None, false);
+        if let Some(s) = self.check.as_ref().filter(|_| !early).and_then(|q| q.take_or(|| Stop::Card)) {
+            self.check = None;
+            self.again &= s == Stop::End(End::Unpaired);
             self.state.stop = s;
             dirty = true;
         }
         if self.check.is_some() && i.now >= self.timeout {
             self.check = None;
+            self.again = false;
             self.state.stop = Stop::Card;
             dirty = true
         }

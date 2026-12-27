@@ -7,7 +7,7 @@ The fixtures below are project examples. The licence in each row covers the exam
 | crates/image/tests | Geometric patterns, colour channels, tiles and reference pixels from make.py and older.py using Pillow and tex3ds | MIT |
 | crates/photo/tests | Generated stills, stereo pairs, animations and reference crops from make.py. Additional patterns from kinds.py, points.py and modern.py | MIT |
 | crates/pack/tests | Seeded text, noise and waves from tools/packed.py. Archives from tools/archives.py | MIT |
-| crates/books/tests | Short invented books, comics and documents from tools/books.py, including HWP, PDF, slides and sheets from the DSi test generator make_docs.py | MIT |
+| crates/books/tests | Short invented books, comics and documents from tools/books.py, including HWP, PDF, slides and sheets from the DSi test generator make_docs.py. The CCITT G4 and JBIG2 generic PDFs show the same original 129 × 171 pattern drawn by scans.py | MIT |
 | crates/media/tests | Tone and chapter marks from tools/chapters.py, miniature discs from tools/discs.py and packed albums from tools/archives.py. Container tests construct packets in Rust | MIT |
 | crates/video/tests | FFmpeg test pictures in seven containers (old.rs), synthetic packets and clocks from made/mod.rs | MIT |
 | crates/table/tests | In-memory cards made by kit.rs and the tests, with the photo fixtures above. Optional format tests read a separately generated card | GPL-3.0-only |

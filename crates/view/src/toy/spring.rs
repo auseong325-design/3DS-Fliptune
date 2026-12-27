@@ -888,6 +888,34 @@ mod tests {
         }
     }
 
+    fn swing(hold: u64) -> (Stage<Look>, crate::demo::Demo) {
+        let (mut s, d) = stairs();
+        // The two legs of a 580 ms stroke on the lower screen.
+        let points = [(150., 90.), (194., 38.), (271., 125.)];
+        for n in 0..=35 {
+            let j = usize::from(n >= 18);
+            let t = n as f32 * 2. / 35. - j as f32;
+            let ((x, y), (u, v)) = (points[j], points[j + 1]);
+            let p = (libm::roundf(x + (u - x) * t), libm::roundf(y + (v - y) * t));
+            pen(&mut s, &d, crate::Keys(0), Some(p), 1);
+        }
+        pen(&mut s, &d, crate::Keys(0), Some(points[2]), hold);
+        pen(&mut s, &d, crate::Keys(0), None, 120);
+        (s, d)
+    }
+
+    #[test]
+    fn swing_an_end_over_the_stairs() {
+        let (mut s, d) = swing(0);
+        let at = s.rules().view().base;
+        assert!(at >= 3 && s.rules().view().spring.steps > 0);
+        pen(&mut s, &d, crate::Keys::Y, None, 1);
+        pen(&mut s, &d, crate::Keys(0), None, 120);
+        assert!(s.rules().rest() && s.rules().view().base <= at + 1);
+        let (placed, _) = swing(30);
+        assert!(placed.rules().view().waits() && placed.rules().view().base <= 1);
+    }
+
     #[test]
     fn landing_does_not_drag_a_pen_by_a_whole_step() {
         use crate::Keys;

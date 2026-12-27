@@ -88,6 +88,8 @@ pub fn tape(p: &mut Pen, label: &Label, into: f32) {
     let heavy = label.facts.and_then(|f| Some((f, f.best?)));
     if let Some(why) = label.why {
         let s = match why {
+            // the file may well be whole, only nothing in this build shows its kind
+            Error::Unsupported(_) => p.words.why(why),
             e if broken(e) => p.tr("읽을 수 없는 파일", "Can't read this file"),
             Error::Missing => p.tr("카드에 없음", "Not on the card"),
             Error::NoMemory => p.tr("메모리 부족", "Not enough memory"),

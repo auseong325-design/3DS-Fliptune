@@ -208,6 +208,9 @@ impl Film {
     pub fn news(&mut self, mut tell: impl FnMut(u32, Came)) {
         self.came.retain(|(number, came)| {
             let Some(mut c) = came.get() else { return true };
+            if c.end.is_none() && Arc::strong_count(came) == 1 {
+                c.end = Some(Err(Error::Stopped));
+            }
             let c = core::mem::take(&mut *c);
             let over = c.end.is_some();
             if over || c.dots.is_some() {
@@ -463,6 +466,16 @@ mod tests {
         film.news(|_, c| end = c.end.or(end.take()));
         assert!(film.came.is_empty());
         (dots, end.unwrap())
+    }
+    #[test]
+    fn a_dropped_job_reports_the_failed_photograph_once() {
+        let mut film = Film::default();
+        let n = film.save(shots(false), "today".into());
+        film.orders(&mut Vec::new());
+        let mut heard = Vec::new();
+        film.news(|i, c| heard.push((i, c.end)));
+        assert_eq!(heard, [(n, Some(Err(Error::Stopped)))]);
+        film.news(|_, _| panic!());
     }
     #[test]
     fn a_photograph_lies_in_the_drawer_and_the_next_one_beside_it() {

@@ -368,3 +368,11 @@ impl Deflate {
         Ok((initial - data.len(), n, d.header && d.last))
     }
 }
+
+impl Deflate {
+    /// Bytes accepted in advance of the next byte boundary, excluding padding bits.
+    pub fn buffered_bytes(&self) -> usize {
+        let s = &self.0.stream;
+        s.data.len() - s.pos + (s.bits / 8) as usize
+    }
+}

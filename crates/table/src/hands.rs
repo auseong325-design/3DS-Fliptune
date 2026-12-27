@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //! For tests: a page with a card, a worker, and hands that touch it
 use crate::kit::Keys;
-use alloc::{format, vec, vec::Vec};
+use alloc::{vec, vec::Vec};
 use ft_base::{Date, Files};
 use ft_draw::{Font, List, Type};
 use ft_view::{
@@ -13,6 +13,24 @@ use ft_view::{
 };
 
 pub const TODAY: Date = Date { year: 2026, month: 12, day: 25, hour: 21, min: 14, sec: 0 };
+
+// Each page gets fresh, writable font data without reopening the same five files for every fixture.
+pub const FONTS: [Font; 5] = [Font::Small, Font::Body, Font::Bold, Font::Title, Font::Pen];
+pub fn letters(fonts: &[Font]) -> Type {
+    let mut t = Type::new();
+    for &font in fonts {
+        let bytes: &[u8] = match font {
+            Font::Small => include_bytes!("../../../assets/fonts/small.ftf"),
+            Font::Body => include_bytes!("../../../assets/fonts/body.ftf"),
+            Font::Bold => include_bytes!("../../../assets/fonts/bold.ftf"),
+            Font::Title => include_bytes!("../../../assets/fonts/title.ftf"),
+            Font::Pen => include_bytes!("../../../assets/fonts/pen.ftf"),
+            Font::SmallTwice | Font::BodyTwice => unreachable!(),
+        };
+        t.add(font, bytes.to_vec()).unwrap();
+    }
+    t
+}
 
 pub struct Hands<T> {
     pub page: T,
@@ -31,17 +49,7 @@ pub struct Hands<T> {
 }
 impl<T: Toy> Hands<T> {
     pub fn new(page: T) -> Hands<T> {
-        let mut letters = Type::new();
-        for (font, name) in [
-            (Font::Small, "small"),
-            (Font::Body, "body"),
-            (Font::Bold, "bold"),
-            (Font::Title, "title"),
-            (Font::Pen, "pen"),
-        ] {
-            let file = format!("{}/../../assets/fonts/{name}.ftf", env!("CARGO_MANIFEST_DIR"));
-            letters.add(font, std::fs::read(file).unwrap()).unwrap();
-        }
+        let letters = letters(&FONTS);
         let (works, wishes, may) = (vec![], vec![], (true, true));
         Hands { page, demo: Demo::new(), works, letters, now: 0, wishes, may, pad: (0.0, 0.0), pictures: 0 }
     }

@@ -61,8 +61,10 @@ def home(say):
 def pages():
     say = print
     say('# written by tools/emu/toys.py pages: every page out of the drawer, used a little, and back, with a song playing\nwait 9s\n'
-        'touch 96 14\nwait 1s\npress A\nwait 3s\nexpect playing')
-    for page in [n for n, t in sorted(things.items(), key=lambda t: t[1][1]) if t[0] == 'page' and n not in ('HEAP', 'SEARCH', 'BIN')]:
+        'touch 96 14\nwait 1s\npress A\nexpect playing within 3s')
+    # what a page has made lies in the drawer from then on, and the way of the buttons beside it is another one
+    first = ('CHART', 'HEAP', 'SEARCH', 'BIN')
+    for page in sorted((n for n, t in things.items() if t[0] == 'page'), key=lambda n: (n not in first, things[n][1])):
         # B leads out of a page step by step and at last out of the drawer: the tab brings it back, and one finds oneself anew
         say('touch 224 14\nwait 1200ms')
         way = way_to(home(say), page)
@@ -84,7 +86,7 @@ def themes():
     say = print
     ids = re.findall(r'Entry \{ id: "(\w+)"', text('crates/view/src/themes/mod.rs'))
     say('# written by tools/emu/toys.py themes: every theme chosen in the settings, with a song playing\nwait 9s\n'
-        'touch 96 14\nwait 1s\npress A\nwait 3s\nexpect playing\ntouch 32 14\nwait 1s\ntouch 40 217\nwait 1s\nshot 00-first-play')
+        'touch 96 14\nwait 1s\npress A\nexpect playing within 3s\ntouch 32 14\nwait 1s\ntouch 40 217\nwait 1s\nshot 00-first-play')
     # The whole list is repeated, or it is at its end before the ninth theme. The chooser opens at the theme that is worn, three
     # in a row: one step to the right is the next one, over the end of the row and of the page.
     for n, name in enumerate(['second', 'third', *ids], 1):
@@ -98,7 +100,7 @@ def main():
         return globals()[sys.argv[1]]()
     say = print
     say('# written by tools/emu/toys.py: every toy out of the drawer, played with, and back, with a song playing\nwait 9s\n'
-        'touch 96 14\nwait 1s\npress A\nwait 3s\nexpect playing\ntouch 224 14\nwait 1500ms\nshot drawer')
+        'touch 96 14\nwait 1s\npress A\nexpect playing within 3s\ntouch 224 14\nwait 1500ms\nshot drawer')
     at = home(say)
     toys = [n for n, t in sorted(things.items(), key=lambda t: t[1][1]) if t[0] == 'toy']
     for toy in toys:

@@ -92,7 +92,12 @@ pub fn choices(kind: Kind, m: &dyn Model, w: &'static Words, shelf: Shelf) -> Ve
     match kind {
         Kind::Shelves => one_of(&w.kinds, shelf_kind(shelf)),
         Kind::Eq => one_of(&w.eqs, m.setting(Setting::Eq).max(0) as usize),
-        Kind::Upper => one_of(&w.uppers, m.setting(Setting::Upper).max(0) as usize),
+        Kind::Upper => {
+            let [scene, cover, spectrum] = w.uppers;
+            let mut all = one_of(&[scene, cover, spectrum, w.lyrics], m.setting(Setting::Upper).clamp(0, 2) as usize);
+            all[3].off = m.lyrics().is_none() && m.graphics().is_none();
+            all
+        }
         Kind::Saver => one_of(&w.savers, m.setting(Setting::Saver).max(0) as usize),
         Kind::Guise => one_of(&w.guises, m.setting(Setting::Guise).max(0) as usize),
         Kind::Sleep => {
@@ -219,23 +224,29 @@ pub fn lines(part: u8, m: &dyn Model, w: &'static Words, theme: &'static str) ->
         |s, name, values: &[&'static str]| Line::Pick(s, name, values.into(), (0..values.len() as i32).collect());
     let switch = [w.off, w.on];
     match part {
-        0 => vec![
-            Line::Open(Kind::Theme, w.theme, theme),
-            Line::Open(Kind::Language, w.language, language(m.setting(Setting::Language), w)),
-            pick(Setting::Letters, w.letters, &w.sizes),
-            pick(Setting::Depth, w.depth, &[w.off, "1", "2", "3", "4"]),
-            pick(Setting::Tilt, w.tilt, &switch),
-            pick(Setting::Motion, w.motion, &switch),
-            Line::Pick(Setting::Dim, w.dim, w.dims.into(), vec![0, 30, 60, 180]),
-            Line::Open(
-                Kind::Saver,
-                w.saver,
-                w.savers[(m.setting(Setting::Saver).max(0) as usize).min(w.savers.len() - 1)],
-            ),
-            pick(Setting::Notes, w.notes, &w.unfolds),
-            pick(Setting::Opening, w.opening, &w.openings),
-            Line::Again(w.leaflets, w.once_more),
-        ],
+        0 => {
+            let mut lines = vec![
+                Line::Open(Kind::Theme, w.theme, theme),
+                Line::Open(Kind::Language, w.language, language(m.setting(Setting::Language), w)),
+                pick(Setting::Letters, w.letters, &w.sizes),
+                pick(Setting::Depth, w.depth, &[w.off, "1", "2", "3", "4"]),
+                pick(Setting::Tilt, w.tilt, &switch),
+                pick(Setting::Motion, w.motion, &switch),
+                Line::Pick(Setting::Dim, w.dim, w.dims.into(), vec![0, 30, 60, 180]),
+                Line::Open(
+                    Kind::Saver,
+                    w.saver,
+                    w.savers[(m.setting(Setting::Saver).max(0) as usize).min(w.savers.len() - 1)],
+                ),
+                pick(Setting::Notes, w.notes, &w.unfolds),
+                pick(Setting::Opening, w.opening, &w.openings),
+                Line::Again(w.leaflets, w.once_more),
+            ];
+            if m.status().wide {
+                lines.push(pick(Setting::Wide, w.upper, &["400", "800"]));
+            }
+            lines
+        }
         1 => vec![
             Line::Pick(Setting::Clicks, w.clicks, w.click.into(), vec![0, 3, 1, 2]),
             Line::Open(Kind::Eq, w.eq, eq_name(m.setting(Setting::Eq), w)),
@@ -338,6 +349,8 @@ const CREDITS: &[(&str, &str)] = &[
     both("Wikidata · CC0"),
     both("Galmuri · OFL-1.1"),
     both("Nanum Pen · OFL-1.1"),
+    both("Gowun Batang · OFL-1.1"),
+    both("Noto Serif · OFL-1.1"),
     both("Fusion Pixel · OFL-1.1"),
     both("Unifont · OFL-1.1"),
     both("CLDR · Unicode-3.0"),

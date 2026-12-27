@@ -25,7 +25,12 @@ pub fn guess(name: &str, numbered: bool, tail: &str) -> Guess {
     let all = trim(name, 0..name.strip_suffix(tail).unwrap_or(name).len());
     let Range { start: mut at, end } = without_copy(name, without_page(name, all));
     if let Some((disc, track, len)) = number(&name[at..end], numbered) {
-        (g.disc, g.track, at) = (disc, track, at + len);
+        (g.disc, g.track) = (disc, track);
+        // An untagged rip may consist entirely of “001 Track”, “002 Track”, …
+        // Keep the only part that distinguishes those songs, including leading zeroes.
+        if !name[at + len..end].eq_ignore_ascii_case("Track") {
+            at += len;
+        }
     }
     g.title = trim(name, at..end);
     for line in [" - ", " \u{2013} ", " \u{2014} ", "_-_"] {
@@ -255,6 +260,9 @@ mod tests {
     #[test]
     fn songs_without_tags() {
         for (name, want) in [
+            ("001 Track", (0, 1, "", "001 Track")),
+            ("002 TRACK", (0, 2, "", "002 TRACK")),
+            ("02. Track three", (0, 2, "", "Track three")),
             ("03 - 여름", (0, 3, "", "여름")),
             ("03. 여름", (0, 3, "", "여름")),
             ("3.여름", (0, 3, "", "여름")),

@@ -91,12 +91,7 @@ fn film() -> Screen {
 }
 impl Hands {
     fn new(films: usize) -> Hands {
-        let mut letters = Type::new();
-        let fonts = [Font::Small, Font::Body, Font::Bold, Font::Title, Font::Pen];
-        for (font, name) in fonts.into_iter().zip(["small", "body", "bold", "title", "pen"]) {
-            let file = format!("{}/../../assets/fonts/{name}.ftf", env!("CARGO_MANIFEST_DIR"));
-            letters.add(font, std::fs::read(file).unwrap()).unwrap();
-        }
+        let letters = crate::hands::letters(&crate::hands::FONTS);
         let mut demo = Demo::new();
         demo.films = (0..films).map(|i| (format!("/Movies/Film {i}.mp4"), 1000 + i as u32)).collect();
         demo.reel = film();
@@ -888,4 +883,71 @@ fn no_print() {
     h.wait(1_500);
     assert!(h.page.prints.seen().is_none() && h.works.is_empty());
     assert_eq!(h.used.load(Relaxed), 0);
+}
+#[test]
+fn another_tape_requires_the_same_directory_stem_and_a_fresh_choice() {
+    for failure in [Reeling::Heavy, Reeling::Failed(Error::Unsupported("codec"))] {
+        let mut h = Hands::new(0);
+        h.demo.films =
+            ["/Movies/A.b.mkv", "/Movies/A b.mp4", "/Else/A.b.mp4", "/Movies/A.b.extra.mp4", "/Movies/A.b.DPG"]
+                .into_iter()
+                .enumerate()
+                .map(|(n, p)| (p.into(), 500 + n as u32))
+                .collect();
+        h.wait(400);
+        let first = memo::mark("/Movies/A.b.mkv", 500);
+        let copy = memo::mark("/Movies/A.b.DPG", 504);
+        h.page.shelf.learn(first, Facts::default());
+        h.page.shelf.learn(copy, Facts::default());
+        h.demo.reel = Screen { state: failure, size: (1920, 1080), ..film() };
+        h.press(Keys::A);
+        h.wait(1200);
+        let (_, sheet) = h.page.sheet.as_ref().unwrap();
+        assert_eq!(sheet.choices[0].value, "DPG");
+        assert_eq!(h.opened.len(), 1);
+        h.demo.films[4].0 = "/Movies/B.DPG".into();
+        h.press(Keys::A);
+        h.wait(400);
+        assert_eq!(h.opened.len(), 1);
+        h.demo.films[4].0 = "/Movies/A.b.DPG".into();
+        h.demo.reel = film();
+        h.press(Keys::A);
+        h.wait(400);
+        h.press(Keys::A);
+        h.wait(1500);
+        assert_eq!(h.opened[1], ("/Movies/A.b.DPG".into(), 0, false));
+        assert_eq!(h.page.shelf.mark(), Some(copy));
+    }
+}
+
+#[test]
+fn the_offer_ignores_other_directories_and_unplayable_copies() {
+    let mut h = Hands::new(0);
+    h.demo.films =
+        ["/Movies/A.mkv", "/Movies/A.mp4", "/Movies/A.DPG", "/Movies/A.2.mp4", "/Else/A.avi", "/Movies/B.mp4"]
+            .into_iter()
+            .enumerate()
+            .map(|(i, p)| (p.into(), i as u32 + 50))
+            .collect();
+    h.wait(400);
+    let key = memo::mark("/Movies/A.mkv", 50);
+    let copy = memo::mark("/Movies/A.mp4", 51);
+    h.page.shelf.learn(key, Facts { best: Some((400, 240, "")), vain: true, ..Facts::default() });
+    h.page.shelf.learn(copy, Facts::default());
+    h.page.shelf.fails(memo::mark("/Movies/A.DPG", 52), Error::TooBig);
+    for n in 3..6 {
+        let (p, bytes) = &h.demo.films[n];
+        h.page.shelf.learn(memo::mark(p, *bytes), Facts::default());
+    }
+    h.press(Keys::A);
+    h.wait(400);
+    assert_eq!(h.page.sheet.as_ref().unwrap().1.choices[0].value, "MP4");
+    assert!(h.opened.is_empty());
+    h.press(Keys::B);
+    h.wait(500);
+    h.page.shelf.fails(copy, Error::Short);
+    h.press(Keys::A);
+    h.wait(400);
+    assert!(h.page.sheet.as_ref().unwrap().1.choices.iter().all(|c| c.value.is_empty()));
+    assert!(h.opened.is_empty());
 }

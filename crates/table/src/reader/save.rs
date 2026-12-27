@@ -8,7 +8,10 @@ use alloc::{format, sync::Arc, vec::Vec};
 use core::sync::atomic::{AtomicU32, Ordering::Relaxed};
 use ft_base::{sync::Try, Error, Files, Res};
 use ft_books::State;
-use ft_view::Intent;
+use ft_view::{
+    work::{Asked, Reply},
+    Intent,
+};
 
 struct Late {
     key: u64,
@@ -47,7 +50,12 @@ impl Saving {
     }
     /// True when it has begun to fail, or to work again.
     pub fn listen(&mut self) -> bool {
-        let Some(good) = self.answer.as_ref().and_then(|a| a.get()?.take()) else { return false };
+        let Some(good) = self.answer.as_ref().and_then(|a| {
+            let mut slot = a.get()?;
+            slot.take().or_else(|| (self.waits && Arc::strong_count(a) == 1).then_some(false))
+        }) else {
+            return false;
+        };
         self.waits = false;
         core::mem::replace(&mut self.failed, !good) == good
     }
@@ -107,28 +115,41 @@ pub struct Known {
 /// Asks for that until there is a sure answer: a card that is away has not forgotten anything, and nothing may be written over what
 /// it could not say.
 pub struct Asking {
-    work: Work,
-    answer: Arc<Try<Option<Known>>>,
+    asked: Asked<Known>,
+    size: u32,
+}
+#[test]
+fn a_lost_bookmark_request_never_gives_permission_to_overwrite() {
+    let mut out = Vec::new();
+    let book = Book { path: "/a.txt".into(), size: 18 };
+    let asked = Asking::new(&book, &mut out);
+    out.clear();
+    assert_eq!(asked.take(), Some(Known { size: 18, state: None, sure: false }));
+    assert_eq!(asked.take(), None);
+    let mut s = Saving::default();
+    s.save(book.key(), &State::default(), &mut out);
+    out.clear();
+    assert!(s.listen() && !s.waits && s.failed);
+    assert!(!s.listen());
 }
 impl Asking {
     pub fn new(book: &Book, out: &mut Vec<Intent>) -> Asking {
-        let answer = Arc::new(Try::new(None));
+        let answer = Arc::new(Try::new(Reply::Waiting));
         let work = Work::new(Load { book: book.clone(), answer: answer.clone(), tries: 0, told: false });
-        out.push(Intent::Work(work.clone()));
-        Asking { work, answer }
+        Asking { asked: Asked::send(work, out, answer), size: book.size }
     }
     pub fn take(&self) -> Option<Known> {
-        self.answer.get()?.take()
+        self.asked.take_or(|| Known { size: self.size, state: None, sure: false })
     }
 }
 impl Drop for Asking {
     fn drop(&mut self) {
-        self.work.stop();
+        self.asked.stop();
     }
 }
 struct Load {
     book: Book,
-    answer: Arc<Try<Option<Known>>>,
+    answer: Arc<Try<Reply<Known>>>,
     tries: u8,
     /// The unsure answer was given.
     told: bool,
@@ -170,7 +191,7 @@ impl Job for Load {
         }
         let Some(card) = b.reading() else { return Go::Wait(work::BUSY) };
         if let Ok(k) = self.look(card) {
-            with(&self.answer, |a| *a = Some(k));
+            with(&self.answer, |a| *a = Reply::Here(k));
             return Go::Over;
         }
         self.tries = self.tries.saturating_add(1);
@@ -181,7 +202,7 @@ impl Job for Load {
         if !self.told && self.book.size != 0 && self.length(card).is_ok() {
             self.told = true;
             let state = State::glimpse(card, self.book.key());
-            with(&self.answer, |a| *a = Some(Known { size: self.book.size, state, sure: false }));
+            with(&self.answer, |a| *a = Reply::Here(Known { size: self.book.size, state, sure: false }));
         }
         Go::Wait(work::AGAIN)
     }
@@ -202,16 +223,20 @@ fn a_silent_generation_never_costs_a_bookmark() {
             state.save(&card, book.key()).unwrap();
         }
         let silent = ft_base::Moody { card: &card, fails: |c: &str, p: &str| c == "open" && p.ends_with(last) };
-        let mut load = Load { book, answer: Arc::new(Try::new(None)), tries: 0, told: false };
+        let mut load = Load { book, answer: Arc::new(Try::new(Reply::Waiting)), tries: 0, told: false };
+        let take = |a: &mut Reply<Known>| match core::mem::take(a) {
+            Reply::Here(k) => Some(k),
+            _ => None,
+        };
         let b = Bench::new(&silent, (true, true), ft_base::Date::default(), 0, false);
         for i in 1..=6 {
             assert!(matches!(load.step(&b), Go::Wait(_)));
             // the book opens with the other file, once, and the asking goes on
-            let told = with(&load.answer, Option::take);
+            let told = with(&load.answer, take);
             assert_eq!(told, (i == TRIES).then(|| Known { size: 34, state: Some(before.clone()), sure: false }));
         }
         assert!(matches!(load.step(&Bench::new(&card, (true, true), ft_base::Date::default(), 0, false)), Go::Over));
-        assert_eq!(with(&load.answer, Option::take), Some(Known { size: 34, state: Some(state), sure: true }));
+        assert_eq!(with(&load.answer, take), Some(Known { size: 34, state: Some(state), sure: true }));
     }
 }
 

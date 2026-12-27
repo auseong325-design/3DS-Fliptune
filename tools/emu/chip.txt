@@ -4,8 +4,7 @@ wait 9s
 touch 96 14
 wait 1s
 press A
-wait 3s
-expect playing
+expect playing within 3s
 chip late
 press B
 wait 3s
@@ -16,7 +15,9 @@ wait 4s
 shot stopped
 expect playing
 away home
-wait 6s
+expect away 1 within 5s
+expect away 0 within 5s
+expect heartbeat changes within 5s
 shot home
 expect playing
 chip comes

@@ -310,7 +310,6 @@ impl Photos {
                 Some(Ok(v)) => a.open = Some(Open::new(String::new(), v, false)),
                 // why it cannot be opened is said when somebody opens it
                 Some(Err(_)) => {}
-                None if asked.is_over() => {}
                 None => return,
             }
             a.asked = None;
@@ -321,12 +320,7 @@ impl Photos {
     }
     fn listed(&mut self, out: &mut Vec<Intent>) -> bool {
         let Some((name, asked)) = &self.listing else { return false };
-        let answer = match asked.take() {
-            Some(a) => a,
-            // the console was closed meanwhile
-            None if asked.is_over() => Err(Error::Stopped),
-            None => return false,
-        };
+        let Some(answer) = asked.take() else { return false };
         let name = name.clone();
         self.listing = None;
         match answer {
@@ -781,7 +775,8 @@ impl Open {
             }
             self.look.viewer.tick(i.now, 0);
         }
-        moves |= self.look.step(m.dt, m.depth, self.large, prints, out);
+        self.look.viewer.wide(m.wide() && self.large);
+        moves |= self.look.step(m.dt, m.depth, self.large, self.aim.is_some(), prints, out);
         // A thumbnail is already a picture. A better copy or the next print can wait without a label.
         let blank = self.look.seen == 0.0 && self.look.error().is_none() && !prints.ready(self.look.path());
         moves |= self.look.waiting.step(i.dt, blank);
@@ -1177,7 +1172,7 @@ fn mixed(a: Four, b: Four, t: f32) -> Four {
 }
 fn why(p: &Pen, e: Error) -> &'static str {
     match e {
-        Error::Io(_) => p.tr("카드를 읽을 수 없음", "Can't read the card"),
+        Error::Io(_) | Error::Stopped => p.tr("카드를 읽을 수 없음", "Can't read the card"),
         Error::Missing => p.tr("사진 없음", "No photos"),
         Error::TooBig | Error::NoMemory => p.tr("너무 큰 그림", "Picture too big"),
         _ => p.tr("열 수 없는 사진", "Can't open this photo"),
@@ -1200,6 +1195,8 @@ impl Open {
     }
     /// The mat with the chosen print, or the picture over the whole screen
     fn top(&self, p: &mut Pen, prints: &Prints) {
+        // The print still has depth while it is coming off the mat.
+        p.l.wide = self.large && self.grow == 1. && p.m.wide() && self.look.info().is_some_and(|i| !i.stereo());
         let grown = kit::ease(self.grow);
         if self.grow < 1.0 {
             self.on_mat(p, prints, grown);
@@ -1239,7 +1236,7 @@ impl Open {
     fn says(&self, p: &mut Pen, at: (f32, f32)) {
         if let Some(e) = self.look.error().filter(|_| !self.look.is_here()) {
             let ext = ft_image::picture_kind(self.look.viewer.current().name());
-            let s = if matches!(e, Error::Io(_) | Error::Missing | Error::NoMemory) {
+            let s = if matches!(e, Error::Io(_) | Error::Missing | Error::NoMemory | Error::Stopped) {
                 why(p, e)
             } else {
                 ext.unwrap_or_else(|| why(p, e))

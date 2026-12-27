@@ -264,6 +264,7 @@ impl Letters {
     }
 }
 /// `h` rows of a display from `y0` on (blue 5, green 5, red 5 from the top) as RGB565 in tiles
+#[optimize(speed)]
 pub(super) fn tiles(dots: &[u16], (x0, y0): (usize, usize), w: usize, h: usize) -> Vec<u8> {
     // Both LCDs have complete 256-point rows, even at the foot of the glass.
     // Pack adjacent colours together and write them directly in chip order.
@@ -276,10 +277,21 @@ pub(super) fn tiles(dots: &[u16], (x0, y0): (usize, usize), w: usize, h: usize) 
             let pairs = tile.as_chunks_mut::<4>().0;
             for (y, base) in [0, 1, 4, 5, 16, 17, 20, 21].into_iter().enumerate() {
                 let row = &block[y * ROW..y * ROW + 8];
-                for (p, offset) in row.as_chunks::<2>().0.iter().zip([0, 2, 8, 10]) {
-                    let v = p[0] as u32 | (p[1] as u32) << 16;
-                    let rgb = (v & 0x001F_001F) << 11 | (v & 0x03E0_03E0) << 1 | (v >> 10 & 0x001F_001F);
-                    pairs[base + offset] = rgb.to_le_bytes();
+                // Neighbouring pixels share one conversion. Most of the background repeats that pair.
+                let dots = |i: usize| u32::from(row[i]) | u32::from(row[i + 1]) << 16;
+                let pair =
+                    |v: u32| ((v & 0x001F_001F) << 11 | (v & 0x03E0_03E0) << 1 | (v >> 10 & 0x001F_001F)).to_le_bytes();
+                let (a, b, c, d) = (dots(0), dots(2), dots(4), dots(6));
+                let first = pair(a);
+                pairs[base] = first;
+                if a == b && a == c && a == d {
+                    pairs[base + 2] = first;
+                    pairs[base + 8] = first;
+                    pairs[base + 10] = first;
+                } else {
+                    pairs[base + 2] = pair(b);
+                    pairs[base + 8] = pair(c);
+                    pairs[base + 10] = pair(d);
                 }
             }
         }
@@ -629,23 +641,28 @@ impl Thing for Shown {
             return;
         }
         let fresh = self.held.is_empty();
-        if fresh {
-            let Ok(held) = ft_base::room::zeros(PIXELS) else { return };
-            self.held = held;
+        // Keep just the two visible rectangles, without the padding of the LCD painter.
+        const INNER_POINTS: usize = 128 * 128;
+        if fresh && self.held.try_reserve_exact(INNER_POINTS + 48 * 32).is_err() {
+            self.fresh = true;
+            return;
         }
-        for (tex, x0, w, h) in [(INNER, 0, 128, 128), (OUTER, 128, 48, 32)] {
-            let rows = |d: &[u16], y: usize| y * ROW + x0..(y * ROW + x0 + w).min(d.len());
-            // only the rows that are not the same any more, in steps of a tile
-            let other = |y: &usize| fresh || self.dots[rows(&self.dots[..], *y)] != self.held[rows(&self.held, *y)];
+        for (tex, x0, w, h, start) in [(INNER, 0, 128, 128, 0), (OUTER, 128, 48, 32, INNER_POINTS)] {
+            let row = |y: usize| &self.dots[y * ROW + x0..][..w];
+            let stored = |y: usize| start + y * w..start + (y + 1) * w;
+            let other = |y: &usize| fresh || row(*y) != &self.held[stored(*y)];
             let Some(from) = (0..h).find(other).map(|y| y & !7) else { continue };
             let to = (0..h).rev().find(other).map_or(h, |y| (y | 7) + 1);
             let tiles = tiles(&self.dots[..], (x0, from), w, to - from);
             let part = Fill::Part { x: 0, y: from as u16, w: w as u16, h: (to - from) as u16, tiles };
             out.push(Upload { tex, what: part });
-            (from..to).for_each(|y| {
-                let k = rows(&self.held, y);
-                self.held[k.clone()].copy_from_slice(&self.dots[k]);
-            });
+            for y in from..to {
+                if fresh {
+                    self.held.extend_from_slice(row(y));
+                } else {
+                    self.held[stored(y)].copy_from_slice(row(y));
+                }
+            }
         }
     }
     fn sound(&mut self, e: &Event) -> Option<Voice> {
@@ -1062,6 +1079,7 @@ mod tests {
                 }
             }
         }
+        assert_eq!(h.0.thing.held.len(), 128 * 128 + 48 * 32);
         assert!(whole >= 2 && parts > 5, "{whole} whole ones, {parts} parts");
     }
 }

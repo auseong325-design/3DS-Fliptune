@@ -34,6 +34,7 @@ fn card() -> Mem {
     let srt = "1\n00:00:01,000 --> 00:59:00,000\n저 불빛이 보이면 거의 다 온 거야.\n그때까지만 걷자.\n";
     card.put("/Movies/등대까지 가는 길.srt", srt.as_bytes().to_vec());
     card.put("/Movies/Home_video_2008-08-24_1080p.avi", made::sized(3, (1920, 1080)));
+    card.put("/Movies/Home_video_2008-08-24_1080p.mp4", made::avi(3, 320));
     for (i, name) in NAMES.iter().enumerate().filter(|n| !n.1.contains("Night")) {
         let mut film = made::avi(40 + 7 * i as u32, 320);
         if name.contains("등대") {
@@ -195,6 +196,13 @@ fn main() {
             d.press(Keys::A);
             d.wait(400);
             d.shot(&format!("{name}-menu"));
+            d.press(Keys::B);
+            d.wait(500);
+            d.demo.films.push(("/Movies/Home_video_2008-08-24_1080p.mp4".into(), 40_000));
+            d.wait(800);
+            d.press(Keys::A);
+            d.wait(400);
+            d.shot(&format!("{name}-other"));
             d.press(Keys::B);
             d.demo.films.clear();
             d.wait(500);

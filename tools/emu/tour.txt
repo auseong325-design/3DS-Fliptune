@@ -6,8 +6,7 @@ shot first
 touch 96 14
 wait 1s
 press A
-wait 3s
-expect playing
+expect playing within 3s
 shot shelf
 press X
 wait 600ms
@@ -62,8 +61,7 @@ lid close
 wait 3s
 expect playing
 plug out
-wait 1s
-expect stopped
+expect stopped within 1s
 plug in
 lid open
 wait 1s

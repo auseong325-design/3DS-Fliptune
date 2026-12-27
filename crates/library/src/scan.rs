@@ -630,9 +630,10 @@ impl Scan {
             }
             "avi" | "divx" | "xvid" | "m4v" | "3gp" | "3g2" | "mpg" | "mpeg" | "vob" | "mts" | "m2ts" | "dpg"
             | "flv" | "f4v" | "ivf" | "ogv" | "ogm" | "rv" | "smk" | "bik" | "thp" | "moflex" | "mods" | "roq"
-            | "cin" | "cdxl" | "xl" | "fli" | "flc" | "flx" | "amv" => self.film(dir, e.name, e.size as u32),
+            | "cin" | "cpk" | "film" | "vqa" | "mve" | "4xm" | "vmd" | "anm" | "rpl" | "cmv" | "tgq" | "tgv"
+            | "tqi" | "cdxl" | "xl" | "fli" | "flc" | "flx" | "amv" => self.film(dir, e.name, e.size as u32),
             // Only a look inside tells whether there is a picture beside the sound.
-            "mp4" | "mov" | "mkv" | "webm" | "ts" | "wmv" | "asf" | "rm" | "rmvb" => {
+            "mp4" | "mov" | "mkv" | "webm" | "ts" | "wmv" | "asf" | "rm" | "rmvb" | "str" | "xa" | "wve" | "mad" => {
                 let path = files::join(&self.found.path(dir), e.name);
                 let size = e.size as u32;
                 if !self.retry && self.old.looked_at().any(|f| f == (&path, size)) {

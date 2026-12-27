@@ -21,9 +21,14 @@ ft-qr = { path = "../qr" }
 libm.workspace = true
 
 [features]
+wireless = []
 # See crates/text/src/marks.rs
 marks = ["ft-view/marks"]
 pc-test = ["ft-link/native"]
 
 [dev-dependencies]
 ft-soft.workspace = true
+
+[[example]]
+name = "wireless"
+required-features = ["wireless"]

@@ -300,8 +300,9 @@ pub async fn open_encoded(src: &mut dyn Source, name: &str, encoding: Option<Cha
         return Ok(book);
     }
     if h.starts_with(b"%PDF-") {
-        book.pdf = Some(pdf::Pdf::open(&mut input).await?);
-        book.format = Format::Pdf;
+        let pdf = pdf::Pdf::open(&mut input).await?;
+        book.format = if pdf.comic(&mut input).await? { Format::Comic } else { Format::Pdf };
+        book.pdf = Some(pdf);
         return Ok(book);
     }
     if matches!(h.get(60..68), Some(b"BOOKMOBI" | b"TEXtREAd")) {
@@ -427,6 +428,10 @@ pub async fn open_encoded(src: &mut dyn Source, name: &str, encoding: Option<Cha
     Ok(book)
 }
 impl Book {
+    /// A scanned PDF uses comic controls but keeps PDF positions on the card.
+    pub fn is_pdf(&self) -> bool {
+        self.pdf.is_some()
+    }
     pub fn chapters(&self) -> usize {
         if self.pages != 0 {
             return self.pages as usize;

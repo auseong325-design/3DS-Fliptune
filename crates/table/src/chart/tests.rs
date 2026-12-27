@@ -17,6 +17,7 @@ fn chart() -> Chart {
         small: Small::new(0),
         names: None,
         months: Vec::new(),
+        names_failed: false,
         now: Month::default(),
         old: None,
         slide: 0.0,
@@ -188,6 +189,21 @@ fn the_box_is_ticked() {
     assert!(is_on(&h.demo));
     h.press(&card, Keys::X);
     assert!(!is_on(&h.demo));
+}
+#[test]
+fn the_index_is_asked_again_even_if_the_present_month_can_be_read() {
+    let out = AtomicBool::new(false);
+    let card = Moody {
+        card: Mem::new(),
+        fails: |call: &str, p: &str| call == "list" && p.ends_with("/Heard") && out.load(Relaxed),
+    };
+    listen(&card, (2026, 11), 0..4);
+    out.store(true, Relaxed);
+    let mut h = on(&card);
+    assert!(h.page.names_failed && !h.page.now.failed);
+    out.store(false, Relaxed);
+    h.wait(&card, 2200);
+    assert!(!h.page.names_failed && h.page.months.contains(&(2026, 11)));
 }
 #[test]
 fn a_card_that_does_not_answer() {

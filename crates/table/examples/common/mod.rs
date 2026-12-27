@@ -285,6 +285,8 @@ impl Desk {
     }
     pub fn with(id: &str, look: Look, page: Box<dyn Toy>, only: &str, card: Mem) -> Desk {
         let mut demo = Demo::new();
+        demo.status.wide = std::env::var_os("FT_WIDE").is_some();
+        demo.settings[Setting::Wide as usize] = demo.status.wide as i32;
         demo.status.language = if look.korean { 1 } else { longest().or(other()).unwrap_or(2) };
         for (s, v) in [
             (Setting::Language, demo.status.language),
@@ -423,10 +425,20 @@ impl Desk {
         self.page.bottom(&m, &mut l[1], &mut self.letters);
         self.took[1] += begin.elapsed().as_micros() as u32;
         // what a name needs of the second files comes at once here
-        for _ in 0..8 {
-            let Some(&n) = self.letters.wants().first() else { break };
-            let name = MORE.iter().find(|m| m.0 == n.font).unwrap().1;
-            self.letters.give(n, letters_of(name)[n.at as usize..][..n.len as usize].to_vec());
+        for _ in 0..32 {
+            let wants = self.letters.wants();
+            if wants.is_empty() {
+                break;
+            }
+            for n in wants {
+                let name = if n.is_batang() { "batang" } else { MORE.iter().find(|m| m.0 == n.font).unwrap().1 };
+                let mut f = std::fs::File::open(root().join(format!("assets/fonts/{name}.ftf"))).unwrap();
+                use std::io::{Read, Seek, SeekFrom};
+                f.seek(SeekFrom::Start(n.at.into())).unwrap();
+                let mut bytes = vec![0; n.len as usize];
+                f.read_exact(&mut bytes).unwrap();
+                self.letters.give(n, bytes);
+            }
             l = <[List; 2]>::default();
             self.page.top(&m, &mut l[0], &mut self.letters);
             self.page.bottom(&m, &mut l[1], &mut self.letters);
@@ -477,7 +489,13 @@ impl Desk {
         for l in &l {
             assert_eq!(self.chip.missing(l), [], "a picture that is in no loaded group (`Toy::also`) or not uploaded");
         }
-        let top = self.chip.draw(&l[0], 400, 240, 0.0);
+        let top = if l[0].wide {
+            let n = self.chip.count(&l[0]);
+            println!("wide: {} orders, {} triangles, {} logical points", n.orders, n.triangles, n.points);
+            self.chip.wide(&l[0])
+        } else {
+            self.chip.draw(&l[0], 400, 240, 0.0)
+        };
         let low = self.chip.draw(&l[1], 320, 240, 0.0);
         Image::below(&[top, low], 0)
     }

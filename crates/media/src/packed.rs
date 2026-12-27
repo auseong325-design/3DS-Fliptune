@@ -92,6 +92,7 @@ fn beside_songs(ext: &str) -> bool {
                 | "ini"
                 | "db"
                 | "lrc"
+                | "cdg"
                 | "sf2"
                 | "sf3"
                 | "doc"
@@ -833,6 +834,22 @@ fn look(src: &mut dyn Source, name: &str, inside: bool) -> Res<Info> {
     Ok(all)
 }
 
+/// The companion with the same name as the numbered member, in the same folder inside a ZIP.
+pub fn companion(mut src: Box<dyn Source>, name: &str, ext: &str) -> Res<Box<dyn Source>> {
+    let (file, n) = render::split(name).ok_or(Error::Missing)?;
+    if files::ext(file) != "zip" {
+        return Err(Error::Missing);
+    }
+    let mut set = Set::read(&mut *src, file)?;
+    let src = Shared::new(src);
+    let (song, _) = set.find(n.max(1) as usize, &src)?;
+    let own = &set.names[set.songs[song].member];
+    let (stem, _) = own.rsplit_once('.').ok_or(Error::Missing)?;
+    let want = format!("{stem}.{ext}");
+    let i = set.names.iter().position(|other| other.eq_ignore_ascii_case(&want)).ok_or(Error::Missing)?;
+    set.open(i, &src, &Ways::default())
+}
+
 /// The files of an archive for a song in it that wants others. The decoder asks in its own thread, so it has its own view of
 /// the archive.
 struct Within {
@@ -1149,6 +1166,16 @@ mod tests {
                 assert!(matches!(play(&z, "x.zip*1"), Err(Error::Unsupported(_))));
             }
         }
+    }
+    #[test]
+    fn numbered_karaoke() {
+        let pcm = wav(&sound(1));
+        let archive = zip(&[("a/Song.wav", &pcm), ("b/Song.wav", &pcm), ("b/song.CDG", b"other")]);
+        assert!(companion(Box::new(archive.clone()), "x.zip*1", "cdg").is_err());
+        let mut file = companion(Box::new(archive), "x.zip*2", "cdg").unwrap();
+        let mut data = [0; 5];
+        file.read_at(0, &mut data).unwrap();
+        assert_eq!(&data, b"other");
     }
     /// One long file and its sheet, whose name for it is an old one
     #[test]

@@ -224,9 +224,6 @@ fn the_drawings_of_the_other_edition() {
 
 // ---- the page
 
-fn letters_file(name: &str) -> Vec<u8> {
-    std::fs::read(std::format!("{}/../../assets/fonts/{name}.ftf", env!("CARGO_MANIFEST_DIR"))).unwrap()
-}
 /// A page, a hand and a worker
 struct Table {
     page: Page,
@@ -238,16 +235,7 @@ struct Table {
 }
 impl Table {
     fn new() -> Table {
-        let mut letters = Type::new();
-        for (f, name) in [
-            (ft_draw::Font::Small, "small"),
-            (ft_draw::Font::Body, "body"),
-            (ft_draw::Font::Bold, "bold"),
-            (ft_draw::Font::Title, "title"),
-            (ft_draw::Font::Pen, "pen"),
-        ] {
-            letters.add(f, letters_file(name)).unwrap();
-        }
+        let letters = crate::hands::letters(&crate::hands::FONTS);
         Table { page: Page::new(), demo: Demo::new(), works: vec![], now: 1000, letters, draws: true }
     }
     fn frame(&mut self, card: &dyn Files, touch: Option<(f32, f32)>, keys: Keys) {

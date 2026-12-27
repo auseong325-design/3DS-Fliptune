@@ -54,9 +54,15 @@ fn all_pages(c: &mut Console) {
     let mut black = List::default();
     black.clear(ft_draw::Rgba([0, 0, 0, 255]));
     assert!(c.frame("black", &black, &black, BOTH, 0.0).drawn);
-    for (i, s) in pages::all().into_iter().enumerate() {
+    for (i, mut s) in pages::all().into_iter().enumerate() {
         c.groups(s.groups.into_iter().map(|(n, d)| (n, Group::parse(d).unwrap())).collect(), s.gone);
         c.uploads(s.uploads);
+        if s.top.cameras.is_empty() {
+            s.top.wide = true;
+            let done = c.frame(&format!("wide {i}"), &s.top, &s.low, BOTH, 0.);
+            assert!(done.drawn && !done.cut);
+            s.top.wide = false;
+        }
         for depth in [s.depth, 1.0, 0.0] {
             for k in 0..3 {
                 let done = c.frame(&format!("page {i}, depth {depth}, {k}"), &s.top, &s.low, BOTH, depth);

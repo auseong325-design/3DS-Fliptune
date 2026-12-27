@@ -3,7 +3,7 @@ use super::*;
 use ft_base::sync::{fifo, Rx, Tx};
 use ft_view::model::{Say, Voice};
 use tape::{Reader, Reel};
-use work::{Bench, Go, Job, Work};
+use work::{Bench, Go, Job, Watch, Work};
 
 struct Feed {
     n: Note,
@@ -56,7 +56,7 @@ impl Job for Feed {
 }
 pub(super) struct Player {
     rx: Rx<Res<Arc<Voice>>>,
-    work: Work,
+    work: Watch,
     cut: Cut,
     rate: usize,
     sent: usize,
@@ -68,8 +68,8 @@ impl Player {
         let (tx, rx) = fifo(2);
         let work =
             Work::new(Feed { n: n.clone(), r: None, reel: Reel::new(cut, file.strip.peak), part: Vec::new(), tx });
-        out.push(Intent::Work(work.clone()));
-        Self { rx, work, cut, rate: file.layout.rate as usize, sent: 0, base: 0, join: 0 }
+        let watch = work.send(out);
+        Self { rx, work: watch, cut, rate: file.layout.rate as usize, sent: 0, base: 0, join: 0 }
     }
     pub fn tick(&mut self, m: &Moment, out: &mut Vec<Intent>, at: &mut usize) -> Res<bool> {
         let mut heard = self.base;

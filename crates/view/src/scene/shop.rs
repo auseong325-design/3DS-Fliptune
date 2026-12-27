@@ -729,16 +729,16 @@ impl Theme for Shop {
         let lamp = if feel.on { &a::LAMP_ON } else { &a::LAMP };
         centred(p.list, lamp, r.x + r.w - 9.0, r.y + 20.0, Rgba::WHITE);
         let w = at.w - 10.0;
-        let apart = p.words.tongue.is_tall() as u32 as f32;
-        label(p, Font::Body, Rect::new(r.x + 7.0, r.y + 2.0 - apart, w, 13.0), Align::Left, ink, text);
-        label(
-            p,
-            Font::Small,
-            Rect::new(r.x + 7.0, r.y + 15.0 + apart, w - 13.0, 10.0),
-            Align::Left,
-            if feel.on { RED } else { NOTE },
-            value,
-        );
+        let one = Rect::new(r.x + 7.0, r.y + 2.0, w, 13.0);
+        let two = Rect::new(r.x + 7.0, r.y + 15.0, w - 13.0, 10.0);
+        let (font, one, two) = if p.words.tongue.is_tall() {
+            let (a, b) = build::stacked(p.words.tongue.script, r.middle().1, one, two);
+            (Font::Small, a, b)
+        } else {
+            (Font::Body, one, two)
+        };
+        label(p, font, one, Align::Left, ink, text);
+        label(p, Font::Small, two, Align::Left, if feel.on { RED } else { NOTE }, value);
         join(p.list, from);
     }
     fn head(&mut self, p: &mut Pen, text: &str, note: &str, buttons: Option<[Feel; 2]>) {

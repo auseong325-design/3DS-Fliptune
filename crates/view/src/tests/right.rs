@@ -232,3 +232,17 @@ fn what_stays() {
     b.he.wait(100);
     assert_eq!(b.he.wishes(), [Intent::Next]);
 }
+
+#[test]
+fn removing_with_select_follows_the_swipe_even_for_the_left_hand() {
+    let mut b = Both::new("ar", -1, 1);
+    for r in [&mut b.en, &mut b.he] {
+        r.demo.settings[Setting::LeftHand as usize] = 1;
+        r.press(Keys::DOWN);
+        r.keep(Keys::SELECT, 80);
+    }
+    b.press(Keys::SELECT | Keys::LEFT, Keys::SELECT | Keys::RIGHT);
+    for r in [&mut b.en, &mut b.he] {
+        assert!(matches!(r.wishes().as_slice(), [Intent::Remove(_)]));
+    }
+}

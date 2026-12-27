@@ -325,11 +325,7 @@ impl Timing {
     fn loaded(&mut self, m: &Moment) -> bool {
         let State::Reading(asked) = &self.state else { return false };
         self.waited += (m.dt * 1000.0) as u32;
-        let answer = match asked.take() {
-            Some(a) => a,
-            None if asked.is_over() => Err(Error::Stopped),
-            None => return false,
-        };
+        let Some(answer) = asked.take() else { return false };
         match answer {
             Ok(r) => {
                 self.raw = Raw::read(r.text.as_deref().unwrap_or_default());

@@ -15,7 +15,7 @@ cargo build -q --release -p ft-view --example tour --example toy --features ft-v
 cargo build -q --release -p ft-table --examples --features ft-table/marks
 to=${CARGO_TARGET_DIR:-target}/release/examples
 themes=$(sed -n 's/^    Entry { id: "\([a-z0-9-]*\)".*/\1/p' crates/view/src/themes/mod.rs)
-pages=$(cd crates/table/examples && ls *.rs | sed 's/\.rs$//' | grep -vxE 'carry|photo|stub|kit')
+pages=$(cd crates/table/examples && ls *.rs | sed 's/\.rs$//' | grep -vxE 'carry|photo|stub|kit|wireless')
 wanted() { [ -z "$only" ] || [[ " $only " == *" $1 "* ]]; }
 only=$*
 {

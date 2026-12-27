@@ -715,17 +715,20 @@ impl Machine {
 /// A thread of the player that never comes back would stop everything without a word. The hand may take its time, and a
 /// console that is switched off needs no watchman.
 fn watch(w: &Arc<World>) {
+    // Checking the clock must not keep the whole machine alive after shutdown.
+    let sim = Arc::downgrade(&w.sim);
     let w = Arc::downgrade(w);
     std::thread::spawn(move || {
         let (mut last, mut same) = (0, 0);
         loop {
             std::thread::sleep(std::time::Duration::from_secs(1));
-            let Some(w) = w.upgrade().filter(|w| !w.sim.over()) else { return };
-            let beats = w.sim.beats.load(std::sync::atomic::Ordering::Relaxed);
-            let turn = w.sim.turn();
+            let Some(sim) = sim.upgrade().filter(|s| !s.over()) else { return };
+            let beats = sim.beats.load(std::sync::atomic::Ordering::Relaxed);
+            let turn = sim.turn();
             same = if beats == last && turn != Some(crate::sim::Who::Hand) { same + 1 } else { 0 };
             last = beats;
             if same == 60 {
+                let Some(w) = w.upgrade().filter(|w| !w.sim.over()) else { return };
                 // not eprintln: a test would swallow it
                 let mut e = std::io::stderr();
                 _ = writeln!(e, "nothing has moved for a minute; the turn is with {turn:?}");

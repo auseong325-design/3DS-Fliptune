@@ -15,14 +15,14 @@ const RIM: usize = 2;
 const PLACES: [(char, Place); 2] = [('c', Place::Ctr), ('d', Place::Dsi)];
 
 /// A sticker by its name, with the letter of its place before it; empty: none
-fn names(card: &dyn Files) -> Vec<String> {
+fn names(card: &dyn Files) -> Option<Vec<String>> {
     let mut all = Vec::new();
     for (letter, place) in PLACES {
-        let mut some = stamps::list(card, place).unwrap_or_default();
+        let mut some = stamps::list(card, place).ok()?;
         some.sort_unstable_by(|a, b| b.cmp(a));
         all.extend(some.into_iter().map(|n| alloc::format!("{letter}{n}")));
     }
-    all
+    Some(all)
 }
 fn picture(card: &dyn Files, name: &str) -> Option<Vec<u8>> {
     let letter = name.chars().next()?;
@@ -85,7 +85,7 @@ impl One {
     }
 }
 pub struct Stickers {
-    list: Option<Asked<Vec<String>>>,
+    list: Option<Asked<Option<Vec<String>>>>,
     names: Option<Vec<String>>,
     inside: One,
     next: One,
@@ -104,7 +104,7 @@ impl Stickers {
             self.inside.set(name, out);
             self.list = Some(asks::read(out, |card, _| Some(names(card))));
         }
-        if let Some(all) = self.list.as_ref().and_then(Asked::take) {
+        if let Some(Some(all)) = self.list.as_ref().and_then(Asked::take) {
             self.names = Some(all);
             self.wait(out);
         }

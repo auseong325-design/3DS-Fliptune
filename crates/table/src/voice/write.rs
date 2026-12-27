@@ -11,7 +11,7 @@ use ft_base::{
 };
 use ft_drawer::voice::{self, Format};
 use tape::{Reader, Reel};
-use work::{Bench, Go, Job, Work};
+use work::{Bench, Go, Job, Watch, Work};
 
 const GROUP: usize = 4 * 505;
 pub(super) const LIMIT: usize = 120_000_000;
@@ -36,7 +36,7 @@ pub(super) struct Writing {
     tx: Tx<Vec<i16>>,
     end: Arc<AtomicBool>,
     answer: Rx<Res<Note>>,
-    work: Work,
+    work: Watch,
 }
 impl Writing {
     pub fn start(out: &mut Vec<Intent>, date: Date, format: Format, song: Song, edit: Option<(Note, Reel)>) -> Self {
@@ -67,8 +67,8 @@ impl Writing {
             stage: 0,
         };
         let work = Work::new(writer);
-        out.push(Intent::Work(work.clone()));
-        Self { capturing, percent: 0, progress, pending: Vec::with_capacity(GROUP), tx, end, answer, work }
+        let watch = work.send(out);
+        Self { capturing, percent: 0, progress, pending: Vec::with_capacity(GROUP), tx, end, answer, work: watch }
     }
     pub fn advanced(&mut self) -> bool {
         let new = self.progress.load(Acquire);

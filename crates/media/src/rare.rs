@@ -115,6 +115,71 @@ fn qoa() -> Vec<u8> {
     }
     b
 }
+fn minor() -> Vec<(&'static str, Vec<u8>, Codec, u64)> {
+    let mut h = alloc::vec![0;128];
+    h[65..69].copy_from_slice(b"FSSD");
+    h[83..87].copy_from_slice(&(36u32 + 8192).to_be_bytes());
+    h.extend(b"HCOM");
+    h.extend(be(&[
+        (65537, 4),
+        (0, 4),
+        (1, 4),
+        (1, 4),
+        (3, 2),
+        (1, 2),
+        (2, 2),
+        (65535, 2),
+        (5, 2),
+        (65535, 2),
+        (251, 2),
+        (128, 2),
+    ]));
+    h.extend(noise(8192));
+    let mut aud = le(&[(22050, 2), (1032 * 64, 4), (2048 * 64, 4), (0, 1), (1, 1)]);
+    for _ in 0..64 {
+        aud.extend(le(&[(1024, 2), (2048, 2), (0xdeaf, 4)]));
+        for _ in 0..16 {
+            aud.push(125);
+            aud.extend(noise(62));
+            aud.push(0xc3);
+        }
+    }
+    let aif = |id: &[u8; 4]| {
+        let mut b = b"FORM".to_vec();
+        b.extend((50u32 + 131072).to_be_bytes());
+        b.extend(b"AIFCCOMM");
+        b.extend(be(&[(22, 4), (2, 2), (65536, 4), (16, 2), (0x400e, 2), (0xac44, 2), (0, 4), (0, 2)]));
+        b.extend(id);
+        b.extend(b"SSND");
+        b.extend(be(&[(131080, 4), (0, 4), (0, 4)]));
+        b.extend(noise(131072));
+        b
+    };
+    alloc::vec![
+        ("aud", aud, Codec::Snd1, 131072),
+        ("hcom", h, Codec::Pcm, 65537),
+        ("aifc", aif(b"SDX2"), Codec::Sdx2, 65536),
+        ("aifc", aif(b"CBD2"), Codec::Cbd2, 65536)
+    ]
+}
+#[test]
+fn minor_sound() {
+    for (name, b, codec, n) in minor() {
+        let file = Counted::new(b.clone());
+        let m = file.open().unwrap();
+        assert_eq!((m.stream().codec, m.stream().length()), (codec, n));
+        same_everywhere(&file, 5);
+        damaged(&[b], &alloc::format!("broken.{name}"), 183, 1000);
+    }
+}
+#[test]
+#[ignore]
+fn write_minor() {
+    let dir = std::path::PathBuf::from(std::env::var("RARE").unwrap());
+    for (name, b, codec, _) in minor() {
+        std::fs::write(dir.join(alloc::format!("{codec:?}.{name}")), b).unwrap();
+    }
+}
 /// Every file with its codec and length, 0 where only the decoder knows
 fn all() -> Vec<(&'static str, Vec<u8>, Codec, u64)> {
     let mut aea = [&[0, 8, 0, 0][..], b"Song"].concat();

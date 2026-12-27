@@ -63,6 +63,35 @@ fn whose_mpeg4() {
     }
 }
 #[test]
+fn screen_recordings() {
+    for (four, video) in [
+        (b"VP40", Video::Vp4),
+        (b"VP70", Video::Vp7),
+        (b"VP71", Video::Vp7),
+        (b"ZMBV", Video::Zmbv),
+        (b"TSCC", Video::Tscc),
+        (b"CSCD", Video::Cscd),
+        (b"MSZH", Video::Mszh),
+        (b"ZLIB", Video::Zlib),
+    ] {
+        let data = mpeg4(four);
+        let f = Film::open(data.as_slice(), "wrong.flv").unwrap();
+        assert_eq!(f.info().video(), Some(video));
+    }
+    for (tag, video) in [(3, Video::FlashSv), (6, Video::FlashSv2)] {
+        let mut data = b"FLV\x01\x01\0\0\0\x09\0\0\0\0".to_vec();
+        data.extend([9, 0, 0, 10, 0, 0, 0, 0, 0, 0, 0]);
+        data.extend([16 + tag, 0x31, 0x40, 0x30, 200, 0, 0, 0, 0, 0]);
+        data.extend([0, 0, 0, 21]);
+        let mut f = Film::open(data.as_slice(), "wrong.avi").unwrap();
+        let i = f.info();
+        assert_eq!((i.video(), i.width, i.height), (Some(video), 320, 200));
+        let mut b = Vec::new();
+        assert!(f.packet(&mut b).unwrap().unwrap().key);
+        assert_eq!(b, data[if tag == 6 { 24 } else { 25 }..34]);
+    }
+}
+#[test]
 fn pictures_and_places() {
     for o in &ALL {
         let mut f = Film::open(o.data, o.name).unwrap_or_else(|e| panic!("{}: {e:?}", o.name));
@@ -216,6 +245,176 @@ fn broken() {
                 }
             }
             hurt.iter().zip(was).rev().for_each(|(&p, w)| b[p] = w);
+        }
+    }
+}
+
+#[test]
+fn playstation_sectors() {
+    for (prefix, size, mode) in [(0, 2352, 2), (44, 2352, 8), (0, 2336, 8)] {
+        let mut data = vec![0; prefix + 3 * size];
+        if prefix != 0 {
+            data[..4].copy_from_slice(b"RIFF");
+            data[8..12].copy_from_slice(b"CDXA");
+        }
+        for (i, s) in data[prefix..].chunks_exact_mut(size).enumerate() {
+            if size == 2352 {
+                s[1..11].fill(255);
+            }
+            let h = &mut s[size - 2336..];
+            if i == 1 {
+                h[2..4].copy_from_slice(&[4, 1]);
+                h[8..2312].fill(11);
+                continue;
+            }
+            h[2] = mode;
+            h[8..16].copy_from_slice(&[0x60, 1, 1, 0x80, (i / 2) as u8, 0, 2, 0]);
+            h[20..28].copy_from_slice(&[0, 8, 0, 0, 64, 1, 240, 0]);
+            h[40..2056].fill((i + 1) as u8);
+        }
+        let mut f = Film::open(data.as_slice(), "wrong.mov").unwrap();
+        assert_eq!(f.info().video(), Some(Video::Mdec));
+        let mut b = Vec::new();
+        assert_eq!(f.packet(&mut b).unwrap().unwrap().track, 0);
+        assert_eq!(b, [vec![1; 2016], vec![3; 32]].concat());
+        assert_eq!(f.packet(&mut b).unwrap().unwrap().track, 1);
+        assert_eq!(b, vec![11; 2304]);
+        assert!(f.packet(&mut b).unwrap().is_none());
+        assert_eq!(f.seek(1000).unwrap(), 0);
+        let cut = &data[..prefix + 2 * size];
+        let mut f = Film::open(cut, "short.str").unwrap();
+        assert!(f.packet(&mut b).ok().flatten().is_none());
+    }
+}
+
+#[test]
+fn saturn_planes() {
+    let mut data = vec![0; 96];
+    data[..4].copy_from_slice(b"FILM");
+    data[7] = 96;
+    data[8..12].copy_from_slice(b"1.09");
+    data[16..20].copy_from_slice(b"FDSC");
+    data[24..28].copy_from_slice(b"cvid");
+    data[31] = 224;
+    data[35] = 64;
+    data[37..42].copy_from_slice(&[2, 16, 0, 0x56, 0x22]);
+    data[48..52].copy_from_slice(b"STAB");
+    data[59] = 15;
+    data[63] = 2;
+    data[71] = 8;
+    data[72..76].fill(255);
+    data[83] = 8;
+    data[87] = 12;
+    data[95] = 1;
+    data.extend(0..20);
+    let mut f = Film::open(data.as_slice(), "wrong.str").unwrap();
+    assert_eq!(f.info().video(), Some(Video::Cinepak));
+    let mut b = Vec::new();
+    assert_eq!(f.packet(&mut b).unwrap().unwrap().track, 1);
+    assert_eq!(b, [0, 1, 4, 5, 2, 3, 6, 7]);
+    assert_eq!(f.packet(&mut b).unwrap().unwrap().track, 0);
+    assert_eq!(b, (8..20).collect::<Vec<_>>());
+}
+
+#[test]
+fn films_from_a_game_disc() {
+    fn check(data: Vec<u8>, video: Video, bytes: &[u8]) {
+        let mut f = Film::open(data.as_slice(), "wrong.avi").unwrap();
+        let i = f.info();
+        assert_eq!((i.video(), i.width, i.height), (Some(video), 320, 200));
+        let mut buf = Vec::new();
+        for _ in 0..2 {
+            let p = f.packet(&mut buf).unwrap().unwrap();
+            assert_eq!((p.track, p.key, p.pts), (0, true, 0));
+            assert!(buf.ends_with(bytes));
+            assert_eq!(f.seek(0).unwrap(), 0);
+        }
+    }
+    let mut vqa = vec![0; 62];
+    vqa[..4].copy_from_slice(b"FORM");
+    vqa[8..16].copy_from_slice(b"WVQAVQHD");
+    vqa[19] = 42;
+    vqa[20] = 2;
+    vqa[24..30].copy_from_slice(&[1, 0, 64, 1, 200, 0]);
+    vqa[32] = 15;
+    vqa.extend(b"VQFL\0\0\0\x02XYVQFR\0\0\0\x04abcd");
+    check(vqa, Video::Vqa, b"abcdXY");
+
+    let mut mve = b"Interplay MVE File\x1a\0".to_vec();
+    mve.resize(26, 0);
+    let frame = [4, 0, 5, 0, 40, 0, 25, 0, 6, 0, 2, 0, 0x50, 0xc3, 0, 0, 1, 0, 4, 0, 17, 0, 1, 2, 3, 4];
+    mve.extend([frame.len() as u8, 0, 3, 0]);
+    mve.extend(frame);
+    check(mve, Video::Interplay, &[1, 2, 3, 4]);
+
+    let mut vmd = vec![0; 816 + 22];
+    vmd[0..2].copy_from_slice(&[0x2e, 3]);
+    vmd[6] = 1;
+    vmd[12..16].copy_from_slice(&[64, 1, 200, 0]);
+    vmd[18] = 1;
+    vmd[812..816].copy_from_slice(&816u32.to_le_bytes());
+    vmd[818..822].copy_from_slice(&838u32.to_le_bytes());
+    vmd[822] = 2;
+    vmd[824] = 4;
+    vmd.extend(b"test");
+    check(vmd, Video::Vmd, b"test");
+
+    let mut four = b"RIFF\0\0\0\x004XMVLIST\x40\0\0\0HEADstd_".to_vec();
+    four.resize(36, 0);
+    four.extend(15f32.to_le_bytes());
+    four.extend(b"vtrk");
+    four.resize(76, 0);
+    four.extend(320u32.to_le_bytes());
+    four.extend(200u32.to_le_bytes());
+    four.extend(b"LIST\0\0\0\0MOVILIST\0\0\0\0FRAMifrm\x04\0\0\0test");
+    check(four, Video::FourXm, b"ifrm\x04\0\0\0test");
+}
+
+#[test]
+fn catalogue_pages_and_chunks() {
+    let mut anm = vec![0; 2816 + 10 + 8];
+    anm[..12].copy_from_slice(b"LPF \0\x01\x01\0\x01\0\0\0");
+    anm[14..24].copy_from_slice(b"\0\x05ANIM\x40\x01\xc8\0");
+    anm[29] = 1;
+    anm[31] = 1;
+    anm[68] = 30;
+    anm[1282] = 1;
+    anm[2824] = 8;
+    anm[2826..].copy_from_slice(b"one page");
+    let mut cin = vec![0; 48];
+    cin[2..4].copy_from_slice(&[170, 85]);
+    cin[8..17].copy_from_slice(&[64, 1, 200, 0, 34, 86, 0, 0, 16]);
+    cin[24] = 12;
+    cin[32..36].copy_from_slice(&[85, 170, 85, 170]);
+    cin[36..].copy_from_slice(b"first packet");
+    let mut ea = vec![0; 48];
+    ea[..4].copy_from_slice(b"TGQs");
+    ea[7..12].copy_from_slice(&[48, 1, 64, 0, 200]);
+    ea[44..].copy_from_slice(b"last");
+    let mut rpl = b"ARMovie\nname\nrights\nvideo\n130\n320\n200\n16\n15\n0\n0\n0\n0\n1\n0\n0\n0\n100\n".to_vec();
+    rpl.resize(100, 0);
+    rpl.extend(b"128,8;0\n");
+    rpl.resize(128, 0);
+    rpl.extend(b"one part");
+    for (data, video, tail) in [
+        (anm, Video::Anm, b"one page".as_slice()),
+        (cin, Video::Delphine, b"first packet"),
+        (ea, Video::Tgq, b"last"),
+        (rpl, Video::Escape130, b"one part"),
+    ] {
+        let mut f = Film::open(data.as_slice(), "other.avi").unwrap();
+        assert_eq!((f.info().video(), f.info().width, f.info().height), (Some(video), 320, 200));
+        let mut b = Vec::new();
+        for _ in 0..2 {
+            let p = f.packet(&mut b).unwrap().unwrap();
+            assert_eq!((p.track, p.pts, p.key), (0, 0, true));
+            assert!(b.ends_with(tail));
+            assert_eq!(f.seek(0).unwrap(), 0);
+        }
+        for n in (0..data.len()).step_by(7) {
+            if let Ok(mut f) = Film::open(&data[..n], "cut.avi") {
+                let _ = f.packet(&mut b);
+            }
         }
     }
 }

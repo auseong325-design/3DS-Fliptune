@@ -4,7 +4,7 @@
 use super::{above, memo::Place, PAIRS};
 use crate::{
     kit::{self, Askew, Pen},
-    work::{Bench, Go, Job, Work, BUSY},
+    work::{Bench, Go, Job, Watch, Work, BUSY},
 };
 use alloc::{boxed::Box, string::String, sync::Arc, vec::Vec};
 use core::sync::atomic::{AtomicU32, Ordering::Relaxed};
@@ -331,7 +331,7 @@ type Of = (u32, u16);
 pub struct Prints {
     /// `None`: there is none to be had.
     kept: Vec<(Of, Option<Print>)>,
-    asks: Option<(Of, Work, Answer)>,
+    asks: Option<(Of, Watch, Answer)>,
     /// The one that is wanted, and milliseconds since then
     wants: Option<(Of, u32)>,
     /// The one in the texture, its size, and how far it is there
@@ -348,7 +348,11 @@ impl Prints {
             (Some(w), Some(of)) if w.0 == of => w.1 = w.1.saturating_add(dt),
             (w, of) => *w = of.map(|of| (of, 0)),
         }
-        if let Some((of, answer)) = self.asks.as_ref().and_then(|(of, _, a)| Some((*of, a.get()?.take()?))) {
+        if let Some((of, answer)) = self.asks.as_ref().and_then(|(of, w, a)| {
+            let mut slot = a.get()?;
+            let picture = slot.take().or_else(|| w.is_over().then_some(None))?;
+            Some((*of, picture))
+        }) {
             self.asks = None;
             if self.kept.len() >= KEPT {
                 _ = self.kept.remove(0);
@@ -386,8 +390,8 @@ impl Prints {
             None => {
                 if self.asks.is_none() && self.wants.is_some_and(|w| w.1 >= CALM) {
                     let (work, answer) = Camera::job(film.path, film.place, new);
-                    out.push(Intent::Work(work.clone()));
-                    self.asks = Some((of, work, answer));
+                    let watch = work.send(out);
+                    self.asks = Some((of, watch, answer));
                 }
                 false
             }

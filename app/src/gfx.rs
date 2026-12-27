@@ -69,7 +69,8 @@ const _: () = assert!(size_of::<GfxCmd>() == 16 && size_of::<GfxLook>() == 2088 
 extern "C" {
     fn gfx_open() -> bool;
     fn gfx_close();
-    fn gfx_begin(top: *const GfxList, low: *const GfxList, depth: f32) -> bool;
+    fn gfx_begin(top: *const GfxList, low: *const GfxList, depth: f32, wide: bool) -> bool;
+    fn gfx_pause();
     fn gfx_group(group: u32, data: *const u8, len: u32, e: *const GfxEntry, n: u32) -> bool;
     fn gfx_room(len: u32) -> *mut u8;
     fn gfx_no_room(mem: *mut u8);
@@ -265,6 +266,11 @@ impl Gfx {
         // SAFETY: may be called at any time
         unsafe { gfx_try_again() }
     }
+    pub fn pause(&mut self) {
+        // SAFETY: between frames, before the system takes the GPU.
+        unsafe { gfx_pause() }
+        self.redraw();
+    }
     /// At most once for each VBlank; waits until the picture chip has finished the frame before. `depth`: 0 to 1.
     pub fn frame(&mut self, top: &List, low: &List, fresh: Fresh, depth: f32) -> Done {
         if self.over {
@@ -278,8 +284,9 @@ impl Gfx {
         self.stale.top |= fresh.top;
         self.stale.bottom |= fresh.bottom;
         // changing between one picture and two costs a frame, so a slider that trembles near the end must not do it all the time
+        let wide = top.wide && self.plain == 0 && top.cameras.is_empty();
         let least = if self.depth > 0.0 { STEP } else { 2.0 * STEP };
-        let depth = if depth < least || self.plain >= FLAT { 0.0 } else { depth.min(1.0) };
+        let depth = if wide || depth < least || self.plain >= FLAT { 0.0 } else { depth.min(1.0) };
         // a new list was made for just this depth: the pictures of a 3D photo lie exactly so deep that each fills the screen of one eye
         let exact = fresh.top && depth > 0.0 && self.depth > 0.0 && depth != self.depth;
         if exact || (depth - self.depth).abs() >= STEP || (depth == 0.0 && self.depth != 0.0) {
@@ -314,7 +321,7 @@ impl Gfx {
 
         // SAFETY: `lists`, `raw` and `self.looks` live and stay as they are until `gfx_end`; the C side checks every number in
         // them against the lengths.
-        if !unsafe { gfx_begin(top, low, self.depth) } {
+        if !unsafe { gfx_begin(top, low, self.depth, wide) } {
             return Done { again: true, ..Done::default() };
         }
         // it waits for the one before
@@ -378,7 +385,7 @@ impl Gfx {
         unsafe { gfx_end(&mut t) };
         if lists.iter().any(Option::is_some) {
             let solid = lists.iter().flatten().any(|l| l.n_cameras > 0);
-            self.out = Some(solid || lists[0].is_some() && self.depth > 0.0);
+            self.out = Some(solid || lists[0].is_some() && (wide || self.depth > 0.0));
         }
         self.stale = Fresh::default();
         Done { again: !self.covers.is_empty(), drawn: true, refused, cut: t.cut, cpu: t.cpu_us, chip: t.chip_us }
@@ -412,10 +419,19 @@ impl Gfx {
             if let Some(k) = self.looks.iter_mut().find(|k| k.look == *l) {
                 k.idle = 0;
             } else if let Some(k) = self.looks.iter_mut().find(|k| k.idle > 0 && k.look.same_tables(l)) {
-                *k = Known { look: *l, chip: Box::new(known(l, k.chip.tables)), idle: 0 };
+                // Retarget the same allocation. Only an idle look with identical tables may
+                // give up its place, and unused looks still leave after 100 frames.
+                k.look = *l;
+                k.idle = 0;
+                k.chip.colours = l.colours();
+                k.chip.at = [l.key, l.fill].map(one_long);
+                k.chip.room = l.room.0 as u32;
             } else {
                 self.looks.retain(|k| k.idle < 100);
-                self.looks.push(Known { look: *l, chip: Box::new(known(l, l.tables())), idle: 0 });
+                // The other eye or the other screen may already have computed these powers.
+                let tables =
+                    self.looks.iter().find(|k| k.look.same_tables(l)).map_or_else(|| l.tables(), |k| k.chip.tables);
+                self.looks.push(Known { look: *l, chip: Box::new(known(l, tables)), idle: 0 });
             }
         }
     }
@@ -654,7 +670,9 @@ mod tests {
     #[no_mangle]
     extern "C" fn gfx_close() {}
     #[no_mangle]
-    unsafe extern "C" fn gfx_begin(top: *const GfxList, low: *const GfxList, depth: f32) -> bool {
+    extern "C" fn gfx_pause() {}
+    #[no_mangle]
+    unsafe extern "C" fn gfx_begin(top: *const GfxList, low: *const GfxList, depth: f32, _: bool) -> bool {
         FAKE.with_borrow_mut(|f| {
             if f.busy {
                 return false;
@@ -1018,6 +1036,29 @@ mod tests {
             let g = translate(&c, &[]).unwrap();
             assert_eq!((g.op, g.how, g.tex, g.rest), want);
         }
+    }
+    #[test]
+    fn moving_the_light_reuses_the_table_allocation() {
+        let mut l = List::default();
+        let mut g = started(&l);
+        l.looks.push(Look::PAINTED);
+        g.work_out_looks(&[&l]);
+        let first = core::ptr::from_ref(&*g.looks[0].chip);
+        l.looks[0].key = [0.0, 1.0, 0.0];
+        g.work_out_looks(&[&l]);
+        assert_eq!(first, core::ptr::from_ref(&*g.looks[0].chip));
+        l.looks.push(Look::PAINTED);
+        g.work_out_looks(&[&l]);
+        assert_eq!(g.looks.len(), 2);
+        assert_eq!(g.looks[0].chip.tables, g.looks[1].chip.tables);
+        for _ in 0..100 {
+            g.work_out_looks(&[]);
+        }
+        l.looks.truncate(1);
+        l.looks[0].power += 1.0;
+        g.work_out_looks(&[&l]);
+        assert_eq!(g.looks.len(), 1);
+        assert_eq!(g.looks[0].chip.tables, l.looks[0].tables());
     }
     #[test]
     fn looks_are_kept() {

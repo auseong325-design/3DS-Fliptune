@@ -116,3 +116,12 @@ HKSCS의 986자는 이 크기의 자유로운 글꼴에 없는 드문 글자다.
 ## 다시 만들기
 
 `bash tools/fonts.sh`가 원본을 받고(버전과 SHA-256은 그 안에), `python3 tools/font.py`가 2~5분에 파일과 이 표와 시험의 숫자를 함께 쓴다. 바탕과 두 번째 파일은 같은 확률표를 쓰므로 늘 함께 만든다. 눈으로 보기: `cargo run -p ft-soft --example names` (이름 약 200개, `crates/draw/tests/names.txt`), `cargo run -p ft-soft --example tongues` (언어 37개를 제목·굵은·본문·작은·손글씨로, `crates/draw/tests/tongues.txt`), 뒤에 `-- th,ar [낱말]`을 붙이면 그 언어의 `lang/*.tsv`에서 긴 문장을 골라 보인다.
+
+## 책의 바탕 글씨
+
+위 화면에서 800점을 선택하면 책의 본문만 바탕으로 시작한다. 책을 펴고 Y의 글씨에서 점을 고르면 같은 쪽을 도트 글자로 읽는다. 서랍의 책 설정에서 남겨 둔 다섯째 바이트에 점을 선택했는지만 보관한다. 400점이나 지원하지 않는 기기에서는 원래 글씨를 쓰며, 각 책의 읽던 자리와 FTB1은 바꾸지 않는다. 장식, 가사, 머리말, 쪽 번호, 작은 주석은 기존 글씨로 남는다.
+
+- 11~14점에서 고운바탕과 나눔명조를 나란히 찍었다. 작은 크기에서 한글 속공간이 더 열려 있고 로마자와 무게가 비슷한 고운바탕을 골랐다. 없는 글자에는 Noto Serif와 Noto Serif CJK KR의 윤곽을 쓴다. 세 글꼴 모두 SIL Open Font License 1.1이다. 저작권과 허가문은 [Reading-OFL.txt](../licenses/Reading-OFL.txt), 출처는 [NOTICES](../NOTICES.md)에 있다. 나눔명조는 비교에만 썼다.
+- 고운바탕 정자체는 [Google Fonts](https://raw.githubusercontent.com/google/fonts/main/ofl/gowunbatang/GowunBatang-Regular.ttf)에서 받아 `gowunbatang-GowunBatang-Regular.ttf`, [Noto Serif](https://raw.githubusercontent.com/notofonts/noto-fonts/main/hinted/ttf/NotoSerif/NotoSerif-Regular.ttf)는 `Serif.ttf`, [Noto Serif CJK KR](https://raw.githubusercontent.com/notofonts/noto-cjk/main/Serif/OTF/Korean/NotoSerifCJKkr-Regular.otf)는 `Serif.otf`로 같은 폴더에 둔다. 저장소에서 `python3 tools/batang.py 폴더`를 실행한다. fc-query, Pillow, numpy가 필요하다. 원본은 SHA-256으로 대조한다. 소스 ZIP을 만들 때 세 파일을 다른 글꼴 원본과 같은 곳의 `fonts/reading/`에 두면 검사한 뒤 함께 묶는다.
+- 한글 11,172자와 본문 파일 두 개의 한자(기본 20,992자 및 확장·호환 한자), 가나, 라틴·그리스·키릴, 문장부호 등 36,829자다. 글자가 없는 제어 부호와 콥트 문자는 포함하지 않는다. 윤곽을 48점에서 찍고 한글·한자는 22×11점, 로마자 등은 폭에 따라 12점 높이로 줄여 각 점의 농도를 4비트로 담는다. 본문과 제목의 원래 전진 폭을 그대로 써서 두 화면과 글씨 전환 전후의 줄 끝이 같다. 아래에서는 한 점이 위의 가로 두 점에 해당한다.
+- `batang.ftf`는 두 번째 파일 형식이다. 폭 표 대신 4,096바이트의 확률표를 둔다. 처음 본문이 필요할 때 머리 18,432바이트를 읽고 그 뒤에는 128자씩 읽는다. 압축 덩어리는 기존의 64 KiB 안에서 다른 글꼴과 자리를 나누고 다 그린 글자도 기존 A8 면에 둔다. 평소 시작 때 읽는 글꼴은 늘지 않는다. 파일을 못 읽거나 기다리는 동안에는 점글씨가 대신한다.

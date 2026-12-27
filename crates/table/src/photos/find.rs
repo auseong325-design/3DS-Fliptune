@@ -6,7 +6,7 @@ use alloc::{boxed::Box, collections::VecDeque, string::String, sync::Arc, vec::V
 use ft_base::{files::Directory, sync::Try, Entry, Error, Files, Res};
 use ft_media::playable;
 use ft_photo::{listed, natural};
-use ft_view::work::{Bench, Go, Job, Work};
+use ft_view::work::{Bench, Go, Job, Watch, Work};
 use ft_view::Intent;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -110,11 +110,20 @@ struct Found {
 }
 /// The page's side of it
 pub struct Finder {
-    work: Work,
+    work: Watch,
     found: Arc<Try<Found>>,
     /// All folders have been looked at, or it cannot go on.
     pub over: bool,
     pub failed: Option<Error>,
+}
+#[test]
+fn a_dropped_walk_is_not_an_empty_album() {
+    let mut out = Vec::new();
+    let mut f = Finder::new(&[], &mut out);
+    out.clear();
+    assert!(f.step(&mut Vec::new()));
+    assert!(f.over && f.failed == Some(Error::Stopped));
+    assert!(!f.step(&mut Vec::new()));
 }
 impl Finder {
     pub fn new(known: &[String], out: &mut Vec<Intent>) -> Finder {
@@ -127,7 +136,7 @@ impl Finder {
         let dirs = first.map(|(path, what)| one(path, what, false)).chain(known);
         let dirs = dirs.chain([one("/", What::Folder, false)]).collect();
         let found_by = found.clone();
-        let work = Work::new(Walk {
+        let work = Work::read(Walk {
             dirs,
             here: None,
             now: None,
@@ -138,8 +147,8 @@ impl Finder {
             ready: None,
             found: found_by,
         });
-        out.push(Intent::Work(work.clone()));
-        Finder { work, found, over: false, failed: None }
+        let watch = work.send(out);
+        Finder { work: watch, found, over: false, failed: None }
     }
     /// New envelopes for `all`. Those that lie there stay where they are. True when something has changed.
     pub fn step(&mut self, all: &mut Vec<Envelope>) -> bool {
@@ -147,6 +156,9 @@ impl Finder {
             return false;
         }
         let Some(mut f) = self.found.get() else { return false };
+        if !f.over && self.work.is_over() {
+            (f.over, f.failed) = (true, Some(Error::Stopped));
+        }
         let fresh = core::mem::take(&mut f.fresh);
         let new = !fresh.is_empty() || self.failed != f.failed;
         (self.over, self.failed) = (f.over, f.failed);

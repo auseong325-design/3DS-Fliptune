@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
-/* What the console can do, as plain functions. Only sys.c, card.c, out.c, gfx.c, ear.c and eye.c call libctru; decisions are made in Rust.
+/* What the console can do, as plain functions. Only sys.c, card.c, out.c, gfx.c, ear.c, eye.c and near.c call libctru; decisions are made in Rust.
  * Results are the system's own numbers: below 0 is a failure. */
 #pragma once
 #include <stdbool.h>

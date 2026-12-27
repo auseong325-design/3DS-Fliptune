@@ -94,11 +94,11 @@ fn unpack(look: u8, b: &[u8]) -> Res<Frame> {
 fn above(v: &mut Vec<u8>, plane: &[u8], back: usize) {
     let start = v.len();
     v.resize(start + 96, 0);
-    let eight = |at: usize| u64::from_le_bytes(core::array::from_fn(|j| plane[at + j]));
-    for i in 0..768 {
-        // eight at a time: this is done at the end of every line
-        let at = i * 8;
-        let diff = eight(at) ^ if at < back { 0 } else { eight(at - back) };
+    let words = plane.as_chunks::<8>().0;
+    let distance = back / 8;
+    for (i, &word) in words.iter().enumerate() {
+        let prior = if distance == 0 || i < distance { 0 } else { u64::from_le_bytes(words[i - distance]) };
+        let diff = u64::from_le_bytes(word) ^ prior;
         if diff == 0 {
             continue;
         }
@@ -115,10 +115,12 @@ fn pack(frame: &Frame) -> Res<Vec<u8>> {
     if !valid(frame.look) || frame.bits.len() != 2 * PLANE {
         return Err(BAD);
     }
-    let mut v = array(21500, 0)?;
-    v.truncate(1);
+    // Only the first byte and the flags need clearing. A stroke often changes just one group.
+    let mut v = Vec::new();
+    v.try_reserve_exact(21500).map_err(|_| Error::NoMemory)?;
+    v.push(0);
     for (k, plane) in frame.bits.chunks(PLANE).enumerate() {
-        if plane.iter().all(|&v| v == 0) {
+        if plane.as_chunks::<8>().0.iter().all(|b| *b == [0; 8]) {
             continue;
         }
         let start = v.len();

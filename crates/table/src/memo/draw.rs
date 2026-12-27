@@ -6,9 +6,9 @@ use crate::{
     art::note as art,
     kit::{self, Pen, Ruling, Side, Stock, Writing},
 };
-use alloc::{format, string::String};
+use alloc::{format, string::String, vec::Vec};
 use ft_base::{files, Error};
-use ft_draw::{Align, Font, Rect, Rgba};
+use ft_draw::{Align, Font, Rect, Rgba, Type};
 
 /// The text on the lower screen. The bar and the erasers lie on the foot of the sheet.
 pub const BELOW: Rect = Rect::new(20.0, 6.0, 280.0, 162.0);
@@ -25,10 +25,8 @@ const LOOPS: f32 = 16.0;
 impl Pad {
     /// Letters and lines as the settings and the chosen paper want them
     fn lay_out(&mut self, p: &Pen) {
-        // the ones with a sign are narrow, the others are alike as long as their names are short
-        let wish = |k: Key| (name(p, k), kit::WIDE[!matches!(k, Key::Box | Key::Song) as usize]);
-        let row = Rect::new(1.0, 0.0, 318.0, kit::HIGH);
-        self.rows = [kit::beside(p.t, row, &ABOVE.map(wish)), kit::beside(p.t, row, &UNDER.map(wish))];
+        let named = |k: Key| (k, name(p, k));
+        self.rows = [row(p.t, &ABOVE.map(named)), row(p.t, &UNDER.map(named))];
         let f = p.font();
         let step = if p.large { 22.0 } else { 18.0 };
         let set = |w: &mut Writing, at: Rect, squares: bool| {
@@ -263,13 +261,36 @@ impl Pad {
             }
             let name = name(p, k);
             kit::button(p, r, name, feel);
+            if k == Key::New {
+                let (x, y) = r.middle();
+                let (x, y) = (x - 4., y + feel.down as u8 as f32);
+                let ink = if feel.off { kit::FAINT } else { kit::INK };
+                p.l.rect(Rect::new(x - 6., y - 1., 12., 2.), ink, 0.);
+                p.l.rect(Rect::new(x - 1., y - 6., 2., 12.), ink, 0.);
+            }
         }
     }
+}
+/// Where the erasers of a row lie. Where long words would lose their end beside the plus, it stays away and gets a place without
+/// width: a new sheet is in the menu as well.
+pub(super) fn row<'s>(t: &Type, keys: &[(Key, &'s str)]) -> Vec<Rect> {
+    // the ones with a sign are narrow, the others are alike as long as their names are short
+    let wish = |&(k, s): &(Key, &'s str)| (s, kit::WIDE[!matches!(k, Key::Box | Key::Song | Key::New) as usize]);
+    let at = Rect::new(1.0, 0.0, 318.0, kit::HIGH);
+    let all = kit::beside(t, at, &keys.iter().map(wish).collect::<Vec<_>>());
+    let whole = |(k, r): (&(Key, &str), &Rect)| t.width(Font::Small, k.1) as f32 + 18.0 <= r.w;
+    let Some(plus) = keys.iter().position(|k| k.0 == Key::New).filter(|_| !keys.iter().zip(&all).all(whole)) else {
+        return all;
+    };
+    let others: Vec<_> = keys.iter().filter(|k| k.0 != Key::New).map(wish).collect();
+    let mut all = kit::beside(t, at, &others);
+    all.insert(plus, Rect::default());
+    all
 }
 /// What stands on an eraser
 fn name(p: &Pen, k: Key) -> &'static str {
     match k {
-        Key::Box => "",
+        Key::Box | Key::New => "",
         Key::Song => "♪",
         Key::Date => p.tr("날짜", "Date"),
         // tr: pulls the sheet onto the lower screen, where the pen can point at the text

@@ -4,15 +4,15 @@
 
 ## 한국어
 
-3DS Fliptune은 음악 확장자 **285종**을 지원한다. DSi판의 110종이 모두 들어 있다. 일반 음악 폴더에 넣으면 된다. 시스템 폴더와 일부 앱 폴더는 검색에서 제외한다.
+3DS Fliptune은 음악 확장자 **286종**을 지원한다. DSi판의 110종이 모두 들어 있다. 일반 음악 폴더에 넣으면 된다. 시스템 폴더와 일부 앱 폴더는 검색에서 제외한다.
 
 기존 합성 카드로 **106종**을 PC 엔진에서 끝까지 재생하고 각각 한 번씩 탐색했다. 그 뒤에 더한 형식은 [드문 파일](#드문-파일)에 따로 적었다. 구형·New 열은 이전 설치판을 에뮬레이터로 실행한 기록이다. 두 설정에서 각각 105곡이 시작됐다. 실제 기기와 최신 통합판의 결과는 아직 없다.
 
 ### 공개판과 전체판
 
-기본값인 공개판(`free`)은 음악 확장자 **285종**, 영상 확장자 **38종**을 지원한다. AAC Main·LC·LTP를 재생한다. HE-AAC와 HE-AAC v2는 LC 부분만 원래 길이로 나온다. 고음 확장은 빠지고 v2는 모노로 들릴 수 있다. H.264는 New의 영상 칩이 받는 파일만 볼 수 있다. 소리만 지원하지 않는 영상은 무음으로 재생한다.
+기본값인 공개판(`free`)은 음악 확장자 **286종**, 영상 확장자 **54종**을 지원한다. AAC Main·LC·LTP를 재생한다. HE-AAC와 HE-AAC v2는 LC 부분만 원래 길이로 나온다. 고음 확장은 빠지고 v2는 모노로 들릴 수 있다. H.264는 New의 영상 칩이 받는 파일만 볼 수 있다. 소리만 지원하지 않는 영상은 무음으로 재생한다.
 
-전체판(`FT_CODECS=all`)은 음악 **289종**, 영상 **40종**을 찾는다. 이 판에만 WMA Pro·Lossless, E-AC-3, ATRAC9, XMA 1·2, MPEG-4 ALS, FastAudio, AAC의 SBR·PS·LD·ELD, 소프트웨어 H.264, WMV 9·VC-1, Mobiclip이 있다. 공개판도 `ec3 eac3 at9 xma`와 `moflex mods`를 목록에 남겨 둔다. 재생할 수 없는 곡도 재생목록에서 빠지거나 압축 파일 안의 곡 번호가 바뀌지 않는다. xWMA는 WMA 2를 담을 수 있어 두 판 모두 찾는다. 판을 바꾸면 색인을 새로 만든다.
+전체판(`FT_CODECS=all`)은 음악 **290종**, 영상 **56종**을 찾는다. 이 판에만 WMA Pro·Lossless, E-AC-3, ATRAC9, XMA 1·2, MPEG-4 ALS, FastAudio, AAC의 SBR·PS·LD·ELD, 소프트웨어 H.264, WMV 9·VC-1, Mobiclip이 있다. 공개판도 `ec3 eac3 at9 xma`와 `moflex mods`를 목록에 남겨 둔다. 재생할 수 없는 곡도 재생목록에서 빠지거나 압축 파일 안의 곡 번호가 바뀌지 않는다. xWMA는 WMA 2를 담을 수 있어 두 판 모두 찾는다. 판을 바꾸면 색인을 새로 만든다.
 
 아래 확장자 목록은 공개판 기준이다. 기존 재생·탐색·부하 시험 수치와 드문 파일 및 게임 녹음의 비교 결과는 전체판 기준이다.
 
@@ -79,10 +79,10 @@
 
 | 그 밖의 파일 | 확장자 |
 |---|---|
-| 그 밖의 음악 | dts dtshd thd truehd mlp oma aa3 at3 aea hca xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr aud adp |
+| 그 밖의 음악 | dts dtshd thd truehd mlp oma aa3 at3 aea hca xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr hcom aud adp |
 | 게임 녹음 | lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp |
 | 재생 목록 | m3u m3u8 wpl asx pls xspf jspf b4s zpl aimppl4 |
-| 동영상 | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cdxl xl fli flc flx amv |
+| 동영상 | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv |
 | 사진 | jpg jpeg jpe jfif mpo jps png apng gif webp bmp dib tif tiff dspg qoi wbmp ico cur tga icb vda vst pcx psd dds ppm pgm pbm pnm xbm xpm sgi rgb rgba bw sun ras dng arw sr2 cr2 nef nrw pef srw rw2 orf raf cr3 kra ora xcf jp2 j2k j2c jpc jpf jpx ilbm lbm iff pict pct mac macp pntg xwd ani hdr rgbe pfm fits fit fts dpx pcd ktx jls avif avifs jxl |
 | 변환이 필요한 사진 | heic heif hif icns exr jxr wdp hdp djvu djv |
 | 책과 만화 | epub kepub fb2 fbz mobi azw azw3 kf8 prc pdb pdf hwp hwt hwpx hml docx odt fodt rtf tcr pptx pptm ppsx xlsx xlsm cbz cbt cbr cb7 dspg |
@@ -127,6 +127,10 @@
 - PSF2·miniPSF2 — [Highly Experimental](https://gitlab.com/kode54/highly_experimental/-/blob/0fa96d186e3c0437951732d0c50bf1da4e32970e/Core/Readme.txt)(2022, GPLv3)은 소니 PS2 BIOS의 일부를 사용하므로 속도 시험 전에 제외했다.
 
 ### 드문 파일
+
+인텔 IMC(모노)와 IAC(한두 채널)는 WAV와 AVI에서 읽는다. 11.025 kHz 모노 IMC 표본으로 확인한 소리 디코딩 부하는 구형 약 3%, New 약 1%다. IAC는 IMC 시험 블록을 IAC로 표시해 비교했다. 실제 IAC 녹음과 스테레오는 확인하지 못했다.
+
+두 판에서 모두 3DO AIFC(SDX2·CBD2, 모노와 스테레오), 웨스트우드 AUD(SND1 모노와 IMA), 옛 매킨토시의 HCOM(MacBinary)을 읽는다. HCOM은 파일에 적힌 첫 표본까지 들려준다. FFmpeg는 그 한 표본을 건너뛴다. 생성한 잡음으로 QEMU에서 센 구형/New 한 코어의 예상 부하는 44.1 kHz 스테레오 SDX2와 CBD2가 각각 3%/1%, 22.05 kHz 모노 HCOM이 2%/1%, SND1이 1%/1% 미만이다.
 
 2026년 12월 26일에 더했다. FFmpeg의 시험 파일과 libsndfile의 시험 파일을 PC 엔진에서 끝까지 재생하고, PC의 FFmpeg 8 출력과 샘플 단위로 견주고, 가운데로 뛰어 보았다. ‘같음’은 샘플이 모두 같거나 차이가 -120 dB보다 작다는 뜻이다. 본체에서는 아직 듣지 않았다. 구형 열은 QEMU에서 센 명령 수로 **어림한 부하**(268 MHz 기준, 속도 변환 7 % 제외)다. New는 그 3분의 1이다.
 
@@ -228,6 +232,7 @@ DST로 묶은 dff는 New에서도 제때 풀 수 없다고 보아(한 비트마�
 - 재생 목록은 m3u, m3u8, wpl, asx, pls, xspf, jspf, b4s, zpl, aimppl4를 읽는다. 안에 적힌 `C:\`나 `\` 길도 카드의 파일 이름으로 찾는다. 웹 주소는 건너뛴다.
 - `앨범.flac`과 `앨범.cue`가 함께 있으면 트랙이 한 곡씩 나온다. 녹음된 음악이면 어느 형식이든 된다. 파일 안에 든 cue와 장도 읽는다: FLAC, Ogg, WavPack·APE의 태그, MP3, MP4, Matroska.
 - 가사는 `노래.lrc`나 파일의 태그에서 읽는다. 시간이 적혀 있으면 노래를 따라간다.
+- CD+G는 MP3·WAV·FLAC·OGG 또는 ZIP 속 곡 옆의 같은 이름 `.cdg`를 읽는다. 300×216, 16색, 초당 75섹터다. 다섯 초마다 화면을 저장해 이동한다. 최대 10분이며 저장 화면이 256개나 3 MiB를 넘으면 그림만 생략한다. CUE로 나눈 곡은 제외한다. 합성 CD+G로 ARM11 명령을 세어 추정한 첫 화면 준비는 구형 7.05 ms, New 2.35 ms였다. 한두 칸의 강조는 0.04~0.06 ms와 0.01~0.02 ms, 뒤로 이동은 1.19 ms와 0.40 ms였다. 파일 읽기와 기기의 화면 전송 시간은 빠져 있다.
 - NSF, GBS, SAP, SID, SDAT 같은 파일은 안에 든 곡이 앨범처럼 펼쳐진다. 재생 목록에는 `game.nsf*3`처럼 적는다.
 - 옆에 두는 `_lib` 파일(2SF, NCSF, GSF, PSF)과 `노래.sbnk`·`노래.swar`(SSEQ)는 곡과 같은 폴더에 있어야 한다.
 
@@ -244,16 +249,16 @@ PC에서 같은 MIDI의 출력을 비교했다. 전용 SF2는 공통 파일이 �
 
 ### 동영상
 
-영화 보관함이 찾는 확장자는 mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf, 그리고 wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cdxl xl fli flc flx amv다. wmv·asf·rm·rmvb·ts·mp4·mov·mkv·webm은 안을 보고 그림이 없으면 음악에 넣는다.
+영화 보관함이 찾는 확장자는 mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf, 그리고 wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv다. wmv·asf·rm·rmvb·ts·mp4·mov·mkv·webm은 안을 보고 그림이 없으면 음악에 넣는다.
 
 | 무엇 | 되는 것 | 넣지 않은 것 |
 |---|---|---|
 | Windows Media | WMV 7·8, MS MPEG-4 1·2·3(DivX 3), WMA, MS·IMA ADPCM | 암호가 걸린 파일, WMV9 화면 녹화(MSS), Voxware 소리 |
 | RealMedia | RealVideo 1·2·3·4, Cook·AC-3·AAC | ATRAC3 말고 다른 옛 소리 일부 |
-| 웹 | Theora, VP3, VP5, VP6(투명 포함), VP8, FLV1 | VP7, VP9, AV1, 화면 녹화(Screen video) |
+| 웹 | Theora, VP3, VP4, VP5, VP6(투명 포함), VP7, VP8, FLV1, Flash Screen Video 1·2 | VP9, AV1 |
 | QuickTime | Sorenson 1·3, Cinepak, Animation, RPZA, SMC, 8BPS, MJPEG-B, 압축된 머리 | Sorenson 3의 워터마크 |
-| 옛 AVI | Indeo 2·3·4·5, Cinepak, MS Video 1, RLE, HuffYUV, DV, H.261, H.263 | FFV1, Ut Video, Lagarith, TSCC, 도중에 바뀌는 색표 |
-| 게임과 기기 | Smacker, Bink 1, THP, RoQ, id CIN, CDXL, FLI·FLC, AMV | Bink 2, SMV, Delphine CIN |
+| 옛 AVI | Indeo 2·3·4·5, Cinepak, MS Video 1, RLE, HuffYUV, FFVHUFF, DV, H.261, H.263, ZMBV, TSCC, CamStudio, MSZH, ZLIB | FFV1, Ut Video, Lagarith, 도중에 바뀌는 색표 |
+| 게임과 기기 | Smacker, Bink 1, THP, RoQ, id CIN, CDXL, FLI·FLC, AMV, PlayStation STR (MDEC/XA), Sega FILM (Cinepak/PCM), MVE, VQA, VMD, 4XM, TrueMotion 1·2, Xan WC4, Delphine CIN, ANM, Escape 124·130, EA CMV·MAD·TGQ·TGV·TQI | Bink 2, SMV |
 
 구형은 320×240 안팎, New는 640×480 안팎까지가 알맞다. 종류마다 무게가 다르다. 너무 크면 라벨에 무엇까지 되는지 적히고, 절반 크기로 풀 수 있는 종류(MPEG-1·2·4, H.263, WMV 7, RealVideo 1·2, MJPEG, DV)는 `640×480 → 320×240`처럼 줄여서 보여 준다. 판정은 PC에서 센 명령 수로 한다. 실기에서는 확인하지 않았다. 측정값은 [VIDEO.md](VIDEO.md)에 있다.
 
@@ -276,23 +281,25 @@ PC에서 같은 MIDI의 출력을 비교했다. 전용 SF2는 공통 파일이 �
 | MDX | 9트랙 FM과 같은 폴더에 있는 PDX의 ADPCM | PCM8, 소프트웨어 LFO, 발음 지연, 세부 음량과 반복 효과 |
 | 목록 | M3U의 두 곡, M3U8·WPL·ASX·PLS의 세 곡을 원래 순서대로 읽고 CUE 3개 구간의 시작과 끝을 확인 | 외부 주소 재생 |
 | 가사 | LRC, M4A의 일반 가사, FLAC의 시간 가사에서 세 줄과 한글, 시간 유무 확인 | 전체 화면의 글줄 배치 |
+| CD+G | 합성 표본의 245개 화면을 FFmpeg와 비교해 점과 색 확인, 뒤로 이동, ZIP 속 같은 이름 구별 | 실기에서 소리와 맞는지, 읽는 속도 |
 | 사진 | [36종](../crates/table/tests/formats.rs)의 첫 화면을 RGB로 변환. 깨진 JPEG와 HEIC 모형은 거절 | MPO의 양쪽 눈, 애니메이션 전체 |
 | 문서 | TXT, MD, HTML, CSV, CBT, CBZ, DOCX, EPUB, FBZ, FODT, HML, HWP, HWPX, PDF, MOBI, ODT, PDB, RTF, XLSX, PPTX, TCR의 첫 장에서 내용 확인 | 글꼴과 원본 배치의 일치. 잠긴 PDF·HWP와 불완전한 CBR은 거절 |
+| 스캔 PDF | JPEG, JPEG 2000 Part 1, Flate(1·2·4·8비트, TIFF·PNG 예측), CCITT G3·G4, JBIG2(공통 사전 포함). 회색·RGB·CMYK·색인, 소프트 마스크와 스텐실, 회전과 잘라낸 쪽, 띠와 타일, 폼 안의 글과 그림, 인라인 이미지 | 폼 6단계, 쪽당 펼친 명령과 인라인 데이터 합계 1 MiB까지. ICC는 성분 수로만 읽는다. 암호화한 파일은 빈 암호여도 열지 않는다. 벡터 악보에는 경로·채움·선·클리핑과 글꼴을 그릴 별도 렌더러가 필요하다. |
 | 영상 | AVI, MP4, MKV, WebM, 3GP, MPG에서 영상·음성 패킷 확인. SRT, SMI, VTT, ASS에서 2초 지점의 한글 자막 확인 | 화면 전체 재생과 본체의 영상 가속 |
 
 ---
 
 ## English
 
-3DS Fliptune supports **285 audio extensions**, including all 110 recognized by the DSi edition. Use a regular music folder. The scanner skips system folders and some application folders.
+3DS Fliptune supports **286 audio extensions**, including all 110 recognized by the DSi edition. Use a regular music folder. The scanner skips system folders and some application folders.
 
 The PC engine played **106 synthetic files** to the end and sought once in each. Later additions are listed under [rare files](#rare-files). The Old and New columns refer to an earlier installed build in the emulator, with 105 starts on each model. No physical console or current integrated build was tested here.
 
 ### Public and full builds
 
-The default public build (`free`) supports **285 audio extensions** and **38 film extensions**. It plays AAC Main, LC and LTP. HE-AAC and HE-AAC v2 play at their original speed and duration using the LC core. The extra high frequencies are absent and v2 may sound mono. H.264 requires the video chip on a New model. A film with unsupported sound plays silently.
+The default public build (`free`) supports **286 audio extensions** and **54 film extensions**. It plays AAC Main, LC and LTP. HE-AAC and HE-AAC v2 play at their original speed and duration using the LC core. The extra high frequencies are absent and v2 may sound mono. H.264 requires the video chip on a New model. A film with unsupported sound plays silently.
 
-The full build (`FT_CODECS=all`) scans **289 audio extensions** and **40 film extensions**. Only this build includes WMA Pro and Lossless, E-AC-3, ATRAC9, XMA 1 and 2, MPEG-4 ALS, FastAudio, AAC SBR, PS, LD and ELD, software H.264, WMV 9, VC-1 and Mobiclip. The public build also lists `ec3 eac3 at9 xma` and `moflex mods`. Unplayable songs keep their places in playlists and their numbers in archives. Both builds scan xWMA because it can carry WMA 2. Switching builds triggers a new scan.
+The full build (`FT_CODECS=all`) scans **290 audio extensions** and **56 film extensions**. Only this build includes WMA Pro and Lossless, E-AC-3, ATRAC9, XMA 1 and 2, MPEG-4 ALS, FastAudio, AAC SBR, PS, LD and ELD, software H.264, WMV 9, VC-1 and Mobiclip. The public build also lists `ec3 eac3 at9 xma` and `moflex mods`. Unplayable songs keep their places in playlists and their numbers in archives. Both builds scan xWMA because it can carry WMA 2. Switching builds triggers a new scan.
 
 The extension lists below describe the public build. Earlier playback, seek and load figures and the comparisons for rare files and game recordings used the full build.
 
@@ -359,10 +366,10 @@ These are the remaining audio endings and files listed in the drawer. [Discs and
 
 | Other files | Endings |
 |---|---|
-| Other audio | dts dtshd thd truehd mlp oma aa3 at3 aea hca xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr aud adp |
+| Other audio | dts dtshd thd truehd mlp oma aa3 at3 aea hca xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr hcom aud adp |
 | Game recordings | lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp |
 | Playlists | m3u m3u8 wpl asx pls xspf jspf b4s zpl aimppl4 |
-| Films | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cdxl xl fli flc flx amv |
+| Films | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv |
 | Pictures | jpg jpeg jpe jfif mpo jps png apng gif webp bmp dib tif tiff dspg qoi wbmp ico cur tga icb vda vst pcx psd dds ppm pgm pbm pnm xbm xpm sgi rgb rgba bw sun ras dng arw sr2 cr2 nef nrw pef srw rw2 orf raf cr3 kra ora xcf jp2 j2k j2c jpc jpf jpx ilbm lbm iff pict pct mac macp pntg xwd ani hdr rgbe pfm fits fit fts dpx pcd ktx jls avif avifs jxl |
 | Pictures needing conversion | heic heif hif icns exr jxr wdp hdp djvu djv |
 | Books and comics | epub kepub fb2 fbz mobi azw azw3 kf8 prc pdb pdf hwp hwt hwpx hml docx odt fodt rtf tcr pptx pptm ppsx xlsx xlsm cbz cbt cbr cb7 dspg |
@@ -407,6 +414,10 @@ More than two channels are mixed down to two. Whatever the rate of a file is, 48
 - PSF2 and miniPSF2 — [Highly Experimental](https://gitlab.com/kode54/highly_experimental/-/blob/0fa96d186e3c0437951732d0c50bf1da4e32970e/Core/Readme.txt) (2022, GPLv3) uses parts of Sony’s PS2 BIOS. We stopped before timing.
 
 ### Rare files
+
+WAV and AVI can carry Intel IMC (mono) or IAC (one or two channels). The 11.025 kHz mono IMC example costs an estimated 3% of an old core and 1% of a New core. The IAC comparison used IMC test blocks labelled as IAC. Original IAC recordings and stereo remain unverified.
+
+Both builds play 3DO AIFC (mono and stereo SDX2 and CBD2), Westwood AUD (mono SND1 and IMA) and Macintosh HCOM in MacBinary. HCOM plays the initial sample included in the file's declared length. FFmpeg skips that one sample. ARM instruction counts on generated noise give about 3%/1% of an old/New core for 44.1 kHz stereo SDX2 and CBD2, 2%/1% for 22.05 kHz mono HCOM and 1%/under 1% for mono SND1 at the same rate.
 
 Added on 26 December 2026. Test files of FFmpeg and libsndfile were played to the end by the PC engine, compared with FFmpeg 8 on the PC sample by sample, and sought into the middle. “Same” means that all samples are alike or that they differ by less than -120 dB. Nobody has heard them on a console yet. The Old column is the **estimated load** from instructions counted under QEMU (at 268 MHz, without the 7 % for changing the rate). New consoles need a third of it.
 
@@ -508,6 +519,7 @@ One file is one album, without unpacking it first. With made-up files every song
 - Playlists: m3u, m3u8, wpl, asx, pls, xspf, jspf, b4s, zpl, aimppl4. Paths with `C:\` or `\` are looked for among the files of the card. Web addresses are passed over.
 - `album.flac` with `album.cue` beside it comes apart into its tracks, whatever format the recording has. Sheets and chapters inside of a file count as well: FLAC, Ogg, the tags of WavPack and APE, MP3, MP4, Matroska.
 - Lyrics come from `song.lrc` or from the tags of the file, and follow the song if they have times.
+- CD+G reads a matching `.cdg` beside MP3, WAV, FLAC or OGG and beside a song inside a ZIP. The picture has 300×216 dots in 16 colours at 75 sectors per second. Checkpoints are at most five seconds of commands apart. A file longer than ten minutes, over 256 checkpoints or over 3 MiB of saved pictures leaves the song and text available. CUE tracks are excluded. Counting ARM11 instructions for a synthetic disc gives 7.05/2.35 ms (Old/New) to prepare the first picture, 0.04–0.06/0.01–0.02 ms to highlight one or two cells and 1.19/0.40 ms to jump back. These sample estimates exclude card reads and hardware upload time. Busy pictures can take longer.
 - NSF, GBS, SAP, SID, SDAT and the like open up into the songs inside, like an album. In a playlist they are written `game.nsf*3`.
 - `_lib` files (2SF, NCSF, GSF, PSF) and `song.sbnk`, `song.swar` (SSEQ) have to lie in the folder of the song.
 
@@ -524,16 +536,16 @@ With the same MIDI input on PC, the song-specific SF2 produced the same sound wi
 
 ### Films
 
-The shelf of films looks for mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf, and for wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cdxl xl fli flc flx amv. It looks inside of wmv, asf, rm, rmvb, ts, mp4, mov, mkv and webm; those without a picture go to the music.
+The shelf of films looks for mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf, and for wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv. It looks inside of wmv, asf, rm, rmvb, ts, mp4, mov, mkv and webm; those without a picture go to the music.
 
 | What | Plays | Left out |
 |---|---|---|
 | Windows Media | WMV 7, 8, MS MPEG-4 1, 2, 3 (DivX 3), WMA, MS and IMA ADPCM | protected files, WMV9 Screen (MSS), Voxware sound |
 | RealMedia | RealVideo 1, 2, 3, 4 with Cook, AC-3, AAC | some of the older kinds of sound |
-| Web | Theora, VP3, VP5, VP6 (also with alpha), VP8, FLV1 | VP7, VP9, AV1, Screen video |
+| Web | Theora, VP3, VP4, VP5, VP6 (also with alpha), VP7, VP8, FLV1, Flash Screen Video 1 and 2 | VP9, AV1 |
 | QuickTime | Sorenson 1 and 3, Cinepak, Animation, RPZA, SMC, 8BPS, MJPEG-B, packed headers | the watermark of Sorenson 3 |
-| Old AVI | Indeo 2, 3, 4, 5, Cinepak, MS Video 1, RLE, HuffYUV, DV, H.261, H.263 | FFV1, Ut Video, Lagarith, TSCC, palettes that change on the way |
-| Games and devices | Smacker, Bink 1, THP, RoQ, id CIN, CDXL, FLI and FLC, AMV | Bink 2, SMV, Delphine CIN |
+| Old AVI | Indeo 2, 3, 4, 5, Cinepak, MS Video 1, RLE, HuffYUV, FFVHUFF, DV, H.261, H.263, ZMBV, TSCC, CamStudio, MSZH, ZLIB | FFV1, Ut Video, Lagarith, palettes that change on the way |
+| Games and devices | Smacker, Bink 1, THP, RoQ, id CIN, CDXL, FLI and FLC, AMV, PlayStation STR (MDEC/XA), Sega FILM (Cinepak/PCM), MVE, VQA, VMD, 4XM, TrueMotion 1·2, Xan WC4, Delphine CIN, ANM, Escape 124·130, EA CMV·MAD·TGQ·TGV·TQI | Bink 2, SMV |
 
 About 320×240 suits the old consoles and 640×480 the New ones; it depends on the kind. If a film is too much, its label says how far this console goes. Kinds that can be decoded at half their size (MPEG-1, 2 and 4, H.263, WMV 7, RealVideo 1 and 2, MJPEG, DV) are shown smaller, and the label says `640×480 → 320×240`. This is judged by instructions counted on a PC; no console has confirmed it yet. The numbers are in [VIDEO.md](VIDEO.md).
 
@@ -556,9 +568,13 @@ About 320×240 suits the old consoles and 640×480 the New ones; it depends on t
 | MDX | Nine-track FM and ADPCM from an adjacent PDX | PCM8, software LFO, key delay, exact dynamics and loop effects |
 | Playlists | Two M3U entries and three each in M3U8, WPL, ASX and PLS in order, plus three CUE track boundaries | Playback from remote URLs |
 | Lyrics | Three lines, Korean text and timing flags in LRC, plain M4A lyrics and timed FLAC lyrics | Line layout on screen |
+| CD+G | All dots and colours in 245 synthetic frames against FFmpeg, backwards jumps and duplicate names in a ZIP | Timing and card reads on the console |
 | Photos | First frame decoded to RGB for [36 extensions](../crates/table/tests/formats.rs). A damaged JPEG and a HEIC stub were rejected | Stereo MPO and full animation |
 | Books | First chapter produced content in TXT, MD, HTML, CSV, CBT, CBZ, DOCX, EPUB, FBZ, FODT, HML, HWP, HWPX, PDF, MOBI, ODT, PDB, RTF, XLSX, PPTX and TCR | Original typography and layout. Locked PDF and HWP files and an incomplete CBR were rejected |
+| Scanned PDF | JPEG, JPEG 2000 Part 1, Flate (1, 2, 4 and 8 bits with TIFF or PNG prediction), CCITT G3/G4 and JBIG2 with global segments. Grey, RGB, CMYK, indexed colour, soft and stencil masks, crop, rotation, strips and tiles, nested form text and pictures, inline images | Up to six form levels and 1 MiB of expanded page and form commands including inline data per page. ICC uses the component count only. Encrypted files, including empty passwords, are refused. Vector scores would need path, fill, stroke, clipping and font rendering. |
 | Films | Picture and audio packets in AVI, MP4, MKV, WebM, 3GP and MPG. Korean subtitles at 2 s in SRT, SMI, VTT and ASS | Full playback and hardware video acceleration |
+
+The two builds share these image decoders. The openSUSE FFmpeg 8 decoder list used for the project names `jpeg2000` (OpenJPEG). It has no separate CCITT or JBIG2 entries. The PDF fixtures (`crates/books/tests/scans.py`) use original drawings, with pixel checks (`compare_scans.py`) against Pillow and jbig2dec. A page can use up to 256 axis-aligned image placements. The form and inline tests (`crates/books/tests/forms.py`) include qpdf overlays and object streams and compare native-size pages with Poppler via pdftocairo. The worker scales Flate and fax rows and common single-region JBIG2 scans as it reads them. Other JBIG2 layouts need packed bitmaps within the remaining budget.
 
 ### ZX Spectrum
 

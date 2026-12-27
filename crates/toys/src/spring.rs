@@ -4,7 +4,7 @@
 //! Up lifts an end, on the desk until the other one hangs free; arrows and pad carry it. A right, Y left, and back again where the desk ends.
 //! X, or a tap on what leads on (a finger at `BOX`), changes desk, endless stairs and two hands.
 //! Down, or a tap on the cover beside it (a finger at `COVER`), dyes it with the song, and once more takes the colour out.
-//! On stairs A queues eight steps and Y stops after landing.
+//! On stairs A or a swing across a tread queues eight steps and Y stops after landing.
 //! In palms lift either hand with a finger. A lifts the right hand and Y the left: all of it goes over and stays there; the
 //! same button once more brings them level. Arrows, pad and tilt pour it the way they point as long as they are held.
 //! Beside the stairs and the hands a finger turns the view, about the upright axis and up and down; let go, it runs on a little.
@@ -70,6 +70,8 @@ pub struct Walker {
     shaken: u8,
     /// Steps for which it has stood on stairs that lean; and it has fallen off them, because everything is upside down
     tips: u8,
+    /// Frames left to let go of a forward swing before it counts as a placement
+    toss: u8,
     pub off: bool,
     /// Steps since the hands stood still, and since the coils in them did
     calm: u8,
@@ -110,6 +112,7 @@ impl Default for Walker {
             rang: [0; 12],
             shaken: 0,
             tips: 0,
+            toss: 0,
             off: false,
             calm: 0,
             still: 0,
@@ -323,6 +326,7 @@ impl Walker {
         let mut aside = 0.;
         let s = &mut self.spring;
         if self.hand.is_none() && (lifts || i.drag && self.bar >= 0) {
+            self.toss = 0;
             self.by_key = lifts;
             let k = if self.by_key { spring_rear(s, 1) } else { self.bar };
             // the lower screen looks at the middle of it, or a little beside it on the desk
@@ -357,6 +361,13 @@ impl Walker {
                 }
             }
             spring_aim(s, 0, fx(x), fx(y));
+            if stairs && !self.by_key {
+                self.toss = if i.delta[0] > 0.1 { 7 } else { self.toss.saturating_sub(1) };
+                // Let go over the next tread, even if the end is too high to plant a foot.
+                if i.up && !i.cancel && self.toss > 0 && x - (i.start[0] + self.grab[0]) >= cm(s.deep) {
+                    (self.way, self.queue) = (1, 8);
+                }
+            }
             if if self.by_key { !self.up } else { i.up } {
                 spring_let(s, 0);
                 s.loose = 0;

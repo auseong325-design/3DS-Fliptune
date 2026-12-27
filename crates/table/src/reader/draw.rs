@@ -27,6 +27,7 @@ struct View {
 pub struct Look<'a> {
     pub hold: Hold,
     pub set: Set,
+    pub batang: bool,
     pub pics: &'a Pics,
     pub notes: &'a Notes,
     /// How far the page is still below its place, while the book is opened or put back
@@ -233,6 +234,7 @@ fn page(
     if look.bare && v.column == 1 {
         return;
     }
+    p.t.batang = look.batang;
     let (cx, cy) = v.hold.column(v.column);
     print.column(p, of, v.column, (x + cx, v.dy + cy));
     if v.hold == Hold::Flat && look.down > 0.0 && v.column == 1 {
@@ -240,6 +242,7 @@ fn page(
         let (cx, cy) = v.hold.column(0);
         print.column(p, of, 0, (x + cx, v.dy + cy));
     }
+    p.t.batang = false;
     for l in print.links.iter_mut().filter(|_| shift == 0.0) {
         l.0 = l.0.moved(-v.dx, -v.dy);
     }

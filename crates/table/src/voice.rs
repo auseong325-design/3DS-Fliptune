@@ -166,7 +166,7 @@ fn list(out: &mut Vec<Intent>) -> Asked<Res<Vec<Note>>> {
 }
 fn answer<T>(a: &mut Option<Asked<Res<T>>>) -> Option<Res<T>> {
     let q = a.as_ref()?;
-    let got = if q.is_over() { q.take().unwrap_or(Err(Error::Stopped)) } else { q.take()? };
+    let got = q.take()?;
     *a = None;
     Some(got)
 }

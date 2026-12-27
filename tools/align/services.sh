@@ -18,3 +18,6 @@ gcc -std=gnu11 -O2 -Wall -Wextra -Werror -D__3DS__ -D_GNU_SOURCE -ffunction-sect
 gcc -std=gnu11 -O2 -g -Wall -Wextra -Werror -Wno-unused-function -D__3DS__ -D_GNU_SOURCE -ffunction-sections -Wl,--gc-sections \
     -Itools/chip/csrc -isystem "$DEVKITPRO/libctru/include" tools/align/eyes.c -o "$out"
 "$out"
+gcc -std=gnu11 -O2 -Wall -Wextra -Werror -D__3DS__ -D_GNU_SOURCE -ffunction-sections -Wl,--gc-sections \
+    -Itools/chip/csrc -isystem "$DEVKITPRO/libctru/include" tools/align/near.c -o "$out"
+"$out"

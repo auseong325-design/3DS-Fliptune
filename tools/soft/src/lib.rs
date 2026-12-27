@@ -182,6 +182,12 @@ impl Chip {
         let c = self.paint(l, w, h, eye);
         Image { w, h, rgb: c.rgba.iter().flat_map(|p| [p[0], p[1], p[2]]).collect() }
     }
+    /// The physical columns of the upper panel, for a flat 400-unit page.
+    pub fn wide(&self, l: &List) -> Image {
+        assert!(l.cameras.is_empty());
+        let c = self.paint_x(l, 800, 240, 0., 2);
+        Image { w: 800, h: 240, rgb: c.rgba.iter().flat_map(|p| [p[0], p[1], p[2]]).collect() }
+    }
     /// What the left and the right eye see. For two pictures beside each other: `Image::beside`, moving: `save_moving`.
     pub fn eyes(&self, l: &List, w: usize, h: usize, depth: f32) -> [Image; 2] {
         [self.draw(l, w, h, -depth), self.draw(l, w, h, depth)]
@@ -212,6 +218,9 @@ impl Chip {
         n
     }
     fn paint(&self, l: &List, w: usize, h: usize, eye: f32) -> Canvas {
+        self.paint_x(l, w, h, eye, 1)
+    }
+    fn paint_x(&self, l: &List, w: usize, h: usize, eye: f32, columns: i32) -> Canvas {
         let mut to = Canvas::new(w, h, l.ground.0);
         let mut camera = None;
         for c in &l.cmds {
@@ -222,7 +231,7 @@ impl Chip {
                     let pic = own.or_else(|| self.pics.get(&tex));
                     if pic.is_some() || tex == Tex::NONE {
                         for t in l.verts[first as usize..][..count as usize].as_chunks::<3>().0 {
-                            flat(&mut to, pic, blend, [&t[0], &t[1], &t[2]], eye);
+                            flat(&mut to, pic, blend, [&t[0], &t[1], &t[2]], eye, columns);
                         }
                     }
                 }
@@ -230,7 +239,7 @@ impl Chip {
                     let all = [0, 0, w as i32, h as i32];
                     to.clip = r.map_or(all, |r| {
                         let (x, y) = (r.x as i32, r.y as i32);
-                        [x, y, (x + r.w as i32).min(all[2]), (y + r.h as i32).min(all[3])]
+                        [x * columns, y, ((x + r.w as i32) * columns).min(all[2]), (y + r.h as i32).min(all[3])]
                     });
                 }
                 Cmd::Camera(i) => {
@@ -252,9 +261,9 @@ impl Chip {
     }
 }
 
-fn flat(to: &mut Canvas, pic: Option<&Pic>, blend: Blend, v: [&Vtx; 3], eye: f32) {
+fn flat(to: &mut Canvas, pic: Option<&Pic>, blend: Blend, v: [&Vtx; 3], eye: f32, columns: i32) {
     let step = |z: i16| (eye * z as f32 / 2.0).round() as i32;
-    let at = v.map(|v| [v.x as i32 + step(v.z), v.y as i32]);
+    let at = v.map(|v| [(v.x as i32 + step(v.z)) * columns, v.y as i32]);
     let lod = pic.map_or(0, |p| p.lod(at, v.map(|v| [v.u as f32 / 16.0, v.v as f32 / 16.0])));
     let plain = v[0].rgba == v[1].rgba && v[1].rgba == v[2].rgba;
     let (u, w) = (v.map(|v| v.u as f64 * 16.0), v.map(|v| v.v as f64 * 16.0));
@@ -268,7 +277,15 @@ fn flat(to: &mut Canvas, pic: Option<&Pic>, blend: Blend, v: [&Vtx; 3], eye: f32
             std::array::from_fn(|j| (between(v.map(|v| v.rgba[j] as f64)) + 0.5 + EPS) as u8)
         };
         if let Some(p) = pic {
-            let t = p.at((between(u) + EPS).floor() as i64, (between(w) + EPS).floor() as i64, lod);
+            let texel = |v| {
+                let q = (between(v) + EPS).floor() as i64;
+                if columns == 2 && p.no_colour {
+                    (q & !255) + 128
+                } else {
+                    q
+                }
+            };
+            let t = p.at(texel(u), texel(w), lod);
             for j in if p.no_colour { 3..4 } else { 0..4 } {
                 c[j] = (c[j] as u32 * t[j] as u32 / 255) as u8;
             }

@@ -275,6 +275,7 @@ pub(super) struct Jpeg {
     rst: u8,
     bits: Bits,
     adobe: Option<u8>,
+    pub(super) direct_inks: bool,
     /// How the camera was held, 1 to 8 as in EXIF; 0 if the file does not say
     pub turn: u8,
     strip: Vec<Rgb>,
@@ -329,6 +330,7 @@ impl Jpeg {
             rst: 0,
             bits: Bits::default(),
             adobe: None,
+            direct_inks: false,
             turn: 0,
             strip: Vec::new(),
             first_x: 0,
@@ -705,6 +707,10 @@ impl Jpeg {
                 };
                 if self.count == 4 {
                     let k = sample(3) as u16;
+                    if self.direct_inks && self.adobe.is_none() {
+                        *p = p.map(|v| (((255 - v as u16) * (255 - k) + 127) / 255) as u8);
+                        continue;
+                    }
                     *p = p.map(|d| {
                         let v = if self.adobe == Some(2) { 255 - d } else { d };
                         ((v as u16 * k + 127) / 255) as u8

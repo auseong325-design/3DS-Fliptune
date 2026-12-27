@@ -154,7 +154,7 @@ pub enum News {
     Sounds(Arc<Bank>, Vec<Pack>),
     /// The large cover with this key, 256x256. `None`: there is none
     Pic(u64, Option<Tiles>),
-    Words(u64, Option<Vec<Line>>),
+    Words(u64, Option<Vec<Line>>, Option<alloc::boxed::Box<ft_view::cdg::Graphics>>),
     /// What is known about the cover of an album now, and if it was wanted the cover, 128x128
     Cover(u32, Look, Option<Tiles>),
     /// Covers that somebody has drawn, and the albums that have another one now

@@ -6,7 +6,7 @@ use ft_base::{sync::Try, Error, Files, Res};
 use ft_draw::{tiled, Fill, Tex, Upload};
 use ft_photo::{Animation, Format, Info, Progress};
 use ft_view::{
-    work::{Bench, Go, Job, Work},
+    work::{Bench, Go, Job, Watch, Work},
     Intent,
 };
 
@@ -29,7 +29,7 @@ struct Reel {
 pub struct Film {
     tex: Tex,
     path: String,
-    work: Option<Work>,
+    work: Option<Watch>,
     reel: Arc<Try<Reel>>,
     size: (u16, u16),
     made: (u16, u16),
@@ -88,8 +88,8 @@ impl Film {
             let play =
                 Play { path: path.into(), film: None, by: 1, count: 0, rounds: 0, tiles: Vec::new(), y: 0, ms: 0 };
             let work = Work::new(Turning { play, reel: self.reel.clone() });
-            out.push(Intent::Work(work.clone()));
-            self.work = Some(work);
+            let watch = work.send(out);
+            self.work = Some(watch);
         }
         if self.paused {
             return false;

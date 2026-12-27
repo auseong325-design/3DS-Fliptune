@@ -41,6 +41,8 @@ pub fn work(codec: Option<Codec>, rate: u32, channels: u8, kbps: u32) -> u8 {
         Some(Codec::Shorten | Codec::Osq | Codec::WavArc | Codec::Qdmc | Codec::Dss) => 20.0,
         Some(Codec::Rka) => 62.0,
         Some(Codec::AptX | Codec::AptXHd) => 57.0,
+        Some(Codec::Imc | Codec::Iac) => 12.0 * channels.max(1) as f32,
+        Some(Codec::Sdx2 | Codec::Cbd2 | Codec::Snd1) => 4.0,
         Some(Codec::Qoa | Codec::Adpcm | Codec::Mace3 | Codec::Mace6 | Codec::G726 | Codec::G726Le) => 6.0,
         // Speech at 8 or 16 kHz takes 1 to 5 of the console, and this one 16.
         Some(Codec::G728) => 88.0,

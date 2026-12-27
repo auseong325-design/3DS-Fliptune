@@ -84,6 +84,7 @@ pub struct Shown {
     /// The large cover on the picture chip is the one of the present song
     pub cover: Option<Tiles>,
     pub words: Option<Vec<Line>>,
+    pub graphics: Option<alloc::boxed::Box<ft_view::cdg::Graphics>>,
     /// Groups of assets that the renderer has, and their bytes
     pub groups: Vec<(u16, usize)>,
     /// The music of the opening is there as well
@@ -165,6 +166,7 @@ impl Shown {
             other: OnceCell::new(),
             cover: None,
             words: None,
+            graphics: None,
             groups: Vec::new(),
             music: false,
             letters: false,
@@ -712,6 +714,9 @@ impl Model for Shown {
     }
     fn slips(&self) -> Option<&Slips> {
         self.slips.as_ref()
+    }
+    fn graphics(&self) -> Option<&ft_view::cdg::Graphics> {
+        self.graphics.as_deref()
     }
     fn lyrics(&self) -> Option<&[Line]> {
         self.words.as_deref()

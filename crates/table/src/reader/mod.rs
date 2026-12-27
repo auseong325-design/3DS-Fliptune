@@ -69,6 +69,7 @@ enum Act {
     Contents,
     Find,
     Letters,
+    Face,
     Zoom,
     Paper,
     Hold,
@@ -120,6 +121,7 @@ struct Reader {
     saved: u64,
     /// How books are set that are opened for the first time
     usual: State,
+    dots: bool,
     /// Books that were read, the latest first, and how far
     read: Vec<(u64, u8)>,
     remembered: bool,
@@ -141,7 +143,8 @@ impl Reader {
         self.remembered = true;
         self.usual.large = m.model.setting(Setting::Letters) == 1;
         let d = m.model.kept(page::BOOK);
-        let Some((&[1, paper, large, wide, _], rest)) = d.split_first_chunk::<5>() else { return };
+        let Some((&[1, paper, large, wide, dots], rest)) = d.split_first_chunk::<5>() else { return };
+        self.dots = dots == 1;
         (self.usual.paper, self.usual.large, self.usual.wide) = (paper.min(2), large != 0, wide != 0);
         for c in rest.as_chunks::<9>().0.iter().take(READ) {
             let [k @ .., much] = c;
@@ -150,7 +153,7 @@ impl Reader {
     }
     fn keep(&mut self, out: &mut Vec<Intent>) {
         let u = &self.usual;
-        let mut d = alloc::vec![1, u.paper, u.large as u8, u.wide as u8, 0];
+        let mut d = alloc::vec![1, u.paper, u.large as u8, u.wide as u8, self.dots as u8];
         for (k, much) in &self.read {
             d.extend(k.to_le_bytes());
             d.push(*much);
@@ -546,7 +549,10 @@ impl Reader {
         if texts::is_text(&h.book.path) && acts.len() < 10 {
             acts.push(Act::Edit);
         }
-        let list = acts.iter().map(|&a| choice(a, h, w)).collect();
+        if m.wide() && !h.is_comic() {
+            acts.push(Act::Face);
+        }
+        let list = acts.iter().map(|&a| choice(a, h, w, self.dots)).collect();
         self.sheet = Some((Sheet::new(from, list), acts));
     }
     /// True: the sheet stays, because there is another value to be chosen.
@@ -603,6 +609,11 @@ impl Reader {
                     (true, true) => (false, false),
                 }
             }
+            Act::Face => {
+                self.dots = !self.dots;
+                self.keep(out);
+                return true;
+            }
             Act::Paper => h.state.paper = (h.state.paper + 1) % 3,
             Act::Hold => h.state.rotation = (h.state.rotation + 1) % 3,
             Act::Auto => h.state.turn = (h.state.turn + 1) % TIMES.len() as u8,
@@ -646,7 +657,7 @@ impl Reader {
                 sheet.stay();
                 if let Some(h) = &self.open {
                     for (c, &a) in sheet.choices.iter_mut().zip(&acts) {
-                        *c = choice(a, h, m.model.words());
+                        *c = choice(a, h, m.model.words(), self.dots);
                     }
                 }
             }
@@ -715,6 +726,7 @@ impl Reader {
         Some(Look {
             hold,
             set: hold.set(h.state.large, h.state.wide),
+            batang: self.on && self.up == 1. && self.pics.wide && !self.dots && !h.is_comic(),
             pics: &self.pics,
             notes: &self.notes,
             down: libm::roundf((1.0 - kit::ease(self.up)) * 490.0),
@@ -736,7 +748,7 @@ const CHARSETS: [(Option<Charset>, Pair); 5] = [
     // tr: kind of text encoding: Western Europe
     (Some(Charset::Cp1252), Pair("서유럽", "Western")),
 ];
-fn choice(a: Act, h: &Held, w: &Words) -> Choice {
+fn choice(a: Act, h: &Held, w: &Words, dots: bool) -> Choice {
     let tr = |ko, en| w.tr(ko, en);
     let yes = |on: bool| if on { tr("켬", "On") } else { tr("끔", "Off") };
     match a {
@@ -769,6 +781,14 @@ fn choice(a: Act, h: &Held, w: &Words) -> Choice {
             })
         }
         Act::Note => Choice::new(tr("쪽지 붙이기", "Add a note")),
+        // tr: typeface for the pages of a book
+        Act::Face => Choice::new(tr("글씨", "Typeface")).value(if dots {
+            // tr: bitmap letters
+            tr("점", "Dots")
+        } else {
+            // tr: the name of a Korean serif typeface
+            tr("바탕", "Batang")
+        }),
         Act::Paper => Choice::new(tr("종이", "Paper")).value(match h.state.paper {
             0 => tr("하양", "White"),
             // tr: colour of paper
@@ -809,6 +829,7 @@ impl Toy for Reader {
         ALSO
     }
     fn step(&mut self, m: &Moment, i: &Input, out: &mut Vec<Intent>) -> bool {
+        self.pics.wide = m.wide();
         let mut draw = !core::mem::replace(&mut self.shown, true);
         if !self.remembered {
             self.remember(m);
@@ -877,14 +898,26 @@ impl Toy for Reader {
         // the months of the notes come one after the other
         self.bar.rest().min(if self.on && self.notes.waits() { 200 } else { u32::MAX })
     }
+    fn turning_page(&self) -> bool {
+        self.up != self.on as u8 as f32 || self.open.as_ref().is_some_and(|h| h.turn.is_some())
+    }
     fn top(&mut self, m: &Moment, l: &mut List, t: &mut Type) {
-        let set = self.look().map(|l| l.set);
-        if let (Some(h), Some(set)) = (&mut self.open, set) {
+        let layout = self.look().map(|l| (l.set, l.down));
+        if let (Some(h), Some((set, down))) = (&mut self.open, layout) {
             if self.on || h.ahead() {
                 h.lay(t, &set);
+                // The sheet starts below the lower edge. Make a few of its letters on each
+                // step before the whole first column passes through the lower screen.
+                if self.up < 0.5 && h.state.rotation == 0 {
+                    if let Some(page) = h.now() {
+                        let bottom = 480.0 - down - Hold::Flat.column(0).1;
+                        page.prepare(t, &set, bottom);
+                    }
+                }
             }
         }
         let p = &mut Pen::new(m, l, t);
+        p.l.wide = self.on && self.up == 1. && m.wide() && self.open.is_some();
         kit::mat(p, Side::Top);
         if let Some(s) = self.shelf.as_ref().filter(|_| self.up < 1.0) {
             let chosen = s.chosen.and_then(|i| s.books.get(i));

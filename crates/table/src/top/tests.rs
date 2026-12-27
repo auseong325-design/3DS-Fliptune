@@ -139,14 +139,7 @@ impl Table {
     }
 }
 fn letters() -> Type {
-    let mut t = Type::new();
-    for (f, n) in
-        [(Font::Small, "small"), (Font::Body, "body"), (Font::Bold, "bold"), (Font::Title, "title"), (Font::Pen, "pen")]
-    {
-        let file = std::fs::read(format!("{}/../../assets/fonts/{n}.ftf", env!("CARGO_MANIFEST_DIR"))).unwrap();
-        t.add(f, file).unwrap();
-    }
-    t
+    crate::hands::letters(&crate::hands::FONTS)
 }
 fn read(card: &dyn Files, path: &str) -> String {
     String::from_utf8(card.read(path, 1 << 20).unwrap_or_default()).unwrap()
@@ -405,6 +398,19 @@ fn a_card_that_does_not_take_it() {
     t.wait(&card, 5200);
     assert!(read(&card.card, TODO).starts_with("[ ] ") && !t.desk.unsaved());
     assert_eq!(t.desk.shared.lists.failed(Which::Todo), None);
+}
+#[test]
+fn a_lost_list_save_keeps_the_latest_text() {
+    let card = Mem::new();
+    let mut t = Table::new(page::TODO);
+    t.wait(&card, 200);
+    t.desk.shared.lists.add("[ ] remember\n").unwrap();
+    t.close();
+    assert!(!t.works.is_empty());
+    t.works.clear();
+    t.wait(&card, 200);
+    assert!(read(&card, TODO).contains("remember"));
+    assert!(!t.desk.unsaved());
 }
 /// Where there is no room, nobody is asked to write.
 #[test]

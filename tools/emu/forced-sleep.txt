@@ -4,7 +4,7 @@ lcd model
 touch 96 14
 wait 1s
 press A
-wait 3s
+expect playing within 3s
 touch 32 14
 wait 1s
 expect playing
@@ -15,18 +15,17 @@ shot before
 plug in
 wait 2s
 lid close
-wait 1s
-expect lcd 4
+expect lcd 4 within 1s
 expect playing
 away asleep
-wait 4s
+expect away 2 within 5s
+expect away 0 within 5s
+expect heartbeat changes within 5s
 lid open
-wait 2s
-expect lcd 7
+expect lcd 7 within 2s
 expect stopped
 press A
-wait 3s
-expect playing
+expect playing within 3s
 expect gaps 0
 shot recovered
 look

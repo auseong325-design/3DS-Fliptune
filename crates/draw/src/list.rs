@@ -170,6 +170,8 @@ pub struct List {
     pub mats: Vec<Mat>,
     /// Colour under everything
     pub ground: Rgba,
+    /// A flat page that wants twice the samples across, still in 400-point units.
+    pub wide: bool,
     blend: Blend,
     /// The clip that is wanted and the one the orders have got to
     clip: Option<Rect>,
@@ -196,6 +198,7 @@ impl Default for List {
             looks: Vec::new(),
             mats: Vec::new(),
             ground: Rgba::BLACK,
+            wide: false,
             blend: Blend::Alpha,
             clip: None,
             set: None,
@@ -286,6 +289,7 @@ impl List {
         self.looks.clear();
         self.mats.clear();
         self.ground = ground;
+        self.wide = false;
         self.blend = Blend::Alpha;
         self.clip = None;
         self.set = None;
@@ -398,7 +402,13 @@ impl List {
         }
         let corners = self.verts.len() as u32;
         let (cameras, looks, mats) = (self.cameras.len() as u16, self.looks.len() as u16, self.mats.len() as u16);
-        self.verts.extend(new.verts.iter().map(|v| Vtx { rgba: faint(v.rgba), ..*v }));
+        // Copy each vertex once. Only alpha changes during a page transition.
+        self.verts.extend_from_slice(&new.verts);
+        if part != 256 {
+            for v in &mut self.verts[corners as usize..] {
+                v.rgba[3] = ((u32::from(v.rgba[3]) * part) >> 8) as u8;
+            }
+        }
         self.cameras.extend_from_slice(&new.cameras);
         self.looks.extend_from_slice(&new.looks);
         self.mats.extend_from_slice(&new.mats);
@@ -624,7 +634,13 @@ impl List {
             return;
         }
         self.begin(tex, blend, count as u32);
-        self.verts.extend(v[1..].windows(2).flat_map(|p| [first, mirrored(p[0], sum), mirrored(p[1], sum)]));
+        // A triangle shares its last corner with the next. Mirror each corner only once.
+        let mut previous = mirrored(v[1], sum);
+        for &corner in &v[2..] {
+            let next = mirrored(corner, sum);
+            self.verts.extend_from_slice(&[first, previous, next]);
+            previous = next;
+        }
     }
     /// The sum in 1/16 of a point for a shape that is made of corners, by the height of its middle
     fn turned_round(&self, v: &[Vtx]) -> Option<i32> {

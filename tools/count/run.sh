@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # How many ARM instructions the player takes for each frame and each step: tools/desk in an ARM build under QEMU.
 #   bash tools/count/run.sh OUT [desk options ...]      e.g. OUT = shots/count, play script.txt
-# Leaves OUT.steps (see count.c) and OUT.frames: one line `frame MS TOP BOTTOM CORNERS ORDERS REST` for each step of kind 3.
+# Leaves OUT.steps (see count.c) and OUT.frames: one line `frame MS TOP BOTTOM CORNERS ORDERS REST PAGE THING` (255 for no thing) for each step of kind 3.
 # Needs: rustup target add arm-unknown-linux-musleabihf. The decoders are not in it (codec/profile.py counts those).
 set -euo pipefail
 out=$1; shift

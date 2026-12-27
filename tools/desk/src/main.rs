@@ -45,6 +45,7 @@ desk shorten SCRIPT LAW      looks for the shortest script that still breaks thi
   --seed 1                   another number, another run
   --songs 60, --least 20     made-up songs on the card, and seconds of the shortest
   --odd                      names from everywhere in the world, long ones, and files without tags
+  --empty-drawer             leave out the two years of notes and drawings
   --coded FOLDER             the songs of tools/desk/songs.py instead: real files of every kind
   --card FOLDER              a folder of this PC as the card; it is only read
   --over FOLDER              the files of this one lie on it, too: what `--leave FOLDER` kept of the player at every end

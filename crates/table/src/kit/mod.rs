@@ -466,9 +466,7 @@ mod tests {
     /// The name of a file that is written from the right: its first letter stands on the right of the label.
     #[test]
     fn a_label_from_the_right() {
-        let mut t = Type::new();
-        let file = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/body.ftf");
-        t.add(Font::Body, std::fs::read(file).unwrap()).unwrap();
+        let mut t = crate::hands::letters(&[Font::Body]);
         let mut first = |name: &str| {
             let mut l = List::default();
             stepping(&mut l, &mut t, Font::Body, &Askew::new((100.0, 100.0), 0.0), 24.0, name);
@@ -482,11 +480,7 @@ mod tests {
     fn a_name_stays_on_its_button() {
         let demo = ft_view::demo::Demo::new();
         let m = Moment { model: &demo, dt: 0.0, time: 0.0, tilt: (0.0, 0.0), depth: 0.0 };
-        let mut t = Type::new();
-        for (f, name) in [(Font::Body, "body"), (Font::Small, "small")] {
-            let file = std::format!("{}/../../assets/fonts/{name}.ftf", env!("CARGO_MANIFEST_DIR"));
-            t.add(f, std::fs::read(file).unwrap()).unwrap();
-        }
+        let mut t = crate::hands::letters(&[Font::Body, Font::Small]);
         for w in [87.0, 104.0, 119.0, 140.0] {
             let mut l = List::default();
             let mut p = Pen::new(&m, &mut l, &mut t);

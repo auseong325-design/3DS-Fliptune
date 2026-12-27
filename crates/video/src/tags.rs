@@ -59,7 +59,9 @@ impl Reader {
         // H.264 and AAC tell in a second byte whether it is their setup or a packet
         let (skip, late) = match (t.kind, b[0] & 15, b[0] >> 4) {
             (PICTURES, 7, _) if b[1] == 1 => (5, (be(&b[2..5]) << 40) as i64 >> 40),
-            (PICTURES, 2, _) => (1, 0),
+            (PICTURES, 2 | 3, _) => (1, 0),
+            // FlashSV2 needs the key flag on every packet to retain its DEFLATE dictionary.
+            (PICTURES, 6, _) => (0, 0),
             // the second byte says how much of the edge is not shown
             (PICTURES, 4 | 5, _) => (2, 0),
             (SOUND, _, 10) if b[1] == 1 => (2, 0),
@@ -244,6 +246,8 @@ pub fn open(w: &mut Input<impl Source>, info: &mut Info) -> Res<Reader> {
                 let (video, from) = match b[0] & 15 {
                     7 if b[1] == 0 => (Video::H264, 5),
                     2 => (Video::Flv1, 1),
+                    3 => (Video::FlashSv, 1),
+                    6 => (Video::FlashSv2, 1),
                     4 => (Video::Vp6f, 2),
                     5 => (Video::Vp6a, 5),
                     _ => return Err(Error::Unsupported("video")),
@@ -253,6 +257,9 @@ pub fn open(w: &mut Input<impl Source>, info: &mut Info) -> Res<Reader> {
                     Video::H264 => {
                         t.extra.extend_from_slice(&b[from..]);
                         b.get(from + 9..).and_then(|b| mpeg::sps(b).ok())
+                    }
+                    Video::FlashSv | Video::FlashSv2 => {
+                        Some(((be(&b[1..3]) & 4095) as u16, (be(&b[3..5]) & 4095) as u16))
                     }
                     Video::Flv1 => spark(&b[from..]).map(|s| (s.0, s.1)),
                     _ => {

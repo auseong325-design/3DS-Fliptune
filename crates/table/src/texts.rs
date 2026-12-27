@@ -300,9 +300,12 @@ impl Filer {
             }
             self.failed = failed;
         }
-        if self.dirty && (self.calm >= CALM || self.long >= LONGEST || self.leaving.is_some()) {
+        let due = self.dirty && (self.calm >= CALM || self.long >= LONGEST || self.leaving.is_some());
+        if due {
             (self.dirty, self.waits, self.puts) = (false, true, self.puts.wrapping_add(1));
             s.content = Some((self.puts, make()));
+        }
+        if due || s.content.is_some() && Arc::strong_count(&self.slot) == 1 {
             let (slot, path) = (self.slot.clone(), self.path.clone());
             out.push(Intent::Work(Work::new(Saving { slot, path, aside: self.aside })));
         }
@@ -327,6 +330,19 @@ mod tests {
     use super::*;
     use ft_base::{Mem, Mortal};
 
+    #[test]
+    fn a_lost_save_is_sent_again_without_asking_for_the_text_twice() {
+        let mut f = Filer::new("/a.txt".into(), Form::default(), Aside::Tin);
+        let mut out = Vec::new();
+        f.touched();
+        f.step(CALM, &mut out, || "kept".into());
+        assert_eq!(out.len(), 1);
+        out.clear();
+        f.step(1, &mut out, || panic!());
+        f.step(1, &mut out, || panic!());
+        assert_eq!(out.len(), 1);
+        assert_eq!(f.slot.get().unwrap().content.as_ref().unwrap().1, "kept");
+    }
     #[test]
     fn form_stays() {
         for (data, set, ends) in [

@@ -363,9 +363,12 @@ impl Ear {
         assert!(self.run || left > 0, "{c:?}, and nobody wants a sound");
         let Some(l) = &mut self.line else { panic!("{c:?} out of nowhere") };
         let mut on = l.on(c);
-        if let Some(t) = self.twin.take().filter(|_| !on) {
-            *l = t;
-            on = l.on(c);
+        if let Some(mut t) = self.twin.take().filter(|_| !on) {
+            on = t.on(c);
+            // when it goes on with neither, the one that can be at its end was it (seed 8474: nothing was heard of the new one)
+            if on || !l.over() {
+                *l = t;
+            }
         }
         if !on {
             assert!(l.over(), "{c:?} instead of {l:?}");

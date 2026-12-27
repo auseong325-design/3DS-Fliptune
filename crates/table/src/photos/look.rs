@@ -149,7 +149,15 @@ impl Look {
         self.pull.is_some()
     }
     /// True as long as there is something new to be seen.
-    pub fn step(&mut self, dt: f32, depth: f32, large: bool, prints: &mut Prints, out: &mut Vec<Intent>) -> bool {
+    pub fn step(
+        &mut self,
+        dt: f32,
+        depth: f32,
+        large: bool,
+        zooming: bool,
+        prints: &mut Prints,
+        out: &mut Vec<Intent>,
+    ) -> bool {
         let mut moves = core::mem::take(&mut self.news);
         if self.is_here() && self.seen < 1.0 {
             self.seen = (self.seen + dt / 0.25).min(1.0);
@@ -166,7 +174,8 @@ impl Look {
         self.viewer.stereo(stereo, self.viewer.shift());
         self.rest = self.rest.saturating_sub(1);
         self.answer(prints);
-        if self.pull.is_none() && self.rest == 0 && !self.waits(large, prints) {
+        // Don't start decoding a tile whose source span changes again next frame.
+        if self.pull.is_none() && self.rest == 0 && !self.waits(large, zooming, prints) {
             self.ask(out);
         }
         if large && self.is_here() && self.away.is_none() {
@@ -177,9 +186,13 @@ impl Look {
     }
     /// Small prints that come at once go before a large picture, and while the prints lie there all of those in sight go before the
     /// large pictures of the neighbours.
-    fn waits(&self, large: bool, prints: &Prints) -> bool {
-        let Some(k) = self.viewer.next().filter(|k| k.layer == Layer::Preview) else { return false };
-        prints.hurries() || !large && k.index != self.viewer.index() && prints.lacks()
+    fn waits(&self, large: bool, zooming: bool, prints: &Prints) -> bool {
+        let Some(k) = self.viewer.next() else { return false };
+        match k.layer {
+            Layer::Preview => prints.hurries() || !large && k.index != self.viewer.index() && prints.lacks(),
+            Layer::Detail(..) => zooming,
+            _ => false,
+        }
     }
     fn ask(&mut self, out: &mut Vec<Intent>) {
         let Some(req) = self.viewer.request(false) else { return };
@@ -197,15 +210,9 @@ impl Look {
             p.stop.store(true, Ordering::Relaxed);
             p.asked.stop();
         }
-        let over = p.asked.is_over();
-        let answer = match p.asked.take() {
-            Some(a) => a,
-            // stopped, or the console was closed: it is asked for again when it is still wanted
-            None if over => Err(Error::Stopped),
-            None => return,
-        };
+        let Some(answer) = p.asked.take() else { return };
         let answer = match answer {
-            Err(e @ (Error::Io(_) | Error::NoMemory)) => {
+            Err(e @ (Error::Io(_) | Error::NoMemory | Error::Stopped)) if !p.stopped => {
                 (self.trouble, self.rest, self.news) = (Some(e), 90, true);
                 Err(Error::Stopped)
             }
@@ -290,7 +297,7 @@ impl Look {
         let mut wanted = [false; POOL];
         for eye in [false, true] {
             viewer.pieces(false, eye, |p| {
-                let tile = matches!(p.key.layer, Layer::Tile(..));
+                let tile = matches!(p.key.layer, Layer::Tile(..) | Layer::Detail(..));
                 if let Some(i) = tiles.iter().position(|t| t.is_some_and(|t| t.key == p.key)) {
                     wanted[i] = true;
                 } else if !tile && p.key.right && !news && right.is_none_or(|r| r.key != p.key || !r.whole()) {
@@ -306,7 +313,7 @@ impl Look {
         }
         for eye in [false, true] {
             viewer.pieces(false, eye, |p| {
-                let fits = |k: &Key| matches!(k.layer, Layer::Tile(_, by) if by == viewer.by());
+                let fits = |k: &Key| viewer.current_tile(k.layer);
                 if news || !fits(&p.key) || tiles.iter().flatten().any(|t| t.key == p.key) {
                     return;
                 }
@@ -633,7 +640,7 @@ impl Read {
             let mut job = self.req.open(super::picture(card, prepared.as_deref().unwrap_or(&self.path))?)?;
             match self.req.key.layer {
                 Layer::Preview => job.mark(None),
-                Layer::Tile(..) if self.marks.is_some() => job.mark(self.marks.as_deref()),
+                Layer::Tile(..) | Layer::Detail(..) if self.marks.is_some() => job.mark(self.marks.as_deref()),
                 _ => {}
             }
             if let Job::Read(l) = &mut job {
@@ -652,16 +659,30 @@ impl Read {
             other => return Ok(Some((other, None, None))),
         };
         let p = match (self.req.key.layer, self.req.info()) {
-            (Layer::Thumbnail, Some(i)) => without_bars(p, &i)?,
+            (Layer::Thumbnail, Some(i)) if i.thumbnail.is_some() => without_bars(p, &i)?,
             _ => p,
         };
         // the other eye has no print of its own, and a part of the picture is none
         let whole = matches!(self.req.key, Key { right: false, layer: Layer::Preview, .. });
-        self.lay = Some(Laying::new(p, (1024, 512), if whole { prints::MOST } else { 0 })?);
+        self.lay = Some(match self.req.key.layer {
+            Layer::Detail(_, _, turned) => Laying::detail(p, turned)?,
+            _ => Laying::new(p, (1024, 512), if whole { prints::MOST } else { 0 })?,
+        });
         Ok(None)
     }
 }
 
+#[test]
+fn a_lost_photo_job_waits_before_trying_again() {
+    let photo = ft_photo::Photo { path: "/a.jpg".into(), date: None, bytes: 34 };
+    let mut look = Look::new(Viewer::new(alloc::vec![photo], 0, LIMIT).unwrap());
+    let mut prints = Prints::on(Tex::page(0));
+    look.ask(&mut Vec::new());
+    look.answer(&mut prints);
+    assert!(look.pull.is_none() && look.rest > 0);
+    assert_eq!(look.trouble, Some(Error::Stopped));
+    assert!(look.viewer.next().is_some());
+}
 #[test]
 #[ignore]
 fn long_prepared_photos() {

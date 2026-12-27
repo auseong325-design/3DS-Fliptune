@@ -47,16 +47,34 @@ fn point(c: u32, covers: bool) -> u16 {
 /// Where the rows of a tile begin, and the pairs of points in a row, both in pairs
 const ROWS: [usize; 8] = [0, 1, 4, 5, 16, 17, 20, 21];
 const PAIRS: [usize; 4] = [0, 2, 8, 10];
+// Only a new leaf merits scanning both planes. A pen stroke usually changes just a few tiles.
+fn empty(bits: &[u8], part: [usize; 4]) -> bool {
+    part == WHOLE && bits.as_chunks::<8>().0.iter().all(|b| *b == [0; 8])
+}
 /// Tiles of a part of a leaf, all sides multiples of 8. `row`: eight points from a place on, two and two, or `None` where all of
 /// them are `blank`
 #[inline(always)]
-fn tiles([x0, y0, x1, y1]: [usize; 4], blank: [u8; 4], row: impl Fn(usize, usize) -> Option<[[u8; 4]; 4]>) -> Vec<u8> {
-    let mut empty = [0; 128];
-    empty.as_chunks_mut::<4>().0.fill(blank);
-    let Ok(mut out) = ft_base::room::zeros::<u8>((x1 - x0) * (y1 - y0) * 2) else { return Vec::new() };
+fn tiles(
+    [x0, y0, x1, y1]: [usize; 4],
+    blank: [u8; 4],
+    empty: bool,
+    row: impl Fn(usize, usize) -> Option<[[u8; 4]; 4]>,
+) -> Vec<u8> {
+    let bytes = (x1 - x0) * (y1 - y0) * 2;
+    let mut out = Vec::new();
+    if bytes == 0 || out.try_reserve_exact(bytes).is_err() {
+        return out;
+    }
+    // Clear paper still carries its colour at filtered edges. Copy it in runs, then add only the ink.
+    out.extend_from_slice(&blank);
+    while out.len() < bytes {
+        out.extend_from_within(..out.len().min(bytes - out.len()));
+    }
+    if empty {
+        return out;
+    }
     let places = (y0..y1).step_by(8).flat_map(|y| (x0 / 8..x1 / 8).map(move |x| (x, y)));
     for (tile, (x, y)) in out.as_chunks_mut::<128>().0.iter_mut().zip(places) {
-        *tile = empty;
         for (j, to) in ROWS.iter().enumerate() {
             let Some(eight) = row(x, y + j) else { continue };
             for (two, at) in eight.iter().zip(PAIRS) {
@@ -75,7 +93,7 @@ fn sharp(bits: &[u8], look: u8, part: [usize; 4]) -> Vec<u8> {
     let one = |f: usize, r: usize| [none, b, a, a][(f & 1) << 1 | r & 1] as u32;
     let pairs: [[u8; 4]; 16] = core::array::from_fn(|i| (one(i, i >> 2) | one(i >> 1, i >> 3) << 16).to_le_bytes());
     let Some((front, back)) = bits.split_at_checked(PLANE) else { return Vec::new() };
-    tiles(part, pairs[0], |x, y| {
+    tiles(part, pairs[0], empty(bits, part), |x, y| {
         let i = y * 32 + x;
         let (f, r) = (front[i] as usize, back[i] as usize);
         (f | r != 0).then(|| core::array::from_fn(|k| pairs[f >> (2 * k) & 3 | (r >> (2 * k) & 3) << 2]))
@@ -98,7 +116,7 @@ fn soft(bits: &[u8], look: u8, part: [usize; 4]) -> Vec<u8> {
     });
     let Some((front, back)) = bits.split_at_checked(PLANE) else { return Vec::new() };
     let blank = mean[0] as u32;
-    tiles(part, (blank | blank << 16).to_le_bytes(), |x, y| {
+    tiles(part, (blank | blank << 16).to_le_bytes(), empty(bits, part), |x, y| {
         // nine points of a row; the last ones are their own neighbours
         let nine = |p: &[u8], y: usize| {
             let v = p[y * 32 + x] as usize;
@@ -301,6 +319,19 @@ impl Prints {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn blank_paper_skips_every_row_but_keeps_its_colour() {
+        let bits = alloc::vec![0; 2 * PLANE];
+        for look in [0, 16] {
+            let colour = point(COLORS[is_dark(look) as usize][3], false).to_le_bytes();
+            let pair = [colour[0], colour[1], colour[0], colour[1]];
+            let paper = tiles(WHOLE, pair, empty(&bits, WHOLE), |_, _| panic!("examined a blank row"));
+            assert_eq!(paper.len(), WIDE * HIGH * 2);
+            assert!(paper.chunks_exact(2).all(|p| p == colour));
+            assert!(sharp(&bits, look, WHOLE) == paper);
+            assert!(soft(&bits, look, WHOLE) == paper);
+        }
+    }
     /// The quick way over whole bytes gives what the slow one for single points gives.
     #[test]
     fn tiles_as_everybody_makes_them() {

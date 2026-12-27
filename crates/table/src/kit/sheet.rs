@@ -248,10 +248,7 @@ mod tests {
     use super::*;
 
     fn letters() -> Type {
-        let mut t = Type::new();
-        let file = concat!(env!("CARGO_MANIFEST_DIR"), "/../../assets/fonts/body.ftf");
-        t.add(Font::Body, std::fs::read(file).unwrap()).unwrap();
-        t
+        crate::hands::letters(&[Font::Body])
     }
     #[test]
     fn a_value_that_is_stepped_through_does_not_move_the_paper() {

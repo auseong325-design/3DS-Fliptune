@@ -30,6 +30,7 @@ struct Pic {
 }
 #[derive(Default)]
 pub struct Pics {
+    pub wide: bool,
     all: Vec<Pic>,
     gone: Vec<Tex>,
     frame: u32,
@@ -40,6 +41,17 @@ fn sides((w, h): (u16, u16)) -> (u16, u16) {
     (w.max(8).next_power_of_two(), h.max(8).next_power_of_two())
 }
 impl Pics {
+    /// Leave space for a 1024-square enlargement in the same three MiB.
+    pub fn plate(&self, id: u32, at: Rect) -> Wanted {
+        let (w, h) = (at.w as u16, at.h as u16);
+        let within = if self.wide {
+            let k = 2.0_f32.min(512.0 / at.w.min(at.h)).min(1024.0 / at.w.max(at.h));
+            ((at.w * k) as u16, (at.h * k) as u16)
+        } else {
+            (w, h)
+        };
+        Wanted { id, within }
+    }
     /// These are needed now, the most urgent first. What was asked for in another order is asked anew: the present page does not
     /// wait for one that has gone by. True when the reader has been told to forget what it was asked before.
     pub fn want(&mut self, list: &[Wanted], from: &Reading) -> bool {

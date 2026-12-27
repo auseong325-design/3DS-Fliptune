@@ -23,6 +23,9 @@ pub struct Moment<'a> {
     pub depth: f32,
 }
 impl Moment<'_> {
+    pub fn wide(&self) -> bool {
+        self.model.status().wide && self.model.setting(Setting::Wide) == 1
+    }
     /// The owner wants nothing to move by itself.
     pub fn still(&self) -> bool {
         self.model.setting(Setting::Motion) == 0

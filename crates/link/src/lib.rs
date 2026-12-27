@@ -3,6 +3,7 @@
 #![no_std]
 extern crate alloc;
 mod files;
+pub mod handoff;
 mod hash;
 #[cfg(feature = "native")]
 pub mod native;

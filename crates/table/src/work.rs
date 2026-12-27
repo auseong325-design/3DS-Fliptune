@@ -11,7 +11,8 @@ use ft_drawer::{
 };
 use ft_image::{Fit, Loader, Picture};
 use ft_text::charset;
-pub use ft_view::work::{Bench, Go, Job, Work};
+use ft_view::work::Reply;
+pub use ft_view::work::{Asked, Bench, Go, Job, Watch, Work};
 use ft_view::Intent;
 
 /// Milliseconds until a job that found the card busy asks again
@@ -19,27 +20,9 @@ pub(crate) const BUSY: u32 = 100;
 /// Bytes read in one step
 const PIECE: usize = 32 << 10;
 
-/// Something that was asked for. Look into it in every step; throw it away or `stop` it when nobody wants the answer.
-pub struct Asked<T> {
-    work: Work,
-    answer: Arc<Try<Option<T>>>,
-}
-impl<T> Asked<T> {
-    /// The answer, once
-    pub fn take(&self) -> Option<T> {
-        self.answer.get()?.take()
-    }
-    pub fn stop(&self) {
-        self.work.stop();
-    }
-    /// There will be no other answer than the one that is here, and what the job held is free again.
-    pub fn is_over(&self) -> bool {
-        self.work.is_over()
-    }
-}
 struct Once<T, F> {
     ask: Option<F>,
-    answer: Arc<Try<Option<T>>>,
+    answer: Arc<Try<Reply<T>>>,
 }
 impl<T: Send, F: FnOnce(&dyn Files, &Bench) -> T + Send> Job for Once<T, F> {
     fn step(&mut self, b: &Bench) -> Go {
@@ -56,7 +39,7 @@ impl<T: Send, F: FnOnce(&dyn Files, &Bench) -> T + Send> Job for Once<T, F> {
 }
 struct Change<T, F> {
     ask: F,
-    answer: Arc<Try<Option<Res<T>>>>,
+    answer: Arc<Try<Reply<Res<T>>>>,
 }
 impl<T: Send, F: FnMut(&dyn Files, &Bench) -> Res<T> + Send> Job for Change<T, F> {
     fn step(&mut self, b: &Bench) -> Go {
@@ -73,14 +56,13 @@ pub fn insist<T: Send + 'static>(
     out: &mut Vec<Intent>,
     ask: impl FnMut(&dyn Files) -> Res<T> + Send + 'static,
 ) -> Asked<Res<T>> {
-    let answer = Arc::new(Try::new(None));
+    let answer = Arc::new(Try::new(Reply::Waiting));
     let work = Work::new(Insist { ask, answer: answer.clone() });
-    out.push(Intent::Work(work.clone()));
-    Asked { work, answer }
+    Asked::send(work, out, answer)
 }
 struct Insist<T, F> {
     ask: F,
-    answer: Arc<Try<Option<Res<T>>>>,
+    answer: Arc<Try<Reply<Res<T>>>>,
 }
 impl<T: Send, F: FnMut(&dyn Files) -> Res<T> + Send> Job for Insist<T, F> {
     fn step(&mut self, b: &Bench) -> Go {
@@ -97,10 +79,10 @@ impl<T: Send, F: FnMut(&dyn Files) -> Res<T> + Send> Job for Insist<T, F> {
     }
 }
 /// The other side holds it for no longer than it takes to look.
-fn hand_in<T>(to: &Try<Option<T>>, answer: T) {
+fn hand_in<T>(to: &Try<Reply<T>>, answer: T) {
     loop {
         if let Some(mut a) = to.get() {
-            *a = Some(answer);
+            *a = Reply::Here(answer);
             return;
         }
         core::hint::spin_loop();
@@ -111,34 +93,31 @@ pub fn read<T: Send + 'static>(
     out: &mut Vec<Intent>,
     ask: impl FnOnce(&dyn Files, &Bench) -> T + Send + 'static,
 ) -> Asked<T> {
-    let answer = Arc::new(Try::new(None));
-    let work = Work::new(Once { ask: Some(ask), answer: answer.clone() });
-    out.push(Intent::Work(work.clone()));
-    Asked { work, answer }
+    let answer = Arc::new(Try::new(Reply::Waiting));
+    let work = Work::read(Once { ask: Some(ask), answer: answer.clone() });
+    Asked::send(work, out, answer)
 }
 /// One change of the drawer. It is also done when the app ends, and asked for again if the music needed the card meanwhile.
 pub fn write<T: Send + 'static>(
     out: &mut Vec<Intent>,
     ask: impl FnMut(&dyn Files, &Bench) -> Res<T> + Send + 'static,
 ) -> Asked<Res<T>> {
-    let answer = Arc::new(Try::new(None));
+    let answer = Arc::new(Try::new(Reply::Waiting));
     let work = Work::new(Change { ask, answer: answer.clone() });
-    out.push(Intent::Work(work.clone()));
-    Asked { work, answer }
+    Asked::send(work, out, answer)
 }
 /// A question with several steps, each of them short: `None` as long as there are more
 pub fn steps<T: Send + 'static>(
     out: &mut Vec<Intent>,
     ask: impl FnMut(&dyn Files) -> Res<Option<T>> + Send + 'static,
 ) -> Asked<Res<T>> {
-    let answer = Arc::new(Try::new(None));
-    let work = Work::new(Steps { ask, answer: answer.clone() });
-    out.push(Intent::Work(work.clone()));
-    Asked { work, answer }
+    let answer = Arc::new(Try::new(Reply::Waiting));
+    let work = Work::read(Steps { ask, answer: answer.clone() });
+    Asked::send(work, out, answer)
 }
 struct Steps<T, F> {
     ask: F,
-    answer: Arc<Try<Option<Res<T>>>>,
+    answer: Arc<Try<Reply<Res<T>>>>,
 }
 impl<T: Send, F: FnMut(&dyn Files) -> Res<Option<T>> + Send> Job for Steps<T, F> {
     fn step(&mut self, b: &Bench) -> Go {
@@ -160,7 +139,7 @@ struct Load {
     from: Option<Box<dyn Source>>,
     data: Vec<u8>,
     at: usize,
-    answer: Arc<Try<Option<Res<Vec<u8>>>>>,
+    answer: Arc<Try<Reply<Res<Vec<u8>>>>>,
 }
 impl Load {
     fn piece(&mut self, card: &dyn Files) -> Res<bool> {
@@ -198,11 +177,10 @@ impl Job for Load {
 }
 /// A whole file of at most `limit` bytes, 32 KB at each step
 pub fn load(out: &mut Vec<Intent>, path: &str, limit: usize) -> Asked<Res<Vec<u8>>> {
-    let answer = Arc::new(Try::new(None));
+    let answer = Arc::new(Try::new(Reply::Waiting));
     let load = Load { path: path.into(), limit, from: None, data: Vec::new(), at: 0, answer: answer.clone() };
-    let work = Work::new(load);
-    out.push(Intent::Work(work.clone()));
-    Asked { work, answer }
+    let work = Work::read(load);
+    Asked::send(work, out, answer)
 }
 
 /// What a page wants to have written: a text, a picture. Kept until it is on the card.
@@ -513,10 +491,16 @@ impl Keeper {
         before != self.failed
     }
     fn give(&mut self, out: &mut Vec<Intent>) {
-        if self.ready.is_some() {
+        // A queued job may have gone away without ever picking up the last content.
+        let alone = self.waits && Arc::strong_count(&self.slot) == 1;
+        if self.ready.is_some() || alone {
             // the worker holds it for a few instructions at most
             if let Some(mut s) = (0..200).find_map(|_| self.slot.get()) {
-                s.content = self.ready.take().map(|c| (self.puts, c));
+                if let Some(c) = self.ready.take() {
+                    s.content = Some((self.puts, c));
+                } else if s.content.is_none() && s.tin.is_none() {
+                    return;
+                }
                 out.push(Intent::Work(Work::new(Saving { slot: self.slot.clone(), ext: self.ext })));
             }
         }
@@ -606,20 +590,25 @@ impl Small {
             if let Some(i) = i {
                 self.places[i].seen = self.frame;
             }
-            if i.is_none_or(|i| self.places[i].old) {
+            if i.is_none_or(|i| self.places[i].old && !self.going.iter().any(|g| g.0 == i)) {
                 next = next.or(Some((n, i)));
             }
         }
         let Some((n, i)) = next.filter(|_| self.going.len() < AT_ONCE) else { return };
         let (kind, path) = (n.kind, n.path());
         // in place of the one that was not wanted for longest
+        let refresh = i.is_some();
         let i = i.or_else(|| {
             let age = |&i: &usize| if self.places[i].state == State::Free { 0 } else { self.places[i].seen };
-            (0..PLACES).min_by_key(age).filter(|&i| self.places[i].seen != self.frame)
+            // A slow reply still owns its cell even after the user has scrolled away.
+            (0..PLACES)
+                .filter(|i| !self.going.iter().any(|g| g.0 == *i))
+                .min_by_key(age)
+                .filter(|&i| self.places[i].seen != self.frame)
         });
         let Some(p) = i.and_then(|i| self.places.get_mut(i)) else { return };
-        if p.old {
-            // what was seen stays until the new one is here
+        if refresh {
+            // Keep the previous image only when the same note still owns the cell.
             p.old = false;
         } else {
             *p = Place {
@@ -631,10 +620,10 @@ impl Small {
                 failed: false,
             };
         }
-        let answer = Arc::new(Try::new(None));
-        let work = Work::new(Glance { kind, path, loader: None, answer: answer.clone() });
-        out.push(Intent::Work(work.clone()));
-        self.going.extend(i.map(|i| (i, Asked { work, answer })));
+        let answer = Arc::new(Try::new(Reply::Waiting));
+        let work = Work::read(Glance { kind, path, loader: None, answer: answer.clone() });
+        let asked = Asked::send(work, out, answer);
+        self.going.extend(i.map(|i| (i, asked)));
     }
     /// True when one has arrived.
     pub fn step(&mut self) -> bool {
@@ -642,7 +631,7 @@ impl Small {
         let (places, fresh, rest) = (&mut self.places, &mut self.fresh, &mut self.rest);
         self.going.retain(|(i, asked)| {
             let Some(r) = asked.take() else { return true };
-            if let Err(Error::Io(_) | Error::NoMemory) = r {
+            if let Err(Error::Io(_) | Error::NoMemory | Error::Stopped) = r {
                 // the card may be there again later: until then the paper is empty, or as it was
                 (places[*i].failed, *rest) = (true, RETRY);
                 if places[*i].state != State::Waiting {
@@ -689,7 +678,7 @@ impl Small {
     }
     /// The note may have changed: it is looked at again, and seen as it was until then.
     pub fn again(&mut self, path: &str) {
-        self.places.iter_mut().filter(|p| p.path == path).for_each(|p| p.old = p.state != State::Waiting);
+        self.places.iter_mut().filter(|p| p.path == path).for_each(|p| p.old = true);
     }
     /// For `Toy::uploads`
     pub fn uploads(&mut self, out: &mut Vec<Upload>) {
@@ -752,7 +741,7 @@ struct Glance {
     kind: Kind,
     path: String,
     loader: Option<Loader>,
-    answer: Arc<Try<Option<Res<Afar>>>>,
+    answer: Arc<Try<Reply<Res<Afar>>>>,
 }
 impl Glance {
     fn step(&mut self, card: &dyn Files) -> Res<Option<Afar>> {
@@ -866,17 +855,19 @@ impl Large {
     }
     /// It may have changed: it is looked at again, and seen as it was until then.
     pub fn again(&mut self, path: &str, within: (u16, u16), out: &mut Vec<Intent>) {
-        let answer = Arc::new(Try::new(None));
+        let answer = Arc::new(Try::new(Reply::Waiting));
         let fit = Fit { w: within.0.min(512), h: within.1.min(256), fill: false };
         let work =
-            Work::new(Decode { path: path.into(), fit, on_its_side: false, loader: None, answer: answer.clone() });
-        out.push(Intent::Work(work.clone()));
-        self.going = Some(Asked { work, answer });
+            Work::read(Decode { path: path.into(), fit, on_its_side: false, loader: None, answer: answer.clone() });
+        self.going = Some(Asked::send(work, out, answer));
     }
     /// True when it has come, or will not come.
     pub fn step(&mut self) -> bool {
         let Some(answer) = self.going.as_ref().and_then(|a| a.take()) else { return false };
         self.going = None;
+        if self.here && matches!(answer, Err(Error::Io(_) | Error::NoMemory | Error::Stopped)) {
+            return true;
+        }
         self.fresh = answer.ok();
         self.here = self.fresh.is_some();
         self.size = self.fresh.as_ref().map_or((0, 0), |f| f.size);
@@ -915,7 +906,7 @@ struct Decode {
     /// It was read once and has to be read again, smaller.
     on_its_side: bool,
     loader: Option<Loader>,
-    answer: Arc<Try<Option<Res<Laid>>>>,
+    answer: Arc<Try<Reply<Res<Laid>>>>,
 }
 impl Decode {
     fn step(&mut self, card: &dyn Files) -> Res<Option<Laid>> {
@@ -1033,6 +1024,22 @@ mod tests {
             }
         }
     }
+    #[test]
+    fn a_lost_job_leaves_one_copy_of_the_page_for_the_next_turn() {
+        let (mut t, card) = (Table::new(), Mem::new());
+        t.type_("still here");
+        t.page(CALM);
+        assert_eq!(t.works.len(), 1);
+        t.works.clear();
+        t.page(1);
+        t.page(1);
+        assert_eq!(t.works.len(), 1);
+        t.run(&card, 500);
+        assert!(!t.keep.unsaved());
+        let found = notes(&card);
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].1, "still here");
+    }
     fn notes(card: &dyn Files) -> Vec<(String, String)> {
         let all = store::list(card, "2026-12").unwrap_or_default();
         let text = |n: &Note| String::from_utf8(card.read(&n.path(), 1 << 20).unwrap()).unwrap();
@@ -1055,17 +1062,16 @@ mod tests {
                         let note = store::create(card, TODAY, "jpg")?;
                         store::save(card, &note, None, |s| s.put(b"photo"))
                     };
-                    let job = match kind {
-                        0 => write(&mut out, move |card, _| make(card)).work,
-                        1 => insist(&mut out, make).work,
+                    match kind {
+                        0 => drop(write(&mut out, move |card, _| make(card))),
+                        1 => drop(insist(&mut out, make)),
                         _ => {
                             let mut k = Keeper::of(old.clone());
                             k.hold(Box::new(b"copy".to_vec()), None);
                             k.follow(&mut out);
-                            let Some(Intent::Work(w)) = out.pop() else { panic!() };
-                            w
                         }
-                    };
+                    }
+                    let Some(Intent::Work(job)) = out.pop() else { panic!() };
                     let grants = AtomicUsize::new(0);
                     let calls = AtomicUsize::new(0);
                     let writes = AtomicUsize::new(0);
@@ -1251,10 +1257,11 @@ mod tests {
                 });
                 let left = core::sync::atomic::AtomicI32::new(after);
                 let still = || left.fetch_sub(1, Relaxed) > 0;
-                let first = asked.work.step(&Bench::new(&card, (true, true), TODAY, 0, false).watched(&still));
+                let Some(Intent::Work(w)) = out.pop() else { panic!() };
+                let first = w.step(&Bench::new(&card, (true, true), TODAY, 0, false).watched(&still));
                 if first != Go::Over {
                     assert!(first == Go::Wait(BUSY) && asked.take().is_none(), "{what} {after}");
-                    assert_eq!(asked.work.step(&Bench::new(&card, (true, true), TODAY, 100, false)), Go::Over);
+                    assert_eq!(w.step(&Bench::new(&card, (true, true), TODAY, 100, false)), Go::Over);
                 }
                 assert_eq!(asked.take(), Some(Ok(())), "{what} {after}");
                 let (there, tin) = (notes(&card), store::list(&card, "Trash").unwrap().len());
@@ -1304,7 +1311,7 @@ mod tests {
             let Intent::Work(w) = i else { panic!() };
             assert_eq!(w.step(&bench(true, true)), Go::Over);
         }
-        assert_eq!((a.take(), b.take(), card.size("/c")), (None, Some(Ok(())), Ok(1)));
+        assert_eq!((a.take(), b.take(), card.size("/c")), (Some(Err(Error::Stopped)), Some(Ok(())), Ok(1)));
     }
     #[test]
     fn small_pictures_take_turns() {
@@ -1384,3 +1391,6 @@ mod tests {
         assert!(see(&mut s, 2 * RETRY));
     }
 }
+
+#[cfg(test)]
+mod answers;

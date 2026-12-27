@@ -304,6 +304,15 @@ impl Worker {
             self.kept.moved();
         }
         if self.books.gone {
+            // No page step can run while the card is away. End outstanding reads,
+            // even those with a retry timer, and wake pages resting for the answer.
+            let before = self.pages.queue.len();
+            self.pages.queue.retain(|(work, _)| !work.refuse_read());
+            let ended = before - self.pages.queue.len();
+            if ended != 0 {
+                self.shared.works.fetch_sub(ended as u32, Relaxed);
+                self.out.ring();
+            }
             return Step::Wait(1_000);
         }
         let t = &mut Turn {

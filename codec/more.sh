@@ -1,12 +1,14 @@
 # Called from build.sh for every kind of library, in the folder of the result: decoders of rare files, whose large tables
 # are there only while such a file is open (room.h, sound_room.h). Only copies are changed. `C` is that of small.sh.
-more=(dcadec dcahuff atrac3plus atrac3plusdec qdmc mlpdec)
-rooms=4
-if [[ $FT_CODECS == all ]]; then more+=(atrac9dec); rooms=5; fi
+more=(imc dcadec dcahuff atrac3plus atrac3plusdec qdmc mlpdec)
+rooms=5
+if [[ $FT_CODECS == all ]]; then more+=(atrac9dec); rooms=6; fi
 for f in "${more[@]}"; do
     cp "$src/libavcodec/$f.c" ft/
     sed -i "$(grep -n '^#include' ft/$f.c | tail -1 | cut -d: -f1)a #include \"$d/room.h\"" ft/$f.c
 done
+sed -i '/^static VLCElem vlc_tables\[VLC_TABLES_SIZE\];$/d; /^    VLCInitState state = VLC_INIT_STATE(vlc_tables);$/i\    VLCElem (*const tables)[VLC_TABLES_SIZE] = ft_sound_room(sizeof *tables);\n#define vlc_tables (*tables)' ft/imc.c
+grep -q 'ft_sound_room(sizeof \*tables)' ft/imc.c
 roomy='s/^\( *\)static VLCElem \([a-z_]*\)\[\(.*\)\];$/\1VLCElem (*const room)[\3] = ft_sound_room(sizeof *room);\n#define \2 (*room)/'
 sed -i "$roomy" ft/dcahuff.c
 [[ $FT_CODECS != all ]] || sed -i "$roomy" ft/atrac9dec.c

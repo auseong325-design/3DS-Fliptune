@@ -122,6 +122,31 @@ impl Weight {
             points
                 * match self.codec {
                     Some(Cdxl) => 162,
+                    Some(TrueMotion2) => 119,
+                    Some(Xan) => 47,
+                    Some(Escape130) => 36,
+                    Some(FourXm) => 40,
+                    Some(Escape124) => 33,
+                    Some(Cmv) => 29,
+                    Some(Tgv) => 28,
+                    Some(Tqi) => 25,
+                    Some(Mad) => 21,
+                    Some(Delphine) => 14,
+                    Some(Interplay) => 11,
+                    Some(Anm | Tgq) => 9,
+                    Some(Vmd) => 8,
+                    Some(Vqa) => 17,
+                    Some(TrueMotion1) => 59,
+                    Some(Vp4) => 84,
+                    Some(FlashSv2) => 58,
+                    Some(Zlib) => 53,
+                    Some(Cscd) => 50,
+                    Some(Zmbv | FlashSv) => 49,
+                    Some(Mszh) => 45,
+                    Some(Tscc) => 31,
+                    // The VP7 input is a flat intra picture. Reserve at least as much as VP8.
+                    Some(Vp7) => 30,
+                    Some(Mdec) => 29,
                     Some(MjpegB) => 135,
                     Some(Vp6a) => 71,
                     Some(Indeo5) => 51,
@@ -415,6 +440,19 @@ mod tests {
         i.height = 480;
         assert_eq!(i.plan(true, true).plan, Plan::Refuse, "two of them do not fit into a texture");
         assert!(!film(Video::Mpeg4, (400, 240), 30).for_chip());
+    }
+    #[test]
+    fn older_discs_and_screen_recordings() {
+        for (v, w, h, f, sound, old, new) in [
+            (Video::Vp4, 608, 256, 24, None, Plan::Refuse, Plan::Skip),
+            (Video::Mdec, 320, 160, 30, Some(Audio::Adpcm), Plan::Software, Plan::Software),
+            (Video::FlashSv2, 320, 200, 15, None, Plan::Software, Plan::Software),
+            (Video::Cscd, 300, 300, 28, Some(Audio::Mp3), Plan::Refuse, Plan::Software),
+        ] {
+            let mut i = film(v, (w, h), f);
+            i.tracks[1].kind = sound.map_or(Kind::Mute, Kind::Sound);
+            assert_eq!((i.plan(false, false).plan, i.plan(true, false).plan), (old, new));
+        }
     }
     #[test]
     fn cameras() {

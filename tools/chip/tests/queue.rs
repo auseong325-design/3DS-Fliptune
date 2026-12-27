@@ -96,3 +96,66 @@ fn incomplete_fills_and_bad_copies() {
     rejected([0x0100_0104, a, b, n, 0, 0, 8, 0], "queue: order 4");
     rejected([0x0100_0101, a, n, 0, 0, 0, 0, 1], "command-only flush");
 }
+
+#[test]
+fn a_wide_page_between_the_two_eyes() {
+    use ft_draw::{List, Rect, Rgba};
+    use ft_view::Fresh;
+    extern "C" {
+        fn gfxIsWide() -> bool;
+        fn gfxIs3D() -> bool;
+        fn gfx_pause();
+        static mut chip_right: bool;
+    }
+    let mut c = Console::open();
+    let low = List::default();
+    let mut top = List::default();
+    let both = Fresh { top: true, bottom: true };
+    top.clip(Some(Rect::new(3., 5., 394., 233.)));
+    top.rect(Rect::new(0., 0., 400., 240.), Rgba::WHITE, 0.);
+    // SAFETY: Console owns the C state exclusively. The queue and presentation are simulated independently.
+    unsafe {
+        for _ in 0..60 {
+            for (wide, depth) in [(false, 1.), (true, 1.), (true, 0.), (false, 0.)] {
+                top.wide = wide;
+                let done = c.frame("page", &top, &low, both, depth);
+                assert!(done.drawn && !done.cut);
+                assert_eq!((gfxIsWide(), gfxIs3D()), (wide, !wide && depth > 0.));
+                let n = if wide { 2 } else { 1 };
+                assert!(c.words().windows(2).any(|w| w == [(3 * n) << 16 | 2, (397 * n - 1) << 16 | 234]));
+                assert_eq!(c.news(), Vec::<String>::new());
+                assert!(!c.frame("still", &top, &low, Fresh::default(), depth).drawn);
+            }
+        }
+        top.wide = true;
+        chip_no_vblank = true;
+        assert!(!c.frame("no blank", &top, &low, both, 0.).drawn);
+        chip_no_vblank = false;
+        assert!(!gfxIsWide());
+        assert!(c.frame("ready", &top, &low, Fresh::default(), 0.).drawn);
+        assert!(gfxIsWide());
+        gfx_pause();
+        assert!(!gfxIsWide());
+        chip_right = false;
+        assert!(!c.frame("away", &top, &low, both, 0.).drawn);
+        chip_right = true;
+        assert!(c.frame("wake", &top, &low, both, 0.).drawn);
+        assert!(gfxIsWide());
+        top.clear(Rgba::BLACK);
+        chip_busy = true;
+        assert!(!c.frame("late", &top, &low, both, 1.).drawn);
+        gfx_pause();
+        chip_busy = false;
+        assert!(gfxIsWide());
+        assert_eq!(c.lost(), Some(false));
+        assert!(c.frame("again", &top, &low, both, 1.).drawn);
+        assert!(gfxIs3D());
+        assert!(c.news().is_empty());
+        drop(c);
+        let mut c = Console::plain(ft_chip::FLAT);
+        top.wide = true;
+        assert!(c.frame("safe", &top, &low, both, 1.).drawn);
+        assert!(!gfxIsWide() && !gfxIs3D());
+        assert!(c.news().is_empty());
+    }
+}

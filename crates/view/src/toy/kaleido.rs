@@ -171,6 +171,9 @@ struct Level<'a, 'b> {
 }
 impl Level<'_, '_> {
     fn draw(&mut self, tex: Tex, s: &Shape, tint: Rgba) {
+        if s.n < 3 {
+            return;
+        }
         let mut v = [Vtx::default(); 12];
         for (v, c) in v.iter_mut().zip(s.corners()) {
             let (x, y, deep) = self.e.eye.spot(&self.on, [c.at[0], c.at[1], self.z]);
@@ -240,10 +243,19 @@ fn images(hole: &Hole, mut each: impl FnMut([(usize, [f32; 2]); 3], f32, Option<
         if y > reach || y + ROW < -reach {
             continue;
         }
+        // Both triangles share an edge. The far edge of each pair starts the next one.
+        let mut a = node(-NET, j);
+        let mut b = node(-NET, j + 1);
         for i in -NET..NET {
-            for t in
-                [[node(i, j), node(i + 1, j), node(i, j + 1)], [node(i + 1, j), node(i + 1, j + 1), node(i, j + 1)]]
-            {
+            let c = node(i + 1, j);
+            let d = node(i + 1, j + 1);
+            let left = a.1[0];
+            let pair = [[a, c, b], [c, d, b]];
+            (a, b) = (c, d);
+            if left > reach || d.1[0] < -reach {
+                continue;
+            }
+            for t in pair {
                 let middle = [0, 1].map(|k| (t[0].1[k] + t[1].1[k] + t[2].1[k]) / 3.0);
                 let off = square(middle);
                 if off < reach * reach {
@@ -461,7 +473,7 @@ impl Scene {
             // the same three before the eye: from them a corner goes straight to the screen
             let v = by.map(|[x, y]| level.on.point([x, y, z]));
             let [b, d] = [v[1], v[2]].map(|w| [0, 1, 2].map(|k| w[k] - v[0][k]));
-            for l in seen.iter().flatten() {
+            for l in seen.iter_mut().flatten() {
                 let on = |c: [f32; 2]| {
                     [by[0][0] + c[0] * e[0][0] + c[1] * e[1][0], by[0][1] + c[0] * e[0][1] + c[1] * e[1][1]]
                 };
@@ -479,7 +491,9 @@ impl Scene {
                     level.draw(art::PIECES, &s.cut(|c| c.at[0] * x + c.at[1] * y - hole.r * far), tint);
                     continue;
                 }
-                let mut out = l.ready;
+                // Only the texture coordinates survive from one reflection to the next.
+                // The projected corners are overwritten here before the fan copies them.
+                let out = &mut l.ready;
                 for (o, c) in out.iter_mut().zip(l.shape.corners()) {
                     let at = level.e.eye.place([
                         v[0][0] + c.at[0] * b[0] + c.at[1] * d[0],

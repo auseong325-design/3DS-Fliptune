@@ -114,7 +114,7 @@ struct Open {
     /// It is on its way to the tin.
     thrown: bool,
     /// The song that is being measured
-    measures: Option<(usize, Asked<u32>)>,
+    measures: Option<(usize, Asked<ft_base::Res<u32>>)>,
     /// All songs have been looked for: now it is known whether it is this tape that plays.
     known: bool,
 }
@@ -242,13 +242,13 @@ impl Open {
         let answer = self.measures.as_ref().and_then(|(n, a)| Some((*n, a.take()?)));
         if let Some((n, ms)) = answer {
             self.measures = None;
-            self.songs.measured(n, ms);
+            self.songs.measured(n, ms.unwrap_or(0));
         }
         if self.measures.is_none() {
             self.measures = self.songs.unmeasured(m).map(|(n, path)| {
                 let long = move |card: &dyn ft_base::Files, _: &work::Bench| {
                     let probe = |mut f: Box<dyn ft_base::Source>| ft_media::probe(&mut *f, ft_base::files::name(&path));
-                    card.open(&path).and_then(probe).map_or(0, |i| i.ms)
+                    card.open(&path).and_then(probe).map(|i| i.ms)
                 };
                 (n, work::read(out, long))
             });

@@ -525,7 +525,7 @@ impl Booth {
 }
 fn answer<T>(job: &mut Option<work::Asked<Res<T>>>) -> Option<Res<T>> {
     let j = job.as_ref()?;
-    let result = j.take().or_else(|| j.is_over().then(|| j.take().unwrap_or(Err(Error::Missing))))?;
+    let result = j.take()?;
     *job = None;
     Some(result)
 }

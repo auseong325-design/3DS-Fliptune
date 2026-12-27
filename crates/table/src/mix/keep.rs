@@ -116,6 +116,19 @@ pub struct Store {
     pub failed: Option<Error>,
     leaving: Option<u32>,
 }
+#[test]
+fn a_lost_job_keeps_the_tape_and_resubmits_it_once() {
+    let mut store = Store::default();
+    let mut out = Vec::new();
+    store.touched();
+    store.step(CALM, &mut out, || Tape { title: "kept".into(), ..Tape::default() });
+    assert_eq!(out.len(), 1);
+    out.clear();
+    store.step(1, &mut out, || panic!());
+    store.step(1, &mut out, || panic!());
+    assert_eq!(out.len(), 1);
+    assert_eq!(store.slot.get().unwrap().tape.as_ref().unwrap().title, "kept");
+}
 impl Store {
     /// The file of a tape that was taken out of the drawer. One of the DSi stays where it is, and what is changed is a new one.
     pub fn of(c: &Case) -> Store {
@@ -196,7 +209,8 @@ impl Store {
                 }
                 (self.failed, self.answered, self.silent) = (failed, true, 0);
             }
-            if core::mem::take(&mut self.call) {
+            let lost = (s.tape.is_some() || s.bin.is_some()) && Arc::strong_count(&self.slot) == 1;
+            if core::mem::take(&mut self.call) || lost {
                 (self.puts, self.answered) = (self.puts.wrapping_add(1), false);
                 (s.puts, s.job) = (self.puts, self.puts);
                 s.tape = self.ready.take().or(s.tape.take());

@@ -35,7 +35,7 @@ const REST: u32 = (1 << CHAPTER) - 1;
 pub fn number(h: &Held, p: Place) -> Option<u32> {
     let info = h.info.as_ref()?;
     match (info.format, info.lengths.len()) {
-        (Format::Comic, _) => Some(p.chapter),
+        (Format::Comic, _) if !info.pdf => Some(p.chapter),
         (_, 0 | 1) => Some(p.offset),
         _ => (p.chapter < (1 << (32 - CHAPTER)) - 1).then_some(p.chapter << CHAPTER | p.offset.min(REST)),
     }
@@ -43,7 +43,7 @@ pub fn number(h: &Held, p: Place) -> Option<u32> {
 fn place(h: &Held, n: u32) -> Option<Place> {
     let info = h.info.as_ref()?;
     Some(match (info.format, info.lengths.len()) {
-        (Format::Comic, _) => Place { chapter: n, offset: 0 },
+        (Format::Comic, _) if !info.pdf => Place { chapter: n, offset: 0 },
         (_, 0 | 1) => Place { chapter: 0, offset: n },
         _ => Place { chapter: n >> CHAPTER, offset: n & REST },
     })

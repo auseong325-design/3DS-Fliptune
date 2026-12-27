@@ -21,7 +21,7 @@ There are 26 themes, and the menus come in 58 languages.
 
 See [the end of the guide](docs/GUIDE.en.md#files-it-opens) for extensions and files that need conversion. Some heavy files skip on an old 3DS or won't play there. When a file won't play, the app says why and goes on to the next song.
 
-The public build opens files with 285 audio extensions. For patent reasons, this build leaves out some decoders. HE-AAC files play but sound dull, because the treble is left out, and H.264 films play only on New models. [Formats](docs/FORMATS.md#public-and-full-builds) lists everything that is missing. To build with every decoder, run `FT_CODECS=all bash build-app.sh`.
+The public build opens files with 286 audio extensions. For patent reasons, this build leaves out some decoders. HE-AAC files play but sound dull, because the treble is left out, and H.264 films play only on New models. [Formats](docs/FORMATS.md#public-and-full-builds) lists everything that is missing. To build with every decoder, run `FT_CODECS=all bash build-app.sh`.
 
 ## The drawer
 

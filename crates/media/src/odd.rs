@@ -29,8 +29,12 @@ pub(crate) fn is(name: &str, ending: &str) -> bool {
 fn twice(h: &[u8]) -> bool {
     h.len() >= 4 && h[0] == h[2] && h[1] == h[3]
 }
+fn westwood(h: &[u8]) -> bool {
+    h.get(16..20) == Some(&[0xaf, 0xde, 0, 0]) && matches!((h[10], h[11]), (0, 1) | (0..=3, 99))
+}
 pub(crate) fn known(h: &[u8], name: &str) -> bool {
-    h.starts_with(b"NIST_1A")
+    h.first() == Some(&0) && h.get(65..69) == Some(b"FSSD") && h.get(128..132) == Some(b"HCOM")
+        || h.starts_with(b"NIST_1A")
         || h.starts_with(b"PVF1\n")
         || h.starts_with(b" paf\0\0\0\0")
         || h.starts_with(b"fap \0\0\0\0")
@@ -45,11 +49,21 @@ pub(crate) fn known(h: &[u8], name: &str) -> bool {
         || h.starts_with(b"2BIT")
         || crate::sniff(h).is_none()
             && (is(name, "htk") && h.get(4..10).is_some_and(|b| b[0] == 0 && b[4] == 0 && b[5] == 2)
-                || is(name, "aud") && h.len() >= 12 && h[10] < 4 && h[11] == 99
+                || westwood(h)
                 || is(name, "adp") && twice(h))
 }
 pub(crate) fn parse(s: File, name: &str, i: Option<&mut Info>) -> Res<Track> {
     let h = read::<12>(s, 0)?;
+    if h[0] == 0 && s.len() >= 132 && &read::<4>(s, 128)? == b"HCOM" && &read::<4>(s, 65)? == b"FSSD" {
+        return hcom(s);
+    }
+    // DTK blocks have no magic. Their sound can contain the AUD chunk marker.
+    if is(name, "adp") && twice(&h) && s.len() >= 256 && read::<256>(s, 0)?.chunks(32).all(twice) {
+        return Kind::adpcm(23, 4, 32, 28).packed(1024).warm(4).track(48_000, 2, &[(0, s.len())], 0, None);
+    }
+    if s.len() >= 20 && westwood(&read::<20>(s, 0)?) {
+        return aud(s);
+    }
     match &h {
         b"NIST_1A\n   1" => nist(s),
         [b'N', b'I', b'S', b'T', ..] => nist(s),
@@ -68,15 +82,7 @@ pub(crate) fn parse(s: File, name: &str, i: Option<&mut Info>) -> Res<Track> {
             let count = u32::from_be_bytes([h[0], h[1], h[2], h[3]]);
             plain(s, Pcm::Int, 16, true, 1, 10_000_000 / step.max(1), 12, Some(count as u64))
         }
-        _ if is(name, "aud") => aud(s),
-        _ => {
-            let b = read::<256>(s, 0)?;
-            if !b.chunks(32).all(twice) {
-                return Err(Error::Unsupported("container"));
-            }
-            // Two channels lie in each block of 28 frames.
-            Kind::adpcm(23, 4, 32, 28).packed(1024).warm(4).track(48_000, 2, &[(0, s.len())], 0, None)
-        }
+        _ => Err(Error::Unsupported("container")),
     }
 }
 
@@ -395,11 +401,128 @@ fn cryo(s: File) -> Res<Track> {
     kind.track(word(16), ch, &[(32, s.len() - 32)], 0, Some(word(12) as u64))
 }
 
+/// The data fork of a Macintosh sound. The first byte is a sample in its own right.
+/// The count excludes both the padding of the final word and the resource fork.
+fn hcom(s: File) -> Res<Track> {
+    let h = read::<152>(s, 0)?;
+    let word = |at: usize| u32::from_be_bytes([h[at], h[at + 1], h[at + 2], h[at + 3]]);
+    let end = 128 + word(83) as u64;
+    let size = word(132) as u64;
+    let delta = word(140);
+    let div = word(144);
+    let n = u16::from_be_bytes([h[148], h[149]]) as usize;
+    let start = 152 + 4 * n as u64;
+    if !(3..=511).contains(&n)
+        || !(1..=4).contains(&div)
+        || delta > 1
+        || end > s.len()
+        || end < start
+        || size > 1 + 8 * (end - start)
+    {
+        return Err(Error::Bad("HCOM head"));
+    }
+    let table = bytes(s, 150, 4 * n as u64, 2044)?;
+    let mut tree = Vec::new();
+    tree.try_reserve_exact(n).map_err(|_| Error::NoMemory)?;
+    for node in table.as_chunks::<4>().0 {
+        let l = u16::from_be_bytes([node[0], node[1]]);
+        let r = u16::from_be_bytes([node[2], node[3]]);
+        if l == 65535 && !tree.is_empty() || (l as usize) < n && (r as usize) < n {
+            tree.push([l, r]);
+        } else {
+            return Err(Error::Bad("HCOM tree"));
+        }
+    }
+    let first = read::<1>(s, start - 1)?[0];
+    let mut t = stream(Codec::Pcm, 22050 / div, 1, 8, Some(size), 1024, 1024)?;
+    t.pcm = Some(Format { kind: Pcm::Unsigned, bytes: 1, big_endian: false, channels: 1 });
+    Ok((
+        t,
+        Box::new(Hcom {
+            tree,
+            first,
+            delta: delta != 0,
+            start,
+            end,
+            pos: start,
+            at: 0,
+            last: first,
+            bits: 0,
+            left: 0,
+            page: [0; 512],
+            available: 0,
+        }),
+    ))
+}
+struct Hcom {
+    tree: Vec<[u16; 2]>,
+    first: u8,
+    delta: bool,
+    start: u64,
+    end: u64,
+    pos: u64,
+    at: u64,
+    last: u8,
+    bits: u8,
+    left: u8,
+    page: [u8; 512],
+    available: usize,
+}
+impl Reader for Hcom {
+    fn next(&mut self, s: File, t: &Stream, out: &mut [u8]) -> Res<Option<Packet>> {
+        let count = (t.length() - self.at).min(1024) as usize;
+        if count == 0 {
+            return Ok(None);
+        }
+        for v in out.get_mut(..count).ok_or(Error::Short)? {
+            if self.at != 0 {
+                let mut node = 0;
+                let mut depth = 0;
+                while self.tree[node][0] != 65535 {
+                    depth += 1;
+                    if depth > 32 {
+                        return Err(Error::Bad("HCOM depth"));
+                    }
+                    if self.left == 0 {
+                        if self.pos >= self.end {
+                            return Err(Error::Short);
+                        }
+                        if self.available == 0 {
+                            let n = (self.end - self.pos).min(self.page.len() as u64) as usize;
+                            s.read_full(self.pos, &mut self.page[512 - n..])?;
+                            self.available = n;
+                        }
+                        self.bits = self.page[512 - self.available];
+                        self.available -= 1;
+                        self.left = 8;
+                        self.pos += 1;
+                    }
+                    self.left -= 1;
+                    node = self.tree[node][((self.bits >> self.left) & 1) as usize] as usize;
+                }
+                let x = self.tree[node][1] as u8;
+                self.last = if self.delta { self.last.wrapping_add(x) } else { x };
+            }
+            *v = self.last;
+            self.at += 1;
+        }
+        packet(count, self.at - count as u64, count as u32)
+    }
+    fn seek(&mut self, _: File, t: &Stream, to: u64) -> Res<u64> {
+        if to >= t.length() {
+            self.at = t.length();
+            return Ok(self.at);
+        }
+        (self.at, self.pos, self.last, self.left, self.available) = (0, self.start, self.first, 0, 0);
+        Ok(0)
+    }
+}
+
 /// Westwood's games: pieces with their size before them, one curve through all of them
 struct Aud {
     pos: u64,
     at: u64,
-    /// Frames of a byte
+    /// Frames of a byte, zero for independently packed SND1 blocks
     per: u64,
 }
 impl Reader for Aud {
@@ -412,16 +535,46 @@ impl Reader for Aud {
         if h[4..] != [0xAF, 0xDE, 0, 0] || n == 0 {
             return Ok(None);
         }
+        if self.per == 0 {
+            let frames = u16::from_le_bytes([h[2], h[3]]) as u32;
+            if frames == 0 || frames > 16384 {
+                return Err(Error::Bad("SND1 size"));
+            }
+            let b = out.get_mut(..n + 4).ok_or(Error::Short)?;
+            b[..4].copy_from_slice(&[h[2], h[3], h[0], h[1]]);
+            s.read_full(self.pos + 8, &mut b[4..])?;
+            self.pos += 8 + n as u64;
+            self.at += frames as u64;
+            return packet(n + 4, self.at - frames as u64, frames);
+        }
         s.read_full(self.pos + 8, out.get_mut(..n).ok_or(Error::Short)?)?;
         let at = self.at;
         self.pos += 8 + n as u64;
         self.at += n as u64 * self.per;
         packet(n, at, (n as u64 * self.per) as u32)
     }
-    fn seek(&mut self, _: File, _: &Stream, _: u64) -> Res<u64> {
-        // The steps have to be counted from the beginning. These are pieces of seconds or a few minutes.
+    fn seek(&mut self, s: File, t: &Stream, to: u64) -> Res<u64> {
+        if self.per == 0 && to >= t.length() {
+            self.pos = s.len();
+            self.at = t.length();
+            return Ok(self.at);
+        }
+        // IMA needs all its predecessors. SND1 starts afresh at every block.
         (self.pos, self.at) = (12, 0);
-        Ok(0)
+        if self.per == 0 {
+            while self.at < to && self.pos + 8 < s.len() {
+                let h = read::<8>(s, self.pos)?;
+                let bytes = u16::from_le_bytes([h[0], h[1]]) as u64;
+                let frames = u16::from_le_bytes([h[2], h[3]]) as u64;
+                if h[4..] != [0xaf, 0xde, 0, 0] || bytes == 0 || !(1..=16384).contains(&frames) || self.at + frames > to
+                {
+                    break;
+                }
+                self.pos += bytes + 8;
+                self.at += frames;
+            }
+        }
+        Ok(self.at)
     }
 }
 fn aud(s: File) -> Res<Track> {
@@ -431,7 +584,12 @@ fn aud(s: File) -> Res<Track> {
         return Err(Error::Bad("AUD head"));
     }
     let rate = u16::from_le_bytes([h[0], h[1]]) as u32;
-    let total = u32::from_le_bytes([h[6], h[7], h[8], h[9]]) as u64 / (2 * ch as u64);
+    let size = u32::from_le_bytes([h[6], h[7], h[8], h[9]]) as u64;
+    if h[11] == 1 {
+        let t = stream(Codec::Snd1, rate, 1, 8, Some(size), 16384, 16388)?;
+        return Ok((t, Box::new(Aud { pos: 12, at: 0, per: 0 })));
+    }
+    let total = size / (2 * ch as u64);
     let mut t = stream(Codec::Adpcm, rate, ch, 0, None, 16384, 8192)?;
     t.guess = total.max(1);
     t.extra = Kind::adpcm(15, 4, 0, 1).setup(rate);
@@ -490,6 +648,20 @@ impl Reader for Disc {
 }
 pub(crate) fn xa(h: &[u8]) -> bool {
     h.starts_with(&SYNC) || h.starts_with(b"RIFF") && h.get(8..12) == Some(b"CDXA")
+}
+pub(crate) fn has_picture(s: File) -> Res<bool> {
+    let start = if &read::<4>(s, 0)? == b"RIFF" { 44 } else { 0 };
+    if s.len() < start + 2336 {
+        return Ok(false);
+    }
+    let (offset, step) = if read::<12>(s, start)? == SYNC { (16, 2352) } else { (0, 2336) };
+    for k in 0..((s.len() - start) / step).min(256) {
+        let h = read::<16>(s, start + offset + k * step)?;
+        if matches!(h[2] & 14, 2 | 8) && h[8..12] == [0x60, 1, 1, 0x80] {
+            return Ok(true);
+        }
+    }
+    Ok(false)
 }
 pub(crate) fn disc(s: File, index: usize, info: Option<&mut Info>) -> Res<Track> {
     let data = if &read::<4>(s, 0)? == b"RIFF" { 44 } else { 0 };
@@ -588,4 +760,22 @@ fn heads_of_two_that_few_know() {
         let p = d.next(&mut out).unwrap().unwrap();
         assert_eq!((&out[..4], p.frames), (&[0, 1, 2, 3][..], 50 / ch as u32), "{name}");
     }
+}
+
+#[test]
+fn gamecube_blocks_can_contain_a_westwood_marker() {
+    // The first four bytes of every block are two copies of its predictor settings.
+    // The remaining nibbles are sound, even when they spell part of an AUD header.
+    let mut bytes = alloc::vec![0; 1024];
+    for block in bytes.chunks_exact_mut(32) {
+        block[..4].copy_from_slice(&[1, 1, 1, 1]);
+    }
+    bytes[10..12].copy_from_slice(&[0, 1]);
+    bytes[16..20].copy_from_slice(&[0xaf, 0xde, 0, 0]);
+    let mut src = alloc::sync::Arc::new(bytes);
+    let info = crate::probe(&mut src, "test.adp").unwrap();
+    assert_eq!((info.codec, info.rate, info.channels), (Some(Codec::Adpcm), 48_000, 2));
+    let mut d = crate::open(Box::new(src), "test.adp").unwrap();
+    assert_eq!((d.stream().codec, d.stream().rate), (Codec::Adpcm, 48_000));
+    assert_eq!(d.next(&mut [0; 1024]).unwrap().unwrap().frames, 32 * 28);
 }

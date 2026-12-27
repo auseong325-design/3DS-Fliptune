@@ -23,6 +23,30 @@ const CELLS: Sprite = Sprite { tex: PAGE, x: 34, y: 2, w: 17, h: 17, scale: 1 };
 const DISC: Sprite = Sprite { tex: PAGE, x: 2, y: 34, w: 28, h: 28, scale: 1 };
 const GLOW: Sprite = Sprite { tex: PAGE, x: 34, y: 34, w: 28, h: 28, scale: 1 };
 
+#[test]
+fn wide_keeps_every_dot_and_both_clip_edges() {
+    let mut chip = Chip::new();
+    let mut l = List::default();
+    l.clear(Rgba::BLACK);
+    let mut t = Type::new();
+    t.add(Font::Body, std::fs::read(shots().join("../assets/fonts/body.ftf")).unwrap()).unwrap();
+    l.clip(Some(Rect::new(6., 4., 381., 51.)));
+    l.rect(Rect::new(0., 4., 400., 1.), Rgba::WHITE, 0.);
+    t.draw(&mut l, Font::Body, 1., 9., Rgba::WHITE, "가나다 ABC 123 한자, dots!");
+    for u in t.uploads() {
+        chip.upload(&u);
+    }
+    let a = chip.draw(&l, 400, 240, 0.);
+    let b = chip.wide(&l);
+    assert_eq!(a.at(6, 4), [255; 3]);
+    assert_eq!(a.at(387, 4), [0; 3]);
+    for y in 0..240 {
+        for x in 0..800 {
+            assert_eq!(a.at(x / 2, y), b.at(x, y), "{x},{y}");
+        }
+    }
+}
+
 /// How much of a point lies inside, for a distance to the edge
 fn inside(d: f32) -> f32 {
     (0.5 - d).clamp(0.0, 1.0)

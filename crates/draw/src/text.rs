@@ -54,7 +54,7 @@
 //! So 300 letters are about 0.3 to 0.5 ms on the console, and 100 new ones once 4 ms (estimated).
 use crate::near::{near, NOWHERE};
 use crate::{list::fix, Blend, Fill, List, Rect, Rgba, Tex, Upload, Vtx};
-use alloc::{string::String, vec, vec::Vec};
+use alloc::{boxed::Box, string::String, sync::Arc, vec, vec::Vec};
 use core::{cell::RefCell, ops::Range};
 use ft_base::spent::{self, Part};
 use ft_base::{Error, Rd, Res};
@@ -296,6 +296,16 @@ pub struct Need {
     pub at: u32,
     pub len: u32,
 }
+// A doubled body normally maps to Body before requesting a block, so this file id is free.
+// Its FTM1 header holds smooth odds in place of widths: advances always come from the original face.
+const BOOK: Font = Font::BodyTwice;
+const DIRECTORY: Need = Need { font: BOOK, block: u16::MAX, at: 0, len: 18432 };
+const SERIF: u32 = 1 << 25;
+impl Need {
+    pub fn is_batang(self) -> bool {
+        self.font == BOOK
+    }
+}
 struct Block {
     font: Font,
     number: u16,
@@ -376,29 +386,25 @@ impl<'a> Answers<'a> {
     }
 }
 
-/// Points of a pixel font. The odds of a point depend on twelve before it: three to its left (bits 1 to 3 of `near`), five in the
-/// row above from two to the right to two to the left (4 to 8), three in the row over that (9 to 11), one in the third (12).
-/// From point to point they move up by a bit. What comes into view on the right was noted for the place when it was painted.
+/// A point depends on three to its left, then five, three and one in the rows above.
+/// Keep each of the last three rows in one word, with its leftmost point in bit 31.
 fn plain<'a>(mut a: Answers, rows: impl Iterator<Item = &'a mut [u8]>) {
-    const STAY: u32 = 0b0_1101_1110_1110;
-    const WIDE: usize = 32;
-    let mut notes = [0u16; WIDE * WIDE];
-    for (row, line) in rows.zip((0..).step_by(WIDE)) {
-        let mut near = (notes[line % notes.len()] << 1 | notes[(line + 1) % notes.len()]) as u32;
-        for (x, out) in row.iter_mut().enumerate() {
-            // From here to the place below and to the right in the third row
-            let Some(n) = notes.get_mut(line + x..).and_then(|n| n.first_chunk_mut::<{ 3 * WIDE + 3 }>()) else {
-                return;
-            };
-            near = near << 1 & STAY | n[2] as u32;
-            if a.ask(near >> 1) {
-                near |= 1;
-                n[WIDE] |= 1 << 4;
-                n[2 * WIDE + 1] |= 1 << 9;
-                n[3 * WIDE + 2] |= 1 << 12;
-                *out = 255;
-            }
+    let (mut one, mut two, mut three) = (0u32, 0u32, 0u32);
+    for row in rows {
+        let (mut above, mut over, mut back) = (one >> 2, two >> 1, three);
+        let width = row.len() as u32;
+        let mut left = 0u32;
+        for out in row {
+            // The same twelve neighbours as tools/font.py, with zeros outside the letter.
+            let about = (left & 7) | (above >> 24 & 0xf8) | (over >> 21 & 0x700) | (back >> 20 & 0x800);
+            let ink = a.ask(about);
+            *out = if ink { 255 } else { 0 };
+            left = left << 1 | ink as u32;
+            above <<= 1;
+            over <<= 1;
+            back <<= 1;
         }
+        (one, two, three) = (left.rotate_right(width), one, two);
     }
 }
 /// Points of the smooth font: 0, 15, or 1 to 14 from the highest bit down. The odds depend on how dark the points above to the
@@ -465,33 +471,50 @@ const MIDDLE: f32 = 7.0;
 const NONE: u16 = u16::MAX;
 const FREE: u32 = u32::MAX;
 /// Sizes of cells, small ones first: the first that holds a letter with its clear edge is taken
-const SIZES: [(u8, u8); 8] =
-    [(8, 12), (12, 12), (10, 16), (16, 16), (13, 22), (18, 22), (22, 25), (MOST + 1, MOST + 1)];
+const SIZES: [(u8, u8); 9] =
+    [(8, 12), (12, 12), (10, 16), (16, 16), (25, 13), (13, 22), (18, 22), (22, 25), (MOST + 1, MOST + 1)];
 /// In `place` of a letter without points, which needs no cell on a page
-const BLANK: u8 = 8 * 8;
+const BLANK: u8 = SIZES.len() as u8 * 8;
 const PAGES: usize = 8;
 /// Opened before a letter is thrown out
 const EASY: usize = 2;
 const HEADS: usize = 1024;
 
+/// A few short labels recur in measurements, fitting and drawing. Only the order and joining
+/// of letters survive here, never font metrics or coordinates in a texture.
+#[derive(Default)]
+struct Joined {
+    text: String,
+    visual: Option<Arc<str>>,
+}
 /// All fonts and the pages of letters.
 pub struct Type {
     faces: [Option<Face>; FONTS],
     more: [Option<More>; FONTS],
     blocks: Vec<Block>,
+    book: Option<Box<More>>,
+    /// Only inside a column of an open book, on both halves of the paper.
+    pub batang: bool,
     needs: RefCell<Vec<Need>>,
+    joined: RefCell<Vec<Joined>>,
     cells: Vec<Cell>,
     /// First cell for each remainder of the keys
     heads: Vec<u16>,
+    /// A line may be measured several times before any of its letters have been drawn.
+    advances: Vec<core::cell::Cell<u32>>,
     free: [u16; SIZES.len()],
     /// How far down each page is divided into shelves
     pages: Vec<u16>,
     now: u16,
     lost: bool,
+    /// Only inside prepare: 0 draws normally, 1 ran short, 2 + the remaining allowance otherwise.
+    allowance: u8,
     new: Vec<Upload>,
     /// What is drawn now is a word of the screen and not a name of the music. The player says so, and whoever draws lets it take
     /// smaller letters before it is cut.
     pub word: bool,
+    /// Something else on the screen says that word as well: where it has no room it is left out and not cut.
+    pub spare: bool,
     /// One of the tabs needs small letters: then all of them take these, or they look thrown together.
     pub tabs_small: bool,
     /// Words that stand on buttons beside each other, each with how wide its button is: as long as they are here, all of them take
@@ -510,15 +533,21 @@ impl Type {
             faces: Default::default(),
             more: Default::default(),
             blocks: Vec::new(),
+            book: None,
+            batang: false,
             needs: RefCell::default(),
+            joined: RefCell::default(),
             cells: Vec::new(),
             heads: vec![NONE; HEADS],
+            advances: vec![core::cell::Cell::new(FREE); HEADS / 2],
             free: [NONE; SIZES.len()],
             pages: Vec::new(),
             now: 0,
             lost: false,
+            allowance: 0,
             new: Vec::new(),
             word: false,
+            spare: false,
             tabs_small: false,
             turned: false,
             beside: [("", 0.0); 4],
@@ -549,10 +578,11 @@ impl Type {
     }
     /// Letters drawn before came from the font that was there instead.
     fn anew(&mut self) {
+        self.advances.fill(core::cell::Cell::new(FREE));
         if !self.cells.is_empty() {
             let (faces, more) = (core::mem::take(&mut self.faces), core::mem::take(&mut self.more));
             let (blocks, needs) = (core::mem::take(&mut self.blocks), core::mem::take(&mut self.needs));
-            *self = Type { faces, more, blocks, needs, now: self.now, ..Type::new() };
+            *self = Type { faces, more, blocks, needs, book: self.book.take(), now: self.now, ..Type::new() };
         }
     }
     /// Parts of second files that lines have needed since the last one came, those asked for first first
@@ -565,8 +595,18 @@ impl Type {
     /// One of them, empty if it cannot be had. Now everything has to be drawn again, and what is still missing asks again:
     /// what has gone by meanwhile is not read any more.
     pub fn give(&mut self, n: Need, data: Vec<u8>) {
+        // A missing block can change the fallback font, even for a letter with no cell.
+        self.advances.fill(core::cell::Cell::new(FREE));
         self.needs.get_mut().clear();
         self.blocks.retain(|b| (b.font, b.number) != (n.font, n.block));
+        if n == DIRECTORY {
+            self.book = More::parse(&data).ok().filter(|m| m.widths.len() == ODDS).map(Box::new);
+            if self.book.is_some() {
+                return;
+            }
+            self.blocks.push(Block { font: BOOK, number: n.block, used: self.now, data: Vec::new() });
+            return;
+        }
         self.blocks.push(Block { font: n.font, number: n.block, used: self.now, data });
         while self.blocks.iter().map(|b| b.data.len()).sum::<usize>() > ROOM && self.blocks.len() > 1 {
             let old = |b: &Block| self.now.wrapping_sub(b.used);
@@ -648,7 +688,14 @@ impl Type {
             From::First(n) => first.paint(n, wide, out),
             From::Second(b, i) => {
                 let (shape, code) = self.blocks[b].letter(i, 0);
-                first.points(shape, code, wide, out);
+                if self.blocks[b].font == BOOK {
+                    if let Some(odds) = self.book.as_ref().and_then(|m| m.widths.first_chunk()) {
+                        let rows = out.chunks_mut(wide).take(shape.h as usize).map(|r| &mut r[..shape.w as usize]);
+                        smooth(Answers::new(code, odds), rows);
+                    }
+                } else {
+                    first.points(shape, code, wide, out);
+                }
             }
             From::Nowhere(_) => {}
         }
@@ -673,20 +720,53 @@ impl Type {
     pub fn letter(&self, f: Font, c: char) -> i32 {
         let (f, twice) = f.file();
         let (key, head) = key(f, c, false);
-        let step = match self.look(key, head) {
-            Some(cell) => cell.shape.step,
-            None => self.seek(f, c).map_or(0, |t| t.shape.step),
+        // A normal-size key uses 21 bits for the character and three for the face.
+        let slot = &self.advances[head / 2];
+        let saved = slot.get();
+        let step = if saved >> 8 == key {
+            saved as u8
+        } else if let Some(cell) = self.look(key, head) {
+            cell.shape.step
+        } else {
+            let step = self.seek(f, c).map_or(0, |t| t.shape.step);
+            slot.set(key << 8 | u32::from(step));
+            step
         };
         (step as i32) << twice as u32
     }
+    fn shaped(&self, s: &str) -> Option<Arc<str>> {
+        if !turn::needed(s) {
+            return None;
+        }
+        if s.len() > 96 {
+            return Some(Arc::from(turn::arrange(s)));
+        }
+        let mut all = self.joined.borrow_mut();
+        if all.is_empty() {
+            all.resize_with(128, Joined::default);
+        }
+        let hash = s.bytes().fold(0u32, |h, b| h.wrapping_mul(31).wrapping_add(u32::from(b)));
+        let at = (hash.wrapping_mul(0x9e3779b1) >> 27) as usize * 4;
+        let bucket = &mut all[at..at + 4];
+        if let Some(i) = bucket.iter().position(|entry| entry.text == s) {
+            bucket.swap(0, i);
+        } else {
+            bucket.rotate_right(1);
+            bucket[0].text.clear();
+            bucket[0].text.push_str(s);
+            bucket[0].visual = Some(Arc::from(turn::arrange(s)));
+        }
+        bucket[0].visual.clone()
+    }
     pub fn width(&self, f: Font, s: &str) -> i32 {
-        turn::seen(s).chars().map(|c| self.letter(f, c)).sum()
+        self.shaped(s).as_deref().unwrap_or(s).chars().map(|c| self.letter(f, c)).sum()
     }
     /// The highest and the lowest point of what is written there, from the top of the line: letters of some scripts stand above
     /// and below the others.
     pub fn high(&self, f: Font, s: &str) -> (i32, i32) {
         let (f, twice) = f.file();
-        let line = turn::seen(s);
+        let joined = self.shaped(s);
+        let line = joined.as_deref().unwrap_or(s);
         let shape = |c| {
             let (key, head) = key(f, c, false);
             self.look(key, head).map(|cell| cell.shape).or_else(|| Some(self.seek(f, c)?.shape))
@@ -748,9 +828,18 @@ impl Type {
         }
         None
     }
+    /// A trial drawing off screen. Stop making new bitmaps after this many. The caller can
+    /// repeat the same piece next time until it fits. Visible drawings always get every letter.
+    pub fn prepare(&mut self, letters: u8, draw: impl FnOnce(&mut Self)) -> bool {
+        self.allowance = letters.saturating_add(2);
+        draw(self);
+        core::mem::take(&mut self.allowance) != 1
+    }
     /// Put one letter on its page ahead of its first visible frame.
-    pub fn prepare_letter(&mut self, f: Font, c: char) {
+    /// False when this drawing has used up its allowance.
+    pub fn prepare_letter(&mut self, f: Font, c: char) -> bool {
         self.hand(f, c, false);
+        self.allowance != 1
     }
     /// The letter on its page, put there if it is not there yet
     fn hand(&mut self, f: Font, c: char, twice: bool) -> Cell {
@@ -765,11 +854,57 @@ impl Type {
             }
             i = cell.next;
         }
-        spent::on(Part::Letters, || self.fetch(f, c, twice, key, head))
+        let Some(t) = self.seek(f, c) else { return Cell::default() };
+        spent::on(Part::Letters, || self.fetch(t, twice, key, head))
+    }
+    // Keep the old dots at their final advances while the worker is getting the outlines' coverage.
+    fn reading(&mut self, f: Font, c: char) -> Option<Cell> {
+        if !matches!(f, Font::Body | Font::Title | Font::Bold) || c.is_whitespace() {
+            return None;
+        }
+        let (key, head) = key(f, c, false);
+        let key = key | SERIF;
+        let mut i = self.heads[head];
+        while let Some(cell) = self.cells.get_mut(i as usize) {
+            if cell.key == key {
+                cell.used = self.now;
+                return Some(*cell);
+            }
+            i = cell.next;
+        }
+        let Some(book) = &self.book else {
+            if !self.blocks.iter().any(|b| b.font == BOOK && b.number == DIRECTORY.block) {
+                self.need(DIRECTORY);
+            }
+            return None;
+        };
+        let (n, _) = book.find(c)?;
+        let (number, i) = (n / BLOCK, n % BLOCK);
+        let Some(b) = self.blocks.iter().position(|b| b.font == BOOK && b.number as usize == number) else {
+            let at = *book.blocks.get(number)?;
+            let len = book.blocks.get(number + 1)?.checked_sub(at)?;
+            if len > 0 && len <= ROOM as u32 {
+                self.need(Need { font: BOOK, block: number as u16, at, len });
+            }
+            return None;
+        };
+        let step = self.letter(f, c) as u8;
+        let (shape, _) = self.blocks[b].letter(i, step);
+        if step == 0 || shape.w == 0 || shape.h == 0 {
+            return None;
+        }
+        let t = Found { face: f, shape, from: From::Second(b, i), bold: false };
+        Some(spent::on(Part::Letters, || self.fetch(t, false, key, head)))
+    }
+    /// Drop the reader's directory and compressed blocks when the page is put away.
+    pub fn close_book(&mut self) {
+        if self.book.take().is_some() {
+            self.blocks.retain(|b| b.font != BOOK);
+        }
+        self.needs.get_mut().retain(|n| !n.is_batang());
     }
     #[cold]
-    fn fetch(&mut self, f: Font, c: char, twice: bool, key: u32, head: usize) -> Cell {
-        let Some(t) = self.seek(f, c) else { return Cell::default() };
+    fn fetch(&mut self, t: Found, twice: bool, key: u32, head: usize) -> Cell {
         let mut s = t.shape;
         let large = s.w > MOST / 2 || s.h > MOST / 2;
         if twice {
@@ -792,9 +927,14 @@ impl Type {
             self.cells.push(blank);
             self.cells.len() - 1
         } else {
+            if matches!(self.allowance, 1 | 2) {
+                self.allowance = 1;
+                return blank;
+            }
             let size = SIZES.iter().position(|&(w, h)| s.w < w && s.h < h).unwrap_or(SIZES.len() - 1);
             // Only when one frame shows some thousand different letters: this one is left out
             let Some(i) = self.room(size) else { return Cell { shape: Shape { w: 0, ..s }, ..blank } };
+            self.allowance = self.allowance.saturating_sub(1);
             let cell = &mut self.cells[i];
             *cell = Cell { u: cell.u, v: cell.v, place: cell.place, ..blank };
             self.paint(&t, twice && !large, size, i);
@@ -828,7 +968,11 @@ impl Type {
     }
     /// A free cell. First from what is free, then a new shelf, then in place of old letters, then on a new page.
     fn room(&mut self, size: usize) -> Option<usize> {
-        if self.free[size] == NONE && !self.shelf(size, EASY) && !self.forget(size) && !self.shelf(size, PAGES) {
+        // Trial drawings never evict a visible letter or open a reserve page.
+        if self.free[size] == NONE
+            && !self.shelf(size, EASY)
+            && (self.allowance != 0 || !self.forget(size) && !self.shelf(size, PAGES))
+        {
             return None;
         }
         let i = self.free[size] as usize;
@@ -958,7 +1102,8 @@ impl Type {
         s: &str,
         through: Option<(i32, i32, i32, i32)>,
     ) -> f32 {
-        let s = &*turn::seen(s);
+        let joined = self.shaped(s);
+        let s = joined.as_deref().unwrap_or(s);
         let twice = twice || f.file().1;
         let f = f.file().0;
         let (mut x, mut y) = (fix(x), fix(y));
@@ -966,7 +1111,9 @@ impl Type {
             (x, y) = ((x + 8) & !15, (y + 8) & !15);
         }
         // The letters of one page after the other: a line whose letters lie on two pages is two orders, not one for each change
-        let (from, mut page, mut left, mut all) = (x, l.letters(), 0u32, false);
+        // Justified lines come one letter at a time. Its page is already the only possible order.
+        let single = s.len() <= 4 && s.chars().nth(1).is_none();
+        let (from, mut page, mut left, mut all) = (x, if single { None } else { l.letters() }, 0u32, false);
         loop {
             x = from;
             for ch in s.chars() {
@@ -975,14 +1122,27 @@ impl Type {
                     x += self.letter(f, ch) * if twice { 32 } else { 16 };
                     continue;
                 }
-                let cell = self.hand(f, ch, twice);
+                let cell = if self.batang && !twice && through.is_none() {
+                    self.reading(f, ch).unwrap_or_else(|| self.hand(f, ch, twice))
+                } else {
+                    self.hand(f, ch, twice)
+                };
                 let s = &cell.shape;
                 if s.w > 0 && *page.get_or_insert(cell.page()) == cell.page() {
                     let (x0, y0) = (x + 16 * s.x as i32, y + 16 * s.y as i32);
                     let (w, h) = (16 * s.w as i32, 16 * s.h as i32);
+                    let (dw, dh) = if cell.key & SERIF != 0 {
+                        let tall = if f == Font::Title { (5 * h + 32) / 64 * 16 } else { h };
+                        // CJK faces have space at the sides. Latin uses the full advance,
+                        // especially for narrow stems like I and l.
+                        let width = if ch >= '\u{3000}' { s.step.saturating_sub(1).max(1) } else { s.step };
+                        (16 * i32::from(width), tall)
+                    } else {
+                        (w, h)
+                    };
                     let v = |dx: i32, dy: i32, rgba: [u8; 4]| Vtx {
-                        x: (x0 + dx) as i16,
-                        y: (y0 + dy) as i16,
+                        x: (x0 + if dx == w { dw } else { dx }) as i16,
+                        y: (y0 + if dy == h { dh } else { dy }) as i16,
                         z: 0,
                         pad: 0,
                         u: (16 * cell.u as i32 + dx) as i16,
@@ -1158,7 +1318,7 @@ impl Type {
                 (sum - x, y)
             }
         };
-        for ch in turn::seen(s).chars() {
+        for ch in self.shaped(s).as_deref().unwrap_or(s).chars() {
             let cell = self.hand(f, ch, false);
             let (s, page) = (cell.shape, cell.page());
             let step = s.step as i32;
@@ -1196,7 +1356,8 @@ impl Type {
             };
             return self.straight(l, |t, l| t.draw_on(l, f, c, s, &at));
         }
-        let s = &*turn::seen(s);
+        let joined = self.shaped(s);
+        let s = joined.as_deref().unwrap_or(s);
         // page by page, as in `write`
         let (mut page, mut left, mut all) = (l.letters(), 0u32, false);
         loop {
@@ -1292,6 +1453,92 @@ mod tests {
     }
     const SECOND: [(Font, &str); 4] =
         [(Font::Small, "more-small"), (Font::Body, "more-body"), (Font::Title, "more-title"), (Font::Pen, "more-pen")];
+    #[test]
+    fn short_labels_are_shaped_once_and_never_confused_with_a_reused_buffer() {
+        let mut t = all();
+        assert!(t.shaped("Repeat").is_none() && t.joined.borrow().is_empty());
+        for label in ["تكرار", "הגדרות", "ตั้งค่า", "پخش", "हिन्दी"] {
+            let a = t.shaped(label).unwrap();
+            let mut l = List::default();
+            let end = t.draw(&mut l, Font::Body, 0., 0., Rgba::WHITE, label);
+            assert_eq!(end, t.width(Font::Body, label) as f32);
+            assert_eq!(&*a, turn::arrange(label));
+            assert!(Arc::ptr_eq(&a, &t.shaped(label).unwrap()));
+        }
+        for n in 0..512 {
+            let s = std::format!("{} معطل", n);
+            assert_eq!(&*t.shaped(&s).unwrap(), turn::arrange(&s));
+        }
+        assert_eq!(t.joined.borrow().len(), 128);
+    }
+    #[test]
+    fn measuring_before_a_font_arrives_does_not_keep_the_old_width() {
+        let mut t = Type::new();
+        let width = |t: &Type| t.letter(Font::Body, '문');
+        assert_eq!(width(&t), 0);
+        t.add(Font::Body, file("body")).unwrap();
+        assert!(width(&t) > 0);
+        for c in "문자A語문".chars() {
+            let step = t.seek(Font::Body, c).unwrap().shape.step;
+            for _ in 0..2 {
+                assert_eq!(t.letter(Font::Body, c), i32::from(step));
+            }
+        }
+    }
+    #[test]
+    fn reading_keeps_the_line_ends() {
+        let mut t = all();
+        let data = contents("batang");
+        assert!(data.len() <= 3_000_000);
+        let mut l = List::default();
+        let words = "밤에 École Αθήνα Русь わカ 漢字 힣";
+        let end = t.width(Font::Body, words);
+        t.batang = true;
+        t.draw(&mut l, Font::Body, 0., 0., Rgba::WHITE, "가");
+        assert_eq!(t.wants(), [DIRECTORY]);
+        t.give(DIRECTORY, Vec::new());
+        t.draw(&mut l, Font::Body, 0., 0., Rgba::WHITE, "가");
+        assert!(!t.waits() && t.retry());
+        t.batang = true;
+        for f in [Font::Body, Font::Title] {
+            let width = t.width(f, words) as f32;
+            for _ in 0..64 {
+                t.begin();
+                l.clear(Rgba::BLACK);
+                assert_eq!(t.draw(&mut l, f, 0., 0., Rgba::WHITE, words), width);
+                let Some(n) = t.wants().first().copied() else { break };
+                if n.is_batang() {
+                    t.give(n, data[n.at as usize..][..n.len as usize].to_vec());
+                } else {
+                    bring(&mut t, n);
+                }
+            }
+            assert!(!t.waits());
+            assert!(words.chars().filter(|c| !c.is_whitespace()).all(|c| t.reading(f, c).is_some()));
+            assert!(t.blocks.iter().map(|b| b.data.len()).sum::<usize>() <= ROOM);
+        }
+        let book = t.book.as_ref().unwrap();
+        for c in '가'..='힣' {
+            assert!(book.find(c).is_some(), "{c}");
+        }
+        for c in '一'..='鿿' {
+            assert!(book.find(c).is_some(), "{c}");
+        }
+        let mut cover = [false; 16];
+        for upload in t.uploads() {
+            if let Fill::Letters { rows, .. } = upload.what {
+                for v in rows {
+                    assert_eq!(v % 17, 0);
+                    cover[(v / 17) as usize] = true;
+                }
+            }
+        }
+        assert_eq!(cover, [true; 16]);
+        t.batang = false;
+        t.close_book();
+        assert!(t.book.is_none() && !t.blocks.iter().any(|b| b.font == BOOK));
+        assert_eq!(t.width(Font::Body, words), end);
+    }
     /// All that is asked for, as the app reads it
     fn feed(t: &mut Type) -> usize {
         let needs = t.wants();
@@ -1301,6 +1548,41 @@ mod tests {
     fn bring(t: &mut Type, n: Need) {
         let data = contents(SECOND.iter().find(|s| s.0 == n.font).unwrap().1);
         t.give(n, data[n.at as usize..][..n.len as usize].to_vec());
+    }
+    #[test]
+    fn preparing_rows_limits_only_new_letters_and_never_visible_text() {
+        let mut t = all();
+        let made = |t: &mut Type| t.uploads().iter().filter(|u| matches!(u.what, Fill::Letters { x: 1.., .. })).count();
+        let row = |t: &mut Type| {
+            for c in "abcdefg".chars() {
+                t.prepare_letter(Font::Body, c);
+            }
+        };
+        assert!(!t.prepare(3, row));
+        assert_eq!(made(&mut t), 3);
+        assert!(!t.prepare(3, row));
+        assert_eq!(made(&mut t), 3);
+        assert!(t.prepare(3, row));
+        assert_eq!(made(&mut t), 1);
+        assert!(t.prepare(0, row));
+        assert!(!t.prepare(0, |t| {
+            t.prepare_letter(Font::Body, 'z');
+        }));
+        t.prepare_letter(Font::Body, 'z');
+        assert_eq!(made(&mut t), 1);
+    }
+    #[test]
+    fn preparation_stops_when_only_the_reserve_is_left() {
+        let mut t = all();
+        t.pages = vec![256; EASY];
+        assert!(t.prepare(1, |t| {
+            for c in "abc".chars() {
+                t.prepare_letter(Font::Body, c);
+            }
+        }));
+        assert!(t.uploads().is_empty() && !t.lost());
+        t.prepare_letter(Font::Body, 'a');
+        assert!(!t.uploads().is_empty());
     }
     /// Every letter of every font is what `tools/font.py` has drawn.
     #[test]

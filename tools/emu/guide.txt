@@ -7,7 +7,7 @@ wait 400ms
 press RIGHT
 wait 900ms
 press A
-wait 2100ms
+expect playing within 2100ms
 press DOWN
 wait 650ms
 expect playing

@@ -4,10 +4,11 @@ use ft_video::*;
 use std::{env, fs};
 fn main() {
     let mut rng = ft_base::Rng::new(42);
+    let rounds = env::var("ROUNDS").ok().and_then(|s| s.parse().ok()).unwrap_or(100_000);
     for path in env::args().skip(1) {
         let mut b = fs::read(&path).unwrap();
         let mut out = Vec::new();
-        for i in 0..100_000 {
+        for i in 0..rounds {
             let n = b.len();
             let p = rng.below(n as u32) as usize;
             let old = b[p];
@@ -25,6 +26,6 @@ fn main() {
             }
             b[p] = old;
         }
-        println!("{path} 100000")
+        println!("{path} {rounds}")
     }
 }

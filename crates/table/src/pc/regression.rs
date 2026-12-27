@@ -92,6 +92,12 @@ fn a_second_check_can_be_read() {
         assert!(h.now < since + 400);
     }
     assert!(h.now > since + 200);
+    assert!(h.page.again, "show the answer to Check SD, not the initial setup screen");
+    h.now += 3000;
+    h.release();
+    assert!(h.page.again && h.has(Link) && h.page.desk.is_none());
+    h.key(Keys::Y);
+    assert!(h.page.after_pairing && !h.page.again);
     assert_eq!(h.page.state.stop, Stop::End(End::Unpaired));
 }
 
@@ -311,12 +317,8 @@ fn every_setup_step_fits_the_slip_without_shortening() {
     use ft_draw::Font;
     let demo = Demo::default();
     let m = Moment { model: &demo, dt: 0., time: 0., tilt: (0., 0.), depth: 0. };
-    let mut t = Type::new();
+    let mut t = crate::hands::letters(&[Font::Body, Font::Title]);
     let mut l = List::default();
-    for (f, file) in [(Font::Body, "body.ftf"), (Font::Title, "title.ftf")] {
-        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/fonts").join(file);
-        t.add(f, std::fs::read(path).unwrap()).unwrap();
-    }
     let mut p = kit::Pen::new(&m, &mut l, &mut t);
     for w in [&ft_view::words::KOREAN, &ft_view::words::ENGLISH] {
         p.words = w;
@@ -383,11 +385,8 @@ fn words_below_each_other_have_letters_of_one_size() {
     use ft_draw::Font;
     let demo = Demo::default();
     let m = Moment { model: &demo, dt: 0., time: 0., tilt: (0., 0.), depth: 0. };
-    let (mut t, mut l) = (Type::new(), List::default());
-    for (f, name) in [(Font::Small, "small"), (Font::Body, "body"), (Font::Title, "title")] {
-        let file = std::format!("{}/../../assets/fonts/{name}.ftf", env!("CARGO_MANIFEST_DIR"));
-        t.add(f, std::fs::read(file).unwrap()).unwrap();
-    }
+    let mut t = crate::hands::letters(&[Font::Small, Font::Body, Font::Title]);
+    let mut l = List::default();
     let mut p = kit::Pen::new(&m, &mut l, &mut t);
     let long = "Verbindung mit dem PC";
     let wide = |p: &kit::Pen, f| p.t.width(f, long) as f32;

@@ -9,7 +9,7 @@ use super::{
 use crate::{
     art::reader as art,
     kit::{self, Pen, Ruling, Stock},
-    work::Work,
+    work::Watch,
 };
 use alloc::{format, string::String, vec::Vec};
 use ft_books::Format;
@@ -44,7 +44,8 @@ struct Stand {
 }
 pub struct Shelf {
     found: find::Shelf,
-    walk: Work,
+    walk: Watch,
+    failed: bool,
     news: u32,
     pub done: bool,
     pub books: Vec<Book>,
@@ -112,12 +113,21 @@ fn print_on(c: Rgba) -> Rgba {
         GOLD
     }
 }
+#[test]
+fn a_lost_walk_is_not_an_empty_shelf() {
+    let mut out = Vec::new();
+    let mut s = Shelf::new(0, &mut out);
+    out.clear();
+    assert!(s.listen(&[]) && s.done && s.failed);
+    assert!(!s.listen(&[]));
+}
 impl Shelf {
     pub fn new(tongue: usize, out: &mut Vec<Intent>) -> Shelf {
         let (found, walk) = find::walk(tongue, out);
         Shelf {
             found,
-            walk,
+            walk: walk.watch(),
+            failed: false,
             news: 0,
             done: false,
             books: Vec::new(),
@@ -139,14 +149,15 @@ impl Shelf {
     /// Books that have been found meanwhile. `last`: the ones that were read, the latest first
     pub fn listen(&mut self, last: &[(u64, u8)]) -> bool {
         let Some(new) = self.found.get().and_then(|f| {
-            let done = f.done && !self.done;
-            (f.news != self.news || done).then(|| (f.news, f.done, f.books.clone()))
+            let done = f.done || self.walk.is_over();
+            (f.news != self.news || done && !self.done)
+                .then(|| (f.news, done, f.books.clone(), f.failed || done && !f.done))
         }) else {
             return false;
         };
         let old = self.chosen.and_then(|i| self.books.get(i)).map(|b| b.path.clone());
         let same = new.2 == self.books;
-        (self.news, self.done) = (new.0, new.1);
+        (self.news, self.done, self.failed) = (new.0, new.1, new.3);
         if same {
             return true;
         }
@@ -382,7 +393,13 @@ impl Shelf {
         }
         // the list of last time comes in a moment: nobody reads a word that stands there for so short a time
         if self.books.is_empty() && (self.done || self.rest > REST) {
-            let s = if self.done { p.tr("책 없음", "No books") } else { p.tr("찾는 중", "Searching") };
+            let s = if self.failed {
+                p.tr("카드를 읽을 수 없음", "Can't read the card")
+            } else if self.done {
+                p.tr("책 없음", "No books")
+            } else {
+                p.tr("찾는 중", "Searching")
+            };
             kit::label(p, (160.0, 100.0), 200.0, s, -0.015);
         }
     }

@@ -9,6 +9,12 @@ fn main() {
         let mut d = make(pc::new());
         d.wait(300);
         d.shot("01-register");
+        d.press(Keys::A);
+        d.wait(700);
+        d.shot("01-checked");
+        if std::env::args().nth(2).as_deref() == Some("01-checked") {
+            return;
+        }
         d.press(Keys::Y);
         d.wait(180);
         d.shot("01b-after-pairing");

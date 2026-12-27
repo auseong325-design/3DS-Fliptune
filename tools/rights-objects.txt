@@ -1,7 +1,10 @@
 # Reviewed native archive members. Rust units use Cargo.lock and change names at every build.
+# hayro-ccitt 0.6.0 and hayro-jbig2 0.5.0 are Rust units inside libfliptune_app.a (Hayro.txt).
 # Names can repeat across the audio and film copies of FFmpeg. See NOTICES.md.
 
 libfliptune_app.a
+vmdaudio.o dsicinaudio.o
+imc.o
 atari.c.o getea68.c.o inst68.c.o lines68.c.o
 log.c.o mdx.c.o ym.c.o spectrum.c.o opl.c.o rad.cpp.o lds.cpp.o admod.cpp.o rol.c.o d00.cpp.o rix.cpp.o xad.c.o cmf.c.o dos.c.o tfmx.c.o hippel.c.o hively.c.o compressed.c.o symmod_load.c.o j2b_load.c.o dosmod_load.c.o mo3_load.c.o ims_load.c.o digi_load.c.o dt_load.c.o
 # OpenJPEG, the allocation bridge, J40 and the AVIF wrapper. crates/image/build.rs names objects by bit depth.
@@ -82,6 +85,9 @@ wmaprodec.o wmavoice.o xiph.o xm_load.c.o xmp.c.o yamaha.c.o
 binkaudio.o dpcm.o fastaudio.o smacker.o
 
 libftvideo.a
+eacmv.o eamad.o eatgq.o eatgv.o eatqi.o eaidct.o escape124.o escape130.o dsicinvideo.o anm.o
+vqavideo.o interplayvideo.o truemotion1.o truemotion2.o xxan.o 4xm.o aandcttab.o vmdvideo.o
+cscd.o flashsv.o lcldec.o lzo.o mdec.o tscc.o zlib_wrapper.o zmbv.o
 allcodecs.o ambient_viewing_environment.o aom_film_grain.o atsc_a53.o avcodec.o avsscanf.o avstring.o
 bitstream.o bitstream_filters.o bitstreamfilter.o blockdsp.o blockdsp_init_arm.o bprint.o bsf.o
 bsfgraph.o buffer.o cabac.o channel_layout.o codec_desc.o codec_par.o container_fifo.o
@@ -198,4 +204,4 @@ libsysbase_libsysbase_a-nanosleep.o libsysbase_libsysbase_a-open.o libsysbase_li
 libsysbase_libsysbase_a-write.o
 
 libz.a
-adler32.o crc32.o inffast.o inflate.o inftrees.o zutil.o
+adler32.o crc32.o inffast.o inflate.o inftrees.o uncompr.o zutil.o

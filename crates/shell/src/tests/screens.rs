@@ -429,3 +429,81 @@ fn the_faster_clock() {
         assert!(!b.w.fast && !b.w.lights);
     }
 }
+
+fn karaoke_wav() -> Vec<u8> {
+    let mut wav = b"RIFF".to_vec();
+    wav.extend(240036u32.to_le_bytes());
+    wav.extend(b"WAVEfmt ");
+    wav.extend(16u32.to_le_bytes());
+    wav.extend([1, 0, 1, 0]);
+    wav.extend(8000u32.to_le_bytes());
+    wav.extend(8000u32.to_le_bytes());
+    wav.extend([1, 0, 8, 0]);
+    wav.extend(b"data");
+    wav.extend(240000u32.to_le_bytes());
+    wav.resize(240044, 128);
+    wav
+}
+
+#[test]
+fn karaoke_follows_the_selected_song() {
+    let card = Mem::new();
+    let wav = karaoke_wav();
+    let mut cdg = [0; 24];
+    cdg[..5].copy_from_slice(&[9, 1, 0, 0, 3]);
+    for i in 1..=3 {
+        card.put(&format!("/Music/{i}.wav"), wav.clone());
+        if i != 3 {
+            card.put(&format!("/Music/{i}.cdg"), cdg.to_vec());
+        }
+        if i != 1 {
+            card.put(&format!("/Music/{i}.lrc"), format!("[00:01.00]line {i}\n"));
+        }
+    }
+    let mut b = Bench::ready(card);
+    b.wish(Intent::Play(Shelf::Songs, 0));
+    b.until("picture without text", |b| b.shown().graphics().is_some());
+    assert!(b.shown().lyrics().is_none());
+    b.wish(Intent::Next);
+    b.until("picture with text", |b| b.shown().lyrics().is_some());
+    assert!(b.shown().graphics().is_some());
+    assert_eq!(b.shown().lyrics().unwrap()[0].text, "line 2");
+    b.wish(Intent::Next);
+    b.until("just text", |b| b.shown().lyrics().is_some());
+    assert!(b.shown().graphics().is_none());
+    assert_eq!(b.shown().lyrics().unwrap()[0].text, "line 3");
+}
+
+#[test]
+fn karaoke_follows_the_selected_song_in_a_zip() {
+    fn zip(files: &[(&str, &[u8])]) -> Vec<u8> {
+        let (mut out, mut rows) = (Vec::new(), Vec::new());
+        for (n, d) in files {
+            let (at, size) = ((out.len() as u32).to_le_bytes(), (d.len() as u32).to_le_bytes());
+            let same = [&[0; 16][..], &size, &size, &(n.len() as u16).to_le_bytes(), &[0; 2]].concat();
+            out.extend([b"PK\x03\x04", &same[2..], n.as_bytes(), d].concat());
+            rows.extend([b"PK\x01\x02", &same[..], &[0; 10], &at, n.as_bytes()].concat());
+        }
+        let (at, len, n) = (out.len() as u32, rows.len() as u32, files.len() as u16);
+        out.extend(rows);
+        let n = n.to_le_bytes();
+        out.extend([b"PK\x05\x06", &[0; 4][..], &n, &n, &len.to_le_bytes(), &at.to_le_bytes(), &[0; 2]].concat());
+        out
+    }
+    let card = Mem::new();
+    let wav = karaoke_wav();
+    let mut cdg = [0; 24];
+    cdg[..5].copy_from_slice(&[9, 1, 0, 0, 3]);
+    let data =
+        zip(&[("one/1.wav", &wav), ("two/2.wav", &wav), ("two/2.cdg", &cdg), ("two/2.lrc", b"[00:01.00]inside")]);
+    card.put("/Music/record.zip", data);
+    card.put("/Music/record.lrc", b"[00:01.00]outside".to_vec());
+    let mut b = Bench::ready(card);
+    b.wish(Intent::Play(Shelf::Songs, 0));
+    b.until("archive text", |b| b.shown().lyrics().is_some());
+    assert_eq!(b.shown().lyrics().unwrap()[0].text, "outside");
+    assert!(b.shown().graphics().is_none());
+    b.wish(Intent::Next);
+    b.until("second member", |b| b.shown().graphics().is_some());
+    assert_eq!(b.shown().lyrics().unwrap()[0].text, "inside");
+}

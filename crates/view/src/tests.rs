@@ -698,6 +698,35 @@ fn the_menu_and_its_sheets() {
     assert_eq!(r.view.screens.page, Page::Play);
 }
 #[test]
+fn lyrics_from_the_upper_picture_list_leave_the_saved_picture_alone() {
+    let mut r = rig();
+    let w = r.demo.words();
+    r.demo.settings[Setting::Upper as usize] = 2;
+    r.press(Keys::X);
+    r.tap_name("choice", w.upper);
+    assert_eq!(r.names("choice"), [w.uppers[0], w.uppers[1], w.uppers[2], w.lyrics]);
+    assert_eq!(r.on("choice"), [w.uppers[2]]);
+    r.press(Keys::DOWN);
+    r.press(Keys::A);
+    r.wait(300);
+    assert_eq!(r.view.screens.page, Page::Lyrics);
+    assert!(!r.names("sung").is_empty());
+    r.press(Keys::B);
+    assert_eq!(r.view.screens.page, Page::Play);
+    assert_eq!(r.demo.setting(Setting::Upper), 2);
+    assert!(r.wishes().is_empty());
+    r.demo.lyrics = false;
+    r.tap_on(at::SMALL[3]);
+    r.tap_name("choice", w.upper);
+    r.tap_name("choice", w.lyrics);
+    assert_eq!(r.view.screens.page, Page::Play);
+    assert!(r.wishes().is_empty());
+    r.tap_name("choice", w.uppers[1]);
+    assert_eq!(r.wishes(), [Intent::Set(Setting::Upper, 1)]);
+    r.press(Keys::B);
+    assert_eq!(r.chosen("choice"), w.upper);
+}
+#[test]
 fn words_of_a_song() {
     let mut r = rig();
     r.demo.state = Playing::Yes;
@@ -1070,11 +1099,17 @@ fn a_theme_changes_over_when_its_pictures_are_there() {
     r.demo.settings[Setting::Theme as usize] = 1;
     r.wait(300);
     assert_eq!((r.view.groups().0[0], r.view.screens.theme.group()), (art::LAGOON, art::UI));
+    let before = r.view.top.verts.as_ptr();
     r.demo.groups = None;
-    r.frame(None);
+    let first = r.frame(None);
+    assert!(first.bottom && !first.top);
+    assert_eq!(r.view.top.verts.as_ptr(), before);
     assert_eq!(r.view.screens.theme.group(), art::LAGOON);
+    let next = r.frame(None);
+    assert!(next.top && !next.bottom);
     let drawn = r.idle(1000);
-    assert!((15..=17).contains(&drawn.0) && (15..=17).contains(&drawn.1), "{drawn:?}");
+    assert!((6..=9).contains(&drawn.0) && (6..=9).contains(&drawn.1), "{drawn:?}");
+    assert!(r.view.glass.iter().all(|g| g.old.is_none()));
     r.tap_on(at::TABS[1]);
     let drawn = r.idle(1000);
     assert_eq!(drawn, (0, 0));
@@ -1762,6 +1797,7 @@ fn what_the_player_says_fits_its_strip() {
 #[test]
 fn settings_have_room() {
     let mut r = rig();
+    r.demo.status.wide = true;
     let mut bad = vec![];
     for (language, large) in [(1, false), (1, true), (2, false), (2, true)] {
         r.demo.settings[Setting::Language as usize] = language;
@@ -1925,4 +1961,83 @@ fn a_change_of_language_leaves_no_word_behind() {
         }
     }
     assert!(left.is_empty(), "{left:?}");
+}
+
+#[test]
+fn page_fades_take_turns_and_release_the_previous_lists() {
+    // No third list or additional state to keep a screen standing until its turn.
+    assert_eq!(core::mem::size_of::<Option<Old>>(), core::mem::size_of::<List>() + 8);
+    let mut r = rig();
+    r.wait(500);
+    let before = (r.view.top.verts.len(), r.view.top.verts.as_ptr());
+    assert_ne!(before.0, 0);
+    r.view.screens.page = Page::Shelf;
+    r.due = 0;
+    let first = r.frame(None);
+    assert!(first.bottom && !first.top);
+    assert_eq!((r.view.top.verts.len(), r.view.top.verts.as_ptr()), before);
+    let second = r.frame(None);
+    assert!(second.top && !second.bottom);
+    // Both screens start at the same opacity even though the top waited one turn.
+    let [top, bottom] = &r.view.glass;
+    assert_eq!(top.old.as_ref().unwrap().t, bottom.old.as_ref().unwrap().t);
+    for _ in 0..8 {
+        let f = r.frame(None);
+        assert_ne!(f.top, f.bottom);
+    }
+    r.wait(64);
+    assert!(r.view.glass.iter().all(|g| g.old.is_none()));
+
+    r.view.screens.page = Page::Queue;
+    r.due = 0;
+    assert!(r.frame(None).bottom);
+    assert!(r.frame(Some((100.0, 80.0))).bottom);
+    r.view.again();
+    assert!(r.view.glass.iter().all(|g| g.old.is_none()));
+    let f = r.frame(None);
+    assert!(f.top && f.bottom);
+}
+
+#[test]
+fn list_preparation_restarts_after_a_redraw_and_stops_at_rest() {
+    let mut r = rig();
+    r.wait(2000);
+    assert_eq!(r.view.ahead, screens::AHEAD);
+    r.view.again();
+    r.due = 0;
+    r.frame(None);
+    assert!(r.view.ahead <= 1);
+    r.wait(2000);
+    assert_eq!(r.view.ahead, screens::AHEAD);
+    r.tap_on(at::TABS[1]);
+    r.wait(1000);
+    r.view.letters.uploads();
+    r.tap_on(at::TABS[2]);
+    assert_eq!(r.view.screens.page, Page::Queue);
+    assert!(r.view.letters.uploads().len() <= 36);
+    r.wait(2000);
+    assert_eq!(r.idle(3000), (0, 0));
+}
+
+#[test]
+fn a_flight_takes_turns_but_the_lower_screen_follows_the_pen() {
+    for number in [toy::PHONE, toy::LYING, toy::KEYS, toy::KALEIDO] {
+        let mut r = rig();
+        r.tap_on(at::TABS[3]);
+        r.wait(500);
+        r.view.screens.take_out(number, toy::Given::Nothing);
+        // The small test drawer has no 3D hand. Supply just the flight as the full drawer does.
+        r.view.screens.carry = Some(screens::carry::Carry::new(0.0, None));
+        r.view.screens.out[0].carried = true;
+        r.due = 0;
+        let f = r.frame(None);
+        let g = r.frame(None);
+        assert_ne!(f.top, f.bottom);
+        assert_eq!((f.top, f.bottom), (g.bottom, g.top));
+        for x in 0..3 {
+            assert!(r.frame(Some((120.0 + x as f32, 150.0))).bottom);
+        }
+        r.wait(400);
+        assert!(r.view.screens.carry.is_none());
+    }
 }

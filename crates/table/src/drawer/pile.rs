@@ -34,7 +34,7 @@ pub struct Pile {
     /// The newest first
     pub notes: Vec<Note>,
     /// What lay there last time (`store::known`): seen until the card has answered, which takes a second or two
-    was: Option<Asked<Vec<Note>>>,
+    was: Option<Asked<Res<Vec<Note>>>>,
     going: Option<Asked<Res<store::Months>>>,
     /// The names of all months
     months: Vec<String>,
@@ -54,7 +54,7 @@ impl Pile {
         if !lie.is_empty() {
             self.was = Some(work::read(out, move |card, _| {
                 let notes = store::known(card).into_iter().flat_map(|m| m.1);
-                notes.filter(|n| lie.contains(&made::id(n))).collect()
+                Ok(notes.filter(|n| lie.contains(&made::id(n))).collect())
             }));
         }
     }
@@ -88,7 +88,7 @@ impl Pile {
     pub fn step(&mut self, out: &mut Vec<Intent>) -> Option<Res<bool>> {
         if let Some(notes) = self.was.as_ref().and_then(|a| a.take()) {
             self.was = None;
-            if !self.known {
+            if let Some(notes) = notes.ok().filter(|_| !self.known) {
                 self.notes = notes;
             }
         }

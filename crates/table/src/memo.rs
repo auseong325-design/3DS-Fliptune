@@ -69,11 +69,12 @@ enum Key {
     Copy,
     Paste,
     Keys,
+    New,
     More,
 }
 /// Erasers above the keys, and under the sheet when that lies below
-const ABOVE: [Key; 5] = [Key::Box, Key::Date, Key::Song, Key::Sheet, Key::More];
-const UNDER: [Key; 4] = [Key::Copy, Key::Paste, Key::Keys, Key::More];
+const ABOVE: [Key; 6] = [Key::Box, Key::Date, Key::Song, Key::New, Key::Sheet, Key::More];
+const UNDER: [Key; 5] = [Key::Copy, Key::Paste, Key::Keys, Key::New, Key::More];
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Act {
     Undo,
@@ -200,6 +201,7 @@ struct Pad {
     /// The first of the erasers lies on the right.
     right: bool,
     known: bool,
+    returning: bool,
     photo: Large,
     photo_wait: kit::PhotoWait,
     has_photo: bool,
@@ -248,6 +250,7 @@ impl Default for Pad {
             phone: false,
             right: false,
             known: false,
+            returning: false,
             photo: Large::on(Tex::page(0)),
             photo_wait: Default::default(),
             has_photo: false,
@@ -371,6 +374,34 @@ impl Pad {
         let path = self.keep.note().and_then(|n| Some(format!("{}/{}", n.place.root(), n.second()?)));
         self.photo.show(path.as_deref().filter(|_| self.has_photo), LARGE, out);
     }
+    fn next_opening(&mut self) -> Option<Pad> {
+        let Keep::Drawer(k) = &mut self.keep else { return None };
+        let mut next = Pad::default();
+        match &self.state {
+            State::Here => {}
+            State::Reading(path, _) if self.returning => {
+                next.state = State::Reading(path.clone(), None);
+                next.returning = true;
+                return Some(next);
+            }
+            _ => return None,
+        }
+        next.down = self.down;
+        next.came = self.down as u8 as f32;
+        if k.unsaved() {
+            // The worker may still be waiting for eight seconds of music. Keep the same save slot.
+            k.stay();
+            core::mem::swap(&mut next.keep, &mut self.keep);
+            next.writer = self.writer.take();
+            next.changes = self.changes;
+            next.second = self.second.take();
+            next.look = self.has_photo;
+        } else if !k.is_new() {
+            next.state = State::Reading(k.note.path(), None);
+            next.returning = true;
+        }
+        Some(next)
+    }
     /// A clean sheet, as when the page came up. The one before is on its way to the card.
     fn clear(&mut self) {
         let mut new = Pad { paper: self.paper, phone: self.phone, known: true, ..Pad::default() };
@@ -397,11 +428,14 @@ impl Pad {
             *asked = Some(work::read(out, move |card, _| open(card, &path)));
             return false;
         };
-        let answer = match job.take() {
-            Some(a) => a,
-            None if job.is_over() => Err(Error::Stopped),
-            None => return false,
-        };
+        let Some(answer) = job.take() else { return false };
+        let returning = core::mem::take(&mut self.returning);
+        if returning && !matches!(&answer, Ok(o) if o.note.is_some()) {
+            // A thrown or missing note must never become a text file editor.
+            self.state = State::Here;
+            (self.down, self.came) = (false, 0.);
+            return true;
+        }
         match answer {
             Ok(o) => {
                 self.state = State::Here;
@@ -419,8 +453,10 @@ impl Pad {
                     }
                 };
                 self.look = true;
-                // somebody who opens a note wants to read it first
-                (self.down, self.came) = (true, 1.0);
+                // An explicit file opens for reading. Returning to the pad keeps the keyboard in place.
+                if !returning {
+                    (self.down, self.came) = (true, 1.0);
+                }
             }
             Err(e) => self.state = State::Shut(e, path),
         }
@@ -530,10 +566,12 @@ impl Pad {
         let y = if under { 173.0 } else { [14.0, 5.0][self.phone as usize] };
         let keys: &[Key] = if under { &UNDER } else { &ABOVE };
         let place = |r: &Rect| if self.right { Rect { y, ..*r }.turned(320.0) } else { Rect { y, ..*r } };
-        keys.iter().zip(&self.rows[under as usize]).map(|(&k, r)| (k, place(r))).collect()
+        let lie = |(&k, r): (&Key, &Rect)| (r.w > 0.0).then(|| (k, place(r)));
+        keys.iter().zip(&self.rows[under as usize]).filter_map(lie).collect()
     }
     fn is_off(&self, k: Key) -> bool {
         match k {
+            Key::New => self.keep.note().is_none() || self.is_empty() && !self.has_photo || self.taking.is_some(),
             Key::Copy => self.is_empty(),
             Key::Song => !self.plays,
             Key::Paste => crate::qr::copied().is_empty(),
@@ -597,12 +635,16 @@ impl Pad {
         }
         let places = self.places(self.down);
         let hit = |(x, y): (f32, f32)| places.iter().find(|p| p.1.inset(-3.0).has(x, y)).map(|p| p.0);
-        let off = [Key::Copy, Key::Paste, Key::Song].map(|k| self.is_off(k).then_some(k));
+        let off = [Key::Copy, Key::Paste, Key::Song, Key::New].map(|k| self.is_off(k).then_some(k));
         let did = self.press.step(&self.hand.finger, |at| hit(at).filter(|k| !off.contains(&Some(*k))));
         match did {
             Did::Down(_) => self.noise.make(m, i, out, Sound::Rubber),
             Did::Tap(k) => {
-                self.tap(k, m);
+                if k == Key::New {
+                    self.act(Act::New, m, out);
+                } else {
+                    self.tap(k, m);
+                }
                 if matches!(k, Key::Sheet | Key::Keys) {
                     self.noise.make(m, i, out, Sound::Paper);
                 }
@@ -724,11 +766,10 @@ impl Toy for Pad {
             self.has_photo &= self.photo.get().is_some() || self.second.is_some();
             draw = true;
         }
-        if let Some(a) = self.taking.as_ref().filter(|a| a.is_over()) {
-            let answer = a.take();
+        if let Some(answer) = self.taking.as_ref().and_then(Asked::take) {
             self.taking = None;
             match answer {
-                Some(Ok(data)) => {
+                Ok(data) => {
                     (self.second, self.has_photo) = (Some(data), true);
                     self.touched(m);
                 }
@@ -865,6 +906,9 @@ impl Toy for Pad {
             }
             _ => {}
         }
+    }
+    fn bookmark(&mut self) -> Option<Box<dyn Toy>> {
+        self.next_opening().map(|p| Box::new(p) as Box<dyn Toy>)
     }
     fn answer(&mut self) -> Given {
         match &self.keep {

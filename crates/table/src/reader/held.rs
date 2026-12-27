@@ -475,15 +475,16 @@ impl Held {
             && self.info.is_some()
             && self.ready
     }
-    /// The page of a comic is made ready while the book lies there closed. Text is quick enough without that.
+    /// While the selected book rests in the hand, fill only its first text slot. A change
+    /// of type or orientation resets the slots in lay, choosing a different book drops Held.
     pub fn ahead(&self) -> bool {
-        self.is_comic() && self.state.rotation == 0
+        self.state.rotation == 0 && (self.is_comic() || self.now().is_none())
     }
     /// The cover, then the page on which it will be opened
     pub fn pictures_ahead(&mut self, cover: Option<Wanted>, pics: &mut Pics) {
         let page = |&(_, id, size): &Plate| {
             let at = pics::fit(size, Hold::Flat.plate(0, size));
-            Wanted { id, within: (at.w as u16, at.h as u16) }
+            pics.plate(id, at)
         };
         let page = self.plates().first().filter(|_| self.ahead()).map(page);
         let list: Vec<_> = cover.into_iter().chain(page).collect();
@@ -498,7 +499,7 @@ impl Held {
             let Slot::Page(p) = s else { continue };
             for (k, &(_, id, size)) in p.page.plates.iter().enumerate() {
                 let at = pics::fit(size, hold.plate(k, size));
-                list.push(Wanted { id, within: (at.w as u16, at.h as u16) });
+                list.push(pics.plate(id, at));
                 if zoom == Some(k) && i == 0 {
                     let at = zoomed(size, hold);
                     // seen as soon as there is one of them, sharp when the large one has come

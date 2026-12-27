@@ -182,7 +182,7 @@ impl Pdf {
             let o = self.get(input, id).await?;
             let filter = key(&o.d, b"Filter").unwrap_or_default();
             let filter = filter.strip_prefix(b"[").map_or(filter, skip);
-            let points = num(&o.d, b"Width").unwrap_or(0) * num(&o.d, b"Height").unwrap_or(0);
+            let points = num(&o.d, b"Width").unwrap_or(0).saturating_mul(num(&o.d, b"Height").unwrap_or(0));
             if o.at > 0 && filter.starts_with(b"/DCTDecode") && best.is_none_or(|(most, _)| points > most) {
                 best = Some((points, o.at as u32))
             }
@@ -191,21 +191,24 @@ impl Pdf {
     }
     pub async fn read(&self, input: &mut Input<'_>, index: usize, emit: &mut impl FnMut(Piece) -> Res<()>) -> Res<()> {
         let page = self.get(input, self.pages[index]).await?;
-        let fonts = self.fonts(input, &page).await?;
+        let layout = self.plan(input, &page, true).await?;
+        if !layout.visible && !layout.draws.is_empty() {
+            let mut picture = Piece { start: Place { chapter: index as u32, offset: 0 }, ..Piece::default() };
+            picture.line(0, Kind::Picture(PACKED | index as u32), false)?;
+            return emit(picture);
+        }
         let mut p = Piece { start: Place { chapter: index as u32, offset: 0 }, ..Piece::default() };
         let mut font = Font::default();
         let mut current = Vec::new();
         let mut changes = 0;
-        let mut total = 0;
         let mut any = false;
-        for id in refs(key(&page.d, b"Contents").unwrap_or_default()) {
-            let o = self.get(input, id).await?;
-            let data = stream(input, &o).await?;
-            total += data.len();
-            if total > MAX {
-                return Err(Error::TooBig);
-            }
-            let mut s = data.as_slice();
+        let mut owner = usize::MAX;
+        let mut fonts = Vec::new();
+        drop(layout.draws);
+        for block in layout.blocks {
+            let mut hidden = block.hidden;
+            let mut modes = block.modes;
+            let mut s = block.bytes.as_slice();
             let mut active = false;
             let mut name = &[][..];
             let mut size = 12;
@@ -250,10 +253,23 @@ impl Pdf {
                 }
                 let t = next(&mut s).ok_or(BAD)?;
                 match t {
+                    b"q" => push(&mut modes, hidden, 64)?,
+                    b"Q" => hidden = modes.pop().unwrap_or(block.hidden),
                     b"BT" => active = true,
+                    b"Tr" => hidden = number == 3,
                     _ if !active => (),
                     b"Tf" => {
                         size = number;
+                        if owner != block.owner {
+                            owner = block.owner;
+                            fonts = if owner == 0 {
+                                self.fonts(input, &page).await?
+                            } else {
+                                let form = self.get(input, owner).await?;
+                                self.fonts(input, &form).await?
+                            };
+                            current.clear();
+                        }
                         if current != name && name.len() < 128 {
                             changes += 1;
                             if changes > 512 {
@@ -269,7 +285,9 @@ impl Pdf {
                         if matches!(t, b"'" | b"\"") {
                             line(&mut p, &mut start, size)?
                         }
-                        p.add(&pending, Style::Plain)?;
+                        if !hidden {
+                            p.add(&pending, Style::Plain)?;
+                        }
                         pending.clear();
                     }
                     b"Td" | b"TD" | b"Tm" | b"T*" | b"ET" => {
@@ -307,8 +325,11 @@ impl Pdf {
                 }
             }
             line(&mut p, &mut start, size)?;
+            if let Some(i) = block.picture {
+                p.line(start, Kind::Picture(page::IMAGE | (i as u32) << 16 | index as u32), false)?;
+            }
         }
-        if !p.text.is_empty() {
+        if !p.text.is_empty() || !p.paragraphs.is_empty() {
             emit(p)?
         } else if !any {
             let Some(at) = self.scan_of(input, &page).await? else {
@@ -332,7 +353,7 @@ fn line(p: &mut Piece, start: &mut usize, size: i32) -> Res<()> {
     *start = p.text.len();
     Ok(())
 }
-fn literal(s: &mut &[u8]) -> Res<Vec<u8>> {
+pub(super) fn literal(s: &mut &[u8]) -> Res<Vec<u8>> {
     if s[0] == b'<' {
         let n = s.iter().position(|x| *x == b'>').ok_or(BAD)?;
         let b = hex(&s[1..n])?;

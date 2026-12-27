@@ -11,6 +11,7 @@ use ft_draw::{Align, Font, List, Need, Rect, Rgba, Type, Upload};
 
 pub mod art;
 pub mod build;
+pub mod cdg;
 pub mod demo;
 mod idle;
 pub mod input;
@@ -56,7 +57,9 @@ const LINE: f32 = 0.2;
 
 /// A picture that gives way to the new one
 struct Old {
-    list: List,
+    /// Until its first turn the old picture stays on the glass. Replaced on another change, dropped at
+    /// the end of the fade, on a redraw or when the letter atlas reuses a cell.
+    list: Option<List>,
     /// How much of the new one is to be seen, and how long all of it takes
     t: f32,
     seconds: f32,
@@ -320,8 +323,8 @@ impl View {
         self.screens.hand.ignore(i.now);
         self.loud.0 = Some(m.status().loud);
         self.again();
-        for (s, list) in [&mut self.top, &mut self.bottom].into_iter().enumerate() {
-            self.glass[s].old = Some(Old { list: core::mem::take(list), t: 0.0, seconds: PAGE });
+        for g in &mut self.glass {
+            g.old = Some(Old { list: None, t: 0.0, seconds: PAGE });
         }
         if i.keys.has(Keys::X) {
             out.push(Intent::Set(Setting::Saver, 0));
@@ -349,7 +352,7 @@ impl View {
         let list = if screen == 0 { &mut self.top } else { &mut self.bottom };
         let glass = &mut self.glass[screen];
         if glass.shown.is_some() && list.verts.len() < MANY {
-            glass.old = Some(Old { list: core::mem::take(list), t: 0.0, seconds });
+            glass.old = Some(Old { list: None, t: 0.0, seconds });
         }
         glass.wait = 0.0;
     }
@@ -412,6 +415,11 @@ impl View {
         let mut top = model;
         top.n(status.battery as u32 | (status.charging as u32) << 8 | (status.plug as u32) << 9);
         top.n(status.date.hour as u32 * 60 + status.date.min as u32).n((w.depth * 24.0) as u32);
+        if self.screens.page == Page::Lyrics {
+            if let Some(g) = m.graphics() {
+                top.n(g.position(m.now().ms) as u32);
+            }
+        }
         top.n(now.ms / 1000).n(self.number as u32).n((self.loud.1 > 0) as u32);
         top.n(self.screens.found.chosen).n(self.screens.roll().chosen).n(self.screens.furnished(m) as u32);
         // the same row in another list is another record
@@ -428,6 +436,10 @@ impl View {
         self.screens.print(&mut bottom);
 
         let faces = self.faces(m);
+        if changed {
+            self.ahead = 0;
+        }
+        let painted = self.glass.iter().all(|g| g.shown.is_some());
         let mut fresh = [moved.top, moved.bottom];
         for (s, print) in [top, bottom].into_iter().enumerate() {
             if self.glass[s].face != faces[s] {
@@ -442,6 +454,24 @@ impl View {
             g.wait -= w.dt;
             fresh[s] |= g.wait <= 0.0 || g.shown != Some(print);
             g.shown = Some(print);
+        }
+        // Two changing pages share the turns. A negative wait keeps the elapsed time for the
+        // other screen and makes it due even when its print will be unchanged. Start below.
+        // The first part of a flight is still the drawer's pose. Make the geometry and
+        // lighting of one view at a time before the toy leaves the hand. On arrival both
+        // screens show the final pose. They move together again while playing.
+        let flying = self.screens.page == Page::Drawer
+            && (self.screens.carry.is_some() || self.screens.out.last().is_some_and(|o| o.toy.turning_page()));
+        let turning = self.screens.above() != Above::Toy
+            && (changed && self.screens.lists() || self.glass.iter().any(|g| g.old.is_some()));
+        if painted && fresh == [true; 2] && !w.still() && (flying || turning) {
+            let later = usize::from(self.glass[0].wait < self.glass[1].wait);
+            // The lower screen must follow the pen even when the upper one is due too.
+            if later == 0 || i.touch.is_none() {
+                fresh[later] = false;
+                let wait = &mut self.glass[later].wait;
+                *wait = wait.min(-w.dt);
+            }
         }
         if fresh[0] || fresh[1] {
             self.letters.begin();
@@ -461,6 +491,25 @@ impl View {
                 }
             }
         }
+        // On Lagoon's first lower turn the old upper picture still stands. Its replacement
+        // has an artist in title letters and an album in body letters (Pool::names).
+        if !fresh[0]
+            && fresh[1]
+            && self.glass[0].old.as_ref().is_some_and(|o| o.seconds == THEME && o.list.is_none())
+            && self.screens.theme.group() == art::LAGOON
+            && now.state != model::Playing::Nothing
+            && !Screens::large(m)
+        {
+            self.letters.prepare(8, |t| {
+                for (font, name) in [(Font::Title, now.artist), (Font::Body, now.album_name)] {
+                    for c in name.chars().take(24) {
+                        if !t.prepare_letter(font, c) {
+                            return;
+                        }
+                    }
+                }
+            });
+        }
         let settled = self.glass.iter().all(|g| g.old.is_none());
         spent::on(Part::Paints, || self.screens.uploads(m, settled, &mut self.uploads));
         if fresh != [false; 2] {
@@ -469,21 +518,18 @@ impl View {
         }
         let moving = fresh != [false; 2] || i.any();
         self.rest = if moving { 0 } else { self.quiet(m, &status) };
-        if changed {
-            self.ahead = 0;
-        }
         if settled && self.screens.hides_rows() && self.ahead < screens::AHEAD {
             self.look_ahead(w);
         }
         Fresh { top: fresh[0], bottom: fresh[1] }
     }
-    /// While only the song is looked at: a row of the lists is drawn where nobody sees it. When they come up all of their
-    /// letters would have to be made for one picture.
+    /// While playing, prepare the library a few letters at a time. Use the same
+    /// letter pages as the visible rows: eviction, font changes and redraws still apply.
     fn look_ahead(&mut self, w: &Moment) {
         let lost = self.letters.lost();
         self.page.clear(Rgba::BLACK);
-        self.screens.ready(w, &mut self.page, &mut self.letters, self.ahead);
-        self.ahead += 1;
+        let ready = self.letters.prepare(6, |t| self.screens.ready(w, &mut self.page, t, self.ahead));
+        self.ahead += u32::from(ready);
         self.rest = self.rest.min(16);
         if self.letters.lost() && !lost {
             // there is no room for that many: what is seen may have lost some of its own
@@ -534,12 +580,16 @@ impl View {
     }
     fn draw_on(&mut self, screen: usize, w: &Moment) -> f32 {
         let list = if screen == 0 { &mut self.top } else { &mut self.bottom };
+        let elapsed = -self.glass[screen].wait;
         let old = &mut self.glass[screen].old;
         let to = if old.is_some() { &mut self.page } else { &mut *list };
         to.clear(Rgba::BLACK);
         let wait = if screen == 0 {
             self.screens.louder = self.loud.1 > 0;
             let wait = self.screens.paint_top(w, to, &mut self.letters, self.line.1);
+            if !to.wide {
+                self.letters.close_book();
+            }
             if self.loud.1 > 0 {
                 let t = (self.loud.1 as f32 / 150.0).min(1.0);
                 skin::volume(to, self.screens.theme.dress(), self.screens.corner.1, w.model.status().loud, t);
@@ -552,13 +602,17 @@ impl View {
             self.screens.paint_bottom(w, to, &mut self.letters, note)
         };
         if let Some(o) = old {
-            o.t += w.dt / o.seconds;
+            // The first turn still shows the previous picture. Start the fast part of
+            // the fade with one step even if this screen waited for the other one.
+            let step = if o.list.is_none() { w.dt } else { elapsed.max(w.dt) };
+            o.t += step / o.seconds;
             if o.t >= 1.0 {
                 *old = None;
                 core::mem::swap(list, &mut self.page);
             } else {
-                list.clear(o.list.ground);
-                list.lay(&o.list, 1.0);
+                let previous = o.list.get_or_insert_with(|| core::mem::take(list));
+                list.clear(previous.ground);
+                list.lay(previous, 1.0);
                 let t = kit::ease(o.t);
                 // the mat of a toy may end before the screen does: its colour comes in there too
                 if self.page.ground != Rgba::BLACK {
@@ -641,6 +695,9 @@ impl View {
         if now.state == model::Playing::Yes {
             rest = rest.min(1000 - now.ms % 1000);
             if self.screens.page == Page::Lyrics {
+                if let Some(g) = m.graphics() {
+                    rest = rest.min(g.rest(now.ms));
+                }
                 let next = m.lyrics().and_then(|l| l.iter().filter_map(|l| l.ms).find(|&t| t > now.ms));
                 rest = rest.min(next.map_or(u32::MAX, |t| t - now.ms));
             }
@@ -828,6 +885,7 @@ fn print(m: &dyn Model) -> Print {
         .n(s.after_song as u32 | (core::ptr::from_ref(m.words()) as usize as u32) << 1);
     // the words are the same as long as they lie in the same place
     p.n(m.lyrics().map_or(u32::MAX, |l| l.len() as u32 ^ l.as_ptr() as usize as u32))
+        .n(m.graphics().is_some() as u32)
         .n(m.rows(Shelf::Found))
         .s(m.typed());
     Setting::ALL.iter().for_each(|&s| {

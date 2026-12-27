@@ -4,8 +4,7 @@ wait 9s
 touch 96 14
 wait 1s
 press A
-wait 3s
-expect playing
+expect playing within 3s
 touch 32 14
 wait 2s
 look
@@ -36,6 +35,7 @@ press B
 wait 500ms
 press Y
 wait 600ms
+mark
 press A
 wait 400ms
 press DOWN
@@ -58,13 +58,14 @@ shot 7-by-hand
 expect gaps 0
 # from the beginning: the moment comes again
 press LEFT
+expect position_ms start within 5s
 wait 3s
 shot 8-again
-wait 13s
+expect position_ms -2000 within 60s
 shot 8-before
-wait 4s
+expect position_ms +2000 within 8s
 shot 9-moment
-wait 9s
+expect position_ms +9000 within 12s
 shot 10-folded
 press RIGHT
 wait 4s

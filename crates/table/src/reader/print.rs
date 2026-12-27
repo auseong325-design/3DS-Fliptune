@@ -24,6 +24,21 @@ pub struct Printed {
     pub until: Place,
 }
 impl Printed {
+    pub fn prepare(&self, t: &mut ft_draw::Type, set: &Set, bottom: f32) {
+        t.prepare(8, |t| {
+            // Look just beyond the glass. Lines already on it have their letters.
+            for put in self.page.rows.iter().take_while(|r| r.column == 0).skip_while(|r| r.y < bottom).take(2) {
+                let Some(leaf) = self.leaf(put.spot) else { continue };
+                let Some(text) = leaf.text.get(put.row.bytes.clone()) else { continue };
+                let f = face(set, put.row.kind).0;
+                for c in text.chars() {
+                    if !t.prepare_letter(f, c) {
+                        return;
+                    }
+                }
+            }
+        });
+    }
     pub fn leaf(&self, s: Spot) -> Option<&Leaf> {
         self.leaves.iter().find(|l| (l.chapter, l.start) == (s.chapter, s.leaf)).map(|l| &**l)
     }
@@ -36,11 +51,15 @@ impl Printed {
 pub fn sorted(l: &mut List, from: usize) {
     let from = l.cmds.iter().rposition(|c| !matches!(c, Cmd::Tris { .. })).map_or(from, |last| from.max(last + 1));
     let Some(&Cmd::Tris { first: start, .. }) = l.cmds.get(from) else { return };
-    let (orders, corners) = (l.cmds.split_off(from), l.verts.split_off(start as usize));
     let place = |c: &Cmd| match *c {
         Cmd::Tris { tex, .. } if (Tex::letters(0)..=Tex::letters(7)).contains(&tex) => tex.0,
         _ => 0,
     };
+    // Neighbouring runs already share an order. A column on one texture needs no scratch copy.
+    if l.cmds[from..].is_sorted_by_key(place) {
+        return;
+    }
+    let (orders, corners) = (l.cmds.split_off(from), l.verts.split_off(start as usize));
     for at in 0..=Tex::letters(7).0 {
         for c in orders.iter().filter(|c| place(c) == at) {
             let &Cmd::Tris { tex, blend, first, count } = c else { continue };
@@ -79,8 +98,10 @@ impl Printer<'_> {
     /// The lines of one column, the first one with its top at `(x, y)`
     pub fn column(&mut self, p: &mut Pen, of: &Printed, column: usize, (x, y): (f32, f32)) {
         let from = p.l.cmds.len();
-        // what has gone over the upper edge on its way up is on the other screen
-        let seen = |r: &&Put| r.column == column && y + r.y + r.row.high > -8.0;
+        // The paper rises over both screens. Leave room for ruby and tall accents at the edge,
+        // but do not measure and sort lines that are still below this screen.
+        let bottom = if self.set.apart { 400.0 } else { 240.0 };
+        let seen = |r: &&Put| r.column == column && y + r.y + r.row.high > -8.0 && y + r.y < bottom + 32.0;
         for put in of.page.rows.iter().filter(seen) {
             if let Some(leaf) = of.leaf(put.spot) {
                 self.row(p, leaf, put, (x, y + libm::roundf(put.y)));
@@ -184,28 +205,47 @@ impl Printer<'_> {
         }
         let runs = || leaf.runs.iter().filter(|q| q.0.start < r.end && q.0.end > r.start);
         let links = || leaf.links.iter().filter(|q| q.0.start < r.end && q.0.end > r.start);
+        let word = self.word(leaf).filter(|w| w.0 < r.end && w.1 > r.start);
+        let plain = word.is_none() && runs().next().is_none() && links().next().is_none();
         let style_at = |at: usize| runs().find(|q| q.0.contains(&at)).map_or(Style::Plain, |q| q.1);
         let set_in = |s: Style| if is_bold(s) { bold(f) } else { (f, twice) };
         // Korean, Japanese and Chinese are spread to the margin, a little between all letters; Latin letters would only get
         // holes between their few words
         let (mut wide, mut letters, mut blanks, mut east) = (0, 0, 0, 0);
-        for (style, c) in s.char_indices().map(|(i, c)| (style_at(r.start + i), c)) {
-            if style == Style::Ruby {
-                continue;
+        let justify = row.full && row.kind != Kind::Code && !s.is_ascii();
+        if justify {
+            for (style, c) in s.char_indices().map(|(i, c)| (style_at(r.start + i), c)) {
+                if style == Style::Ruby {
+                    continue;
+                }
+                wide += p.t.letter(set_in(style).0, c);
+                letters += 1;
+                blanks += (c == ' ') as i32;
+                east += (c >= '\u{1100}' && !matches!(c, '\u{2000}'..='\u{206F}')) as i32;
             }
-            wide += p.t.letter(set_in(style).0, c);
-            letters += 1;
-            blanks += (c == ' ') as i32;
-            east += (c >= '\u{1100}' && !matches!(c, '\u{2000}'..='\u{206F}')) as i32;
         }
         let right = if quote { set.wide - 32.0 + row.x } else { set.wide };
         let free = (right - row.x) as i32 - wide;
         // a blank takes as much as four letters
         let shares = (letters - 1 + blanks * 3).max(1);
-        let spread = row.full && row.kind != Kind::Code && east * 2 > letters && free > 0 && free <= letters * 2;
-        let word = self.word(leaf);
+        let spread = east * 2 > letters && free > 0 && free <= letters * 2;
         let (mut at, mut given, mut shared) = (x + row.x, 0, 0);
-        for c in pieces(leaf, row, word, spread) {
+        // Plain lines have no boundaries to collect or sort. In justified text the next
+        // character is already the next piece.
+        let mut next = r.start;
+        let mut runs = (!plain).then(|| pieces(leaf, row, word, spread).into_iter());
+        let pieces = core::iter::from_fn(|| {
+            if let Some(it) = &mut runs {
+                return it.next();
+            }
+            if next >= r.end {
+                return None;
+            }
+            let start = next;
+            next = if spread { leaf.text.ceil_char_boundary(next + 1) } else { r.end };
+            Some(start..next)
+        });
+        for c in pieces {
             let Some(piece) = leaf.text.get(c.clone()) else { continue };
             let from = c.start;
             let style = style_at(from);
@@ -222,11 +262,21 @@ impl Printer<'_> {
             }
             let begin = at;
             let (f, twice) = set_in(style);
-            p.t.draw(p.l, f, at, top, ink, piece);
-            if twice {
-                p.t.draw(p.l, f, at + 1.0, top, ink, piece);
+            let start = p.l.verts.len();
+            at = p.t.draw(p.l, f, begin, top, ink, piece);
+            if p.t.batang && style == Style::Emphasis {
+                // Lean around the middle of the line, including letters on another texture.
+                lean(&mut p.l.verts[start..], top + high / 2.);
+            } else if twice || p.t.batang && f == Font::Bold {
+                // The bitmap face has its own bold. Batang shares one outline at both weights.
+                let second = p.l.verts.len();
+                p.t.draw(p.l, f, begin + 1., top, ink, piece);
+                if p.t.batang {
+                    for v in &mut p.l.verts[second..] {
+                        v.x -= 8;
+                    }
+                }
             }
-            at += p.t.width(f, piece) as f32;
             if let Some((_, to)) = links().find(|q| q.0.contains(&from)) {
                 let foot = top + p.t.line(f).1 as f32 + 2.0;
                 let blue = if self.stock == Stock::Black { Rgba::hex(0x86A8DC) } else { kit::BLUE };
@@ -247,6 +297,12 @@ impl Printer<'_> {
                 at += (all - core::mem::replace(&mut given, all)) as f32;
             }
         }
+    }
+}
+fn lean(verts: &mut [ft_draw::Vtx], middle: f32) {
+    let y = (middle * 16.) as i32;
+    for v in verts {
+        v.x += ((y - i32::from(v.y)) / 6) as i16;
     }
 }
 /// The parts of a line that are printed one after the other: at links, at the word that was found, where the style changes, and
@@ -297,7 +353,7 @@ pub fn why(e: Error, w: &Words) -> &'static str {
         Error::TooBig | Error::NoMemory => Pair("너무 큰 책", "Book too big"),
         // tr: the file is no longer on the memory card
         Error::Missing => Pair("카드에 없음", "Not on the card"),
-        Error::Io(_) => Pair("카드를 읽을 수 없음", "Can't read the card"),
+        Error::Io(_) | Error::Stopped => Pair("카드를 읽을 수 없음", "Can't read the card"),
         _ => Pair("깨진 파일", "Damaged file"),
     })
 }

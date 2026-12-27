@@ -4,7 +4,7 @@ lcd model
 touch 96 14
 wait 1s
 press A
-wait 3s
+expect playing within 3s
 touch 32 14
 wait 1s
 # This short test queue ends near the first lid close. Keep playing through the entire trial.
@@ -14,12 +14,10 @@ expect playing
 expect lcd 7
 shot before
 # Default 60-second idle timeout; the OS still reports the panel itself powered.
-wait 64s
-expect lcd 4
+expect lcd 4 within 64s
 lcd miss
 touch 288 14
-wait 1s
-expect lcd 7
+expect lcd 7 within 1s
 expect lost_wakes 1
 expect full_wakes 0
 expect page 0
@@ -27,15 +25,15 @@ expect playing
 shot awake
 # Manual dim, then three ineffective acknowledgments. HOME must restore both before returning control.
 press START
-wait 1s
-expect lcd 4
+expect lcd 4 within 1s
 lcd stuck
 away home
-wait 1s
+expect away 1 within 5s
 expect lcd 7
 expect lost_wakes 4
 expect full_wakes 1
-wait 3s
+expect away 0 within 5s
+expect heartbeat changes within 5s
 expect playing
 expect lcd 7
 shot home
@@ -43,29 +41,25 @@ shot home
 plug in
 wait 2s
 lid close
-wait 1s
-expect lcd 4
+expect lcd 4 within 1s
 expect playing
 lid open
-wait 2s
-expect lcd 7
+expect lcd 7 within 2s
 expect playing
 # With sound paused the application allows the real console to enter sleep.
 press A
-wait 1s
-expect stopped
+expect stopped within 1s
 lid close
-wait 3s
-expect lcd 4
+expect lcd 4 within 3s
 away asleep
-wait 3s
+expect away 2 within 5s
+expect away 0 within 5s
+expect heartbeat changes within 5s
 lid open
-wait 2s
-expect lcd 7
+expect lcd 7 within 2s
 expect stopped
 press A
-wait 2s
-expect playing
+expect playing within 2s
 expect gaps 0
 shot opened
 look

@@ -112,7 +112,7 @@ pub struct Scope {
     first: u32,
     /// The last prints of the camera make a disc of their own, the last one; from `PRINT` on in `albums`
     prints: Vec<film::Last>,
-    asked: Option<Asked<Vec<film::Last>>>,
+    asked: Option<Asked<Option<Vec<film::Last>>>>,
     /// So many of their pictures are there.
     there: usize,
     /// The one that is looked at, with depth, and what the card was asked for: the number of the photograph, steps since then
@@ -655,7 +655,8 @@ impl Thing for Scope {
             self.albums = choose(m, self.first);
         }
         // The worker already owns the pixels. Keep the chosen discs and append only the new one.
-        let prints = self.asked.as_ref().and_then(Asked::take).filter(|p| !p.is_empty() || !self.prints.is_empty());
+        let prints =
+            self.asked.as_ref().and_then(Asked::take).flatten().filter(|p| !p.is_empty() || !self.prints.is_empty());
         if changed || prints.is_some() {
             if let Some(p) = prints {
                 if !changed && !self.prints.is_empty() {
@@ -702,7 +703,7 @@ impl Thing for Scope {
         }
         if self.asked.is_none() && !gone {
             let mut disc = eyes::disc(FRAMES as usize);
-            self.asked = Some(asks::read(out, move |card, _| disc(card)));
+            self.asked = Some(asks::read(out, move |card, _| disc(card).map(Some)));
         }
     }
     fn uploads(&mut self, _r: &Viewer, gone: bool, out: &mut Vec<Upload>) {
@@ -1044,7 +1045,7 @@ mod tests {
         s.asked = Some(asks::read(&mut out, move |_, _| {
             let p =
                 film::Last { dots: core::mem::take(&mut dots), date: "1".into(), name: "2".into(), file: "".into() };
-            Some(alloc::vec![p])
+            Some(Some(alloc::vec![p]))
         }));
         let Intent::Work(work) = &out[0] else { panic!() };
         let card = ft_base::files::Mem::new();

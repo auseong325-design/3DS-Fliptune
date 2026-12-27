@@ -67,6 +67,18 @@ for f in sys ear eye card out gfx; do arm-none-eabi-gcc $CF -c app/csrc/$f.c -o 
 ctru=${CTR_LIBCTRU:-$HOME/ctr/libctru/libctru}
 patch -s -F0 -o "$B/csnd_handles.c" "$ctru/source/services/csnd.c" app/csrc/csnd-handles.patch
 arm-none-eabi-gcc $CF -c "$B/csnd_handles.c" -o "$B/csnd_handles.o"
+# Only a hardware check build holds NDM exclusive mode. Keep the ordinary binary and service list untouched.
+near=()
+features=()
+if [ "${FT_WIRELESS:-0}" = 1 ]; then
+  [ "$KIND" = careful ] && [ "${FT_RELEASE:-0}" != 1 ] || { echo "wireless needs a careful, non-release build" >&2; exit 1; }
+  features=(--features wireless)
+  patch -s -F0 -o "$B/uds_safe.c" "$ctru/source/services/uds.c" app/csrc/uds.patch
+  arm-none-eabi-gcc $CF -c "$B/uds_safe.c" -o "$B/uds_safe.o"
+  arm-none-eabi-gcc $CF -c app/csrc/near.c -o "$B/near.o"
+  near=("$B/near.o" "$B/uds_safe.o")
+  NAME=fliptune-wireless
+fi
 # OpenDSP's copy of the NDSP code with an end to every wait. Linked first, it takes the place of the library's.
 patch -s -o "$B/ndsp_waits.c" "$OPENDSP/source/ndsp_bounded.c" app/csrc/ndsp-waits.patch
 arm-none-eabi-gcc $CF -Wno-error -I"$OPENDSP/source" -c "$B/ndsp_waits.c" -o "$B/ndsp_waits.o"
@@ -80,7 +92,7 @@ OUT=$B/render FLAGS="$SAME -mword-relocations -D__3DS__" bash codec/render/build
 export FT_RENDER_LIB=$B/render
 
 echo "== Rust"
-cargo build -q -p fliptune-app --profile "$KIND" --target armv6k-nintendo-3ds -Z build-std=core,alloc
+cargo build -q -p fliptune-app "${features[@]}" --profile "$KIND" --target armv6k-nintendo-3ds -Z build-std=core,alloc
 
 echo "== together"
 rm -rf "$B/romfs"
@@ -98,7 +110,7 @@ WRAP=$WRAP,--wrap=gspWaitForEvent,--wrap=gspSetEventCallback,--wrap=gxCmdQueueWa
 # with checks: is it the memory of the chips that gsp, dsp and csnd are to clean?
 [ "$KIND" = careful ] && WRAP=$WRAP,--wrap=GSPGPU_FlushDataCache,--wrap=DSP_FlushDataCache,--wrap=CSND_FlushDataCache
 arm-none-eabi-gcc -specs=3dsx.specs -g $ARCH -Wl,--gc-sections,-Map,"$B/app.map" $WRAP -o "$B/app.elf" \
-  "$B"/{sys,ear,eye,card,out,gfx,gfx_shbin,csnd_handles,ndsp_waits}.o "$CARGO_TARGET_DIR/armv6k-nintendo-3ds/$KIND/libfliptune_app.a" \
+  "$B"/{sys,ear,eye,card,out,gfx,gfx_shbin,csnd_handles,ndsp_waits}.o "${near[@]}" "$CARGO_TARGET_DIR/armv6k-nintendo-3ds/$KIND/libfliptune_app.a" \
   -L"$CARGO_TARGET_DIR/link-arm" -lftlink -L"$FT_VIDEO_LIB" -lftvideo -L"$FT_CODEC_LIB" -ldec -lavcodec -lavutil -lopus -L"$FT_RENDER_LIB" -lrender -L"$DEVKITPRO/portlibs/3ds/lib" -lz -L"$OPENDSP/lib" -lopendsp -L"$DEVKITPRO/libctru/lib" -lcitro3d -lctru -lm
 python3 tools/build_paths.py "$B/app.elf"
 python3 tools/stamp.py "$B/app.elf"                     # its name in the logs

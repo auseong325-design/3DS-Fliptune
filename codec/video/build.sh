@@ -15,17 +15,23 @@ decoders+=,rv10,rv20,rv30,rv40
 decoders+=,vp5,vp6,vp6a,vp6f,theora,vp3
 decoders+=,cinepak,indeo2,indeo3,indeo4,indeo5,svq1,svq3,msvideo1,msrle,rpza,smc,qtrle,eightbps,huffyuv,ffvhuff,dvvideo,h261,mjpegb,amv
 decoders+=,thp,smacker,bink,roq,idcin,cdxl,flic
+decoders+=,vp4,vp7,mdec,zmbv,tscc,cscd,flashsv,flashsv2,mszh,zlib
+decoders+=,vqa,interplay_video,truemotion1,truemotion2,xan_wc4,fourxm,vmdvideo
+decoders+=,eacmv,eamad,eatgq,eatgv,eatqi,escape124,escape130,dsicinvideo,anm
 [[ $FT_CODECS != all ]] || decoders+=,h264,wmv3,vc1,mobiclip
 export TMPDIR=$PWD
 ff=(--disable-x86asm)
 flags="-O2 -ffunction-sections -fdata-sections -include $d/../quiet.h"
 ld=""
+z=()
 prefix=""
 case $mode in
  arm)
  prefix=arm-none-eabi-
  flags+=" -fno-strict-aliasing -Wno-error=incompatible-pointer-types -march=armv6k -mtune=mpcore -mfloat-abi=hard -mfpu=vfp -mtp=soft -marm"
- ld="$flags -specs=nosys.specs"
+ flags+=" -I$DEVKITPRO/portlibs/3ds/include"
+ z=(-L"$DEVKITPRO/portlibs/3ds/lib")
+ ld="$flags -specs=nosys.specs $z"
  ff=(--enable-cross-compile --target-os=none --arch=arm --cross-prefix=arm-none-eabi- --disable-neon --disable-vfpv3 --disable-armv6t2 --disable-armv8);;
  host) ;;
  asan) flags+=" -O1 -fsanitize=address -fno-omit-frame-pointer"; ld="-fsanitize=address";;
@@ -38,7 +44,7 @@ if [[ ! -e config.h || $(cat ft-decoders 2>/dev/null || true) != "$decoders $fla
  --disable-everything --disable-autodetect --disable-programs --disable-doc --disable-debug --disable-shared \
  --disable-avdevice --disable-avformat --disable-avfilter --disable-swresample --disable-swscale \
  --disable-network --disable-pthreads --disable-w32threads --disable-os2threads --disable-runtime-cpudetect \
- --enable-decoder=$decoders
+ --enable-zlib --enable-decoder=$decoders
  echo "$decoders $flags" >ft-decoders
 fi
 make -s -j2 libavcodec/libavcodec.a libavutil/libavutil.a
@@ -68,7 +74,7 @@ if [[ $mode == arm ]]; then
  flags+=" -nostartfiles -specs=nosys.specs -Wl,--gc-sections,-e,_start,-Ttext-segment=0x10000"
 fi
 sed -n '/^enum { CAP/q; /^#ifdef __arm__/,$p' "$d/../test.c" >test_io.h
-$cc $flags -I. "$d/test.c" libftvideo.a -lm -o test
-[[ $mode != asan ]] || $cc $flags -Wall -Wextra "$d/damage.c" libftvideo.a -lm -o damage
+$cc $flags -I. "$d/test.c" libftvideo.a "${z[@]}" -lz -lm -o test
+[[ $mode != asan ]] || $cc $flags -Wall -Wextra "$d/damage.c" libftvideo.a "${z[@]}" -lz -lm -o damage
 echo "$FT_CODECS" >ft-codecs
 ${prefix}size test

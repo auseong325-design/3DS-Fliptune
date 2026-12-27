@@ -807,6 +807,20 @@ impl<T: Thing> Stage<T> {
         self.stir * (1.0 - self.stir) * 4.0
     }
 }
+impl Pass<'_> {
+    // The camera path and mat are the same for all thirty toys. Keep one copy of their
+    // geometry setup in the executable, outside the generic Stage.
+    #[inline(never)]
+    fn cameras(&mut self, hold: &Hold, pulled: f32, turned: Option<&Turned>, height: f32, t: &mut Type) -> (Eye, Eye) {
+        let lower = self.lower;
+        let eye = self.from.to(hold, (self.there / (1.0 - pulled)).min(1.0), lower);
+        let on = if lower { room::lower(hold) } else { room::upper(hold) };
+        let (eye, on) = turned.map_or((eye, on), |t| (t.framed(eye, lower).round(&t.at), t.mat(t.framed(on, lower))));
+        self.mat.camera(on.cam);
+        room::mat(self.mat, &on, t, height, 255);
+        (eye, on)
+    }
+}
 impl<T: Thing> Toy for Stage<T> {
     fn group(&self) -> u16 {
         T::GROUP
@@ -950,17 +964,13 @@ impl<T: Thing> Toy for Stage<T> {
         let stir = self.stirred();
         self.thing.draw(&self.rules, &mut Easel { l, t, m, eye, lower, mat: false, ground: None, stir });
     }
-    fn passes(&mut self, m: &Moment, p: Pass, l: &mut List, t: &mut Type) {
+    fn passes(&mut self, m: &Moment, mut p: Pass, l: &mut List, t: &mut Type) {
         self.begin(m);
-        let (Pass { from, lower, there, mat }, stir) = (p, self.stirred());
+        let (lower, there, stir) = (p.lower, p.there, self.stirred());
         let Some(hold) = self.hold(lower) else { return };
-        let eye = from.to(&hold, (there / (1.0 - self.thing.pulled(&self.rules))).min(1.0), lower);
-        let on = if lower { room::lower(&hold) } else { room::upper(&hold) };
         let turned = self.turned(there);
-        let (eye, on) =
-            turned.as_ref().map_or((eye, on), |t| (t.framed(eye, lower).round(&t.at), t.mat(t.framed(on, lower))));
-        mat.camera(on.cam);
-        room::mat(mat, &on, t, T::MAT, 255);
+        let (eye, on) = p.cameras(&hold, self.thing.pulled(&self.rules), turned.as_ref(), T::MAT, t);
+        let mat = p.mat;
         l.camera(eye.cam);
         let ground = Some(Ground { l: mat, eye: on, high: (1.0 - there) * LIFTED, there, turned });
         self.thing.draw(&self.rules, &mut Easel { l, t, m, eye, lower, mat: false, ground, stir });

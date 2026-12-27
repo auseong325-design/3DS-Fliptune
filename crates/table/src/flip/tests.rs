@@ -8,7 +8,6 @@ use ft_view::{
     model::{Seeing, Shot},
     work::{Bench, Go},
 };
-use std::sync::OnceLock;
 
 /// Numbers that are always the same ones
 struct Dice(u32);
@@ -33,13 +32,7 @@ struct Table {
 const REST: Keys = Keys(0);
 impl Table {
     fn new() -> Table {
-        static FONTS: OnceLock<Vec<Vec<u8>>> = OnceLock::new();
-        const NAMES: [&str; 5] = ["small", "body", "bold", "title", "pen"];
-        let read = |n: &&str| std::fs::read(std::format!("{}/../../assets/fonts/{n}.ftf", env!("CARGO_MANIFEST_DIR")));
-        let files = FONTS.get_or_init(|| NAMES.iter().map(|n| read(n).unwrap()).collect());
-        let mut letters = Type::new();
-        use ft_draw::Font::*;
-        [Small, Body, Bold, Title, Pen].into_iter().zip(files).for_each(|(f, b)| letters.add(f, b.clone()).unwrap());
+        let letters = crate::hands::letters(&crate::hands::FONTS);
         Table { page: Page::new(), demo: Demo::new(), works: vec![], now: 1000, letters, draws: true, drawn: 0 }
     }
     /// A new page with what lay on it the last time

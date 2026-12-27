@@ -26,6 +26,12 @@ $e = 'tools/emu/emu.py'
 - 같은 빌드의 ELF를 옆에 놓거나 --elf로 지정한다. look은 심볼[+바이트]:u8/u16/u32/u64/i8/i16/i32/i64/f32를 읽는다. 인수를 빼면 ft_look을 읽는다. 형식은 `app/src/look.rs`에 있고 작은 자리부터 u32 아홉 개(frames, page, song, position_ms, gaps, free_bytes, trouble, playing, heartbeat), 이어서 UTF-8 title[128]이다. heartbeat는 그리지 않을 때도 메인 루프에서 갱신한다. expect playing, expect title 첫 곡, expect gaps 0처럼 검사한다.
 - monkey는 시작과 매분 화면을 찍고 상태 저장 완료를 확인한다. 메인 루프 8초 정지(ft_look 필요), HID 시계 6초 정지, 예외나 프로세스 종료 때 멈춘다. run.json에 실행 조건과 앱 해시, last.txt에 마지막 저장 뒤 최대 200동작, events.jsonl에 전체를 남긴다. 같은 사본·앱·카드·옵션으로 run 경로/last.txt --load 경로/checkpoint.cst를 쓴다. 상태에 SD 절대 경로가 들어 있어 사본을 바꿀 수 없다. saved에 보관한 앱 폴더를 덧씌우며, 열려 있던 파일과 시점까지 똑같이 복원되지는 않는다. Azahar가 상태를 불러올 때 영상 덤프와 충돌해 --load에서는 WAV를 만들지 않는다. 예외가 있으면 azahar.log와 trouble.log에서 레지스터를 찾아 crash.txt에 함수와 위치를 붙인다. 중단된 덤프는 끝이 잘릴 수 있다.
 
+## 상태를 기다리는 순회
+
+`expect playing within 3s`처럼 끝에 `within 시간`을 붙이면 HID 시계로 그 시간 안에 조건이 맞는 첫 순간에 다음 줄로 간다. 붙이지 않은 `expect`는 그 자리에서 검사한다. `expect seen changes within 5s`는 새 파인더 그림을, `expect heartbeat changes within 5s`는 다음 메인 루프를 기다린다. 검사 빌드의 `away` 값은 HOME 준비가 끝나면 1, 잠들면 2, 돌아오면 0이다. `exposures`는 일반 사진 촬영을 시작한 횟수이고, `shots`는 흑백도 포함해 성공한 횟수다.
+
+`mark`는 현재 재생 위치를 기억한다. `expect position_ms start within 5s`는 곡의 첫 3초 안으로 돌아왔는지 확인한다. `expect position_ms -2000 within 60s`와 `expect position_ms +2000 within 8s`는 기억한 위치의 2초 전과 2초 후까지 재생되기를 기다린다.
+
 ## 소등과 깨우기
 
 검사용 빌드에서 `wake.txt`를 `--new`와 `--old --installed`로 각각 실행한다. 짧은 시험 재생목록이 덮개를 닫는 순간에 끝나지 않게 재생 화면의 전체 반복을 먼저 켠다. 처음부터 설정한 가상 카드를 쓴다. `lcd model`은 해당 실행에서만 켜는 모의 응답으로, `lcd miss`는 한 번, `lcd stuck`은 세 번 점등 요청에 성공이라고 답하고 실제 상태를 바꾸지 않는다. 첫 터치에서 페이지와 재생을 유지하고, 다음에는 HOME 전까지 전체 점등 경로가 작동하는지 본다. 이 모형의 `expect lcd 7`은 양쪽 램프와 패널을 뜻한다. Azahar 자체는 물리 점등을 확인해 주지 않는다.

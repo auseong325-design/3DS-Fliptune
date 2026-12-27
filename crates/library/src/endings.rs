@@ -9,7 +9,7 @@ use std::sync::Arc;
 /// All endings of `ft_media::playable` but THP, which is a film with sound
 const ALL: &str = "tta wv ape mac mpc mp+ mpp tak ac3 eac3 ec3 amr awb spx dsf dff wma asf wmv caf w64 au snd voc \
     dts dtshd thd truehd mlp oma aa3 at3 at9 aea hca xma xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss \
-    aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr aud adp \
+    aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr hcom aud adp \
     lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast \
     mp3 mp2 mp1 mpa m2a m1a aac adts alac m4a m4b m4r mp4 mov flac ogg oga opus wav wave aif aiff aifc mka mkv webm weba \
     mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx \
@@ -44,6 +44,25 @@ fn films_with_the_endings_of_songs() {
     card.mem.put("/Music/c.rm", include_bytes!("../../video/tests/old/rv20.rm").to_vec());
     let lib = scan(&card, &Arc::new(Library::empty()));
     assert_eq!((lib.songs.len(), lib.films.len()), (0, 3));
+}
+
+#[test]
+fn console_films() {
+    let card = Card::default();
+    let mut sector = vec![0; 2352];
+    sector[1..11].fill(255);
+    sector[18] = 8;
+    sector[24..28].copy_from_slice(&[0x60, 1, 1, 0x80]);
+    for ext in ["xa", "str", "cpk", "film", "vqa", "mve", "4xm", "vmd", "anm", "rpl", "cmv", "tgq", "tgv", "tqi"] {
+        card.mem.put(&format!("/Music/a.{ext}"), sector.clone());
+    }
+    sector[..4].copy_from_slice(b"MADk");
+    card.mem.put("/Music/a.mad", sector.clone());
+    sector[..8].copy_from_slice(b"SCHl(\0\0\0");
+    sector[40..44].copy_from_slice(b"pIQT");
+    card.mem.put("/Music/a.wve", sector);
+    let lib = scan(&card, &Arc::new(Library::empty()));
+    assert_eq!((lib.songs.len(), lib.films.len()), (0, 16));
 }
 
 #[test]

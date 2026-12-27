@@ -709,11 +709,7 @@ impl Page {
             draw = true;
         }
         let Some(o) = &self.opening else { return draw };
-        let answer = match o.take() {
-            Some(a) => a,
-            None if o.is_over() => Err(Error::Missing),
-            None => return draw,
-        };
+        let Some(answer) = o.take() else { return draw };
         self.opening = None;
         match answer {
             Ok(o) => {

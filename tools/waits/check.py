@@ -76,6 +76,7 @@ SERVICES = {
     ("CAMU", "cam", "Y2RU", "y2r"): "the thread of the cameras, or of the film",
     ("MVDSTD", "mvd"): "the thread of the film, on the New ones",
     ("MICU", "mic"): "the main thread, while a page listens",
+    ("uds", "NDMU_"): "near.c, worker only, no event waits. Disabled until HOME and NDM release are verified on hardware",
     ("ACU_", "SOCU_", "soc", "sslc", "SSLC", "fcntl", "poll", "connect", "socket", "bind", "getsockopt", "recvfrom", "sendto"): "PC page on Worker only: status queries, nonblocking sockets and zero-time polls",
 }
 # In our own sources, by file and function

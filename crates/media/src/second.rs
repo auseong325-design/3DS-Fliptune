@@ -375,6 +375,7 @@ pub(crate) fn playable(ext: &str) -> bool {
             | "ircam"
             | "htk"
             | "avr"
+            | "hcom"
             | "aud"
             | "adp"
     )
@@ -388,7 +389,7 @@ fn parse(s: File, name: &str, i: Option<&mut Info>) -> Res<Track> {
     if s.len() > 1 << 44 {
         return Err(Error::TooBig);
     }
-    let mut h = [0; 32];
+    let mut h = [0; 132];
     let n = s.read_at(0, &mut h)?;
     if game(&h[..n], name) {
         return crate::stream::parse(s, i);

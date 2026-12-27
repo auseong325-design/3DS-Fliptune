@@ -27,7 +27,7 @@ const PLACE: u8 = 4;
 const CLOCKS: u8 = 5;
 
 /// Every setting with its lowest, highest and first value, in the order of `Setting`.
-const RULES: [(Setting, i32, i32, i32); 20] = [
+const RULES: [(Setting, i32, i32, i32); 21] = [
     (Setting::Theme, 0, ft_view::themes::FIRST - 1 + ft_view::themes::ALL.len() as i32, ft_view::skin::SHOP),
     (Setting::Language, 0, ft_text::tongue::ALL.len() as i32, 0),
     (Setting::Letters, 0, 1, 0),
@@ -48,6 +48,7 @@ const RULES: [(Setting, i32, i32, i32); 20] = [
     (Setting::Guise, 0, 4, 0),
     (Setting::Leaflets, 0, 0xFFFF, 0),
     (Setting::Notes, 0, 2, 0),
+    (Setting::Wide, 0, 1, 0),
 ];
 /// Kept with the settings, but not one of them: how often the lid has stopped music from the speakers
 const LID_STOPS: u16 = 0x100;

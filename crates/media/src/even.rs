@@ -287,6 +287,9 @@ pub(crate) fn tagged(tag: u16, ch: u32, align: u32, bits: u32, ext: &[u8]) -> Re
         0x270 if ch <= 2 && ext.len() >= 14 => Kind::new(Codec::Atrac3, align, 1024).warm(2).extra(&ext[..14]),
         0x28E if one => Kind::new(Codec::MsnSiren, 40, 320).warm(4),
         0x28F => g722(ch),
+        // Intel stores one 256-sample block in 64 bytes per channel.
+        0x401 if one => Kind::new(Codec::Imc, 64, 256).warm(64),
+        0x402 if matches!(ch, 1 | 2) => Kind::new(Codec::Iac, 64 * ch, 256).warm(64),
         0x400 if bits == 2 => {
             let n = (align / ch.max(1)).checked_sub(4).ok_or(Error::Bad("ADPCM block"))?;
             Kind::adpcm(11, 2, align, 1 + n * 4)
@@ -321,4 +324,14 @@ pub(crate) fn qoa(s: File) -> Res<Track> {
     let rate = u32::from_be_bytes([0, h[9], h[10], h[11]]);
     let (per, size) = (u16::from_be_bytes([h[12], h[13]]) as u32, u16::from_be_bytes([h[14], h[15]]) as u32);
     Kind::new(Codec::Qoa, size, per).track(rate, h[8] as u32, &[(8, s.len() - 8)], 0, Some(total))
+}
+
+#[test]
+fn intel_blocks_in_windows_files() {
+    for (tag, channels, codec) in [(0x401, 1, Codec::Imc), (0x402, 1, Codec::Iac), (0x402, 2, Codec::Iac)] {
+        let kind = tagged(tag, channels, 0, 16, &[]).unwrap();
+        assert_eq!((kind.codec, kind.block, kind.per), (codec, 64 * channels, 256));
+        assert!(tagged(tag, 3, 64, 16, &[]).is_err());
+    }
+    assert!(tagged(0x401, 2, 128, 16, &[]).is_err());
 }

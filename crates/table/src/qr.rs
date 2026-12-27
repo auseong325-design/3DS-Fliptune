@@ -549,10 +549,7 @@ impl Till {
 }
 fn answer<T>(job: &mut Option<Asked<Res<T>>>) -> Option<Res<T>> {
     let j = job.as_ref()?;
-    if !j.is_over() {
-        return None;
-    }
-    let a = j.take().unwrap_or(Err(Error::Stopped));
+    let a = j.take()?;
     *job = None;
     Some(a)
 }

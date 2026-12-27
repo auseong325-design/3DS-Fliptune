@@ -259,5 +259,39 @@ fn an_unknown_model_is_shown_as_an_xl_of_its_kind() {
     {
         let b = Bench::with(music(1, 2, 60_000), Console { new, model, ..Console::default() });
         assert_eq!(b.shown().status.model, shown, "new {new}, model {model}");
+        // A guessed XL must not gain its LCD modes. New 2DS XL can show 800 columns.
+        assert_eq!(b.shown().status.wide, model < 6 && model != 3);
     }
+}
+
+#[test]
+fn a_missing_card_ends_reads_but_keeps_writes_through_home_and_the_lid() {
+    use ft_table::work;
+    let mut b = Bench::ready(music(1, 2, 60_000));
+    b.run(3000);
+    b.fake.gone.store(true, Relaxed);
+    b.p.ui.send(crate::trade::Order::Check);
+    b.run(200);
+    let mut out = vec![];
+    let read = work::read(&mut out, |c, _| c.size("/3ds/note.txt"));
+    let pieces = work::steps(&mut out, |_| Ok(Some(42)));
+    let load = work::load(&mut out, "/3ds/note.txt", 100);
+    let write = work::write(&mut out, |c, _| c.write("/3ds/note.txt", b"keep"));
+    for i in out {
+        b.wish(i);
+    }
+    b.run(1200);
+    assert_eq!(read.take(), Some(Err(Error::Stopped)));
+    assert_eq!(pieces.take(), Some(Err(Error::Stopped)));
+    assert_eq!(load.take(), Some(Err(Error::Stopped)));
+    assert_eq!(write.take(), None);
+    for event in [Happened::Away, Happened::Back, Happened::Lid(true), Happened::Lid(false)] {
+        b.happens(event);
+        assert_eq!(write.take(), None);
+    }
+    b.fake.gone.store(false, Relaxed);
+    b.run(4000);
+    assert_eq!(write.take(), Some(Ok(())));
+    assert_eq!(b.fake.mem.read("/3ds/note.txt", 8).unwrap(), b"keep");
+    assert_eq!(b.p.worker.shared.works.load(Relaxed), 0);
 }

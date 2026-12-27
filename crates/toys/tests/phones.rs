@@ -181,14 +181,11 @@ fn bill_plane_sleep_and_records() {
     assert_eq!(p.view().display.screen, 0);
     assert_eq!(p.view().roll.a, 0.);
 }
-/// The display is painted by one thread at a time, and other tests may be at it.
-fn painted(mut lcd: impl FnMut() -> Option<(usize, usize)>) -> (usize, usize) {
-    loop {
-        match lcd() {
-            Some(size) => return size,
-            None => std::thread::yield_now(),
-        }
-    }
+/// Both skins share one scratch buffer. Own it before asking for a single paint.
+fn painted(lcd: impl FnOnce() -> Option<(usize, usize)>) -> (usize, usize) {
+    static DISPLAY: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _guard = DISPLAY.lock().unwrap();
+    lcd().expect("exclusive access to the phone display")
 }
 #[test]
 fn both_glass_buffers_have_clipped_letters_and_opaque_pixels() {
@@ -399,8 +396,7 @@ fn a_title_begins_at_its_beginning() {
     let song = |id, title| Tune { id, title, playing: true, length: 1, ..Tune::default() };
     let outside = |p: &Phone| {
         let mut buf = vec![0u16; PIXELS].into_boxed_slice();
-        // another test may paint just now
-        while p.lcd((&mut *buf).try_into().unwrap(), None, glyph).is_none() {}
+        painted(|| p.lcd((&mut *buf).try_into().unwrap(), None, glyph));
         (0..27).flat_map(|y| buf[y * 256 + 128..y * 256 + 176].to_vec()).collect::<Vec<_>>()
     };
     let (mut p, mut fresh) = (Phone::new(), Phone::new());
@@ -439,7 +435,7 @@ fn the_light_stays_while_it_rings_and_comes_for_an_answer() {
 fn letters_keep_their_tails() {
     let shown = |g: fn(char, u8) -> Glyph| {
         let mut buf = vec![0u16; PIXELS].into_boxed_slice();
-        opened().lcd((&mut *buf).try_into().unwrap(), None, g);
+        painted(|| opened().lcd((&mut *buf).try_into().unwrap(), None, g));
         buf
     };
     let none = shown(|_, _| Glyph { width: 6, left: 0, rows: [0; 16] });
@@ -461,7 +457,7 @@ fn marks_and_titles_from_the_right() {
             '\u{200F}' => Glyph::default(),
             _ => Glyph { width: 6, left: 0, rows: [0; 16] },
         };
-        p.lcd((&mut *buf).try_into().unwrap(), None, glyph);
+        painted(|| p.lcd((&mut *buf).try_into().unwrap(), None, glyph));
         buf
     };
     // where two displays differ: the one inside is 128 dots wide and high, the one outside lies to the right of it
@@ -516,7 +512,6 @@ fn says(p: &Lie) -> (String, Box<[u16]>) {
     let mut buf = vec![0u16; PIXELS].into_boxed_slice();
     let mut said = String::new();
     painted(|| {
-        said.clear();
         p.lcd((&mut *buf).try_into().unwrap(), None, |c, _| {
             said.push(c);
             Glyph { width: 7, left: 0, rows: core::array::from_fn(|i| if i == 13 { c as u16 | 1 } else { 0 }) }

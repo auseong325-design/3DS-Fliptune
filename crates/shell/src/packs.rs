@@ -104,6 +104,7 @@ impl Item {
         };
         let path = match self {
             Item::Font(i) if second(i) => return part(FONTS[i].1, None),
+            Item::Letters(n) if n.is_batang() => return part("batang", Some((n.at as u64, n.len as usize))),
             Item::Letters(n) => {
                 let i = (0..FONTS.len()).find(|&i| second(i) && FONTS[i].0 == n.font).ok_or(Error::Missing)?;
                 return part(FONTS[i].1, Some((n.at as u64, n.len as usize)));

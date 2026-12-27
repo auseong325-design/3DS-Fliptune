@@ -11,11 +11,11 @@ root=${FT_CODEC_ROOT:-$HOME/ctr/codec}
 decoders=mp3,aac,flac,vorbis,alac,wavpack,ape,tta,wmav1,wmav2,ac3,adpcm_ima_wav,adpcm_ms,mpc7,mpc8,atrac3,wmavoice,tak,amrnb,amrwb,speex
 # Files of other times and places. codec/README.md says what each of them takes.
 decoders+=,dca,truehd,mlp,atrac1,atrac3p,hca,shorten,ra_144,ra_288,cook,sipr,ralf,qdm2,qdmc,mace3,mace6,qcelp,twinvq,gsm,gsm_ms
-decoders+=,g723_1,g728,g729,ilbc,evrc,truespeech,dss_sp,nellymoser,sbc,aptx,aptx_hd,qoa,osq,rka,wavarc,bonk,dfpwm,siren,msnsiren,interplay_acm
+decoders+=,g723_1,g728,g729,ilbc,evrc,truespeech,dss_sp,nellymoser,sbc,aptx,aptx_hd,qoa,osq,rka,wavarc,bonk,dfpwm,siren,msnsiren,interplay_acm,imc,iac
 decoders+=,$(printf 'adpcm_%s,' ima_qt g722 g726 g726le yamaha ct swf ima_dk3 ima_dk4 ima_xbox ima_oki sanyo rhetorex ima_citrix sbpro_2 sbpro_3 sbpro_4 \
  ima_ws xa aica ima_rad psx thp thp_le afc dtk ea ea_r1 ea_r2 ea_r3 ea_xas ea_maxis_xa ima_ea_eacs ima_ea_sead ima_iss ima_apc ima_moflex mtaf vima adx)
 # The sound of films from phones, consoles and games
-decoders+=adpcm_ima_amv,binkaudio_dct,binkaudio_rdft,smackaud,roq_dpcm,
+decoders+=adpcm_ima_amv,binkaudio_dct,binkaudio_rdft,smackaud,roq_dpcm,interplay_dpcm,xan_dpcm,adpcm_4xm,vmdaudio,dsicinaudio,
 decoders=${decoders%,}
 [[ $FT_CODECS != all ]] || decoders+=,wmapro,wmalossless,eac3,atrac9,xma1,xma2,als,fastaudio
 parts=(build.sh choice.sh free.py fetch.sh opus-exact.sed quiet.h small.sh small.c more.sh room.h sound_room.h rare.h rare.S rare.patch wma.sh wma.patch arm.sh qmf.S taps.S dec.c dec.h)

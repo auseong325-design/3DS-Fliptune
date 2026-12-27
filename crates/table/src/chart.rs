@@ -62,6 +62,7 @@ pub fn new() -> Box<dyn Toy> {
         small: Small::new(0),
         names: None,
         months: Vec::new(),
+        names_failed: false,
         now: Month::default(),
         old: None,
         slide: 0.0,
@@ -232,6 +233,7 @@ struct Chart {
     small: Small,
     names: Option<Asked<Res<Vec<When>>>>,
     months: Vec<When>,
+    names_failed: bool,
     now: Month,
     /// The month that is pushed away, and how far there is still to go: from 1 to 0, below 0 when an earlier month comes
     old: Option<Month>,
@@ -565,7 +567,12 @@ impl Toy for Chart {
         self.hand.step(i);
         if let Some(all) = self.names.as_ref().and_then(|a| a.take()) {
             self.names = None;
-            self.months = all.unwrap_or_default();
+            self.names_failed = all.is_err();
+            if let Ok(months) = all {
+                self.months = months;
+            } else {
+                self.again = Some(AGAIN);
+            }
             // the month that runs is always there, also before something was heard
             let d = m.model.status().date;
             let today = (d.year, d.month);
@@ -583,7 +590,7 @@ impl Toy for Chart {
             *ms = ms.saturating_sub(i.dt);
             if *ms == 0 {
                 self.again = None;
-                if self.now.failed {
+                if self.now.failed || self.names_failed {
                     self.names = Some(work::read(out, |card, _| all_months(card)));
                 }
                 if self.load.is_none() {
@@ -650,7 +657,7 @@ impl Toy for Chart {
                 sheet::draw(p, o, x, line);
             }
             self.things(p, o, x, now);
-            if o.failed {
+            if o.failed || now && self.names_failed && o.songs.is_empty() && o.made.is_empty() {
                 let s = p.tr("카드를 읽을 수 없음", "Can't read the card");
                 p.t.label(p.l, Font::Body, sheet::lines(false).moved(x, 0.0), Align::Middle, kit::RED, s);
             }

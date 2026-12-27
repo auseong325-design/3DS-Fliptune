@@ -44,6 +44,7 @@ fn chunk(w: &mut Input<impl Source>, p: u64, end: u64) -> Res<([u8; 4], u64, u64
 fn stream(w: &mut Input<impl Source>, info: &mut Info, id: u64, mut p: u64, end: u64, r: &mut Reader) -> Res<()> {
     let mut timing = Timing::default();
     let mut video = false;
+    let mut xan = false;
     let mut len = 0;
     while p + 8 <= end {
         let (tag, a, e) = chunk(w, p, end)?;
@@ -52,6 +53,7 @@ fn stream(w: &mut Input<impl Source>, info: &mut Info, id: u64, mut p: u64, end:
             b"strh" if e - a >= 48 => {
                 let b = w.get(a, 48)?;
                 video = &b[..4] == b"vids";
+                xan = &b[4..8] == b"Axan";
                 if !video && &b[..4] != b"auds" {
                     break;
                 }
@@ -98,6 +100,14 @@ fn stream(w: &mut Input<impl Source>, info: &mut Info, id: u64, mut p: u64, end:
                         n => n,
                     };
                     match form {
+                        // Wing Commander declares PCM in strf. Only the handler in strh tells the truth.
+                        _ if xan => {
+                            if let Ok(sound) =
+                                ft_media::film::rare(ft_media::film::Rare::Xan, t.rate, t.channels as u32, 8, &[])
+                            {
+                                t.own(sound);
+                            }
+                        }
                         1 => t.plain(if bytes == 1 { pcm::Kind::Unsigned } else { pcm::Kind::Int }, bytes, false),
                         3 => t.plain(pcm::Kind::Float, bytes, false),
                         6 => t.plain(pcm::Kind::ALaw, 1, false),
@@ -164,6 +174,32 @@ pub fn open(w: &mut Input<impl Source>, info: &mut Info) -> Res<Reader> {
                 r.start.at = a + 4;
                 r.start.end = e;
                 r.pos = r.start;
+                if info.video() == Some(Video::TrueMotion1) {
+                    // In 24-bit mode DUCK counts pairs of bytes. The header inside the first
+                    // picture tells whether 288 in strf really means 144 dots.
+                    for _ in 0..64 {
+                        let Some((packet, pos)) = r.read(w, info, None)? else { break };
+                        if matches!(info.tracks[packet.track].kind, Kind::Picture(Video::TrueMotion1)) {
+                            let b = w.get(pos.at + 8, 9)?;
+                            let dim = |k: usize| u16::from_le_bytes([b[k] ^ b[k + 1], b[k + 1] ^ b[k + 2]]);
+                            let half = matches!(b[1] ^ b[2], 10 | 12 | 14 | 16);
+                            let (width, height) = (dim(6) >> u8::from(half), dim(4));
+                            if width > 0 && height > 0 {
+                                (info.width, info.height) = (width, height);
+                            }
+                            break;
+                        }
+                    }
+                    r.pos = r.start;
+                }
+                // Some CamStudio files mark a tick every 5 ms and leave most ticks empty.
+                // Keep those ticks for timestamps, but count only pictures in the load estimate.
+                if info.video() == Some(Video::Cscd) && info.fps.0 as u64 > 60 * info.fps.1 as u64 {
+                    let start = e + (e & 1);
+                    if let Some(fps) = screen_rate(w, info, start) {
+                        info.fps = fps;
+                    }
+                }
                 return Ok(r);
             }
             _ => (),
@@ -171,6 +207,33 @@ pub fn open(w: &mut Input<impl Source>, info: &mut Info) -> Res<Reader> {
     }
     Err(BAD)
 }
+fn screen_rate(w: &mut Input<impl Source>, info: &Info, at: u64) -> Option<(u32, u32)> {
+    let id = info.tracks.iter().find(|t| matches!(t.kind, Kind::Picture(Video::Cscd)))?.id;
+    let h = w.get(at, 8).ok()?;
+    if &h[..4] != b"idx1" {
+        return None;
+    }
+    let n = le(&h[4..]) as usize;
+    if n > PAGE || !n.is_multiple_of(16) {
+        return None;
+    }
+    let (mut ticks, mut pictures) = (0u64, 0u64);
+    for row in w.get(at + 8, n).ok()?.as_chunks::<16>().0 {
+        if row[..2].iter().all(u8::is_ascii_digit)
+            && ((row[0] - 48) * 10 + row[1] - 48) as u64 == id
+            && &row[2..4] != b"pc"
+        {
+            ticks += 1;
+            pictures += u64::from(le(&row[12..]) != 0);
+        }
+    }
+    if pictures == 0 || ticks < 10 {
+        return None;
+    }
+    let rate = (info.fps.0 as u64 * pictures).div_ceil(info.fps.1 as u64 * ticks);
+    Some((rate.try_into().ok()?, 1))
+}
+
 impl Reader {
     fn key(&mut self, info: &Info, pts: i64, pos: Pos) -> Res<()> {
         let apart = (info.duration / 1000).max(2_000_000);
@@ -274,11 +337,12 @@ impl Reader {
                 Kind::Picture(Video::H264) => b.windows(4).any(|x| x[..3] == [0, 0, 1] && x[3] & 31 == 5),
                 Kind::Picture(Video::Divx3 | Video::Msmpeg4v2 | Video::Wmv1) => b[0] & 192 == 0,
                 Kind::Picture(Video::Msmpeg4v1) => b.get(4).is_some_and(|v| v >> 1 & 3 == 0),
-                Kind::Picture(Video::Wmv2 | Video::Vp3 | Video::Vp5 | Video::Vp6) => b[0] & 128 == 0,
+                Kind::Picture(Video::Wmv2 | Video::Vp3 | Video::Vp4 | Video::Vp5 | Video::Vp6) => b[0] & 128 == 0,
                 Kind::Picture(Video::Indeo5) => b[0] >> 5 == 0,
                 Kind::Picture(Video::Indeo4) => b.get(2).is_some_and(|v| v >> 2 & 7 < 2),
                 Kind::Picture(Video::H263) => b.get(4).is_some_and(|v| v & 2 == 0),
-                Kind::Picture(Video::Vp8) => b[0] & 1 == 0,
+                Kind::Picture(Video::Zmbv | Video::Cscd) => b[0] & 1 != 0,
+                Kind::Picture(Video::Vp7 | Video::Vp8) => b[0] & 1 == 0,
                 Kind::Picture(Video::Flv1) => tags::spark(b).is_some_and(|s| s.2),
                 // for the others the list at the end of the file knows it
                 Kind::Picture(v) => v.alone() || saved.count[i] == 0,

@@ -60,7 +60,12 @@ pub fn flash(codec: u8, stereo: bool, rate: u32) -> Res<Sound> {
 #[repr(u8)]
 pub enum Rare {
     /// Consoles: Nintendo's THP, and the two of MOFLEX
+    Westwood = 15,
+    Xa = 16,
     Thp = 20,
+    Ea = 24,
+    EaR1 = 25,
+    Sead = 31,
     Moflex = 34,
     /// Small players from China
     Amv = 39,
@@ -70,13 +75,40 @@ pub enum Rare {
     BinkRdft,
     Smacker,
     Roq,
+    Interplay,
+    Xan,
+    FourXm,
+    Vmd,
+    Delphine,
+}
+pub fn vmd(rate: u32, ch: u32, bits: u8, align: u32) -> Res<Sound> {
+    let mut it = made(Kind::adpcm(Rare::Vmd as u8, bits, align, 0), rate, ch, 0)?;
+    it.stream.packet_frames = 65536;
+    Ok(it)
+}
+pub fn snd1(rate: u32) -> Res<Sound> {
+    let mut it = made(Kind::new(Codec::Snd1, 0, 0), rate, 1, 0)?;
+    it.stream.packet_frames = 65536;
+    Ok(it)
 }
 pub fn rare(kind: Rare, rate: u32, ch: u32, bits: u8, extra: &[u8]) -> Res<Sound> {
     if kind == Rare::Fast && !crate::ALL_CODECS {
         return Err(Error::Unsupported("sound of the film"));
     }
     let mut it = made(Kind::adpcm(kind as u8, bits, 0, 0).extra(extra), rate, ch, 0)?;
-    if matches!(kind, Rare::Smacker | Rare::Roq) {
+    if matches!(
+        kind,
+        Rare::Smacker
+            | Rare::Roq
+            | Rare::Westwood
+            | Rare::Interplay
+            | Rare::Xan
+            | Rare::FourXm
+            | Rare::Delphine
+            | Rare::Ea
+            | Rare::Sead
+            | Rare::EaR1
+    ) {
         // the first packet of a game is a second and more
         it.stream.packet_frames = 1 << 16;
     }

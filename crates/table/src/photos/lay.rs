@@ -31,6 +31,7 @@ pub struct Laying {
     from: Picture,
     /// So many points of it become one, each way.
     by: usize,
+    pair: Option<bool>,
     size: (usize, usize),
     y: usize,
     tiles: Vec<u8>,
@@ -42,12 +43,22 @@ impl Laying {
     /// What is larger than `most` is made smaller by a whole number.
     /// `print`: the longest side of the small one, or 0 when nobody wants it
     pub fn new(from: Picture, most: (usize, usize), print: u16) -> Res<Laying> {
+        Self::make(from, most, print, None)
+    }
+    fn make(from: Picture, most: (usize, usize), print: u16, pair: Option<bool>) -> Res<Laying> {
         let (w, h) = (from.w as usize, from.h as usize);
         if w == 0 || h == 0 || from.rgb.len() < w * h * 3 {
             return Err(Error::Short);
         }
         let by = w.div_ceil(most.0).max(h.div_ceil(most.1)).max(1);
-        let size = ((w / by).max(1), (h / by).max(1));
+        let size = match pair {
+            Some(true) => (w.min(256), h),
+            Some(false) => (w, h.min(256)),
+            None => ((w / by).max(1), (h / by).max(1)),
+        };
+        if pair.is_some() && (by != 1 || size.0.max(size.1) > 256) {
+            return Err(Error::TooBig);
+        }
         let mut tiles = Vec::new();
         let n = size.0.next_multiple_of(8) * size.1.next_multiple_of(8) * 2;
         tiles.try_reserve_exact(n).map_err(|_| Error::NoMemory)?;
@@ -56,7 +67,11 @@ impl Laying {
         let mut sums = Vec::new();
         sums.try_reserve_exact(small.0 * small.1).map_err(|_| Error::NoMemory)?;
         sums.resize(small.0 * small.1, [0; 4]);
-        Ok(Laying { from, by, size, y: 0, tiles, small, sums })
+        Ok(Laying { from, by, size, y: 0, tiles, small, sums, pair })
+    }
+    /// Reduce only along the LCD's short axis. A partial tile may need no reduction.
+    pub fn detail(from: Picture, turned: bool) -> Res<Laying> {
+        Self::make(from, (512, 512), 0, Some(turned))
     }
     /// True when it was the last row.
     pub fn step(&mut self) -> bool {
@@ -64,6 +79,21 @@ impl Laying {
         let point = |x: usize, y: usize| {
             // the rim goes on outside, so that nothing dark comes in when it is drawn at another size
             let (x, y) = (x.min(w - 1), (self.y + y).min(h - 1));
+            if let Some(turned) = self.pair {
+                let (along, n, start, stride) =
+                    if turned { (x, wide, y * wide, 1) } else { (y, self.from.h as usize, x, wide) };
+                // Sample the centre of each output point, 9 fractional bits. At 512 this averages exact pairs.
+                let at = if n > 256 { (2 * along + 1) * n - 256 } else { along << 9 };
+                let a = 3 * (start + (at >> 9) * stride);
+                let mix = at & 511;
+                if mix == 0 {
+                    return colour([rgb[a], rgb[a + 1], rgb[a + 2]]);
+                }
+                let b = a + 3 * stride;
+                return colour(core::array::from_fn(|k| {
+                    ((rgb[a + k] as usize * (512 - mix) + rgb[b + k] as usize * mix) >> 9) as u8
+                }));
+            }
             if by == 1 {
                 let at = (y * wide + x) * 3;
                 return colour([rgb[at], rgb[at + 1], rgb[at + 2]]);
@@ -103,5 +133,18 @@ impl Laying {
             None
         };
         Ok((Picture { w: self.size.0 as u16, h: self.size.1 as u16, rgb: self.tiles }, small))
+    }
+}
+
+#[test]
+fn short_axis_pairs_fit_one_texture() {
+    for (w, h, turned) in [(256, 512, false), (512, 256, true), (1, 1, true)] {
+        let mut rgb = alloc::vec![0;w as usize*h as usize*3];
+        rgb[..3].fill(254);
+        let mut l = Laying::detail(Picture { w, h, rgb }, turned).unwrap();
+        while !l.step() {}
+        let (p, small) = l.finish().unwrap();
+        assert!(small.is_none() && p.w.max(p.h) <= 256 && p.rgb.capacity() <= 256 * 256 * 2);
+        assert_eq!(u16::from_le_bytes([p.rgb[0], p.rgb[1]]), colour([if w == 1 { 254 } else { 127 }; 3]));
     }
 }

@@ -34,7 +34,7 @@ static const char *const NAMES[] = {
     [DEC_ILBC]="ilbc", [DEC_EVRC]="evrc", [DEC_TRUESPEECH]="truespeech", [DEC_DSS]="dss_sp",
     [DEC_NELLYMOSER]="nellymoser", [DEC_SBC]="sbc", [DEC_APTX]="aptx", [DEC_APTXHD]="aptx_hd", [DEC_QOA]="qoa",
     [DEC_OSQ]="osq", [DEC_RKA]="rka", [DEC_WAVARC]="wavarc", [DEC_BONK]="bonk", [DEC_DFPWM]="dfpwm", [DEC_SIREN]="siren",
-    [DEC_MSNSIREN]="msnsiren", [DEC_ACM]="interplayacm",
+    [DEC_MSNSIREN]="msnsiren", [DEC_ACM]="interplayacm", [DEC_IMC]="imc", [DEC_IAC]="iac",
     [DEC_DSD_MSBF]="wavpack", // DSD that WavPack has packed: the bits come out as they are
 };
 /* DEC_ADPCM: the kind stands in the second byte of the second word before the extra data. Never change the order.
@@ -44,6 +44,7 @@ static const char *const ADPCM[] = {
     "sbpro_2", "sbpro_3", "sbpro_4", "ima_ws", "xa", "aica", "ima_rad", "psx", "thp", "thp_le", "afc", "dtk", "ea", "ea_r1",
     "ea_r2", "ea_r3", "ea_xas", "ea_maxis_xa", "ima_ea_eacs", "ima_ea_sead", "ima_iss", "ima_apc", "ima_moflex", "mtaf",
     "vima", "adx", "ima_qt", "ima_amv", "=fastaudio", "=binkaudio_dct", "=binkaudio_rdft", "=smackaud", "=roq_dpcm",
+    "=interplay_dpcm", "=xan_dpcm", "4xm", "=vmdaudio", "=dsicinaudio",
 };
 
 const char *dec_versions(void) { return "ffmpeg 9.1 / opus 1.6.1"; }

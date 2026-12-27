@@ -8,3 +8,5 @@ license = "MIT"
 ft-base.workspace = true
 ft-text.workspace = true
 ft-image.workspace = true
+hayro-ccitt = { path = "vendor/hayro-ccitt" }
+hayro-jbig2 = { path = "vendor/hayro-jbig2" }

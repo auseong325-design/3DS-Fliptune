@@ -1064,8 +1064,18 @@ fn main_thread(w: &Arc<World>) {
                 w.sim.wake(Who::Hand);
             }
         }
+        let (page, toy) = face.place();
         marks::note(|| {
-            format!("frame {} {} {} {} {} {}", awake / MS, fresh[0] as u8, fresh[1] as u8, size.0, size.1, wishes.rest)
+            format!(
+                "frame {} {} {} {} {} {} {page} {}",
+                awake / MS,
+                fresh[0] as u8,
+                fresh[1] as u8,
+                size.0,
+                size.1,
+                wishes.rest,
+                toy.unwrap_or(u8::MAX)
+            )
         });
         #[cfg(feature = "chip")]
         {
@@ -1092,7 +1102,6 @@ fn main_thread(w: &Arc<World>) {
         wasted = if any && !new && still { wasted + 1 } else { 0 };
         // a few cost nobody anything: news of something that is not in sight, a list that slows down by less than a point, or a
         // thing of the drawer that lies still and waits for up to four seconds before it believes that (the water of the globe)
-        let (page, toy) = face.place();
         if wasted == if toy.is_some() { 240 } else { 120 } {
             let screens =
                 ["", "upper screen", "lower screen", "both screens"][fresh[0] as usize + 2 * fresh[1] as usize];

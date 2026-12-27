@@ -114,6 +114,65 @@ impl Screens {
         };
         Some((inside.kind, intent))
     }
+    pub(super) fn remove_row(&mut self, m: &dyn Model, row: u32) {
+        if self.moves_rows(m) && self.swiped.is_none() && self.carried.is_none() && row == self.roll().chosen {
+            if let Some(mut s) = self.pull_row(m, row) {
+                s.pull = Pull::Leaves;
+                self.swiped = Some(s);
+                return;
+            }
+        }
+        self.sound(Touch::Stop);
+    }
+    /// SELECT on its own still means Play next. A direction while held works on this row instead.
+    pub(super) fn row_keys(&mut self, m: &dyn Model, out: &mut Vec<Intent>) -> bool {
+        let k = self.hand.keys;
+        let list = self.changeable(m);
+        if self.page != Page::Queue && list.is_none() {
+            self.select_tap = false;
+            return false;
+        }
+        let from = self.roll().chosen;
+        if k.up.has(Keys::SELECT) && core::mem::take(&mut self.select_tap) {
+            self.push(m, from, out);
+        }
+        if !k.held.has(Keys::SELECT) {
+            return false;
+        }
+        self.select_tap |= k.down.has(Keys::SELECT);
+        let side = if Self::from_right(m) { Keys::RIGHT } else { Keys::LEFT };
+        let way = self.way();
+        if !k.held.has(side | Keys::UP | Keys::DOWN) {
+            return k.down.has(Keys::SELECT);
+        }
+        self.select_tap = false;
+        if self.held.is_some() || self.swiped.is_some() || self.carried.is_some() {
+            return true;
+        }
+        self.editing = list.is_some();
+        if k.down.has(side) {
+            self.remove_row(m, from);
+        } else if way != 0 {
+            let mut to = from.saturating_add_signed(way);
+            if let Some(now) = m.find(Shelf::Queue, Kind::Song(m.now().id)).filter(|_| list.is_none()) {
+                // The player only moves songs into the unplayed part of the queue.
+                if from == now || way < 0 && to <= now {
+                    to = from;
+                } else if from < now {
+                    to = now;
+                }
+            }
+            let roll = self.roll_mut();
+            if to != from && to < roll.n {
+                roll.choose(to, true);
+                out.push(list.map_or(Intent::Move(from, to), |i| Intent::ListMove(i, from, to)));
+                self.sound(Touch::Row);
+            } else if k.down.has(Keys::UP | Keys::DOWN) {
+                self.sound(Touch::Stop);
+            }
+        }
+        true
+    }
     /// The finger has let go of a row that was drawn out.
     pub(super) fn let_row(&mut self, m: &dyn Model) {
         let sure = self.moves_rows(m);
@@ -196,8 +255,18 @@ impl Screens {
     }
     /// The buttons above the open list, from the right, with their names; they grow to the left where a language has long ones.
     /// `모두` and `셔플` of an ordinary list belong to `Theme::head`.
-    pub fn above_rows(&self, m: &dyn Model, t: &Type) -> [Option<(Thing, Rect, &'static str)>; 2] {
-        let mut buttons = self.named_above(m, Self::words(m));
+    pub fn above_rows(&self, m: &dyn Model, t: &Type) -> [Option<(Thing, Rect, &'static str)>; 3] {
+        let w = Self::words(m);
+        let [a, b] = self.named_above(m, w);
+        let row = self.roll().chosen;
+        let remove = (self.moves_rows(m)
+            && self.sure == 0
+            && self.swiped.is_none()
+            && self.carried.is_none()
+            && self.roll().seen().contains(&row)
+            && self.takes_out(m, row).is_some())
+        .then(|| (Thing::Remove(row), Self::third(self.theme.places()), w.remove));
+        let mut buttons = [a, b, remove];
         let mut end = f32::INFINITY;
         for (_, r, name) in buttons.iter_mut().flatten() {
             let right = (r.x + r.w).min(end);

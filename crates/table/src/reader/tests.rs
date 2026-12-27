@@ -31,11 +31,7 @@ fn sample(name: &str) -> Vec<u8> {
     std::fs::read(root().join("tools/desk/books").join(name)).unwrap()
 }
 fn letters() -> Type {
-    let mut t = Type::new();
-    for (f, name) in [(Font::Small, "small"), (Font::Body, "body"), (Font::Title, "title"), (Font::Pen, "pen")] {
-        t.add(f, std::fs::read(root().join(format!("assets/fonts/{name}.ftf"))).unwrap()).unwrap();
-    }
-    t
+    crate::hands::letters(&[Font::Small, Font::Body, Font::Title, Font::Pen])
 }
 /// A card that can be pulled out, and be full
 #[derive(Default)]
@@ -1058,6 +1054,95 @@ fn a_comic_is_ready() {
     assert!(d.page.on);
     d.leave();
 }
+#[test]
+fn batang_shows_both_kinds_of_emphasis() {
+    use ft_draw::{Cmd, Tex};
+    use ft_view::model::Setting;
+    let card = Arc::new(Card::default());
+    card.put("/Books/test.md", b"**B** *I*".to_vec());
+    let mut d = Table::reading(card, "/Books/test.md");
+    d.letters.add(Font::Bold, include_bytes!("../../../../assets/fonts/bold.ftf").to_vec()).unwrap();
+    d.demo.status.wide = true;
+    d.demo.settings[Setting::Wide as usize] = 1;
+    d.wait(800);
+    let data = include_bytes!("../../../../assets/fonts/batang.ftf");
+    let m = Moment { model: &d.demo, dt: 0., time: 0., tilt: (0., 0.), depth: 0. };
+    let mut l = List::default();
+    for _ in 0..8 {
+        d.letters.begin();
+        l.clear(Rgba::WHITE);
+        d.page.top(&m, &mut l, &mut d.letters);
+        let Some(n) = d.letters.wants().into_iter().find(|n| n.is_batang()) else { break };
+        d.letters.give(n, data[n.at as usize..][..n.len as usize].to_vec());
+    }
+    let mut heavy = false;
+    let mut italic = false;
+    for cmd in &l.cmds {
+        if let Cmd::Tris { tex, first, count, .. } = *cmd {
+            if !(Tex::letters(0)..=Tex::letters(7)).contains(&tex) {
+                continue;
+            }
+            let v = &l.verts[first as usize..][..count as usize];
+            italic |= v.chunks_exact(6).any(|q| q[0].x > q[1].x);
+            heavy |= v
+                .chunks_exact(6)
+                .zip(v.chunks_exact(6).skip(1))
+                .any(|(a, b)| a.iter().zip(b).all(|(a, b)| (a.x + 8, a.y, a.u, a.v) == (b.x, b.y, b.u, b.v)));
+        }
+    }
+    assert!(heavy && italic, "second stroke {heavy}, slant {italic}");
+}
+#[test]
+fn reading_face_is_optional_and_remembered() {
+    use ft_view::model::Setting;
+    let mut d = Table::reading(card(), "/Books/a.epub");
+    assert!(!d.letters.wants().iter().any(|n| n.is_batang()));
+    d.demo.status.wide = true;
+    d.demo.settings[Setting::Wide as usize] = 1;
+    d.press(Keys::Y);
+    assert!(d.letters.wants().iter().any(|n| n.is_batang()));
+    assert!(!d.letters.batang && !d.page.dots);
+    let (_, acts) = d.page.sheet.as_ref().unwrap();
+    let which = acts.iter().position(|&a| a == Act::Face).unwrap();
+    let before = d.at();
+    for _ in 0..which {
+        d.press(Keys::DOWN);
+    }
+    d.press(Keys::A);
+    assert!(d.page.dots);
+    assert_eq!(before, d.at());
+    assert_eq!(d.demo.kept(page::BOOK)[4], 1);
+    d.leave();
+}
+#[test]
+fn wide_comic_uses_the_same_cache() {
+    use ft_view::model::Setting;
+    let mut d = Table::new(card());
+    d.demo.settings[Setting::Wide as usize] = 1;
+    d.page.given(Given::File("/Comics/cat.cbz".into()));
+    d.wait(400);
+    let (_, id, size) = d.held().plates()[0];
+    let top = |d: &mut Table| {
+        let m = Moment { model: &d.demo, dt: 0., time: 0., tilt: (0., 0.), depth: 1. };
+        let mut l = List::default();
+        d.page.top(&m, &mut l, &mut d.letters);
+        l.wide
+    };
+    assert!(!top(&mut d)); // An unknown machine, even with settings from another one.
+    let small = d.page.pics.get(id).unwrap();
+    d.demo.status.wide = true;
+    d.wait(400);
+    assert!(top(&mut d));
+    let big = d.page.pics.get(id).unwrap();
+    assert!(big.w > small.w && big.h > small.h);
+    d.press(Keys::X);
+    d.wait(400);
+    let at = held::zoomed(size, Hold::Flat);
+    let zoom = d.page.pics.get(id).unwrap();
+    assert_eq!((zoom.w, zoom.h), (at.w as u16, at.h as u16));
+    assert!(d.most <= 3 << 20);
+    d.leave();
+}
 /// Enlarged pages get sharp however the console is held: there is memory for the largest one.
 #[test]
 fn enlarged_pages_come() {
@@ -1391,4 +1476,61 @@ fn unfolding_a_corner_while_one_file_is_silent_sticks() {
     d.wait(1000);
     d.leave();
     assert!(State::load(&*c, book.key()).unwrap().marks.is_empty());
+}
+
+#[test]
+fn scanned_pdf_keeps_text_edition_sticky_positions() {
+    let card = card();
+    let path = "/Books/scan.pdf";
+    let s = "q 200 0 0 300 0 0 cm /A Do Q BT 3 Tr (words) Tj ET";
+    let mut pdf = format!(
+        "%PDF-1.7\n1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n\
+         2 0 obj << /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 /MediaBox [0 0 200 300] >> endobj\n\
+         5 0 obj << /Length {} >> stream\n{s}\nendstream endobj\n\
+         6 0 obj << /Type /XObject /Subtype /Image /Width 2 /Height 3 /ColorSpace /DeviceGray \
+         /BitsPerComponent 8 /Length 6 >> stream\nabcdef\nendstream endobj\n",
+        s.len()
+    );
+    for i in [3, 4] {
+        pdf.push_str(&format!(
+            "{i} 0 obj << /Type /Page /Parent 2 0 R /Contents 5 0 R /Resources << /XObject << /A 6 0 R >> >> >> endobj\n"
+        ));
+    }
+    card.put(path, pdf.into_bytes());
+    let folder = format!("{}/2026-11", ft_drawer::store::Place::Ctr.root());
+    card.put(&format!("{folder}/1120-0900.txt"), b"second page".to_vec());
+    let entry = format!(
+        "[1120-0900.txt]\nkind=sticky\ndate=2026-11-20 09:00\npin=page\nat={}\nsong={path}\ntitle=x\n",
+        (1 << 21) | 2
+    );
+    card.put(&format!("{folder}/month.ini"), entry.into_bytes());
+    let mut d = Table::reading(card, path);
+    assert!(d.held().is_comic());
+    assert!(d.page.notes.all_on(d.held().now().unwrap()).is_empty());
+    d.press(Keys::A);
+    d.wait(60);
+    assert_eq!(d.at().chapter, 1);
+    assert_eq!(d.page.notes.all_on(d.held().now().unwrap()).len(), 1);
+    assert_eq!(notes::number(d.held(), d.at()), Some(1 << 21));
+}
+
+#[test]
+fn a_closed_text_book_has_its_first_page_and_a_new_choice_drops_it() {
+    let card = Arc::new(Card::default());
+    card.put("/Books/a.txt", sample("ko/text.txt"));
+    card.put("/Books/b.txt", sample("ko/text.txt"));
+    let mut d = Table::new(card);
+    d.wait(120);
+    let first = Arc::downgrade(d.held().now().unwrap());
+    assert!(!d.page.on);
+    d.press(Keys::RIGHT);
+    d.wait(90);
+    assert!(first.upgrade().is_none());
+    let page = Arc::downgrade(d.held().now().unwrap());
+    d.frame(None, Keys::A);
+    assert!(d.page.on && Arc::ptr_eq(d.held().now().unwrap(), &page.upgrade().unwrap()));
+    assert!(d.page.turning_page());
+    d.wait(40);
+    assert!(!d.page.turning_page());
+    d.leave();
 }

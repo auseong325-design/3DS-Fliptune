@@ -27,11 +27,7 @@ struct Table {
 }
 impl Table {
     fn new() -> Table {
-        let mut letters = Type::new();
-        for (f, name) in [(Font::Small, "small"), (Font::Body, "body"), (Font::Bold, "bold"), (Font::Pen, "pen")] {
-            let file = format!("{}/../../assets/fonts/{name}.ftf", env!("CARGO_MANIFEST_DIR"));
-            letters.add(f, std::fs::read(file).unwrap()).unwrap();
-        }
+        let letters = crate::hands::letters(&[Font::Small, Font::Body, Font::Bold, Font::Pen]);
         let mut demo = Demo::new();
         demo.state = ft_view::model::Playing::Paused;
         Table { page: Desk::new(), demo, works: vec![], now: 1000, letters, draws: true, wants: vec![] }

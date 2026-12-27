@@ -79,7 +79,7 @@ impl Leaflet {
         *self = Leaflet::default();
     }
     fn measure(&mut self, t: &Type) {
-        if !self.panels.is_empty() || self.tips.is_empty() {
+        if self.panels.len() == self.tips.len() {
             return;
         }
         let cut = |s: &&'static str| -> Vec<String> {
@@ -96,17 +96,32 @@ impl Leaflet {
             }
             lines.into_iter().map(|r| turn::line(s, r).into_owned()).collect()
         };
-        self.panels = self.tips.iter().map(cut).collect();
+        // Measure one fold per picture while the toy settles. If the first draw
+        // was delayed, finish before the first visible edge of the paper.
+        let left = &self.tips[self.panels.len()..];
+        if self.open <= 0. && left.len() > 1 {
+            self.panels.push(cut(&left[0]));
+            return;
+        }
+        self.panels.extend(left.iter().map(cut));
         let wide = self.panels.iter().flatten().map(|s| t.width(Font::Body, s)).max().unwrap_or(0) as f32;
         let w = libm::ceilf((wide + 36.0) / 2.0) * 2.0;
         let h: f32 = self.panels.iter().map(|p| high(p)).sum();
-        self.at = Rect::new(160.0 - w / 2.0, if self.above { HEAD } else { FOOT - h }, w, h);
+        let y = if self.of == Some(super::PINWHEEL) {
+            // Between the counter and the microphone.
+            (170. - h).clamp(HEAD, 44.)
+        } else if self.above {
+            HEAD
+        } else {
+            FOOT - h
+        };
+        self.at = Rect::new(160.0 - w / 2.0, y, w, h);
     }
     pub fn draw(&mut self, l: &mut List, t: &mut Type) {
+        self.measure(t);
         if self.open <= 0.0 {
             return;
         }
-        self.measure(t);
         // The first full picture used to unpack every unfamiliar letter
         // at once. Spread the same work over the 18 pictures of unfolding.
         if self.open < 1. && !self.gone {
@@ -187,6 +202,22 @@ mod tests {
     }
     /// In every language that is there: no tip of any toy is wider than its paper, and the paper lies on the screen.
     #[test]
+    fn a_fold_at_a_time_while_the_telephone_settles() {
+        let mut t = Type::new();
+        t.add(Font::Body, include_bytes!("../../../../assets/fonts/body.ftf").to_vec()).unwrap();
+        let tips = super::super::toy(super::super::LYING).unwrap().tips(crate::Model::words(&Demo::new()));
+        let mut late = Leaflet { tips: tips.clone(), open: 1., ..Leaflet::default() };
+        late.measure(&t);
+        assert!(tips.len() > 1);
+        let mut early = Leaflet { tips, ..Leaflet::default() };
+        for n in 1..=early.tips.len() {
+            early.draw(&mut List::default(), &mut t);
+            assert_eq!(early.panels.len(), n);
+        }
+        assert_eq!(early.at, late.at);
+        assert_eq!(early.panels, late.panels);
+    }
+    #[test]
     fn every_language_has_room() {
         let mut t = Type::new();
         t.add(Font::Body, include_bytes!("../../../../assets/fonts/body.ftf").to_vec()).unwrap();
@@ -203,11 +234,19 @@ mod tests {
                 let put = |s: &&'static str| {
                     words.get(s).map_or(*s, |w| if w.is_empty() { *s } else { w.to_string().leak() })
                 };
-                let mut p =
-                    Leaflet { tips: tips.iter().map(put).collect(), above: toy.tips_above(), ..Leaflet::default() };
+                let mut p = Leaflet {
+                    of: Some(number),
+                    open: 1.,
+                    tips: tips.iter().map(put).collect(),
+                    above: toy.tips_above(),
+                    ..Leaflet::default()
+                };
                 p.measure(&t);
                 if tips.is_empty() {
                     continue;
+                }
+                if number == super::super::PINWHEEL {
+                    assert!(p.at.y >= 40. && p.at.y + p.at.h <= 170., "{:?} {:?}", f.file_name(), p.at);
                 }
                 looked += tips.iter().filter(|s| words.get(*s).is_some_and(|w| !w.is_empty())).count();
                 assert!(

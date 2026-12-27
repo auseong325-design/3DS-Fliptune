@@ -253,7 +253,10 @@ impl Pad {
         if was == self.open.bits && look == self.before_look {
             return false;
         }
-        was.iter_mut().zip(&self.open.bits).for_each(|(a, b)| *a ^= b);
+        // The two complete planes, eight bytes at a time, like the packer below.
+        for (a, b) in was.as_chunks_mut::<8>().0.iter_mut().zip(self.open.bits.as_chunks::<8>().0) {
+            *a = (u64::from_le_bytes(*a) ^ u64::from_le_bytes(*b)).to_le_bytes();
+        }
         let (points, now) = match (Packed::of(&Frame { look: LOOK, bits: was }), Packed::of(&self.open)) {
             (Ok(p), Ok(n)) if self.fits(n.size()) => (p, Arc::new(n)),
             // no memory: the leaf is again what it was
@@ -288,7 +291,7 @@ impl Pad {
         have.iter().position(|&i| i == ink).or_else(|| (0..2).find(|&i| self.is_free(i)))
     }
     fn is_free(&self, plane: usize) -> bool {
-        self.open.bits[plane * PLANE..][..PLANE].iter().all(|&b| b == 0)
+        self.open.bits[plane * PLANE..][..PLANE].as_chunks::<8>().0.iter().all(|b| *b == [0; 8])
     }
     /// The plane for this ink; an unused one becomes it.
     fn take(&mut self, ink: u8) -> Option<usize> {

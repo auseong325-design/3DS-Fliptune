@@ -71,7 +71,7 @@ fn title(p: &Pen, s: &State) -> &'static str {
         },
     }
 }
-fn window(p: &mut Pen, s: &State, after_pairing: bool) {
+fn window(p: &mut Pen, s: &State, after_pairing: bool, unpaired: bool) {
     let pc = p.tr("PC에서 Fliptune 실행", "Open Fliptune on PC");
     // tr: what to choose in the program on the PC: its page Connect, there Wi-Fi link
     let tab = p.tr("연결 · Wi-Fi 연결", "Connect · Wi-Fi link");
@@ -89,6 +89,7 @@ fn window(p: &mut Pen, s: &State, after_pairing: bool) {
         Phase::Discovery if s.stop == Stop::Address || s.manual => [network, tab, addr],
         Phase::Discovery => [pc, tab, listen],
         Phase::Ended => match s.stop {
+            Stop::End(End::Unpaired) if unpaired => [p.tr("등록한 PC", "Paired PC"), p.tr("없음", "Not found"), ""],
             Stop::End(End::Unpaired) | Stop::Damaged if after_pairing => [network, tab, listen],
             Stop::End(End::Unpaired) | Stop::Damaged => [pc, tab, pair],
             Stop::End(End::Auth | End::Tls) => [p.tr("등록한 PC 확인", "Check paired PC"), &ip, listen],
@@ -190,7 +191,7 @@ fn rows(p: &mut Pen, x: f32, y: f32, w: f32, n: usize, s: &str) {
 }
 /// By `Status::model`
 #[rustfmt::skip]
-pub(super) const POCKETS: [Sprite; 6] = [
+pub(crate) const POCKETS: [Sprite; 6] = [
     art::pocket_ctr::POCKET, art::pocket_spr::POCKET, art::pocket_n3ds::POCKET,
     art::pocket_ftr::POCKET, art::pocket_red::POCKET, art::pocket_jan::POCKET,
 ];
@@ -219,13 +220,16 @@ impl Page {
         let (x, y) = place(console);
         p.l.sprite(console, x, y, W, 0.);
         let s = &self.state;
+        let unpaired = self.again && self.begun && s.stop == Stop::End(End::Unpaired);
         word(
             p,
             54.,
             29.,
             174.,
             W,
-            if self.after_pairing {
+            if unpaired {
+                p.tr("SD 카드", "SD card")
+            } else if self.after_pairing {
                 p.tr("등록 후 연결", "After pairing")
             } else if self.cancelling {
                 p.tr("취소 중", "Canceling")
@@ -306,7 +310,7 @@ impl Page {
                 )
             }
         } else {
-            window(p, s, self.after_pairing);
+            window(p, s, self.after_pairing, unpaired);
         }
     }
 

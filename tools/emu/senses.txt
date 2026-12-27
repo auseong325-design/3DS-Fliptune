@@ -6,37 +6,41 @@ wait 1s
 press A
 wait 1500ms
 press A
-wait 9s
-expect playing
+expect playing within 9s
 microphone on
 camera both
-wait 5s
+expect seen changes within 5s
 look
 photograph grey
-wait 2s
+expect shots 1 within 5s
+expect heartbeat changes within 5s
+expect seen changes within 5s
 photograph picture
-wait 3s
-expect shots 2
+expect shots 2 within 5s
 expect gaps 0
 look
 shot both
 away home
-wait 3s
+expect away 1 within 5s
+expect away 0 within 5s
+expect seen changes within 5s
 expect playing
 look
-# HOME in the middle of a photograph
+# HOME as soon as the second full exposure has begun. It may already be complete.
 photograph picture
-wait 100ms
+expect exposures 2 within 5s
 away home
-wait 1s
-wait 4s
-expect shots 3
+expect away 1 within 5s
+expect away 0 within 5s
+expect seen changes within 5s
+expect shots 3 within 5s
+expect heartbeat changes within 5s
 look
 camera inner
-wait 3s
+expect seen changes within 5s
 photograph picture
-wait 2s
-expect shots 4
+expect shots 4 within 5s
+expect heartbeat changes within 5s
 look
 lid close
 wait 2s
@@ -44,7 +48,7 @@ look
 wait 2s
 look
 lid open
-wait 4s
+expect seen changes within 5s
 look
 # HOME while the cameras open
 camera off
@@ -53,14 +57,15 @@ wait 500ms
 look
 camera both
 away home
-wait 1s
+expect away 1 within 5s
+expect away 0 within 5s
 microphone on
 wait 40ms
 camera off
 microphone off
 camera outer
 microphone on
-wait 4s
+expect seen changes within 5s
 look
 shot outer
 camera off

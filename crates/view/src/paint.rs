@@ -198,10 +198,28 @@ impl Screens {
         match self.above() {
             Above::Scene => {
                 let sung = Self::sung(m).filter(|_| self.page == Page::Lyrics);
-                self.theme.sings(sung.is_some());
+                let picture = self.page == Page::Lyrics && m.graphics().is_some();
+                self.theme.sings(picture || sung.is_some());
                 let note = if self.page == Page::Play { self.stuck.covers(m, self.theme.group()) } else { None };
-                self.theme.scene().draw_under(w, p.list, p.letters, note);
-                if let Some(i) = sung {
+                if picture {
+                    // The bare wall of the cover page keeps the edges clear of song lettering.
+                    let dress = self.theme.dress();
+                    let (width, height) = dress.room.size();
+                    p.list.blend(Blend::Solid);
+                    p.list.sprite(
+                        &dress.room,
+                        (400.0 - width) / 2.0,
+                        (240.0 - height) / 2.0,
+                        Rgba::WHITE,
+                        dress.room_z,
+                    );
+                    p.list.blend(Blend::Alpha);
+                    p.list.nine(&dress.label, Rect::new(43.0, 19.0, 314.0, 221.0), Rgba::WHITE, 0.0);
+                    crate::cdg::draw(p.list);
+                } else {
+                    self.theme.scene().draw_under(w, p.list, p.letters, note);
+                }
+                if let Some(i) = sung.filter(|_| !picture) {
                     let text = |i: Option<usize>| i.and_then(|i| m.lyrics()?.get(i)).map_or("", |l| l.text.as_str());
                     // of the neighbours one language is enough
                     let one = |i| text(i).split('\n').next().unwrap_or("");
@@ -506,7 +524,7 @@ impl Screens {
         let all = [
             (w.repeat, Some(repeat.value(w)), repeat != Repeat::Off, false),
             (w.shuffle, Some(if shuffle { w.on } else { w.off }), shuffle, false),
-            (w.lyrics, None, false, m.lyrics().is_none()),
+            (w.lyrics, None, false, m.lyrics().is_none() && m.graphics().is_none()),
             (w.menu, None, self.sheet.is_some(), false),
         ];
         let values = !p.large || crate::build::valued(p);
@@ -607,7 +625,7 @@ impl Screens {
                 let (name, note) = title(m, &rows, p.words);
                 // Preload the same lettering as the visible header, including narrow shelf names.
                 let mixes = self.plays_all(m).then(Default::default);
-                self.paint_head(&mut p, &name, &note, mixes, [None, None]);
+                self.paint_head(&mut p, &name, &note, mixes, [None; 3]);
             }
             _ => {
                 // the chosen one first, then those around it
@@ -630,18 +648,21 @@ impl Screens {
         name: &str,
         note: &str,
         mixes: Option<[Feel; 2]>,
-        buttons: [Option<(Thing, Rect, &'static str)>; 2],
+        buttons: [Option<(Thing, Rect, &'static str)>; 3],
     ) {
         let (w, m) = (p.words, p.m.model);
         p.letters.word = self.page == Page::Queue || p.words.kinds.contains(&name);
+        // three keys leave little room, and the lit tab says it too
+        p.letters.spare = buttons[2].is_some();
         let places = self.theme.places();
         p.letters.beside = match (mixes.is_some(), &buttons) {
             (true, _) => beside(&[(w.all, places.all), (w.mix, places.mix)]),
-            (_, [Some(a), Some(b)]) => beside(&[(a.2, a.1), (b.2, b.1)]),
+            (_, [Some(a), Some(b), Some(c)]) => beside(&[(a.2, a.1), (b.2, b.1), (c.2, c.1)]),
+            (_, [Some(a), Some(b), None]) => beside(&[(a.2, a.1), (b.2, b.1)]),
             _ => beside(&[]),
         };
         self.theme.head(p, name, note, mixes);
-        p.letters.word = false;
+        (p.letters.word, p.letters.spare) = (false, false);
         p.end = None;
         if self.edits(m) {
             // the name stands on a line, to be written anew
@@ -895,6 +916,27 @@ impl Screens {
     fn paint_words(&mut self, p: &mut Pen) {
         let m = p.m.model;
         let (field, high, _) = self.field(m);
+        if m.graphics().is_some() && m.lyrics().is_none() {
+            // The same paper as timed words. Keep the recording details visible
+            // when the only other lettering is part of the disc picture.
+            let now = m.now();
+            let mut y = field.y + high;
+            for (i, text) in [now.title, now.artist, now.album_name, now.format].into_iter().enumerate() {
+                if text.is_empty() || (i == 2 && (text == now.title || text == now.artist)) {
+                    continue;
+                }
+                if i == 3 && !p.large {
+                    y += high;
+                }
+                let at = Rect::new(field.x, y, field.w, high);
+                let feel = Feel { on: i == 0, ..Feel::default() };
+                p.index = 0;
+                p.turned(2.0 * field.x + field.w, |p| self.theme.line(p, at, text, feel));
+                y += high;
+            }
+            return;
+        }
+
         let roll = self.song;
         let sung = Self::sung(m);
         p.clip = (roll.top() % high != 0.0).then_some(Rect::new(0.0, field.y, 320.0, field.h));

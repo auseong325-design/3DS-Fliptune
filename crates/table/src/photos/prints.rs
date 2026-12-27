@@ -10,7 +10,7 @@ use ft_draw::{tiled, Fill, Sprite, Tex, Upload};
 use ft_image::{Fit, Picture};
 use ft_photo::{Info, Job as Decode, Layer};
 use ft_view::{
-    work::{Bench, Go, Job, Work},
+    work::{Bench, Go, Job, Watch, Work},
     Intent,
 };
 
@@ -70,7 +70,7 @@ pub struct Prints {
     tex: Tex,
     places: Vec<Place>,
     counter: Arc<Try<Counter>>,
-    work: Option<Work>,
+    work: Option<Watch>,
     /// What was asked for last
     list: Vec<u32>,
     calm: bool,
@@ -153,8 +153,8 @@ impl Prints {
                 late: Vec::new(),
                 made: None,
             });
-            out.push(Intent::Work(work.clone()));
-            self.work = Some(work);
+            let watch = work.send(out);
+            self.work = Some(watch);
         }
     }
     /// Prints that come at once are on their way.

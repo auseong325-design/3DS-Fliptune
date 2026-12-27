@@ -83,8 +83,9 @@ enum At {
     Out(f32),
 }
 /// What a sheet offers
-#[derive(Clone, Copy, Debug, PartialEq)]
+#[derive(Clone, Debug, PartialEq)]
 enum Act {
+    Other(String),
     First,
     Rewind,
     Force,
@@ -411,15 +412,49 @@ impl Films {
             (Act::Out, Choice::new(tr("꺼내기", "Eject"))),
         ]
     }
+    /// Compare the complete path before its last dot. Shelf titles lose punctuation and directories.
+    fn other<'a>(&self, m: &Moment<'a>, chosen: Option<&str>) -> Option<(usize, &'a str)> {
+        let (path, size) = m.model.film_file(self.shelf.chosen?)?;
+        if self.shelf.mark() != Some(memo::mark(path, size)) {
+            return None;
+        }
+        let (stem, ending) = path.rsplit_once('.')?;
+        if ft_base::files::name(stem).is_empty() || ending.contains('/') {
+            return None;
+        }
+        (0..m.model.films())
+            .filter_map(|i| {
+                let (p, bytes) = m.model.film_file(i)?;
+                if chosen.is_some_and(|wanted| wanted != p) {
+                    return None;
+                }
+                let ext = p.strip_prefix(stem)?.strip_prefix('.')?;
+                if ext.is_empty() || ext.contains(['/', '.']) || ext.eq_ignore_ascii_case(ending) {
+                    return None;
+                }
+                let unknown = match self.shelf.facts(memo::mark(p, bytes)) {
+                    Some(Ok(f)) if f.best.is_none() && !f.vain => false,
+                    None => true,
+                    _ => return None,
+                };
+                Some(((unknown, !ext.eq_ignore_ascii_case("dpg"), bytes), (i, p)))
+            })
+            .min_by_key(|x| x.0)
+            .map(|x| x.1)
+    }
     fn choices(&mut self, m: &Moment, i: &Input, out: &mut Vec<Intent>) {
+        self.menu(m, i, out, false);
+    }
+    /// On failure only open the menu if there is another version to offer.
+    fn menu(&mut self, m: &Moment, i: &Input, out: &mut Vec<Intent>, only_other: bool) -> bool {
         let words = m.model.words();
         let tr = |a, b| words.tr(a, b);
         if self.at == At::Film {
-            let (Some(w), Some(s)) = (&self.show, m.model.film()) else { return };
+            let (Some(w), Some(s)) = (&self.show, m.model.film()) else { return false };
             let all = Films::settings(w, s, words);
             self.ask(Rect::new(210.0, 150.0, 80.0, 28.0), all);
         } else {
-            let Some(key) = self.shelf.mark() else { return };
+            let Some(key) = self.shelf.mark() else { return false };
             let facts = self.shelf.facts(key).and_then(|f| f.as_ref().ok());
             let heavy = facts.is_some_and(|f| f.best.is_some());
             let vain = facts.is_some_and(|f| f.vain);
@@ -433,14 +468,23 @@ impl Films {
             // A second press must not erase a saved place when the film cannot be played.
             let rewind = (Act::Rewind, Choice::new(tr("되감기", "Rewind")).off(!seen));
             let close = || (Act::Close, Choice::new(tr("닫기", "Close")));
-            let choices = match (vain, seen) {
+            let mut choices = match (vain, seen) {
                 (true, true) => vec![first, close(), rewind],
                 (true, false) => vec![first, close()],
                 _ => vec![first, rewind],
             };
+            let failed = heavy || matches!(self.shelf.facts(key), Some(Err(e)) if shelf::broken(e));
+            if let Some((_, p)) = failed.then(|| self.other(m, None)).flatten() {
+                let name = ft_base::files::ext(p).to_ascii_uppercase();
+                // tr: key: runs the film, the tape
+                choices.insert(0, (Act::Other(p.into()), Choice::new(tr("틀기", "Play")).value(&name)));
+            } else if only_other {
+                return false;
+            }
             self.ask(self.shelf.place(), choices);
         }
         self.clack(m, i, out);
+        true
     }
     /// One step further with something on the sheet that stays
     fn next(&mut self, k: Key, m: &Moment, i: &Input, out: &mut Vec<Intent>) {
@@ -471,6 +515,13 @@ impl Films {
                 out.push(Intent::Film(Film::Run(true)));
             }
             Act::First => self.start(m, i, out, true, false),
+            Act::Other(path) => {
+                // The index can change while the sheet is open. Never play the new occupant of a row.
+                if let Some((n, _)) = self.other(m, Some(&path)) {
+                    self.shelf.choose(m.model, n);
+                    self.start(m, i, out, false, false);
+                }
+            }
             Act::Force => self.start(m, i, out, false, true),
             Act::Close => {}
             Act::Out => self.stop(m, i, out),
@@ -535,6 +586,11 @@ impl Films {
         if takes {
             let facts = self.shelf.mark().and_then(|k| self.shelf.facts(k));
             match facts {
+                Some(Err(e)) if shelf::broken(e) => {
+                    if !self.menu(m, i, out, true) {
+                        self.start(m, i, out, false, false);
+                    }
+                }
                 Some(Ok(f)) if f.best.is_some() => self.choices(m, i, out),
                 _ => self.start(m, i, out, false, false),
             }
@@ -714,6 +770,8 @@ impl Films {
         match s.state {
             Reeling::Heavy | Reeling::Failed(_) if !matches!(self.at, At::Out(_)) => {
                 let key = w.place.mark;
+                let offer = self.shelf.chosen.and_then(|n| m.model.film_file(n)).is_some_and(|(p, _)| p == w.path)
+                    && !matches!(s.state, Reeling::Failed(e) if !shelf::broken(&e));
                 self.note(out);
                 match s.state {
                     Reeling::Failed(e) => self.shelf.fails(key, e),
@@ -724,6 +782,9 @@ impl Films {
                     }
                 }
                 self.stop(m, i, out);
+                if offer {
+                    self.menu(m, i, out, true);
+                }
             }
             Reeling::Still
                 if (self.at, s.seen, w.line.is_none(), w.wind.is_none()) == (At::Film, true, true, true)
@@ -783,7 +844,7 @@ impl Toy for Films {
             match did {
                 Picked::Gone => (self.sheet, draw) = (None, true),
                 Picked::One(n) => {
-                    let act = acts.get(n).copied();
+                    let act = acts.get(n).cloned();
                     match act {
                         Some(Act::Step(_)) => s.stay(),
                         _ => s.close(),

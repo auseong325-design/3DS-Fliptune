@@ -315,6 +315,7 @@ impl Ui {
         ui.shown.clocks.read(&ui.state.clocks);
         (ui.shown.status.new, ui.shown.status.language) = (console.new, console.language);
         ui.shown.status.model = console.model();
+        ui.shown.status.wide = matches!(console.model, 0..=2 | 4 | 5);
         ui.apply(Setting::Eq);
         ui.apply(Setting::Guise);
         ui.apply(Setting::LidKeys);
@@ -1299,6 +1300,7 @@ impl Ui {
         let words = self.words.as_ref().map(|w| w.key);
         if self.words_key.is_some() && self.words_key != words {
             (self.words_key, self.shown.words) = (None, None);
+            self.shown.graphics = None;
         }
         self.large_cover();
     }
@@ -1340,7 +1342,16 @@ impl Ui {
         };
         // somebody may have written new ones since
         let words = (address ^ (ft_text::lyrics::changes() as u64) << 40, words);
-        let words = Piece { key: words.0, path: path.clone(), place: words.1, part, album, drawn: None };
+        let source = if files::ext(&path) == "zip" {
+            if id == LAST {
+                self.shown.last.path.as_str().into()
+            } else {
+                self.shown.lib.song(id).source().into()
+            }
+        } else {
+            path.clone()
+        };
+        let words = Piece { key: words.0, path: source, place: words.1, part, album, drawn: None };
         (Piece { key, path, place: cover, part, album, drawn: own.map(|o| o.0) }, words)
     }
     /// A song in the words of the drawer
@@ -1498,9 +1509,13 @@ impl Ui {
                 self.packs = packs;
             }
             News::Pic(key, tiles) => self.large.push((key, tiles)),
-            News::Words(key, lines) => {
+            News::Words(key, lines, graphics) => {
                 if self.words.as_ref().is_some_and(|w| w.key == key) {
-                    let news = lines.is_some() || self.shown.words.is_some();
+                    let news = lines.is_some()
+                        || self.shown.words.is_some()
+                        || graphics.is_some()
+                        || self.shown.graphics.is_some();
+                    self.shown.graphics = graphics;
                     (self.words_key, self.shown.words) = (Some(key), lines);
                     if news {
                         self.shown.repaint();

@@ -165,7 +165,8 @@ pub struct Drawer {
 
 /// The drawer with everything in it that is finished: for `View::furnish`
 pub fn new() -> Box<dyn Chest> {
-    Box::new(Drawer::new(|n| crate::MADE.contains(&n) || !crate::GROWING.contains(&n) && toy::toy(n).is_some()))
+    // Merely checking the inventory must not construct sixteen toys (including their LCDs).
+    Box::new(Drawer::new(|n| crate::MADE.contains(&n) || !crate::GROWING.contains(&n) && toy::groups(n).is_some()))
 }
 impl Drawer {
     /// `is_there`: which of the things lie in it

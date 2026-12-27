@@ -17,7 +17,7 @@ use ft_books::{Book, Format, Kind, Piece, Place, Style};
 use ft_image::Fit;
 use ft_text::Charset;
 use ft_view::{
-    work::{Bench, Go, Job, Work},
+    work::{Bench, Go, Job, Watch, Work},
     Intent,
 };
 
@@ -183,6 +183,7 @@ pub enum News {
 }
 pub struct Info {
     pub format: Format,
+    pub pdf: bool,
     pub title: String,
     pub author: String,
     pub cover: Option<u32>,
@@ -200,6 +201,7 @@ pub struct Entry {
 struct Desk {
     asks: VecDeque<Ask>,
     news: Vec<News>,
+    ended: bool,
     /// Another number: what was asked before does not matter any more.
     round: u32,
 }
@@ -216,10 +218,18 @@ pub(super) fn with<T, R>(t: &Try<T>, f: impl FnOnce(&mut T) -> R) -> R {
 
 /// The side of the page
 pub struct Reading {
-    work: Work,
+    work: Watch,
     desk: Arc<Try<Desk>>,
     /// The worker was at the desk when this was to be put there: whether everything before it is to be forgotten, and what comes then
     late: RefCell<(bool, Vec<Ask>)>,
+}
+#[test]
+fn a_lost_reader_reports_the_interruption_once() {
+    let mut out = Vec::new();
+    let r = Reading::new("/a.txt", "a.txt", None, &mut out);
+    out.clear();
+    assert!(matches!(r.news().as_slice(), [News::Failed(Error::Stopped)]));
+    assert!(r.news().is_empty());
 }
 impl Reading {
     /// `name`: whose ending says what is in it; `charset`: when the listener knows better
@@ -245,8 +255,8 @@ impl Reading {
             anew: false,
         };
         let work = Work::new(job);
-        out.push(Intent::Work(work.clone()));
-        Reading { work, desk, late: RefCell::default() }
+        let watch = work.send(out);
+        Reading { work: watch, desk, late: RefCell::default() }
     }
     fn at_desk(&self) -> Option<Held<'_, Desk>> {
         let mut d = self.desk.get()?;
@@ -272,7 +282,12 @@ impl Reading {
         self.at_desk();
     }
     pub fn news(&self) -> Vec<News> {
-        self.at_desk().map(|mut d| core::mem::take(&mut d.news)).unwrap_or_default()
+        let Some(mut d) = self.at_desk() else { return Vec::new() };
+        if !d.ended && self.work.is_over() {
+            d.ended = true;
+            d.news.push(News::Failed(Error::Stopped));
+        }
+        core::mem::take(&mut d.news)
     }
     /// Somebody else has the desk meanwhile.
     #[cfg(test)]
@@ -370,7 +385,10 @@ struct Reader {
 impl Reader {
     fn tell(&mut self, n: News) {
         self.told = true;
-        with(&self.desk, |d| d.news.push(n));
+        with(&self.desk, |d| {
+            d.ended = matches!(n, News::Failed(_));
+            d.news.push(n);
+        });
     }
     fn open(&mut self, b: &Bench) -> Res<Go> {
         let Some(card) = b.reading() else { return Ok(Go::Wait(BUSY)) };
@@ -396,6 +414,7 @@ impl Reader {
         lengths.extend((0..book.chapters()).map(|i| book.length(i)));
         let info = Info {
             format: book.format,
+            pdf: book.is_pdf(),
             title: core::mem::take(&mut book.title),
             author: core::mem::take(&mut book.author),
             cover: book.cover,
@@ -591,6 +610,13 @@ async fn measured(book: &Book, src: Same, mut leaf: Leaf) -> Res<Leaf> {
             continue;
         }
         pause().await;
+        if book.is_scan(id) {
+            match sound(book.scan_size(&mut src.clone(), id).await)? {
+                Ok(size) => leaf.sizes.push((id, size)),
+                Err(_) => leaf.sizes.push((id, (160, 120))),
+            }
+            continue;
+        }
         let look = |mut m| ft_photo::inspect(&mut m, false);
         if let Ok(info) = sound(book.picture(src.clone(), id).and_then(look))? {
             leaf.sizes.push((id, info.size().into()));
@@ -602,18 +628,22 @@ async fn measured(book: &Book, src: Same, mut leaf: Leaf) -> Res<Leaf> {
     Ok(leaf)
 }
 async fn picture(book: &Book, src: Same, w: Wanted) -> Res<Laid> {
-    let from = book.picture(src, w.id)?;
     let fit = Fit { w: w.within.0, h: w.within.1, fill: false };
-    let (turn, mut l) = ft_photo::still(Box::new(from), fit, ROOM)?;
-    let mut n = 0;
-    while !l.step()? {
-        n += 1;
-        if n % 8 == 0 {
-            pause().await;
+    let p = if book.is_scan(w.id) {
+        book.scan(src, w.id, fit).await?
+    } else {
+        let from = book.picture(src, w.id)?;
+        let (turn, mut l) = ft_photo::still(Box::new(from), fit, ROOM)?;
+        let mut n = 0;
+        while !l.step()? {
+            n += 1;
+            if n % 8 == 0 {
+                pause().await;
+            }
         }
-    }
-    let ft_photo::Answer::Pixels(p) = l.finish()? else { return Err(Error::Short) };
-    let p = p.turned(turn)?;
+        let ft_photo::Answer::Pixels(p) = l.finish()? else { return Err(Error::Short) };
+        p.turned(turn)?
+    };
     let (w, h) = (p.w as usize, p.h as usize);
     let (wide, high) = (w.next_multiple_of(8), h.next_multiple_of(8));
     let mut tiles = Vec::new();

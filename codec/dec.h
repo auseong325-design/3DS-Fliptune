@@ -18,7 +18,7 @@ enum {
     DEC_TWINVQ, DEC_GSM, DEC_GSM_MS, DEC_G722, DEC_G723, DEC_G726, DEC_G726LE, DEC_G728, DEC_G729, DEC_ILBC, DEC_EVRC,
     DEC_TRUESPEECH, DEC_DSS, /* 63 is DST, 64 computed music */
     DEC_NELLYMOSER = 65, DEC_SBC, DEC_APTX, DEC_APTXHD, DEC_QOA, DEC_OSQ, DEC_RKA, DEC_WAVARC, DEC_BONK, DEC_DFPWM,
-    DEC_SIREN, DEC_MSNSIREN, DEC_ACM, DEC_ADPCM, DEC_MOST = DEC_ADPCM
+    DEC_SIREN, DEC_MSNSIREN, DEC_ACM, DEC_ADPCM, /* 79..81 decoded in Rust */ DEC_IMC = 82, DEC_IAC, DEC_MOST = DEC_IAC
 };
 /* One complete access unit per call. max_frames counts stereo pairs.
  * On failure the output is untouched, but the packet may have been consumed.

@@ -794,7 +794,9 @@ impl Theme for Book {
         }
         let left = room(note);
         let w = whole.min(left);
-        p.text(Font::Bold, Rect::new(18.0, 36.0, left, 16.0), Align::Left, INK, name);
+        if !(p.letters.word && p.letters.spare && whole > left) {
+            p.text(Font::Bold, Rect::new(18.0, 36.0, left, 16.0), Align::Left, INK, name);
+        }
         p.letters.draw(p.list, Font::Body, 18.0 + w + 9.0, 36.0, NOTE, note);
         if let Some(feel) = buttons {
             for (r, name, f) in [(PLACES.all, p.words.all, feel[0]), (PLACES.mix, p.words.mix, feel[1])] {

@@ -25,12 +25,14 @@ static uint8_t near(int c) { return c < 0 ? 0 : c > 255 ? 255 : c; }
     }
 #define FIVE(x) ((x) << 3 | (x) >> 2)
 #define GET555(p) { int n = (p)[0]|(p)[1]<<8; r = FIVE(n>>10&31), g = FIVE(n>>5&31), c = FIVE(n&31); }
+#define GETB555(p) { int n = (p)[0]|(p)[1]<<8; c = FIVE(n>>10&31), g = FIVE(n>>5&31), r = FIVE(n&31); }
 #define GET565(p) { int n = (p)[0]|(p)[1]<<8; r = FIVE(n>>11), g = (n>>5&63)<<2|(n>>9&3), c = FIVE(n&31); }
 #define GETRGB(p) r = (p)[0], g = (p)[1], c = (p)[2];
 #define GETBGR(p) c = (p)[0], g = (p)[1], r = (p)[2];
 
 static void rgb(uint8_t *l, uint8_t *u, uint8_t *v, const uint8_t *from, int pitch, int w, int h, int format) {
     switch (format) {
+    case AV_PIX_FMT_BGR555LE: ROWS(2,GETB555) break;
     case AV_PIX_FMT_RGB555LE: ROWS(2,GET555) break;
     case AV_PIX_FMT_RGB565LE: ROWS(2,GET565) break;
     case AV_PIX_FMT_RGB24: ROWS(3,GETRGB) break;
@@ -74,7 +76,7 @@ int ftv_plain(FTPlain *s, AVFrame *f, FTPicture *p) {
     case AV_PIX_FMT_YUV411P: high = 1; /* fall through */
     case AV_PIX_FMT_YUV410P: wide = -1; apart = 1; break;
     case AV_PIX_FMT_GRAY8: apart = 1; break;
-    case AV_PIX_FMT_PAL8: case AV_PIX_FMT_RGB555LE: case AV_PIX_FMT_RGB565LE: case AV_PIX_FMT_RGB24: case AV_PIX_FMT_BGR24:
+    case AV_PIX_FMT_PAL8: case AV_PIX_FMT_BGR555LE: case AV_PIX_FMT_RGB555LE: case AV_PIX_FMT_RGB565LE: case AV_PIX_FMT_RGB24: case AV_PIX_FMT_BGR24:
     case AV_PIX_FMT_ARGB: case AV_PIX_FMT_BGRA: case AV_PIX_FMT_0RGB: case AV_PIX_FMT_BGR0: case AV_PIX_FMT_GBRP: case AV_PIX_FMT_GBRAP:
         apart = -1; break;
     default: return -1;

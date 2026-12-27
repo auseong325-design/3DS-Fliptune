@@ -425,6 +425,7 @@ fn playing(h: &mut Hand) {
     h.times(Keys::DOWN, 1);
     h.press(Keys::A);
     h.wait(600);
+    h.shot("hands-upper");
     h.shot("above-cover");
     h.demo.cover = false;
     h.demo.late = vec![h.demo.now().album.unwrap()];
@@ -568,6 +569,9 @@ fn shelves(h: &mut Hand) {
     h.tab(2);
     h.wait(500);
     h.shot("queue");
+    h.press(Keys::DOWN);
+    h.shot("hands-row");
+    h.press(Keys::UP);
     let rows = skin::theme(h.look.theme).places().rows[h.look.large as usize];
     let row = skin::theme(h.look.theme).places().row[h.look.large as usize];
     let handle = (rows.x + rows.w - 14.0, rows.y + row * 2.5);

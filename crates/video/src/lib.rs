@@ -85,6 +85,32 @@ pub enum Video {
     IdCin,
     Cdxl,
     Flic,
+    Vp4,
+    Vp7,
+    Mdec,
+    Zmbv,
+    Tscc,
+    Cscd,
+    FlashSv,
+    FlashSv2,
+    Mszh,
+    Zlib,
+    Vqa,
+    Interplay,
+    TrueMotion1,
+    TrueMotion2,
+    Xan,
+    FourXm,
+    Vmd,
+    Cmv,
+    Mad,
+    Tgq,
+    Tgv,
+    Tqi,
+    Escape124,
+    Escape130,
+    Delphine,
+    Anm,
 }
 impl Video {
     pub fn software(self) -> bool {
@@ -94,7 +120,7 @@ impl Video {
     /// Every picture is one for itself, so that any of them can be left out.
     pub fn alone(self) -> bool {
         use Video::*;
-        matches!(self, Mjpeg | MjpegB | Amv | Thp | Dv | Huffyuv | Ffvhuff | Cdxl | Indeo2)
+        matches!(self, Mjpeg | MjpegB | Amv | Thp | Dv | Huffyuv | Ffvhuff | Cdxl | Indeo2 | Mdec | Mszh | Zlib)
     }
     /// The decoder can leave out every second point and every second line from the start: a larger film for less work.
     pub fn halves(self) -> bool {
@@ -126,6 +152,16 @@ impl Video {
             b"RV30" => Self::Rv30,
             b"RV40" => Self::Rv40,
             b"THEO" | b"THRA" => Self::Theora,
+            b"DUCK" => Self::TrueMotion1,
+            b"TM20" => Self::TrueMotion2,
+            b"XXAN" => Self::Xan,
+            b"VP40" => Self::Vp4,
+            b"VP70" | b"VP71" => Self::Vp7,
+            b"ZMBV" => Self::Zmbv,
+            b"TSCC" => Self::Tscc,
+            b"CSCD" => Self::Cscd,
+            b"MSZH" => Self::Mszh,
+            b"ZLIB" => Self::Zlib,
             b"VP30" | b"VP31" => Self::Vp3,
             b"VP50" => Self::Vp5,
             b"VP60" | b"VP61" | b"VP62" => Self::Vp6,
@@ -455,7 +491,9 @@ impl<S: Source> Film<S> {
             [0x30, 0x26, 0xb2, 0x75] => Reader::Asf(asf::open(&mut input, &mut info)?),
             [b'.', b'R', b'M', b'F'] => Reader::Real(rm::open(&mut input, &mut info)?),
             [b'O', b'g', b'g', b'S'] => Reader::Ogg(ogg::open(&mut input, &mut info)?),
-            [b'R', b'I', b'F', b'F'] if input.get(8, 4)? != b"AMV " => Reader::Avi(avi::open(&mut input, &mut info)?),
+            [b'R', b'I', b'F', b'F'] if !matches!(input.get(8, 4)?, b"AMV " | b"CDXA" | b"4XMV") => {
+                Reader::Avi(avi::open(&mut input, &mut info)?)
+            }
             [b'D', b'K', b'I', b'F'] | [b'F', b'L', b'V', 1] => Reader::Tags(tags::open(&mut input, &mut info)?),
             _ => match game::open(&mut input, &mut info, name, sign)? {
                 Some(game) => Reader::Game(game),

@@ -420,6 +420,12 @@ impl Loader {
         #[cfg(not(any(feature = "avif", feature = "jxl")))]
         drop(flag);
     }
+    /// CMYK JPEG in PDF normally stores ink amounts. Adobe APP14 and inverted Decode arrays store complements.
+    pub fn pdf_inks(&mut self, inverted: bool) {
+        if let Some(Decoder::Jpeg(j)) = self.dec.first_mut() {
+            j.direct_inks = !inverted;
+        }
+    }
     pub fn ground(&mut self, rgb: Rgb) {
         self.scale.ground = rgb
     }

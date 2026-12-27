@@ -235,7 +235,7 @@ impl Shelf {
             self.reads = None;
             match (self.backs.get_mut(i), answer) {
                 // the card has stumbled, or it is out: that says nothing about the tape
-                (_, Err(Error::Io(_) | Error::NoMemory)) => self.rest = RETRY,
+                (_, Err(Error::Io(_) | Error::NoMemory | Error::Stopped)) => self.rest = RETRY,
                 (Some(b), answer) => b.tape = Some(answer),
                 _ => {}
             }

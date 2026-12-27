@@ -21,5 +21,8 @@ ft-video = { path = "../crates/video" }
 ft-view.workspace = true
 libm.workspace = true
 
+[features]
+wireless = ["ft-table/wireless"]
+
 [dev-dependencies]
 ft-media.workspace = true

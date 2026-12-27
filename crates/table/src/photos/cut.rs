@@ -114,14 +114,6 @@ impl Cut {
         out: &mut Vec<Intent>,
     ) -> (bool, bool) {
         let mut draw = self.answers();
-        // the console was closed meanwhile: what was asked is not coming any more
-        for lost in [self.asked.as_ref().is_some_and(|a| a.is_over()), self.work.as_ref().is_some_and(|a| a.is_over())]
-        {
-            if lost && !self.answers() {
-                (self.asked, self.work, self.rest) = (None, None, 0.1);
-                self.due = self.closed;
-            }
-        }
         if self.rest > 0.0 {
             self.rest -= m.dt;
             if self.rest <= 0.0 {
@@ -208,7 +200,7 @@ impl Cut {
                 Ok(p) => (self.picture, self.failed) = (Some(Box::new(p)), None),
                 Err(e) => {
                     self.failed = Some(e);
-                    if matches!(e, Error::Io(_) | Error::NoMemory) {
+                    if matches!(e, Error::Io(_) | Error::NoMemory | Error::Stopped) {
                         self.rest = 1.5;
                     }
                 }
@@ -225,7 +217,10 @@ impl Cut {
                     (self.page, self.held, self.up) = (Some(page), Some(held), 0.0);
                 }
                 Ok(Err(_)) => self.begin(),
-                // the picture has gone with it, which does not happen as long as the app runs
+                Err(Error::Stopped) => {
+                    self.rest = 0.1;
+                    self.due = self.closed;
+                }
                 Err(_) => {
                     self.begin();
                     self.rest = 0.1;
