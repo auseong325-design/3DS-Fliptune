@@ -1,0 +1,9 @@
+[package]
+name = "fliptune-core"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Parts of 3DS Fliptune that need no console: sound analysis, rate conversion, verdicts, reports"
+
+[dependencies]
+libm = "0.2"

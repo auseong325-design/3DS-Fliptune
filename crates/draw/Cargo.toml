@@ -1,0 +1,15 @@
+[package]
+name = "ft-draw"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "What a picture consists of: quads, meshes, letters"
+
+[dependencies]
+ft-base.workspace = true
+ft-text.workspace = true
+libm.workspace = true
+
+[features]
+# See crates/text/src/marks.rs
+marks = ["ft-text/marks"]

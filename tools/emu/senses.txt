@@ -1,0 +1,71 @@
+# Cameras and microphone beside a song: photographs, HOME, lid, and on and off again quickly. For an app built with checks,
+# with --sees picture.png and a card that has songs.
+wait 9s
+touch 96 14
+wait 1s
+press A
+wait 1500ms
+press A
+wait 9s
+expect playing
+microphone on
+camera both
+wait 5s
+look
+photograph grey
+wait 2s
+photograph picture
+wait 3s
+expect shots 2
+expect gaps 0
+look
+shot both
+away home
+wait 3s
+expect playing
+look
+# HOME in the middle of a photograph
+photograph picture
+wait 100ms
+away home
+wait 1s
+wait 4s
+expect shots 3
+look
+camera inner
+wait 3s
+photograph picture
+wait 2s
+expect shots 4
+look
+lid close
+wait 2s
+look
+wait 2s
+look
+lid open
+wait 4s
+look
+# HOME while the cameras open
+camera off
+microphone off
+wait 500ms
+look
+camera both
+away home
+wait 1s
+microphone on
+wait 40ms
+camera off
+microphone off
+camera outer
+microphone on
+wait 4s
+look
+shot outer
+camera off
+microphone off
+wait 1s
+look
+wait 1s
+look

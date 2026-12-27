@@ -1,0 +1,849 @@
+key	English	Portuguese (Portugal)
+# term: song = música (f)
+# term: library, tab (all music) = Biblioteca, because músicas are the songs
+# term: queue = fila
+# term: playlist = lista
+# term: artist, album, genre, folder = artista, álbum, género, pasta
+# term: file = ficheiro
+# term: favorite = favorito
+# term: shuffle, mix = aleatório, mix
+# term: play = reproduzir, iniciar on narrow keys
+# term: now playing = a reproduzir
+# term: save = guardar
+# term: add, remove = juntar, remover
+# term: throw away (can come back) = lixo, deitar fora
+# term: delete (for good) = eliminar
+# term: undo, cancel = anular, cancelar
+# term: memory card = cartão, cartão SD (m)
+# term: console = a consola, a 3DS
+# term: screen, upper screen = ecrã, ecrã superior
+# term: settings = Definições
+# term: drawer = Gaveta
+# term: cover = capa
+# term: lyrics = letra
+# term: size of letters = Tamanho do texto, Texto
+# term: earphones = auriculares
+# term: cassette, mixtape = cassete (f)
+# term: link with the PC = ligação
+# term: pairing, paired PC = registo, PC registado
+# term: timer, alarm = temporizador, alarme
+# term: notepad, note, sticky note = bloco de notas, nota, nota autocolante
+# term: to do = Tarefas
+# term: recording = gravação
+# term: cannot be read; damaged = ilegível; danificado
+# term: labels of the program on the PC = stay English: it speaks only Korean and English
+# term: buttons, instructions = infinitive; você, unspoken
+b0ac4196	Play	Tocar
+dca0f492	Library	Biblioteca
+4a7df85b	Queue	Fila
+d93fcbe7	Drawer	Gaveta
+5762abce	Settings	Definições
+09a505fe	Albums	Álbuns
+40f520f0	Songs	Músicas
+acf5733c	Artists	Artistas
+4e62646f	Genres	Géneros
+c89b7ad3	Folders	Pastas
+6e593284	Playlists	Listas
+9c925cbd	Favorites	Favoritos
+dd21a09f	Recent	Recentes
+f5c00cc1	No genre	Sem género
+0aa5c914	All	Tudo
+e9fe8722	Shuffle	Mix
+d4cf0761	Clear	Limpar
+7d4b1c10	Clear?	Limpar?
+4d54bf84	Save	Guardar
+5f4c0b45	Saved	Feito
+45121a44	Edit	Editar
+0545aeff	Add	Juntar
+0649fc0e	Done	Feito
+aa54a45c	New playlist	Nova lista
+fc58196b	Next	Depois
+f851b767	Added	Na fila
+bff2131e	Next	Seguinte
+78832f38	Remove	Remover
+90d8f41a	Throw away	Lixo
+936b8a09	Throw away?	Para o lixo?
+bd2457bd	↑ Up	↑ Subir
+95acfad7	Repeat	Repetir
+8b0eef2f	Shuffle	Aleatório
+61850eba	Lyrics	Letra
+16a632e5	Menu	Menu
+f9c73a65	Off	Não
+1e183115	On	Sim
+d268f633	All	Tudo
+4462ef40	One	Uma
+44462428	Go to album	Ir para o álbum
+8ccb4efc	Lyrics timing	Sincronizar letra
+16c64ac2	A-B repeat	Repetir A-B
+4da8fe75	Sleep timer	Temporizador
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Fim da música
+e94d12a0	Song info	Dados da música
+9103b524	Title	Título
+8fc8b527	Artist	Artista
+e94a18b9	Album	Álbum
+19a2aac6	Year	Ano
+37e51c67	Track	Faixa
+414ecb27	Length	Duração
+20a96629	Format	Formato
+4a5769b2	Folder	Pasta
+443cdaf8	File	Ficheiro
+eb81196c	No music on the card	Sem música no cartão
+a6d6f1ea	No favorites	Sem favoritos
+df4e6401	Nothing played yet	Ainda sem reproduções
+1d22518f	No playlists	Sem listas
+45477f02	Empty queue	Fila vazia
+ce5ef316	Empty playlist	Lista vazia
+58fa0411	Empty folder	Pasta vazia
+0b7aa466	No matches	Sem resultado
+5f44dbeb	Not playing	Reprodução parada
+7e19ca2b	Can't play this file	Impossível reproduzir
+f8b23184	Loading	A ler
+3a3f5905	Space	Espaço
+125792f3	Show	Ver
+ea67eccc	Screen	Ecrã
+16ba6df0	Sound	Som
+6b12c152	Controls	Controlos
+93d78b97	Card	Cartão
+fb1e7d43	Theme	Tema
+681bb438	Language	Idioma
+8e70aaed	Console language	Idioma da consola
+9ca447ae	Text size	Tamanho do texto
+16cde6ad	Normal	Normal
+8a398253	Large	Grande
+0b2197ad	3D depth	Efeito 3D
+c5bd0f9c	Tilt to shine	Brilho ao inclinar
+af1f5132	Movement	Animações
+e2adfef1	Screen off	Desligar
+209990ca	Never	Nunca
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Proteção de ecrã
+7271bc38	Clock	Relógio
+f6b3cdf4	Song	Música
+789e4c45	Analog	Analógico
+75c1529d	Record	Vinil
+6138ac02	Night sky	Céu estrelado
+3762f45c	Cassette	Cassete
+b482ae2c	Water clock	Gotas
+0b1d47ea	X  Turn off saver	X  Desativar proteção de ecrã
+c22d431f	Screen saver off	Proteção desativada
+497cbe71	Startup	Arranque
+8c339a12	Sticky notes	Notas autocolantes
+a32d955c	Open	Aberta
+3db43b04	Folded	Dobrada
+ad8e9c6d	Add a note	Adicionar uma nota
+56bd87e0	Picture	Imagem
+6c74bf83	With sound	Com som
+8c29ad46	Clicks	Clique
+8ea54697	Paused	Pausa
+dbbfd32c	Soft	Suave
+4bf7bdd3	Equalizer	Equalizador
+5f8118ac	Upper screen	Ecrã superior
+ce27a3e0	Wheel	Roda
+96764664	List view	Ver lista
+98188795	Scene	Cenário
+2d744d74	Cover	Capa
+340bd0fa	Spectrum	Espectro
+cf44c376	Bass	Graves
+11a8c3ba	Treble	Agudos
+295ca464	Vocal	Voz
+f2de9e5b	Late night	Noite
+4ef7dcf6	Headphones	Auriculares
+bdc12df2	Speakers	Altifalantes
+bd129cdf	Custom	Manual
+13107d1c	Volume leveling	Volume igual
+336ab123	Song	Música
+136293be	Sound mode	Efeito
+ef886534	Radio	Rádio
+c14394c8	Tape	Cassete
+ec06de2f	8-bit	8 bits
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Saída
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Mão dominante
+f2cd84e0	Right	Direita
+3c714f08	Left	Esquerda
+bc7c68c7	L/R when closed	L/R consola fechada
+79225879	Hold L	Manter L
+ff3d72a9	Hold R	Manter R
+cf5af281	Hold ZL	Manter ZL
+5d5677b1	Hold ZR	Manter ZR
+cec9b587	Default	Predefinido
+d87eda32	None	Nenhum
+8be861c8	Play/pause	Tocar/pausar
+265341c8	Previous	Anterior
+b0bea80c	Next	Seguinte
+4071e277	Back 5 s	Recuar 5 s
+feb2028f	Forward 5 s	Avançar 5 s
+516c5a1c	Favorite	Favorito
+8075716e	Search	Procurar
+3afc8b1c	Screens off	Apagar ecrãs
+ea86cb6b	Play on startup	Reproduzir ao iniciar
+ce22a94c	Music	Música
+dbdf6da9	Rescan card	Reler cartão
+71d9be88	Toy leaflets	Folhetos
+d3295240	Show again	Mostrar de novo
+523b497d	Songs	Músicas
+5a674186	Skipped files	Ficheiros ignorados
+e6d540cb	Version	Versão
+e5cc1e81	Credits	Créditos
+f4946cf7	Sun	Dom
+ad469255	Mon	Seg
+852db12c	Tue	Ter
+e779fe40	Wed	Qua
+97902b5f	Thu	Qui
+c9f69ea5	Fri	Sex
+d846a6d5	Sat	Sáb
+ffc00c04	S	D
+c478f24c	M	S
+776b0fae	T	T
+58944329	W	Q
+5ca59b38	T	Q
+39954888	F	S
+179aed30	S	S
+5f504f7e	Sunday	Domingo
+2f4b3608	Monday	Segunda-feira
+d4baf722	Tuesday	Terça-feira
+c169060b	Wednesday	Quarta-feira
+bda06ed3	Thursday	Quinta-feira
+2723f534	Friday	Sexta-feira
+056509cd	Saturday	Sábado
+39e588ca	January	Janeiro
+3f20382f	February	Fevereiro
+60b2c19d	March	Março
+5a7ae229	April	Abril
+cd07294d	May	Maio
+9c70e175	June	Junho
+8292bdd0	July	Julho
+68a3d5ba	August	Agosto
+54f5854b	September	Setembro
+18428864	October	Outubro
+71ac0e51	November	Novembro
+5eab6985	December	Dezembro
+44e27259	Jan	Jan
+c752e28e	Feb	Fev
+4883b43e	Mar	Mar
+28b555cc	Apr	Abr
+b87e6be0	May	Mai
+508795b2	Jun	Jun
+c4042c89	Jul	Jul
+6bfc47ba	Aug	Ago
+54b79b54	Sep	Set
+582f7302	Oct	Out
+99267dfa	Nov	Nov
+8862411e	Dec	Dez
+2ebf0162	Jan {0}	{0} jan
+77174ca3	Feb {0}	{0} fev
+7bd50f11	Mar {0}	{0} mar
+afb03789	Apr {0}	{0} abr
+5f5bf736	May {0}	{0} mai
+95beb07f	Jun {0}	{0} jun
+342ec836	Jul {0}	{0} jul
+ab78615f	Aug {0}	{0} ago
+ccf37ce3	Sep {0}	{0} set
+50aeed8d	Oct {0}	{0} out
+e5dc20e3	Nov {0}	{0} nov
+47fa3649	Dec {0}	{0} dez
+3357807d	The graphics chip has stopped	O processador gráfico não responde
+4e609a2b	Turn the console off and on again	Desligue e volte a ligar a consola
+a37dc928	Details are saved on the SD card	Detalhes guardados no cartão SD
+7322cb91	Added	Feito
+be0f0b3d	Add all	Juntar tudo
+d633b2e9	{0} song|{0} songs	{0} música|{0} músicas
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} h {1} min
+57253e7b	{0} h	{0} h
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} de {1}
+6e100074	Loading {0}	A ler {0}
+5cd4ecab	{0} added|{0} added	{0} adicionada|{0} adicionadas
+a66992af	{0} song|{0} songs	{0} música|{0} músicas
+69b920a5	{0} album|{0} albums	{0} álbum|{0} álbuns
+fdf57905	{0} artist|{0} artists	{0} artista|{0} artistas
+8ca59c18	Stopped: too many files won't play	Paragem: demasiados ficheiros ilegíveis
+2ade8a90	Heavy for this 3DS: it may skip	Ficheiro pesado: o som pode falhar
+1c2e4bb0	Too much for this 3DS: the sound skips	Ficheiro pesado: o som falha
+7205b718	No sound: restart the app	Sem som: reinicie a app
+65e57abc	Paused: headphones unplugged	Em pausa: auriculares desligados
+129b1184	Paused: closed without headphones	Pausa: consola fechada sem auriculares
+371743e5	Unpacking · {0}%	A descomprimir · {0}%
+7aa8ca53	Going to {0} · {1}%	A procurar {0} · {1}%
+1ea323cb	Card full	Cartão cheio
+b8a0aca7	Can't write to the card	Erro de escrita
+787e25ca	No card	Sem cartão
+d4a8b5ef	{0} song added|{0} songs added	{0} música nova|{0} músicas novas
+d27df6fc	{0} song gone|{0} songs gone	{0} a menos|{0} a menos
+aafaec1e	Too many songs: some are left out	Demasiadas músicas: lista incompleta
+106756e5	Not enough memory	Falta de memória
+f9c88859	Not changed	Não alterado
+544b16f4	Only {0} song saved|Only {0} songs saved	Só {0} música guardada|Só {0} músicas guardadas
+440f2405	Timer: any button stops it	Temporizador: prima um botão para parar
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Alarme: Y +5 min, outro botão para parar
+a93616bc	File missing	Ficheiro em falta
+a7d07506	Password-protected	Protegido por palavra-passe
+c3ba5d58	Split archive	Arquivo dividido
+bda2c069	Format not supported	Formato não suportado
+8a70480d	Damaged file	Ficheiro danificado
+d57f2f0a	Can't read the card	Cartão ilegível
+5e3d869a	File too big	Ficheiro demasiado grande
+22b45a3f	Too heavy for this 3DS	Demasiado pesado para esta 3DS
+111d6ee9	Stopped	Parado
+23e8202b	No answer from the camera	A câmara não responde
+059b4284	Photo not saved	Foto não guardada
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X avança o filme, A tira a foto. Toque na janelinha para espreitar
+36af5561	Tap its body and the lens looks at you	Toque no corpo: a lente olha para si
+fabe7c84	Tap a print to see it among the photos	Toque numa cópia para a ver entre as fotos
+2496bf7c	Sorry!	Nada
+aaa22f56	try again	para a próxima
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Dê uma volta completa à manivela: sai uma cápsula
+f9ce8184	Tap the slip to play the song on it	Toque no papelinho para ouvir a música nele escrita
+b8bce023	Tap the slip that stands in front to see the last capsule again	Toque no papelinho da frente para rever a última cápsula
+65d3616b	Draw circles on a hub to wind the tape	Desenhe círculos num carreto para enrolar a fita
+53775c1b	Drag it to turn it. Press X for side B	Arraste-a para a rodar. Prima X para o lado B
+6863914b	Tap the pencil to take it out, a hub to put it back	Toque no lápis para o tirar, num carreto para o repor
+479a2f58	Drag the case to turn it, tap it to open it	Arraste a caixa para a rodar, toque-lhe para a abrir
+39a246e8	Turn the disc to wind. The red light is where it reads	Rode o disco para avançar. A luz vermelha mostra onde é lido
+f6f46365	Tap the pencil: the disc spins on it	Toque no lápis: o disco roda sobre ele
+f974d706	Drag it to turn it. Tap the mat to put it straight	Arraste-a para a rodar. Toque no tapete para a endireitar
+da06911a	Tap the label: into the drive	Toque na etiqueta para a inserir na unidade
+70544adb	Slide the tab on the back: the label is locked	Deslize a patilha no verso: a etiqueta fica bloqueada
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y vira-o ao contrário. Arraste para o rodar em qualquer direção
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Rode a chave para dar corda. Toque na madeira: outra melodia
+e3aabb60	Stickers from the drawer can take the snowman's place	Os autocolantes da gaveta podem ocupar o lugar do boneco de neve
+de2d6386	Turn the ring: the pieces of glass tumble	Rode o anel: os pedaços de vidro rebolam
+268b17d5	Lean the console: they fall to that side	Incline a consola: caem para esse lado
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Toque no vidro: eles saltam. Arraste-o: a imagem move-se
+d439d81e	Tap a name: another kind of switch goes in	Toque num nome: entra outro tipo de interruptor
+daea3a55	Press slowly with the circle pad: its force is drawn	Prima devagar com o botão deslizante: a força é desenhada
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Arraste o tapete para o rodar. Toque nele para o endireitar
+ef80ffe9	Push the screen sideways or press X to rotate it	Empurre a cabeça para o lado ou prima X: o ecrã deita-se
+caa020ff	A connects to TENA, where the paper plane is	A liga à TENA, onde está o avião de papel
+1c66d44f	Turn the crank, or wind the key on the left and let go	Rode a manivela, ou dê corda à chave à esquerda e solte
+50a7f2cb	Tap the name to choose from all the tunes	Toque no nome para escolher entre todas as melodias
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Toque no cilindro: desenrola-se e pode criar uma melodia
+9573a898	Make a new tune	Nova melodia
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	O lixo está cheio. Se esta melodia entrar, o item mais antigo desaparece para sempre
+ef2ffafd	Keep	Manter
+32a0b1e3	Move to bin	Para o lixo
+cf901911	Tap the star on its strap: it becomes a heart	Toque na estrela da fita: transforma-se num coração
+c23b08f5	Closed, press the side button twice: it rings	Com a tampa fechada, prima duas vezes o botão lateral para o telemóvel tocar
+75f056db	Call 116 for the time. Hold * for silent mode	Ligue para o 116 para saber as horas. Mantenha * premido para silenciar
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Sopre no microfone. O sinal à esquerda regula quanto ele ouve
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Toque na conta para outro papel, na haste ao lado para outra haste
+52ddae9d	Drag the empty mat to turn all of it	Arraste o tapete vazio para rodar tudo
+a4e7f192	Best	Recorde
+6afa2686	The yellow pumps are strongest in the middle	As bombas amarelas são mais fortes no meio
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Segure a borda azul para inclinar. Toque nas setas para virar
+640f8f62	The sign at the left: bubbles that rise to the song	O sinal à esquerda: bolhas que sobem com a música
+8261e579	Take one end and swing it over to the side	Pegue numa ponta e atire-a para o lado
+46899043	Tap the box: to the stairs, then into two hands	Toque na caixa: para as escadas, depois para duas mãos
+309958b4	Tap the cover: the spring takes its colors	Toque na capa: a mola fica com as cores dela
+bc21c7f3	The Red Bus	O autocarro vermelho
+71b3a318	The Last Bus	O último autocarro
+024d617c	Hold one side down to see the next song	Mantenha um lado premido para ver a música seguinte
+93c4ff65	Press A while you do: that song plays	Sem largar, prima A: essa música toca
+a1023cbe	Drag the mat to turn it: there is print on the back	Arraste o tapete para o rodar: o verso também é impresso
+ded6bd62	Tap a lens to look inside	Toque numa lente para olhar lá para dentro
+4d8f6087	Pull the disc out at the top: the next one goes in	Puxe o disco por cima: entra o seguinte
+85a7ef89	The last disc has the photos from the disposable camera	O último disco tem as fotos da câmara
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Procurar PC
+05024610	Check PC address	Verificar endereço
+bfa0f815	PC address	Endereço do PC
+a2755184	Finding a PC	A procurar PC
+2c5d3e26	Connecting	A ligar
+9f324b5b	Checking PC	A verificar PC
+9d28b343	Checking pairing	A verificar registo
+8e58f378	Files	Ficheiros
+d2b143e9	Connected	Ligado
+25c77634	Sending to PC	A enviar para o PC
+a384f813	Receiving from PC	A receber do PC
+bc036823	Syncing	A sincronizar
+24236f0f	Checking SD	A verificar SD
+fe83f5bb	Starting Wi-Fi	A iniciar Wi-Fi
+0dafdc1f	Can't read SD	Erro ao ler SD
+86a554bb	Damaged pairing	Registo danificado
+56ad8f28	Ready	Pronto
+7a63052a	SD full	SD cheio
+9b779eae	Invalid address	Endereço inválido
+c83d08e3	Lid closed	Consola fechada
+64596711	Disconnected	Ligação terminada
+f5a516fa	Timed out	Tempo esgotado
+620e1498	Link lost	Ligação perdida
+b2741042	Pairing mismatch	Registo de outro PC
+8111edb9	PC check failed	PC não verificado
+94ba738f	Link error	Erro de ligação
+fb9bec77	Wi-Fi setup	Configurar Wi-Fi
+e49f9f1d	Open Fliptune on PC	Abrir o Fliptune no PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Mesma rede do PC
+fe0a355a	Enter PC address	Indicar endereço do PC
+08a4a8a1	Check paired PC	Verificar PC registado
+eff1bcbd	Then, on the PC	No PC após a ligação
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Reativar PC
+f9fe4959	Restart Fliptune	Reiniciar o Fliptune
+8a09d020	Restart PC app	Reiniciar a app no PC
+82af0255	Power off 3DS	Desligar a 3DS
+fed499df	Check SD card	Verificar cartão SD
+1f7c4704	Free space on SD	Libertar espaço no SD
+22d7b86d	Reading pairing	A ler registo
+f1132893	Paired PC	PC registado
+d9ee79f0	Same network	Mesma rede
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Gaveta
+57ad8996	Tap the router	Toque no router
+8d26e267	Tap Connect	Toque em Ligar
+4fbe3254	Open PC app	Abrir a app no PC
+4799fe2c	Put SD in PC	SD no PC
+d98cfe06	SD back in 3DS	SD na 3DS
+f99456db	Turn 3DS on	Ligar a 3DS
+f7752939	Done	Feito
+acb6d12a	SD error	Erro de SD
+05d16a7c	File exists	Já existe
+2c5aca8f	Canceled	Cancelado
+72b5d522	Retry	Repetir
+af93bff1	Empty	Vazio
+6171b369	Copy failed	Erro ao copiar
+f4f511fa	Refused	Recusado
+46db8d0f	After pairing	Após o registo
+ec9b5c5c	Canceling	A cancelar
+a02af55f	PC remote	Comando do PC
+18c0283b	Left	Faltam
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	A comparar listas
+20db550d	Waiting for files	A aguardar ficheiros
+53107237	Song missing	Música em falta
+1d2ead66	PC app · Connect	App do PC · Connect
+dfc1a913	Now playing	A reproduzir
+e0c1e7b6	Turn on sharing	Ativar partilha
+51303b8e	No song	Sem música
+5eb68023	Saved in Notes	Guardado nas notas
+dd73e98b	Note	Nota
+743c9b01	PC on this network	PC nesta rede
+4bb30627	SD card	Cartão SD
+617927d4	SD paired	SD registado
+7e228025	Not connected	Sem ligação
+f4f38a86	Same network	Mesma rede
+af9168c4	Retry link	Voltar a ligar
+f3cc32ba	My address	O meu endereço
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Cancelar
+68de51cf	B  Disconnect	B  Desligar
+a7e04814	A  Check SD	A  Verificar SD
+de2b6c35	A  Check SD	A  Verificar SD
+c8a5d7a9	A  Connect	A  Ligar
+804b252a	Y  Setup	Y  Configurar
+0b0e8adc	Y  Next steps	Y  Passos
+f8365148	Y  Address	Y  Endereço
+f876949c	X  My PCs	X  Os meus PC
+3d298e92	B  Back	B  Voltar
+da8bedc6	X  Remote	X  Comando
+be3d6aa6	A  Cancel	A  Cancelar
+bf3731a7	Y  Resume	Y  Retomar
+1b8c3ba2	Pause	Pausa
+8affd60e	Prev	Anterior
+30cc9b21	Mute	Sem som
+48beea5c	Y  Cover	Y  Capa
+c1941f68	Y  Lyrics	Y  Letra
+69afaf09	Close	Fechar
+9977bce3	For	Para
+6468990c	Date	Data
+37842c34	To side A	Lado A
+c20c9dc2	To side B	Lado B
+9b6dc52b	Play from here	Reproduzir daqui
+f3496563	Up	Subir
+8e84519c	Down	Descer
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Vermelho
+4af8c1a1	Blue	Azul
+e3b67b9a	Pink	Rosa
+ace358f8	Wine	Bordeaux
+43b67182	Undo	Anular
+5229ea91	Add this song	Juntar esta música
+ddfb61cd	Add the whole queue	Juntar toda a fila
+4d8750c5	Write a title	Escrever um título
+ccc6451b	Color	Cor
+602b80a1	New tape	Nova cassete
+7b8a0c0a	Eject	Ejetar
+a6f45917	Add songs	Juntar
+1c548bae	Play	Iniciar
+e003cafd	More	Mais
+c0bc1fc9	Side A	Lado A
+ce8d2ff1	Side B	Lado B
+6b2d61c4	Empty book	Livro vazio
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Coreano
+392ce32c	Japanese	Japonês
+2ab6bf26	Chinese	Chinês
+fa02dedb	Western	Ocidental
+4c14284a	Unfold the corner	Desdobrar o canto
+37fd1e33	Fold the corner	Dobrar o canto
+e17e8c98	Contents	Índice
+67810239	Find	Procurar
+d083dbe8	Enlarge	Ampliar
+ec803cf1	Wide	Amplo
+f7d70fae	Paper	Papel
+440837a8	White	Branco
+58ed7e7a	Cream	Creme
+8af82e7b	Night	Noite
+880886e9	Hold sideways	Modo livro
+5fbf63a1	Upper screen left	Ecrã superior à esquerda
+348b9ded	Upper screen right	Ecrã superior à direita
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Virar página automaticamente
+893952b1	Encoding	Codificação
+80ce4695	Plain text	Texto simples
+454a0e98	Back to my place	Retomar a leitura
+e5b90ec5	Not found	Não encontrado
+1c235732	Picture too big	Imagem demasiado grande
+9838525a	Picture not supported	Imagem não suportada
+2df465f7	Damaged picture	Imagem danificada
+e89bc7d6	Password-protected	Protegido por palavra-passe
+87969544	View-only HWP	HWP só de leitura
+5cccd6d5	Old HWP document	Documento HWP antigo
+85250d0d	Can't open RAR or 7Z	RAR e 7Z não suportados
+771fbff5	Split ZIP file	ZIP em várias partes
+89ffe545	Compression not supported	Compressão não suportada
+3eed62cd	Book too big	Livro demasiado grande
+620799a1	Not on the card	Não está no cartão
+0b8abddb	No books	Sem livros
+741a9b54	Searching	A procurar
+545a48d8	{0} page|{0} pages	{0} página|{0} páginas
+e84361f3	New	Novo
+903f2591	Start	Início
+c52f0dea	Page {0}	Página {0}
+c933c53c	Folded corner	Canto dobrado
+4352c79b	needs {0}	requer {0}
+aa677505	up to {0} on this 3DS	até {0} nesta 3DS
+38033abe	up to {0} {1}	até {0} {1}
+04de6bbe	Can't read this file	Não é possível ler o ficheiro
+f34b1c2b	Film files	Vídeos
+292ecf86	From the start	Desde o início
+441965f8	Subtitles	Legendas
+4642599d	Subtitle time −0.5	Legendas −0,5 s
+b07ac493	Subtitle time +0.5	Legendas +0,5 s
+245f86fa	Picture	Imagem
+a56325c2	3D	3D
+74850a15	Play anyway	Reproduzir mesmo assim
+944970e0	Rewind	Rebobinar
+e9460db4	No films	Sem vídeos
+ae885513	Fill	Zoom
+fb816f4f	Fit	Tudo
+e5c5feb6	L|R	E|D
+057362be	R|L	D|E
+a8a54994	T|B	C|B
+677ed328	B|T	B|C
+d9927230	Left | Right	Esquerda | Direita
+18154b3a	Right | Left	Direita | Esquerda
+4df61210	Top | Bottom	Cima | Baixo
+707a08f2	Bottom | Top	Baixo | Cima
+d7d00187	Subtitle time {0}	Legendas {0} s
+01c38bf1	Quality	Qualidade
+9ebb08a8	Reload	Recarregar
+b8031bd6	Effects	Efeitos
+67661478	New copy	Nova cópia
+82e3622c	Rename	Mudar o nome
+57d3ee73	Unpin	Desassociar
+182440b5	Pin to song	Associar à música
+3855d14d	Bin	Lixo
+414f4b9e	{0} s left	−{0} s
+8c1bdcb6	{0} min left	−{0} min
+0c1459dd	High	Alta
+0334e6af	Standard	Padrão
+1ade13e9	Too short	Muito breve
+3eea17df	End of tape	Fim da cassete
+51509468	Stopped	Interrompida
+7eb47e68	Mic stopped	Falha no microfone
+a11d9294	Card too slow	Cartão muito lento
+d695dbac	Bad tape	Cassete ilegível
+ce5bb871	Check card	Verificar cartão
+dfda678b	Copying	A copiar
+4e181063	Writing	A guardar
+1321a1de	Recording	A gravar
+59228aac	Blank tape	Cassete virgem
+997111a1	Microphone	Microfone
+2bb3b499	Recording	Gravação
+c1ad667b	Tapes	Cassetes
+d7ae3c1b	No recordings	Sem gravações
+1bc57414	Recorder	Gravador
+d98eefe4	No effect	Sem efeito
+631400ff	Slow	Lento
+72f0038e	Fast	Rápido
+21b16825	Reverse	Inverso
+f9b9d7e2	Robot	Robô
+f0d12c7e	Write	Escrever
+f0b27561	Now playing	A reproduzir
+c59babfd	To do	Tarefas
+ec7f4215	Clipboard	Texto copiado
+c4395836	Omit password	Sem palavra-passe
+36e1d56f	Save password	Com palavra-passe
+1312eb12	Scan now	Ler agora
+e32e9afd	Pick photo	Escolher foto
+617041ff	Flip cam	Outra câmara
+b970804a	Make QR	Criar QR
+00ce08a3	Save note	Guardar nota
+f1bb18d8	Copy	Copiar
+ef78eea9	Show QR	Ver QR
+f437705d	Password	Mostrar
+4e327072	To-do list	Para tarefas
+761ff238	Back	Voltar
+0faf3886	Previous	Anterior
+dbf932d6	Paste	Colar
+6e2c072b	Photo	Foto
+2054a828	Loading to-do list	A ler tarefas
+9b4f7466	No QR code found	Nenhum QR detetado
+ddaf89bc	Already scanned	QR já lido
+e0a8683c	Camera unavailable	Câmara indisponível
+2d4568ef	Note saved	Nota guardada
+c22b95ca	Copied	Copiado
+28ea6981	Photo missing	Foto em falta
+860015ae	Note not saved	Nota não guardada
+b77f9aa9	Saving note	A guardar nota
+044e91fc	No text	Sem texto
+cbee6f47	No songs	Sem músicas
+3dea8ec2	Slide to scroll	Deslize para ver mais
+a1667019	Scan complete	Leitura concluída
+86cc7683	Inner · Auto scan	Interior · Auto
+a50e2f97	Outer · Auto scan	Exterior · Auto
+e064a999	Making a QR code	A criar código QR
+ac1d1677	Scanning the photo	A analisar a foto
+701149b2	Try another photo	Tentar outra foto
+f998a626	Scan a photo	Ler uma foto
+32797993	Frame the QR code	Enquadre o código QR
+8199fce0	Text for your QR code	Texto do código QR
+f57d5a9c	To mixtape	Criar cassete
+7da157fb	Retry	Repetir
+22da10f5	Rescan	Reler
+1af0ea89	Name	Nome
+c4916c18	Email	E-mail
+1299d6e8	Phone	Telefone
+b1b8061d	Address	Endereço
+74d1ddba	Start	Início
+2569ce06	End	Fim
+16aa0ee0	Place	Local
+f025aa15	Text	Texto
+41e422a1	To	Para
+1cb27f6e	Other	Outros
+f63858e5	Text	Texto
+9ddca59f	Playlist	Lista
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Contacto
+c5ec0806	Phone	Telefone
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Localização
+5a3bea3e	Event	Evento
+b4b5c31a	Every song	Por música
+d58450bc	Put in	Inserir
+480466a8	Slide show	Apresentação
+2084c79e	Cut a sticker	Recortar um autocolante
+981e84a5	Adjust 3D	Ajustar 3D
+b2444ffb	Back of the photo	Verso
+48bb3d88	Stop	Parar
+8a7e3f91	No photos	Sem fotos
+6252fc8b	Can't open this photo	Não é possível abrir a foto
+0add3143	Again	De novo
+1f58c968	Camera	Câmara
+c74f8f88	Photos	Fotos
+6cdbbab4	Prints	Cópias
+631f5514	From	De
+7e14af82	Not saved	Não guardado
+4e511f37	Outer	Exterior
+86f57894	Inner	Interior
+df0f0a18	Curtain	Cortina
+90bad9df	Decorate	Decorar
+e95bd15d	Four	Quatro
+b6657035	Single	Uma
+b21535b4	Original	Original
+265350c2	Shoot	Foto
+c6a7ac91	Cancel	Cancelar
+e9faa5d9	Place	Pôr
+b5ee6fb9	Too long	Longo demais
+31bcee53	Stickers	Autocolantes
+141cccd2	Pen	Caneta
+bd35afd1	Glitter	Brilhantes
+3c81867f	Text	Texto
+732419fc	Frames	Molduras
+fe70cb27	Film	Película
+a63987bd	Redo	Refazer
+b6856689	Hand	À mão
+e448aca9	Print	Impressa
+6f6c02d5	Bold	Negrito
+2623e702	Slow	Lento
+25880ef8	Song length	Igual à música
+2e55afd2	Pause	Pausa
+9048cf0a	Replay	Rever
+42d3b358	Continue	Retomar
+3a899fa7	White	Branco
+66723047	Lines	Linhas
+7352800e	Squares	Quadriculado
+f4199c1a	Kraft	Kraft
+9cb4060a	Black	Preto
+adfc06c3	Chalkboard	Quadro preto
+e500e222	Long	Vertical
+1319c8ef	Dots	Píxeis
+669c0145	Cover of the song	Capa da música
+491cdb63	Cover of the album	Capa do álbum
+487d55c7	Back	Fundo
+5c6b59d3	Front	Frente
+9f19cc53	Layers	Camadas
+711da82a	Mirror drawing	Desenho em espelho
+7cdaec2e	Show grid	Mostrar grelha
+810975fa	Use as cover	Usar como capa
+700f79c1	Replay drawing	Rever os traços
+823cec8b	New drawing	Novo desenho
+aea79921	Hide other layer	Ocultar a outra camada
+3fc18a38	Swap layers	Trocar camadas
+a211854b	Merge layers	Unir camadas
+b655a9e0	Clear this layer	Limpar esta camada
+a77e7269	Flip horizontally	Inverter na horizontal
+0f55eacd	Flip vertically	Inverter na vertical
+8b5b9cec	Layer depth	Profundidade das camadas
+edffea33	Trace over it	Decalcar a foto
+2a27c7d3	Paste into drawing	Colar no desenho
+ba5c4e93	Remove photo below	Remover foto de fundo
+1395c316	This song	Esta música
+978573c0	This album	Este álbum
+f5c976a3	Not a cover	Sem capa
+90f4c870	Flip	Inverter
+30ea3f06	Duplicate	Duplicar
+8f0d2382	Save as stamp	Guardar como carimbo
+9a585c92	Line	Linha
+24f744bf	Box	Retângulo
+3bf6801e	Circle	Círculo
+f4d40170	Filled box	Retângulo preenchido
+88328d5b	Filled circle	Círculo preenchido
+c3871605	Throw away stamp	Deitar fora o carimbo
+54a024a8	Can't open this drawing	Não é possível abrir o desenho
+1132e0a4	Turn	Rodar
+bdc8e391	None yet	Ainda nada
+cb44c124	My own	Os meus
+fca26103	CRAYONS	LÁPIS DE CERA
+ec176ae7	New page	Nova página
+153ba88d	Speed	Velocidade
+bd361a66	See-through pages	Páginas translúcidas
+bb32cc88	New flipbook	Novo flipbook
+ec813518	Follow the song	Ao ritmo da música
+139f8e73	Songs of {0}	Músicas · {0}
+dbf945e9	Count plays	Histórico
+dd60cb70	{0} day|{0} days	{0} dia|{0} dias
+4532a09e	{0} time|{0} times	{0} vez|{0} vezes
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Destacar
+769bb516	Clear memory	Limpar memória
+89c14991	Can't divide by 0	Não é possível dividir por 0
+4007bf08	Over 12 digits	Mais de 12 algarismos
+048f8f49	No date	Sem data
+8e14c0ca	This day	Este dia
+d2b8e5af	Sticky note	Nota autocolante
+b02e2cb4	Drawing	Desenho
+0f34aa8c	Diary	Diário
+8533633f	Flipbook	Flipbook
+9573ac14	Voice	Voz
+ac272c44	Today	Hoje
+98e618fa	Previous month	Mês anterior
+284fe4ae	Next month	Mês seguinte
+e03b9a43	To-do for this day	Tarefa para este dia
+5b45e5a0	Special day	Evento anual
+f95bcdce	Today	Hoje
+c2e4f916	in {0} day|in {0} days	em {0} dia|em {0} dias
+868ea4a8	{0} day ago|{0} days ago	há {0} dia|há {0} dias
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	Uma vez
+7ab3f15e	Every day	Todos os dias
+c3133494	Mon-Fri	Seg-sex
+c6f23d62	Sat, Sun	Sáb, dom
+51c96aab	Snooze	Adiar
+97ba37f1	in {0} min	em {0} min
+9f729c7a	in {0} h {1} min	em {0} h {1} min
+efb7d464	in {0} d {1} h	em {0} d {1} h
+ffb8927e	with music	com música
+fc9f2121	with the bell	com toque
+d54bf80a	Wake with the bell	Acordar com toque
+084e08df	Wake with music	Acordar com música
+923cd81b	HOUR	HORA
+c660918f	MIN	MIN
+fe17feb5	ON	ON
+1a171ea5	OFF	OFF
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	TOCA APENAS COM A APP ABERTA
+7a09c413	Special days	Datas
+94d68eb8	Yearly	Anual
+d859ddea	Delete	Eliminar
+8e9fc432	List is full	Lista cheia
+6464a35e	New entry	Nova entrada
+cd019675	Clear done	Remover tarefas concluídas
+dba3c44e	Every year	Todos os anos
+57bb9e75	Send as QR	Enviar como QR
+3612e6ee	Scan a QR code	Ler um QR
+00e6d0d7	Ring the bell	Toque
+5716e4e8	Play music	Com música
+f2b9779b	Once more	Repetir
+d443aa6b	Reset	Repor a zero
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	VOLTA / REPOR
+c35a0180	START / STOP	INICIAR / PARAR
+15799445	Sticky	Recado
+c97cdda4	Draw	Desenho
+068653ea	Flip	Flipbook
+3f62a771	No date	Sem data
+2dd26d62	Delete for good	Eliminar definitivamente
+ee024a9b	Restore	Restaurar
+bdd792a7	Open	Abrir
+bce3087e	Song at the time	Música associada
+a17fb97b	Weather	Tempo
+0e59a57e	Stamp	Carimbo
+41349dca	Add a photo	Colar uma foto
+0f5d41f0	Previous page	Página anterior
+999af100	Next page	Página seguinte
+e2d87b2e	Another day	Outro dia
+b9da9427	Sunny	Sol
+3504120d	Cloudy	Nuvens
+2614f826	Rain	Chuva
+4b426d8c	Snow	Neve
+d69ab96c	Wind	Vento
+09bae0fe	Fill	Inteira
+8c322f4d	Left	Esquerda
+ada46e27	Right	Direita
+5cf997cc	Very good	Muito bem
+9a7a61bd	Great!	Ótimo!
+1975a5bc	Super!	Excelente!
+1edc8517	Thank you	Agradeço!
+b162d1d5	Keep going	Continua assim
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Diário ilustrado
+7f16b5a4	Today’s entry	A página de hoje
+769b0094	Can't open	Não foi possível abrir
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Letras em quadrados
+110142b5	Blank	Em branco
+cc1ad87c	Saved as UTF-8	Guardado em UTF-8
+75cee92d	Redo	Refazer
+85f37037	Select all	Selecionar tudo
+1c233f60	Remove photo	Remover foto
+c05be597	Attach photo	Anexar foto
+030000c4	Phone	Telefone
+31a1d58d	Computer	Computador
+de8e9348	Keyboard	Teclado
+d1f15a88	New sheet	Nova folha
+9e87101a	The photo is in the drawer	A foto está na gaveta
+6f027b4c	The sheet is full	A folha está cheia
+f4b47139	Text too long to edit	Texto demasiado longo para editar
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Colar em
+eb63e275	Stick	Colar
+cc1054d8	Erase the time	Apagar a marca de tempo
+5ff4b134	Erase all times	Apagar todas as marcas
+aef4c25e	Plays the music on your SD card	Reproduz a música do cartão SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Não é possível iniciar o Fliptune. Copie de novo a aplicação para o cartão SD.

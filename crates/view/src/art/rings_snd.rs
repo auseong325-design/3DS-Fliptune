@@ -1,0 +1,57 @@
+// SPDX-License-Identifier: MIT
+//! Written by `tools/sounds.py`.
+
+pub const PRESS0: u16 = 0x2900;
+pub const PRESS1: u16 = 0x2901;
+pub const PRESS2: u16 = 0x2902;
+pub const PRESS3: u16 = 0x2903;
+pub const PRESS4: u16 = 0x2904;
+pub const SUCK0: u16 = 0x2905;
+pub const SUCK1: u16 = 0x2906;
+pub const SUCK2: u16 = 0x2907;
+pub const SUCK3: u16 = 0x2908;
+pub const SUCK4: u16 = 0x2909;
+pub const BUBBLE0: u16 = 0x290A;
+pub const BUBBLE1: u16 = 0x290B;
+pub const BUBBLE2: u16 = 0x290C;
+pub const BUBBLE3: u16 = 0x290D;
+pub const BUBBLE4: u16 = 0x290E;
+pub const WALL0: u16 = 0x290F;
+pub const WALL1: u16 = 0x2910;
+pub const WALL2: u16 = 0x2911;
+pub const WALL3: u16 = 0x2912;
+pub const WALL4: u16 = 0x2913;
+pub const PEG0: u16 = 0x2914;
+pub const PEG1: u16 = 0x2915;
+pub const PEG2: u16 = 0x2916;
+pub const PEG3: u16 = 0x2917;
+pub const PEG4: u16 = 0x2918;
+pub const RING0: u16 = 0x2919;
+pub const RING1: u16 = 0x291A;
+pub const RING2: u16 = 0x291B;
+pub const RING3: u16 = 0x291C;
+pub const RING4: u16 = 0x291D;
+pub const ON0: u16 = 0x291E;
+pub const ON1: u16 = 0x291F;
+pub const ON2: u16 = 0x2920;
+pub const ON3: u16 = 0x2921;
+pub const ON4: u16 = 0x2922;
+pub const TAP0: u16 = 0x2923;
+pub const TAP1: u16 = 0x2924;
+pub const TAP2: u16 = 0x2925;
+pub const TAP3: u16 = 0x2926;
+pub const TAP4: u16 = 0x2927;
+pub const SLOSH0: u16 = 0x2928;
+pub const SLOSH1: u16 = 0x2929;
+pub const SLOSH2: u16 = 0x292A;
+pub const SLOSH3: u16 = 0x292B;
+
+pub const PRESS: [u16; 5] = [PRESS0, PRESS1, PRESS2, PRESS3, PRESS4];
+pub const SUCK: [u16; 5] = [SUCK0, SUCK1, SUCK2, SUCK3, SUCK4];
+pub const BUBBLE: [u16; 5] = [BUBBLE0, BUBBLE1, BUBBLE2, BUBBLE3, BUBBLE4];
+pub const WALL: [u16; 5] = [WALL0, WALL1, WALL2, WALL3, WALL4];
+pub const PEG: [u16; 5] = [PEG0, PEG1, PEG2, PEG3, PEG4];
+pub const RING: [u16; 5] = [RING0, RING1, RING2, RING3, RING4];
+pub const ON: [u16; 5] = [ON0, ON1, ON2, ON3, ON4];
+pub const TAP: [u16; 5] = [TAP0, TAP1, TAP2, TAP3, TAP4];
+pub const SLOSH: [u16; 4] = [SLOSH0, SLOSH1, SLOSH2, SLOSH3];

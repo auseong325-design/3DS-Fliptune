@@ -1,0 +1,76 @@
+# Installed careful build, synthetic card and --sees for microphone noise.
+wait 11s
+touch 96 14
+wait 1200ms
+press A
+wait 4s
+look
+expect playing
+touch 224 14
+wait 1700ms
+pad -1 0 for 3s
+wait 1200ms
+stroke 295 80 104 80 104 80 104 80 for 900ms
+wait 1200ms
+shot drawer
+touch 265 84
+wait 1700ms
+look
+shot deck
+expect playing
+touch 271 138
+wait 400ms
+shot quality
+press B
+wait 300ms
+press A
+wait 3600ms
+look
+shot take
+expect paused
+wait 1s
+press A
+wait 2400ms
+look
+shot tape
+expect playing
+stroke 23 19 77 19 for 300ms
+stroke 297 19 246 19 for 300ms
+wait 300ms
+shot trim
+press X
+wait 1250ms
+look
+shot listen
+wait 3200ms
+press A
+wait 2300ms
+away home
+wait 5s
+look
+shot returned
+expect playing
+press A
+wait 2300ms
+away asleep
+wait 5s
+look
+shot woke
+expect playing
+press UP
+wait 400ms
+shot shelf
+press B
+wait 600ms
+press B
+wait 550ms
+shot away
+touch 265 84
+wait 650ms
+shot reopened
+press B
+wait 550ms
+look
+expect playing
+expect gaps 0
+close

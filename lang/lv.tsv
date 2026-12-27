@@ -1,0 +1,847 @@
+key	English	Latvian
+# term: Song = Dziesma
+# term: Artist = Izpildītājs
+# term: Album = Albums
+# term: Cover = Vāciņš
+# term: Playlist = Saraksts
+# term: Library = Mūzika
+# term: Queue = Rinda
+# term: Drawer = Atvilktne
+# term: Settings = Iestatījumi
+# term: Favorites = Izlase
+# term: Shuffle = Jaukt
+# term: Repeat = Atkārtot
+# term: Lyrics = Vārdi
+# term: File = Fails
+# term: Folder = Mape
+# term: Card = Karte
+# term: Screen = Ekrāns
+# term: Screen saver = Ekrānsaudzētājs
+# term: Save = Saglabāt
+# term: Saved = Saglabāts
+# term: Add = Pievienot
+# term: Remove = Izņemt
+# term: Bin = Grozs
+# term: Delete = Dzēst
+# term: Tape = Kasete
+# term: Recording = Ieraksts
+# term: Note = Piezīme
+# term: To do = Darbi
+# term: Drawing = Zīmējums
+# term: Photo = Foto
+# term: Stickers = Uzlīmes
+# term: Flipbook = Animācija
+b0ac4196	Play	Spēlēt
+dca0f492	Library	Mūzika
+4a7df85b	Queue	Rinda
+d93fcbe7	Drawer	Atvilktne
+5762abce	Settings	Iestatījumi
+09a505fe	Albums	Albumi
+40f520f0	Songs	Dziesmas
+acf5733c	Artists	Izpildītāji
+4e62646f	Genres	Žanri
+c89b7ad3	Folders	Mapes
+6e593284	Playlists	Saraksti
+9c925cbd	Favorites	Izlase
+dd21a09f	Recent	Nesen
+f5c00cc1	No genre	Bez žanra
+0aa5c914	All	Visas
+e9fe8722	Shuffle	Jaukt
+d4cf0761	Clear	Notīrīt
+7d4b1c10	Clear?	Notīrīt?
+4d54bf84	Save	Saglabāt
+5f4c0b45	Saved	Saglabāts
+45121a44	Edit	Labot
+0545aeff	Add	Pievienot
+0649fc0e	Done	Gatavs
+aa54a45c	New playlist	Jauns saraksts
+fc58196b	Next	Tālāk
+f851b767	Added	Gatavs
+bff2131e	Next	Nākamā
+78832f38	Remove	Izņemt
+90d8f41a	Throw away	Uz grozu
+936b8a09	Throw away?	Uz grozu?
+bd2457bd	↑ Up	↑ Augšup
+95acfad7	Repeat	Atkārtot
+8b0eef2f	Shuffle	Jaukt
+61850eba	Lyrics	Vārdi
+16a632e5	Menu	Izvēlne
+f9c73a65	Off	Izsl.
+1e183115	On	Iesl.
+d268f633	All	Visas
+4462ef40	One	Vienu
+44462428	Go to album	Uz albumu
+8ccb4efc	Lyrics timing	Vārdu laiki
+16c64ac2	A-B repeat	Atkārtot A-B
+4da8fe75	Sleep timer	Miega taimeris
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Pēc šīs dziesmas
+e94d12a0	Song info	Par dziesmu
+9103b524	Title	Nosaukums
+8fc8b527	Artist	Izpildītājs
+e94a18b9	Album	Albums
+19a2aac6	Year	Gads
+37e51c67	Track	Nr.
+414ecb27	Length	Ilgums
+20a96629	Format	Formāts
+4a5769b2	Folder	Mape
+443cdaf8	File	Fails
+eb81196c	No music on the card	Kartē nav mūzikas
+a6d6f1ea	No favorites	Izlase tukša
+df4e6401	Nothing played yet	Vēl nekas nav skanējis
+1d22518f	No playlists	Nav sarakstu
+45477f02	Empty queue	Rinda tukša
+ce5ef316	Empty playlist	Tukšs saraksts
+58fa0411	Empty folder	Tukša mape
+0b7aa466	No matches	Nav atrasts
+5f44dbeb	Not playing	Nekas neskan
+7e19ca2b	Can't play this file	Failu nevar atskaņot
+f8b23184	Loading	Lasa
+3a3f5905	Space	Atstarpe
+125792f3	Show	Rādīt
+ea67eccc	Screen	Ekrāns
+16ba6df0	Sound	Skaņa
+6b12c152	Controls	Vadība
+93d78b97	Card	Karte
+fb1e7d43	Theme	Motīvs
+681bb438	Language	Valoda
+8e70aaed	Console language	Konsoles valoda
+9ca447ae	Text size	Teksta lielums
+16cde6ad	Normal	Parasts
+8a398253	Large	Liels
+0b2197ad	3D depth	3D dziļums
+c5bd0f9c	Tilt to shine	Mirdzums sasverot
+af1f5132	Movement	Animācija
+e2adfef1	Screen off	Izslēgt ekrānu
+209990ca	Never	Nekad
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Ekrānsaudzētājs
+7271bc38	Clock	Pulkstenis
+f6b3cdf4	Song	Dziesma
+789e4c45	Analog	Analogais
+75c1529d	Record	Plate
+6138ac02	Night sky	Zvaigznes
+3762f45c	Cassette	Kasete
+b482ae2c	Water clock	Pilieni
+0b1d47ea	X  Turn off saver	X  Izslēgt ekrānsaudzētāju
+c22d431f	Screen saver off	Ekrānsaudzētājs izslēgts
+497cbe71	Startup	Palaišana
+8c339a12	Sticky notes	Lapiņas
+a32d955c	Open	Atvērta
+3db43b04	Folded	Salocīta
+ad8e9c6d	Add a note	Pielikt zīmīti
+56bd87e0	Picture	Attēls
+6c74bf83	With sound	Ar skaņu
+8c29ad46	Clicks	Klikšķi
+8ea54697	Paused	Pauzē
+dbbfd32c	Soft	Klusi
+4bf7bdd3	Equalizer	Ekvalaizers
+5f8118ac	Upper screen	Augšējais ekrāns
+ce27a3e0	Wheel	Ritenis
+96764664	List view	Saraksts
+98188795	Scene	Aina
+2d744d74	Cover	Vāciņš
+340bd0fa	Spectrum	Spektrs
+cf44c376	Bass	Basi
+11a8c3ba	Treble	Augšas
+295ca464	Vocal	Balss
+f2de9e5b	Late night	Nakts
+4ef7dcf6	Headphones	Austiņas
+bdc12df2	Speakers	Skaļruņi
+bd129cdf	Custom	Savs
+13107d1c	Volume leveling	Skaļuma izlīdzināšana
+336ab123	Song	Dziesma
+136293be	Sound mode	Efekts
+ef886534	Radio	Radio
+c14394c8	Tape	Kasete
+ec06de2f	8-bit	8 biti
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Izvade
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Vadošā roka
+f2cd84e0	Right	Labā
+3c714f08	Left	Kreisā
+bc7c68c7	L/R when closed	L/R aizvērtā konsolē
+79225879	Hold L	Turēt L
+ff3d72a9	Hold R	Turēt R
+cf5af281	Hold ZL	Turēt ZL
+5d5677b1	Hold ZR	Turēt ZR
+cec9b587	Default	Standarta
+d87eda32	None	Nekas
+8be861c8	Play/pause	Spēlēt/pauze
+265341c8	Previous	Iepriekšējā
+b0bea80c	Next	Nākamā
+4071e277	Back 5 s	5 s atpakaļ
+feb2028f	Forward 5 s	5 s uz priekšu
+516c5a1c	Favorite	Izlasē
+8075716e	Search	Meklēt
+3afc8b1c	Screens off	Izslēgt ekrānus
+ea86cb6b	Play on startup	Spēlēt atverot
+ce22a94c	Music	Mūzika
+dbdf6da9	Rescan card	Pārlasīt karti
+71d9be88	Toy leaflets	Par rotaļlietām
+d3295240	Show again	Rādīt vēlreiz
+523b497d	Songs	Dziesmas
+5a674186	Skipped files	Izlaistie faili
+e6d540cb	Version	Versija
+e5cc1e81	Credits	Pateicības
+f4946cf7	Sun	Sv
+ad469255	Mon	Pr
+852db12c	Tue	Ot
+e779fe40	Wed	Tr
+97902b5f	Thu	Ce
+c9f69ea5	Fri	Pk
+d846a6d5	Sat	Se
+ffc00c04	S	S
+c478f24c	M	P
+776b0fae	T	O
+58944329	W	T
+5ca59b38	T	C
+39954888	F	P
+179aed30	S	S
+5f504f7e	Sunday	Svētdiena
+2f4b3608	Monday	Pirmdiena
+d4baf722	Tuesday	Otrdiena
+c169060b	Wednesday	Trešdiena
+bda06ed3	Thursday	Ceturtdiena
+2723f534	Friday	Piektdiena
+056509cd	Saturday	Sestdiena
+39e588ca	January	Janvāris
+3f20382f	February	Februāris
+60b2c19d	March	Marts
+5a7ae229	April	Aprīlis
+cd07294d	May	Maijs
+9c70e175	June	Jūnijs
+8292bdd0	July	Jūlijs
+68a3d5ba	August	Augusts
+54f5854b	September	Septembris
+18428864	October	Oktobris
+71ac0e51	November	Novembris
+5eab6985	December	Decembris
+44e27259	Jan	Jan
+c752e28e	Feb	Feb
+4883b43e	Mar	Mar
+28b555cc	Apr	Apr
+b87e6be0	May	Mai
+508795b2	Jun	Jūn
+c4042c89	Jul	Jūl
+6bfc47ba	Aug	Aug
+54b79b54	Sep	Sep
+582f7302	Oct	Okt
+99267dfa	Nov	Nov
+8862411e	Dec	Dec
+2ebf0162	Jan {0}	{0}. janv.
+77174ca3	Feb {0}	{0}. febr.
+7bd50f11	Mar {0}	{0}. marts
+afb03789	Apr {0}	{0}. apr.
+5f5bf736	May {0}	{0}. maijs
+95beb07f	Jun {0}	{0}. jūn.
+342ec836	Jul {0}	{0}. jūl.
+ab78615f	Aug {0}	{0}. aug.
+ccf37ce3	Sep {0}	{0}. sept.
+50aeed8d	Oct {0}	{0}. okt.
+e5dc20e3	Nov {0}	{0}. nov.
+47fa3649	Dec {0}	{0}. dec.
+3357807d	The graphics chip has stopped	Grafikas mikroshēma nereaģē
+4e609a2b	Turn the console off and on again	Izslēdziet un atkal ieslēdziet konsoli
+a37dc928	Details are saved on the SD card	Sīkāka informācija SD kartē
+7322cb91	Added	Gatavs
+be0f0b3d	Add all	Pievienot visas
+d633b2e9	{0} song|{0} songs	{0} dziesmu|{0} dziesma|{0} dziesmas
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} h {1} min
+57253e7b	{0} h	{0} h
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Lasa: {0}
+5cd4ecab	{0} added|{0} added	Pievienots: {0}|Pievienots: {0}|Pievienots: {0}
+a66992af	{0} song|{0} songs	{0} dziesmu|{0} dziesma|{0} dziesmas
+69b920a5	{0} album|{0} albums	{0} albumu|{0} albums|{0} albumi
+fdf57905	{0} artist|{0} artists	{0} izpildītāju|{0} izpildītājs|{0} izpildītāji
+8ca59c18	Stopped: too many files won't play	Apturēts: pārāk daudz kļūdu pēc kārtas
+2ade8a90	Heavy for this 3DS: it may skip	Šajā 3DS skaņa var raustīties
+1c2e4bb0	Too much for this 3DS: the sound skips	3DS netiek galā: skaņa raustās
+7205b718	No sound: restart the app	Nav skaņas: pārstartējiet lietotni
+65e57abc	Paused: headphones unplugged	Pauze: atvienotas austiņas
+129b1184	Paused: closed without headphones	Pauze: konsole aizvērta bez austiņām
+371743e5	Unpacking · {0}%	Atpako · {0}%
+7aa8ca53	Going to {0} · {1}%	Pāriet uz {0} · {1}%
+1ea323cb	Card full	Karte pilna
+b8a0aca7	Can't write to the card	Nevar rakstīt kartē
+787e25ca	No card	Nav kartes
+d4a8b5ef	{0} song added|{0} songs added	{0} jaunu dziesmu|{0} jauna dziesma|{0} jaunas dziesmas
+d27df6fc	{0} song gone|{0} songs gone	Trūkst {0} dziesmu|Trūkst {0} dziesmas|Trūkst {0} dziesmu
+aafaec1e	Too many songs: some are left out	Pārāk daudz dziesmu: daļa izlaista
+106756e5	Not enough memory	Trūkst atmiņas
+f9c88859	Not changed	Nav mainīts
+544b16f4	Only {0} song saved|Only {0} songs saved	Saglabāts tikai {0} dziesmu|Saglabāta tikai {0} dziesma|Saglabātas tikai {0} dziesmas
+440f2405	Timer: any button stops it	Taimeris: aptur jebkura poga
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Modinātājs: Y +5 min, pārējās aptur
+a93616bc	File missing	Nav faila
+a7d07506	Password-protected	Aizsargāts ar paroli
+c3ba5d58	Split archive	Sadalīts arhīvs
+bda2c069	Format not supported	Formāts nav atbalstīts
+8a70480d	Damaged file	Bojāts fails
+d57f2f0a	Can't read the card	Karti nevar nolasīt
+5e3d869a	File too big	Fails par lielu
+22b45a3f	Too heavy for this 3DS	Pārāk smags šai 3DS
+111d6ee9	Stopped	Apturēts
+23e8202b	No answer from the camera	Kamera nereaģē
+059b4284	Photo not saved	Foto nav saglabāts
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X pārtin filmu, A fotografē. Pieskarieties lodziņam, lai skatītos cauri
+36af5561	Tap its body and the lens looks at you	Pieskarieties korpusam: objektīvs pagriežas pret jums
+fabe7c84	Tap a print to see it among the photos	Pieskarieties attēlam, lai to redzētu starp fotoattēliem
+2496bf7c	Sorry!	Nekā
+aaa22f56	try again	Vēlreiz
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Pagrieziet rokturi pilnu apli: izkrīt kapsula
+f9ce8184	Tap the slip to play the song on it	Pieskarieties lapiņai, lai atskaņotu tajā rakstīto dziesmu
+b8bce023	Tap the slip that stands in front to see the last capsule again	Pieskarieties lapiņai priekšā, lai vēlreiz redzētu pēdējo kapsulu
+65d3616b	Draw circles on a hub to wind the tape	Grieziet spoli, lai uztītu lenti
+53775c1b	Drag it to turn it. Press X for side B	Velciet, lai pagrieztu. X – B puse
+6863914b	Tap the pencil to take it out, a hub to put it back	Pieskarieties zīmulim, lai to izņemtu, caurumam, lai ieliktu
+479a2f58	Drag the case to turn it, tap it to open it	Velciet kastīti, lai pagrieztu, pieskarieties, lai atvērtu
+39a246e8	Turn the disc to wind. The red light is where it reads	Grieziet disku pārtīšanai. Sarkanā gaisma rāda lasīšanas vietu
+f6f46365	Tap the pencil: the disc spins on it	Pieskarieties zīmulim, un disks griezīsies uz tā
+f974d706	Drag it to turn it. Tap the mat to put it straight	Velciet, lai pagrieztu. Pieskarieties paklājam, lai iztaisnotu
+da06911a	Tap the label: into the drive	Pieskarieties etiķetei, lai ievietotu diskdzinī
+70544adb	Slide the tab on the back: the label is locked	Pabīdiet slēdzi aizmugurē, lai bloķētu etiķeti
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y apgriež otrādi. Velciet, lai grieztu uz jebkuru pusi
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Grieziet atslēgu, lai uzvilktu. Pieskarieties kokam: cita melodija
+e3aabb60	Stickers from the drawer can take the snowman's place	Uzlīmes no atvilktnes var ieņemt sniegavīra vietu
+de2d6386	Turn the ring: the pieces of glass tumble	Grieziet gredzenu: stikliņi pārbirst
+268b17d5	Lean the console: they fall to that side	Sasveriet konsoli: tie krīt uz to pusi
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Pieskarieties stiklam: tie palecas. Velciet: attēls kustas
+d439d81e	Tap a name: another kind of switch goes in	Pieskarieties nosaukumam: tiek ielikts cits slēdzis
+daea3a55	Press slowly with the circle pad: its force is drawn	Lēni spiediet ar apaļo sviru: spēks tiek zīmēts uz papīra
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Velciet paklāju, lai pagrieztu. Pieskarieties, lai iztaisnotu
+ef80ffe9	Push the screen sideways or press X to rotate it	Pabīdiet galvu sāņus vai nospiediet X: ekrāns noguļas
+caa020ff	A connects to TENA, where the paper plane is	A savieno ar TENA, kur ir papīra lidmašīna
+1c66d44f	Turn the crank, or wind the key on the left and let go	Grieziet rokturi vai uzvelciet atslēgu pa kreisi un atlaidiet
+50a7f2cb	Tap the name to choose from all the tunes	Pieskarieties nosaukumam, lai izvēlētos no visām melodijām
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Pieskarieties cilindram: tas atritinās, un varat veidot melodiju
+9573a898	Make a new tune	Jauna melodija
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Grozs ir pilns. Ja šī melodija tur nonāk, vecākais tajā pazūd uz visiem laikiem
+ef2ffafd	Keep	Paturēt
+32a0b1e3	Move to bin	Uz grozu
+cf901911	Tap the star on its strap: it becomes a heart	Pieskarieties zvaigznei pie siksniņas: tā kļūst par sirdi
+c23b08f5	Closed, press the side button twice: it rings	Kad aizvērts, divreiz nospiediet sānu pogu: tas zvana
+75f056db	Call 116 for the time. Hold * for silent mode	Zvaniet 116, lai uzzinātu laiku. Turiet *: klusais režīms
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Pūtiet mikrofonā. Zīme pa kreisi iestata jutību
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Pieskarieties pērlītei: cits papīrs. Kociņam blakus: cits kociņš
+52ddae9d	Drag the empty mat to turn all of it	Velciet tukšo paklāju, lai grieztu visu
+a4e7f192	Best	Rekords
+6afa2686	The yellow pumps are strongest in the middle	Dzeltenie sūkņi ir visstiprākie vidū
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Turiet zilo malu, lai sasvērtu. Bultiņas apgriež otrādi
+640f8f62	The sign at the left: bubbles that rise to the song	Zīme pa kreisi: burbuļi, kas ceļas līdz ar dziesmu
+8261e579	Take one end and swing it over to the side	Satveriet vienu galu un pārmetiet to uz sāniem
+46899043	Tap the box: to the stairs, then into two hands	Pieskarieties kastītei: uz kāpnēm, tad abās rokās
+309958b4	Tap the cover: the spring takes its colors	Pieskarieties vāciņam: atspere iegūst tā krāsas
+bc21c7f3	The Red Bus	Sarkanais autobuss
+71b3a318	The Last Bus	Pēdējais autobuss
+024d617c	Hold one side down to see the next song	Turiet vienu pusi, lai redzētu nākamo dziesmu
+93c4ff65	Press A while you do: that song plays	Tikmēr nospiediet A: skan šī dziesma
+a1023cbe	Drag the mat to turn it: there is print on the back	Velciet paklāju, lai pagrieztu: arī aizmugurē ir teksts
+ded6bd62	Tap a lens to look inside	Pieskarieties lēcai, lai ielūkotos iekšā
+4d8f6087	Pull the disc out at the top: the next one goes in	Izvelciet disku augšpusē: ievietojas nākamais
+85a7ef89	The last disc has the photos from the disposable camera	Pēdējā diskā ir kameras fotoattēli
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Meklēt PC
+05024610	Check PC address	Pārbaudīt PC adresi
+bfa0f815	PC address	PC adrese
+a2755184	Finding a PC	Meklē PC
+2c5d3e26	Connecting	Savienojas
+9f324b5b	Checking PC	Pārbauda PC
+9d28b343	Checking pairing	Pārbauda pāri
+8e58f378	Files	Faili
+d2b143e9	Connected	Savienots
+25c77634	Sending to PC	Sūta uz PC
+a384f813	Receiving from PC	Saņem no PC
+bc036823	Syncing	Sinhr.
+24236f0f	Checking SD	Pārbauda SD
+fe83f5bb	Starting Wi-Fi	Palaiž Wi-Fi
+0dafdc1f	Can't read SD	Nevar lasīt SD
+86a554bb	Damaged pairing	Bojāti pāra dati
+56ad8f28	Ready	Gatavs
+7a63052a	SD full	SD pilna
+9b779eae	Invalid address	Nederīga adrese
+c83d08e3	Lid closed	Vāks ciet
+64596711	Disconnected	Atvienots
+f5a516fa	Timed out	Laiks beidzies
+620e1498	Link lost	Zudis sakars
+b2741042	Pairing mismatch	Pārī ar citu PC
+8111edb9	PC check failed	PC nav apstiprināts
+94ba738f	Link error	Sakaru kļūda
+fb9bec77	Wi-Fi setup	Wi-Fi iestatīšana
+e49f9f1d	Open Fliptune on PC	Atvērt Fliptune datorā
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Tas pats tīkls kā PC
+fe0a355a	Enter PC address	Ievadīt PC adresi
+08a4a8a1	Check paired PC	Pārbaudīt pāra PC
+eff1bcbd	Then, on the PC	Pēc savienošanas datorā
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Pamodināt PC
+f9fe4959	Restart Fliptune	Pārstartēt Fliptune
+8a09d020	Restart PC app	Pārstartēt PC lietotni
+82af0255	Power off 3DS	Izslēgt 3DS
+fed499df	Check SD card	Pārbaudīt SD
+1f7c4704	Free space on SD	Atbrīvot vietu SD
+22d7b86d	Reading pairing	Lasa pāra datus
+f1132893	Paired PC	Sapārotais PC
+d9ee79f0	Same network	Tas pats tīkls
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Atvilktne
+57ad8996	Tap the router	Pieskarties rūterim
+8d26e267	Tap Connect	Spiest „Savienot“
+4fbe3254	Open PC app	Atvērt PC lietotni
+4799fe2c	Put SD in PC	Ielikt SD datorā
+d98cfe06	SD back in 3DS	SD atpakaļ 3DS
+f99456db	Turn 3DS on	Ieslēgt 3DS
+f7752939	Done	Gatavs
+acb6d12a	SD error	SD kļūda
+05d16a7c	File exists	Fails jau ir
+2c5aca8f	Canceled	Atcelts
+72b5d522	Retry	Vēlreiz
+af93bff1	Empty	Tukšs
+6171b369	Copy failed	Kopēšanas kļūda
+f4f511fa	Refused	Noraidīts
+46db8d0f	After pairing	Pēc sapārošanas
+ec9b5c5c	Canceling	Atceļ
+a02af55f	PC remote	PC pults
+18c0283b	Left	Vēl
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Salīdzina sarakstus
+20db550d	Waiting for files	Gaida failus
+53107237	Song missing	Trūkst dziesmas
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Tagad skan
+e0c1e7b6	Turn on sharing	Ieslēgt kopīgošanu
+51303b8e	No song	Nav dziesmas
+5eb68023	Saved in Notes	Saglabāts piezīmēs
+dd73e98b	Note	Piezīme
+743c9b01	PC on this network	PC šajā tīklā
+4bb30627	SD card	SD karte
+617927d4	SD paired	SD sapārota
+7e228025	Not connected	Nav savienots
+f4f38a86	Same network	Tas pats tīkls
+af9168c4	Retry link	Savienot vēlreiz
+f3cc32ba	My address	Mana adrese
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Atcelt
+68de51cf	B  Disconnect	B  Atvienot
+a7e04814	A  Check SD	A  Pārbaudīt SD
+de2b6c35	A  Check SD	A  Pārbaudīt SD
+c8a5d7a9	A  Connect	A  Savienot
+804b252a	Y  Setup	Y  Iestatīt
+0b0e8adc	Y  Next steps	Y  Tālāk
+f8365148	Y  Address	Y  Adrese
+f876949c	X  My PCs	X  Mani PC
+3d298e92	B  Back	B  Atpakaļ
+da8bedc6	X  Remote	X  Pults
+be3d6aa6	A  Cancel	A  Atcelt
+bf3731a7	Y  Resume	Y  Turpināt
+1b8c3ba2	Pause	Pauze
+8affd60e	Prev	Iepr.
+30cc9b21	Mute	Klusums
+48beea5c	Y  Cover	Y  Vāciņš
+c1941f68	Y  Lyrics	Y  Vārdi
+69afaf09	Close	Aizvērt
+9977bce3	For	Kam
+6468990c	Date	Datums
+37842c34	To side A	Uz A pusi
+c20c9dc2	To side B	Uz B pusi
+9b6dc52b	Play from here	Spēlēt no šejienes
+f3496563	Up	Augšup
+8e84519c	Down	Lejup
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Sarkana
+4af8c1a1	Blue	Zila
+e3b67b9a	Pink	Rozā
+ace358f8	Wine	Bordo
+43b67182	Undo	Atsaukt
+5229ea91	Add this song	Pievienot šo dziesmu
+ddfb61cd	Add the whole queue	Pievienot visu rindu
+4d8750c5	Write a title	Ievadīt nosaukumu
+ccc6451b	Color	Krāsa
+602b80a1	New tape	Jauna kasete
+7b8a0c0a	Eject	Izņemt
+a6f45917	Add songs	+ Dziesmas
+1c548bae	Play	Spēlēt
+e003cafd	More	Vēl
+c0bc1fc9	Side A	A puse
+ce8d2ff1	Side B	B puse
+6b2d61c4	Empty book	Tukša grāmata
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Korejiešu
+392ce32c	Japanese	Japāņu
+2ab6bf26	Chinese	Ķīniešu
+fa02dedb	Western	Rietumu
+4c14284a	Unfold the corner	Atlocīt stūri
+37fd1e33	Fold the corner	Nolocīt stūri
+e17e8c98	Contents	Saturs
+67810239	Find	Meklēt
+d083dbe8	Enlarge	Palielināt
+ec803cf1	Wide	Plaša
+f7d70fae	Paper	Papīrs
+440837a8	White	Balts
+58ed7e7a	Cream	Krēmkrāsa
+8af82e7b	Night	Nakts
+880886e9	Hold sideways	Turēt sāniski
+5fbf63a1	Upper screen left	Augšējais ekrāns pa kreisi
+348b9ded	Upper screen right	Augšējais ekrāns pa labi
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Automātiska šķiršana
+893952b1	Encoding	Kodējums
+80ce4695	Plain text	Tīrs teksts
+454a0e98	Back to my place	Uz lasīto vietu
+e5b90ec5	Not found	Nav atrasts
+1c235732	Picture too big	Attēls par lielu
+9838525a	Picture not supported	Neatbalstīts attēls
+2df465f7	Damaged picture	Bojāts attēls
+e89bc7d6	Password-protected	Aizsargāts ar paroli
+87969544	View-only HWP	HWP tikai lasīšanai
+5cccd6d5	Old HWP document	Vecs HWP dokuments
+85250d0d	Can't open RAR or 7Z	Nevar atvērt RAR un 7Z
+771fbff5	Split ZIP file	Dalīts ZIP
+89ffe545	Compression not supported	Neatbalstīta saspiešana
+3eed62cd	Book too big	Grāmata par lielu
+620799a1	Not on the card	Nav kartē
+0b8abddb	No books	Nav grāmatu
+741a9b54	Searching	Meklē
+545a48d8	{0} page|{0} pages	{0} lappušu|{0} lappuse|{0} lappuses
+e84361f3	New	Jauna
+903f2591	Start	Sākums
+c52f0dea	Page {0}	{0}. lpp.
+c933c53c	Folded corner	Nolocīts stūris
+4352c79b	needs {0}	vajag {0}
+aa677505	up to {0} on this 3DS	līdz {0} šajā 3DS
+38033abe	up to {0} {1}	līdz {0} {1}
+04de6bbe	Can't read this file	Failu nevar nolasīt
+f34b1c2b	Film files	Filmas
+292ecf86	From the start	No sākuma
+441965f8	Subtitles	Subtitri
+4642599d	Subtitle time −0.5	Subtitri −0,5 s
+b07ac493	Subtitle time +0.5	Subtitri +0,5 s
+245f86fa	Picture	Attēls
+a56325c2	3D	3D
+74850a15	Play anyway	Tomēr spēlēt
+944970e0	Rewind	Attīt
+e9460db4	No films	Nav filmu
+ae885513	Fill	Plest
+fb816f4f	Fit	Viss
+e5c5feb6	L|R	K|L
+057362be	R|L	L|K
+a8a54994	T|B	A|Z
+677ed328	B|T	Z|A
+d9927230	Left | Right	Pa kreisi | Pa labi
+18154b3a	Right | Left	Pa labi | Pa kreisi
+4df61210	Top | Bottom	Augšā | Zemāk
+707a08f2	Bottom | Top	Zemāk | Augšā
+d7d00187	Subtitle time {0}	Subtitri {0} s
+01c38bf1	Quality	Kvalitāte
+9ebb08a8	Reload	Pārlasīt
+b8031bd6	Effects	Efekti
+67661478	New copy	Jauna kopija
+82e3622c	Rename	Pārdēvēt
+57d3ee73	Unpin	Atdalīt
+182440b5	Pin to song	Saistīt ar dziesmu
+3855d14d	Bin	Grozs
+414f4b9e	{0} s left	Vēl {0} s
+8c1bdcb6	{0} min left	Vēl {0} min
+0c1459dd	High	Augsta
+0334e6af	Standard	Parasta
+1ade13e9	Too short	Par īsu
+3eea17df	End of tape	Lentes beigas
+51509468	Stopped	Apturēts
+7eb47e68	Mic stopped	Mikrofons apstājās
+a11d9294	Card too slow	Lēna karte
+d695dbac	Bad tape	Bojāts ieraksts
+ce5bb871	Check card	Pārbaudīt karti
+dfda678b	Copying	Kopē
+4e181063	Writing	Raksta
+1321a1de	Recording	Ieraksta
+59228aac	Blank tape	Tukša kasete
+997111a1	Microphone	Mikrofons
+2bb3b499	Recording	Ieraksts
+c1ad667b	Tapes	Kasetes
+d7ae3c1b	No recordings	Nav ierakstu
+1bc57414	Recorder	Diktofons
+d98eefe4	No effect	Bez efekta
+631400ff	Slow	Lēni
+72f0038e	Fast	Ātri
+21b16825	Reverse	Otrādi
+f9b9d7e2	Robot	Robots
+f0d12c7e	Write	Rakstīt
+f0b27561	Now playing	Tagad skan
+c59babfd	To do	Darbi
+ec7f4215	Clipboard	Starpliktuve
+c4395836	Omit password	Bez paroles
+36e1d56f	Save password	Ar paroli
+1312eb12	Scan now	Nolasīt
+e32e9afd	Pick photo	Atvērt foto
+617041ff	Flip cam	Cita kamera
+b970804a	Make QR	Veidot QR
+00ce08a3	Save note	Piezīmēs
+f1bb18d8	Copy	Kopēt
+ef78eea9	Show QR	Rādīt QR
+f437705d	Password	Parole
+4e327072	To-do list	Darbos
+761ff238	Back	Atpakaļ
+0faf3886	Previous	Iepriekšējais
+dbf932d6	Paste	Ielīmēt
+6e2c072b	Photo	Foto
+2054a828	Loading to-do list	Ielādē darbus
+9b4f7466	No QR code found	QR kods nav atrasts
+ddaf89bc	Already scanned	Jau nolasīts
+e0a8683c	Camera unavailable	Kamera nav pieejama
+2d4568ef	Note saved	Piezīme saglabāta
+c22b95ca	Copied	Nokopēts
+28ea6981	Photo missing	Nav foto
+860015ae	Note not saved	Piezīme nav saglabāta
+b77f9aa9	Saving note	Saglabā piezīmi
+044e91fc	No text	Nav teksta
+cbee6f47	No songs	Nav dziesmu
+3dea8ec2	Slide to scroll	Velciet, lai ritinātu
+a1667019	Scan complete	Nolasīts
+86cc7683	Inner · Auto scan	Iekšējā · auto
+a50e2f97	Outer · Auto scan	Ārējā · auto
+e064a999	Making a QR code	Veido QR kodu
+ac1d1677	Scanning the photo	Meklē QR fotoattēlā
+701149b2	Try another photo	Izvēlēties citu foto
+f998a626	Scan a photo	Skenēt foto
+32797993	Frame the QR code	Iekļaujiet QR kodu rāmī
+8199fce0	Text for your QR code	QR koda teksts
+f57d5a9c	To mixtape	Uz kaseti
+7da157fb	Retry	Vēlreiz
+22da10f5	Rescan	Vēlreiz
+1af0ea89	Name	Vārds
+c4916c18	Email	E-pasts
+1299d6e8	Phone	Tālrunis
+b1b8061d	Address	Adrese
+74d1ddba	Start	Sākums
+2569ce06	End	Beigas
+16aa0ee0	Place	Vieta
+f025aa15	Text	Teksts
+41e422a1	To	Kam
+1cb27f6e	Other	Cits
+f63858e5	Text	Teksts
+9ddca59f	Playlist	Saraksts
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontakts
+c5ec0806	Phone	Tālrunis
+ba0b03c4	Message	Īsziņa
+56ca7fa2	Location	Vieta
+5a3bea3e	Event	Notikums
+b4b5c31a	Every song	Ar dziesmu
+d58450bc	Put in	Ielikt
+480466a8	Slide show	Slaidrāde
+2084c79e	Cut a sticker	Izgriezt uzlīmi
+981e84a5	Adjust 3D	Pielāgot 3D
+b2444ffb	Back of the photo	Otra puse
+48bb3d88	Stop	Stop
+8a7e3f91	No photos	Nav foto
+6252fc8b	Can't open this photo	Nevar atvērt foto
+0add3143	Again	Vēlreiz
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Foto
+6cdbbab4	Prints	Kopijas
+631f5514	From	No
+7e14af82	Not saved	Nav saglabāts
+4e511f37	Outer	Ārējā
+86f57894	Inner	Iekšējā
+df0f0a18	Curtain	Aizkars
+90bad9df	Decorate	Izrotāt
+e95bd15d	Four	Četri
+b6657035	Single	Viens
+b21535b4	Original	Oriģināls
+265350c2	Shoot	Foto
+c6a7ac91	Cancel	Atcelt
+e9faa5d9	Place	Likt
+b5ee6fb9	Too long	Par garu
+31bcee53	Stickers	Uzlīmes
+141cccd2	Pen	Pildspalva
+bd35afd1	Glitter	Mirdzums
+3c81867f	Text	Teksts
+732419fc	Frames	Rāmji
+fe70cb27	Film	Filma
+a63987bd	Redo	Atkārtot
+b6856689	Hand	Ar roku
+e448aca9	Print	Druka
+6f6c02d5	Bold	Trekns
+2623e702	Slow	Lēni
+25880ef8	Song length	Kā dziesma
+2e55afd2	Pause	Pauze
+9048cf0a	Replay	Atkārtot
+42d3b358	Continue	Turpināt
+3a899fa7	White	Balts
+66723047	Lines	Līnijas
+7352800e	Squares	Rūtiņas
+f4199c1a	Kraft	Brūns
+9cb4060a	Black	Melns
+adfc06c3	Chalkboard	Tāfele
+e500e222	Long	Garš
+1319c8ef	Dots	Punkti
+669c0145	Cover of the song	Dziesmas vāciņš
+491cdb63	Cover of the album	Albuma vāciņš
+487d55c7	Back	Apakšā
+5c6b59d3	Front	Augšā
+9f19cc53	Layers	Slāņi
+711da82a	Mirror drawing	Zīmēt simetriski
+7cdaec2e	Show grid	Rādīt režģi
+810975fa	Use as cover	Lietot kā vāciņu
+700f79c1	Replay drawing	Rādīt zīmēšanas gaitu
+823cec8b	New drawing	Jauns zīmējums
+aea79921	Hide other layer	Paslēpt otru slāni
+3fc18a38	Swap layers	Samainīt slāņus
+a211854b	Merge layers	Sapludināt slāņus
+b655a9e0	Clear this layer	Notīrīt slāni
+a77e7269	Flip horizontally	Apvērst horizontāli
+0f55eacd	Flip vertically	Apvērst vertikāli
+8b5b9cec	Layer depth	Slāņu dziļums
+edffea33	Trace over it	Pārzīmēt
+2a27c7d3	Paste into drawing	Ielīmēt zīmējumā
+ba5c4e93	Remove photo below	Noņemt apakšējo foto
+1395c316	This song	Šī dziesma
+978573c0	This album	Šis albums
+f5c976a3	Not a cover	Nav vāciņš
+90f4c870	Flip	Apvērst
+30ea3f06	Duplicate	Dublēt
+8f0d2382	Save as stamp	Saglabāt kā zīmogu
+9a585c92	Line	Līnija
+24f744bf	Box	Rāmis
+3bf6801e	Circle	Aplis
+f4d40170	Filled box	Taisnstūris
+88328d5b	Filled circle	Riņķis
+c3871605	Throw away stamp	Izmest zīmogu
+54a024a8	Can't open this drawing	Nevar atvērt zīmējumu
+1132e0a4	Turn	Griezt
+bdc8e391	None yet	Vēl nav
+cb44c124	My own	Mani
+fca26103	CRAYONS	KRĪTIŅI
+ec176ae7	New page	Jauna lapa
+153ba88d	Speed	Ātrums
+bd361a66	See-through pages	Caurspīdīgas lapas
+bb32cc88	New flipbook	Jauna animācija
+ec813518	Follow the song	Dziesmas ritmā
+139f8e73	Songs of {0}	Dziesmas: {0}
+dbf945e9	Count plays	Skaitīt reizes
+dd60cb70	{0} day|{0} days	{0} dienu|{0} diena|{0} dienas
+4532a09e	{0} time|{0} times	{0} reižu|{0} reize|{0} reizes
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Noplēst
+769bb516	Clear memory	Notīrīt atmiņu
+89c14991	Can't divide by 0	Nevar dalīt ar 0
+4007bf08	Over 12 digits	Vairāk par 12 cipariem
+048f8f49	No date	Bez datuma
+8e14c0ca	This day	Šajā dienā
+d2b8e5af	Sticky note	Lapiņa
+b02e2cb4	Drawing	Zīmējums
+0f34aa8c	Diary	Dienasgrāmata
+8533633f	Flipbook	Animācija
+9573ac14	Voice	Balss
+ac272c44	Today	Šodien
+98e618fa	Previous month	Iepriekšējais mēnesis
+284fe4ae	Next month	Nākamais mēnesis
+e03b9a43	To-do for this day	Šīs dienas darbi
+5b45e5a0	Special day	Gadadiena
+f95bcdce	Today	Šodien
+c2e4f916	in {0} day|in {0} days	pēc {0} dienām|pēc {0} dienas|pēc {0} dienām
+868ea4a8	{0} day ago|{0} days ago	pirms {0} dienām|pirms {0} dienas|pirms {0} dienām
+6a570f90	{0}/{1}	{1}.{0}.
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Reizi
+7ab3f15e	Every day	Katru dienu
+c3133494	Mon-Fri	Pr–Pk
+c6f23d62	Sat, Sun	Se, Sv
+51c96aab	Snooze	Atlikt
+97ba37f1	in {0} min	pēc {0} min
+9f729c7a	in {0} h {1} min	pēc {0} h {1} min
+efb7d464	in {0} d {1} h	pēc {0} d. {1} h
+ffb8927e	with music	ar mūziku
+fc9f2121	with the bell	ar zvanu
+d54bf80a	Wake with the bell	Modināt ar zvanu
+084e08df	Wake with music	Modināt ar mūziku
+923cd81b	HOUR	ST
+c660918f	MIN	MIN
+fe17feb5	ON	IESL
+1a171ea5	OFF	IZSL
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	ZVANA TIKAI AR ATVĒRTU LIETOTNI
+7a09c413	Special days	Datumi
+94d68eb8	Yearly	Ik gadu
+d859ddea	Delete	Dzēst
+8e9fc432	List is full	Saraksts pilns
+6464a35e	New entry	Jauns ieraksts
+cd019675	Clear done	Noņemt paveiktos
+dba3c44e	Every year	Katru gadu
+57bb9e75	Send as QR	Sūtīt kā QR
+3612e6ee	Scan a QR code	Nolasīt QR
+00e6d0d7	Ring the bell	Zvans
+5716e4e8	Play music	Mūzika
+f2b9779b	Once more	Vēlreiz
+d443aa6b	Reset	Nullēt
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	APLIS / NULLE
+c35a0180	START / STOP	SĀKT / APTURĒT
+15799445	Sticky	Lapiņa
+c97cdda4	Draw	Zīm.
+068653ea	Flip	Anim.
+3f62a771	No date	Bez datuma
+2dd26d62	Delete for good	Dzēst pavisam
+ee024a9b	Restore	Atjaunot
+bdd792a7	Open	Atvērt
+bce3087e	Song at the time	Kas skanēja
+a17fb97b	Weather	Laiks
+0e59a57e	Stamp	Zīmogs
+41349dca	Add a photo	Ielīmēt foto
+0f5d41f0	Previous page	Iepriekšējā lapa
+999af100	Next page	Nākamā lapa
+e2d87b2e	Another day	Cita diena
+b9da9427	Sunny	Saulains
+3504120d	Cloudy	Mākoņains
+2614f826	Rain	Lietus
+4b426d8c	Snow	Sniegs
+d69ab96c	Wind	Vējš
+09bae0fe	Fill	Viss
+8c322f4d	Left	Pa kreisi
+ada46e27	Right	Pa labi
+5cf997cc	Very good	Ļoti labi
+9a7a61bd	Great!	Lieliski!
+1975a5bc	Super!	Teicami!
+1edc8517	Thank you	Paldies
+b162d1d5	Keep going	Tā turpināt
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Attēlu dienasgrāmata
+7f16b5a4	Today’s entry	Šodienas ieraksts
+769b0094	Can't open	Nevar atvērt
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Rūtiņas burtiem
+110142b5	Blank	Tukša
+cc1ad87c	Saved as UTF-8	Saglabāts kā UTF-8
+75cee92d	Redo	Atkārtot
+85f37037	Select all	Atlasīt visu
+1c233f60	Remove photo	Noņemt foto
+c05be597	Attach photo	Pievienot foto
+030000c4	Phone	Tālrunis
+31a1d58d	Computer	Dators
+de8e9348	Keyboard	Taustiņi
+d1f15a88	New sheet	Jauna lapa
+9e87101a	The photo is in the drawer	Foto ir atvilktnē
+6f027b4c	The sheet is full	Lapa ir pilna
+f4b47139	Text too long to edit	Teksts ir par garu labošanai
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	Kur pielīmēt
+eb63e275	Stick	Pielīmēt
+cc1054d8	Erase the time	Dzēst laiku
+5ff4b134	Erase all times	Dzēst visus laikus
+aef4c25e	Plays the music on your SD card	Atskaņo mūziku no SD kartes
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Nevar palaist Fliptune. Vēlreiz iekopējiet lietotni SD kartē.

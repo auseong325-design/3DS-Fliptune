@@ -1,0 +1,854 @@
+key	English	Afrikaans
+# term: song = Liedjie
+# term: artist = Kunstenaar
+# term: album = Album
+# term: cover = Omslag
+# term: playlist = Speellys
+# term: library = Biblioteek
+# term: queue = Waglys
+# term: drawer = Laai
+# term: settings = Instellings
+# term: favorites = Gunstelinge
+# term: shuffle = Skommel
+# term: repeat = Herhaal
+# term: lyrics = Lirieke
+# term: sound effect = Klankeffek
+# term: file = Lêer
+# term: folder = Vouer
+# term: card = Kaart
+# term: screen = Skerm
+# term: screen saver = Skermbewaarder
+# term: memory = Geheue
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connection = Verbind
+# term: pairing = Koppeling
+# term: save = Stoor
+# term: add = Sit in
+# term: remove = Verwyder
+# term: throw away = Gooi weg
+# term: bin = Asblik
+# term: delete = Skrap
+# term: tape = Kasset
+# term: recording = Opname
+# term: note = Nota
+# term: to do = Take
+# term: drawing = Tekening
+# term: picture = Prent
+# term: photo = Foto
+# term: sticker = Plakkers
+# term: flipbook = Blaaiboek
+b0ac4196	Play	Speel
+dca0f492	Library	Biblioteek
+4a7df85b	Queue	Waglys
+d93fcbe7	Drawer	Laai
+5762abce	Settings	Instellings
+09a505fe	Albums	Albums
+40f520f0	Songs	Liedjies
+acf5733c	Artists	Kunstenaars
+4e62646f	Genres	Genres
+c89b7ad3	Folders	Vouers
+6e593284	Playlists	Speellyste
+9c925cbd	Favorites	Gunstelinge
+dd21a09f	Recent	Onlangs
+f5c00cc1	No genre	Geen genre
+0aa5c914	All	Alles
+e9fe8722	Shuffle	Meng
+d4cf0761	Clear	Wis
+7d4b1c10	Clear?	Wis?
+4d54bf84	Save	Stoor
+5f4c0b45	Saved	Gestoor
+45121a44	Edit	Wysig
+0545aeff	Add	Sit in
+0649fc0e	Done	Klaar
+aa54a45c	New playlist	Nuwe speellys
+fc58196b	Next	Hierna
+f851b767	Added	Ingesit
+bff2131e	Next	Volgende
+78832f38	Remove	Verwyder
+90d8f41a	Throw away	Gooi weg
+936b8a09	Throw away?	Weggooi?
+bd2457bd	↑ Up	↑ Op
+95acfad7	Repeat	Herhaal
+8b0eef2f	Shuffle	Skommel
+61850eba	Lyrics	Lirieke
+16a632e5	Menu	Kieslys
+f9c73a65	Off	Af
+1e183115	On	Aan
+d268f633	All	Alles
+4462ef40	One	Een
+44462428	Go to album	Na album
+8ccb4efc	Lyrics timing	Stel lirieke se tyd
+16c64ac2	A-B repeat	Herhaal A-B
+4da8fe75	Sleep timer	Slaaptydhouer
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Ná dié liedjie
+e94d12a0	Song info	Oor liedjie
+9103b524	Title	Titel
+8fc8b527	Artist	Kunstenaar
+e94a18b9	Album	Album
+19a2aac6	Year	Jaar
+37e51c67	Track	Snit
+414ecb27	Length	Duur
+20a96629	Format	Formaat
+4a5769b2	Folder	Vouer
+443cdaf8	File	Lêer
+eb81196c	No music on the card	Geen musiek op die kaart nie
+a6d6f1ea	No favorites	Geen gunstelinge
+df4e6401	Nothing played yet	Nog niks gespeel nie
+1d22518f	No playlists	Geen speellyste
+45477f02	Empty queue	Waglys is leeg
+ce5ef316	Empty playlist	Leë speellys
+58fa0411	Empty folder	Leë vouer
+0b7aa466	No matches	Geen treffers
+5f44dbeb	Not playing	Niks speel nie
+7e19ca2b	Can't play this file	Kan nie dié lêer speel nie
+f8b23184	Loading	Lees…
+3a3f5905	Space	Spasie
+125792f3	Show	Wys
+ea67eccc	Screen	Skerm
+16ba6df0	Sound	Klank
+6b12c152	Controls	Beheer
+93d78b97	Card	Kaart
+fb1e7d43	Theme	Tema
+681bb438	Language	Taal
+8e70aaed	Console language	Stelseltaal
+9ca447ae	Text size	Teksgrootte
+16cde6ad	Normal	Normaal
+8a398253	Large	Groot
+0b2197ad	3D depth	3D-diepte
+c5bd0f9c	Tilt to shine	Kantel vir glans
+af1f5132	Movement	Beweging
+e2adfef1	Screen off	Skerm af
+209990ca	Never	Nooit
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Skermbewaarder
+7271bc38	Clock	Horlosie
+f6b3cdf4	Song	Liedjie
+789e4c45	Analog	Analoog
+75c1529d	Record	Plaat
+6138ac02	Night sky	Naghemel
+3762f45c	Cassette	Kasset
+b482ae2c	Water clock	Waterklok
+0b1d47ea	X  Turn off saver	X  Skermbewaarder af
+c22d431f	Screen saver off	Skermbewaarder af
+497cbe71	Startup	By aanskakel
+8c339a12	Sticky notes	Plaknotas
+a32d955c	Open	Oop
+3db43b04	Folded	Gevou
+ad8e9c6d	Add a note	Voeg nota by
+56bd87e0	Picture	Prent
+6c74bf83	With sound	Met klank
+8c29ad46	Clicks	Klikke
+8ea54697	Paused	Op pouse
+dbbfd32c	Soft	Sag
+4bf7bdd3	Equalizer	Gelykmaker
+5f8118ac	Upper screen	Boonste skerm
+ce27a3e0	Wheel	Wiel
+96764664	List view	Lys
+98188795	Scene	Toneel
+2d744d74	Cover	Omslag
+340bd0fa	Spectrum	Spektrum
+cf44c376	Bass	Bas
+11a8c3ba	Treble	Diskant
+295ca464	Vocal	Sang
+f2de9e5b	Late night	Laatnag
+4ef7dcf6	Headphones	Oorfone
+bdc12df2	Speakers	Luidsprekers
+bd129cdf	Custom	Eie
+13107d1c	Volume leveling	Maak volume gelyk
+336ab123	Song	Liedjie
+136293be	Sound mode	Klankeffek
+ef886534	Radio	Radio
+c14394c8	Tape	Kasset
+ec06de2f	8-bit	8-bis
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Uitvoer
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Skryfhand
+f2cd84e0	Right	Regs
+3c714f08	Left	Links
+bc7c68c7	L/R when closed	L/R as dit toe is
+79225879	Hold L	Hou L in
+ff3d72a9	Hold R	Hou R in
+cf5af281	Hold ZL	Hou ZL in
+5d5677b1	Hold ZR	Hou ZR in
+cec9b587	Default	Standaard
+d87eda32	None	Geen
+8be861c8	Play/pause	Speel/pouse
+265341c8	Previous	Vorige
+b0bea80c	Next	Volgende
+4071e277	Back 5 s	5 s terug
+feb2028f	Forward 5 s	5 s vorentoe
+516c5a1c	Favorite	Gunsteling
+8075716e	Search	Soek
+3afc8b1c	Screens off	Skerms af
+ea86cb6b	Play on startup	Speel by aanskakel
+ce22a94c	Music	Musiek
+dbdf6da9	Rescan card	Lees kaart weer
+71d9be88	Toy leaflets	Speelgoedgidse
+d3295240	Show again	Wys weer
+523b497d	Songs	Liedjies
+5a674186	Skipped files	Oorgeslaan
+e6d540cb	Version	Weergawe
+e5cc1e81	Credits	Erkennings
+f4946cf7	Sun	So
+ad469255	Mon	Ma
+852db12c	Tue	Di
+e779fe40	Wed	Wo
+97902b5f	Thu	Do
+c9f69ea5	Fri	Vr
+d846a6d5	Sat	Sa
+ffc00c04	S	S
+c478f24c	M	M
+776b0fae	T	D
+58944329	W	W
+5ca59b38	T	D
+39954888	F	V
+179aed30	S	S
+5f504f7e	Sunday	Sondag
+2f4b3608	Monday	Maandag
+d4baf722	Tuesday	Dinsdag
+c169060b	Wednesday	Woensdag
+bda06ed3	Thursday	Donderdag
+2723f534	Friday	Vrydag
+056509cd	Saturday	Saterdag
+39e588ca	January	Januarie
+3f20382f	February	Februarie
+60b2c19d	March	Maart
+5a7ae229	April	April
+cd07294d	May	Mei
+9c70e175	June	Junie
+8292bdd0	July	Julie
+68a3d5ba	August	Augustus
+54f5854b	September	September
+18428864	October	Oktober
+71ac0e51	November	November
+5eab6985	December	Desember
+44e27259	Jan	Jan
+c752e28e	Feb	Feb
+4883b43e	Mar	Mrt
+28b555cc	Apr	Apr
+b87e6be0	May	Mei
+508795b2	Jun	Jun
+c4042c89	Jul	Jul
+6bfc47ba	Aug	Aug
+54b79b54	Sep	Sep
+582f7302	Oct	Okt
+99267dfa	Nov	Nov
+8862411e	Dec	Des
+2ebf0162	Jan {0}	{0} Jan
+77174ca3	Feb {0}	{0} Feb
+7bd50f11	Mar {0}	{0} Mrt
+afb03789	Apr {0}	{0} Apr
+5f5bf736	May {0}	{0} Mei
+95beb07f	Jun {0}	{0} Jun
+342ec836	Jul {0}	{0} Jul
+ab78615f	Aug {0}	{0} Aug
+ccf37ce3	Sep {0}	{0} Sep
+50aeed8d	Oct {0}	{0} Okt
+e5dc20e3	Nov {0}	{0} Nov
+47fa3649	Dec {0}	{0} Des
+3357807d	The graphics chip has stopped	Die grafiese skyfie het gaan staan
+4e609a2b	Turn the console off and on again	Skakel die konsole af en weer aan
+a37dc928	Details are saved on the SD card	Besonderhede is op die SD-kaart gestoor
+7322cb91	Added	Ingesit
+be0f0b3d	Add all	+ Alles
+d633b2e9	{0} song|{0} songs	{0} liedjie|{0} liedjies
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} u {1} min
+57253e7b	{0} h	{0} u
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Lees {0}…
+5cd4ecab	{0} added|{0} added	{0} bygevoeg|{0} bygevoeg
+a66992af	{0} song|{0} songs	{0} liedjie|{0} liedjies
+69b920a5	{0} album|{0} albums	{0} album|{0} albums
+fdf57905	{0} artist|{0} artists	{0} kunstenaar|{0} kunstenaars
+8ca59c18	Stopped: too many files won't play	Gestop omdat te veel lêers nie speel nie
+2ade8a90	Heavy for this 3DS: it may skip	Swaar vir dié 3DS. Klank kan haak
+1c2e4bb0	Too much for this 3DS: the sound skips	Te swaar vir dié 3DS. Klank haak
+7205b718	No sound: restart the app	Geen klank nie. Herbegin die toepassing
+65e57abc	Paused: headphones unplugged	Pouse · oorfone ontkoppel
+129b1184	Paused: closed without headphones	Pouse · toegemaak sonder oorfone
+371743e5	Unpacking · {0}%	Pak tans uit · {0}%
+7aa8ca53	Going to {0} · {1}%	Spring na {0} · {1}%
+1ea323cb	Card full	Kaart vol
+b8a0aca7	Can't write to the card	Kan nie op kaart skryf nie
+787e25ca	No card	Geen kaart
+d4a8b5ef	{0} song added|{0} songs added	{0} liedjie bygevoeg|{0} liedjies bygevoeg
+d27df6fc	{0} song gone|{0} songs gone	{0} liedjie weg|{0} liedjies weg
+aafaec1e	Too many songs: some are left out	Te veel liedjies. Party is uitgelaat
+106756e5	Not enough memory	Te min geheue
+f9c88859	Not changed	Onveranderd
+544b16f4	Only {0} song saved|Only {0} songs saved	Net {0} liedjie gestoor|Net {0} liedjies gestoor
+440f2405	Timer: any button stops it	Tydhouer · enige knoppie stop dit
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Wekker · Y sluimer 5 min, ander knoppies stop dit
+a93616bc	File missing	Lêer weg
+a7d07506	Password-protected	Met wagwoord beskerm
+c3ba5d58	Split archive	Gesplete argief
+bda2c069	Format not supported	Formaat nie ondersteun nie
+8a70480d	Damaged file	Beskadigde lêer
+d57f2f0a	Can't read the card	Kan nie die kaart lees nie
+5e3d869a	File too big	Lêer te groot
+22b45a3f	Too heavy for this 3DS	Te swaar vir dié 3DS
+111d6ee9	Stopped	Gestop
+23e8202b	No answer from the camera	Kamera reageer nie
+059b4284	Photo not saved	Foto nie gestoor nie
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X draai die film aan, A neem ’n foto. Tik op die venstertjie om deur te kyk
+36af5561	Tap its body and the lens looks at you	Tik op die kamera: die lens kyk na u
+fabe7c84	Tap a print to see it among the photos	Tik op ’n afdruk om dit tussen die foto’s te sien
+2496bf7c	Sorry!	Mis
+aaa22f56	try again	Probeer weer
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Draai die slinger heeltemal om: ’n kapsule kom uit
+f9ce8184	Tap the slip to play the song on it	Tik op die briefie om die liedjie daarop te speel
+b8bce023	Tap the slip that stands in front to see the last capsule again	Tik op die briefie voor om die laaste kapsule weer te sien
+65d3616b	Draw circles on a hub to wind the tape	Trek sirkels om die spil om die band te spoel
+53775c1b	Drag it to turn it. Press X for side B	Sleep om te draai. Druk X vir kant B
+6863914b	Tap the pencil to take it out, a hub to put it back	Tik op die potlood om dit uit te haal en op die gat om dit terug te sit
+479a2f58	Drag the case to turn it, tap it to open it	Sleep die houer om dit te draai en tik om dit oop te maak
+39a246e8	Turn the disc to wind. The red light is where it reads	Draai die skyf om te spoel. Die rooi lig wys waar dit lees
+f6f46365	Tap the pencil: the disc spins on it	Tik op die potlood om die skyf daarop te laat draai
+f974d706	Drag it to turn it. Tap the mat to put it straight	Sleep om te draai. Tik op die mat om dit reg te sit
+da06911a	Tap the label: into the drive	Tik op die etiket om dit in die aandrywer te sit
+70544adb	Slide the tab on the back: the label is locked	Skuif die lip agter om die etiket te sluit
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y sit dit onderstebo. Sleep om dit na enige kant te draai
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Draai die sleutel om op te wen. Tik op die hout vir ’n ander wysie
+e3aabb60	Stickers from the drawer can take the snowman's place	Plakkers uit die laai kan die sneeuman se plek inneem
+de2d6386	Turn the ring: the pieces of glass tumble	Draai die ring: die stukkies glas tuimel
+268b17d5	Lean the console: they fall to that side	Kantel die konsole: hulle val na daardie kant
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Tik op die glas: hulle spring. Sleep: die prent beweeg
+d439d81e	Tap a name: another kind of switch goes in	Tik op ’n naam om ’n ander skakelaar in te sit
+daea3a55	Press slowly with the circle pad: its force is drawn	Druk stadig met die sirkelblad: die krag word geteken
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Sleep die mat om te draai. Tik op die mat om dit reg te sit
+ef80ffe9	Push the screen sideways or press X to rotate it	Druk die kop sywaarts of druk X: die skerm lê dwars
+caa020ff	A connects to TENA, where the paper plane is	A koppel aan TENA: daar is die papiervliegtuig
+1c66d44f	Turn the crank, or wind the key on the left and let go	Draai die slinger, of wen die sleutel links op en laat los
+50a7f2cb	Tap the name to choose from all the tunes	Tik op die naam om uit al die wysies te kies
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Tik op die silinder: dit rol oop vir u eie wysie
+9573a898	Make a new tune	Nuwe wysie
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Die asblik is vol. As hierdie wysie ingaan, is die oudste ding daarin vir altyd weg
+ef2ffafd	Keep	Hou
+32a0b1e3	Move to bin	Na asblik
+cf901911	Tap the star on its strap: it becomes a heart	Tik op die ster aan die bandjie: dit word ’n hart
+c23b08f5	Closed, press the side button twice: it rings	Druk die syknoppie twee keer terwyl dit toe is: dit lui
+75f056db	Call 116 for the time. Hold * for silent mode	Bel 116 vir die tyd. Hou * in vir stil modus
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Blaas in die mikrofoon. Die teken links stel hoe goed dit hoor
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Tik op die kraal vir ander papier, die stokkie langsaan vir ’n ander een
+52ddae9d	Drag the empty mat to turn all of it	Sleep die leë mat om alles te draai
+a4e7f192	Best	Rekord
+6afa2686	The yellow pumps are strongest in the middle	Die geel pompe is in die middel die sterkste
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Hou die blou rand vas om te kantel. Tik op die pyle om dit om te draai
+640f8f62	The sign at the left: bubbles that rise to the song	Die teken links: borrels wat saam met die liedjie styg
+8261e579	Take one end and swing it over to the side	Vat een punt en swaai dit na die kant
+46899043	Tap the box: to the stairs, then into two hands	Tik op die boks: na die trap, dan in twee hande
+309958b4	Tap the cover: the spring takes its colors	Tik op die omslag: die veer kry sy kleure
+bc21c7f3	The Red Bus	Die rooi bus
+71b3a318	The Last Bus	Die laaste bus
+024d617c	Hold one side down to see the next song	Hou een kant in om die volgende liedjie te sien
+93c4ff65	Press A while you do: that song plays	Druk intussen A: daardie liedjie speel
+a1023cbe	Drag the mat to turn it: there is print on the back	Sleep die mat om te draai: daar is druk op die agterkant
+ded6bd62	Tap a lens to look inside	Tik op ’n lens om binne te kyk
+4d8f6087	Pull the disc out at the top: the next one goes in	Trek die skyf bo uit: die volgende een gaan in
+85a7ef89	The last disc has the photos from the disposable camera	Die laaste skyf het die foto’s van die kamera
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Soek PC
+05024610	Check PC address	Toets PC-adres
+bfa0f815	PC address	PC-adres
+a2755184	Finding a PC	Soek PC…
+2c5d3e26	Connecting	Verbind…
+9f324b5b	Checking PC	Toets PC…
+9d28b343	Checking pairing	Toets koppeling…
+8e58f378	Files	Lêers
+d2b143e9	Connected	Verbind
+25c77634	Sending to PC	Stuur na PC…
+a384f813	Receiving from PC	Ontvang van PC…
+bc036823	Syncing	Sinkroniseer
+24236f0f	Checking SD	Toets SD…
+fe83f5bb	Starting Wi-Fi	Begin Wi-Fi…
+0dafdc1f	Can't read SD	SD onleesbaar
+86a554bb	Damaged pairing	Koppeling beskadig
+56ad8f28	Ready	Gereed
+7a63052a	SD full	SD vol
+9b779eae	Invalid address	Ongeldige adres
+c83d08e3	Lid closed	Deksel toe
+64596711	Disconnected	Ontkoppel
+f5a516fa	Timed out	Tyd verstreke
+620e1498	Link lost	Verbreek
+b2741042	Pairing mismatch	Ander PC gekoppel
+8111edb9	PC check failed	PC-toets misluk
+94ba738f	Link error	Verbindingsfout
+fb9bec77	Wi-Fi setup	Stel Wi-Fi op
+e49f9f1d	Open Fliptune on PC	Open Fliptune op PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Selfde netwerk as PC
+fe0a355a	Enter PC address	Tik PC-adres in
+08a4a8a1	Check paired PC	Toets gekoppelde PC
+eff1bcbd	Then, on the PC	Op PC ná herverbinding
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Wek PC
+f9fe4959	Restart Fliptune	Herbegin Fliptune
+8a09d020	Restart PC app	Herbegin PC-program
+82af0255	Power off 3DS	Skakel 3DS af
+fed499df	Check SD card	Toets SD-kaart
+1f7c4704	Free space on SD	Maak plek op SD
+22d7b86d	Reading pairing	Lees koppeling…
+f1132893	Paired PC	Gekoppelde PC
+d9ee79f0	Same network	Dieselfde netwerk
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Laai
+57ad8996	Tap the router	Tik op die roeteerder
+8d26e267	Tap Connect	Tik op Verbind
+4fbe3254	Open PC app	Open PC-program
+4799fe2c	Put SD in PC	Sit SD in PC
+d98cfe06	SD back in 3DS	SD terug in 3DS
+f99456db	Turn 3DS on	Skakel 3DS aan
+f7752939	Done	Klaar
+acb6d12a	SD error	SD-fout
+05d16a7c	File exists	Lêer bestaan
+2c5aca8f	Canceled	Gekanselleer
+72b5d522	Retry	Herprobeer
+af93bff1	Empty	Leeg
+6171b369	Copy failed	Kopieer het misluk
+f4f511fa	Refused	Geweier
+46db8d0f	After pairing	Ná koppeling
+ec9b5c5c	Canceling	Kanselleer…
+a02af55f	PC remote	Beheer PC
+18c0283b	Left	Oor
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Vergelyk lyste…
+20db550d	Waiting for files	Wag vir lêers…
+53107237	Song missing	Liedjie weg
+1d2ead66	PC app · Connect	PC-program · Connect
+dfc1a913	Now playing	Speel tans
+e0c1e7b6	Turn on sharing	Skakel deling aan
+51303b8e	No song	Geen liedjie
+5eb68023	Saved in Notes	As nota gestoor
+dd73e98b	Note	Nota
+743c9b01	PC on this network	PC op dié netwerk
+4bb30627	SD card	SD-kaart
+617927d4	SD paired	SD gekoppel
+7e228025	Not connected	Nie verbind nie
+f4f38a86	Same network	Dieselfde netwerk
+af9168c4	Retry link	Verbind weer
+f3cc32ba	My address	My adres
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Kanselleer
+68de51cf	B  Disconnect	B  Ontkoppel
+a7e04814	A  Check SD	A  Toets SD
+de2b6c35	A  Check SD	A  Toets SD
+c8a5d7a9	A  Connect	A  Verbind
+804b252a	Y  Setup	Y  Opstel
+0b0e8adc	Y  Next steps	Y  Volgende stappe
+f8365148	Y  Address	Y  Adres
+f876949c	X  My PCs	X  My PC’s
+3d298e92	B  Back	B  Terug
+da8bedc6	X  Remote	X  Beheer
+be3d6aa6	A  Cancel	A  Kanselleer
+bf3731a7	Y  Resume	Y  Hervat
+1b8c3ba2	Pause	Pouse
+8affd60e	Prev	Vorige
+30cc9b21	Mute	Demp
+48beea5c	Y  Cover	Y  Omslag
+c1941f68	Y  Lyrics	Y  Lirieke
+69afaf09	Close	Sluit
+9977bce3	For	Vir
+6468990c	Date	Datum
+37842c34	To side A	Na kant A
+c20c9dc2	To side B	Na kant B
+9b6dc52b	Play from here	Speel van hier
+f3496563	Up	Op
+8e84519c	Down	Af
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Rooi
+4af8c1a1	Blue	Blou
+e3b67b9a	Pink	Pienk
+ace358f8	Wine	Wynrooi
+43b67182	Undo	Ontdoen
+5229ea91	Add this song	Voeg dié liedjie by
+ddfb61cd	Add the whole queue	Voeg hele waglys by
+4d8750c5	Write a title	Skryf ’n titel
+ccc6451b	Color	Kleur
+602b80a1	New tape	Nuwe kasset
+7b8a0c0a	Eject	Haal uit
+a6f45917	Add songs	+ Liedjies
+1c548bae	Play	Speel
+e003cafd	More	Meer
+c0bc1fc9	Side A	Kant A
+ce8d2ff1	Side B	Kant B
+6b2d61c4	Empty book	Leë boek
+2305ee2c	Auto	Outo
+0b04acd4	Korean	Koreaans
+392ce32c	Japanese	Japannees
+2ab6bf26	Chinese	Chinees
+fa02dedb	Western	Westers
+4c14284a	Unfold the corner	Vou hoek oop
+37fd1e33	Fold the corner	Vou hoek om
+e17e8c98	Contents	Inhoud
+67810239	Find	Soek
+d083dbe8	Enlarge	Vergroot
+ec803cf1	Wide	Wyd
+f7d70fae	Paper	Papier
+440837a8	White	Wit
+58ed7e7a	Cream	Room
+8af82e7b	Night	Nag
+880886e9	Hold sideways	Hou sywaarts
+5fbf63a1	Upper screen left	Boonste skerm links
+348b9ded	Upper screen right	Boonste skerm regs
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Blaai outomaties
+893952b1	Encoding	Kodering
+80ce4695	Plain text	Gewone teks
+454a0e98	Back to my place	Terug na my plek
+e5b90ec5	Not found	Nie gevind nie
+1c235732	Picture too big	Prent te groot
+9838525a	Picture not supported	Prent nie ondersteun nie
+2df465f7	Damaged picture	Prent beskadig
+e89bc7d6	Password-protected	Met wagwoord gesluit
+87969544	View-only HWP	HWP net vir lees
+5cccd6d5	Old HWP document	Ou HWP-dokument
+85250d0d	Can't open RAR or 7Z	Kan nie RAR of 7Z oopmaak nie
+771fbff5	Split ZIP file	Verdeelde ZIP-lêer
+89ffe545	Compression not supported	Kompressie nie ondersteun nie
+3eed62cd	Book too big	Boek te groot
+620799a1	Not on the card	Nie op die kaart nie
+0b8abddb	No books	Geen boeke
+741a9b54	Searching	Soek…
+545a48d8	{0} page|{0} pages	{0} bladsy|{0} bladsye
+e84361f3	New	Nuut
+903f2591	Start	Begin
+c52f0dea	Page {0}	Bladsy {0}
+c933c53c	Folded corner	Omgevoude hoek
+4352c79b	needs {0}	vereis {0}
+aa677505	up to {0} on this 3DS	tot {0} op dié 3DS
+38033abe	up to {0} {1}	tot {0} {1}
+04de6bbe	Can't read this file	Kan nie dié lêer lees nie
+f34b1c2b	Film files	Videolêers
+292ecf86	From the start	Van voor af
+441965f8	Subtitles	Onderskrif
+4642599d	Subtitle time −0.5	Onderskrifte −0,5 s
+b07ac493	Subtitle time +0.5	Onderskrifte +0,5 s
+245f86fa	Picture	Beeld
+a56325c2	3D	3D
+74850a15	Play anyway	Speel tog
+944970e0	Rewind	Spoel terug
+e9460db4	No films	Geen films
+ae885513	Fill	Vul
+fb816f4f	Fit	Pas
+e5c5feb6	L|R	L|R
+057362be	R|L	R|L
+a8a54994	T|B	B|O
+677ed328	B|T	O|B
+d9927230	Left | Right	Links | Regs
+18154b3a	Right | Left	Regs | Links
+4df61210	Top | Bottom	Bo | Onder
+707a08f2	Bottom | Top	Onder | Bo
+d7d00187	Subtitle time {0}	Onderskrifte {0} s
+01c38bf1	Quality	Gehalte
+9ebb08a8	Reload	Herlaai
+b8031bd6	Effects	Effekte
+67661478	New copy	Nuwe kopie
+82e3622c	Rename	Hernoem
+57d3ee73	Unpin	Maak los
+182440b5	Pin to song	Heg aan liedjie
+3855d14d	Bin	Asblik
+414f4b9e	{0} s left	{0} s oor
+8c1bdcb6	{0} min left	{0} min oor
+0c1459dd	High	Hoog
+0334e6af	Standard	Standaard
+1ade13e9	Too short	Te kort
+3eea17df	End of tape	Einde van band
+51509468	Stopped	Gestop
+7eb47e68	Mic stopped	Mikrofoon af
+a11d9294	Card too slow	Kaart te stadig
+d695dbac	Bad tape	Band onleesbaar
+ce5bb871	Check card	Toets kaart
+dfda678b	Copying	Kopieer…
+4e181063	Writing	Skryf…
+1321a1de	Recording	Neem op…
+59228aac	Blank tape	Leë kasset
+997111a1	Microphone	Mikrofoon
+2bb3b499	Recording	Opname
+c1ad667b	Tapes	Kassette
+d7ae3c1b	No recordings	Geen opnames
+1bc57414	Recorder	Opnemer
+d98eefe4	No effect	Geen effek
+631400ff	Slow	Stadig
+72f0038e	Fast	Vinnig
+21b16825	Reverse	Agteruit
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Skryf
+f0b27561	Now playing	Speel tans
+c59babfd	To do	Take
+ec7f4215	Clipboard	Knipbord
+c4395836	Omit password	Sonder wagwoord
+36e1d56f	Save password	Stoor wagwoord
+1312eb12	Scan now	Skandeer
+e32e9afd	Pick photo	Kies foto
+617041ff	Flip cam	Wissel
+b970804a	Make QR	Maak QR
+00ce08a3	Save note	Stoor nota
+f1bb18d8	Copy	Kopieer
+ef78eea9	Show QR	Wys QR
+f437705d	Password	Wagwoord
+4e327072	To-do list	Na taaklys
+761ff238	Back	Terug
+0faf3886	Previous	Vorige
+dbf932d6	Paste	Plak
+6e2c072b	Photo	Foto
+2054a828	Loading to-do list	Laai take…
+9b4f7466	No QR code found	Geen QR-kode gevind nie
+ddaf89bc	Already scanned	Reeds geskandeer
+e0a8683c	Camera unavailable	Kamera nie beskikbaar nie
+2d4568ef	Note saved	Nota gestoor
+c22b95ca	Copied	Gekopieer
+28ea6981	Photo missing	Foto weg
+860015ae	Note not saved	Nota nie gestoor nie
+b77f9aa9	Saving note	Stoor nota…
+044e91fc	No text	Geen teks
+cbee6f47	No songs	Geen liedjies
+3dea8ec2	Slide to scroll	Vee op of af
+a1667019	Scan complete	Klaar geskandeer
+86cc7683	Inner · Auto scan	Binne · Outo-skandering
+a50e2f97	Outer · Auto scan	Buite · Outo-skandering
+e064a999	Making a QR code	Maak QR-kode…
+ac1d1677	Scanning the photo	Skandeer foto…
+701149b2	Try another photo	Probeer ’n ander foto
+f998a626	Scan a photo	Skandeer ’n foto
+32797993	Frame the QR code	Pas die QR-kode in die raam
+8199fce0	Text for your QR code	Teks vir QR-kode
+f57d5a9c	To mixtape	Na mixtape
+7da157fb	Retry	Herprobeer
+22da10f5	Rescan	Herskandeer
+1af0ea89	Name	Naam
+c4916c18	Email	E-pos
+1299d6e8	Phone	Foon
+b1b8061d	Address	Adres
+74d1ddba	Start	Begin
+2569ce06	End	Einde
+16aa0ee0	Place	Plek
+f025aa15	Text	Inhoud
+41e422a1	To	Aan
+1cb27f6e	Other	Ander
+f63858e5	Text	Teks
+9ddca59f	Playlist	Speellys
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontak
+c5ec0806	Phone	Foon
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Ligging
+5a3bea3e	Event	Afspraak
+b4b5c31a	Every song	Per liedjie
+d58450bc	Put in	Sit in
+480466a8	Slide show	Skyfievertoning
+2084c79e	Cut a sticker	Knip plakker uit
+981e84a5	Adjust 3D	Stel 3D in
+b2444ffb	Back of the photo	Agterkant
+48bb3d88	Stop	Stop
+8a7e3f91	No photos	Geen foto’s
+6252fc8b	Can't open this photo	Kan nie dié foto oopmaak nie
+0add3143	Again	Weer
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Foto’s
+6cdbbab4	Prints	Afdrukke
+631f5514	From	Van
+7e14af82	Not saved	Nie gestoor nie
+4e511f37	Outer	Buite
+86f57894	Inner	Binne
+df0f0a18	Curtain	Gordyn
+90bad9df	Decorate	Versier
+e95bd15d	Four	Vier
+b6657035	Single	Enkel
+b21535b4	Original	Oorspronklik
+265350c2	Shoot	Neem
+c6a7ac91	Cancel	Kanselleer
+e9faa5d9	Place	Plaas
+b5ee6fb9	Too long	Te lank
+31bcee53	Stickers	Plakkers
+141cccd2	Pen	Pen
+bd35afd1	Glitter	Glinster
+3c81867f	Text	Teks
+732419fc	Frames	Rame
+fe70cb27	Film	Film
+a63987bd	Redo	Herdoen
+b6856689	Hand	Hand
+e448aca9	Print	Druk
+6f6c02d5	Bold	Vet
+2623e702	Slow	Stadig
+25880ef8	Song length	Liedjieduur
+2e55afd2	Pause	Pouse
+9048cf0a	Replay	Herspeel
+42d3b358	Continue	Gaan voort
+3a899fa7	White	Wit
+66723047	Lines	Lyne
+7352800e	Squares	Blokkies
+f4199c1a	Kraft	Bruin
+9cb4060a	Black	Swart
+adfc06c3	Chalkboard	Swartbord
+e500e222	Long	Lank
+1319c8ef	Dots	Stippe
+669c0145	Cover of the song	Liedjie-omslag
+491cdb63	Cover of the album	Albumomslag
+487d55c7	Back	Agter
+5c6b59d3	Front	Voor
+9f19cc53	Layers	Lae
+711da82a	Mirror drawing	Teken in spieëlbeeld
+7cdaec2e	Show grid	Wys rooster
+810975fa	Use as cover	Gebruik as omslag
+700f79c1	Replay drawing	Speel tekening weer
+823cec8b	New drawing	Nuwe tekening
+aea79921	Hide other layer	Steek ander laag weg
+3fc18a38	Swap layers	Ruil lae om
+a211854b	Merge layers	Voeg lae saam
+b655a9e0	Clear this layer	Maak laag skoon
+a77e7269	Flip horizontally	Keer horisontaal om
+0f55eacd	Flip vertically	Keer vertikaal om
+8b5b9cec	Layer depth	Laagdiepte
+edffea33	Trace over it	Trek foto na
+2a27c7d3	Paste into drawing	Plak in tekening
+ba5c4e93	Remove photo below	Verwyder foto onder
+1395c316	This song	Dié liedjie
+978573c0	This album	Dié album
+f5c976a3	Not a cover	Geen omslag
+90f4c870	Flip	Keer om
+30ea3f06	Duplicate	Dupliseer
+8f0d2382	Save as stamp	Stoor as stempel
+9a585c92	Line	Lyn
+24f744bf	Box	Reghoek
+3bf6801e	Circle	Sirkel
+f4d40170	Filled box	Vol reghoek
+88328d5b	Filled circle	Vol sirkel
+c3871605	Throw away stamp	Gooi stempel weg
+54a024a8	Can't open this drawing	Kan nie dié tekening oopmaak nie
+1132e0a4	Turn	Draai
+bdc8e391	None yet	Nog niks
+cb44c124	My own	My eie
+fca26103	CRAYONS	WASKRYTE
+ec176ae7	New page	Nuwe bladsy
+153ba88d	Speed	Spoed
+bd361a66	See-through pages	Deurskynbladsye
+bb32cc88	New flipbook	Nuwe blaaiboek
+ec813518	Follow the song	Volg die liedjie
+139f8e73	Songs of {0}	Liedjies van {0}
+dbf945e9	Count plays	Tel kere gespeel
+dd60cb70	{0} day|{0} days	{0} dag|{0} dae
+4532a09e	{0} time|{0} times	{0} keer|{0} keer
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Skeur af
+769bb516	Clear memory	Wis geheue
+89c14991	Can't divide by 0	Kan nie deur 0 deel nie
+4007bf08	Over 12 digits	Meer as 12 syfers
+048f8f49	No date	Geen datum
+8e14c0ca	This day	Dié dag
+d2b8e5af	Sticky note	Plaknota
+b02e2cb4	Drawing	Tekening
+0f34aa8c	Diary	Dagboek
+8533633f	Flipbook	Blaaiboek
+9573ac14	Voice	Stem
+ac272c44	Today	Vandag
+98e618fa	Previous month	Vorige maand
+284fe4ae	Next month	Volgende maand
+e03b9a43	To-do for this day	Take vir dié dag
+5b45e5a0	Special day	Jaardag
+f95bcdce	Today	Vandag
+c2e4f916	in {0} day|in {0} days	oor {0} dag|oor {0} dae
+868ea4a8	{0} day ago|{0} days ago	{0} dag gelede|{0} dae gelede
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	Een keer
+7ab3f15e	Every day	Elke dag
+c3133494	Mon-Fri	Ma–Vr
+c6f23d62	Sat, Sun	Sa, So
+51c96aab	Snooze	Sluimer
+97ba37f1	in {0} min	oor {0} min
+9f729c7a	in {0} h {1} min	oor {0} u {1} min
+efb7d464	in {0} d {1} h	oor {0} d {1} u
+ffb8927e	with music	met musiek
+fc9f2121	with the bell	met die klok
+d54bf80a	Wake with the bell	Word wakker met die klok
+084e08df	Wake with music	Word wakker met musiek
+923cd81b	HOUR	UUR
+c660918f	MIN	MIN
+fe17feb5	ON	AAN
+1a171ea5	OFF	AF
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	LUI NET TERWYL DIE SPELER OOP IS
+7a09c413	Special days	Dae
+94d68eb8	Yearly	Jaarliks
+d859ddea	Delete	Skrap
+8e9fc432	List is full	Lys is vol
+6464a35e	New entry	Nuwe item
+cd019675	Clear done	Wis voltooides
+dba3c44e	Every year	Elke jaar
+57bb9e75	Send as QR	Stuur as QR
+3612e6ee	Scan a QR code	Lees QR
+00e6d0d7	Ring the bell	Lui die klok
+5716e4e8	Play music	Speel musiek
+f2b9779b	Once more	Nog eens
+d443aa6b	Reset	Na nul
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	RONDE / NUL
+c35a0180	START / STOP	BEGIN / STOP
+15799445	Sticky	Plakkie
+c97cdda4	Draw	Prent
+068653ea	Flip	Blaai
+3f62a771	No date	Geen datum
+2dd26d62	Delete for good	Skrap permanent
+ee024a9b	Restore	Herstel
+bdd792a7	Open	Open
+bce3087e	Song at the time	Liedjie van toe
+a17fb97b	Weather	Weer
+0e59a57e	Stamp	Stempel
+41349dca	Add a photo	Plak foto in
+0f5d41f0	Previous page	Vorige bladsy
+999af100	Next page	Volgende bladsy
+e2d87b2e	Another day	Ander dag
+b9da9427	Sunny	Sonnig
+3504120d	Cloudy	Bewolk
+2614f826	Rain	Reën
+4b426d8c	Snow	Sneeu
+d69ab96c	Wind	Wind
+09bae0fe	Fill	Vol
+8c322f4d	Left	Links
+ada46e27	Right	Regs
+5cf997cc	Very good	Baie goed
+9a7a61bd	Great!	Pragtig!
+1975a5bc	Super!	Uitstekend!
+1edc8517	Thank you	Dankie
+b162d1d5	Keep going	Hou so aan
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Prentedagboek
+7f16b5a4	Today’s entry	Vandag se inskrywing
+769b0094	Can't open	Kan nie oopmaak nie
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Letterblokkies
+110142b5	Blank	Blanko
+cc1ad87c	Saved as UTF-8	Gestoor as UTF-8
+75cee92d	Redo	Herdoen
+85f37037	Select all	Kies alles
+1c233f60	Remove photo	Haal foto af
+c05be597	Attach photo	Heg foto aan
+030000c4	Phone	Foon
+31a1d58d	Computer	Rekenaar
+de8e9348	Keyboard	Sleutels
+d1f15a88	New sheet	Nuwe vel
+9e87101a	The photo is in the drawer	Die foto is in die laai
+6f027b4c	The sheet is full	Die vel is vol
+f4b47139	Text too long to edit	Teks te lank om te wysig
+a1e1bff3	{1}/{0}	{1}-{0}
+30490998	Stick to	Plak op
+eb63e275	Stick	Plak op
+cc1054d8	Erase the time	Vee tyd uit
+5ff4b134	Erase all times	Vee alle tye uit
+aef4c25e	Plays the music on your SD card	Speel die musiek op jou SD-kaart
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune kan nie begin nie. Kopieer die toepassing weer na die SD-kaart.

@@ -1,0 +1,24 @@
+# The start after stop.txt (--after <its output>): plainer pictures, and every page can still be used.
+wait 9s
+shot start
+touch 96 14
+wait 1s
+shot lists
+press A
+wait 3s
+expect playing
+shot song
+touch 32 14
+wait 1s
+shot play
+touch 160 14
+wait 1s
+shot queue
+touch 224 14
+wait 1s
+shot drawer
+touch 288 14
+wait 1s
+shot settings
+expect playing
+expect gaps 0

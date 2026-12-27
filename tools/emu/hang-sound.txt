@@ -1,0 +1,23 @@
+# The thread of the sound goes round and never rests. It goes before all others, so everything stands still until the worker, on
+# another core, has seen it for nine seconds and sends it behind them. After that: the pages, the line that nothing is heard,
+# HOME, sleep and the end. trouble.log says "stands still: sound" and "did not come home at the end: sound".
+wait 11s
+touch 96 14
+wait 2s
+press A
+wait 5s
+expect playing
+hang sound
+wait 14s
+touch 32 14
+wait 1s
+shot alive
+wait 10s
+shot told
+away home
+wait 6s
+shot after-home
+away asleep
+wait 6s
+shot after-sleep
+close

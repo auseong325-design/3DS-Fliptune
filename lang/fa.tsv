@@ -1,0 +1,854 @@
+key	English	Persian
+# term: song = آهنگ
+# term: artist = هنرمند
+# term: album = آلبوم
+# term: cover = جلد
+# term: playlist = فهرست پخش
+# term: library = کتابخانه
+# term: queue = صف
+# term: drawer = کشو
+# term: settings = تنظیمات
+# term: favorites = محبوب‌ها
+# term: shuffle = تصادفی
+# term: repeat = تکرار
+# term: lyrics = متن آهنگ
+# term: sound effect = جلوهٔ صوتی
+# term: file = فایل
+# term: folder = پوشه
+# term: card = کارت
+# term: screen = نمایشگر
+# term: screen saver = محافظ صفحه
+# term: memory = حافظه
+# term: PC = رایانه
+# term: Wi-Fi = Wi-Fi
+# term: connection = اتصال
+# term: pairing = جفت‌سازی
+# term: save = ذخیره
+# term: add = افزودن
+# term: remove = برداشتن
+# term: throw away = به سطل
+# term: bin = سطل
+# term: delete = حذف
+# term: tape = نوار
+# term: recording = صدای ضبط‌شده
+# term: note = یادداشت
+# term: to do = کارها
+# term: drawing = نقاشی
+# term: picture = تصویر
+# term: photo = عکس
+# term: sticker = برچسب‌ها
+# term: flipbook = دفتر پویانمایی
+b0ac4196	Play	پخش
+dca0f492	Library	کتابخانه
+4a7df85b	Queue	صف
+d93fcbe7	Drawer	کشو
+5762abce	Settings	تنظیمات
+09a505fe	Albums	آلبوم‌ها
+40f520f0	Songs	آهنگ‌ها
+acf5733c	Artists	هنرمندان
+4e62646f	Genres	سبک‌ها
+c89b7ad3	Folders	پوشه‌ها
+6e593284	Playlists	فهرست‌ها
+9c925cbd	Favorites	محبوب‌ها
+dd21a09f	Recent	اخیر
+f5c00cc1	No genre	بدون سبک
+0aa5c914	All	همه
+e9fe8722	Shuffle	تصادفی
+d4cf0761	Clear	تخلیه
+7d4b1c10	Clear?	تخلیه شود؟
+4d54bf84	Save	ذخیره
+5f4c0b45	Saved	ثبت شد
+45121a44	Edit	ویرایش
+0545aeff	Add	افزودن
+0649fc0e	Done	پایان
+aa54a45c	New playlist	فهرست جدید
+fc58196b	Next	بعدی
+f851b767	Added	افزوده
+bff2131e	Next	بعدی
+78832f38	Remove	برداشتن
+90d8f41a	Throw away	به سطل
+936b8a09	Throw away?	حذف شود؟
+bd2457bd	↑ Up	↑ بالا
+95acfad7	Repeat	تکرار
+8b0eef2f	Shuffle	تصادفی
+61850eba	Lyrics	متن آهنگ
+16a632e5	Menu	منو
+f9c73a65	Off	خاموش
+1e183115	On	روشن
+d268f633	All	همه
+4462ef40	One	یکی
+44462428	Go to album	به آلبوم
+8ccb4efc	Lyrics timing	زمان‌بندی متن آهنگ
+16c64ac2	A-B repeat	تکرار A-B
+4da8fe75	Sleep timer	زمان‌سنج خواب
+c7ce9679	15 min	15 دقیقه
+b62f6a69	30 min	30 دقیقه
+dc778ddd	60 min	60 دقیقه
+2f010ccd	90 min	90 دقیقه
+493b0d6f	min	دقیقه
+9b18cdb6	After this song	پس از این آهنگ
+e94d12a0	Song info	اطلاعات آهنگ
+9103b524	Title	عنوان
+8fc8b527	Artist	هنرمند
+e94a18b9	Album	آلبوم
+19a2aac6	Year	سال
+37e51c67	Track	شماره
+414ecb27	Length	مدت
+20a96629	Format	قالب
+4a5769b2	Folder	پوشه
+443cdaf8	File	فایل
+eb81196c	No music on the card	روی کارت موسیقی نیست
+a6d6f1ea	No favorites	محبوب‌ها خالی است
+df4e6401	Nothing played yet	هنوز چیزی پخش نشده
+1d22518f	No playlists	فهرستی نیست
+45477f02	Empty queue	صف خالی است
+ce5ef316	Empty playlist	فهرست خالی
+58fa0411	Empty folder	پوشهٔ خالی
+0b7aa466	No matches	چیزی پیدا نشد
+5f44dbeb	Not playing	چیزی پخش نمی‌شود
+7e19ca2b	Can't play this file	پخش این فایل ممکن نیست
+f8b23184	Loading	خواندن…
+3a3f5905	Space	فاصله
+125792f3	Show	نمایش
+ea67eccc	Screen	نمایشگر
+16ba6df0	Sound	صدا
+6b12c152	Controls	کنترل
+93d78b97	Card	کارت
+fb1e7d43	Theme	پوسته
+681bb438	Language	زبان
+8e70aaed	Console language	زبان دستگاه
+9ca447ae	Text size	اندازهٔ متن
+16cde6ad	Normal	عادی
+8a398253	Large	بزرگ
+0b2197ad	3D depth	عمق 3D
+c5bd0f9c	Tilt to shine	درخشش با کج کردن
+af1f5132	Movement	حرکت
+e2adfef1	Screen off	خاموشی نمایشگر
+209990ca	Never	هرگز
+b367b8c5	30s	30 ثانیه
+c1a27a42	1m	1 دقیقه
+549d8f7a	3m	3 دقیقه
+1ea1d67e	Screen saver	محافظ صفحه
+7271bc38	Clock	ساعت
+f6b3cdf4	Song	آهنگ
+789e4c45	Analog	عقربه‌ای
+75c1529d	Record	صفحهٔ گرام
+6138ac02	Night sky	آسمان شب
+3762f45c	Cassette	کاست
+b482ae2c	Water clock	ساعت آبی
+0b1d47ea	X  Turn off saver	X  خاموشی محافظ
+c22d431f	Screen saver off	محافظ صفحه خاموش شد
+497cbe71	Startup	راه‌اندازی
+8c339a12	Sticky notes	یادداشت‌های چسبی
+a32d955c	Open	باز
+3db43b04	Folded	تاشده
+ad8e9c6d	Add a note	افزودن یادداشت
+56bd87e0	Picture	تصویر
+6c74bf83	With sound	با صدا
+8c29ad46	Clicks	صدای کلید
+8ea54697	Paused	هنگام مکث
+dbbfd32c	Soft	آرام
+4bf7bdd3	Equalizer	اکولایزر
+5f8118ac	Upper screen	نمایشگر بالا
+ce27a3e0	Wheel	چرخ
+96764664	List view	فهرست
+98188795	Scene	صحنه
+2d744d74	Cover	جلد
+340bd0fa	Spectrum	طیف
+cf44c376	Bass	بم
+11a8c3ba	Treble	زیر
+295ca464	Vocal	آواز
+f2de9e5b	Late night	آخر شب
+4ef7dcf6	Headphones	هدفون
+bdc12df2	Speakers	بلندگو
+bd129cdf	Custom	سفارشی
+13107d1c	Volume leveling	یکسان‌سازی بلندی صدا
+336ab123	Song	آهنگ
+136293be	Sound mode	جلوهٔ صوتی
+ef886534	Radio	رادیو
+c14394c8	Tape	کاست
+ec06de2f	8-bit	8 بیتی
+c6d0c365	Karaoke	کارائوکه
+a0869d10	Output	خروجی
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	دست غالب
+f2cd84e0	Right	راست
+3c714f08	Left	چپ
+bc7c68c7	L/R when closed	L/R در حالت بسته
+79225879	Hold L	نگه‌داشتن L
+ff3d72a9	Hold R	نگه‌داشتن R
+cf5af281	Hold ZL	نگه‌داشتن ZL
+5d5677b1	Hold ZR	نگه‌داشتن ZR
+cec9b587	Default	پیش‌فرض
+d87eda32	None	هیچ
+8be861c8	Play/pause	پخش/مکث
+265341c8	Previous	قبلی
+b0bea80c	Next	بعدی
+4071e277	Back 5 s	5 ث عقب
+feb2028f	Forward 5 s	5 ث جلو
+516c5a1c	Favorite	محبوب
+8075716e	Search	جستجو
+3afc8b1c	Screens off	خاموشی نمایشگرها
+ea86cb6b	Play on startup	پخش هنگام راه‌اندازی
+ce22a94c	Music	موسیقی
+dbdf6da9	Rescan card	بررسی دوبارهٔ کارت
+71d9be88	Toy leaflets	راهنمای اسباب‌بازی‌ها
+d3295240	Show again	نمایش دوباره
+523b497d	Songs	آهنگ‌ها
+5a674186	Skipped files	فایل‌های ردشده
+e6d540cb	Version	نسخه
+e5cc1e81	Credits	سپاسگزاری
+f4946cf7	Sun	ی
+ad469255	Mon	د
+852db12c	Tue	س
+e779fe40	Wed	چ
+97902b5f	Thu	پ
+c9f69ea5	Fri	ج
+d846a6d5	Sat	ش
+ffc00c04	S	ی
+c478f24c	M	د
+776b0fae	T	س
+58944329	W	چ
+5ca59b38	T	پ
+39954888	F	ج
+179aed30	S	ش
+5f504f7e	Sunday	یکشنبه
+2f4b3608	Monday	دوشنبه
+d4baf722	Tuesday	سه‌شنبه
+c169060b	Wednesday	چهارشنبه
+bda06ed3	Thursday	پنجشنبه
+2723f534	Friday	جمعه
+056509cd	Saturday	شنبه
+39e588ca	January	ژانویه
+3f20382f	February	فوریه
+60b2c19d	March	مارس
+5a7ae229	April	آوریل
+cd07294d	May	مه
+9c70e175	June	ژوئن
+8292bdd0	July	ژوئیه
+68a3d5ba	August	اوت
+54f5854b	September	سپتامبر
+18428864	October	اکتبر
+71ac0e51	November	نوامبر
+5eab6985	December	دسامبر
+44e27259	Jan	ژانویه
+c752e28e	Feb	فوریه
+4883b43e	Mar	مارس
+28b555cc	Apr	آوریل
+b87e6be0	May	مه
+508795b2	Jun	ژوئن
+c4042c89	Jul	ژوئیه
+6bfc47ba	Aug	اوت
+54b79b54	Sep	سپتامبر
+582f7302	Oct	اکتبر
+99267dfa	Nov	نوامبر
+8862411e	Dec	دسامبر
+2ebf0162	Jan {0}	{0} ژانویه
+77174ca3	Feb {0}	{0} فوریه
+7bd50f11	Mar {0}	{0} مارس
+afb03789	Apr {0}	{0} آوریل
+5f5bf736	May {0}	{0} مه
+95beb07f	Jun {0}	{0} ژوئن
+342ec836	Jul {0}	{0} ژوئیه
+ab78615f	Aug {0}	{0} اوت
+ccf37ce3	Sep {0}	{0} سپتامبر
+50aeed8d	Oct {0}	{0} اکتبر
+e5dc20e3	Nov {0}	{0} نوامبر
+47fa3649	Dec {0}	{0} دسامبر
+3357807d	The graphics chip has stopped	تراشهٔ گرافیکی از کار افتاد
+4e609a2b	Turn the console off and on again	دستگاه را خاموش و روشن کنید
+a37dc928	Details are saved on the SD card	جزئیات روی کارت SD ذخیره شد
+7322cb91	Added	افزوده
+be0f0b3d	Add all	افزودن همه
+d633b2e9	{0} song|{0} songs	{0} آهنگ|{0} آهنگ
+04862c81	{0} min	{0} د
+d34cfd72	{0} h {1} min	{0} س {1} د
+57253e7b	{0} h	{0} س
+66b36522	{0}, {1}	{0}، {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	در حال خواندن {0}
+5cd4ecab	{0} added|{0} added	{0} افزوده شد|{0} افزوده شد
+a66992af	{0} song|{0} songs	{0} آهنگ|{0} آهنگ
+69b920a5	{0} album|{0} albums	{0} آلبوم|{0} آلبوم
+fdf57905	{0} artist|{0} artists	{0} هنرمند|{0} هنرمند
+8ca59c18	Stopped: too many files won't play	پخش به دلیل خطاهای پیاپی متوقف شد
+2ade8a90	Heavy for this 3DS: it may skip	فشار روی این 3DS ممکن است صدا را قطع کند
+1c2e4bb0	Too much for this 3DS: the sound skips	صدا به دلیل فشار روی این 3DS قطع و وصل می‌شود
+7205b718	No sound: restart the app	صدا نیست. برنامه را از نو باز کنید
+65e57abc	Paused: headphones unplugged	مکث به دلیل جدا شدن هدفون
+129b1184	Paused: closed without headphones	مکث به دلیل بستن دستگاه بدون هدفون
+371743e5	Unpacking · {0}%	در حال باز کردن فشرده‌سازی · {0}%
+7aa8ca53	Going to {0} · {1}%	رفتن به {0} · {1}%
+1ea323cb	Card full	کارت پر است
+b8a0aca7	Can't write to the card	روی کارت نوشته نشد
+787e25ca	No card	کارتی نیست
+d4a8b5ef	{0} song added|{0} songs added	{0} آهنگ افزوده شد|{0} آهنگ افزوده شد
+d27df6fc	{0} song gone|{0} songs gone	{0} آهنگ دیگر نیست|{0} آهنگ دیگر نیست
+aafaec1e	Too many songs: some are left out	آهنگ‌ها زیادند. برخی نادیده گرفته شدند
+106756e5	Not enough memory	حافظه کافی نیست
+f9c88859	Not changed	تغییر نکرد
+544b16f4	Only {0} song saved|Only {0} songs saved	فقط {0} آهنگ ذخیره شد|فقط {0} آهنگ ذخیره شد
+440f2405	Timer: any button stops it	زمان‌سنج · توقف با هر کلید
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	زنگ · Y برای 5 دقیقه تعویق، بقیه برای توقف
+a93616bc	File missing	فایل پیدا نشد
+a7d07506	Password-protected	دارای گذرواژه
+c3ba5d58	Split archive	آرشیو چندبخشی
+bda2c069	Format not supported	قالب پشتیبانی نمی‌شود
+8a70480d	Damaged file	فایل خراب
+d57f2f0a	Can't read the card	کارت خوانده نمی‌شود
+5e3d869a	File too big	فایل خیلی بزرگ است
+22b45a3f	Too heavy for this 3DS	برای این 3DS بیش از حد سنگین است
+111d6ee9	Stopped	متوقف شد
+23e8202b	No answer from the camera	دوربین پاسخ نمی‌دهد
+059b4284	Photo not saved	عکس ذخیره نشد
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	دکمهٔ X فیلم را جلو می‌برد و A عکس می‌گیرد. برای نگاه روی پنجره بزنید
+36af5561	Tap its body and the lens looks at you	روی بدنه بزنید تا لنز رو به شما شود
+fabe7c84	Tap a print to see it among the photos	روی عکس چاپ‌شده بزنید تا میان عکس‌ها باز شود
+2496bf7c	Sorry!	پوچ
+aaa22f56	try again	تلاش مجدد
+3bbf47d5	Turn the crank all the way round: a capsule comes out	دسته را یک دور کامل بچرخانید تا کپسول بیرون بیاید
+f9ce8184	Tap the slip to play the song on it	برای پخش آهنگ نوشته‌شده روی کاغذ بزنید
+b8bce023	Tap the slip that stands in front to see the last capsule again	برای دیدن دوبارهٔ آخرین کپسول روی کاغذ جلویی بزنید
+65d3616b	Draw circles on a hub to wind the tape	برای پیچیدن نوار دور سوراخ دایره بکشید
+53775c1b	Drag it to turn it. Press X for side B	برای چرخاندن بکشید. با X به روی B بروید
+6863914b	Tap the pencil to take it out, a hub to put it back	برای بیرون آوردن روی مداد و برای جا زدن روی سوراخ بزنید
+479a2f58	Drag the case to turn it, tap it to open it	برای چرخاندن قاب بکشید و برای باز کردن روی آن بزنید
+39a246e8	Turn the disc to wind. The red light is where it reads	برای جابه‌جایی دیسک را بچرخانید. نور قرمز محل خواندن است
+f6f46365	Tap the pencil: the disc spins on it	با لمس مداد، دیسک روی آن می‌چرخد
+f974d706	Drag it to turn it. Tap the mat to put it straight	برای چرخاندن بکشید. برای صاف کردن روی زیرانداز بزنید
+da06911a	Tap the label: into the drive	با لمس برچسب وارد درایو می‌شود
+70544adb	Slide the tab on the back: the label is locked	برای قفل کردن برچسب زبانهٔ پشتی را بلغزانید
+b7c70632	Y stands it on its head. Drag it to turn it any way	با Y وارونه می‌شود. برای چرخاندن به هر سو بکشید
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	برای کوک کردن کلید را بچرخانید. برای آهنگی دیگر روی چوب بزنید
+e3aabb60	Stickers from the drawer can take the snowman's place	برچسب‌های کشو می‌توانند جای آدم‌برفی را بگیرند
+de2d6386	Turn the ring: the pieces of glass tumble	حلقه را بچرخانید تا تکه‌های شیشه بغلتند
+268b17d5	Lean the console: they fall to that side	دستگاه را کج کنید تا به همان سو بیفتند
+49138f94	Tap the glass: they jump. Drag it: the picture moves	روی شیشه بزنید تا بپرند. بکشید تا تصویر جابه‌جا شود
+d439d81e	Tap a name: another kind of switch goes in	برای جا زدن کلیدی دیگر روی نام آن بزنید
+daea3a55	Press slowly with the circle pad: its force is drawn	با پد دایره‌ای آرام فشار دهید تا نیرو را ببینید
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	برای چرخاندن زیرانداز را بکشید. برای صاف کردن روی آن بزنید
+ef80ffe9	Push the screen sideways or press X to rotate it	سر را به پهلو هل دهید یا X را بزنید تا صفحه بخوابد
+caa020ff	A connects to TENA, where the paper plane is	دکمهٔ A به TENA وصل می‌شود؛ هواپیمای کاغذی آنجاست
+1c66d44f	Turn the crank, or wind the key on the left and let go	دسته را بچرخانید یا کلید چپ را کوک و رها کنید
+50a7f2cb	Tap the name to choose from all the tunes	برای انتخاب از همهٔ نواها روی نام بزنید
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	روی استوانه بزنید تا باز شود و نوایی بسازید
+9573a898	Make a new tune	نوای جدید
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	سطل پر است. اگر این نوا وارد شود، قدیمی‌ترین مورد آن برای همیشه پاک می‌شود
+ef2ffafd	Keep	حفظ
+32a0b1e3	Move to bin	انتقال به سطل
+cf901911	Tap the star on its strap: it becomes a heart	روی ستارهٔ بند بزنید تا قلب شود
+c23b08f5	Closed, press the side button twice: it rings	در حالت بسته دکمهٔ کناری را دو بار بزنید تا زنگ بخورد
+75f056db	Call 116 for the time. Hold * for silent mode	برای ساعت با 116 تماس بگیرید. برای حالت بی‌صدا * را نگه دارید
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	در میکروفن فوت کنید. نشان سمت چپ حساسیت آن است
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	برای کاغذ دیگر روی مهره و برای چوب دیگر روی چوب کنارش بزنید
+52ddae9d	Drag the empty mat to turn all of it	برای چرخاندن همه‌چیز زیرانداز خالی را بکشید
+a4e7f192	Best	بیشترین
+6afa2686	The yellow pumps are strongest in the middle	پمپ‌های زرد در وسط قوی‌ترند
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	برای کج کردن لبهٔ آبی را نگه دارید. برای وارونه کردن روی پیکان‌ها بزنید
+640f8f62	The sign at the left: bubbles that rise to the song	نشان سمت چپ: حباب‌هایی که با آهنگ بالا می‌روند
+8261e579	Take one end and swing it over to the side	یک سر را بگیرید و به پهلو تاب دهید
+46899043	Tap the box: to the stairs, then into two hands	روی جعبه بزنید: روی پله‌ها، سپس در دو دست
+309958b4	Tap the cover: the spring takes its colors	روی جلد بزنید تا فنر رنگ‌های آن را بگیرد
+bc21c7f3	The Red Bus	اتوبوس قرمز
+71b3a318	The Last Bus	آخرین اتوبوس
+024d617c	Hold one side down to see the next song	یک طرف را نگه دارید تا آهنگ بعدی دیده شود
+93c4ff65	Press A while you do: that song plays	در همان حال A را بزنید تا آن آهنگ پخش شود
+a1023cbe	Drag the mat to turn it: there is print on the back	برای چرخاندن زیرانداز را بکشید. پشت آن هم نوشته دارد
+ded6bd62	Tap a lens to look inside	برای دیدن درون روی یک عدسی بزنید
+4d8f6087	Pull the disc out at the top: the next one goes in	دیسک را از بالا بیرون بکشید تا بعدی جا برود
+85a7ef89	The last disc has the photos from the disposable camera	عکس‌های دوربین در آخرین دیسک است
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	جستجوی رایانه
+05024610	Check PC address	بررسی نشانی رایانه
+bfa0f815	PC address	نشانی رایانه
+a2755184	Finding a PC	جستجوی رایانه…
+2c5d3e26	Connecting	اتصال…
+9f324b5b	Checking PC	بررسی رایانه…
+9d28b343	Checking pairing	بررسی جفت‌سازی…
+8e58f378	Files	فایل‌ها
+d2b143e9	Connected	متصل
+25c77634	Sending to PC	ارسال به رایانه…
+a384f813	Receiving from PC	دریافت از رایانه…
+bc036823	Syncing	همگام‌سازی
+24236f0f	Checking SD	بررسی SD…
+fe83f5bb	Starting Wi-Fi	راه‌اندازی Wi-Fi…
+0dafdc1f	Can't read SD	SD خوانده نشد
+86a554bb	Damaged pairing	جفت‌سازی خراب
+56ad8f28	Ready	آماده
+7a63052a	SD full	SD پر است
+9b779eae	Invalid address	نشانی نامعتبر
+c83d08e3	Lid closed	در بسته است
+64596711	Disconnected	قطع شد
+f5a516fa	Timed out	مهلت تمام شد
+620e1498	Link lost	ارتباط قطع شد
+b2741042	Pairing mismatch	جفت با رایانه‌ای دیگر
+8111edb9	PC check failed	خطای بررسی رایانه
+94ba738f	Link error	خطای ارتباط
+fb9bec77	Wi-Fi setup	تنظیم Wi-Fi
+e49f9f1d	Open Fliptune on PC	Fliptune را در رایانه باز کنید
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	روی شبکهٔ رایانه
+fe0a355a	Enter PC address	ورود نشانی رایانه
+08a4a8a1	Check paired PC	بررسی رایانهٔ جفت‌شده
+eff1bcbd	Then, on the PC	در رایانه پس از اتصال مجدد
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	بیدار کردن رایانه
+f9fe4959	Restart Fliptune	اجرای مجدد Fliptune
+8a09d020	Restart PC app	بازگشایی برنامهٔ رایانه
+82af0255	Power off 3DS	خاموش کردن 3DS
+fed499df	Check SD card	بررسی کارت SD
+1f7c4704	Free space on SD	خالی کردن جا روی SD
+22d7b86d	Reading pairing	خواندن جفت‌سازی…
+f1132893	Paired PC	رایانهٔ جفت‌شده
+d9ee79f0	Same network	شبکهٔ مشترک
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · کشو
+57ad8996	Tap the router	روی روتر بزنید
+8d26e267	Tap Connect	روی «اتصال» بزنید
+4fbe3254	Open PC app	باز کردن برنامهٔ رایانه
+4799fe2c	Put SD in PC	SD را در رایانه بگذارید
+d98cfe06	SD back in 3DS	SD را به 3DS برگردانید
+f99456db	Turn 3DS on	3DS را روشن کنید
+f7752939	Done	پایان
+acb6d12a	SD error	خطای SD
+05d16a7c	File exists	فایل هست
+2c5aca8f	Canceled	لغو شد
+72b5d522	Retry	تلاش مجدد
+af93bff1	Empty	خالی
+6171b369	Copy failed	کپی نشد
+f4f511fa	Refused	رد شد
+46db8d0f	After pairing	پس از جفت‌سازی
+ec9b5c5c	Canceling	در حال لغو…
+a02af55f	PC remote	کنترل رایانه
+18c0283b	Left	مانده
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	مقایسهٔ فهرست‌ها…
+20db550d	Waiting for files	در انتظار فایل‌ها…
+53107237	Song missing	آهنگ پیدا نشد
+1d2ead66	PC app · Connect	برنامهٔ رایانه · Connect
+dfc1a913	Now playing	در حال پخش
+e0c1e7b6	Turn on sharing	فعال کردن اشتراک‌گذاری
+51303b8e	No song	بدون آهنگ
+5eb68023	Saved in Notes	یادداشت ذخیره شد
+dd73e98b	Note	یادداشت
+743c9b01	PC on this network	رایانه در این شبکه
+4bb30627	SD card	کارت SD
+617927d4	SD paired	SD جفت شد
+7e228025	Not connected	متصل نیست
+f4f38a86	Same network	شبکهٔ مشترک
+af9168c4	Retry link	اتصال مجدد
+f3cc32ba	My address	نشانی من
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  لغو
+68de51cf	B  Disconnect	B  قطع اتصال
+a7e04814	A  Check SD	A  بررسی SD
+de2b6c35	A  Check SD	A  بررسی SD
+c8a5d7a9	A  Connect	A  اتصال
+804b252a	Y  Setup	Y  تنظیم
+0b0e8adc	Y  Next steps	Y  مراحل بعد
+f8365148	Y  Address	Y  نشانی
+f876949c	X  My PCs	X  رایانه‌هایم
+3d298e92	B  Back	B  بازگشت
+da8bedc6	X  Remote	X  کنترل
+be3d6aa6	A  Cancel	A  لغو
+bf3731a7	Y  Resume	Y  ادامه
+1b8c3ba2	Pause	مکث
+8affd60e	Prev	قبلی
+30cc9b21	Mute	بی‌صدا
+48beea5c	Y  Cover	Y  جلد
+c1941f68	Y  Lyrics	Y  متن آهنگ
+69afaf09	Close	بستن
+9977bce3	For	برای
+6468990c	Date	تاریخ
+37842c34	To side A	به روی A
+c20c9dc2	To side B	به روی B
+9b6dc52b	Play from here	پخش از اینجا
+f3496563	Up	بالا
+8e84519c	Down	پایین
+af183bf3	CD 80 min	CD 80 د
+f4b8d838	Red	قرمز
+4af8c1a1	Blue	آبی
+e3b67b9a	Pink	صورتی
+ace358f8	Wine	زرشکی
+43b67182	Undo	واگرد
+5229ea91	Add this song	افزودن این آهنگ
+ddfb61cd	Add the whole queue	افزودن کل صف
+4d8750c5	Write a title	نوشتن عنوان
+ccc6451b	Color	رنگ
+602b80a1	New tape	نوار جدید
+7b8a0c0a	Eject	درآوردن
+a6f45917	Add songs	افزودن آهنگ
+1c548bae	Play	پخش
+e003cafd	More	بقیه
+c0bc1fc9	Side A	روی A
+ce8d2ff1	Side B	روی B
+6b2d61c4	Empty book	کتاب خالی
+2305ee2c	Auto	خودکار
+0b04acd4	Korean	کره‌ای
+392ce32c	Japanese	ژاپنی
+2ab6bf26	Chinese	چینی
+fa02dedb	Western	اروپای غربی
+4c14284a	Unfold the corner	باز کردن گوشه
+37fd1e33	Fold the corner	تا زدن گوشه
+e17e8c98	Contents	فهرست
+67810239	Find	یافتن
+d083dbe8	Enlarge	بزرگ‌نمایی
+ec803cf1	Wide	زیاد
+f7d70fae	Paper	کاغذ
+440837a8	White	سفید
+58ed7e7a	Cream	کرم
+8af82e7b	Night	شب
+880886e9	Hold sideways	گرفتن به پهلو
+5fbf63a1	Upper screen left	نمایشگر بالا در چپ
+348b9ded	Upper screen right	نمایشگر بالا در راست
+bcab0dc3	{0} s	{0} ث
+795a0522	Auto page turn	ورق زدن خودکار
+893952b1	Encoding	کدگذاری
+80ce4695	Plain text	متن ساده
+454a0e98	Back to my place	بازگشت به جای قبلی
+e5b90ec5	Not found	پیدا نشد
+1c235732	Picture too big	تصویر خیلی بزرگ است
+9838525a	Picture not supported	تصویر پشتیبانی نمی‌شود
+2df465f7	Damaged picture	تصویر خراب
+e89bc7d6	Password-protected	رمزدار
+87969544	View-only HWP	HWP فقط برای نمایش
+5cccd6d5	Old HWP document	سند قدیمی HWP
+85250d0d	Can't open RAR or 7Z	باز کردن RAR یا 7Z ممکن نیست
+771fbff5	Split ZIP file	ZIP چندبخشی
+89ffe545	Compression not supported	فشرده‌سازی پشتیبانی نمی‌شود
+3eed62cd	Book too big	کتاب خیلی بزرگ است
+620799a1	Not on the card	روی کارت نیست
+0b8abddb	No books	کتابی نیست
+741a9b54	Searching	جستجو…
+545a48d8	{0} page|{0} pages	{0} صفحه|{0} صفحه
+e84361f3	New	جدید
+903f2591	Start	آغاز
+c52f0dea	Page {0}	صفحهٔ {0}
+c933c53c	Folded corner	گوشهٔ تاشده
+4352c79b	needs {0}	نیاز به {0}
+aa677505	up to {0} on this 3DS	تا {0} در این 3DS
+38033abe	up to {0} {1}	تا {0} {1}
+04de6bbe	Can't read this file	فایل خوانده نمی‌شود
+f34b1c2b	Film files	فایل‌های فیلم
+292ecf86	From the start	از آغاز
+441965f8	Subtitles	زیرنویس
+4642599d	Subtitle time −0.5	زمان زیرنویس −0.5
+b07ac493	Subtitle time +0.5	زمان زیرنویس +0.5
+245f86fa	Picture	تصویر
+a56325c2	3D	3D
+74850a15	Play anyway	پخش با این حال
+944970e0	Rewind	عقب بردن
+e9460db4	No films	فیلمی نیست
+ae885513	Fill	پر
+fb816f4f	Fit	کامل
+e5c5feb6	L|R	چ|ر
+057362be	R|L	ر|چ
+a8a54994	T|B	ب|پ
+677ed328	B|T	پ|ب
+d9927230	Left | Right	چپ | راست
+18154b3a	Right | Left	راست | چپ
+4df61210	Top | Bottom	بالا | پایین
+707a08f2	Bottom | Top	پایین | بالا
+d7d00187	Subtitle time {0}	زمان زیرنویس {0}
+01c38bf1	Quality	کیفیت
+9ebb08a8	Reload	بازخوانی
+b8031bd6	Effects	جلوه‌ها
+67661478	New copy	نسخهٔ جدید
+82e3622c	Rename	تغییر نام
+57d3ee73	Unpin	جداسازی
+182440b5	Pin to song	پیوست به آهنگ
+3855d14d	Bin	سطل
+414f4b9e	{0} s left	{0} ث مانده
+8c1bdcb6	{0} min left	{0} د مانده
+0c1459dd	High	بالا
+0334e6af	Standard	استاندارد
+1ade13e9	Too short	خیلی کوتاه
+3eea17df	End of tape	پایان نوار
+51509468	Stopped	متوقف شد
+7eb47e68	Mic stopped	میکروفن قطع شد
+a11d9294	Card too slow	کارت خیلی کند است
+d695dbac	Bad tape	نوار خراب
+ce5bb871	Check card	بررسی کارت
+dfda678b	Copying	کپی…
+4e181063	Writing	نوشتن…
+1321a1de	Recording	در حال ضبط…
+59228aac	Blank tape	نوار خالی
+997111a1	Microphone	میکروفن
+2bb3b499	Recording	ضبط صدا
+c1ad667b	Tapes	نوارها
+d7ae3c1b	No recordings	صدایی ضبط نشده
+1bc57414	Recorder	ضبط‌صوت
+d98eefe4	No effect	بدون جلوه
+631400ff	Slow	کند
+72f0038e	Fast	سریع
+21b16825	Reverse	معکوس
+f9b9d7e2	Robot	ربات
+f0d12c7e	Write	نوشتن
+f0b27561	Now playing	در حال پخش
+c59babfd	To do	کارها
+ec7f4215	Clipboard	حافظهٔ موقت
+c4395836	Omit password	بدون رمز
+36e1d56f	Save password	ذخیرهٔ رمز
+1312eb12	Scan now	اسکن فوری
+e32e9afd	Pick photo	انتخاب عکس
+617041ff	Flip cam	تعویض
+b970804a	Make QR	ساخت QR
+00ce08a3	Save note	ثبت یادداشت
+f1bb18d8	Copy	کپی
+ef78eea9	Show QR	نمایش QR
+f437705d	Password	رمز
+4e327072	To-do list	به کارها
+761ff238	Back	بازگشت
+0faf3886	Previous	قبلی
+dbf932d6	Paste	چسباندن
+6e2c072b	Photo	عکس
+2054a828	Loading to-do list	بارگیری کارها…
+9b4f7466	No QR code found	کد QR پیدا نشد
+ddaf89bc	Already scanned	قبلاً اسکن شده
+e0a8683c	Camera unavailable	دوربین در دسترس نیست
+2d4568ef	Note saved	یادداشت ذخیره شد
+c22b95ca	Copied	کپی شد
+28ea6981	Photo missing	عکس پیدا نشد
+860015ae	Note not saved	یادداشت ذخیره نشد
+b77f9aa9	Saving note	ذخیرهٔ یادداشت…
+044e91fc	No text	بدون متن
+cbee6f47	No songs	بدون آهنگ
+3dea8ec2	Slide to scroll	بالا و پایین بکشید
+a1667019	Scan complete	اسکن تمام شد
+86cc7683	Inner · Auto scan	داخلی · اسکن خودکار
+a50e2f97	Outer · Auto scan	بیرونی · اسکن خودکار
+e064a999	Making a QR code	ساخت کد QR…
+ac1d1677	Scanning the photo	اسکن عکس…
+701149b2	Try another photo	عکس دیگری انتخاب کنید
+f998a626	Scan a photo	اسکن عکس
+32797993	Frame the QR code	کد QR را در کادر بگذارید
+8199fce0	Text for your QR code	متن کد QR
+f57d5a9c	To mixtape	به نوار
+7da157fb	Retry	تلاش مجدد
+22da10f5	Rescan	اسکن مجدد
+1af0ea89	Name	نام
+c4916c18	Email	ایمیل
+1299d6e8	Phone	تلفن
+b1b8061d	Address	نشانی
+74d1ddba	Start	آغاز
+2569ce06	End	پایان
+16aa0ee0	Place	مکان
+f025aa15	Text	متن
+41e422a1	To	به
+1cb27f6e	Other	دیگر
+f63858e5	Text	متن
+9ddca59f	Playlist	فهرست پخش
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	مخاطب
+c5ec0806	Phone	تلفن
+ba0b03c4	Message	پیامک
+56ca7fa2	Location	موقعیت
+5a3bea3e	Event	رویداد
+b4b5c31a	Every song	با هر آهنگ
+d58450bc	Put in	درج
+480466a8	Slide show	نمایش اسلاید
+2084c79e	Cut a sticker	بریدن برچسب
+981e84a5	Adjust 3D	تنظیم 3D
+b2444ffb	Back of the photo	پشت عکس
+48bb3d88	Stop	توقف
+8a7e3f91	No photos	عکسی نیست
+6252fc8b	Can't open this photo	این عکس باز نمی‌شود
+0add3143	Again	دوباره
+1f58c968	Camera	دوربین
+c74f8f88	Photos	عکس‌ها
+6cdbbab4	Prints	تعداد
+631f5514	From	از
+7e14af82	Not saved	ذخیره نشد
+4e511f37	Outer	بیرونی
+86f57894	Inner	درونی
+df0f0a18	Curtain	پرده
+90bad9df	Decorate	تزئین
+e95bd15d	Four	چهارتایی
+b6657035	Single	تکی
+b21535b4	Original	اصلی
+265350c2	Shoot	عکس
+c6a7ac91	Cancel	لغو
+e9faa5d9	Place	گذاشتن
+b5ee6fb9	Too long	جا نمی‌شود
+31bcee53	Stickers	برچسب‌ها
+141cccd2	Pen	قلم
+bd35afd1	Glitter	اکلیل
+3c81867f	Text	نوشته
+732419fc	Frames	قاب‌ها
+fe70cb27	Film	فیلم
+a63987bd	Redo	از نو
+b6856689	Hand	دستی
+e448aca9	Print	چاپی
+6f6c02d5	Bold	ضخیم
+2623e702	Slow	کند
+25880ef8	Song length	مدت آهنگ
+2e55afd2	Pause	مکث
+9048cf0a	Replay	بازپخش
+42d3b358	Continue	ادامه
+3a899fa7	White	سفید
+66723047	Lines	خط‌دار
+7352800e	Squares	شطرنجی
+f4199c1a	Kraft	قهوه‌ای
+9cb4060a	Black	سیاه
+adfc06c3	Chalkboard	تخته‌سیاه
+e500e222	Long	عمودی
+1319c8ef	Dots	نقطه
+669c0145	Cover of the song	جلد آهنگ
+491cdb63	Cover of the album	جلد آلبوم
+487d55c7	Back	پشت
+5c6b59d3	Front	جلو
+9f19cc53	Layers	لایه‌ها
+711da82a	Mirror drawing	نقاشی قرینه
+7cdaec2e	Show grid	نمایش شبکه
+810975fa	Use as cover	استفاده برای جلد
+700f79c1	Replay drawing	بازپخش نقاشی
+823cec8b	New drawing	نقاشی جدید
+aea79921	Hide other layer	پنهان کردن لایهٔ دیگر
+3fc18a38	Swap layers	جابه‌جایی لایه‌ها
+a211854b	Merge layers	ادغام لایه‌ها
+b655a9e0	Clear this layer	پاک کردن این لایه
+a77e7269	Flip horizontally	وارونگی افقی
+0f55eacd	Flip vertically	وارونگی عمودی
+8b5b9cec	Layer depth	عمق لایه
+edffea33	Trace over it	رونگاری
+2a27c7d3	Paste into drawing	چسباندن در نقاشی
+ba5c4e93	Remove photo below	حذف عکس زیرین
+1395c316	This song	این آهنگ
+978573c0	This album	این آلبوم
+f5c976a3	Not a cover	جلد نیست
+90f4c870	Flip	برگردان
+30ea3f06	Duplicate	تکثیر
+8f0d2382	Save as stamp	ذخیره به صورت مهر
+9a585c92	Line	خط
+24f744bf	Box	مستطیل
+3bf6801e	Circle	دایره
+f4d40170	Filled box	مستطیل توپر
+88328d5b	Filled circle	دایرهٔ توپر
+c3871605	Throw away stamp	انداختن مهر در سطل
+54a024a8	Can't open this drawing	این نقاشی باز نمی‌شود
+1132e0a4	Turn	چرخاندن
+bdc8e391	None yet	هنوز چیزی نیست
+cb44c124	My own	مال من
+fca26103	CRAYONS	مداد شمعی
+ec176ae7	New page	صفحهٔ جدید
+153ba88d	Speed	سرعت
+bd361a66	See-through pages	صفحه‌های شفاف
+bb32cc88	New flipbook	دفتر پویانمایی جدید
+ec813518	Follow the song	همراه آهنگ
+139f8e73	Songs of {0}	آهنگ‌های {0}
+dbf945e9	Count plays	شمارش پخش‌ها
+dd60cb70	{0} day|{0} days	{0} روز|{0} روز
+4532a09e	{0} time|{0} times	{0} بار|{0} بار
+8a0520ce	{0}, {1}	{0}، {1}
+268b940d	Tear off	جدا کردن
+769bb516	Clear memory	پاک کردن حافظه
+89c14991	Can't divide by 0	تقسیم بر 0 ممکن نیست
+4007bf08	Over 12 digits	بیش از 12 رقم
+048f8f49	No date	بدون تاریخ
+8e14c0ca	This day	این روز
+d2b8e5af	Sticky note	یادداشت چسبی
+b02e2cb4	Drawing	نقاشی
+0f34aa8c	Diary	خاطرات
+8533633f	Flipbook	دفتر پویانمایی
+9573ac14	Voice	صدا
+ac272c44	Today	امروز
+98e618fa	Previous month	ماه قبل
+284fe4ae	Next month	ماه بعد
+e03b9a43	To-do for this day	کارهای این روز
+5b45e5a0	Special day	سالگرد
+f95bcdce	Today	امروز
+c2e4f916	in {0} day|in {0} days	{0} روز دیگر|{0} روز دیگر
+868ea4a8	{0} day ago|{0} days ago	{0} روز پیش|{0} روز پیش
+6a570f90	{0}/{1}	{0}/{1}
+b0909ef4	{0}/{1}/{2}	{2}/{0}/{1}
+3d5e98e2	Once	یک بار
+7ab3f15e	Every day	هر روز
+c3133494	Mon-Fri	د–ج
+c6f23d62	Sat, Sun	ش، ی
+51c96aab	Snooze	تعویق
+97ba37f1	in {0} min	تا {0} د دیگر
+9f729c7a	in {0} h {1} min	تا {0} س و {1} د دیگر
+efb7d464	in {0} d {1} h	{0} روز و {1} ساعت
+ffb8927e	with music	با موسیقی
+fc9f2121	with the bell	با زنگ
+d54bf80a	Wake with the bell	بیداری با زنگ
+084e08df	Wake with music	بیداری با موسیقی
+923cd81b	HOUR	ساعت
+c660918f	MIN	دقیقه
+fe17feb5	ON	روشن
+1a171ea5	OFF	خاموش
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	فقط وقتی برنامه باز است زنگ می‌زند
+7a09c413	Special days	مناسبت‌ها
+94d68eb8	Yearly	سالانه
+d859ddea	Delete	حذف
+8e9fc432	List is full	فهرست پر است
+6464a35e	New entry	مورد جدید
+cd019675	Clear done	حذف انجام‌شده‌ها
+dba3c44e	Every year	هر سال
+57bb9e75	Send as QR	ارسال با QR
+3612e6ee	Scan a QR code	خواندن QR
+00e6d0d7	Ring the bell	زنگ
+5716e4e8	Play music	پخش موسیقی
+f2b9779b	Once more	یک بار دیگر
+d443aa6b	Reset	صفر
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	دور / صفر
+c35a0180	START / STOP	شروع / توقف
+15799445	Sticky	چسبی
+c97cdda4	Draw	نقاشی
+068653ea	Flip	حرکت
+3f62a771	No date	بدون تاریخ
+2dd26d62	Delete for good	حذف دائمی
+ee024a9b	Restore	بازیابی
+bdd792a7	Open	باز کردن
+bce3087e	Song at the time	آهنگ آن زمان
+a17fb97b	Weather	هوا
+0e59a57e	Stamp	مهر
+41349dca	Add a photo	چسباندن عکس
+0f5d41f0	Previous page	صفحهٔ قبل
+999af100	Next page	صفحهٔ بعد
+e2d87b2e	Another day	روز دیگر
+b9da9427	Sunny	آفتابی
+3504120d	Cloudy	ابری
+2614f826	Rain	باران
+4b426d8c	Snow	برف
+d69ab96c	Wind	باد
+09bae0fe	Fill	کامل
+8c322f4d	Left	چپ
+ada46e27	Right	راست
+5cf997cc	Very good	آفرین
+9a7a61bd	Great!	عالی!
+1975a5bc	Super!	بی‌نظیر!
+1edc8517	Thank you	ممنون
+b162d1d5	Keep going	ادامه بده
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	خاطرات تصویری
+7f16b5a4	Today’s entry	خاطرات امروز
+769b0094	Can't open	باز نمی‌شود
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	خانه‌های حروف
+110142b5	Blank	سفید
+cc1ad87c	Saved as UTF-8	با UTF-8 ذخیره شد
+75cee92d	Redo	از نو
+85f37037	Select all	انتخاب همه
+1c233f60	Remove photo	برداشتن عکس
+c05be597	Attach photo	پیوست عکس
+030000c4	Phone	موبایل
+31a1d58d	Computer	رایانه
+de8e9348	Keyboard	کلیدها
+d1f15a88	New sheet	برگهٔ جدید
+9e87101a	The photo is in the drawer	عکس در کشو است
+6f027b4c	The sheet is full	برگه پر است
+f4b47139	Text too long to edit	متن برای ویرایش بلند است
+a1e1bff3	{1}/{0}	{0}/{1}
+30490998	Stick to	چسباندن به
+eb63e275	Stick	چسباندن
+cc1054d8	Erase the time	پاک کردن زمان
+5ff4b134	Erase all times	پاک کردن همهٔ زمان‌ها
+aef4c25e	Plays the music on your SD card	پخش موسیقی از کارت SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune اجرا نمی‌شود. برنامه را دوباره روی کارت SD کپی کنید.

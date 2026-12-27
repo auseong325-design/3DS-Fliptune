@@ -1,0 +1,38 @@
+; SPDX-License-Identifier: GPL-3.0-only
+; Flat things: corners in 1/16 of a point, straight onto the screen.
+;
+; The chip hands a corner on when every component of every output of the program has been written, and each of them once. With one
+; of them missing it waits for ever, and nothing is drawn any more until the console is switched off; no emulator does that. So the
+; numbers nobody reads are written, too, each output with one order (a New 3DS has stopped over one written in pieces: sms-3ds,
+; CONTRIBUTING.md), and app/shaders/check.py looks at it in every build.
+
+; The same places in both programs, so that neither writes over the numbers of the other.
+; eye: -1 left, 1 right, times the depth; and half of it
+.fvec eye, screen, picture, lens, gap, place[3], tint
+; screen: -2 / (16 * height), -2 / (16 * width)      picture: 1 / (16 * width), -1 / (16 * height), 0, 1
+.constf k(-0.5, 1.0, 0.0, 0.00392156862745098)
+
+.out outpos position
+.out outclr color
+.out outtc0 texcoord0
+.out outtc1 texcoord1
+.alias inpos v0
+.alias inuv  v1
+.alias incol v2
+
+.entry flat
+.proc flat
+	; the screen lies on its side: our y is the first direction, our x the second, both the other way round
+	mul r0.x, eye.yyyy, inpos.zzzz
+	add r0.x, inpos.xxxx, r0.xxxx
+	mul r1.x, screen.xxxx, inpos.yyyy
+	mul r1.y, screen.yyyy, r0.xxxx
+	mov r2, k.xxxy
+	add r2.xy, k.yyyy, r1.xyyy
+	mov outpos, r2
+	mul r2, picture.xyyy, inuv.xyyy
+	add outtc0, picture.zwww, r2
+	mov outtc1, k.zzzz                              ; the second unit is on, too, and nobody asks it (gfx.c, pictures)
+	mul outclr, k.wwww, incol
+	end
+.end

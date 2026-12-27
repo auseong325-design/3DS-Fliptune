@@ -1,0 +1,820 @@
+key	English	Kazakh
+# term: artist = Әнші
+# term: shuffle = Араластыру
+# term: save = Сақтау
+# term: add = Қосу
+# term: remove = Алып тастау
+b0ac4196	Play	Ойнату
+dca0f492	Library	Музыка
+4a7df85b	Queue	Кезек
+d93fcbe7	Drawer	Тартпа
+5762abce	Settings	Баптау
+09a505fe	Albums	Альбомдар
+40f520f0	Songs	Әндер
+acf5733c	Artists	Әншілер
+4e62646f	Genres	Жанрлар
+c89b7ad3	Folders	Қалталар
+6e593284	Playlists	Тізімдер
+9c925cbd	Favorites	Таңдаулы
+dd21a09f	Recent	Соңғы
+f5c00cc1	No genre	Жанрсыз
+0aa5c914	All	Бәрі
+e9fe8722	Shuffle	Аралас
+d4cf0761	Clear	Тазалау
+7d4b1c10	Clear?	Тазалау?
+4d54bf84	Save	Сақтау
+5f4c0b45	Saved	Сақталды
+45121a44	Edit	Өңдеу
+0545aeff	Add	Қосу
+0649fc0e	Done	Дайын
+aa54a45c	New playlist	Жаңа тізім
+fc58196b	Next	Келесі
+f851b767	Added	Қосылды
+bff2131e	Next	Келесі
+78832f38	Remove	Алып тастау
+90d8f41a	Throw away	Себетке
+936b8a09	Throw away?	Себетке ме?
+bd2457bd	↑ Up	↑ Жоғары
+95acfad7	Repeat	Қайталау
+8b0eef2f	Shuffle	Аралас
+61850eba	Lyrics	Мәтін
+16a632e5	Menu	Мәзір
+f9c73a65	Off	Өшірулі
+1e183115	On	Қосулы
+d268f633	All	Бәрі
+4462ef40	One	Бір ән
+44462428	Go to album	Альбомға өту
+8ccb4efc	Lyrics timing	Мәтін уақыты
+16c64ac2	A-B repeat	A-B қайталау
+4da8fe75	Sleep timer	Ұйқы таймері
+c7ce9679	15 min	15 мин
+b62f6a69	30 min	30 мин
+dc778ddd	60 min	60 мин
+2f010ccd	90 min	90 мин
+493b0d6f	min	мин
+9b18cdb6	After this song	Осы әннен кейін
+e94d12a0	Song info	Ән туралы
+9103b524	Title	Атауы
+8fc8b527	Artist	Әнші
+e94a18b9	Album	Альбом
+19a2aac6	Year	Жыл
+37e51c67	Track	Нөмір
+414ecb27	Length	Ұзақтығы
+20a96629	Format	Пішім
+4a5769b2	Folder	Қалта
+443cdaf8	File	Файл
+eb81196c	No music on the card	Картада музыка жоқ
+a6d6f1ea	No favorites	Таңдаулы ән жоқ
+df4e6401	Nothing played yet	Әлі ән ойнатылмады
+1d22518f	No playlists	Тізім жоқ
+45477f02	Empty queue	Кезек бос
+ce5ef316	Empty playlist	Бос тізім
+58fa0411	Empty folder	Бос қалта
+0b7aa466	No matches	Табылмады
+5f44dbeb	Not playing	Ойнап тұрған жоқ
+7e19ca2b	Can't play this file	Файл ойнатылмайды
+f8b23184	Loading	Оқылуда
+3a3f5905	Space	Бос орын
+125792f3	Show	Көрсету
+ea67eccc	Screen	Экран
+16ba6df0	Sound	Дыбыс
+6b12c152	Controls	Басқару
+93d78b97	Card	Карта
+fb1e7d43	Theme	Тақырып
+681bb438	Language	Тіл
+8e70aaed	Console language	Консоль тілі
+9ca447ae	Text size	Мәтін өлшемі
+16cde6ad	Normal	Қалыпты
+8a398253	Large	Ірі
+0b2197ad	3D depth	3D тереңдігі
+c5bd0f9c	Tilt to shine	Еңкейткенде жылтырайды
+af1f5132	Movement	Қозғалыс
+e2adfef1	Screen off	Экранды өшіру
+209990ca	Never	Ешқашан
+b367b8c5	30s	30 с
+c1a27a42	1m	1 мин
+549d8f7a	3m	3 мин
+1ea1d67e	Screen saver	Экран сақтағыш
+7271bc38	Clock	Сағат
+f6b3cdf4	Song	Ән
+789e4c45	Analog	Тілшелі
+75c1529d	Record	Күйтабақ
+6138ac02	Night sky	Жұлдызды түн
+3762f45c	Cassette	Кассета
+b482ae2c	Water clock	Су сағаты
+0b1d47ea	X  Turn off saver	X  Сақтағышты өшіру
+c22d431f	Screen saver off	Сақтағыш өшті
+497cbe71	Startup	Іске қосылу
+8c339a12	Sticky notes	Жапсырма жазбалар
+a32d955c	Open	Ашық
+3db43b04	Folded	Бүктелген
+ad8e9c6d	Add a note	Жазба қосу
+56bd87e0	Picture	Сурет
+6c74bf83	With sound	Дыбыспен
+8c29ad46	Clicks	Түйме үні
+8ea54697	Paused	Кідірісте
+dbbfd32c	Soft	Бәсең
+4bf7bdd3	Equalizer	Эквалайзер
+5f8118ac	Upper screen	Үстіңгі экран
+ce27a3e0	Wheel	Дөңгелек
+96764664	List view	Тізім
+98188795	Scene	Көрініс
+2d744d74	Cover	Мұқаба
+340bd0fa	Spectrum	Спектр
+cf44c376	Bass	Бас
+11a8c3ba	Treble	Жоғары
+295ca464	Vocal	Вокал
+f2de9e5b	Late night	Түнгі
+4ef7dcf6	Headphones	Құлаққап
+bdc12df2	Speakers	Динамик
+bd129cdf	Custom	Жеке
+13107d1c	Volume leveling	Дыбысты теңестіру
+336ab123	Song	Ән
+136293be	Sound mode	Дыбыс режимі
+ef886534	Radio	Радио
+c14394c8	Tape	Кассета
+ec06de2f	8-bit	8 бит
+c6d0c365	Karaoke	Караоке
+a0869d10	Output	Шығыс
+6a68c902	32 kHz	32 кГц
+efc4ec9e	47 kHz	47 кГц
+9e4a97a0	Main hand	Негізгі қол
+f2cd84e0	Right	Оң
+3c714f08	Left	Сол
+bc7c68c7	L/R when closed	Жабық кезде L/R
+79225879	Hold L	L ұстау
+ff3d72a9	Hold R	R ұстау
+cf5af281	Hold ZL	ZL ұстау
+5d5677b1	Hold ZR	ZR ұстау
+cec9b587	Default	Әдепкі
+d87eda32	None	Жоқ
+8be861c8	Play/pause	Ойнату/кідірту
+265341c8	Previous	Алдыңғы
+b0bea80c	Next	Келесі
+4071e277	Back 5 s	5 с артқа
+feb2028f	Forward 5 s	5 с алға
+516c5a1c	Favorite	Таңдаулы
+8075716e	Search	Іздеу
+3afc8b1c	Screens off	Экрандарды өшіру
+ea86cb6b	Play on startup	Ашқанда ойнату
+ce22a94c	Music	Музыка
+dbdf6da9	Rescan card	Картаны қайта оқу
+71d9be88	Toy leaflets	Нұсқаулықтар
+d3295240	Show again	Қайта көрсету
+523b497d	Songs	Әндер
+5a674186	Skipped files	Өткізілген файлдар
+e6d540cb	Version	Нұсқа
+e5cc1e81	Credits	Авторлар
+f4946cf7	Sun	Жс
+ad469255	Mon	Дс
+852db12c	Tue	Сс
+e779fe40	Wed	Ср
+97902b5f	Thu	Бс
+c9f69ea5	Fri	Жм
+d846a6d5	Sat	Сб
+ffc00c04	S	Ж
+c478f24c	M	Д
+776b0fae	T	С
+58944329	W	С
+5ca59b38	T	Б
+39954888	F	Ж
+179aed30	S	С
+5f504f7e	Sunday	Жексенбі
+2f4b3608	Monday	Дүйсенбі
+d4baf722	Tuesday	Сейсенбі
+c169060b	Wednesday	Сәрсенбі
+bda06ed3	Thursday	Бейсенбі
+2723f534	Friday	Жұма
+056509cd	Saturday	Сенбі
+39e588ca	January	Қаңтар
+3f20382f	February	Ақпан
+60b2c19d	March	Наурыз
+5a7ae229	April	Сәуір
+cd07294d	May	Мамыр
+9c70e175	June	Маусым
+8292bdd0	July	Шілде
+68a3d5ba	August	Тамыз
+54f5854b	September	Қыркүйек
+18428864	October	Қазан
+71ac0e51	November	Қараша
+5eab6985	December	Желтоқсан
+44e27259	Jan	қаң
+c752e28e	Feb	ақп
+4883b43e	Mar	нау
+28b555cc	Apr	сәу
+b87e6be0	May	мам
+508795b2	Jun	мау
+c4042c89	Jul	шіл
+6bfc47ba	Aug	там
+54b79b54	Sep	қыр
+582f7302	Oct	қаз
+99267dfa	Nov	қар
+8862411e	Dec	жел
+2ebf0162	Jan {0}	{0} қаң
+77174ca3	Feb {0}	{0} ақп
+7bd50f11	Mar {0}	{0} нау
+afb03789	Apr {0}	{0} сәу
+5f5bf736	May {0}	{0} мам
+95beb07f	Jun {0}	{0} мау
+342ec836	Jul {0}	{0} шіл
+ab78615f	Aug {0}	{0} там
+ccf37ce3	Sep {0}	{0} қыр
+50aeed8d	Oct {0}	{0} қаз
+e5dc20e3	Nov {0}	{0} қар
+47fa3649	Dec {0}	{0} жел
+3357807d	The graphics chip has stopped	Графикалық чип тоқтады
+4e609a2b	Turn the console off and on again	Консольді өшіріп, қайта қосыңыз
+a37dc928	Details are saved on the SD card	Мәлімет SD картаға жазылды
+7322cb91	Added	Қосылды
+be0f0b3d	Add all	Бәрін қосу
+d633b2e9	{0} song|{0} songs	{0} ән|{0} ән
+04862c81	{0} min	{0} мин
+d34cfd72	{0} h {1} min	{0} сағ {1} мин
+57253e7b	{0} h	{0} сағ
+66b36522	{0}, {1}	{1}, {0}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Оқылуда: {0}
+5cd4ecab	{0} added|{0} added	{0} ән қосылды|{0} ән қосылды
+a66992af	{0} song|{0} songs	{0} ән|{0} ән
+69b920a5	{0} album|{0} albums	{0} альбом|{0} альбом
+fdf57905	{0} artist|{0} artists	{0} әнші|{0} әнші
+8ca59c18	Stopped: too many files won't play	Тоқтады: көп файл ойнатылмады
+2ade8a90	Heavy for this 3DS: it may skip	Бұл 3DS-те дыбыс үзілуі мүмкін
+1c2e4bb0	Too much for this 3DS: the sound skips	Бұл 3DS-ке салмақ түсіп, дыбыс үзіліп тұр
+7205b718	No sound: restart the app	Дыбыс жоқ: қолданбаны қайта ашыңыз
+65e57abc	Paused: headphones unplugged	Кідіріс: құлаққап ажыратылды
+129b1184	Paused: closed without headphones	Кідіріс: құлаққапсыз жабылды
+371743e5	Unpacking · {0}%	Ашылуда · {0}%
+7aa8ca53	Going to {0} · {1}%	Өту: {0} · {1}%
+1ea323cb	Card full	Карта толы
+b8a0aca7	Can't write to the card	Картаға жазу мүмкін емес
+787e25ca	No card	Карта жоқ
+d4a8b5ef	{0} song added|{0} songs added	{0} жаңа ән|{0} жаңа ән
+d27df6fc	{0} song gone|{0} songs gone	{0} ән жоғалды|{0} ән жоғалды
+aafaec1e	Too many songs: some are left out	Ән тым көп, кейбірі өткізіліп кетті
+106756e5	Not enough memory	Жад жеткіліксіз
+f9c88859	Not changed	Өзгермеді
+544b16f4	Only {0} song saved|Only {0} songs saved	Тек {0} ән сақталды|Тек {0} ән сақталды
+440f2405	Timer: any button stops it	Таймерді кез келген түйме тоқтатады
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Оятқыш: Y – 5 мин кейін, басқасы – тоқтату
+a93616bc	File missing	Файл жоқ
+a7d07506	Password-protected	Құпиясөзбен қорғалған
+c3ba5d58	Split archive	Бөлінген мұрағат
+bda2c069	Format not supported	Пішімге қолдау жоқ
+8a70480d	Damaged file	Бүлінген файл
+d57f2f0a	Can't read the card	Карта оқылмайды
+5e3d869a	File too big	Файл тым үлкен
+22b45a3f	Too heavy for this 3DS	Бұл 3DS үшін тым ауыр
+111d6ee9	Stopped	Тоқтады
+23e8202b	No answer from the camera	Камера жауап бермейді
+059b4284	Photo not saved	Фото сақталмады
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X таспаны орайды, A түсіреді. Қарау үшін кіші терезені түртіңіз
+36af5561	Tap its body and the lens looks at you	Корпусын түртсеңіз, объектив сізге қарайды
+fabe7c84	Tap a print to see it among the photos	Шыққан суретті түртсеңіз, фотолар ішінде ашылады
+2496bf7c	Sorry!	Бос
+aaa22f56	try again	тағы сынаңыз
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Тұтқаны толық бір айналдырыңыз: капсула шығады
+f9ce8184	Tap the slip to play the song on it	Жазылған әнді ойнату үшін қағазды түртіңіз
+b8bce023	Tap the slip that stands in front to see the last capsule again	Соңғы капсуланы қайта көру үшін алдыңғы қағазды түртіңіз
+65d3616b	Draw circles on a hub to wind the tape	Таспаны орау үшін тесікті айналдыра сызыңыз
+53775c1b	Drag it to turn it. Press X for side B	Сүйреп бұрыңыз. B жағына X арқылы аударыңыз
+6863914b	Tap the pencil to take it out, a hub to put it back	Алу үшін қарындашты, салу үшін тесікті түртіңіз
+479a2f58	Drag the case to turn it, tap it to open it	Қорапты сүйреп бұрыңыз, түртіп ашыңыз
+39a246e8	Turn the disc to wind. The red light is where it reads	Дискіні бұрап ораңыз. Қызыл жарық оқылған орынды көрсетеді
+f6f46365	Tap the pencil: the disc spins on it	Қарындашты түртсеңіз, диск үстінде айналады
+f974d706	Drag it to turn it. Tap the mat to put it straight	Сүйреп бұрыңыз. Төсенішті түртсеңіз түзеледі
+da06911a	Tap the label: into the drive	Жапсырманы түртсеңіз, дискіжетекке кіреді
+70544adb	Slide the tab on the back: the label is locked	Артқы тетікті сырғытсаңыз, жапсырма бекітіледі
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y төңкеріп қояды. Кез келген жаққа бұру үшін сүйреңіз
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Кілтті бұрап қойыңыз. Ағашты түртсеңіз, басқа әуен
+e3aabb60	Stickers from the drawer can take the snowman's place	Тартпадағы жапсырмалар аққаланың орнына тұра алады
+de2d6386	Turn the ring: the pieces of glass tumble	Сақинаны бұрыңыз: шыны сынықтары домалайды
+268b17d5	Lean the console: they fall to that side	Консольді еңкейтіңіз: олар сол жаққа түседі
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Шыныны түртсеңіз, секіреді. Сүйресеңіз, сурет жылжиды
+d439d81e	Tap a name: another kind of switch goes in	Атауды түртсеңіз, басқа түрлі ажыратқыш салынады
+daea3a55	Press slowly with the circle pad: its force is drawn	Circle Pad-пен баяу басыңыз: күші сызылады
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Төсенішті сүйреп бұрыңыз, түртсеңіз түзеледі
+ef80ffe9	Push the screen sideways or press X to rotate it	Басын бүйірге итеріңіз не X басыңыз: экран жатады
+caa020ff	A connects to TENA, where the paper plane is	A қағаз ұшақ тұрған TENA-ға қосады
+1c66d44f	Turn the crank, or wind the key on the left and let go	Тұтқаны айналдырыңыз не сол жақтағы кілтті бұрап жіберіңіз
+50a7f2cb	Tap the name to choose from all the tunes	Барлық әуеннен таңдау үшін атауын түртіңіз
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Цилиндрді түртсеңіз жайылады, өз әуеніңізді жасайсыз
+9573a898	Make a new tune	Жаңа әуен
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Себет толы. Бұл әуен тасталса, ішіндегі ең ескі нәрсе біржола жойылады
+ef2ffafd	Keep	Қалдыру
+32a0b1e3	Move to bin	Себетке салу
+cf901911	Tap the star on its strap: it becomes a heart	Баудағы жұлдызды түртсеңіз, жүрекке айналады
+c23b08f5	Closed, press the side button twice: it rings	Жабық күйде бүйір түймені екі рет басыңыз: шырылдайды
+75f056db	Call 116 for the time. Hold * for silent mode	Уақытты білу үшін 116-ға қоңырау шалыңыз. Дыбыссыз: * басып тұрыңыз
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Микрофонға үрлеңіз. Сол жақтағы белгі сезімталдығын реттейді
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Моншақты түртсеңіз, басқа қағаз, жанындағы таяқшаны — басқа таяқша
+52ddae9d	Drag the empty mat to turn all of it	Бәрін бұру үшін бос төсенішті сүйреңіз
+a4e7f192	Best	Рекорд
+6afa2686	The yellow pumps are strongest in the middle	Сары сорғылардың ортасы ең күшті
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Еңкейту үшін көк жиегін ұстаңыз. Көрсеткілер төңкереді
+640f8f62	The sign at the left: bubbles that rise to the song	Сол жақтағы белгі: әнмен бірге көтерілетін көпіршіктер
+8261e579	Take one end and swing it over to the side	Бір ұшынан ұстап, жанына қарай асырыңыз
+46899043	Tap the box: to the stairs, then into two hands	Қорапты түртіңіз: баспалдаққа, сосын екі қолға
+309958b4	Tap the cover: the spring takes its colors	Мұқабаны түртсеңіз, серіппе соның түстерін алады
+bc21c7f3	The Red Bus	Қызыл автобус
+71b3a318	The Last Bus	Соңғы автобус
+024d617c	Hold one side down to see the next song	Келесі әнді көру үшін бір жағын басып тұрыңыз
+93c4ff65	Press A while you do: that song plays	Сол кезде A басыңыз: сол ән ойнайды
+a1023cbe	Drag the mat to turn it: there is print on the back	Бұру үшін төсенішті сүйреңіз: артында да жазу бар
+ded6bd62	Tap a lens to look inside	Ішіне қарау үшін линзаны түртіңіз
+4d8f6087	Pull the disc out at the top: the next one goes in	Дискіні үстінен суырыңыз: келесісі салынады
+85a7ef89	The last disc has the photos from the disposable camera	Соңғы дискіде камера фотолары бар
+6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
+b50fffad	Find PC	PC іздеу
+05024610	Check PC address	PC мекенжайын тексеру
+bfa0f815	PC address	PC мекенжайы
+a2755184	Finding a PC	PC ізделуде
+2c5d3e26	Connecting	Қосылуда
+9f324b5b	Checking PC	PC тексерілуде
+9d28b343	Checking pairing	Жұп тексерілуде
+8e58f378	Files	Файлдар
+d2b143e9	Connected	Қосылды
+25c77634	Sending to PC	PC-ге жіберілуде
+a384f813	Receiving from PC	PC-ден алынуда
+bc036823	Syncing	Синхрондау
+24236f0f	Checking SD	SD тексерілуде
+fe83f5bb	Starting Wi-Fi	Wi-Fi қосылуда
+0dafdc1f	Can't read SD	SD оқылмайды
+86a554bb	Damaged pairing	Жұп дерегі бүлінген
+56ad8f28	Ready	Дайын
+7a63052a	SD full	SD толы
+9b779eae	Invalid address	Қате мекенжай
+c83d08e3	Lid closed	Қақпақ жабық
+64596711	Disconnected	Ажыратылды
+f5a516fa	Timed out	Уақыт бітті
+620e1498	Link lost	Желі үзілді
+b2741042	Pairing mismatch	Басқа PC-мен жұптасқан
+8111edb9	PC check failed	PC расталмады
+94ba738f	Link error	Желі қатесі
+fb9bec77	Wi-Fi setup	Wi-Fi баптау
+e49f9f1d	Open Fliptune on PC	PC-де Fliptune ашыңыз
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	PC-мен бір желіде
+fe0a355a	Enter PC address	PC мекенжайын енгізіңіз
+08a4a8a1	Check paired PC	Жұптағы PC-ні тексеріңіз
+eff1bcbd	Then, on the PC	Қайта қосылған соң PC-де
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	PC-ні оятыңыз
+f9fe4959	Restart Fliptune	Fliptune-ді қайта ашыңыз
+8a09d020	Restart PC app	PC-де қайта ашыңыз
+82af0255	Power off 3DS	3DS-ті өшіріңіз
+fed499df	Check SD card	SD картаны тексеріңіз
+1f7c4704	Free space on SD	SD-де орын босатыңыз
+22d7b86d	Reading pairing	Жұп дерегі оқылуда
+f1132893	Paired PC	Жұптағы PC
+d9ee79f0	Same network	Бір желіде
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Тартпа
+57ad8996	Tap the router	Роутерді түртіңіз
+8d26e267	Tap Connect	Қосылуды түртіңіз
+4fbe3254	Open PC app	PC-де ашыңыз
+4799fe2c	Put SD in PC	SD-ні PC-ге салыңыз
+d98cfe06	SD back in 3DS	SD-ні 3DS-ке салыңыз
+f99456db	Turn 3DS on	3DS-ті қосыңыз
+f7752939	Done	Дайын
+acb6d12a	SD error	SD қатесі
+05d16a7c	File exists	Файл бар
+2c5aca8f	Canceled	Бас тартылды
+72b5d522	Retry	Қайталау
+af93bff1	Empty	Бос
+6171b369	Copy failed	Көшірілмеді
+f4f511fa	Refused	Қабылданбады
+46db8d0f	After pairing	Жұптаған соң
+ec9b5c5c	Canceling	Бас тарту
+a02af55f	PC remote	PC пульті
+18c0283b	Left	Қалды
+a87d70f0	{0}/s	{0}/с
+a981dd11	Comparing lists	Тізімдер салыстырылуда
+20db550d	Waiting for files	Файл күтілуде
+53107237	Song missing	Ән табылмады
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Қазір ойнауда
+e0c1e7b6	Turn on sharing	Бөлісуді қосыңыз
+51303b8e	No song	Ән жоқ
+5eb68023	Saved in Notes	Жазба сақталды
+dd73e98b	Note	Жазба
+743c9b01	PC on this network	Осы желідегі PC
+4bb30627	SD card	SD карта
+617927d4	SD paired	SD жұптасты
+7e228025	Not connected	Қосылмаған
+f4f38a86	Same network	Бір желіде
+af9168c4	Retry link	Қайта қосылу
+f3cc32ba	My address	Мекенжайым
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Бас тарту
+68de51cf	B  Disconnect	B  Ажырату
+a7e04814	A  Check SD	A  SD тексеру
+de2b6c35	A  Check SD	A  SD тексеру
+c8a5d7a9	A  Connect	A  Қосылу
+804b252a	Y  Setup	Y  Баптау
+0b0e8adc	Y  Next steps	Y  Келесі қадам
+f8365148	Y  Address	Y  Мекенжай
+f876949c	X  My PCs	X  PC-лерім
+3d298e92	B  Back	B  Артқа
+da8bedc6	X  Remote	X  Пульт
+be3d6aa6	A  Cancel	A  Бас тарту
+bf3731a7	Y  Resume	Y  Жалғастыру
+1b8c3ba2	Pause	Кідіріс
+8affd60e	Prev	Артқа
+30cc9b21	Mute	Үнсіз
+48beea5c	Y  Cover	Y  Мұқаба
+c1941f68	Y  Lyrics	Y  Мәтін
+69afaf09	Close	Жабу
+9977bce3	For	Кімге
+6468990c	Date	Күні
+37842c34	To side A	A жағына
+c20c9dc2	To side B	B жағына
+9b6dc52b	Play from here	Осыдан ойнату
+f3496563	Up	Жоғары
+8e84519c	Down	Төмен
+af183bf3	CD 80 min	CD 80 мин
+f4b8d838	Red	Қызыл
+4af8c1a1	Blue	Көк
+e3b67b9a	Pink	Қызғылт
+ace358f8	Wine	Күрең
+43b67182	Undo	Болдырмау
+5229ea91	Add this song	Осы әнді қосу
+ddfb61cd	Add the whole queue	Кезекті түгел қосу
+4d8750c5	Write a title	Атау жазу
+ccc6451b	Color	Түс
+602b80a1	New tape	Жаңа кассета
+7b8a0c0a	Eject	Шығару
+a6f45917	Add songs	Ән қосу
+1c548bae	Play	Ойнату
+e003cafd	More	Тағы
+c0bc1fc9	Side A	A жағы
+ce8d2ff1	Side B	B жағы
+6b2d61c4	Empty book	Бос кітап
+2305ee2c	Auto	Авто
+0b04acd4	Korean	Корейше
+392ce32c	Japanese	Жапонша
+2ab6bf26	Chinese	Қытайша
+fa02dedb	Western	Батыс
+4c14284a	Unfold the corner	Бұрышты ашу
+37fd1e33	Fold the corner	Бұрышты бүктеу
+e17e8c98	Contents	Мазмұны
+67810239	Find	Іздеу
+d083dbe8	Enlarge	Үлкейту
+ec803cf1	Wide	Кең
+f7d70fae	Paper	Қағаз
+440837a8	White	Ақ
+58ed7e7a	Cream	Сарғыш
+8af82e7b	Night	Түн
+880886e9	Hold sideways	Қырымен ұстау
+5fbf63a1	Upper screen left	Үстіңгі экран солда
+348b9ded	Upper screen right	Үстіңгі экран оңда
+bcab0dc3	{0} s	{0} с
+795a0522	Auto page turn	Автоматты парақтау
+893952b1	Encoding	Кодтау
+80ce4695	Plain text	Жай мәтін
+454a0e98	Back to my place	Оқыған жерге қайту
+e5b90ec5	Not found	Табылмады
+1c235732	Picture too big	Сурет тым үлкен
+9838525a	Picture not supported	Суретке қолдау жоқ
+2df465f7	Damaged picture	Бүлінген сурет
+e89bc7d6	Password-protected	Құпиясөзбен қорғалған
+87969544	View-only HWP	HWP тек оқуға
+5cccd6d5	Old HWP document	Ескі HWP құжаты
+85250d0d	Can't open RAR or 7Z	RAR және 7Z ашылмайды
+771fbff5	Split ZIP file	Бөлінген ZIP
+89ffe545	Compression not supported	Сығу әдісіне қолдау жоқ
+3eed62cd	Book too big	Кітап тым үлкен
+620799a1	Not on the card	Картада жоқ
+0b8abddb	No books	Кітап жоқ
+741a9b54	Searching	Ізделуде
+545a48d8	{0} page|{0} pages	{0} бет|{0} бет
+e84361f3	New	Жаңа
+903f2591	Start	Басы
+c52f0dea	Page {0}	{0}-бет
+c933c53c	Folded corner	Бүктелген бұрыш
+4352c79b	needs {0}	{0} керек
+aa677505	up to {0} on this 3DS	бұл 3DS-те ең көбі {0}
+38033abe	up to {0} {1}	ең көбі {0} {1}
+04de6bbe	Can't read this file	Файл оқылмайды
+f34b1c2b	Film files	Бейнефайлдар
+292ecf86	From the start	Басынан
+441965f8	Subtitles	Субтитр
+4642599d	Subtitle time −0.5	Субтитр −0,5 с
+b07ac493	Subtitle time +0.5	Субтитр +0,5 с
+245f86fa	Picture	Кескін
+a56325c2	3D	3D
+74850a15	Play anyway	Сонда да ойнату
+944970e0	Rewind	Кері орау
+e9460db4	No films	Фильм жоқ
+ae885513	Fill	Толық
+fb816f4f	Fit	Бүтін
+e5c5feb6	L|R	С|О
+057362be	R|L	О|С
+a8a54994	T|B	Ү|А
+677ed328	B|T	А|Ү
+d9927230	Left | Right	Сол | Оң
+18154b3a	Right | Left	Оң | Сол
+4df61210	Top | Bottom	Үсті | Асты
+707a08f2	Bottom | Top	Асты | Үсті
+d7d00187	Subtitle time {0}	Субтитр {0} с
+01c38bf1	Quality	Сапа
+9ebb08a8	Reload	Жаңарту
+b8031bd6	Effects	Әсерлер
+67661478	New copy	Жаңа көшірме
+82e3622c	Rename	Атын өзгерту
+57d3ee73	Unpin	Ажырату
+182440b5	Pin to song	Әнге тіркеу
+3855d14d	Bin	Себет
+414f4b9e	{0} s left	{0} с қалды
+8c1bdcb6	{0} min left	{0} мин қалды
+0c1459dd	High	Жоғары
+0334e6af	Standard	Қалыпты
+1ade13e9	Too short	Тым қысқа
+3eea17df	End of tape	Таспа бітті
+51509468	Stopped	Үзілді
+7eb47e68	Mic stopped	Микрофон өшті
+a11d9294	Card too slow	Карта баяу
+d695dbac	Bad tape	Кассета бүлінген
+ce5bb871	Check card	Картаны тексеру
+dfda678b	Copying	Көшірілуде
+4e181063	Writing	Жазылуда
+1321a1de	Recording	Жазылуда
+59228aac	Blank tape	Бос кассета
+997111a1	Microphone	Микрофон
+2bb3b499	Recording	Дыбыс жазбасы
+c1ad667b	Tapes	Таспалар
+d7ae3c1b	No recordings	Жазба жоқ
+1bc57414	Recorder	Диктофон
+d98eefe4	No effect	Әсерсіз
+631400ff	Slow	Баяу
+72f0038e	Fast	Тез
+21b16825	Reverse	Кері
+f9b9d7e2	Robot	Робот
+f0d12c7e	Write	Жазу
+f0b27561	Now playing	Қазір ойнауда
+c59babfd	To do	Істер
+ec7f4215	Clipboard	Буфер
+c4395836	Omit password	Құпиясөзсіз
+36e1d56f	Save password	Құпиясөзді сақтау
+1312eb12	Scan now	Қазір оқу
+e32e9afd	Pick photo	Фото таңдау
+617041ff	Flip cam	Ауыстыру
+b970804a	Make QR	QR жасау
+00ce08a3	Save note	Сақтау
+f1bb18d8	Copy	Көшіру
+ef78eea9	Show QR	QR көрсету
+f437705d	Password	Құпиясөз
+4e327072	To-do list	Істерге
+761ff238	Back	Артқа
+0faf3886	Previous	Алдыңғы
+dbf932d6	Paste	Қою
+6e2c072b	Photo	Фото
+2054a828	Loading to-do list	Істер жүктелуде
+9b4f7466	No QR code found	QR код табылмады
+ddaf89bc	Already scanned	Оқылған код
+e0a8683c	Camera unavailable	Камера ашылмайды
+2d4568ef	Note saved	Жазба сақталды
+c22b95ca	Copied	Көшірілді
+28ea6981	Photo missing	Фото жоқ
+860015ae	Note not saved	Жазба сақталмады
+b77f9aa9	Saving note	Жазба сақталуда
+044e91fc	No text	Мәтін жоқ
+cbee6f47	No songs	Ән жоқ
+3dea8ec2	Slide to scroll	Сырғытыңыз
+a1667019	Scan complete	Оқылды
+86cc7683	Inner · Auto scan	Ішкі · Автоматты
+a50e2f97	Outer · Auto scan	Сыртқы · Автоматты
+e064a999	Making a QR code	QR код жасалуда
+ac1d1677	Scanning the photo	Фотодан QR ізделуде
+701149b2	Try another photo	Басқа фото таңдаңыз
+f998a626	Scan a photo	Фотоны сканерлеу
+32797993	Frame the QR code	QR кодты торға алыңыз
+8199fce0	Text for your QR code	QR код мәтіні
+f57d5a9c	To mixtape	Кассетаға
+7da157fb	Retry	Қайталау
+22da10f5	Rescan	Қайта оқу
+1af0ea89	Name	Аты
+c4916c18	Email	Пошта
+1299d6e8	Phone	Телефон
+b1b8061d	Address	Мекенжай
+74d1ddba	Start	Басы
+2569ce06	End	Соңы
+16aa0ee0	Place	Орын
+f025aa15	Text	Мәтін
+41e422a1	To	Кімге
+1cb27f6e	Other	Басқа
+f63858e5	Text	Мәтін
+9ddca59f	Playlist	Тізім
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Контакт
+c5ec0806	Phone	Телефон
+ba0b03c4	Message	Хабар
+56ca7fa2	Location	Орын
+5a3bea3e	Event	Оқиға
+b4b5c31a	Every song	Ән сайын
+d58450bc	Put in	Қосу
+480466a8	Slide show	Слайдшоу
+2084c79e	Cut a sticker	Жапсырма қию
+981e84a5	Adjust 3D	3D реттеу
+b2444ffb	Back of the photo	Арты
+48bb3d88	Stop	Тоқтату
+8a7e3f91	No photos	Фото жоқ
+6252fc8b	Can't open this photo	Фото ашылмайды
+0add3143	Again	Тағы
+1f58c968	Camera	Камера
+c74f8f88	Photos	Фотолар
+6cdbbab4	Prints	Саны
+631f5514	From	Қалта
+7e14af82	Not saved	Сақталмады
+4e511f37	Outer	Сыртқы
+86f57894	Inner	Ішкі
+df0f0a18	Curtain	Перде
+90bad9df	Decorate	Безендіру
+e95bd15d	Four	Төртеу
+b6657035	Single	Біреу
+b21535b4	Original	Түпнұсқа
+265350c2	Shoot	Түсіру
+c6a7ac91	Cancel	Бас тарту
+e9faa5d9	Place	Қою
+b5ee6fb9	Too long	Тым ұзын
+31bcee53	Stickers	Жапсырмалар
+141cccd2	Pen	Қалам
+bd35afd1	Glitter	Жылтыр
+3c81867f	Text	Мәтін
+732419fc	Frames	Жақтау
+fe70cb27	Film	Фототаспа
+a63987bd	Redo	Қайталау
+b6856689	Hand	Қолжазба
+e448aca9	Print	Баспа
+6f6c02d5	Bold	Қалың
+2623e702	Slow	Баяу
+25880ef8	Song length	Ән ұзақтығы
+2e55afd2	Pause	Кідіріс
+9048cf0a	Replay	Қайталау
+42d3b358	Continue	Жалғастыру
+3a899fa7	White	Ақ
+66723047	Lines	Жолды
+7352800e	Squares	Торкөз
+f4199c1a	Kraft	Қоңыр
+9cb4060a	Black	Қара
+adfc06c3	Chalkboard	Тақта
+e500e222	Long	Ұзын
+1319c8ef	Dots	Нүкте
+669c0145	Cover of the song	Ән мұқабасы
+491cdb63	Cover of the album	Альбом мұқабасы
+487d55c7	Back	Артқы
+5c6b59d3	Front	Алғы
+9f19cc53	Layers	Қабаттар
+711da82a	Mirror drawing	Симметриялы салу
+7cdaec2e	Show grid	Торды көрсету
+810975fa	Use as cover	Мұқаба ету
+700f79c1	Replay drawing	Салынуын көрсету
+823cec8b	New drawing	Жаңа сурет
+aea79921	Hide other layer	Өзге қабатты жасыру
+3fc18a38	Swap layers	Орнын ауыстыру
+a211854b	Merge layers	Қабаттарды біріктіру
+b655a9e0	Clear this layer	Қабатты тазалау
+a77e7269	Flip horizontally	Көлденең аудару
+0f55eacd	Flip vertically	Тігінен аудару
+8b5b9cec	Layer depth	Қабат тереңдігі
+edffea33	Trace over it	Үстінен бастыру
+2a27c7d3	Paste into drawing	Суретке қою
+ba5c4e93	Remove photo below	Астыңғы фотоны ажырату
+1395c316	This song	Осы ән
+978573c0	This album	Осы альбом
+f5c976a3	Not a cover	Мұқаба емес
+90f4c870	Flip	Аудару
+30ea3f06	Duplicate	Көбейту
+8f0d2382	Save as stamp	Мөр етіп сақтау
+9a585c92	Line	Сызық
+24f744bf	Box	Төртбұрыш
+3bf6801e	Circle	Шеңбер
+f4d40170	Filled box	Боялған төртбұрыш
+88328d5b	Filled circle	Дөңгелек
+c3871605	Throw away stamp	Мөрді тастау
+54a024a8	Can't open this drawing	Сурет ашылмайды
+1132e0a4	Turn	Бұру
+bdc8e391	None yet	Әлі жоқ
+cb44c124	My own	Өзімдікі
+fca26103	CRAYONS	БАЛАУЫЗ БОРЛАР
+ec176ae7	New page	Жаңа бет
+153ba88d	Speed	Жылдамдық
+bd361a66	See-through pages	Мөлдір беттер
+bb32cc88	New flipbook	Жаңа флипбук
+ec813518	Follow the song	Ән ырғағымен
+139f8e73	Songs of {0}	Әндер: {0}
+dbf945e9	Count plays	Ойнатуды санау
+dd60cb70	{0} day|{0} days	{0} күн|{0} күн
+4532a09e	{0} time|{0} times	{0} рет|{0} рет
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Жыртып алу
+769bb516	Clear memory	Жадты тазалау
+89c14991	Can't divide by 0	0-ге бөлуге болмайды
+4007bf08	Over 12 digits	12 цифрдан асты
+048f8f49	No date	Күні жоқ
+8e14c0ca	This day	Осы күнге
+d2b8e5af	Sticky note	Жапсырма жазба
+b02e2cb4	Drawing	Сурет
+0f34aa8c	Diary	Күнделік
+8533633f	Flipbook	Флипбук
+9573ac14	Voice	Дауыс
+ac272c44	Today	Бүгін
+98e618fa	Previous month	Алдыңғы ай
+284fe4ae	Next month	Келесі ай
+e03b9a43	To-do for this day	Күн істері
+5b45e5a0	Special day	Атаулы күн
+f95bcdce	Today	Бүгін
+c2e4f916	in {0} day|in {0} days	{0} күннен кейін|{0} күннен кейін
+868ea4a8	{0} day ago|{0} days ago	{0} күн бұрын|{0} күн бұрын
+6a570f90	{0}/{1}	{1}.{0}
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Бір рет
+7ab3f15e	Every day	Күнде
+c3133494	Mon-Fri	Дс–Жм
+c6f23d62	Sat, Sun	Сб, Жс
+51c96aab	Snooze	Кейінге
+97ba37f1	in {0} min	{0} мин соң
+9f729c7a	in {0} h {1} min	{0} сағ {1} мин соң
+efb7d464	in {0} d {1} h	{0} күн {1} сағ соң
+ffb8927e	with music	музыкамен
+fc9f2121	with the bell	қоңыраумен
+d54bf80a	Wake with the bell	Қоңыраумен ояту
+084e08df	Wake with music	Музыкамен ояту
+923cd81b	HOUR	САҒ
+c660918f	MIN	МИН
+fe17feb5	ON	ҚОС
+1a171ea5	OFF	ӨШ
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	ТЕК ҚОЛДАНБА АШЫҚ КЕЗДЕ ШЫЛДЫРЛАЙДЫ
+7a09c413	Special days	Күндер
+94d68eb8	Yearly	Жылда
+d859ddea	Delete	Жою
+8e9fc432	List is full	Тізім толы
+6464a35e	New entry	Жаңа жазба
+cd019675	Clear done	Біткенін өшіру
+dba3c44e	Every year	Жылда
+57bb9e75	Send as QR	QR түрінде жіберу
+3612e6ee	Scan a QR code	QR оқу
+00e6d0d7	Ring the bell	Қоңыраумен
+5716e4e8	Play music	Музыкамен
+f2b9779b	Once more	Тағы бір рет
+d443aa6b	Reset	Нөлдеу
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	АЙНАЛЫМ / НӨЛ
+c35a0180	START / STOP	БАСТАУ / ТОҚТАТУ
+15799445	Sticky	Стикер
+c97cdda4	Draw	Сурет
+068653ea	Flip	Флип
+3f62a771	No date	Күні жоқ
+2dd26d62	Delete for good	Біржола жою
+ee024a9b	Restore	Қайтару
+bdd792a7	Open	Ашу
+bce3087e	Song at the time	Сол кездегі ән
+a17fb97b	Weather	Ауа райы
+0e59a57e	Stamp	Мөр
+41349dca	Add a photo	Фото жапсыру
+0f5d41f0	Previous page	Алдыңғы бет
+999af100	Next page	Келесі бет
+e2d87b2e	Another day	Басқа күн
+b9da9427	Sunny	Күн ашық
+3504120d	Cloudy	Бұлтты
+2614f826	Rain	Жаңбыр
+4b426d8c	Snow	Қар
+d69ab96c	Wind	Жел
+09bae0fe	Fill	Толық
+8c322f4d	Left	Сол жақ
+ada46e27	Right	Оң жақ
+5cf997cc	Very good	Жарайсың
+9a7a61bd	Great!	Керемет!
+1975a5bc	Super!	Тамаша!
+1edc8517	Thank you	Рақмет
+b162d1d5	Keep going	Жалғастыра бер
+a0a16c46	{1}, {0}	{0} ж. {1}
+592b558e	Picture diary	Суретті күнделік
+7f16b5a4	Today’s entry	Бүгінгі жазба
+769b0094	Can't open	Ашылмайды
+333baef8	{0} KB	{0} КБ
+c3b2d078	{0} MB	{0} МБ
+e4b22c85	Letter squares	Әріп торлары
+110142b5	Blank	Таза
+cc1ad87c	Saved as UTF-8	UTF-8 етіп сақталды
+75cee92d	Redo	Қайталау
+85f37037	Select all	Бәрін таңдау
+1c233f60	Remove photo	Фотоны ажырату
+c05be597	Attach photo	Фото тіркеу
+030000c4	Phone	Телефон
+31a1d58d	Computer	Компьютер
+de8e9348	Keyboard	Пернелер
+d1f15a88	New sheet	Жаңа парақ
+9e87101a	The photo is in the drawer	Фото тартпада
+6f027b4c	The sheet is full	Парақ толды
+f4b47139	Text too long to edit	Мәтін өңдеуге тым ұзын
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	Қайда
+eb63e275	Stick	Жапсыру
+cc1054d8	Erase the time	Уақыт белгісін өшіру
+5ff4b134	Erase all times	Барлық белгілерді өшіру
+aef4c25e	Plays the music on your SD card	SD картадағы музыканы ойнатады
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune ашылмайды. Қолданбаны SD картаға қайта көшіріңіз.

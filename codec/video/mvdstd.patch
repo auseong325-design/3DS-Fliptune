@@ -1,0 +1,184 @@
+--- mvd.c
++++ mvd.c
+@@ -11,6 +11,7 @@
+ #include <3ds/os.h>
+ #include <3ds/allocator/linear.h>
+ #include <3ds/synchronization.h>
++#include <3ds/services/gspgpu.h>
+ #include <3ds/services/mvd.h>
+ #include <3ds/ipc.h>
+ 
+@@ -25,6 +26,28 @@
+ static size_t mvdstd_workbufsize;
+ 
+ static u32 mvdstd_videoproc_frameid;
++static bool mvdstd_lost;
++
++// Fliptune: every wait has an end. There is one session for everybody, and the one before may not be over yet.
++static Result mvdstdOpen(void)
++{
++	bool there = false;
++	Result ret = srvIsServiceRegistered(&there, "mvd:STD");
++	if (R_SUCCEEDED(ret) && !there) return -1;
++	srvSetBlockingPolicy(true); // a no at once, not a wait
++	for (int i = 0; i < 200; i++)
++	{
++		ret = srvGetServiceHandle(&mvdstdHandle, "mvd:STD");
++		if ((u32)ret != 0xD0401834) break;
++		svcSleepThread(1000000);
++	}
++	srvSetBlockingPolicy(false);
++	if (R_FAILED(ret)) mvdstdHandle = 0;
++	return ret;
++}
++
++// The memory was lent to a service that did not say it is done with it: it is never given to anybody else.
++bool mvdstdIsLost(void) { return mvdstd_lost; }
+ 
+ static Result MVDSTD_Initialize(u32* buf, u32 bufsize)
+ {
+@@ -231,9 +254,31 @@
+ 	return cmdbuf[1];
+ }
+ 
++static void mvdstdFinish(void)
++{
++	Result ret = MVD_STATUS_BUSY;
++	for (int i = 0; i < 200 && ret == MVD_STATUS_BUSY; i++)
++	{
++		ret = MVDSTD_ControlFrameRendering(1);
++		if (ret == MVD_STATUS_BUSY) svcSleepThread(1000000);
++	}
++	bool busy = ret == MVD_STATUS_BUSY;
++
++	if(mvdstd_mode==MVDMODE_VIDEOPROCESSING)MVDSTD_cmd1c();
++
++	MVDSTD_cmd19();
++
++	if(mvdstd_mode==MVDMODE_VIDEOPROCESSING)MVDSTD_cmd7();
++
++	ret = MVDSTD_Shutdown();
++	if (busy || R_FAILED(ret)) mvdstd_lost = true;
++}
++
+ Result mvdstdInit(MVDSTD_Mode mode, MVDSTD_InputFormat input_type, MVDSTD_OutputFormat output_type, u32 size, MVDSTD_InitStruct *initstruct)
+ {
+-	Result ret=0, ret2=0;
++	Result ret=0;
++
++	if (mvdstd_lost) return -1;
+ 
+ 	//It seems there is some buffer overflow (some hundreds bytes according to test)
+ 	//when maximum number of reference frames are used : https://www.3dbrew.org/wiki/MVDSTD:CalculateWorkBufSize
+@@ -254,7 +299,7 @@
+ 	tmpinitstruct.cmd1b_inval = 1;
+ 	if(initstruct)memcpy(&tmpinitstruct, initstruct, sizeof(MVDSTD_InitStruct));
+ 
+-	if(R_FAILED(ret=srvGetServiceHandle(&mvdstdHandle, "mvd:STD"))) goto cleanup0;
++	if(R_FAILED(ret=mvdstdOpen())) goto cleanup0;
+ 
+ 	mvdstd_workbuf = linearAlloc(mvdstd_workbufsize);
+ 	if(mvdstd_workbuf==NULL)
+@@ -263,6 +308,8 @@
+ 		goto cleanup1;
+ 	}
+ 	memset(mvdstd_workbuf, 0, mvdstd_workbufsize);
++	// Fliptune: what is lent leaves the cache before. Otherwise these zeros are written later, over what the chip keeps here.
++	if (R_FAILED(ret=GSPGPU_FlushDataCache(mvdstd_workbuf, mvdstd_workbufsize))) goto cleanup2;
+ 
+ 	ret = MVDSTD_Initialize((u32*) osConvertOldLINEARMemToNew(mvdstd_workbuf), mvdstd_workbufsize);
+ 	if(R_FAILED(ret)) goto cleanup2;
+@@ -285,20 +332,13 @@
+ 	return 0;
+ 
+ cleanup3:
+-	ret2 = MVD_STATUS_BUSY;
+-	while(ret2==MVD_STATUS_BUSY)ret2 = MVDSTD_ControlFrameRendering(1);
+-
+-	if(mvdstd_mode==MVDMODE_VIDEOPROCESSING)MVDSTD_cmd1c();
+-
+-	MVDSTD_cmd19();
+-
+-	if(mvdstd_mode==MVDMODE_VIDEOPROCESSING)MVDSTD_cmd7();
+-
+-	MVDSTD_Shutdown();
++	mvdstdFinish();
++	if(R_SUCCEEDED(ret)) ret = -1; // the numbers of this service are no errors to R_FAILED
+ cleanup2:
+-	linearFree(mvdstd_workbuf);
++	if(!mvdstd_lost) linearFree(mvdstd_workbuf);
+ cleanup1:
+ 	svcCloseHandle(mvdstdHandle);
++	mvdstdHandle = 0;
+ cleanup0:
+ 	AtomicDecrement(&mvdstdRefCount);
+ 	return ret;
+@@ -306,25 +346,14 @@
+ 
+ void mvdstdExit(void)
+ {
+-	Result ret=0;
+-
+ 	if (AtomicDecrement(&mvdstdRefCount)) return;
+ 
+-	ret = MVD_STATUS_BUSY;
+-	while(ret==MVD_STATUS_BUSY)ret = MVDSTD_ControlFrameRendering(1);
+-
+-	if(mvdstd_mode==MVDMODE_VIDEOPROCESSING)MVDSTD_cmd1c();
+-
+-	MVDSTD_cmd19();
+-
+-	if(mvdstd_mode==MVDMODE_VIDEOPROCESSING)MVDSTD_cmd7();
+-
+-	MVDSTD_Shutdown();
++	mvdstdFinish();
+ 
+ 	svcCloseHandle(mvdstdHandle);
+ 	mvdstdHandle = 0;
+ 
+-	linearFree(mvdstd_workbuf);
++	if(!mvdstd_lost) linearFree(mvdstd_workbuf);
+ }
+ 
+ Result mvdstdCalculateBufferSize(const MVDSTD_CalculateWorkBufSizeConfig* config, u32* size_out)
+@@ -338,7 +367,7 @@
+ 	//If we don't have mvdstd handle, get it.
+ 	if(mvdstdHandle == 0)
+ 	{
+-		if(R_FAILED(ret=srvGetServiceHandle(&mvdstdHandle, "mvd:STD")))
++		if(R_FAILED(ret=mvdstdOpen()))
+ 			return ret;
+ 
+ 		must_close_handle = true;
+@@ -417,19 +446,21 @@
+ 	Result ret;
+ 
+ 	if(mvdstdRefCount==0)return -3;
+-	if(config==NULL)return -1;
+ 	if(mvdstd_mode!=MVDMODE_VIDEOPROCESSING)return -2;
++	(void)wait; // the caller asks again, and knows when it is enough
+ 
+-	ret = MVDSTD_SetConfig(config);
+-	if(ret!=MVD_STATUS_OK)return ret;
++	// without one it is that of the last MVDSTD_SetConfig
++	if(config && (ret = MVDSTD_SetConfig(config))!=MVD_STATUS_OK)return ret;
+ 
+-	ret = MVD_STATUS_BUSY;
+-	while(ret==MVD_STATUS_BUSY)
+-	{
+-		ret = MVDSTD_ControlFrameRendering(0);
+-		if(!wait)break;
+-	}
++	return MVDSTD_ControlFrameRendering(0);
++}
+ 
+-	return ret;
++// Fliptune: what is still kept back comes out, too, one picture for each call, until it says something else than BUSY.
++// The chip has to be opened anew after it.
++Result mvdstdRenderRest(void)
++{
++	if(mvdstdRefCount==0)return -3;
++	if(mvdstd_mode!=MVDMODE_VIDEOPROCESSING)return -2;
++	return MVDSTD_ControlFrameRendering(1);
+ }
+ 

@@ -1,0 +1,84 @@
+# tools/guide.sh supplies the two keyboards below and a fresh, fictional card.
+wait 7s
+touch 96 14
+wait 1200ms
+press RIGHT
+wait 400ms
+press RIGHT
+wait 900ms
+press A
+wait 2100ms
+press DOWN
+wait 650ms
+expect playing
+expect page 1
+shot albums
+
+touch 32 14
+wait 700ms
+touch 55 62
+wait 1400ms
+expect page 0
+shot play
+touch 196 215
+wait 900ms
+expect page 6
+shot lyrics
+
+press B
+wait 400ms
+press Y
+wait 600ms
+# ㅇㄹ / bus
+#ko touch 101 108
+#ko touch 131 108
+#en touch 189 143
+#en touch 205 76
+#en touch 70 108
+wait 900ms
+expect page 3
+shot search
+touch 288 14
+wait 600ms
+touch 260 74
+wait 900ms
+expect page 5
+shot themes
+
+press B
+wait 400ms
+touch 224 14
+wait 2200ms
+expect page 4
+shot drawer
+touch 94 157
+wait 2200ms
+shot cassette
+touch 30 229
+wait 1300ms
+
+# Stop at the left wall before opening the book and the video tape.
+pad -1 0 for 2200ms
+wait 900ms
+touch 220 88
+wait 1800ms
+press A
+wait 2200ms
+shot book
+press B
+wait 700ms
+press B
+wait 1300ms
+touch 291 70
+wait 2500ms
+shot films
+press B
+wait 1300ms
+# Stop the pen before lifting it so the drawer never coasts past the router.
+stroke 260 120 68 120 68 120 for 650ms
+wait 900ms
+touch 252 156
+wait 2400ms
+shot pc
+expect playing
+close

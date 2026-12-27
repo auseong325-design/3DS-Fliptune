@@ -1,0 +1,815 @@
+key	Korean	English	kind	seen in	note	where
+b0ac4196	재생	Play	word	player; PC link page: small displays and keys, very narrow	Tab: the page with the song that is playing	table/pc/paint view/words
+dca0f492	목록	Library	word	player	Tab: all music on the card	view/words
+4a7df85b	대기열	Queue	word	player	player: Tab: the songs that play one after the other / player: What a button can do	view/words
+d93fcbe7	서랍	Drawer	word	player	Tab: a drawer full of toys and small tools	view/words
+5762abce	설정	Settings	word	player	Tab	view/words
+09a505fe	앨범	Albums	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists	view/words
+40f520f0	곡	Songs	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists	view/words
+acf5733c	가수	Artists	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists	view/words
+4e62646f	장르	Genres	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists	view/words
+c89b7ad3	폴더	Folders	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists	view/words
+6e593284	재생목록	Playlists	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists	view/words
+9c925cbd	즐겨찾기	Favorites	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists	view/words
+dd21a09f	최근	Recent	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists · songs played lately	view/words
+f5c00cc1	장르 없음	No genre	word	player	Row and title of the songs that do not say their genre	view/words
+0aa5c914	모두	All	word	player	Small button: plays all songs of the list in their order. Also: everything	view/words
+e9fe8722	셔플	Shuffle	word	player	Small button: plays the songs of the list in mixed order	view/words
+d4cf0761	비우기	Clear	word	player	Small button: empties the queue	view/words
+7d4b1c10	비울까요?	Clear?	word	player	The same button while it waits for the second touch	view/words
+4d54bf84	저장	Save	word	player	Small button: makes a playlist of the queue; elsewhere: keeps what was made	view/words
+5f4c0b45	저장됨	Saved	word	player; QR code page	It has been saved	table/qr/print view/words
+45121a44	고치기	Edit	word	player; book page; to-do list; drawer	player: Small button above a playlist: begins to change it / book page: opens a text file in the notepad	table/reader/mod table/top/slips table/words view/words
+0545aeff	넣기	Add	word	player	Small button: puts songs into the playlist or the page	view/words
+0649fc0e	완료	Done	word	player	Small button: ends the changing	view/words
+aa54a45c	새 목록	New playlist	word	player		view/words
+fc58196b	다음에	Next	word	player	Small button in the row of a song: it plays next, after the present one	view/words
+f851b767	넣음	Added	word	player	The same button for a moment afterwards	view/words
+bff2131e	다음	Next	word	player; PC link page: small displays and keys, very narrow; book page; QR code page; photo booth page	Mark at a song in the queue that was put in to play next	table/booth/edit table/pc/paint table/qr/print table/reader/tools
+78832f38	빼기	Remove	word	player; mixtape page; flipbook page	player: Takes a row out of the queue or the playlist / mixtape page: takes the song off the tape	table/flip/mod table/mix view/words
+90d8f41a	버리기	Throw away	word	player; mixtape page; photo booth page; drawing page; flipbook page; tin for things thrown away; drawer	Puts a song or playlist into the bin, from which it can come back	table/bin table/booth/mod table/diary table/flip/mod
+936b8a09	버릴까요?	Throw away?	word	player	The same button while it waits for the second touch	view/words
+bd2457bd	↑ 위로	↑ Up	word	player	Row at the top of a folder: to the folder above it	view/words
+95acfad7	반복	Repeat	word	player; flipbook page	player: Playing again: button, setting and what a key can do / player: What a button can do	table/flip/mod view/words
+8b0eef2f	셔플	Shuffle	word	player	player: Playing in random order: button and what a key can do / player: What a button can do	view/words
+61850eba	가사	Lyrics	word	player	What a button can do	view/words
+16a632e5	메뉴	Menu	word	player	What a button can do	view/words
+f9c73a65	끔	Off	word	player; book page	player: Value: not switched on / player: Values of Repeat / player: Names of the screen savers: off, then in the order of scene::saver::Kind / player: The note unfolds by itself, stays folded in the corner, or is not shown / player: Values of Clicks / player: Values of Equalizer / player: Values of Volume leveling	table/reader/mod view/words
+1e183115	켬	On	word	player; book page	Value: switched on	table/reader/mod view/words
+d268f633	전체	All	word	player	Values of Repeat · all songs of the queue	view/words
+4462ef40	한 곡	One	word	player	Values of Repeat · only this song	view/words
+44462428	앨범으로 가기	Go to album	word	player		view/words
+8ccb4efc	가사 맞추기	Lyrics timing	word	player; drawer	player: opens the page that gives every line of the lyrics its time / drawer: page: gives every line of the lyrics its time	table/words view/words
+16c64ac2	구간 반복	A-B repeat	word	player	player: Plays the part between the points A and B again and again / player: What a button can do	view/words
+4da8fe75	자동 멈춤	Sleep timer	word	player	Stops the music after some time	view/words
+c7ce9679	15분	15 min	word	player	Values of the sleep timer	view/words
+b62f6a69	30분	30 min	word	player	Values of the sleep timer	view/words
+dc778ddd	60분	60 min	word	player; mixtape page	Values of the sleep timer	table/mix view/words
+2f010ccd	90분	90 min	word	player; mixtape page	Values of the sleep timer	table/mix view/words
+493b0d6f	분	min	word	player	Minutes, behind a large number	view/words
+9b18cdb6	이 곡까지	After this song	word	player	Value of the sleep timer: stops when this song is over	view/words
+e94d12a0	곡 정보	Song info	word	player		view/words
+9103b524	제목	Title	word	player; mixtape page; QR code page	Of a song	table/mix table/qr/ticket view/words
+8fc8b527	가수	Artist	word	player		view/words
+e94a18b9	앨범	Album	word	player; drawing page	Values of Volume leveling	table/paint/mod view/words
+19a2aac6	연도	Year	word	player		view/words
+37e51c67	번호	Track	word	player	Number of the song on the album	view/words
+414ecb27	길이	Length	word	player; mixtape page	How long the song is	table/mix view/words
+20a96629	형식	Format	word	player	Kind of the sound file: MP3, FLAC	view/words
+4a5769b2	폴더	Folder	word	player		view/words
+443cdaf8	파일	File	word	player	Name of the file	view/words
+eb81196c	등록된 음악 없음	No music on the card	word	player		view/words
+a6d6f1ea	즐겨찾기 없음	No favorites	word	player		view/words
+df4e6401	들은 곡 없음	Nothing played yet	word	player		view/words
+1d22518f	재생목록 없음	No playlists	word	player		view/words
+45477f02	빈 대기열	Empty queue	word	player		view/words
+ce5ef316	빈 목록	Empty playlist	word	player		view/words
+58fa0411	빈 폴더	Empty folder	word	player		view/words
+0b7aa466	없음	No matches	word	player; page that finds notes	The search found nothing	table/search view/words
+5f44dbeb	재생 중인 곡 없음	Not playing	word	player		view/words
+7e19ca2b	재생할 수 없음	Can't play this file	word	player		view/words
+f8b23184	읽는 중	Loading	word	player; voice recorder page; photo booth page; drawer	The memory card is being read	table/booth/draw table/diary/book table/memo/draw table/voice/draw
+3a3f5905	띄어쓰기	Space	word	player	The space bar	view/words
+125792f3	보기	Show	word	player	Key of the keyboard: shows what was found	view/words
+ea67eccc	화면	Screen	word	player	The four pages of the settings, on tabs	view/words
+16ba6df0	소리	Sound	word	player; film page	The four pages of the settings, on tabs	table/film/mod table/film/remote view/words
+6b12c152	조작	Controls	word	player	The four pages of the settings, on tabs · buttons and touching	view/words
+93d78b97	카드	Card	word	player; book page	The four pages of the settings, on tabs · the memory card	table/reader/shelf view/words
+fb1e7d43	테마	Theme	word	player	The look of the player	view/words
+681bb438	언어	Language	word	player		view/words
+8e70aaed	본체 언어	Console language	word	player	Value of Language: the one the console is set to	view/words
+9ca447ae	글자	Text size	word	player; book page		table/reader/mod view/words
+16cde6ad	보통	Normal	word	player; book page; drawing page	player: Values of Text size / player: Values of Clicks / drawing page: as fast as it was drawn	table/paint/making table/paint/mod table/reader/mod view/words
+8a398253	크게	Large	word	player; book page; photo page; drawing page	Values of Text size	table/paint/mod table/photos table/reader/mod view/words
+0b2197ad	입체 깊이	3D depth	word	player	How deep the 3D picture is	view/words
+c5bd0f9c	기울이면 빛나기	Tilt to shine	word	player	Shining things on the screen gleam when the console is tilted	view/words
+af1f5132	움직임	Movement	word	player	Moving pictures on the screen	view/words
+e2adfef1	화면 끄기	Screen off	word	player	After which time the screens go dark	view/words
+209990ca	끔	Never	word	player		view/words
+b367b8c5	30초	30s	word	player	seconds	view/words
+c1a27a42	1분	1m	word	player	minutes	view/words
+549d8f7a	3분	3m	word	player		view/words
+1ea1d67e	화면 보호기	Screen saver	word	player		view/words
+7271bc38	시계	Clock	word	player	Names of the screen savers: off, then in the order of scene::saver::Kind	view/words
+f6b3cdf4	곡 정보	Song	word	player	Names of the screen savers: off, then in the order of scene::saver::Kind	view/words
+789e4c45	아날로그	Analog	word	player	Names of the screen savers: off, then in the order of scene::saver::Kind · a clock with hands	view/words
+75c1529d	레코드	Record	word	player	Names of the screen savers: off, then in the order of scene::saver::Kind · a vinyl record	view/words
+6138ac02	별밤	Night sky	word	player	Names of the screen savers: off, then in the order of scene::saver::Kind	view/words
+3762f45c	카세트	Cassette	word	player	Names of the screen savers: off, then in the order of scene::saver::Kind	view/words
+b482ae2c	물방울 시계	Water clock	word	player	Names of the screen savers: off, then in the order of scene::saver::Kind · drops of water make the numbers	view/words
+0b1d47ea	X  보호기 끄기	X  Turn off saver	word	player	X is the button X	view/words
+c22d431f	화면 보호기 끔	Screen saver off	word	player	For a moment after the button X	view/words
+497cbe71	시작 그림	Startup	word	player	What is seen and heard when the player starts	view/words
+8c339a12	붙임쪽지	Sticky notes	word	player	The sticky notes of the song that plays	view/words
+a32d955c	펼침	Open	word	player	The note unfolds by itself, stays folded in the corner, or is not shown	view/words
+3db43b04	접음	Folded	word	player	The note unfolds by itself, stays folded in the corner, or is not shown	view/words
+ad8e9c6d	쪽지 붙이기	Add a note	word	player; book page; photo page	A line of the menu of the song that plays: writes such a note	table/photos table/reader/mod view/words
+56bd87e0	그림	Picture	word	player		view/words
+6c74bf83	그림과 소리	With sound	word	player		view/words
+8c29ad46	버튼 소리	Clicks	word	player	The sounds of buttons	view/words
+8ea54697	정지 중	Paused	word	player	Values of Clicks · only while no music plays	view/words
+dbbfd32c	약하게	Soft	word	player	Values of Clicks	view/words
+4bf7bdd3	이퀄라이저	Equalizer	word	player		view/words
+5f8118ac	위 화면	Upper screen	word	player	What the upper screen shows while a song plays	view/words
+ce27a3e0	휠	Wheel	word	player	Albums on a wheel to turn, instead of a list	view/words
+96764664	목록으로	List view	word	player	From the wheel to the ordinary list	view/words
+98188795	장면	Scene	word	player	Values of Upper screen · the picture of the theme	view/words
+2d744d74	표지	Cover	word	player	Values of Upper screen · of the album	view/words
+340bd0fa	파형	Spectrum	word	player	Values of Upper screen	view/words
+cf44c376	저음	Bass	word	player	Values of Equalizer	view/words
+11a8c3ba	고음	Treble	word	player	Values of Equalizer	view/words
+295ca464	목소리	Vocal	word	player	Values of Equalizer	view/words
+f2de9e5b	밤에 작게	Late night	word	player	Values of Equalizer	view/words
+4ef7dcf6	이어폰	Headphones	word	player	Values of Equalizer	view/words
+bdc12df2	스피커	Speakers	word	player	Values of Equalizer	view/words
+bd129cdf	내 설정	Custom	word	player	Values of Equalizer	view/words
+13107d1c	음량 맞추기	Volume leveling	word	player	Makes all songs equally loud	view/words
+336ab123	곡	Song	word	player; photo booth page; drawing page; drawer	player: Values of Volume leveling · every song alone / drawing page: the drawing is the cover of the song	table/booth/edit table/paint/mod table/words view/words
+136293be	음장	Sound mode	word	player	Makes the music sound like something else	view/words
+ef886534	라디오	Radio	word	player		view/words
+c14394c8	카세트	Tape	word	player; voice recorder page	sounds like a cassette	table/voice view/words
+ec06de2f	8비트	8-bit	word	player	like an old game	view/words
+c6d0c365	노래방	Karaoke	word	player		view/words
+a0869d10	소리 출력	Output	word	player	The way the sound leaves the console	view/words
+6a68c902	32 kHz	32 kHz	word	player		view/words
+efc4ec9e	47 kHz	47 kHz	word	player		view/words
+9e4a97a0	쓰는 손	Main hand	word	player	The hand that holds the pen	view/words
+f2cd84e0	오른손	Right	word	player		view/words
+3c714f08	왼손	Left	word	player		view/words
+bc7c68c7	덮고 L·R	L/R when closed	word	player	Whether the buttons L and R work while the console is closed	view/words
+79225879	L 길게	Hold L	word	player	Buttons of the console, in the order of screens::duty · the button L, pressed long	view/words
+ff3d72a9	R 길게	Hold R	word	player	Buttons of the console, in the order of screens::duty	view/words
+cf5af281	ZL 길게	Hold ZL	word	player	Buttons of the console, in the order of screens::duty	view/words
+5d5677b1	ZR 길게	Hold ZR	word	player	Buttons of the console, in the order of screens::duty	view/words
+cec9b587	기본	Default	word	player	What a button can do · what the button does from the start	view/words
+d87eda32	없음	None	word	player	What a button can do · the button does nothing	view/words
+8be861c8	재생·멈춤	Play/pause	word	player	What a button can do	view/words
+265341c8	이전 곡	Previous	word	player	What a button can do · to the song before	view/words
+b0bea80c	다음 곡	Next	word	player	What a button can do · to the next song	view/words
+4071e277	5초 뒤로	Back 5 s	word	player; drawer	What a button can do	table/words/draw view/words
+feb2028f	5초 앞으로	Forward 5 s	word	player	What a button can do	view/words
+516c5a1c	즐겨찾기	Favorite	word	player	What a button can do · marks the song with a star	view/words
+8075716e	찾기	Search	word	player	What a button can do	view/words
+3afc8b1c	화면 끄기	Screens off	word	player	What a button can do	view/words
+ea86cb6b	켜면 바로 재생	Play on startup	word	player	The music goes on by itself when the player starts	view/words
+ce22a94c	음악	Music	word	player	Heading over the folder with the music	view/words
+dbdf6da9	다시 읽기	Rescan card	word	player		view/words
+71d9be88	장난감 설명서	Toy leaflets	word	player	The printed leaflets that lie with the toys of the drawer, with two or three hints	view/words
+d3295240	다시 보기	Show again	word	player	A button: each leaflet is shown once more	view/words
+523b497d	등록된 곡	Songs	word	player	Beside the number of songs that were found on the card	view/words
+5a674186	빠진 파일	Skipped files	word	player	Beside the number of files that could not be read	view/words
+e6d540cb	버전	Version	word	player		view/words
+e5cc1e81	저작권	Credits	word	player	Licences and thanks	view/words
+f4946cf7	일	Sun	word	player	Days of the week as short as the language has them, for narrow places	view/words
+ad469255	월	Mon	word	player	Days of the week as short as the language has them, for narrow places	view/words
+852db12c	화	Tue	word	player	Days of the week as short as the language has them, for narrow places	view/words
+e779fe40	수	Wed	word	player	Days of the week as short as the language has them, for narrow places	view/words
+97902b5f	목	Thu	word	player	Days of the week as short as the language has them, for narrow places	view/words
+c9f69ea5	금	Fri	word	player	Days of the week as short as the language has them, for narrow places	view/words
+d846a6d5	토	Sat	word	player	Days of the week as short as the language has them, for narrow places	view/words
+ffc00c04	일	S	word	player	Days of the week in one letter, over the columns of a calendar	view/words
+c478f24c	월	M	word	player	Days of the week in one letter, over the columns of a calendar	view/words
+776b0fae	화	T	word	player	Days of the week in one letter, over the columns of a calendar	view/words
+58944329	수	W	word	player	Days of the week in one letter, over the columns of a calendar	view/words
+5ca59b38	목	T	word	player	Days of the week in one letter, over the columns of a calendar	view/words
+39954888	금	F	word	player	Days of the week in one letter, over the columns of a calendar	view/words
+179aed30	토	S	word	player	Days of the week in one letter, over the columns of a calendar	view/words
+5f504f7e	일요일	Sunday	word	player	Days of the week, standing alone	view/words
+2f4b3608	월요일	Monday	word	player	Days of the week, standing alone	view/words
+d4baf722	화요일	Tuesday	word	player	Days of the week, standing alone	view/words
+c169060b	수요일	Wednesday	word	player	Days of the week, standing alone	view/words
+bda06ed3	목요일	Thursday	word	player	Days of the week, standing alone	view/words
+2723f534	금요일	Friday	word	player	Days of the week, standing alone	view/words
+056509cd	토요일	Saturday	word	player	Days of the week, standing alone	view/words
+39e588ca	1월	January	word	player	Months, standing alone as a heading	view/words
+3f20382f	2월	February	word	player	Months, standing alone as a heading	view/words
+60b2c19d	3월	March	word	player	Months, standing alone as a heading	view/words
+5a7ae229	4월	April	word	player	Months, standing alone as a heading	view/words
+cd07294d	5월	May	word	player	Months, standing alone as a heading	view/words
+9c70e175	6월	June	word	player	Months, standing alone as a heading	view/words
+8292bdd0	7월	July	word	player	Months, standing alone as a heading	view/words
+68a3d5ba	8월	August	word	player	Months, standing alone as a heading	view/words
+54f5854b	9월	September	word	player	Months, standing alone as a heading	view/words
+18428864	10월	October	word	player	Months, standing alone as a heading	view/words
+71ac0e51	11월	November	word	player	Months, standing alone as a heading	view/words
+5eab6985	12월	December	word	player	Months, standing alone as a heading	view/words
+44e27259	1월	Jan	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+c752e28e	2월	Feb	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+4883b43e	3월	Mar	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+28b555cc	4월	Apr	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+b87e6be0	5월	May	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+508795b2	6월	Jun	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+c4042c89	7월	Jul	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+6bfc47ba	8월	Aug	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+54b79b54	9월	Sep	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+582f7302	10월	Oct	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+99267dfa	11월	Nov	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+8862411e	12월	Dec	word	player	Months, standing alone in a narrow place: at most 4 or 5 letters	view/words
+2ebf0162	1월 {0}일	Jan {0}	word	player	A day of a month, short; {0} is the day	view/words
+77174ca3	2월 {0}일	Feb {0}	word	player	A day of a month, short; {0} is the day	view/words
+7bd50f11	3월 {0}일	Mar {0}	word	player	A day of a month, short; {0} is the day	view/words
+afb03789	4월 {0}일	Apr {0}	word	player	A day of a month, short; {0} is the day	view/words
+5f5bf736	5월 {0}일	May {0}	word	player	A day of a month, short; {0} is the day	view/words
+95beb07f	6월 {0}일	Jun {0}	word	player	A day of a month, short; {0} is the day	view/words
+342ec836	7월 {0}일	Jul {0}	word	player	A day of a month, short; {0} is the day	view/words
+ab78615f	8월 {0}일	Aug {0}	word	player	A day of a month, short; {0} is the day	view/words
+ccf37ce3	9월 {0}일	Sep {0}	word	player	A day of a month, short; {0} is the day	view/words
+50aeed8d	10월 {0}일	Oct {0}	word	player	A day of a month, short; {0} is the day	view/words
+e5dc20e3	11월 {0}일	Nov {0}	word	player	A day of a month, short; {0} is the day	view/words
+47fa3649	12월 {0}일	Dec {0}	word	player	A day of a month, short; {0} is the day	view/words
+3357807d	화면을 그리는 칩이 멈췄어요	The graphics chip has stopped	word	player	All that is left when the picture chip has stopped: two lines above, one below over the name of the file	view/words
+4e609a2b	전원을 껐다가 다시 켜 주세요	Turn the console off and on again	word	player	All that is left when the picture chip has stopped: two lines above, one below over the name of the file	view/words
+a37dc928	까닭은 SD 카드에 적어 두었어요	Details are saved on the SD card	word	player	All that is left when the picture chip has stopped: two lines above, one below over the name of the file	view/words
+7322cb91	넣음	Added	word	player	a song has been put into the page	view/words
+be0f0b3d	모두 넣기	Add all	word	player	small button: puts all songs of the list into the page	view/words
+d633b2e9	{0}곡	{0} song|{0} songs	count	player	{0}: how many	view/words
+04862c81	{0}분	{0} min	values	player	{0} minutes, as short as it can be	view/words
+d34cfd72	{0}시간 {1}분	{0} h {1} min	values	player	{0} hours, {1} minutes, short	view/words
+57253e7b	{0}시간	{0} h	values	player	{0} hours, as short as it can be	view/words
+66b36522	{1} {0}	{0}, {1}	values	player	{0}: day of the week, short; {1}: a day of a month: Sat, Dec 26	view/words
+4ca147f4	{1}년 {0}	{0} {1}	values	player	{0}: name of a month, {1}: the year	view/words
+6e100074	읽는 중 {0}	Loading {0}	values	player	the memory card is being read; {0}: 312/1,204	view/words
+5cd4ecab	넣은 곡 {0}	{0} added|{0} added	count	player	{0}: how many songs were put into the page	view/words
+a66992af	곡 {0}	{0} song|{0} songs	count	player	what a search found; {0}: how many	view/words
+69b920a5	앨범 {0}	{0} album|{0} albums	count	player	{0}: how many	view/words
+fdf57905	가수 {0}	{0} artist|{0} artists	count	player	{0}: how many	view/words
+8ca59c18	재생할 수 없는 곡이 이어져 멈춤	Stopped: too many files won't play	word	player		view/words
+2ade8a90	이 3DS에는 무거운 파일이라 끊길 수 있음	Heavy for this 3DS: it may skip	word	player		view/words
+1c2e4bb0	이 3DS에는 무거운 파일이라 소리가 끊김	Too much for this 3DS: the sound skips	word	player		view/words
+7205b718	소리가 안 나옴 · 앱을 껐다 켜 주세요	No sound: restart the app	word	player		view/words
+65e57abc	이어폰이 빠져서 멈춤	Paused: headphones unplugged	word	player		view/words
+129b1184	이어폰 없이 덮어서 멈춤	Paused: closed without headphones	word	player		view/words
+371743e5	압축 푸는 중 · {0}%	Unpacking · {0}%	values	player	a song in a packed file, which has to be taken out before it is heard; {0}: how much of that is done	view/words
+7aa8ca53	{0}까지 가는 중 · {1}%	Going to {0} · {1}%	values	player	{0}: a time in the song, 1:20; {1}: how much of the way there is done	view/words
+1ea323cb	카드 가득 참	Card full	word	player; toy; voice recorder page; QR code page; photo page; photo booth page; drawer	the memory card is full	table/booth/draw table/memo/draw table/photos/cut table/qr/print
+b8a0aca7	카드에 쓸 수 없음	Can't write to the card	word	player; mixtape page; book page; photo page; drawing page; drawer	it could not be saved on the memory card	table/memo/draw table/mix/inlay table/mix/shelf table/paint/making
+787e25ca	카드 없음	No card	word	player		view/words
+d4a8b5ef	{0}곡 추가	{0} song added|{0} songs added	count	player	found on the card since the last time; {0}: how many	view/words
+d27df6fc	{0}곡 사라짐	{0} song gone|{0} songs gone	count	player	no longer on the card; {0}: how many	view/words
+aafaec1e	카드에 곡이 너무 많아 일부는 빠짐	Too many songs: some are left out	word	player		view/words
+106756e5	메모리 부족	Not enough memory	word	player; PC link page: small displays and keys, very narrow; film page; voice recorder page; QR code page; photo booth page; drawing page; flipbook page; drawer	too little working memory	table/booth/draw table/diary/book table/film/above table/flip/mod
+f9c88859	바꾸지 못함	Not changed	word	player		view/words
+544b16f4	{0}곡까지만 저장함	Only {0} song saved|Only {0} songs saved	count	player	not all of a list could be saved; {0}: how many	view/words
+440f2405	타이머 · 아무 버튼이나 누르면 멈춤	Timer: any button stops it	word	player		view/words
+9a48c29f	알람 · Y는 5분 뒤에 다시, 다른 버튼은 멈춤	Alarm: Y snoozes 5 min, others stop it	word	player	Y is a button of the console	view/words
+a93616bc	파일 없음	File missing	word	player		view/words
+a7d07506	암호가 걸린 파일	Password-protected	word	player		view/words
+c3ba5d58	나뉜 압축 파일	Split archive	word	player	one of several parts	view/words
+bda2c069	지원하지 않는 형식	Format not supported	word	player; book page		table/reader/print view/words
+8a70480d	깨진 파일	Damaged file	word	player; book page		table/reader/print view/words
+d57f2f0a	카드를 읽을 수 없음	Can't read the card	word	player; mixtape page; book page; film page; QR code page; photo page; page with the songs of the month; calendar page; page that finds notes; page with the old notes; drawer		table/chart table/film/above table/heap table/mix
+5e3d869a	너무 큰 파일	File too big	word	player		view/words
+22b45a3f	이 3DS에는 너무 무거운 파일	Too heavy for this 3DS	word	player	this console is too slow for it	view/words
+111d6ee9	멈춤	Stopped	word	player	the reading of a file was stopped	view/words
+23e8202b	카메라 응답 없음	No answer from the camera	word	toy		view/toy/camera
+059b4284	사진을 저장하지 못함	Photo not saved	word	toy		view/toy/camera
+0967d630	X를 길게 눌러 감고 A로 찍는다. 작은 창을 톡 하면 눈에 댄다	Hold X to wind. A takes a photo. Tap the window to look through it	word	toy		view/toy/camera
+36af5561	몸통을 톡 하면 렌즈가 나를 본다	Tap its body and the lens looks at you	word	toy		view/toy/camera
+fabe7c84	나온 사진을 톡 하면 사진첩에서 열린다	Tap a print to see it among the photos	word	toy		view/toy/camera
+2496bf7c	꽝	Sorry!	word	toy	on a round lid of a capsule machine: nothing won this time. One short word	view/toy/capsule
+aaa22f56	다음 기회에	try again	word	toy	below that word, small	view/toy/capsule
+3bbf47d5	손잡이를 크게 한 바퀴 돌리면 캡슐이 나온다	Turn the crank all the way round: a capsule comes out	word	toy		view/toy/capsule
+f9ce8184	쪽지를 톡 하면 거기 적힌 노래가 나온다	Tap the slip to play the song on it	word	toy		view/toy/capsule
+b8bce023	앞에 세워 둔 쪽지를 톡 하면 마지막 캡슐이 다시 나온다	Tap the slip that stands in front to see the last capsule again	word	toy		view/toy/capsule
+65d3616b	구멍에서 원을 그리면 테이프가 감긴다	Draw circles on a hub to wind the tape	word	toy		view/toy/cassette
+53775c1b	몸통을 끌면 돌고, X를 누르면 뒤집힌다	Drag it to turn it. Press X for side B	word	toy		view/toy/cassette
+6863914b	연필을 톡 하면 빠지고, 구멍을 톡 하면 꽂힌다	Tap the pencil to take it out, a hub to put it back	word	toy		view/toy/cassette
+479a2f58	케이스를 끌면 돌고, 톡 하면 열린다	Drag the case to turn it, tap it to open it	word	toy		view/toy/cd
+39a246e8	디스크를 돌리면 감기고, 빨간 빛이 읽는 자리	Turn the disc to wind. The red light is where it reads	word	toy		view/toy/cd
+f6f46365	연필을 톡 하면 디스크가 그 위에서 돈다	Tap the pencil: the disc spins on it	word	toy		view/toy/cd
+f974d706	몸통을 끌면 돌고, 바닥을 톡 하면 제자리	Drag it to turn it. Tap the mat to put it straight	word	toy		view/toy/floppy
+da06911a	라벨을 톡 하면 드라이브에 들어간다	Tap the label: into the drive	word	toy		view/toy/floppy
+70544adb	뒷면 귀퉁이를 밀면 라벨이 잠긴다	Slide the tab on the back: the label is locked	word	toy		view/toy/floppy
+b7c70632	Y를 누르면 거꾸로 선다. 끌면 어느 쪽으로든 돈다	Y stands it on its head. Drag it to turn it any way	word	toy		view/toy/globe
+7bdc988a	열쇠를 돌리면 감기고, 나무 받침을 톡 하면 다른 곡	Turn the key to wind it. Tap the wood for another tune	word	toy		view/toy/globe
+e3aabb60	서랍의 스티커가 눈사람 자리에 들어간다	Stickers from the drawer can take the snowman's place	word	toy		view/toy/globe
+de2d6386	고리를 돌리면 유리 조각이 굴러다닌다	Turn the ring: the pieces of glass tumble	word	toy		view/toy/kaleido
+268b17d5	본체를 기울이면 그쪽으로 떨어진다	Lean the console: they fall to that side	word	toy		view/toy/kaleido
+49138f94	유리를 톡 하면 튀고, 끌면 그림이 움직인다	Tap the glass: they jump. Drag it: the picture moves	word	toy		view/toy/kaleido
+d439d81e	이름을 톡 하면 다른 스위치가 꽂힌다	Tap a name: another kind of switch goes in	word	toy		view/toy/keys
+daea3a55	원형 패드로 천천히 누르면 힘이 그려진다	Press slowly with the circle pad: its force is drawn	word	toy		view/toy/keys
+7bec99df	바닥을 끌면 돌고, 바닥을 톡 하면 제자리	Drag the mat to turn it. Tap the mat to put it straight	word	toy		view/toy/keys view/toy/lying
+ef80ffe9	머리를 옆으로 밀거나 X를 누르면 화면이 눕는다	Push the screen sideways or press X to rotate it	word	toy		view/toy/lying
+caa020ff	A를 누르면 TENA에 접속해 종이비행기를 받는다	A connects to TENA, where the paper plane is	word	toy		view/toy/lying
+1c66d44f	손잡이는 돌리고, 왼쪽 열쇠는 태엽을 감는다	Turn the crank, or wind the key on the left and let go	word	toy		view/toy/musicbox
+50a7f2cb	이름표를 톡 하면 곡 목록이 나온다	Tap the name to choose from all the tunes	word	toy		view/toy/musicbox
+3d821c45	원통을 톡 하면 펼쳐져서 직접 곡을 만든다	Tap the cylinder: it unrolls, and you make a tune	word	toy		view/toy/musicbox
+9573a898	새 곡 만들기	Make a new tune	word	toy		view/toy/musicbox/panel
+b2b0cbe4	휴지통이 가득 찼다. 이 곡을 버리면 가장 오래된 것이 영영 사라진다	The bin is full. If this tune goes in, the oldest thing in it is gone for good	word	toy		view/toy/musicbox/panel
+ef2ffafd	두기	Keep	word	toy; voice recorder page	answer: it is not thrown away	table/voice view/toy/musicbox/panel
+32a0b1e3	휴지통으로	Move to bin	word	toy; voice recorder page; drawer	a tin for things thrown away; they can come back	table/browse table/voice view/toy/musicbox/panel
+cf901911	끝에 달린 별을 톡 하면 하트가 된다	Tap the star on its strap: it becomes a heart	word	toy		view/toy/phone
+c23b08f5	덮은 채 옆 버튼을 두 번 누르면 벨이 울린다	Closed, press the side button twice: it rings	word	toy		view/toy/phone
+75f056db	116에 걸면 시각, *을 길게 누르면 매너 모드	Call 116 for the time. Hold * for silent mode	word	toy		view/toy/phone
+43491a05	마이크에 불면 돈다. 왼쪽 아래 표시가 듣는 정도	Blow at the microphone. The sign at the left sets how well it hears	word	toy		view/toy/pinwheel
+eb4a9adf	가운데 구슬을 톡 하면 다른 종이, 옆의 대를 톡 하면 다른 대	Tap the bead for another paper, the stick beside it to change sticks	word	toy		view/toy/pinwheel
+52ddae9d	빈 바닥을 끌면 통째로 돈다	Drag the empty mat to turn all of it	word	toy		view/toy/pinwheel
+a4e7f192	최고	Best	word	toy	the fastest it has turned so far: a small label before a number, short	view/toy/pinwheel
+6afa2686	노란 펌프는 가운데를 누를수록 세다	The yellow pumps are strongest in the middle	word	toy		view/toy/rings
+929e3ff4	파란 테두리를 잡으면 기울고, 화살표를 톡 하면 뒤집힌다	Hold the blue rim to lean it. Tap the arrows to turn it over	word	toy		view/toy/rings
+640f8f62	왼쪽 아래 표시는 노래에 맞춰 오르는 거품	The sign at the left: bubbles that rise to the song	word	toy		view/toy/rings
+8261e579	끝을 잡고 옆으로 던지면 넘어간다	Take one end and swing it over to the side	word	toy		view/toy/spring
+46899043	상자를 톡 하면 계단으로, 또 양손으로	Tap the box: to the stairs, then into two hands	word	toy		view/toy/spring
+309958b4	앨범 표지를 톡 하면 그 색으로 물든다	Tap the cover: the spring takes its colors	word	toy		view/toy/spring
+bc21c7f3	빨간 버스	The Red Bus	word	toy		view/toy/tilt
+71b3a318	막차	The Last Bus	word	toy	the title of a picture and a song: the last bus of the night	view/toy/tilt
+024d617c	한쪽을 누르고 있으면 다음 곡이 보인다	Hold one side down to see the next song	word	toy		view/toy/tilt
+93c4ff65	그대로 A를 누르면 그 곡이 나온다	Press A while you do: that song plays	word	toy		view/toy/tilt
+a1023cbe	바닥을 끌면 돌고, 뒷면에도 글이 있다	Drag the mat to turn it: there is print on the back	word	toy		view/toy/tilt
+ded6bd62	렌즈를 톡 하면 안을 들여다본다	Tap a lens to look inside	word	toy		view/toy/viewer
+4d8f6087	위로 나온 디스크를 뽑으면 다음 것이 꽂힌다	Pull the disc out at the top: the next one goes in	word	toy		view/toy/viewer
+85a7ef89	마지막 디스크에는 일회용 카메라로 찍은 사진이 있다	The last disc has the photos from the disposable camera	word	toy		view/toy/viewer
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB	values	player	a band of the equalizer: {0} hertz, louder or softer by {1} decibels, with the signs that are used for them	view/paint
+b50fffad	자동 찾기	Find PC	word	PC link page: small displays and keys, very narrow		table/pc
+05024610	주소 확인	Check PC address	word	PC link page: small displays and keys, very narrow		table/pc/paint
+bfa0f815	PC 주소	PC address	word	PC link page: small displays and keys, very narrow		table/pc/paint
+a2755184	PC 찾는 중	Finding a PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+2c5d3e26	연결 중	Connecting	word	PC link page: small displays and keys, very narrow		table/pc/paint
+9f324b5b	PC 확인 중	Checking PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+9d28b343	등록 확인 중	Checking pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
+8e58f378	파일 목록	Files	word	PC link page: small displays and keys, very narrow		table/pc/paint
+d2b143e9	연결됨	Connected	word	PC link page: small displays and keys, very narrow		table/pc/paint
+25c77634	PC로 보내는 중	Sending to PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+a384f813	PC에서 받는 중	Receiving from PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+bc036823	동기화 중	Syncing	word	PC link page: small displays and keys, very narrow		table/pc/paint
+24236f0f	SD 확인 중	Checking SD	word	PC link page: small displays and keys, very narrow		table/pc/paint
+fe83f5bb	Wi-Fi 준비 중	Starting Wi-Fi	word	PC link page: small displays and keys, very narrow		table/pc/paint
+0dafdc1f	SD 읽기 오류	Can't read SD	word	PC link page: small displays and keys, very narrow		table/pc/paint
+86a554bb	등록 파일 손상	Damaged pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
+56ad8f28	연결 준비	Ready	word	PC link page: small displays and keys, very narrow		table/pc/paint
+7a63052a	SD 공간 부족	SD full	word	PC link page: small displays and keys, very narrow		table/pc/paint
+9b779eae	주소 오류	Invalid address	word	PC link page: small displays and keys, very narrow		table/pc/paint
+c83d08e3	덮개 닫힘	Lid closed	word	PC link page: small displays and keys, very narrow		table/pc/paint
+64596711	연결 종료	Disconnected	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f5a516fa	응답 시간 초과	Timed out	word	PC link page: small displays and keys, very narrow		table/pc/paint
+620e1498	연결 끊김	Link lost	word	PC link page: small displays and keys, very narrow		table/pc/paint
+b2741042	등록이 다른 PC	Pairing mismatch	word	PC link page: small displays and keys, very narrow	the card is paired with another PC	table/pc/paint
+8111edb9	PC 확인 실패	PC check failed	word	PC link page: small displays and keys, very narrow		table/pc/paint
+94ba738f	통신 오류	Link error	word	PC link page: small displays and keys, very narrow		table/pc/paint
+fb9bec77	첫 Wi-Fi 연결	Wi-Fi setup	word	PC link page: small displays and keys, very narrow		table/pc/paint
+e49f9f1d	PC에서 Fliptune 실행	Open Fliptune on PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f5af6208	연결 · Wi-Fi 연결	Connect · Wi-Fi link	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: its page Connect, there Wi-Fi link	table/pc/paint
+6a11ab65	대기 시작	Start listener	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: it begins to wait for the console	table/pc/paint
+b1a93df6	SD 등록 · 확인	Pair / check SD	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: it writes the pairing onto the card, or looks at it	table/pc/paint
+6889b037	PC와 같은 공유기	Same network as PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+fe0a355a	PC 주소 입력	Enter PC address	word	PC link page: small displays and keys, very narrow		table/pc/paint
+08a4a8a1	등록한 PC 확인	Check paired PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+eff1bcbd	연결 후 PC에서	Then, on the PC	word	PC link page: small displays and keys, very narrow	heading: what to do on the PC when the link is there again	table/pc/paint
+91293938	전송 · 다시 보내기	Copy · Send again	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: page Copy, there Send again	table/pc/paint
+8efdb227	맞추기 · 이어서	Sync · Resume	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: page Sync, there Resume	table/pc/paint
+4bc1c654	PC 절전 해제	Wake PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f9fe4959	Fliptune 다시 실행	Restart Fliptune	word	PC link page: small displays and keys, very narrow		table/pc/paint
+8a09d020	PC 앱 다시 실행	Restart PC app	word	PC link page: small displays and keys, very narrow		table/pc/paint
+82af0255	본체 전원 끄기	Power off 3DS	word	PC link page: small displays and keys, very narrow		table/pc/paint
+fed499df	SD 카드 확인	Check SD card	word	PC link page: small displays and keys, very narrow		table/pc/paint
+1f7c4704	SD 공간 확보	Free space on SD	word	PC link page: small displays and keys, very narrow		table/pc/paint
+22d7b86d	등록 정보 읽는 중	Reading pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f1132893	등록한 PC	Paired PC	word	PC link page: small displays and keys, very narrow	the PC that the card knows	table/pc/paint
+d9ee79f0	같은 공유기	Same network	word	PC link page: small displays and keys, very narrow	both must be in the same network	table/pc/paint
+9725d225	PC 앱에서 연결	PC · Connect	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: its page Connect	table/pc/paint
+551dfce9	본체의 서랍	3DS · Drawer	word	PC link page: small displays and keys, very narrow	where to go on the console: the tab Drawer	table/pc/paint
+57ad8996	공유기 누르기	Tap the router	word	PC link page: small displays and keys, very narrow		table/pc/paint
+8d26e267	연결 누르기	Tap Connect	word	PC link page: small displays and keys, very narrow		table/pc/paint
+4fbe3254	PC 앱 열기	Open PC app	word	PC link page: small displays and keys, very narrow		table/pc/paint
+4799fe2c	SD를 PC에 꽂기	Put SD in PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+d98cfe06	SD를 본체로	SD back in 3DS	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f99456db	본체 다시 켜기	Turn 3DS on	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f7752939	완료	Done	word	PC link page: small displays and keys, very narrow; mixtape page; voice recorder page; drawer	PC link page: small displays and keys, very narrow: key: ends the writing / drawer: key: the words are written	table/diary/book table/mix table/pc/paint table/sticky
+acb6d12a	SD 오류	SD error	word	PC link page: small displays and keys, very narrow		table/pc/paint
+05d16a7c	같은 이름	File exists	word	PC link page: small displays and keys, very narrow		table/pc/paint
+2c5aca8f	취소됨	Canceled	word	PC link page: small displays and keys, very narrow		table/pc/paint
+72b5d522	다시 시도	Retry	word	PC link page: small displays and keys, very narrow	key	table/pc/paint
+af93bff1	없음	Empty	word	PC link page: small displays and keys, very narrow		table/pc/paint
+6171b369	전송 오류	Copy failed	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f4f511fa	거절됨	Refused	word	PC link page: small displays and keys, very narrow		table/pc/paint
+46db8d0f	등록 후 연결	After pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
+ec9b5c5c	취소 중	Canceling	word	PC link page: small displays and keys, very narrow		table/pc/paint
+a02af55f	PC 리모컨	PC remote	word	PC link page: small displays and keys, very narrow		table/pc/paint
+18c0283b	남음	Left	word	PC link page: small displays and keys, very narrow	how much time or data is left to be copied, before a number	table/pc/paint
+a87d70f0	{0}/s	{0}/s	values	PC link page: small displays and keys, very narrow	how fast it is copied; {0}: 1.5 MB, in one second	table/pc/paint
+a981dd11	목록 대조 중	Comparing lists	word	PC link page: small displays and keys, very narrow		table/pc/paint
+20db550d	파일 대기 중	Waiting for files	word	PC link page: small displays and keys, very narrow		table/pc/paint
+53107237	곡 없음	Song missing	word	PC link page: small displays and keys, very narrow		table/pc/paint
+1d2ead66	PC 앱 · 연결	PC app · Connect	word	PC link page: small displays and keys, very narrow		table/pc/paint
+dfc1a913	지금 듣는 곡	Now playing	word	PC link page: small displays and keys, very narrow	the song that is playing	table/pc/paint
+e0c1e7b6	본체에 보내기 켜기	Turn on sharing	word	PC link page: small displays and keys, very narrow	a switch in the program on the PC	table/pc/paint
+51303b8e	곡 없음	No song	word	PC link page: small displays and keys, very narrow		table/pc/paint
+5eb68023	메모에 저장됨	Saved in Notes	word	PC link page: small displays and keys, very narrow	key: writes what is shown into the notes, and what it says afterwards	table/pc/paint
+dd73e98b	메모	Note	word	PC link page: small displays and keys, very narrow; QR code page; calendar page; page that finds notes	PC link page: small displays and keys, very narrow: key: writes what is shown into the notes, and what it says afterwards / calendar page: a text one has written	table/pc/paint table/qr/print table/search table/top/calendar
+743c9b01	같은 공유기의 PC 주소	PC on this network	word	PC link page: small displays and keys, very narrow		table/pc/paint
+4bb30627	SD 카드	SD card	word	PC link page: small displays and keys, very narrow		table/pc/paint
+617927d4	SD 등록 완료	SD paired	word	PC link page: small displays and keys, very narrow		table/pc/paint
+7e228025	연결 안 됨	Not connected	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f4f38a86	PC와 같은 공유기	Same network	word	PC link page: small displays and keys, very narrow	both must be in the same network	table/pc/paint
+af9168c4	연결 재시도	Retry link	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f3cc32ba	내 주소	My address	word	PC link page: small displays and keys, very narrow		table/pc/paint
+6f562cda	무선 연결	Wi-Fi	word	PC link page: small displays and keys, very narrow		table/pc/paint
+e8f93e99	B  취소	B  Cancel	word	PC link page: small displays and keys, very narrow	B, A, Y, X at the beginning are buttons of the console; two blanks after them	table/pc/paint
+68de51cf	B  연결 끊기	B  Disconnect	word	PC link page: small displays and keys, very narrow		table/pc/paint
+a7e04814	A  SD 확인	A  Check SD	word	PC link page: small displays and keys, very narrow	A is a button; looks at the pairing on the card	table/pc/paint
+de2b6c35	A  등록 확인	A  Check SD	word	PC link page: small displays and keys, very narrow	A is a button; looks at the pairing on the card	table/pc/paint
+c8a5d7a9	A  연결	A  Connect	word	PC link page: small displays and keys, very narrow		table/pc/paint
+804b252a	Y  처음 등록	Y  Setup	word	PC link page: small displays and keys, very narrow	Y is a button; pairs for the first time	table/pc/paint
+0b0e8adc	Y  다음 단계	Y  Next steps	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f8365148	Y  주소 입력	Y  Address	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f876949c	X  내 PC	X  My PCs	word	PC link page: small displays and keys, very narrow		table/pc/paint
+3d298e92	B  뒤로	B  Back	word	PC link page: small displays and keys, very narrow		table/pc/paint
+da8bedc6	X  PC 리모컨	X  Remote	word	PC link page: small displays and keys, very narrow		table/pc/paint
+be3d6aa6	A  전송 취소	A  Cancel	word	PC link page: small displays and keys, very narrow		table/pc/paint
+bf3731a7	Y  이어 듣기	Y  Resume	word	PC link page: small displays and keys, very narrow		table/pc/paint
+1b8c3ba2	멈춤	Pause	word	PC link page: small displays and keys, very narrow; mixtape page		table/mix table/pc/paint
+8affd60e	이전	Prev	word	PC link page: small displays and keys, very narrow; book page	key: to the song or place before; very short	table/pc/paint table/reader/tools
+30cc9b21	음소거	Mute	word	PC link page: small displays and keys, very narrow	key: switches the sound of the PC off	table/pc/paint
+48beea5c	Y  표지	Y  Cover	word	PC link page: small displays and keys, very narrow		table/pc/paint
+c1941f68	Y  가사	Y  Lyrics	word	PC link page: small displays and keys, very narrow		table/pc/paint
+69afaf09	닫기	Close	word	PC link page: small displays and keys, very narrow		table/pc/paint
+9977bce3	받는 사람	For	word	mixtape page	on a mixtape: the person it is for	table/mix
+6468990c	날짜	Date	word	mixtape page; photo booth page; to-do list; drawer		table/booth/edit table/memo/draw table/mix table/top/slips
+37842c34	A면으로	To side A	word	mixtape page		table/mix
+c20c9dc2	B면으로	To side B	word	mixtape page		table/mix
+9b6dc52b	여기부터 재생	Play from here	word	mixtape page; drawer		table/mix table/words
+f3496563	위로	Up	word	mixtape page		table/mix
+8e84519c	아래로	Down	word	mixtape page		table/mix
+af183bf3	CD 80분	CD 80 min	word	mixtape page		table/mix
+f4b8d838	빨강	Red	word	mixtape page		table/mix
+4af8c1a1	파랑	Blue	word	mixtape page		table/mix
+e3b67b9a	분홍	Pink	word	mixtape page		table/mix
+ace358f8	자주	Wine	word	mixtape page	a dark red. The colors of a tape	table/mix
+43b67182	되돌리기	Undo	word	mixtape page; voice recorder page; QR code page; photo booth page; calendar page; to-do list; drawer		table/booth/edit table/diary/book table/memo table/mix
+5229ea91	지금 듣는 곡 넣기	Add this song	word	mixtape page	the song that is playing goes onto the tape	table/mix
+ddfb61cd	대기열 모두 넣기	Add the whole queue	word	mixtape page		table/mix
+4d8750c5	제목 쓰기	Write a title	word	mixtape page		table/mix
+ccc6451b	색	Color	word	mixtape page		table/mix
+602b80a1	새 테이프	New tape	word	mixtape page		table/mix
+7b8a0c0a	꺼내기	Eject	word	mixtape page; film page	the video tape goes back onto the shelf	table/film/mod table/mix
+a6f45917	곡 넣기	Add songs	word	mixtape page		table/mix
+1c548bae	틀기	Play	word	mixtape page; film page; page with the songs of the month	key: runs the film, the tape	table/chart table/film/mod table/mix
+e003cafd	더	More	word	mixtape page; voice recorder page; photo booth page; drawing page; drawer	key: opens more choices; very short	table/booth/edit table/diary/book table/memo/draw table/mix
+c0bc1fc9	A면	Side A	word	mixtape page		table/mix/inlay
+ce8d2ff1	B면	Side B	word	mixtape page		table/mix/inlay
+6b2d61c4	빈 책	Empty book	word	book page		table/reader/draw table/reader/print
+2305ee2c	자동	Auto	word	book page	kind of text encoding: found by itself	table/reader/mod
+0b04acd4	한국어	Korean	word	book page		table/reader/mod
+392ce32c	일본어	Japanese	word	book page		table/reader/mod
+2ab6bf26	중국어	Chinese	word	book page		table/reader/mod
+fa02dedb	서유럽	Western	word	book page	kind of text encoding: Western Europe	table/reader/mod
+4c14284a	접은 귀 펴기	Unfold the corner	word	book page	takes away the folded corner that marks a page	table/reader/mod
+37fd1e33	귀 접기	Fold the corner	word	book page	marks the page of a book, as one does with paper	table/reader/mod
+e17e8c98	차례	Contents	word	book page	the table of contents of a book	table/reader/mod
+67810239	찾기	Find	word	book page; drawer		table/memo table/reader/mod
+d083dbe8	크게 보기	Enlarge	word	book page		table/reader/mod
+ec803cf1	넓게	Wide	word	book page	space between lines	table/reader/mod
+f7d70fae	종이	Paper	word	book page; drawing page; drawer		table/memo table/paint/mod table/reader/mod
+440837a8	하양	White	word	book page		table/reader/mod
+58ed7e7a	미색	Cream	word	book page; drawing page	colour of paper	table/paint/mod table/reader/mod
+8af82e7b	밤	Night	word	book page	white letters on black	table/reader/mod
+880886e9	옆으로 잡기	Hold sideways	word	book page	the console is held turned, like a book	table/reader/mod
+5fbf63a1	위 화면 왼쪽	Upper screen left	word	book page	the console is turned so that the upper screen is on the left	table/reader/mod
+348b9ded	위 화면 오른쪽	Upper screen right	word	book page		table/reader/mod
+bcab0dc3	{0}초	{0} s	values	book page; photo page	{0} seconds, as short as it can be	table/photos table/reader/mod
+795a0522	자동 넘김	Auto page turn	word	book page	pages turn after some seconds	table/reader/mod
+893952b1	인코딩	Encoding	word	book page		table/reader/mod
+80ce4695	원문	Plain text	word	book page	shows a Markdown text without its layout	table/reader/mod
+454a0e98	보던 자리로	Back to my place	word	book page		table/reader/mod
+e5b90ec5	없음	Not found	word	book page; drawer	the word is not in the book	table/memo table/reader/mod
+1c235732	너무 큰 그림	Picture too big	word	book page; photo page		table/photos table/reader/print
+9838525a	지원하지 않는 그림	Picture not supported	word	book page		table/reader/print
+2df465f7	깨진 그림	Damaged picture	word	book page		table/reader/print
+e89bc7d6	암호가 걸린 책	Password-protected	word	book page		table/reader/print
+87969544	배포용 문서	View-only HWP	word	book page	HWP is a Korean kind of document	table/reader/print
+5cccd6d5	옛 한글 문서	Old HWP document	word	book page		table/reader/print
+85250d0d	RAR·7Z는 못 엶	Can't open RAR or 7Z	word	book page		table/reader/print
+771fbff5	나뉜 압축 파일	Split ZIP file	word	book page		table/reader/print
+89ffe545	지원하지 않는 압축	Compression not supported	word	book page		table/reader/print
+3eed62cd	너무 큰 책	Book too big	word	book page		table/reader/print
+620799a1	카드에 없음	Not on the card	word	book page; film page	the file is no longer on the memory card	table/film/above table/reader/print
+0b8abddb	책 없음	No books	word	book page		table/reader/shelf
+741a9b54	찾는 중	Searching	word	book page; film page; QR code page; page that finds notes		table/film/mod table/qr/print table/reader/shelf table/reader/tools
+545a48d8	{0}쪽	{0} page|{0} pages	count	book page	how many pages the book has	table/reader/shelf
+e84361f3	새 책	New	word	book page	a book that nobody has begun to read	table/reader/shelf
+903f2591	처음	Start	word	book page	of a book	table/reader/tools
+c52f0dea	{0}쪽	Page {0}	values	book page	{0}: number of the page	table/reader/tools
+c933c53c	갈피	Folded corner	word	book page		table/reader/tools
+4352c79b	{0}로 바꾸면 됨	needs {0}	values	film page	{0}: a kind of film file that would do, MPEG-4	table/film/above
+aa677505	이 본체는 {0}까지	up to {0} on this 3DS	values	film page	{0}: 800×240, the most this console can play	table/film/above
+38033abe	최대 {0} {1}	up to {0} {1}	values	film page	{0}: 800×240; {1}: a kind of file, MPEG-4	table/film/above
+04de6bbe	읽을 수 없는 파일	Can't read this file	word	film page; flipbook page; drawer		table/film/above table/flip/mod table/memo/draw table/words/draw
+f34b1c2b	동영상 파일	Film files	word	film page		table/film/above
+292ecf86	처음부터	From the start	word	film page		table/film/mod
+441965f8	자막	Subtitles	word	film page		table/film/mod table/film/remote
+4642599d	자막 시간 −0.5	Subtitle time −0.5	word	film page		table/film/mod
+b07ac493	자막 시간 +0.5	Subtitle time +0.5	word	film page		table/film/mod
+245f86fa	화면	Picture	word	film page	key and row: how the film fills the screen	table/film/mod table/film/remote
+a56325c2	입체	3D	word	film page; photo page	key and row: films in 3D	table/film/mod table/film/remote table/photos
+74850a15	그래도 틀기	Play anyway	word	film page		table/film/mod
+944970e0	되감기	Rewind	word	film page		table/film/mod
+e9460db4	동영상 없음	No films	word	film page		table/film/mod
+ae885513	채움	Fill	word	film page	the film fills the whole screen	table/film/remote
+fb816f4f	전체	Fit	word	film page	all of the film is to be seen, with black bars	table/film/remote
+e5c5feb6	좌|우	L|R	word	film page	the pictures of the left and the right eye lie side by side in the file; two letters	table/film/remote
+057362be	우|좌	R|L	word	film page	the same, the right one first	table/film/remote
+a8a54994	상|하	T|B	word	film page	the picture of the left eye on top, the other at the bottom; two letters	table/film/remote
+677ed328	하|상	B|T	word	film page	the picture of the left eye at the bottom; two letters	table/film/remote
+d9927230	왼쪽 | 오른쪽	Left | Right	word	film page	where the pictures of the left and the right eye lie in the file	table/film/remote
+18154b3a	오른쪽 | 왼쪽	Right | Left	word	film page		table/film/remote
+4df61210	위 | 아래	Top | Bottom	word	film page	the picture of the left eye on top, that of the right eye at the bottom	table/film/remote
+707a08f2	아래 | 위	Bottom | Top	word	film page		table/film/remote
+d7d00187	자막 시간 {0}	Subtitle time {0}	values	film page	{0}: +0.5, by so many seconds the subtitles come later	table/film/remote
+01c38bf1	녹음 음질	Quality	word	voice recorder page	of the recording	table/voice
+9ebb08a8	다시 읽기	Reload	word	voice recorder page		table/voice
+b8031bd6	효과	Effects	word	voice recorder page		table/voice
+67661478	새 테이프	New copy	word	voice recorder page	saves the recording with its effects as a new tape	table/voice
+82e3622c	이름	Rename	word	voice recorder page		table/voice
+57d3ee73	떼기	Unpin	word	voice recorder page	the recording no longer belongs to a song	table/voice
+182440b5	지금 곡에	Pin to song	word	voice recorder page	the recording belongs to the song that is playing	table/voice
+3855d14d	휴지통	Bin	word	voice recorder page	key: throws the tape away; it can come back	table/voice
+414f4b9e	{0}초 남음	{0} s left	values	voice recorder page	{0} seconds of the tape are left	table/voice
+8c1bdcb6	{0}분 남음	{0} min left	values	voice recorder page	{0} minutes of the tape are left	table/voice
+0c1459dd	좋게	High	word	voice recorder page	quality of the recording	table/voice
+0334e6af	보통	Standard	word	voice recorder page	quality of the recording	table/voice
+1ade13e9	너무 짧음	Too short	word	voice recorder page		table/voice/draw
+3eea17df	테이프 끝	End of tape	word	voice recorder page	a recording cannot be longer	table/voice/draw
+51509468	중단	Stopped	word	voice recorder page	the recording was broken off	table/voice/draw
+7eb47e68	마이크 끊김	Mic stopped	word	voice recorder page		table/voice/draw
+a11d9294	카드 지연	Card too slow	word	voice recorder page		table/voice/draw
+d695dbac	읽을 수 없음	Bad tape	word	voice recorder page	the recording cannot be read	table/voice/draw
+ce5bb871	카드 확인	Check card	word	voice recorder page		table/voice/draw
+dfda678b	복사 중	Copying	word	voice recorder page		table/voice/draw
+4e181063	쓰는 중	Writing	word	voice recorder page		table/voice/draw
+1321a1de	녹음 중	Recording	word	voice recorder page		table/voice/draw
+59228aac	빈 테이프	Blank tape	word	voice recorder page	nothing has been recorded	table/voice/draw
+997111a1	마이크	Microphone	word	voice recorder page		table/voice/draw
+2bb3b499	녹음	Recording	word	voice recorder page	a recording of a voice	table/voice/draw
+c1ad667b	테이프	Tapes	word	voice recorder page	key: all recordings	table/voice/draw
+d7ae3c1b	녹음 없음	No recordings	word	voice recorder page		table/voice/draw
+1bc57414	녹음기	Recorder	word	voice recorder page	key: from the shelf back to the recorder	table/voice/draw
+d98eefe4	효과 없음	No effect	word	voice recorder page		table/voice/tape
+631400ff	느리게	Slow	word	voice recorder page		table/voice/tape
+72f0038e	빠르게	Fast	word	voice recorder page; drawing page		table/paint/making table/voice/tape
+21b16825	거꾸로	Reverse	word	voice recorder page	effect: played backwards	table/voice/tape
+f9b9d7e2	로봇	Robot	word	voice recorder page		table/voice/tape
+f0d12c7e	글쓰기	Write	word	QR code page; photo booth page; drawer	the QR code comes from a text one writes	table/booth/edit table/diary table/qr
+f0b27561	지금 곡	Now playing	word	QR code page	the song that is playing	table/qr
+c59babfd	할 일	To do	word	QR code page; to-do list	things that have to be done	table/qr table/top/slips
+ec7f4215	복사한 글	Clipboard	word	QR code page	the text that was copied	table/qr
+c4395836	암호 빼고 저장	Omit password	word	QR code page		table/qr
+36e1d56f	암호도 저장	Save password	word	QR code page		table/qr
+1312eb12	지금 읽기	Scan now	word	QR code page	key: takes the picture now and reads the QR code	table/qr/print
+e32e9afd	사진 열기	Pick photo	word	QR code page; photo booth page		table/booth/draw table/qr/print
+617041ff	렌즈 전환	Flip cam	word	QR code page	key: changes between the inner and the outer camera	table/qr/print
+b970804a	QR 만들기	Make QR	word	QR code page		table/qr/print
+00ce08a3	메모 저장	Save note	word	QR code page		table/qr/print
+f1bb18d8	복사	Copy	word	QR code page; drawer		table/memo/draw table/qr/print
+ef78eea9	QR 보기	Show QR	word	QR code page; drawer		table/memo table/qr/print
+f437705d	암호 보기	Password	word	QR code page	key: shows the password of a Wi-Fi code	table/qr/print
+4e327072	할 일로	To-do list	word	QR code page	key: puts the text into the to-do list	table/qr/print
+761ff238	돌아가기	Back	word	QR code page	key: to the page before	table/qr/print
+0faf3886	이전	Previous	word	QR code page		table/qr/print
+dbf932d6	붙이기	Paste	word	QR code page; drawer	key: puts the copied text in	table/memo/draw table/qr/print table/words/draw
+6e2c072b	사진	Photo	word	QR code page; drawing page; calendar page; page that finds notes; drawer		table/paint/mod table/qr/print table/search table/sticky
+2054a828	할 일 읽는 중	Loading to-do list	word	QR code page		table/qr/print
+9b4f7466	QR 없음	No QR code found	word	QR code page		table/qr/print
+ddaf89bc	방금 읽은 QR	Already scanned	word	QR code page		table/qr/print
+e0a8683c	카메라를 켤 수 없음	Camera unavailable	word	QR code page; photo booth page; flipbook page		table/booth/draw table/flip/mod table/qr/print
+2d4568ef	메모에 저장됨	Note saved	word	QR code page		table/qr/print
+c22b95ca	복사됨	Copied	word	QR code page; drawer		table/memo table/qr/print
+28ea6981	사진 없음	Photo missing	word	QR code page; photo booth page; drawer		table/booth/draw table/qr/print table/sticky
+860015ae	메모 저장 실패	Note not saved	word	QR code page		table/qr/print
+b77f9aa9	메모 저장 중	Saving note	word	QR code page		table/qr/print
+044e91fc	내용 없음	No text	word	QR code page		table/qr/print
+cbee6f47	곡 없음	No songs	word	QR code page		table/qr/print
+3dea8ec2	위아래로 밀기	Slide to scroll	word	QR code page		table/qr/print
+a1667019	읽기 완료	Scan complete	word	QR code page		table/qr/print
+86cc7683	안쪽 · 자동 읽기	Inner · Auto scan	word	QR code page	the inner camera looks for codes by itself	table/qr/print
+a50e2f97	바깥 · 자동 읽기	Outer · Auto scan	word	QR code page	the outer cameras look for codes by themselves	table/qr/print
+e064a999	QR 만드는 중	Making a QR code	word	QR code page		table/qr/print
+ac1d1677	사진 속 QR 찾는 중	Scanning the photo	word	QR code page		table/qr/print
+701149b2	다른 사진 고르기	Try another photo	word	QR code page		table/qr/print
+f998a626	사진에서 읽기	Scan a photo	word	QR code page		table/qr/print
+32797993	네모 안에 QR 맞추기	Frame the QR code	word	QR code page	hold the camera so that the code lies in the square	table/qr/print
+8199fce0	QR로 만들 글	Text for your QR code	word	QR code page		table/qr/print
+f57d5a9c	믹스테이프로	To mixtape	word	QR code page; page with the songs of the month		table/chart table/qr/print
+7da157fb	다시 켜기	Retry	word	QR code page	key	table/qr/print
+22da10f5	다시 읽기	Rescan	word	QR code page	key: reads the next QR code	table/qr/print
+1af0ea89	이름	Name	word	QR code page; photo page; drawer	on an envelope with photos: its name, how many there are, the folder they come from	table/diary/book table/diary/cover table/photos/envelopes table/qr/ticket
+c4916c18	이메일	Email	word	QR code page	an e-mail	table/qr/ticket
+1299d6e8	전화	Phone	word	QR code page		table/qr/ticket
+b1b8061d	주소	Address	word	QR code page	row in a contact: a street, or a link	table/qr/ticket
+74d1ddba	시작	Start	word	QR code page	when an appointment begins	table/qr/ticket
+2569ce06	끝	End	word	QR code page	when an appointment ends	table/qr/ticket
+16aa0ee0	장소	Place	word	QR code page	where an appointment takes place	table/qr/ticket
+f025aa15	내용	Text	word	QR code page	row: what a message says	table/qr/ticket
+41e422a1	받는 이	To	word	QR code page	row: who gets the message	table/qr/ticket
+1cb27f6e	기타	Other	word	QR code page		table/qr/ticket
+f63858e5	글	Text	word	QR code page; drawer	a QR code that holds nothing but a text	table/qr/ticket table/sticky
+9ddca59f	재생목록	Playlist	word	QR code page		table/qr/ticket
+c1ea2b76	와이파이	Wi-Fi	word	QR code page		table/qr/ticket
+97fe5980	연락처	Contact	word	QR code page		table/qr/ticket
+c5ec0806	전화번호	Phone	word	QR code page		table/qr/ticket
+ba0b03c4	문자	Message	word	QR code page	a text message from a phone	table/qr/ticket
+56ca7fa2	위치	Location	word	QR code page	a place on the map	table/qr/ticket
+5a3bea3e	일정	Event	word	QR code page	an appointment	table/qr/ticket
+b4b5c31a	곡마다	Every song	word	photo page	the next photo with the next song	table/photos
+d58450bc	넣기	Put in	word	photo page	the photo goes into the page that asked for it	table/photos table/photos/cut
+480466a8	슬라이드 쇼	Slide show	word	photo page		table/photos
+2084c79e	스티커로 오리기	Cut a sticker	word	photo page	a part of the photo is cut out as a sticker	table/photos
+981e84a5	입체 맞추기	Adjust 3D	word	photo page	moves both pictures of a 3D photo until they fit	table/photos
+b2444ffb	뒷면	Back of the photo	word	photo page	the back of the photo, with date and place	table/photos
+48bb3d88	멈춤	Stop	word	photo page		table/photos
+8a7e3f91	사진 없음	No photos	word	photo page		table/photos
+6252fc8b	열 수 없는 사진	Can't open this photo	word	photo page; drawing page; drawer		table/memo table/paint/mod table/photos
+0add3143	다시	Again	word	photo page		table/photos/cut
+1f58c968	카메라	Camera	word	photo page; flipbook page	photos of the console's camera	table/flip/mod table/photos/envelopes
+c74f8f88	사진	Photos	word	photo page		table/photos/envelopes
+6cdbbab4	매수	Prints	word	photo page	on an envelope with photos: its name, how many there are, the folder they come from	table/photos/envelopes
+631f5514	곳	From	word	photo page	on an envelope with photos: its name, how many there are, the folder they come from	table/photos/envelopes
+7e14af82	저장하지 못함	Not saved	word	photo booth page; flipbook page; drawer		table/booth/draw table/diary/book table/flip/mod table/memo/draw
+4e511f37	바깥쪽	Outer	word	photo booth page; flipbook page	which camera takes the picture: the two on the outside of the console	table/booth/draw table/flip/tray
+86f57894	안쪽	Inner	word	photo booth page; flipbook page	which camera takes the picture: the one above the screen, on the inside	table/booth/draw table/flip/tray
+df0f0a18	커튼	Curtain	word	photo booth page	the photo booth's curtain behind the person: the button changes its colour	table/booth/draw
+90bad9df	꾸미기	Decorate	word	photo booth page	opens the prints for drawing on them and for stickers	table/booth/draw
+e95bd15d	네 컷	Four	word	photo booth page	four pictures on the strip, the other choice is Single	table/booth/draw
+b6657035	한 장	Single	word	photo booth page	one large picture, the other choice is Four	table/booth/draw
+b21535b4	원본	Original	word	photo booth page	no filter: the picture as the camera sees it	table/booth/draw
+265350c2	찍기	Shoot	word	photo booth page	the shutter button: starts the countdown	table/booth/draw table/booth/mod
+c6a7ac91	취소	Cancel	word	photo booth page; drawer	stops the countdown	table/booth/draw table/diary table/diary/days
+e9faa5d9	놓기	Place	word	photo booth page; drawing page	key: puts the letters down on the drawing	table/booth/edit table/paint/letters table/paint/mod
+b5ee6fb9	너무 김	Too long	word	photo booth page	the text does not fit onto the print	table/booth/edit
+31bcee53	스티커	Stickers	word	photo booth page; drawing page		table/booth/edit table/paint/stamps
+141cccd2	펜	Pen	word	photo booth page; drawer	photo booth page: draws on the photo / drawer: pulls the sheet onto the lower screen, where the pen can point at the text	table/booth/edit table/memo/draw
+bd35afd1	반짝이	Glitter	word	photo booth page	a pen with glitter	table/booth/edit
+3c81867f	글씨	Text	word	photo booth page	letters written onto the photo	table/booth/edit
+732419fc	프레임	Frames	word	photo booth page	borders round the photo	table/booth/edit
+fe70cb27	필름	Film	word	photo booth page	the colours of kinds of film	table/booth/edit
+a63987bd	다시	Redo	word	photo booth page	the opposite of Undo, narrow	table/booth/edit
+b6856689	손글씨	Hand	word	drawing page	kind of letters: handwriting	table/paint/letters
+e448aca9	인쇄	Print	word	drawing page	kind of letters: printed	table/paint/letters
+6f6c02d5	굵게	Bold	word	drawing page		table/paint/letters
+2623e702	천천히	Slow	word	drawing page		table/paint/making
+25880ef8	곡 길이로	Song length	word	drawing page	the drawing takes as long as the song	table/paint/making
+2e55afd2	멈추기	Pause	word	drawing page		table/paint/making
+9048cf0a	다시 보기	Replay	word	drawing page		table/paint/making
+42d3b358	이어 보기	Continue	word	drawing page	key: shows the drawing being made from here on	table/paint/making
+3a899fa7	흰 종이	White	word	drawing page		table/paint/mod
+66723047	줄	Lines	word	drawing page; drawer	kind of paper: ruled	table/memo table/paint/mod
+7352800e	모눈	Squares	word	drawing page; drawer	kind of paper: squared	table/memo table/paint/mod
+f4199c1a	갈색 종이	Kraft	word	drawing page	kind of paper: brown	table/paint/mod
+9cb4060a	검은 종이	Black	word	drawing page; flipbook page		table/flip/mod table/paint/mod
+adfc06c3	칠판	Chalkboard	word	drawing page		table/paint/mod
+e500e222	길게	Long	word	drawing page	size of a drawing: higher than wide	table/paint/mod
+1319c8ef	도트	Dots	word	drawing page	size of a drawing: few large dots	table/paint/mod
+669c0145	곡 표지	Cover of the song	word	drawing page		table/paint/mod
+491cdb63	앨범 표지	Cover of the album	word	drawing page		table/paint/mod
+487d55c7	뒤 겹	Back	word	drawing page	the lower of two layers of a drawing	table/paint/mod
+5c6b59d3	앞 겹	Front	word	drawing page	the upper of two layers of a drawing	table/paint/mod
+9f19cc53	겹	Layers	word	drawing page		table/paint/mod
+711da82a	대칭으로 그리기	Mirror drawing	word	drawing page		table/paint/mod
+7cdaec2e	격자 보기	Show grid	word	drawing page	shows a grid to draw by	table/paint/mod
+810975fa	표지로 쓰기	Use as cover	word	drawing page	the drawing becomes the cover of a song or an album	table/paint/mod
+700f79c1	그린 과정	Replay drawing	word	drawing page		table/paint/mod
+823cec8b	새 그림	New drawing	word	drawing page		table/paint/mod
+aea79921	다른 겹 가리기	Hide other layer	word	drawing page		table/paint/mod
+3fc18a38	앞뒤 바꾸기	Swap layers	word	drawing page	the two layers change their places	table/paint/mod
+a211854b	하나로 합치기	Merge layers	word	drawing page	the two layers become one	table/paint/mod
+b655a9e0	이 겹 비우기	Clear this layer	word	drawing page		table/paint/mod
+a77e7269	그림 좌우로 뒤집기	Flip horizontally	word	drawing page		table/paint/mod
+0f55eacd	그림 위아래로 뒤집기	Flip vertically	word	drawing page		table/paint/mod
+8b5b9cec	겹 사이 깊이	Layer depth	word	drawing page		table/paint/mod
+edffea33	밑에 깔고 그리기	Trace over it	word	drawing page	the photo lies under the paper, to draw after it	table/paint/mod
+2a27c7d3	그림에 붙이기	Paste into drawing	word	drawing page		table/paint/mod
+ba5c4e93	깐 사진 빼기	Remove photo below	word	drawing page	the photo under the paper	table/paint/mod
+1395c316	지금 곡	This song	word	drawing page; drawer		table/paint/mod table/sticky
+978573c0	지금 앨범	This album	word	drawing page; drawer		table/paint/mod table/sticky
+f5c976a3	표지 아님	Not a cover	word	drawing page		table/paint/mod
+90f4c870	좌우로 뒤집기	Flip	word	drawing page		table/paint/mod
+30ea3f06	하나 더	Duplicate	word	drawing page; flipbook page	the page of a flipbook once more, behind itself	table/flip/mod table/paint/mod
+8f0d2382	스탬프로 남기기	Save as stamp	word	drawing page		table/paint/mod
+9a585c92	선	Line	word	drawing page	shape to draw	table/paint/mod
+24f744bf	네모	Box	word	drawing page	shape to draw: a rectangle	table/paint/mod
+3bf6801e	동그라미	Circle	word	drawing page		table/paint/mod
+f4d40170	채운 네모	Filled box	word	drawing page	shape to draw: a filled rectangle	table/paint/mod
+88328d5b	채운 동그라미	Filled circle	word	drawing page		table/paint/mod
+c3871605	이 스탬프 버리기	Throw away stamp	word	drawing page		table/paint/mod
+54a024a8	열 수 없는 그림	Can't open this drawing	word	drawing page		table/paint/mod
+1132e0a4	돌리기	Turn	word	drawing page	key: turns a loose piece of the drawing	table/paint/mod
+bdc8e391	아직 없음	None yet	word	drawing page		table/paint/stamps
+cb44c124	내 것	My own	word	drawing page	stamps that one has made	table/paint/stamps
+fca26103	크레용	CRAYONS	word	drawing page	printed on a box of crayons, in large letters	table/paint/tools
+ec176ae7	새 장	New page	word	flipbook page	a blank page in a flipbook, behind the one that is open	table/flip/mod
+153ba88d	빠르기	Speed	word	flipbook page	how fast the pages of a flipbook go by	table/flip/mod
+bd361a66	비치는 장	See-through pages	word	flipbook page	how many of the pages before and behind shine through the paper	table/flip/mod
+bb32cc88	새 플립북	New flipbook	word	flipbook page	a new, empty flipbook	table/flip/mod
+ec813518	곡에 맞추기	Follow the song	word	flipbook page	the pages of a flipbook turn with the beat of the song that plays	table/flip/mod
+139f8e73	{0}의 노래	Songs of {0}	values	page with the songs of the month	name of a tape. {0}: a month and its year as they stand alone; a colon does where a language would bend them	table/chart
+dbf945e9	들은 곡 세기	Count plays	word	page with the songs of the month	key: counts what was heard this month	table/chart
+dd60cb70	{0}일간	{0} day|{0} days	count	page with the songs of the month	on how many days a song was heard	table/chart/poster
+4532a09e	{0}번	{0} time|{0} times	count	page with the songs of the month	how many times a song was heard	table/chart/poster
+8a0520ce	{0} {1}	{0}, {1}	values	page with the songs of the month	a song was heard on {0} = 3 days, {1} = 12 times	table/chart/poster
+268b940d	종이 뜯기	Tear off	word	calculator; stopwatch	calculator: the paper of the calculator with the sums on it / stopwatch: the paper of the stopwatch with the times on it	table/top/calculator table/top/watch
+769bb516	메모리 비우기	Clear memory	word	calculator		table/top/calculator
+89c14991	0으로 나눌 수 없음	Can't divide by 0	word	calculator		table/top/calculator
+4007bf08	12자리 초과	Over 12 digits	word	calculator		table/top/calculator
+048f8f49	날짜 없이	No date	word	calendar page		table/top/calendar
+8e14c0ca	이날로	This day	word	calendar page		table/top/calendar
+d2b8e5af	쪽지	Sticky note	word	calendar page	key: writes what is shown into the notes	table/top/calendar
+b02e2cb4	그림	Drawing	word	calendar page; drawer	a picture that was drawn	table/diary table/diary/book table/top/calendar
+0f34aa8c	일기	Diary	word	calendar page; page that finds notes	a page of a diary with a picture	table/search table/top/calendar
+8533633f	플립북	Flipbook	word	calendar page	small drawings that move when they are turned fast	table/top/calendar
+9573ac14	음성	Voice	word	calendar page; page that finds notes	a recording of a voice	table/search table/top/calendar
+ac272c44	오늘	Today	word	calendar page; drawer		table/diary/days table/top/calendar
+98e618fa	이전 달	Previous month	word	calendar page		table/top/calendar
+284fe4ae	다음 달	Next month	word	calendar page		table/top/calendar
+e03b9a43	이날 할 일	To-do for this day	word	calendar page		table/top/calendar
+5b45e5a0	이날 기념일	Special day	word	calendar page	a day that comes back every year, such as a birthday	table/top/calendar
+f95bcdce	D-Day	Today	word	calendar	beside a birthday or another day that is waited for: it is today	table/top/date
+c2e4f916	D-{0}	in {0} day|in {0} days	count	calendar	{0} days until a birthday or another day that is waited for; short	table/top/date
+868ea4a8	D+{0}	{0} day ago|{0} days ago	count	calendar	so long ago was a day that is remembered; short	table/top/date
+6a570f90	{0}/{1}	{0}/{1}	values	calendar	a short date in the usual order and with the usual signs; {0}: number of the month, {1}: day	table/top/date
+b0909ef4	{2}/{0}/{1}	{0}/{1}/{2}	values	calendar	a short date with its year; {0}: number of the month, {1}: day, {2}: year	table/top/date
+3d5e98e2	한 번	Once	word	alarm clock	the alarm rings on one day only	table/top/clock
+7ab3f15e	날마다	Every day	word	alarm clock		table/top/clock
+c3133494	월-금	Mon-Fri	word	alarm clock		table/top/clock
+c6f23d62	토, 일	Sat, Sun	word	alarm clock		table/top/clock
+51c96aab	다시 알림	Snooze	word	alarm clock	the alarm rings again after some minutes	table/top/clock
+97ba37f1	{0}분 뒤	in {0} min	values	alarm clock	the alarm rings in {0} minutes	table/top/clock
+9f729c7a	{0}시간 {1}분 뒤	in {0} h {1} min	values	alarm clock	the alarm rings in {0} hours and {1} minutes; short	table/top/clock
+efb7d464	{0}일 {1}시간 뒤	in {0} d {1} h	values	alarm clock	the alarm rings in {0} days and {1} hours; short	table/top/clock
+ffb8927e	음악으로	with music	word	alarm clock	the alarm wakes with music or with a bell	table/top/clock
+fc9f2121	종으로	with the bell	word	alarm clock	the alarm wakes with music or with a bell	table/top/clock
+d54bf80a	종으로 깨우기	Wake with the bell	word	alarm clock		table/top/clock
+084e08df	음악으로 깨우기	Wake with music	word	alarm clock		table/top/clock
+923cd81b	시	HOUR	word	alarm clock	hours and minutes, under two knobs, in small capital letters	table/top/clock
+c660918f	분	MIN	word	alarm clock	hours and minutes, under two knobs, in small capital letters	table/top/clock
+fe17feb5	켬	ON	word	alarm clock	printed beside a switch, in small capital letters	table/top/clock
+1a171ea5	끔	OFF	word	alarm clock	printed beside a switch, in small capital letters	table/top/clock
+f622de3b	앱이 켜져 있을 때만 울림	RINGS ONLY WHILE THIS IS OPEN	word	alarm clock	printed on the back of the clock, in small capital letters: only while the player runs	table/top/clock
+7a09c413	기념일	Special days	word	to-do list		table/top/slips
+94d68eb8	해마다	Yearly	word	to-do list	key: the day comes back every year; very short	table/top/slips
+d859ddea	지우기	Delete	word	to-do list		table/top/slips
+8e9fc432	목록이 가득 참	List is full	word	to-do list		table/top/slips
+6464a35e	새로 쓰기	New entry	word	to-do list		table/top/slips
+cd019675	끝난 것 떼기	Clear done	word	to-do list	takes the things that are done off the list	table/top/slips
+dba3c44e	해마다	Every year	word	to-do list		table/top/slips
+57bb9e75	QR로 보내기	Send as QR	word	to-do list	the list becomes a QR code for a phone	table/top/slips
+3612e6ee	QR에서 받기	Scan a QR code	word	to-do list	takes a list from a QR code	table/top/slips
+00e6d0d7	종으로 알림	Ring the bell	word	timer	when the time is over	table/top/timer
+5716e4e8	음악으로 알림	Play music	word	timer	when the time is over	table/top/timer
+f2b9779b	한 번 더	Once more	word	timer	the same time again	table/top/timer
+d443aa6b	0으로	Reset	word	timer		table/top/timer
+9334f94d	{0}분	{0}:00	values	timer	a key that sets the timer to {0} minutes	table/top/timer
+54c49381	기록 / 0으로	LAP / RESET	word	stopwatch	printed over the buttons of a stopwatch; short	table/top/watch
+c35a0180	시작 / 멈춤	START / STOP	word	stopwatch	printed over the buttons of a stopwatch; short	table/top/watch
+15799445	쪽지	Sticky	word	page that finds notes	a sticky note; very short	table/search
+c97cdda4	그림	Draw	word	page that finds notes	a drawing; very short	table/search
+068653ea	플립북	Flip	word	page that finds notes	a flip book; very short	table/search
+3f62a771	날짜 없음	No date	word	page with the old notes; drawer		table/heap table/spread
+2dd26d62	완전히 지우기	Delete for good	word	tin for things thrown away	it is thrown away and cannot come back	table/bin
+ee024a9b	되찾기	Restore	word	tin for things thrown away	out of the tin for things thrown away	table/bin
+bdd792a7	열기	Open	word	drawer		table/browse table/diary/book
+bce3087e	그때 들은 곡	Song at the time	word	drawer	the song that was playing when it was made	table/browse
+a17fb97b	날씨	Weather	word	drawer		table/diary table/diary/book
+0e59a57e	도장	Stamp	word	drawer	a teacher's rubber stamp on the page	table/diary
+41349dca	사진 붙이기	Add a photo	word	drawer	a photo goes into the picture of the diary	table/diary
+0f5d41f0	이전 장	Previous page	word	drawer	of the diary	table/diary
+999af100	다음 장	Next page	word	drawer		table/diary
+e2d87b2e	다른 날	Another day	word	drawer	opens the calendar	table/diary
+b9da9427	맑음	Sunny	word	drawer	the five weathers a pupil's diary prints for ringing	table/diary
+3504120d	흐림	Cloudy	word	drawer		table/diary
+2614f826	비	Rain	word	drawer		table/diary
+4b426d8c	눈	Snow	word	drawer		table/diary
+d69ab96c	바람	Wind	word	drawer		table/diary
+09bae0fe	가득	Fill	word	drawer	the photo fills the whole picture	table/diary
+8c322f4d	왼쪽	Left	word	drawer		table/diary
+ada46e27	오른쪽	Right	word	drawer		table/diary
+5cf997cc	참 잘했어요	Very good	word	drawer	rubber stamps of a teacher: what a teacher in that country stamps under good work, at most 14 letters	table/diary/book
+9a7a61bd	멋져요	Great!	word	drawer		table/diary/book
+1975a5bc	최고예요	Super!	word	drawer		table/diary/book
+1edc8517	고마워요	Thank you	word	drawer		table/diary/book
+b162d1d5	힘내요	Keep going	word	drawer	rubber stamp of a teacher: encouragement	table/diary/book
+a0a16c46	{0}년 {1}	{1}, {0}	values	drawer	{0}: a year, {1}: the weekday and the day of the month: Sat, Dec 26, 2026	table/diary/book
+592b558e	그림일기	Picture diary	word	drawer		table/diary/book table/diary/cover
+7f16b5a4	오늘의 일기	Today’s entry	word	drawer		table/diary/book
+769b0094	열 수 없음	Can't open	word	drawer		table/diary/book
+333baef8	{0} KB	{0} KB	values	drawer	{0} kilobytes, with the sign that is used for them	table/kit/mod
+c3b2d078	{0} MB	{0} MB	values	drawer	{0} megabytes, with the sign that is used for them	table/kit/mod
+e4b22c85	원고지	Letter squares	word	drawer	kind of paper: a square for each letter, as Korean pupils use it	table/memo
+110142b5	백지	Blank	word	drawer	kind of paper: nothing is printed on it	table/memo
+cc1ad87c	UTF-8로 저장함	Saved as UTF-8	word	drawer	the text file has another character set now, because its old one lacks a letter	table/memo table/words
+75cee92d	다시 하기	Redo	word	drawer		table/memo table/words
+85f37037	모두 고르기	Select all	word	drawer		table/memo
+1c233f60	사진 떼기	Remove photo	word	drawer		table/memo
+c05be597	사진 붙이기	Attach photo	word	drawer		table/memo
+030000c4	휴대폰	Phone	word	drawer		table/memo
+31a1d58d	컴퓨터	Computer	word	drawer		table/memo
+de8e9348	글자판	Keyboard	word	drawer	drawer: which keyboard is there, that of a telephone or that of a computer / drawer: brings the keyboard back	table/memo table/memo/draw
+d1f15a88	새 종이	New sheet	word	drawer		table/memo
+9e87101a	사진은 서랍에 있음	The photo is in the drawer	word	drawer	the photograph was taken off the note and is a thing of its own now	table/memo
+6f027b4c	종이가 가득 참	The sheet is full	word	drawer	the notepad takes no more letters	table/memo
+f4b47139	글이 너무 길어 고칠 수 없음	Text too long to edit	word	drawer	a text file is larger than 64 KB, so it can only be read	table/memo/draw table/words/draw
+a1e1bff3	{0}. {1}	{1}/{0}	values	drawer	{0}: the year, {1}: the number of the month, on a narrow tab: 2026. 12	table/spread
+30490998	붙일 곳	Stick to	word	drawer	row of a slip: to what the sticky note will be stuck; at the right stands the song, the album or the photo	table/sticky
+eb63e275	붙이기	Stick	word	drawer	a button: the finished note goes onto the song, the album or the photo	table/sticky
+cc1054d8	시간 지우기	Erase the time	word	drawer	rubs out the time that was given to a line of the lyrics	table/words
+5ff4b134	시간 모두 지우기	Erase all times	word	drawer	rubs out the times of all lines of the lyrics	table/words
+aef4c25e	SD 카드의 음악을 모아 듣는 플레이어	Plays the music on your SD card	word	console	what the program is, below its name in the HOME menu of the console	app/smdh.py
+34c2ae41	Fliptune을 시작할 수 없어요. 앱 파일을 SD 카드에 다시 넣어 주세요.	Fliptune cannot start. Please copy the app to the SD card again.	word	console	the only thing that is seen when the program cannot start; the console shows it on a page of its own	app/life

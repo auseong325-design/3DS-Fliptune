@@ -1,0 +1,113 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+to 230 156
+wait .25
+shot pump
+film pump 8 1.2
+wait .6
+up
+wait .3
+to 90 156
+wait .4
+up
+wait .4
+to 230 156
+wait .4
+up
+wait .2
+shot swim
+wait 2
+new
+wait .3
+to 276 40
+film lean 8 1.2
+to 200 20 .5
+to 60 60 .5
+wait .2
+shot lean
+to 20 200 .5
+wait .3
+shot side
+up
+wait 2
+hold UP
+film over 8 2.4
+wait .1
+hold -
+wait .75
+shot over
+wait 2
+hold X
+film shake 8 1
+hold -
+wait .3
+shot shake
+wait 3
+play
+wait 3
+shot beat
+wait 2
+new
+wait .3
+to 230 156
+film press 8 .13
+wait .2
+shot dented
+up
+wait 1
+to 160 40
+wait .1
+up
+film knock 8 .5
+wait 1
+to 272 20
+to 60 120 .3
+to 160 215 .3
+shot upside
+wait .2
+up
+film back 8 .9
+wait 1
+# softly at the edge of a pump, hard in its middle
+to 262 156
+wait .3
+shot soft
+to 230 156 .1
+wait .4
+shot hard
+up
+wait 1
+# the arrows, and the sign for the bubbles of the song
+to 174 189
+wait .05
+up
+wait 1.2
+shot arrows
+wait 2.5
+to 16 190
+wait .05
+up
+wait .2
+shot no bubbles
+# all of it in the hand: the water stays level, what is loose goes down
+to 160 60
+to 220 100 .4
+up
+wait .4
+shot turned
+to 160 40
+to 160 200 .5
+up
+wait 1
+shot below
+to 160 60
+to 320 60 .3
+up
+wait 1
+shot behind
+to 6 60
+wait .05
+up
+wait 1.2
+shot home

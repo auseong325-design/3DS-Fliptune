@@ -1,0 +1,16 @@
+[package]
+name = "ft-hostile"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+description = "Damaged files through the readers, the real decoders and the engine"
+
+[dependencies]
+ft-base.workspace = true
+ft-codec.workspace = true
+ft-dsp.workspace = true
+ft-engine.workspace = true
+ft-image.workspace = true
+ft-media.workspace = true
+ft-text.workspace = true
+ft-video = { path = "../../crates/video" }

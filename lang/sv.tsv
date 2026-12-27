@@ -1,0 +1,852 @@
+key	English	Swedish
+# term: song = låt
+# term: artist = artist
+# term: album = album
+# term: cover = omslag
+# term: playlist = spellista
+# term: library = bibliotek
+# term: queue = kö
+# term: drawer = låda
+# term: settings = inställningar
+# term: favorites = favoriter
+# term: shuffle, mix = blanda
+# term: repeat = upprepa
+# term: lyrics = låttext
+# term: sound effect = ljudeffekt
+# term: file = fil
+# term: folder = mapp
+# term: card = kort
+# term: console = konsol
+# term: screen = skärm
+# term: screen saver = skärmsläckare
+# term: memory = minne
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connect, connection = anslut, anslutning
+# term: pairing = parkoppling
+# term: save, saved = spara, sparad
+# term: add, added = lägg till, tillagd
+# term: remove = ta bort
+# term: throw away, bin = släng, papperskorg
+# term: delete = radera
+# term: tape = kassett
+# term: recording = inspelning
+# term: note, slip, sticky notes = notis, lapp, fästisar
+# term: to do = att göra
+# term: drawing, picture, photo = teckning, bild, foto
+# term: sticker, stamp = klistermärke, stämpel
+# term: flip book = blädderbok
+b0ac4196	Play	Spela
+dca0f492	Library	Bibliotek
+4a7df85b	Queue	Kö
+d93fcbe7	Drawer	Låda
+5762abce	Settings	Alternativ
+09a505fe	Albums	Album
+40f520f0	Songs	Låtar
+acf5733c	Artists	Artister
+4e62646f	Genres	Genrer
+c89b7ad3	Folders	Mappar
+6e593284	Playlists	Listor
+9c925cbd	Favorites	Favoriter
+dd21a09f	Recent	Senaste
+f5c00cc1	No genre	Utan genre
+0aa5c914	All	Alla
+e9fe8722	Shuffle	Blanda
+d4cf0761	Clear	Töm
+7d4b1c10	Clear?	Töm?
+4d54bf84	Save	Spara
+5f4c0b45	Saved	Sparat
+45121a44	Edit	Ändra
+0545aeff	Add	+
+0649fc0e	Done	Klar
+aa54a45c	New playlist	Ny spellista
+fc58196b	Next	Nästa
+f851b767	Added	Tillagd
+bff2131e	Next	Nästa
+78832f38	Remove	Ta bort
+90d8f41a	Throw away	Släng
+936b8a09	Throw away?	Släng?
+bd2457bd	↑ Up	↑ Upp
+95acfad7	Repeat	Upprepa
+8b0eef2f	Shuffle	Blanda
+61850eba	Lyrics	Låttext
+16a632e5	Menu	Meny
+f9c73a65	Off	Av
+1e183115	On	På
+d268f633	All	Alla
+4462ef40	One	En
+44462428	Go to album	Gå till album
+8ccb4efc	Lyrics timing	Synka låttext
+16c64ac2	A-B repeat	Upprepa A-B
+4da8fe75	Sleep timer	Insomning
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Efter denna låt
+e94d12a0	Song info	Låtinfo
+9103b524	Title	Titel
+8fc8b527	Artist	Artist
+e94a18b9	Album	Album
+19a2aac6	Year	År
+37e51c67	Track	Spår
+414ecb27	Length	Längd
+20a96629	Format	Format
+4a5769b2	Folder	Mapp
+443cdaf8	File	Fil
+eb81196c	No music on the card	Ingen musik på kortet
+a6d6f1ea	No favorites	Inga favoriter
+df4e6401	Nothing played yet	Inget spelat än
+1d22518f	No playlists	Inga spellistor
+45477f02	Empty queue	Kön är tom
+ce5ef316	Empty playlist	Tom spellista
+58fa0411	Empty folder	Tom mapp
+0b7aa466	No matches	Inga träffar
+5f44dbeb	Not playing	Inget spelas
+7e19ca2b	Can't play this file	Kan inte spela filen
+f8b23184	Loading	Läser…
+3a3f5905	Space	Mellanslag
+125792f3	Show	Visa
+ea67eccc	Screen	Skärm
+16ba6df0	Sound	Ljud
+6b12c152	Controls	Kontroller
+93d78b97	Card	Kort
+fb1e7d43	Theme	Tema
+681bb438	Language	Språk
+8e70aaed	Console language	Konsolens språk
+9ca447ae	Text size	Textstorlek
+16cde6ad	Normal	Normal
+8a398253	Large	Stor
+0b2197ad	3D depth	3D-djup
+c5bd0f9c	Tilt to shine	Glans vid lutning
+af1f5132	Movement	Rörelse
+e2adfef1	Screen off	Släck skärm
+209990ca	Never	Aldrig
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Skärmsläckare
+7271bc38	Clock	Klocka
+f6b3cdf4	Song	Låt
+789e4c45	Analog	Analog
+75c1529d	Record	Vinyl
+6138ac02	Night sky	Natthimmel
+3762f45c	Cassette	Kassett
+b482ae2c	Water clock	Vattenur
+0b1d47ea	X  Turn off saver	X  Stäng av släckaren
+c22d431f	Screen saver off	Skärmsläckare av
+497cbe71	Startup	Vid start
+8c339a12	Sticky notes	Fästisar
+a32d955c	Open	Öppen
+3db43b04	Folded	Vikt
+ad8e9c6d	Add a note	Fäst en lapp
+56bd87e0	Picture	Bild
+6c74bf83	With sound	Med ljud
+8c29ad46	Clicks	Klick
+8ea54697	Paused	Vid paus
+dbbfd32c	Soft	Svagt
+4bf7bdd3	Equalizer	Equalizer
+5f8118ac	Upper screen	Övre skärm
+ce27a3e0	Wheel	Hjul
+96764664	List view	Listvy
+98188795	Scene	Scen
+2d744d74	Cover	Omslag
+340bd0fa	Spectrum	Spektrum
+cf44c376	Bass	Bas
+11a8c3ba	Treble	Diskant
+295ca464	Vocal	Sång
+f2de9e5b	Late night	Nattläge
+4ef7dcf6	Headphones	Hörlurar
+bdc12df2	Speakers	Högtalare
+bd129cdf	Custom	Egen
+13107d1c	Volume leveling	Volymutjämning
+336ab123	Song	Låt
+136293be	Sound mode	Ljudeffekt
+ef886534	Radio	Radio
+c14394c8	Tape	Band
+ec06de2f	8-bit	8 bitar
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Utgång
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Skrivhand
+f2cd84e0	Right	Höger
+3c714f08	Left	Vänster
+bc7c68c7	L/R when closed	L/R med stängt lock
+79225879	Hold L	Håll L
+ff3d72a9	Hold R	Håll R
+cf5af281	Hold ZL	Håll ZL
+5d5677b1	Hold ZR	Håll ZR
+cec9b587	Default	Standard
+d87eda32	None	Ingen
+8be861c8	Play/pause	Spela/pausa
+265341c8	Previous	Föregående
+b0bea80c	Next	Nästa
+4071e277	Back 5 s	Bakåt 5 s
+feb2028f	Forward 5 s	Framåt 5 s
+516c5a1c	Favorite	Favorit
+8075716e	Search	Sök
+3afc8b1c	Screens off	Släck skärmar
+ea86cb6b	Play on startup	Spela vid start
+ce22a94c	Music	Musik
+dbdf6da9	Rescan card	Läs om kortet
+71d9be88	Toy leaflets	Leksaksblad
+d3295240	Show again	Visa igen
+523b497d	Songs	Låtar
+5a674186	Skipped files	Överhoppade filer
+e6d540cb	Version	Version
+e5cc1e81	Credits	Licenser
+f4946cf7	Sun	sö
+ad469255	Mon	må
+852db12c	Tue	ti
+e779fe40	Wed	on
+97902b5f	Thu	to
+c9f69ea5	Fri	fr
+d846a6d5	Sat	lö
+ffc00c04	S	S
+c478f24c	M	M
+776b0fae	T	T
+58944329	W	O
+5ca59b38	T	T
+39954888	F	F
+179aed30	S	L
+5f504f7e	Sunday	söndag
+2f4b3608	Monday	måndag
+d4baf722	Tuesday	tisdag
+c169060b	Wednesday	onsdag
+bda06ed3	Thursday	torsdag
+2723f534	Friday	fredag
+056509cd	Saturday	lördag
+39e588ca	January	januari
+3f20382f	February	februari
+60b2c19d	March	mars
+5a7ae229	April	april
+cd07294d	May	maj
+9c70e175	June	juni
+8292bdd0	July	juli
+68a3d5ba	August	augusti
+54f5854b	September	september
+18428864	October	oktober
+71ac0e51	November	november
+5eab6985	December	december
+44e27259	Jan	jan
+c752e28e	Feb	feb
+4883b43e	Mar	mars
+28b555cc	Apr	apr
+b87e6be0	May	maj
+508795b2	Jun	juni
+c4042c89	Jul	juli
+6bfc47ba	Aug	aug
+54b79b54	Sep	sep
+582f7302	Oct	okt
+99267dfa	Nov	nov
+8862411e	Dec	dec
+2ebf0162	Jan {0}	{0} jan
+77174ca3	Feb {0}	{0} feb
+7bd50f11	Mar {0}	{0} mars
+afb03789	Apr {0}	{0} apr
+5f5bf736	May {0}	{0} maj
+95beb07f	Jun {0}	{0} juni
+342ec836	Jul {0}	{0} juli
+ab78615f	Aug {0}	{0} aug
+ccf37ce3	Sep {0}	{0} sep
+50aeed8d	Oct {0}	{0} okt
+e5dc20e3	Nov {0}	{0} nov
+47fa3649	Dec {0}	{0} dec
+3357807d	The graphics chip has stopped	Grafikchippet har stannat
+4e609a2b	Turn the console off and on again	Stäng av konsolen och slå på den igen
+a37dc928	Details are saved on the SD card	Detaljer finns på SD-kortet
+7322cb91	Added	Tillagd
+be0f0b3d	Add all	+ Alla
+d633b2e9	{0} song|{0} songs	{0} låt|{0} låtar
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} h {1} min
+57253e7b	{0} h	{0} h
+66b36522	{0}, {1}	{0} {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Läser {0}
+5cd4ecab	{0} added|{0} added	{0} tillagd|{0} tillagda
+a66992af	{0} song|{0} songs	{0} låt|{0} låtar
+69b920a5	{0} album|{0} albums	{0} album|{0} album
+fdf57905	{0} artist|{0} artists	{0} artist|{0} artister
+8ca59c18	Stopped: too many files won't play	Stopp: för många ospelbara filer
+2ade8a90	Heavy for this 3DS: it may skip	Ljudet kan hacka på denna 3DS
+1c2e4bb0	Too much for this 3DS: the sound skips	Ljudet hackar: för tungt för 3DS
+7205b718	No sound: restart the app	Inget ljud: starta om appen
+65e57abc	Paused: headphones unplugged	Paus: hörlurarna urkopplade
+129b1184	Paused: closed without headphones	Paus: locket stängt utan hörlurar
+371743e5	Unpacking · {0}%	Packar upp · {0} %
+7aa8ca53	Going to {0} · {1}%	Går till {0} · {1} %
+1ea323cb	Card full	Kort fullt
+b8a0aca7	Can't write to the card	Kan inte skriva på kortet
+787e25ca	No card	Inget kort
+d4a8b5ef	{0} song added|{0} songs added	{0} ny låt|{0} nya låtar
+d27df6fc	{0} song gone|{0} songs gone	{0} låt saknas|{0} låtar saknas
+aafaec1e	Too many songs: some are left out	För många låtar: några utelämnas
+106756e5	Not enough memory	För lite minne
+f9c88859	Not changed	Ej ändrat
+544b16f4	Only {0} song saved|Only {0} songs saved	Bara {0} låt sparad|Bara {0} låtar sparade
+440f2405	Timer: any button stops it	Timer: valfri knapp stoppar
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Alarm: Y ger 5 min till, övriga stoppar
+a93616bc	File missing	Fil saknas
+a7d07506	Password-protected	Lösenordsskyddad
+c3ba5d58	Split archive	Delat arkiv
+bda2c069	Format not supported	Formatet stöds inte
+8a70480d	Damaged file	Skadad fil
+d57f2f0a	Can't read the card	Kan inte läsa kortet
+5e3d869a	File too big	För stor fil
+22b45a3f	Too heavy for this 3DS	För tung för denna 3DS
+111d6ee9	Stopped	Stoppat
+23e8202b	No answer from the camera	Kameran svarar inte
+059b4284	Photo not saved	Fotot sparades inte
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X drar fram filmen, A tar en bild. Tryck på lilla fönstret och titta
+36af5561	Tap its body and the lens looks at you	Tryck på kameran: objektivet vänds mot dig
+fabe7c84	Tap a print to see it among the photos	Tryck på en bild för att se den bland fotona
+2496bf7c	Sorry!	Nit
+aaa22f56	try again	försök igen
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Vrid veven ett helt varv så kommer en kapsel ut
+f9ce8184	Tap the slip to play the song on it	Tryck på lappen för att spela låten på den
+b8bce023	Tap the slip that stands in front to see the last capsule again	Tryck på lappen som står framtill för att se den senaste kapseln igen
+65d3616b	Draw circles on a hub to wind the tape	Rita cirklar i ett hål för att spola bandet
+53775c1b	Drag it to turn it. Press X for side B	Dra för att vrida. Tryck på X för sida B
+6863914b	Tap the pencil to take it out, a hub to put it back	Tryck på pennan för att ta ut den, på hålet för att sätta i den
+479a2f58	Drag the case to turn it, tap it to open it	Dra fodralet för att vrida, tryck för att öppna
+39a246e8	Turn the disc to wind. The red light is where it reads	Snurra skivan för att spola. Det röda ljuset visar var den läses
+f6f46365	Tap the pencil: the disc spins on it	Tryck på pennan så snurrar skivan på den
+f974d706	Drag it to turn it. Tap the mat to put it straight	Dra för att vrida. Tryck på mattan för att räta upp
+da06911a	Tap the label: into the drive	Tryck på etiketten för att mata in
+70544adb	Slide the tab on the back: the label is locked	Skjut spärren på baksidan för att låsa etiketten
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y ställer den upp och ner. Dra för att vrida åt alla håll
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Vrid nyckeln för att dra upp. Tryck på träet för en annan melodi
+e3aabb60	Stickers from the drawer can take the snowman's place	Klistermärken från lådan kan ta snögubbens plats
+de2d6386	Turn the ring: the pieces of glass tumble	Vrid ringen: glasbitarna rasar runt
+268b17d5	Lean the console: they fall to that side	Luta konsolen: de faller åt det hållet
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Tryck på glaset: de hoppar. Dra: bilden rör sig
+d439d81e	Tap a name: another kind of switch goes in	Tryck på ett namn för att byta brytare
+daea3a55	Press slowly with the circle pad: its force is drawn	Tryck sakta med cirkelplattan: kraften ritas upp
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Dra i mattan för att vrida. Tryck på mattan för att räta upp
+ef80ffe9	Push the screen sideways or press X to rotate it	Skjut huvudet åt sidan eller tryck på X: skärmen läggs ner
+caa020ff	A connects to TENA, where the paper plane is	A ansluter till TENA, där pappersflygplanet finns
+1c66d44f	Turn the crank, or wind the key on the left and let go	Vrid på veven, eller dra upp med nyckeln till vänster
+50a7f2cb	Tap the name to choose from all the tunes	Tryck på namnet för att välja bland alla melodier
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Tryck på valsen: den rullas ut och du gör en egen melodi
+9573a898	Make a new tune	Ny melodi
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Papperskorgen är full. Om melodin läggs där försvinner det äldsta i den för alltid
+ef2ffafd	Keep	Behåll
+32a0b1e3	Move to bin	Till papperskorgen
+cf901911	Tap the star on its strap: it becomes a heart	Tryck på stjärnan på remmen: den blir ett hjärta
+c23b08f5	Closed, press the side button twice: it rings	Tryck två gånger på sidoknappen när den är stängd: den ringer
+75f056db	Call 116 for the time. Hold * for silent mode	Ring 116 för att höra vad klockan är. Håll ner * för tyst läge
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Blås i mikrofonen. Tecknet till vänster ställer in känsligheten
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Tryck på pärlan för annat papper, på pinnen bredvid för en annan pinne
+52ddae9d	Drag the empty mat to turn all of it	Dra i den tomma mattan för att vrida allt
+a4e7f192	Best	Rekord
+6afa2686	The yellow pumps are strongest in the middle	De gula pumparna är starkast i mitten
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Håll i den blå kanten för att luta. Tryck på pilarna för att vända
+640f8f62	The sign at the left: bubbles that rise to the song	Tecknet till vänster: bubblor som stiger med låten
+8261e579	Take one end and swing it over to the side	Ta tag i ena änden och sväng den åt sidan
+46899043	Tap the box: to the stairs, then into two hands	Tryck på asken: till trappan, sedan i två händer
+309958b4	Tap the cover: the spring takes its colors	Tryck på omslaget: fjädern får dess färger
+bc21c7f3	The Red Bus	Den röda bussen
+71b3a318	The Last Bus	Sista bussen
+024d617c	Hold one side down to see the next song	Håll ner ena sidan för att se nästa låt
+93c4ff65	Press A while you do: that song plays	Tryck samtidigt på A: den låten spelas
+a1023cbe	Drag the mat to turn it: there is print on the back	Dra i mattan för att vrida: det finns text på baksidan
+ded6bd62	Tap a lens to look inside	Tryck på en lins för att titta in
+4d8f6087	Pull the disc out at the top: the next one goes in	Dra ut skivan upptill: nästa åker in
+85a7ef89	The last disc has the photos from the disposable camera	Sista skivan har fotona från kameran
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Hitta PC
+05024610	Check PC address	Kolla PC-adress
+bfa0f815	PC address	PC-adress
+a2755184	Finding a PC	Söker PC…
+2c5d3e26	Connecting	Ansluter…
+9f324b5b	Checking PC	Kollar PC…
+9d28b343	Checking pairing	Kollar parkoppling…
+8e58f378	Files	Filer
+d2b143e9	Connected	Ansluten
+25c77634	Sending to PC	Skickar till PC…
+a384f813	Receiving from PC	Tar emot från PC…
+bc036823	Syncing	Synkar
+24236f0f	Checking SD	Kollar SD…
+fe83f5bb	Starting Wi-Fi	Startar Wi-Fi…
+0dafdc1f	Can't read SD	Kan inte läsa SD
+86a554bb	Damaged pairing	Parkopplingsfel
+56ad8f28	Ready	Klar
+7a63052a	SD full	SD fullt
+9b779eae	Invalid address	Ogiltig adress
+c83d08e3	Lid closed	Lock stängt
+64596711	Disconnected	Frånkopplad
+f5a516fa	Timed out	Inget svar
+620e1498	Link lost	Länk bruten
+b2741042	Pairing mismatch	Annan PC parkopplad
+8111edb9	PC check failed	PC ej verifierad
+94ba738f	Link error	Nätfel
+fb9bec77	Wi-Fi setup	Ställ in Wi-Fi
+e49f9f1d	Open Fliptune on PC	Öppna Fliptune på PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Samma nät som PC
+fe0a355a	Enter PC address	Ange PC-adress
+08a4a8a1	Check paired PC	Kolla parkopplad PC
+eff1bcbd	Then, on the PC	På PC vid ny kontakt
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Väck PC
+f9fe4959	Restart Fliptune	Starta om Fliptune
+8a09d020	Restart PC app	Starta om PC-appen
+82af0255	Power off 3DS	Stäng av 3DS
+fed499df	Check SD card	Kolla SD-kort
+1f7c4704	Free space on SD	Frigör plats på SD
+22d7b86d	Reading pairing	Läser parkoppling…
+f1132893	Paired PC	Parkopplad PC
+d9ee79f0	Same network	Samma nät
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Låda
+57ad8996	Tap the router	Tryck på routern
+8d26e267	Tap Connect	Tryck på Anslut
+4fbe3254	Open PC app	Öppna PC-appen
+4799fe2c	Put SD in PC	Sätt SD i PC
+d98cfe06	SD back in 3DS	SD åter i 3DS
+f99456db	Turn 3DS on	Slå på 3DS
+f7752939	Done	Klar
+acb6d12a	SD error	SD-fel
+05d16a7c	File exists	Filen finns
+2c5aca8f	Canceled	Avbrutet
+72b5d522	Retry	Försök igen
+af93bff1	Empty	Tom
+6171b369	Copy failed	Kopieringsfel
+f4f511fa	Refused	Nekad
+46db8d0f	After pairing	Efter parkoppling
+ec9b5c5c	Canceling	Avbryter…
+a02af55f	PC remote	Styr PC
+18c0283b	Left	Kvar
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Jämför listor…
+20db550d	Waiting for files	Väntar på filer…
+53107237	Song missing	Låt saknas
+1d2ead66	PC app · Connect	PC-app · Connect
+dfc1a913	Now playing	Spelas nu
+e0c1e7b6	Turn on sharing	Slå på delning
+51303b8e	No song	Ingen låt
+5eb68023	Saved in Notes	Notis sparad
+dd73e98b	Note	Notis
+743c9b01	PC on this network	PC på detta nät
+4bb30627	SD card	SD-kort
+617927d4	SD paired	SD parkopplat
+7e228025	Not connected	Ej ansluten
+f4f38a86	Same network	Samma nät
+af9168c4	Retry link	Anslut igen
+f3cc32ba	My address	Min adress
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Avbryt
+68de51cf	B  Disconnect	B  Koppla från
+a7e04814	A  Check SD	A  Kolla SD
+de2b6c35	A  Check SD	A  Kolla SD
+c8a5d7a9	A  Connect	A  Anslut
+804b252a	Y  Setup	Y  Ställ in
+0b0e8adc	Y  Next steps	Y  Nästa steg
+f8365148	Y  Address	Y  Adress
+f876949c	X  My PCs	X  Mina PC
+3d298e92	B  Back	B  Bakåt
+da8bedc6	X  Remote	X  Styr PC
+be3d6aa6	A  Cancel	A  Avbryt
+bf3731a7	Y  Resume	Y  Fortsätt
+1b8c3ba2	Pause	Paus
+8affd60e	Prev	Föreg.
+30cc9b21	Mute	Tyst
+48beea5c	Y  Cover	Y  Omslag
+c1941f68	Y  Lyrics	Y  Låttext
+69afaf09	Close	Stäng
+9977bce3	For	Till
+6468990c	Date	Datum
+37842c34	To side A	Till sida A
+c20c9dc2	To side B	Till sida B
+9b6dc52b	Play from here	Spela härifrån
+f3496563	Up	Upp
+8e84519c	Down	Ner
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Röd
+4af8c1a1	Blue	Blå
+e3b67b9a	Pink	Rosa
+ace358f8	Wine	Vinröd
+43b67182	Undo	Ångra
+5229ea91	Add this song	Lägg till låten
+ddfb61cd	Add the whole queue	Lägg till hela kön
+4d8750c5	Write a title	Skriv en titel
+ccc6451b	Color	Färg
+602b80a1	New tape	Ny kassett
+7b8a0c0a	Eject	Mata ut
+a6f45917	Add songs	+ Låtar
+1c548bae	Play	Spela
+e003cafd	More	Mer
+c0bc1fc9	Side A	Sida A
+ce8d2ff1	Side B	Sida B
+6b2d61c4	Empty book	Tom bok
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Koreanska
+392ce32c	Japanese	Japanska
+2ab6bf26	Chinese	Kinesiska
+fa02dedb	Western	Västeuropa
+4c14284a	Unfold the corner	Vik upp hörnet
+37fd1e33	Fold the corner	Vik hörnet
+e17e8c98	Contents	Innehåll
+67810239	Find	Sök
+d083dbe8	Enlarge	Förstora
+ec803cf1	Wide	Stort
+f7d70fae	Paper	Papper
+440837a8	White	Vitt
+58ed7e7a	Cream	Gräddvitt
+8af82e7b	Night	Natt
+880886e9	Hold sideways	Håll på sidan
+5fbf63a1	Upper screen left	Övre skärm till vänster
+348b9ded	Upper screen right	Övre skärm till höger
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Bläddra automatiskt
+893952b1	Encoding	Kodning
+80ce4695	Plain text	Ren text
+454a0e98	Back to my place	Tillbaka till läsning
+e5b90ec5	Not found	Hittades inte
+1c235732	Picture too big	För stor bild
+9838525a	Picture not supported	Bildformatet stöds inte
+2df465f7	Damaged picture	Skadad bild
+e89bc7d6	Password-protected	Lösenordsskyddad
+87969544	View-only HWP	Skrivskyddad HWP
+5cccd6d5	Old HWP document	Äldre HWP-dokument
+85250d0d	Can't open RAR or 7Z	Kan inte öppna RAR eller 7Z
+771fbff5	Split ZIP file	Delad ZIP-fil
+89ffe545	Compression not supported	Komprimeringen stöds inte
+3eed62cd	Book too big	För stor bok
+620799a1	Not on the card	Finns inte på kortet
+0b8abddb	No books	Inga böcker
+741a9b54	Searching	Söker…
+545a48d8	{0} page|{0} pages	{0} sida|{0} sidor
+e84361f3	New	Ny
+903f2591	Start	Början
+c52f0dea	Page {0}	Sida {0}
+c933c53c	Folded corner	Hundöra
+4352c79b	needs {0}	kräver {0}
+aa677505	up to {0} on this 3DS	högst {0} på denna 3DS
+38033abe	up to {0} {1}	högst {0} {1}
+04de6bbe	Can't read this file	Kan inte läsa filen
+f34b1c2b	Film files	Filmfiler
+292ecf86	From the start	Från början
+441965f8	Subtitles	Undertext
+4642599d	Subtitle time −0.5	Undertext −0,5 s
+b07ac493	Subtitle time +0.5	Undertext +0,5 s
+245f86fa	Picture	Bild
+a56325c2	3D	3D
+74850a15	Play anyway	Spela ändå
+944970e0	Rewind	Spola bak
+e9460db4	No films	Inga filmer
+ae885513	Fill	Fyll
+fb816f4f	Fit	Hel
+e5c5feb6	L|R	V|H
+057362be	R|L	H|V
+a8a54994	T|B	Ö|N
+677ed328	B|T	N|Ö
+d9927230	Left | Right	Vänster | Höger
+18154b3a	Right | Left	Höger | Vänster
+4df61210	Top | Bottom	Övre | Nedre
+707a08f2	Bottom | Top	Nedre | Övre
+d7d00187	Subtitle time {0}	Undertext {0} s
+01c38bf1	Quality	Kvalitet
+9ebb08a8	Reload	Läs om
+b8031bd6	Effects	Effekter
+67661478	New copy	Ny kopia
+82e3622c	Rename	Byt namn
+57d3ee73	Unpin	Lossa
+182440b5	Pin to song	Fäst vid låt
+3855d14d	Bin	Släng
+414f4b9e	{0} s left	{0} s kvar
+8c1bdcb6	{0} min left	{0} min kvar
+0c1459dd	High	Hög
+0334e6af	Standard	Standard
+1ade13e9	Too short	För kort
+3eea17df	End of tape	Bandet slut
+51509468	Stopped	Avbruten
+7eb47e68	Mic stopped	Mikrofonfel
+a11d9294	Card too slow	Kortet för långsamt
+d695dbac	Bad tape	Bandfel
+ce5bb871	Check card	Kolla kort
+dfda678b	Copying	Kopierar…
+4e181063	Writing	Skriver…
+1321a1de	Recording	Spelar in…
+59228aac	Blank tape	Tomt band
+997111a1	Microphone	Mikrofon
+2bb3b499	Recording	Inspelning
+c1ad667b	Tapes	Band
+d7ae3c1b	No recordings	Inga inspelningar
+1bc57414	Recorder	Bandspelare
+d98eefe4	No effect	Ingen effekt
+631400ff	Slow	Sakta
+72f0038e	Fast	Snabbt
+21b16825	Reverse	Baklänges
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Skriv
+f0b27561	Now playing	Spelas nu
+c59babfd	To do	Att göra
+ec7f4215	Clipboard	Urklipp
+c4395836	Omit password	Utan lösenord
+36e1d56f	Save password	Spara lösenord
+1312eb12	Scan now	Läs nu
+e32e9afd	Pick photo	Välj foto
+617041ff	Flip cam	Byt kamera
+b970804a	Make QR	Skapa QR
+00ce08a3	Save note	Spara notis
+f1bb18d8	Copy	Kopiera
+ef78eea9	Show QR	Visa QR
+f437705d	Password	Lösenord
+4e327072	To-do list	Till att göra
+761ff238	Back	Bakåt
+0faf3886	Previous	Föregående
+dbf932d6	Paste	Klistra in
+6e2c072b	Photo	Foto
+2054a828	Loading to-do list	Läser uppgifter…
+9b4f7466	No QR code found	Ingen QR-kod
+ddaf89bc	Already scanned	Redan skannad
+e0a8683c	Camera unavailable	Kamera ej tillgänglig
+2d4568ef	Note saved	Notis sparad
+c22b95ca	Copied	Kopierat
+28ea6981	Photo missing	Foto saknas
+860015ae	Note not saved	Notis ej sparad
+b77f9aa9	Saving note	Sparar notis…
+044e91fc	No text	Ingen text
+cbee6f47	No songs	Inga låtar
+3dea8ec2	Slide to scroll	Dra för att rulla
+a1667019	Scan complete	Skanning klar
+86cc7683	Inner · Auto scan	Inre · Auto
+a50e2f97	Outer · Auto scan	Yttre · Auto
+e064a999	Making a QR code	Skapar QR-kod…
+ac1d1677	Scanning the photo	Skannar fotot…
+701149b2	Try another photo	Prova ett annat foto
+f998a626	Scan a photo	Skanna ett foto
+32797993	Frame the QR code	Passa in QR-koden i rutan
+8199fce0	Text for your QR code	Text till QR-kod
+f57d5a9c	To mixtape	Till blandband
+7da157fb	Retry	Försök igen
+22da10f5	Rescan	Läs igen
+1af0ea89	Name	Namn
+c4916c18	Email	E-post
+1299d6e8	Phone	Telefon
+b1b8061d	Address	Adress
+74d1ddba	Start	Start
+2569ce06	End	Slut
+16aa0ee0	Place	Plats
+f025aa15	Text	Text
+41e422a1	To	Till
+1cb27f6e	Other	Övrigt
+f63858e5	Text	Text
+9ddca59f	Playlist	Spellista
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontakt
+c5ec0806	Phone	Telefon
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Plats
+5a3bea3e	Event	Händelse
+b4b5c31a	Every song	Per låt
+d58450bc	Put in	Infoga
+480466a8	Slide show	Bildspel
+2084c79e	Cut a sticker	Klipp ut ett märke
+981e84a5	Adjust 3D	Justera 3D
+b2444ffb	Back of the photo	Baksida
+48bb3d88	Stop	Stopp
+8a7e3f91	No photos	Inga foton
+6252fc8b	Can't open this photo	Kan inte öppna fotot
+0add3143	Again	Igen
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Foton
+6cdbbab4	Prints	Kopior
+631f5514	From	Från
+7e14af82	Not saved	Sparades inte
+4e511f37	Outer	Yttre
+86f57894	Inner	Inre
+df0f0a18	Curtain	Ridå
+90bad9df	Decorate	Dekorera
+e95bd15d	Four	Fyra
+b6657035	Single	En
+b21535b4	Original	Original
+265350c2	Shoot	Ta foto
+c6a7ac91	Cancel	Avbryt
+e9faa5d9	Place	Placera
+b5ee6fb9	Too long	För lång
+31bcee53	Stickers	Klistermärken
+141cccd2	Pen	Penna
+bd35afd1	Glitter	Glitter
+3c81867f	Text	Text
+732419fc	Frames	Ramar
+fe70cb27	Film	Film
+a63987bd	Redo	Gör om
+b6856689	Hand	Hand
+e448aca9	Print	Tryck
+6f6c02d5	Bold	Fet
+2623e702	Slow	Sakta
+25880ef8	Song length	Låtlängd
+2e55afd2	Pause	Paus
+9048cf0a	Replay	Visa igen
+42d3b358	Continue	Fortsätt
+3a899fa7	White	Vitt
+66723047	Lines	Linjerat
+7352800e	Squares	Rutat
+f4199c1a	Kraft	Brunt
+9cb4060a	Black	Svart
+adfc06c3	Chalkboard	Svarta tavlan
+e500e222	Long	Hög
+1319c8ef	Dots	Pixlar
+669c0145	Cover of the song	Låtomslag
+491cdb63	Cover of the album	Albumomslag
+487d55c7	Back	Bak
+5c6b59d3	Front	Fram
+9f19cc53	Layers	Lager
+711da82a	Mirror drawing	Rita symmetriskt
+7cdaec2e	Show grid	Visa rutnät
+810975fa	Use as cover	Använd som omslag
+700f79c1	Replay drawing	Spela upp teckning
+823cec8b	New drawing	Ny teckning
+aea79921	Hide other layer	Dölj andra lagret
+3fc18a38	Swap layers	Byt plats på lager
+a211854b	Merge layers	Slå ihop lager
+b655a9e0	Clear this layer	Töm lagret
+a77e7269	Flip horizontally	Vänd vågrätt
+0f55eacd	Flip vertically	Vänd lodrätt
+8b5b9cec	Layer depth	Lagerdjup
+edffea33	Trace over it	Kalkera
+2a27c7d3	Paste into drawing	Klistra in i teckning
+ba5c4e93	Remove photo below	Ta bort fotot under
+1395c316	This song	Den här låten
+978573c0	This album	Det här albumet
+f5c976a3	Not a cover	Inget omslag
+90f4c870	Flip	Vänd
+30ea3f06	Duplicate	Duplicera
+8f0d2382	Save as stamp	Spara som stämpel
+9a585c92	Line	Linje
+24f744bf	Box	Ruta
+3bf6801e	Circle	Cirkel
+f4d40170	Filled box	Fylld ruta
+88328d5b	Filled circle	Fylld cirkel
+c3871605	Throw away stamp	Släng stämpel
+54a024a8	Can't open this drawing	Kan inte öppna teckningen
+1132e0a4	Turn	Vrid
+bdc8e391	None yet	Inga än
+cb44c124	My own	Egna
+fca26103	CRAYONS	KRITOR
+ec176ae7	New page	Ny sida
+153ba88d	Speed	Hastighet
+bd361a66	See-through pages	Genomskinliga sidor
+bb32cc88	New flipbook	Ny blädderbok
+ec813518	Follow the song	Följ låten
+139f8e73	Songs of {0}	Låtar: {0}
+dbf945e9	Count plays	Räkna spelningar
+dd60cb70	{0} day|{0} days	{0} dag|{0} dagar
+4532a09e	{0} time|{0} times	{0} gång|{0} gånger
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Riv av
+769bb516	Clear memory	Töm minnet
+89c14991	Can't divide by 0	Kan inte dela med 0
+4007bf08	Over 12 digits	Fler än 12 siffror
+048f8f49	No date	Utan datum
+8e14c0ca	This day	Denna dag
+d2b8e5af	Sticky note	Fästis
+b02e2cb4	Drawing	Teckning
+0f34aa8c	Diary	Dagbok
+8533633f	Flipbook	Blädderbok
+9573ac14	Voice	Röst
+ac272c44	Today	I dag
+98e618fa	Previous month	Förra månaden
+284fe4ae	Next month	Nästa månad
+e03b9a43	To-do for this day	Att göra denna dag
+5b45e5a0	Special day	Märkesdag
+f95bcdce	Today	Idag
+c2e4f916	in {0} day|in {0} days	om {0} dag|om {0} dagar
+868ea4a8	{0} day ago|{0} days ago	{0} dag sedan|{0} dagar sedan
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	En gång
+7ab3f15e	Every day	Varje dag
+c3133494	Mon-Fri	må–fr
+c6f23d62	Sat, Sun	lö, sö
+51c96aab	Snooze	Snooza
+97ba37f1	in {0} min	om {0} min
+9f729c7a	in {0} h {1} min	om {0} h {1} min
+efb7d464	in {0} d {1} h	om {0} d {1} h
+ffb8927e	with music	med musik
+fc9f2121	with the bell	med signal
+d54bf80a	Wake with the bell	Väck med signal
+084e08df	Wake with music	Väck med musik
+923cd81b	HOUR	TIM
+c660918f	MIN	MIN
+fe17feb5	ON	PÅ
+1a171ea5	OFF	AV
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	RINGER BARA NÄR APPEN ÄR ÖPPEN
+7a09c413	Special days	Dagar
+94d68eb8	Yearly	Årligen
+d859ddea	Delete	Radera
+8e9fc432	List is full	Listan är full
+6464a35e	New entry	Ny post
+cd019675	Clear done	Rensa klara
+dba3c44e	Every year	Varje år
+57bb9e75	Send as QR	Skicka som QR
+3612e6ee	Scan a QR code	Läs QR
+00e6d0d7	Ring the bell	Ring
+5716e4e8	Play music	Spela musik
+f2b9779b	Once more	En gång till
+d443aa6b	Reset	Nollställ
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	VARV / NOLL
+c35a0180	START / STOP	START / STOPP
+15799445	Sticky	Fästis
+c97cdda4	Draw	Bild
+068653ea	Flip	Film
+3f62a771	No date	Utan datum
+2dd26d62	Delete for good	Radera permanent
+ee024a9b	Restore	Återställ
+bdd792a7	Open	Öppna
+bce3087e	Song at the time	Låten som spelades
+a17fb97b	Weather	Väder
+0e59a57e	Stamp	Stämpel
+41349dca	Add a photo	Klistra in foto
+0f5d41f0	Previous page	Föregående sida
+999af100	Next page	Nästa sida
+e2d87b2e	Another day	Annan dag
+b9da9427	Sunny	Sol
+3504120d	Cloudy	Moln
+2614f826	Rain	Regn
+4b426d8c	Snow	Snö
+d69ab96c	Wind	Blåst
+09bae0fe	Fill	Hela
+8c322f4d	Left	Vänster
+ada46e27	Right	Höger
+5cf997cc	Very good	Mycket bra
+9a7a61bd	Great!	Fint!
+1975a5bc	Super!	Toppen!
+1edc8517	Thank you	Tack
+b162d1d5	Keep going	Kämpa på
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Bilddagbok
+7f16b5a4	Today’s entry	Dagens sida
+769b0094	Can't open	Kan inte öppnas
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Bokstavsrutor
+110142b5	Blank	Blankt
+cc1ad87c	Saved as UTF-8	Sparat som UTF-8
+75cee92d	Redo	Gör om
+85f37037	Select all	Markera allt
+1c233f60	Remove photo	Ta bort foto
+c05be597	Attach photo	Fäst foto
+030000c4	Phone	Telefon
+31a1d58d	Computer	Dator
+de8e9348	Keyboard	Tangenter
+d1f15a88	New sheet	Nytt ark
+9e87101a	The photo is in the drawer	Fotot ligger i lådan
+6f027b4c	The sheet is full	Arket är fullt
+f4b47139	Text too long to edit	Texten är för lång att redigera
+a1e1bff3	{1}/{0}	{0}-{1}
+30490998	Stick to	Fäst på
+eb63e275	Stick	Fäst
+cc1054d8	Erase the time	Sudda tiden
+5ff4b134	Erase all times	Sudda alla tider
+aef4c25e	Plays the music on your SD card	Spelar musik från SD-kortet
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune kan inte starta. Kopiera appen till SD-kortet igen.

@@ -1,0 +1,114 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+film wind 8 1.2
+to 245 48
+to 300 48 .4
+up
+wait .1
+to 245 48
+to 300 48 .4
+up
+hold X
+wait 2
+hold -
+wait .5
+shot wound
+# the console has no camera: the slip, and the frame is still there
+hold A .05
+hold -
+wait 1
+shot slip
+lens
+hold UP
+wait .1
+hold -
+wait 3.4
+shot ready
+film shot 8 1.6
+hold A .05
+hold -
+wait .75
+shot flash
+wait 1
+shot print
+wait 1
+hold DOWN
+hold -
+wait .8
+shot back
+hold X 1.2
+hold -
+film second 8 1.6
+hold A .05
+hold -
+wait 2
+# turned over by a tap on its card
+film turn 8 0.6
+to 150 120
+wait .05
+up
+wait 1
+shot front
+hold X 1.2
+hold -
+hold A .05
+hold -
+wait 2
+shot three
+film strap 8 0.7
+to 14 95
+wait .05
+up
+wait 1
+film eye 8 0.5
+hold Y
+hold -
+wait 1.5
+shot photo
+eyes finder
+hold B .1
+hold -
+wait .3
+shot leaving
+# turned in the hand: its lens and its back, the cord hangs down, and from behind it is the other side that is worked with
+wait 1
+to 100 120
+to 180 90 .4
+up
+wait .8
+shot turned
+to 100 120
+to 270 120 .4
+up
+wait 1.2
+shot round
+to 20 200
+wait .05
+up
+wait 1.5
+shot home
+# put back and taken out again: its last print lies there
+new
+wait 1
+shot again
+# its last frame: the film runs on to its end, and another camera comes in its carton
+left 1 9 1 1 0 0 0 0 0 0
+new
+wait 1
+hold A .05
+hold -
+wait 1.2
+film wound 6 3.4
+wait 4.7
+film carton 8 2.6
+wait 2.9
+shot another
+# what a slip says in another language
+english
+lens -
+hold X 1.2
+hold A .05
+hold -
+wait 1
+shot slip words

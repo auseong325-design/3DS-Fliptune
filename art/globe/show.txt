@@ -1,0 +1,115 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+pause
+film wind 8 1.2
+round 160 168 26 180 -200 1.1
+up
+wait 3
+shot wound
+new
+wait .3
+film over 8 1.4
+hold Y .05
+hold -
+wait 1.5
+shot over
+wait 12
+shot lies
+hold Y .05
+hold -
+wait .7
+shot falls
+# turned by the pen: on its side, and what falls there
+film spin 8 1.2
+to 120 60
+to 200 40 .5
+wait .2
+up
+wait 1
+shot turned
+wait 10
+shot side
+to 20 20
+up
+wait 1.2
+shot home
+new
+play
+wait 25
+shot music
+new
+tilt 1 0 .5
+wait .3
+hold Y
+wait 1
+hold -
+wait 9
+shot leaning
+# a knock on the glass
+new
+pause
+wait 1
+film tap 8 .8
+to 160 70
+up
+wait 1
+# lying snow creeps to the low side
+new
+pause
+wait .5
+film tilt 8 7
+tilt .9 0 .5
+wait 7
+shot heap
+# seven presses: more than the spring takes
+new
+pause
+wait .3
+hold A
+wait .05
+hold -
+wait .05
+hold A
+wait .05
+hold -
+wait .05
+hold A
+wait .05
+hold -
+wait .05
+hold A
+wait .05
+hold -
+wait .05
+hold A
+wait .05
+hold -
+wait .05
+hold A
+wait .05
+hold -
+wait 11
+hold A
+wait .05
+hold -
+wait .1
+shot full
+# stickers on the card: the newest waits on its little block, a tap puts it in
+card
+new
+pause
+wait 1
+shot waits
+to 66 180
+up
+wait 3
+shot inside
+to 66 180
+up
+wait 3
+shot other
+to 254 180
+up
+wait 3
+shot back

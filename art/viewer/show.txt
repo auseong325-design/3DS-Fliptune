@@ -1,0 +1,87 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+film lever 8 0.7
+to 308 90
+to 308 126 .45
+shot pressed
+up
+wait .4
+film turn 8 0.8
+to 120 24
+to 176 24 .4
+shot turning
+up
+wait .5
+film change 8 1.0
+to 152 30
+to 152 6 .2
+wait .1
+shot lifted
+up
+wait .35
+shot free
+wait 1
+film raise 8 0.7
+to 218 101
+up
+wait 1
+shot inside
+to 218 101
+to 180 90 .3
+shot looking
+up
+wait 1
+film next 8 0.5
+hold A
+wait .25
+hold -
+wait .5
+shot second
+hold RIGHT
+hold -
+wait .6
+shot third
+hold RIGHT
+hold -
+wait .6
+hold RIGHT
+hold -
+wait .6
+hold RIGHT
+hold -
+wait .6
+shot bill
+film pull 8 0.6
+hold UP
+hold -
+wait .3
+shot gone
+wait 1
+shot other
+film away 8 0.7
+hold B
+hold -
+wait 1
+shot after
+# the disc of the camera's prints, if there are any, is the last one
+card
+new
+wait 7
+hold DOWN
+hold -
+wait 1.5
+shot prints
+hold X
+hold -
+wait 5
+shot prints inside
+hold A
+hold -
+wait 6
+shot prints next
+hold B
+hold -
+wait 1.5
+shot prints lens
+eyes both rest

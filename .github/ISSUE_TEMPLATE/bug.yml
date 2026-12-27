@@ -1,0 +1,48 @@
+name: Bug report / 오류 신고
+description: Report a problem with 3DS Fliptune. / 3DS Fliptune에서 생긴 문제를 알려 주세요.
+body:
+  - type: dropdown
+    id: console
+    attributes:
+      label: Console / 본체
+      options:
+        - Nintendo 3DS
+        - Nintendo 3DS XL / LL
+        - Nintendo 2DS
+        - New Nintendo 3DS
+        - New Nintendo 3DS XL / LL
+        - New Nintendo 2DS XL / LL
+        - Emulator / 에뮬레이터
+    validations:
+      required: true
+  - type: dropdown
+    id: package
+    attributes:
+      label: How did you start the player? / 어떻게 실행했나요?
+      options:
+        - Homebrew Launcher (.3dsx)
+        - HOME Menu (.cia)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / 버전
+      description: See the last page of Settings. / 설정의 마지막 쪽에서 확인하세요.
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened? / 어떤 일이 생겼나요?
+      description: Include the steps and any message on screen. / 어떤 조작을 했는지, 화면에 어떤 말이 나왔는지 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: trouble.log (optional / 선택)
+      description: |
+        Paste the relevant lines from `/3ds/Fliptune/trouble.log` on the SD card. The player leaves song titles out of this log. Check for personal information before posting.
+        SD 카드의 `/3ds/Fliptune/trouble.log`에서 문제가 생긴 때의 줄을 붙여 넣으세요. 이 기록에는 곡 제목이 들어가지 않습니다. 올리기 전에 개인 정보가 없는지 확인하세요.
+      render: text

@@ -1,0 +1,111 @@
+# A tape and the songs of the month in the whole app: desk play tools/desk/scripts/tape.txt
+wait 12s
+set Theme 0
+play songs
+wait 3s
+touch 224 14
+wait 2s
+# where most things lie, then the poster of the month
+drag 90 185 to 280 185 for 300ms
+wait 1500ms
+touch 285 95
+wait 2s
+shot 1-month
+# the songs are counted from now on
+press X
+wait 80s
+press LEFT
+wait 1s
+press RIGHT
+wait 1s
+shot 2-counted
+# from the second song on
+press DOWN
+wait 200ms
+press DOWN
+wait 200ms
+press A
+wait 2s
+expect playing
+shot 2-second
+press B
+wait 1s
+drag 90 185 to 280 185 for 300ms
+wait 1500ms
+drag 90 185 to 280 185 for 300ms
+wait 1500ms
+# the drawer has no tape yet: a new one lies there, and gets the song that is on, three times
+touch 70 72
+wait 2s
+shot 3-new
+press Y
+wait 500ms
+press A
+wait 25s
+press Y
+wait 500ms
+press A
+wait 20s
+press Y
+wait 500ms
+press A
+wait 1s
+shot 4-three
+# it plays, and somebody puts another song on it meanwhile
+touch 140 186
+wait 6s
+expect playing
+press Y
+wait 500ms
+press A
+wait 1s
+shot 5-four
+lid close
+wait 20s
+lid open
+wait 1s
+expect playing
+shot 6-later
+# the pen winds the tape
+touch 24 161
+wait 1s
+shot 6-wound
+# the end of the side: it stops and waits until the tape is turned
+press RIGHT
+wait 1s
+# the whole queue goes onto side B, and the card is pulled out before it is saved
+press Y
+wait 500ms
+press DOWN
+wait 300ms
+press A
+wait 1s
+card pull
+wait 9s
+shot 7-pulled
+press B
+wait 3s
+shot 8-pile
+card insert
+wait 12s
+shot 9-again
+press B
+wait 2s
+touch 70 72
+wait 2s
+shot a-back
+press A
+wait 1s
+press X
+wait 1s
+touch 60 120
+wait 100ms
+touch 100 120
+wait 100ms
+touch 285 30
+wait 6s
+shot b-title
+# the power goes
+cut
+wait 15s
+shot c-after

@@ -1,0 +1,854 @@
+key	English	Hebrew
+# term: song = שיר
+# term: artist = אמן
+# term: album = אלבום
+# term: cover = עטיפה
+# term: playlist = רשימת השמעה
+# term: library = ספרייה
+# term: queue = תור
+# term: drawer = מגירה
+# term: settings = הגדרות
+# term: favorites = מועדפים
+# term: shuffle = ערבוב
+# term: repeat = חזרה
+# term: lyrics = מילים
+# term: sound effect = אפקט צליל
+# term: file = קובץ
+# term: folder = תיקייה
+# term: card = כרטיס
+# term: screen = מסך
+# term: screen saver = שומר מסך
+# term: memory = זיכרון
+# term: PC = מחשב
+# term: Wi-Fi = Wi-Fi
+# term: connection = חיבור
+# term: pairing = שיוך
+# term: save = שמירה
+# term: add = הוספה
+# term: remove = הסרה
+# term: throw away = העברה לפח
+# term: bin = פח
+# term: delete = מחיקה
+# term: tape = קלטת
+# term: recording = הקלטה
+# term: note = פתק
+# term: to do = משימות
+# term: drawing = ציור
+# term: picture = תמונה
+# term: photo = תמונה
+# term: sticker = מדבקות
+# term: flipbook = ספר דפדוף
+b0ac4196	Play	ניגון
+dca0f492	Library	ספרייה
+4a7df85b	Queue	תור
+d93fcbe7	Drawer	מגירה
+5762abce	Settings	הגדרות
+09a505fe	Albums	אלבומים
+40f520f0	Songs	שירים
+acf5733c	Artists	אמנים
+4e62646f	Genres	סגנונות
+c89b7ad3	Folders	תיקיות
+6e593284	Playlists	רשימות
+9c925cbd	Favorites	מועדפים
+dd21a09f	Recent	לאחרונה
+f5c00cc1	No genre	ללא סגנון
+0aa5c914	All	הכול
+e9fe8722	Shuffle	ערבוב
+d4cf0761	Clear	ניקוי
+7d4b1c10	Clear?	לנקות?
+4d54bf84	Save	שמירה
+5f4c0b45	Saved	נשמר
+45121a44	Edit	עריכה
+0545aeff	Add	הוספה
+0649fc0e	Done	סיום
+aa54a45c	New playlist	רשימה חדשה
+fc58196b	Next	הבא
+f851b767	Added	נוסף
+bff2131e	Next	הבא
+78832f38	Remove	הסרה
+90d8f41a	Throw away	העברה לפח
+936b8a09	Throw away?	להעביר לפח?
+bd2457bd	↑ Up	↑ מעלה
+95acfad7	Repeat	חזרה
+8b0eef2f	Shuffle	ערבוב
+61850eba	Lyrics	מילים
+16a632e5	Menu	תפריט
+f9c73a65	Off	כבוי
+1e183115	On	פעיל
+d268f633	All	הכול
+4462ef40	One	אחד
+44462428	Go to album	לאלבום
+8ccb4efc	Lyrics timing	תזמון מילים
+16c64ac2	A-B repeat	חזרה A-B
+4da8fe75	Sleep timer	טיימר שינה
+c7ce9679	15 min	15 דק׳
+b62f6a69	30 min	30 דק׳
+dc778ddd	60 min	60 דק׳
+2f010ccd	90 min	90 דק׳
+493b0d6f	min	דק׳
+9b18cdb6	After this song	בסוף השיר
+e94d12a0	Song info	פרטי השיר
+9103b524	Title	כותרת
+8fc8b527	Artist	אמן
+e94a18b9	Album	אלבום
+19a2aac6	Year	שנה
+37e51c67	Track	מספר
+414ecb27	Length	משך
+20a96629	Format	פורמט
+4a5769b2	Folder	תיקייה
+443cdaf8	File	קובץ
+eb81196c	No music on the card	אין מוזיקה בכרטיס
+a6d6f1ea	No favorites	אין מועדפים
+df4e6401	Nothing played yet	טרם הושמעו שירים
+1d22518f	No playlists	אין רשימות
+45477f02	Empty queue	התור ריק
+ce5ef316	Empty playlist	רשימה ריקה
+58fa0411	Empty folder	תיקייה ריקה
+0b7aa466	No matches	אין תוצאות
+5f44dbeb	Not playing	אין שיר מתנגן
+7e19ca2b	Can't play this file	לא ניתן לנגן את הקובץ
+f8b23184	Loading	קורא…
+3a3f5905	Space	רווח
+125792f3	Show	הצגה
+ea67eccc	Screen	מסך
+16ba6df0	Sound	צליל
+6b12c152	Controls	בקרה
+93d78b97	Card	כרטיס
+fb1e7d43	Theme	ערכת נושא
+681bb438	Language	שפה
+8e70aaed	Console language	שפת המערכת
+9ca447ae	Text size	גודל טקסט
+16cde6ad	Normal	רגיל
+8a398253	Large	גדול
+0b2197ad	3D depth	עומק 3D
+c5bd0f9c	Tilt to shine	ברק בהטיה
+af1f5132	Movement	תנועה
+e2adfef1	Screen off	כיבוי מסך
+209990ca	Never	אף פעם
+b367b8c5	30s	30 שנ׳
+c1a27a42	1m	1 דק׳
+549d8f7a	3m	3 דק׳
+1ea1d67e	Screen saver	שומר מסך
+7271bc38	Clock	שעון
+f6b3cdf4	Song	שיר
+789e4c45	Analog	מחוגים
+75c1529d	Record	תקליט
+6138ac02	Night sky	שמי לילה
+3762f45c	Cassette	קלטת
+b482ae2c	Water clock	שעון מים
+0b1d47ea	X  Turn off saver	X  כיבוי שומר מסך
+c22d431f	Screen saver off	שומר המסך כבוי
+497cbe71	Startup	בהפעלה
+8c339a12	Sticky notes	פתקים דביקים
+a32d955c	Open	פתוח
+3db43b04	Folded	מקופל
+ad8e9c6d	Add a note	הוספת פתק
+56bd87e0	Picture	תמונה
+6c74bf83	With sound	עם צליל
+8c29ad46	Clicks	צלילי מקשים
+8ea54697	Paused	בהשהיה
+dbbfd32c	Soft	חלש
+4bf7bdd3	Equalizer	אקולייזר
+5f8118ac	Upper screen	מסך עליון
+ce27a3e0	Wheel	גלגל
+96764664	List view	רשימה
+98188795	Scene	סצנה
+2d744d74	Cover	עטיפה
+340bd0fa	Spectrum	ספקטרום
+cf44c376	Bass	בס
+11a8c3ba	Treble	גבוהים
+295ca464	Vocal	שירה
+f2de9e5b	Late night	לילה
+4ef7dcf6	Headphones	אוזניות
+bdc12df2	Speakers	רמקולים
+bd129cdf	Custom	מותאם
+13107d1c	Volume leveling	איזון עוצמה
+336ab123	Song	שיר
+136293be	Sound mode	אפקט צליל
+ef886534	Radio	רדיו
+c14394c8	Tape	קלטת
+ec06de2f	8-bit	8 ביט
+c6d0c365	Karaoke	קריוקי
+a0869d10	Output	פלט
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	יד כותבת
+f2cd84e0	Right	ימין
+3c714f08	Left	שמאל
+bc7c68c7	L/R when closed	L/R במצב סגור
+79225879	Hold L	החזקת L
+ff3d72a9	Hold R	החזקת R
+cf5af281	Hold ZL	החזקת ZL
+5d5677b1	Hold ZR	החזקת ZR
+cec9b587	Default	ברירת מחדל
+d87eda32	None	ללא
+8be861c8	Play/pause	ניגון/השהיה
+265341c8	Previous	הקודם
+b0bea80c	Next	הבא
+4071e277	Back 5 s	5 שנ׳ אחורה
+feb2028f	Forward 5 s	5 שנ׳ קדימה
+516c5a1c	Favorite	למועדפים
+8075716e	Search	חיפוש
+3afc8b1c	Screens off	כיבוי מסכים
+ea86cb6b	Play on startup	ניגון בהפעלה
+ce22a94c	Music	מוזיקה
+dbdf6da9	Rescan card	סריקה חוזרת
+71d9be88	Toy leaflets	דפי הדרכה
+d3295240	Show again	הצגה חוזרת
+523b497d	Songs	שירים
+5a674186	Skipped files	קבצים שדולגו
+e6d540cb	Version	גרסה
+e5cc1e81	Credits	תודות
+f4946cf7	Sun	א׳
+ad469255	Mon	ב׳
+852db12c	Tue	ג׳
+e779fe40	Wed	ד׳
+97902b5f	Thu	ה׳
+c9f69ea5	Fri	ו׳
+d846a6d5	Sat	ש׳
+ffc00c04	S	א
+c478f24c	M	ב
+776b0fae	T	ג
+58944329	W	ד
+5ca59b38	T	ה
+39954888	F	ו
+179aed30	S	ש
+5f504f7e	Sunday	יום ראשון
+2f4b3608	Monday	יום שני
+d4baf722	Tuesday	יום שלישי
+c169060b	Wednesday	יום רביעי
+bda06ed3	Thursday	יום חמישי
+2723f534	Friday	יום שישי
+056509cd	Saturday	שבת
+39e588ca	January	ינואר
+3f20382f	February	פברואר
+60b2c19d	March	מרץ
+5a7ae229	April	אפריל
+cd07294d	May	מאי
+9c70e175	June	יוני
+8292bdd0	July	יולי
+68a3d5ba	August	אוגוסט
+54f5854b	September	ספטמבר
+18428864	October	אוקטובר
+71ac0e51	November	נובמבר
+5eab6985	December	דצמבר
+44e27259	Jan	ינו׳
+c752e28e	Feb	פבר׳
+4883b43e	Mar	מרץ
+28b555cc	Apr	אפר׳
+b87e6be0	May	מאי
+508795b2	Jun	יוני
+c4042c89	Jul	יולי
+6bfc47ba	Aug	אוג׳
+54b79b54	Sep	ספט׳
+582f7302	Oct	אוק׳
+99267dfa	Nov	נוב׳
+8862411e	Dec	דצמ׳
+2ebf0162	Jan {0}	{0} בינו׳
+77174ca3	Feb {0}	{0} בפבר׳
+7bd50f11	Mar {0}	{0} במרץ
+afb03789	Apr {0}	{0} באפר׳
+5f5bf736	May {0}	{0} במאי
+95beb07f	Jun {0}	{0} ביוני
+342ec836	Jul {0}	{0} ביולי
+ab78615f	Aug {0}	{0} באוג׳
+ccf37ce3	Sep {0}	{0} בספט׳
+50aeed8d	Oct {0}	{0} באוק׳
+e5dc20e3	Nov {0}	{0} בנוב׳
+47fa3649	Dec {0}	{0} בדצמ׳
+3357807d	The graphics chip has stopped	השבב הגרפי הפסיק לפעול
+4e609a2b	Turn the console off and on again	יש לכבות את המכשיר ולהפעיל מחדש
+a37dc928	Details are saved on the SD card	הפרטים נשמרו בכרטיס SD
+7322cb91	Added	נוסף
+be0f0b3d	Add all	הוספת הכול
+d633b2e9	{0} song|{0} songs	שיר אחד|שני שירים|{0} שירים
+04862c81	{0} min	{0} דק׳
+d34cfd72	{0} h {1} min	{0} שע׳ {1} דק׳
+57253e7b	{0} h	{0} שע׳
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	קורא… {0}
+5cd4ecab	{0} added|{0} added	נוסף שיר אחד|נוספו שניים|נוספו {0}
+a66992af	{0} song|{0} songs	שיר אחד|שני שירים|{0} שירים
+69b920a5	{0} album|{0} albums	אלבום אחד|שני אלבומים|{0} אלבומים
+fdf57905	{0} artist|{0} artists	אמן אחד|שני אמנים|{0} אמנים
+8ca59c18	Stopped: too many files won't play	הניגון נעצר עקב ריבוי שגיאות
+2ade8a90	Heavy for this 3DS: it may skip	עומס על ה־3DS עלול לגרום לקפיצות
+1c2e4bb0	Too much for this 3DS: the sound skips	הצליל נקטע עקב עומס על ה־3DS
+7205b718	No sound: restart the app	אין קול. יש להפעיל את היישום מחדש
+65e57abc	Paused: headphones unplugged	מושהה עקב ניתוק האוזניות
+129b1184	Paused: closed without headphones	מושהה עקב סגירה ללא אוזניות
+371743e5	Unpacking · {0}%	מחלץ · {0}%
+7aa8ca53	Going to {0} · {1}%	מעבר אל {0} · {1}%
+1ea323cb	Card full	הכרטיס מלא
+b8a0aca7	Can't write to the card	לא ניתן לכתוב לכרטיס
+787e25ca	No card	אין כרטיס
+d4a8b5ef	{0} song added|{0} songs added	נוסף שיר אחד|נוספו שני שירים|נוספו {0} שירים
+d27df6fc	{0} song gone|{0} songs gone	חסר שיר אחד|חסרים שני שירים|חסרים {0} שירים
+aafaec1e	Too many songs: some are left out	יותר מדי שירים. חלקם לא נכללו
+106756e5	Not enough memory	אין די זיכרון
+f9c88859	Not changed	לא השתנה
+544b16f4	Only {0} song saved|Only {0} songs saved	נשמר רק שיר אחד|נשמרו רק שני שירים|נשמרו רק {0} שירים
+440f2405	Timer: any button stops it	טיימר · כל לחצן עוצר
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	שעון מעורר · Y לעוד 5 דק׳, השאר לעצירה
+a93616bc	File missing	הקובץ חסר
+a7d07506	Password-protected	מוגן בסיסמה
+c3ba5d58	Split archive	ארכיון מפוצל
+bda2c069	Format not supported	הפורמט לא נתמך
+8a70480d	Damaged file	קובץ פגום
+d57f2f0a	Can't read the card	לא ניתן לקרוא מהכרטיס
+5e3d869a	File too big	הקובץ גדול מדי
+22b45a3f	Too heavy for this 3DS	כבד מדי ל־3DS הזה
+111d6ee9	Stopped	נעצר
+23e8202b	No answer from the camera	המצלמה לא מגיבה
+059b4284	Photo not saved	התמונה לא נשמרה
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X מגלגל את הסרט, A מצלם. נגיעה בחלון הקטן להצצה דרכו
+36af5561	Tap its body and the lens looks at you	נגיעה בגוף המצלמה מפנה אליכם את העדשה
+fabe7c84	Tap a print to see it among the photos	נגיעה בתמונה שיצאה פותחת אותה בין התמונות
+2496bf7c	Sorry!	פספוס
+aaa22f56	try again	עוד ניסיון
+3bbf47d5	Turn the crank all the way round: a capsule comes out	סיבוב מלא של הידית מוציא קפסולה
+f9ce8184	Tap the slip to play the song on it	נגיעה בפתק משמיעה את השיר שכתוב בו
+b8bce023	Tap the slip that stands in front to see the last capsule again	נגיעה בפתק שעומד מלפנים מציגה שוב את הקפסולה האחרונה
+65d3616b	Draw circles on a hub to wind the tape	סיבוב סביב החור גולל את הסרט
+53775c1b	Drag it to turn it. Press X for side B	גרירה לסיבוב. X למעבר לצד B
+6863914b	Tap the pencil to take it out, a hub to put it back	נגיעה בעיפרון להוצאתו, בחור להחזרתו
+479a2f58	Drag the case to turn it, tap it to open it	גרירת המארז לסיבוב, נגיעה לפתיחה
+39a246e8	Turn the disc to wind. The red light is where it reads	סיבוב התקליטור לדילוג. האור האדום מסמן את מקום הקריאה
+f6f46365	Tap the pencil: the disc spins on it	נגיעה בעיפרון מסובבת עליו את התקליטור
+f974d706	Drag it to turn it. Tap the mat to put it straight	גרירה לסיבוב. נגיעה במשטח ליישור
+da06911a	Tap the label: into the drive	נגיעה בתווית מכניסה לכונן
+70544adb	Slide the tab on the back: the label is locked	הזזת הלשונית מאחור נועלת את התווית
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y הופך על הראש. גרירה לסיבוב לכל כיוון
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	סיבוב המפתח למתיחה. נגיעה בעץ למנגינה אחרת
+e3aabb60	Stickers from the drawer can take the snowman's place	מדבקות מהמגירה יכולות לתפוס את מקום איש השלג
+de2d6386	Turn the ring: the pieces of glass tumble	סיבוב הטבעת מגלגל את שברי הזכוכית
+268b17d5	Lean the console: they fall to that side	הטיית המכשיר מפילה אותם לאותו צד
+49138f94	Tap the glass: they jump. Drag it: the picture moves	נגיעה בזכוכית מקפיצה אותם. גרירה מזיזה את התמונה
+d439d81e	Tap a name: another kind of switch goes in	נגיעה בשם מכניסה מתג אחר
+daea3a55	Press slowly with the circle pad: its force is drawn	לחיצה איטית בכרית העגולה מראה את הכוח
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	גרירת המשטח לסיבוב. נגיעה במשטח ליישור
+ef80ffe9	Push the screen sideways or press X to rotate it	דחיפת הראש הצידה או X משכיבות את המסך
+caa020ff	A connects to TENA, where the paper plane is	A מתחבר ל־TENA, שם נמצא מטוס הנייר
+1c66d44f	Turn the crank, or wind the key on the left and let go	סיבוב הידית, או מתיחת המפתח משמאל ושחרורו
+50a7f2cb	Tap the name to choose from all the tunes	נגיעה בשם לבחירה מכל המנגינות
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	נגיעה בגליל פורסת אותו להלחנת מנגינה
+9573a898	Make a new tune	מנגינה חדשה
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	הפח מלא. אם המנגינה הזאת תיכנס, הפריט הישן ביותר בו יימחק לצמיתות
+ef2ffafd	Keep	להשאיר
+32a0b1e3	Move to bin	העברה לפח
+cf901911	Tap the star on its strap: it becomes a heart	נגיעה בכוכב שעל השרוך הופכת אותו ללב
+c23b08f5	Closed, press the side button twice: it rings	כשהוא סגור, שתי לחיצות על כפתור הצד מצלצלות
+75f056db	Call 116 for the time. Hold * for silent mode	חיוג 116 לשעה. לחיצה ארוכה על * למצב שקט
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	נשיפה למיקרופון מסובבת. הסימן משמאל קובע את הרגישות
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	נגיעה בחרוז לנייר אחר, במקל שלידו למקל אחר
+52ddae9d	Drag the empty mat to turn all of it	גרירת המשטח הריק מסובבת הכול
+a4e7f192	Best	שיא
+6afa2686	The yellow pumps are strongest in the middle	המשאבות הצהובות חזקות ביותר באמצע
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	החזקת השוליים הכחולים להטיה. נגיעה בחצים להיפוך
+640f8f62	The sign at the left: bubbles that rise to the song	הסימן משמאל: בועות שעולות עם השיר
+8261e579	Take one end and swing it over to the side	אוחזים בקצה אחד ומניפים אותו הצידה
+46899043	Tap the box: to the stairs, then into two hands	נגיעה בקופסה: אל המדרגות, ואז לשתי ידיים
+309958b4	Tap the cover: the spring takes its colors	נגיעה בעטיפה צובעת את הקפיץ בצבעיה
+bc21c7f3	The Red Bus	האוטובוס האדום
+71b3a318	The Last Bus	האוטובוס האחרון
+024d617c	Hold one side down to see the next song	לחיצה ממושכת על צד אחד מראה את השיר הבא
+93c4ff65	Press A while you do: that song plays	לחיצה על A בינתיים משמיעה את השיר הזה
+a1023cbe	Drag the mat to turn it: there is print on the back	גרירת המשטח לסיבוב. גם מאחור יש כיתוב
+ded6bd62	Tap a lens to look inside	נגיעה בעדשה להצצה פנימה
+4d8f6087	Pull the disc out at the top: the next one goes in	שליפת הדיסק מלמעלה מכניסה את הבא
+85a7ef89	The last disc has the photos from the disposable camera	בדיסק האחרון נמצאות התמונות מהמצלמה
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	איתור מחשב
+05024610	Check PC address	בדיקת כתובת מחשב
+bfa0f815	PC address	כתובת מחשב
+a2755184	Finding a PC	מחפש מחשב…
+2c5d3e26	Connecting	מתחבר…
+9f324b5b	Checking PC	בודק מחשב…
+9d28b343	Checking pairing	בודק שיוך…
+8e58f378	Files	קבצים
+d2b143e9	Connected	מחובר
+25c77634	Sending to PC	שולח למחשב…
+a384f813	Receiving from PC	מקבל מהמחשב…
+bc036823	Syncing	סנכרון
+24236f0f	Checking SD	בודק SD…
+fe83f5bb	Starting Wi-Fi	מפעיל Wi-Fi…
+0dafdc1f	Can't read SD	שגיאת קריאת SD
+86a554bb	Damaged pairing	שיוך פגום
+56ad8f28	Ready	מוכן
+7a63052a	SD full	SD מלא
+9b779eae	Invalid address	כתובת שגויה
+c83d08e3	Lid closed	מכסה סגור
+64596711	Disconnected	מנותק
+f5a516fa	Timed out	תם הזמן
+620e1498	Link lost	הקשר אבד
+b2741042	Pairing mismatch	משויך למחשב אחר
+8111edb9	PC check failed	בדיקת המחשב נכשלה
+94ba738f	Link error	שגיאת קשר
+fb9bec77	Wi-Fi setup	הגדרת Wi-Fi
+e49f9f1d	Open Fliptune on PC	פתיחת Fliptune במחשב
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	ברשת של המחשב
+fe0a355a	Enter PC address	הזנת כתובת מחשב
+08a4a8a1	Check paired PC	בדיקת מחשב משויך
+eff1bcbd	Then, on the PC	במחשב לאחר חיבור מחדש
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	השכמת המחשב
+f9fe4959	Restart Fliptune	הפעלת Fliptune מחדש
+8a09d020	Restart PC app	הפעלת יישום המחשב מחדש
+82af0255	Power off 3DS	כיבוי 3DS
+fed499df	Check SD card	בדיקת כרטיס SD
+1f7c4704	Free space on SD	פינוי מקום ב־SD
+22d7b86d	Reading pairing	קורא שיוך…
+f1132893	Paired PC	מחשב משויך
+d9ee79f0	Same network	אותה רשת
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · מגירה
+57ad8996	Tap the router	נגיעה בנתב
+8d26e267	Tap Connect	נגיעה ב״חיבור״
+4fbe3254	Open PC app	פתיחת היישום במחשב
+4799fe2c	Put SD in PC	הכנסת SD למחשב
+d98cfe06	SD back in 3DS	החזרת SD ל־3DS
+f99456db	Turn 3DS on	הפעלת 3DS
+f7752939	Done	סיום
+acb6d12a	SD error	שגיאת SD
+05d16a7c	File exists	הקובץ קיים
+2c5aca8f	Canceled	בוטל
+72b5d522	Retry	ניסיון חוזר
+af93bff1	Empty	ריק
+6171b369	Copy failed	ההעתקה נכשלה
+f4f511fa	Refused	נדחה
+46db8d0f	After pairing	לאחר שיוך
+ec9b5c5c	Canceling	מבטל…
+a02af55f	PC remote	שלט למחשב
+18c0283b	Left	נותר
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	משווה רשימות…
+20db550d	Waiting for files	ממתין לקבצים…
+53107237	Song missing	שיר חסר
+1d2ead66	PC app · Connect	במחשב · Connect
+dfc1a913	Now playing	מתנגן כעת
+e0c1e7b6	Turn on sharing	הפעלת שיתוף
+51303b8e	No song	אין שיר
+5eb68023	Saved in Notes	נשמר בפתקים
+dd73e98b	Note	פתק
+743c9b01	PC on this network	מחשב ברשת זו
+4bb30627	SD card	כרטיס SD
+617927d4	SD paired	SD משויך
+7e228025	Not connected	אין חיבור
+f4f38a86	Same network	אותה רשת
+af9168c4	Retry link	חיבור מחדש
+f3cc32ba	My address	הכתובת שלי
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  ביטול
+68de51cf	B  Disconnect	B  ניתוק
+a7e04814	A  Check SD	A  בדיקת SD
+de2b6c35	A  Check SD	A  בדיקת SD
+c8a5d7a9	A  Connect	A  חיבור
+804b252a	Y  Setup	Y  הגדרה
+0b0e8adc	Y  Next steps	Y  השלבים הבאים
+f8365148	Y  Address	Y  כתובת
+f876949c	X  My PCs	X  מחשבים
+3d298e92	B  Back	B  חזרה
+da8bedc6	X  Remote	X  שלט
+be3d6aa6	A  Cancel	A  ביטול
+bf3731a7	Y  Resume	Y  המשך
+1b8c3ba2	Pause	השהיה
+8affd60e	Prev	הקודם
+30cc9b21	Mute	השתקה
+48beea5c	Y  Cover	Y  עטיפה
+c1941f68	Y  Lyrics	Y  מילים
+69afaf09	Close	סגירה
+9977bce3	For	עבור
+6468990c	Date	תאריך
+37842c34	To side A	לצד A
+c20c9dc2	To side B	לצד B
+9b6dc52b	Play from here	ניגון מכאן
+f3496563	Up	מעלה
+8e84519c	Down	מטה
+af183bf3	CD 80 min	CD 80 דק׳
+f4b8d838	Red	אדום
+4af8c1a1	Blue	כחול
+e3b67b9a	Pink	ורוד
+ace358f8	Wine	בורדו
+43b67182	Undo	ביטול פעולה
+5229ea91	Add this song	הוספת שיר זה
+ddfb61cd	Add the whole queue	הוספת כל התור
+4d8750c5	Write a title	כתיבת כותרת
+ccc6451b	Color	צבע
+602b80a1	New tape	קלטת חדשה
+7b8a0c0a	Eject	הוצאה
+a6f45917	Add songs	הוספת שירים
+1c548bae	Play	ניגון
+e003cafd	More	עוד
+c0bc1fc9	Side A	צד A
+ce8d2ff1	Side B	צד B
+6b2d61c4	Empty book	ספר ריק
+2305ee2c	Auto	אוטומטי
+0b04acd4	Korean	קוריאנית
+392ce32c	Japanese	יפנית
+2ab6bf26	Chinese	סינית
+fa02dedb	Western	מערב אירופה
+4c14284a	Unfold the corner	יישור הפינה
+37fd1e33	Fold the corner	קיפול הפינה
+e17e8c98	Contents	תוכן עניינים
+67810239	Find	חיפוש
+d083dbe8	Enlarge	הגדלה
+ec803cf1	Wide	רחב
+f7d70fae	Paper	נייר
+440837a8	White	לבן
+58ed7e7a	Cream	שמנת
+8af82e7b	Night	לילה
+880886e9	Hold sideways	אחיזה על הצד
+5fbf63a1	Upper screen left	מסך עליון משמאל
+348b9ded	Upper screen right	מסך עליון מימין
+bcab0dc3	{0} s	{0} שנ׳
+795a0522	Auto page turn	דפדוף אוטומטי
+893952b1	Encoding	קידוד
+80ce4695	Plain text	טקסט פשוט
+454a0e98	Back to my place	חזרה למקום הקריאה
+e5b90ec5	Not found	לא נמצא
+1c235732	Picture too big	התמונה גדולה מדי
+9838525a	Picture not supported	התמונה לא נתמכת
+2df465f7	Damaged picture	תמונה פגומה
+e89bc7d6	Password-protected	מוגן בסיסמה
+87969544	View-only HWP	HWP לצפייה בלבד
+5cccd6d5	Old HWP document	מסמך HWP ישן
+85250d0d	Can't open RAR or 7Z	לא ניתן לפתוח RAR או 7Z
+771fbff5	Split ZIP file	קובץ ZIP מפוצל
+89ffe545	Compression not supported	הדחיסה לא נתמכת
+3eed62cd	Book too big	הספר גדול מדי
+620799a1	Not on the card	לא בכרטיס
+0b8abddb	No books	אין ספרים
+741a9b54	Searching	מחפש…
+545a48d8	{0} page|{0} pages	עמוד אחד|שני עמודים|{0} עמודים
+e84361f3	New	חדש
+903f2591	Start	התחלה
+c52f0dea	Page {0}	עמוד {0}
+c933c53c	Folded corner	פינה מקופלת
+4352c79b	needs {0}	נדרש {0}
+aa677505	up to {0} on this 3DS	עד {0} במכשיר 3DS זה
+38033abe	up to {0} {1}	עד {0} {1}
+04de6bbe	Can't read this file	לא ניתן לקרוא את הקובץ
+f34b1c2b	Film files	קובצי וידאו
+292ecf86	From the start	מההתחלה
+441965f8	Subtitles	כתוביות
+4642599d	Subtitle time −0.5	תזמון כתוביות −0.5
+b07ac493	Subtitle time +0.5	תזמון כתוביות +0.5
+245f86fa	Picture	תמונה
+a56325c2	3D	3D
+74850a15	Play anyway	ניגון בכל זאת
+944970e0	Rewind	הרצה לאחור
+e9460db4	No films	אין סרטים
+ae885513	Fill	מילוי
+fb816f4f	Fit	התאמה
+e5c5feb6	L|R	ש|י
+057362be	R|L	י|ש
+a8a54994	T|B	ע|ת
+677ed328	B|T	ת|ע
+d9927230	Left | Right	שמאל | ימין
+18154b3a	Right | Left	ימין | שמאל
+4df61210	Top | Bottom	עליון | תחתון
+707a08f2	Bottom | Top	תחתון | עליון
+d7d00187	Subtitle time {0}	תזמון כתוביות {0}
+01c38bf1	Quality	איכות
+9ebb08a8	Reload	טעינה מחדש
+b8031bd6	Effects	אפקטים
+67661478	New copy	עותק חדש
+82e3622c	Rename	שינוי שם
+57d3ee73	Unpin	ניתוק
+182440b5	Pin to song	הצמדה לשיר
+3855d14d	Bin	פח
+414f4b9e	{0} s left	נותרו {0} שנ׳
+8c1bdcb6	{0} min left	נותרו {0} דק׳
+0c1459dd	High	גבוהה
+0334e6af	Standard	רגילה
+1ade13e9	Too short	קצר מדי
+3eea17df	End of tape	סוף הקלטת
+51509468	Stopped	נעצר
+7eb47e68	Mic stopped	המיקרופון נותק
+a11d9294	Card too slow	הכרטיס איטי מדי
+d695dbac	Bad tape	קלטת פגומה
+ce5bb871	Check card	בדיקת כרטיס
+dfda678b	Copying	מעתיק…
+4e181063	Writing	כותב…
+1321a1de	Recording	מקליט…
+59228aac	Blank tape	קלטת ריקה
+997111a1	Microphone	מיקרופון
+2bb3b499	Recording	הקלטה
+c1ad667b	Tapes	קלטות
+d7ae3c1b	No recordings	אין הקלטות
+1bc57414	Recorder	מקליט
+d98eefe4	No effect	ללא אפקט
+631400ff	Slow	איטי
+72f0038e	Fast	מהיר
+21b16825	Reverse	לאחור
+f9b9d7e2	Robot	רובוט
+f0d12c7e	Write	כתיבה
+f0b27561	Now playing	מתנגן כעת
+c59babfd	To do	משימות
+ec7f4215	Clipboard	לוח העתקה
+c4395836	Omit password	ללא סיסמה
+36e1d56f	Save password	שמירת סיסמה
+1312eb12	Scan now	סריקה כעת
+e32e9afd	Pick photo	בחירת תמונה
+617041ff	Flip cam	החלפה
+b970804a	Make QR	יצירת QR
+00ce08a3	Save note	שמירת פתק
+f1bb18d8	Copy	העתקה
+ef78eea9	Show QR	הצגת QR
+f437705d	Password	סיסמה
+4e327072	To-do list	למשימות
+761ff238	Back	חזרה
+0faf3886	Previous	הקודם
+dbf932d6	Paste	הדבקה
+6e2c072b	Photo	תמונה
+2054a828	Loading to-do list	טוען משימות…
+9b4f7466	No QR code found	לא נמצא קוד QR
+ddaf89bc	Already scanned	כבר נסרק
+e0a8683c	Camera unavailable	המצלמה לא זמינה
+2d4568ef	Note saved	הפתק נשמר
+c22b95ca	Copied	הועתק
+28ea6981	Photo missing	התמונה חסרה
+860015ae	Note not saved	הפתק לא נשמר
+b77f9aa9	Saving note	שומר פתק…
+044e91fc	No text	אין טקסט
+cbee6f47	No songs	אין שירים
+3dea8ec2	Slide to scroll	החלקה לגלילה
+a1667019	Scan complete	הסריקה הסתיימה
+86cc7683	Inner · Auto scan	פנימית · סריקה אוטומטית
+a50e2f97	Outer · Auto scan	חיצונית · סריקה אוטומטית
+e064a999	Making a QR code	יוצר קוד QR…
+ac1d1677	Scanning the photo	סורק תמונה…
+701149b2	Try another photo	בחירת תמונה אחרת
+f998a626	Scan a photo	סריקת תמונה
+32797993	Frame the QR code	יש למקם את קוד ה־QR במסגרת
+8199fce0	Text for your QR code	טקסט לקוד QR
+f57d5a9c	To mixtape	לקלטת אוסף
+7da157fb	Retry	ניסיון חוזר
+22da10f5	Rescan	סריקה חוזרת
+1af0ea89	Name	שם
+c4916c18	Email	דוא״ל
+1299d6e8	Phone	טלפון
+b1b8061d	Address	כתובת
+74d1ddba	Start	התחלה
+2569ce06	End	סיום
+16aa0ee0	Place	מקום
+f025aa15	Text	תוכן
+41e422a1	To	אל
+1cb27f6e	Other	אחר
+f63858e5	Text	טקסט
+9ddca59f	Playlist	רשימת השמעה
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	איש קשר
+c5ec0806	Phone	טלפון
+ba0b03c4	Message	מסרון
+56ca7fa2	Location	מיקום
+5a3bea3e	Event	אירוע
+b4b5c31a	Every song	לפי שיר
+d58450bc	Put in	הכנסה
+480466a8	Slide show	מצגת
+2084c79e	Cut a sticker	גזירת מדבקה
+981e84a5	Adjust 3D	יישור 3D
+b2444ffb	Back of the photo	צד אחורי
+48bb3d88	Stop	עצירה
+8a7e3f91	No photos	אין תמונות
+6252fc8b	Can't open this photo	לא ניתן לפתוח תמונה זו
+0add3143	Again	שוב
+1f58c968	Camera	מצלמה
+c74f8f88	Photos	תמונות
+6cdbbab4	Prints	עותקים
+631f5514	From	מקור
+7e14af82	Not saved	לא נשמר
+4e511f37	Outer	חיצונית
+86f57894	Inner	פנימית
+df0f0a18	Curtain	וילון
+90bad9df	Decorate	קישוט
+e95bd15d	Four	ארבע
+b6657035	Single	אחת
+b21535b4	Original	מקור
+265350c2	Shoot	צילום
+c6a7ac91	Cancel	ביטול
+e9faa5d9	Place	הצבה
+b5ee6fb9	Too long	ארוך מדי
+31bcee53	Stickers	מדבקות
+141cccd2	Pen	עט
+bd35afd1	Glitter	נצנצים
+3c81867f	Text	כיתוב
+732419fc	Frames	מסגרות
+fe70cb27	Film	פילם
+a63987bd	Redo	שוב
+b6856689	Hand	כתב יד
+e448aca9	Print	דפוס
+6f6c02d5	Bold	מודגש
+2623e702	Slow	איטי
+25880ef8	Song length	משך השיר
+2e55afd2	Pause	השהיה
+9048cf0a	Replay	הצגה חוזרת
+42d3b358	Continue	המשך
+3a899fa7	White	לבן
+66723047	Lines	שורות
+7352800e	Squares	משבצות
+f4199c1a	Kraft	נייר חום
+9cb4060a	Black	שחור
+adfc06c3	Chalkboard	לוח
+e500e222	Long	לאורך
+1319c8ef	Dots	נקודות
+669c0145	Cover of the song	עטיפת השיר
+491cdb63	Cover of the album	עטיפת האלבום
+487d55c7	Back	אחורית
+5c6b59d3	Front	קדמית
+9f19cc53	Layers	שכבות
+711da82a	Mirror drawing	ציור מראה
+7cdaec2e	Show grid	הצגת רשת
+810975fa	Use as cover	שימוש כעטיפה
+700f79c1	Replay drawing	הצגת תהליך הציור
+823cec8b	New drawing	ציור חדש
+aea79921	Hide other layer	הסתרת השכבה השנייה
+3fc18a38	Swap layers	החלפת שכבות
+a211854b	Merge layers	מיזוג שכבות
+b655a9e0	Clear this layer	ניקוי שכבה זו
+a77e7269	Flip horizontally	היפוך אופקי
+0f55eacd	Flip vertically	היפוך אנכי
+8b5b9cec	Layer depth	עומק שכבה
+edffea33	Trace over it	העתקת קווי מתאר
+2a27c7d3	Paste into drawing	הדבקה בציור
+ba5c4e93	Remove photo below	הסרת תמונת הרקע
+1395c316	This song	שיר זה
+978573c0	This album	אלבום זה
+f5c976a3	Not a cover	לא עטיפה
+90f4c870	Flip	היפוך
+30ea3f06	Duplicate	שכפול
+8f0d2382	Save as stamp	שמירה כחותמת
+9a585c92	Line	קו
+24f744bf	Box	מלבן
+3bf6801e	Circle	עיגול
+f4d40170	Filled box	מלבן מלא
+88328d5b	Filled circle	עיגול מלא
+c3871605	Throw away stamp	העברת חותמת לפח
+54a024a8	Can't open this drawing	לא ניתן לפתוח את הציור
+1132e0a4	Turn	סיבוב
+bdc8e391	None yet	עדיין אין
+cb44c124	My own	שלי
+fca26103	CRAYONS	צבעי שעווה
+ec176ae7	New page	עמוד חדש
+153ba88d	Speed	מהירות
+bd361a66	See-through pages	עמודים שקופים
+bb32cc88	New flipbook	ספר דפדוף חדש
+ec813518	Follow the song	לפי קצב השיר
+139f8e73	Songs of {0}	שירי {0}
+dbf945e9	Count plays	ספירת השמעות
+dd60cb70	{0} day|{0} days	יום אחד|יומיים|{0} ימים
+4532a09e	{0} time|{0} times	פעם אחת|פעמיים|{0} פעמים
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	תלישה
+769bb516	Clear memory	ניקוי זיכרון
+89c14991	Can't divide by 0	לא ניתן לחלק ב־0
+4007bf08	Over 12 digits	מעל 12 ספרות
+048f8f49	No date	ללא תאריך
+8e14c0ca	This day	ליום זה
+d2b8e5af	Sticky note	פתק דביק
+b02e2cb4	Drawing	ציור
+0f34aa8c	Diary	יומן
+8533633f	Flipbook	ספר דפדוף
+9573ac14	Voice	קול
+ac272c44	Today	היום
+98e618fa	Previous month	החודש הקודם
+284fe4ae	Next month	החודש הבא
+e03b9a43	To-do for this day	משימות ליום זה
+5b45e5a0	Special day	יום שנה
+f95bcdce	Today	היום
+c2e4f916	in {0} day|in {0} days	בעוד יום|בעוד יומיים|בעוד {0} ימים
+868ea4a8	{0} day ago|{0} days ago	לפני יום|לפני יומיים|לפני {0} ימים
+6a570f90	{0}/{1}	{1}.{0}
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	פעם אחת
+7ab3f15e	Every day	כל יום
+c3133494	Mon-Fri	ב׳–ו׳
+c6f23d62	Sat, Sun	ש׳, א׳
+51c96aab	Snooze	נודניק
+97ba37f1	in {0} min	בעוד {0} דק׳
+9f729c7a	in {0} h {1} min	בעוד {0} שע׳ ו־{1} דק׳
+efb7d464	in {0} d {1} h	בעוד {0} ימ׳ ו־{1} שע׳
+ffb8927e	with music	עם מוזיקה
+fc9f2121	with the bell	בצלצול
+d54bf80a	Wake with the bell	השכמה בצלצול
+084e08df	Wake with music	השכמה במוזיקה
+923cd81b	HOUR	שעה
+c660918f	MIN	דקה
+fe17feb5	ON	פעיל
+1a171ea5	OFF	כבוי
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	מצלצל רק כשהיישום פתוח
+7a09c413	Special days	מועדים
+94d68eb8	Yearly	שנתי
+d859ddea	Delete	מחיקה
+8e9fc432	List is full	הרשימה מלאה
+6464a35e	New entry	רשומה חדשה
+cd019675	Clear done	הסרת מה שהושלם
+dba3c44e	Every year	כל שנה
+57bb9e75	Send as QR	שליחה כקוד QR
+3612e6ee	Scan a QR code	סריקת QR
+00e6d0d7	Ring the bell	צלצול
+5716e4e8	Play music	ניגון מוזיקה
+f2b9779b	Once more	שוב
+d443aa6b	Reset	איפוס
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	הקפה / איפוס
+c35a0180	START / STOP	התחלה / עצירה
+15799445	Sticky	פתקית
+c97cdda4	Draw	ציור
+068653ea	Flip	דפדוף
+3f62a771	No date	ללא תאריך
+2dd26d62	Delete for good	מחיקה לצמיתות
+ee024a9b	Restore	שחזור
+bdd792a7	Open	פתיחה
+bce3087e	Song at the time	השיר שהתנגן
+a17fb97b	Weather	מזג אוויר
+0e59a57e	Stamp	חותמת
+41349dca	Add a photo	הדבקת תמונה
+0f5d41f0	Previous page	העמוד הקודם
+999af100	Next page	העמוד הבא
+e2d87b2e	Another day	יום אחר
+b9da9427	Sunny	שמש
+3504120d	Cloudy	מעונן
+2614f826	Rain	גשם
+4b426d8c	Snow	שלג
+d69ab96c	Wind	רוח
+09bae0fe	Fill	מלא
+8c322f4d	Left	שמאל
+ada46e27	Right	ימין
+5cf997cc	Very good	טוב מאוד
+9a7a61bd	Great!	כל הכבוד!
+1975a5bc	Super!	מצוין!
+1edc8517	Thank you	תודה
+b162d1d5	Keep going	המשיכו כך
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	יומן מצויר
+7f16b5a4	Today’s entry	היומן של היום
+769b0094	Can't open	לא ניתן לפתוח
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	משבצות לאותיות
+110142b5	Blank	חלק
+cc1ad87c	Saved as UTF-8	נשמר כ־UTF-8
+75cee92d	Redo	ביצוע חוזר
+85f37037	Select all	בחירת הכול
+1c233f60	Remove photo	הסרת התמונה
+c05be597	Attach photo	צירוף תמונה
+030000c4	Phone	טלפון
+31a1d58d	Computer	מחשב
+de8e9348	Keyboard	מקלדת
+d1f15a88	New sheet	דף חדש
+9e87101a	The photo is in the drawer	התמונה נמצאת במגירה
+6f027b4c	The sheet is full	הדף מלא
+f4b47139	Text too long to edit	הטקסט ארוך מדי לעריכה
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	להדביק על
+eb63e275	Stick	הדבקה
+cc1054d8	Erase the time	מחיקת הזמן
+5ff4b134	Erase all times	מחיקת כל הזמנים
+aef4c25e	Plays the music on your SD card	נגן מוזיקה מכרטיס SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	לא ניתן להפעיל את Fliptune. יש להעתיק שוב את היישום לכרטיס SD.

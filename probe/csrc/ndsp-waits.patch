@@ -1,0 +1,113 @@
+--- a/ndsp_bounded.c
++++ b/ndsp_bounded.c
+@@ -45,7 +45,11 @@
+ 	{
+ 		Result rc = svcWaitSynchronization(irqEvent, timeout_ns);
+ 		if (R_FAILED(rc))
+-			svcBreak(USERBREAK_PANIC); // Shouldn't happen.
++		{	// Shouldn't happen. Callers ask again, so give the processor away instead of ending the program.
++			LightLock_Unlock(&ndspMutex);
++			svcSleepThread(4888000);
++			return false;
++		}
+ 
+ 		waitOk = R_DESCRIPTION(rc) != RD_TIMEOUT;
+ 	}
+@@ -257,17 +261,32 @@
+ 	DSP_WriteProcessPipe(2, &val, 4);
+ 
+ 	DSP_SetSemaphore(0x4000);
+-	ndspWaitForIrq(U64_MAX);
++	// Normally answered within a few sound frames. A program that never answers is an error, not a reason to wait for ever.
++	if (!ndspWaitForIrq(2000000000ULL))
++	{
++		rc = MAKERESULT(RL_PERMANENT, RS_INTERNAL, RM_DSP, RD_TIMEOUT);
++		goto _fail4;
++	}
+ 
++	val = 0;
+ 	DSP_ReadPipeIfPossible(2, 0, &val, sizeof(val), NULL);
+ 
+-	u16 vars[16];
+-	DSP_ReadPipeIfPossible(2, 0, vars, val*2, NULL);
+-	for (unsigned i = 0; i < val; i ++)
++	u16 vars[16] = {0};
++	memset(ndspVars, 0, sizeof(ndspVars));
++	if (val <= 16)
++		DSP_ReadPipeIfPossible(2, 0, vars, val*2, NULL);
++	for (unsigned i = 0; i < val && val <= 16; i ++)
+ 	{
+ 		DSP_ConvertProcessAddressFromDspDram(vars[i],           (u32*)&ndspVars[i][0]);
+ 		DSP_ConvertProcessAddressFromDspDram(vars[i] | 0x10000, (u32*)&ndspVars[i][1]);
+ 	}
++	// The code after this writes through these without looking.
++	for (unsigned i = 0; i < 7; i ++)
++		if (!ndspVars[i][0] || !ndspVars[i][1])
++		{
++			rc = MAKERESULT(RL_PERMANENT, RS_INTERNAL, RM_DSP, RD_INVALID_SIZE);
++			goto _fail4;
++		}
+ 
+ 	DSP_SetSemaphore(0x4000);
+ 	frameCount = 0;
+@@ -292,10 +311,14 @@
+ 	}
+ 	return 0;
+ 
++_fail4:
++	svcCloseHandle(dspSem);
++	dspSem = 0;
+ _fail3:
+ 	DSP_RegisterInterruptEvents(0, 2, 2);
+ _fail2:
+ 	svcCloseHandle(irqEvent);
++	irqEvent = 0;
+ _fail1:
+ 	return rc;
+ }
+@@ -352,9 +375,10 @@
+ 		case DSPHOOK_ONWAKEUP:
+ 			if (bSleeping)
+ 			{
++				// Without its DSP program the output stays silent and ndspExit still works, as after a cancel.
+ 				Result res = ndspInitialize(true);
+ 				if (R_FAILED(res))
+-					svcBreak(USERBREAK_PANIC); // Shouldn't happen.
++					bCancelReceived = true;
+ 
+ 				bSleeping = false;
+ 				bEnteringSleep = false;
+@@ -437,7 +461,6 @@
+ static void ndspThreadMain(void* arg)
+ {
+ 	(void)arg;
+-	ndspThreadRun = true;
+ 	while (ndspThreadRun)
+ 	{
+ 		ndspSync();
+@@ -563,8 +586,13 @@
+ 	ndspUpdateMaster(); // official sw does this upfront, not sure what's the point
+ 	// TODO: initialize effect params
+ 
+-	ndspThread = threadCreate(ndspThreadMain, 0x0, NDSP_THREAD_STACK_SIZE, 0x18, -2, true);
+-	if (!ndspThread) goto _fail3;
++	ndspThreadRun = true;
++	ndspThread = threadCreate(ndspThreadMain, 0x0, NDSP_THREAD_STACK_SIZE, 0x18, -2, false);
++	if (!ndspThread)
++	{
++		rc = MAKERESULT(RL_PERMANENT, RS_OUTOFRESOURCE, RM_DSP, RD_OUT_OF_MEMORY);
++		goto _fail3;
++	}
+ 
+ 	dspHook(&ndspHookCookie, ndspHookCallback);
+ 	return 0;
+@@ -590,6 +618,9 @@
+ 
+ 	ndspThreadRun = false;
+ 	threadJoin(ndspThread, U64_MAX);
++	svcSleepThread(2000000); // it says it is finished a few instructions before it is
++	threadFree(ndspThread);
++	ndspThread = NULL;
+ 
+ 	dspUnhook(&ndspHookCookie);
+ 	if (!bCancelReceived)

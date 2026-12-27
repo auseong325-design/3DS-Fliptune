@@ -1,0 +1,850 @@
+key	English	Japanese
+# term: library ライブラリ
+# term: queue キュー
+# term: drawer 引き出し
+# term: settings 設定
+# term: album アルバム
+# term: song 曲
+# term: artist 歌手 (アーティスト is wider than the tab)
+# term: playlist プレイリスト, リスト on music screens with narrow tabs
+# term: favorite 星付き, 星を付ける for the button action
+# term: folder フォルダ
+# term: file ファイル
+# term: play 再生
+# term: on/off ON/OFF
+# term: pause 一時停止
+# term: repeat ループ (リピート leaves no room for its value on the button), but A-Bリピート
+# term: shuffle ランダム (シャッフル is wider than the buttons), on the small button of a list 混ぜる
+# term: lyrics 歌詞
+# term: cover ジャケット
+# term: sleep timer スリープタイマー
+# term: equalizer イコライザー
+# term: earphones イヤホン
+# term: screen 画面 (上画面 as on the console)
+# term: console 本体
+# term: memory card SDカード (SD on the PC page)
+# term: pairing 登録
+# term: connect 接続
+# term: cancel 中止
+# term: can't X Xできません, X中 while it lasts
+# term: memo メモ, sticky note 付せん
+# term: throw away 捨てる, bin ごみ箱
+# term: tape テープ, as a thing of the screen saver カセット
+# term: sticker シール, stamp スタンプ, photo booth シール写真
+# term: film 動画
+# term: to do やること
+# The program on the PC speaks only Korean and English: names of its keys and pages stay English here.
+b0ac4196	Play	再生
+dca0f492	Library	ライブラリ
+4a7df85b	Queue	キュー
+d93fcbe7	Drawer	引き出し
+5762abce	Settings	設定
+09a505fe	Albums	アルバム
+40f520f0	Songs	曲
+acf5733c	Artists	歌手
+4e62646f	Genres	ジャンル
+c89b7ad3	Folders	フォルダ
+6e593284	Playlists	リスト
+9c925cbd	Favorites	星付き
+dd21a09f	Recent	再生履歴
+f5c00cc1	No genre	ジャンルなし
+0aa5c914	All	すべて
+e9fe8722	Shuffle	混ぜる
+d4cf0761	Clear	クリア
+7d4b1c10	Clear?	クリア？
+4d54bf84	Save	保存
+5f4c0b45	Saved	保存済
+45121a44	Edit	編集
+0545aeff	Add	追加
+0649fc0e	Done	完了
+aa54a45c	New playlist	新規リスト
+fc58196b	Next	次に
+f851b767	Added	追加済
+bff2131e	Next	次
+78832f38	Remove	外す
+90d8f41a	Throw away	捨てる
+936b8a09	Throw away?	捨てる？
+bd2457bd	↑ Up	↑ 上へ
+95acfad7	Repeat	ループ
+8b0eef2f	Shuffle	ランダム
+61850eba	Lyrics	歌詞
+16a632e5	Menu	メニュー
+f9c73a65	Off	OFF
+1e183115	On	ON
+d268f633	All	全曲
+4462ef40	One	1曲
+44462428	Go to album	アルバムへ
+8ccb4efc	Lyrics timing	歌詞のタイミング調整
+16c64ac2	A-B repeat	A-Bリピート
+4da8fe75	Sleep timer	スリープタイマー
+c7ce9679	15 min	15分
+b62f6a69	30 min	30分
+dc778ddd	60 min	60分
+2f010ccd	90 min	90分
+493b0d6f	min	分
+9b18cdb6	After this song	この曲まで
+e94d12a0	Song info	曲の情報
+9103b524	Title	タイトル
+8fc8b527	Artist	歌手
+e94a18b9	Album	アルバム
+19a2aac6	Year	年
+37e51c67	Track	曲番号
+414ecb27	Length	長さ
+20a96629	Format	形式
+4a5769b2	Folder	フォルダ
+443cdaf8	File	ファイル
+eb81196c	No music on the card	SDカードに曲なし
+a6d6f1ea	No favorites	星付きの曲なし
+df4e6401	Nothing played yet	再生履歴なし
+1d22518f	No playlists	リストなし
+45477f02	Empty queue	キューは空です
+ce5ef316	Empty playlist	空のリスト
+58fa0411	Empty folder	空のフォルダ
+0b7aa466	No matches	見つかりません
+5f44dbeb	Not playing	再生中の曲なし
+7e19ca2b	Can't play this file	再生できません
+f8b23184	Loading	読み込み中
+3a3f5905	Space	スペース
+125792f3	Show	検索結果
+ea67eccc	Screen	画面
+16ba6df0	Sound	サウンド
+6b12c152	Controls	操作
+93d78b97	Card	SDカード
+fb1e7d43	Theme	テーマ
+681bb438	Language	言語
+8e70aaed	Console language	本体の言語
+9ca447ae	Text size	文字サイズ
+16cde6ad	Normal	標準
+8a398253	Large	大
+0b2197ad	3D depth	3Dの奥行き
+c5bd0f9c	Tilt to shine	傾けると光る
+af1f5132	Movement	画面の動き
+e2adfef1	Screen off	画面オフ
+209990ca	Never	しない
+b367b8c5	30s	30秒
+c1a27a42	1m	1分
+549d8f7a	3m	3分
+1ea1d67e	Screen saver	スクリーンセーバー
+7271bc38	Clock	時計
+f6b3cdf4	Song	曲の情報
+789e4c45	Analog	アナログ時計
+75c1529d	Record	レコード
+6138ac02	Night sky	星空
+3762f45c	Cassette	カセット
+b482ae2c	Water clock	しずく時計
+0b1d47ea	X  Turn off saver	X  セーバーOFF
+c22d431f	Screen saver off	スクリーンセーバー OFF
+497cbe71	Startup	起動画面
+8c339a12	Sticky notes	付せん
+a32d955c	Open	開く
+3db43b04	Folded	たたむ
+ad8e9c6d	Add a note	付せんを貼る
+56bd87e0	Picture	画面のみ
+6c74bf83	With sound	音声あり
+8c29ad46	Clicks	ボタン音
+8ea54697	Paused	停止中のみ
+dbbfd32c	Soft	小
+4bf7bdd3	Equalizer	イコライザー
+5f8118ac	Upper screen	上画面
+ce27a3e0	Wheel	ホイール
+96764664	List view	リスト表示
+98188795	Scene	シーン
+2d744d74	Cover	ジャケット
+340bd0fa	Spectrum	スペアナ
+cf44c376	Bass	低音
+11a8c3ba	Treble	高音
+295ca464	Vocal	ボーカル
+f2de9e5b	Late night	夜間
+4ef7dcf6	Headphones	イヤホン
+bdc12df2	Speakers	スピーカー
+bd129cdf	Custom	カスタム
+13107d1c	Volume leveling	音量をそろえる
+336ab123	Song	曲
+136293be	Sound mode	音場
+ef886534	Radio	ラジオ
+c14394c8	Tape	カセット
+ec06de2f	8-bit	8ビット
+c6d0c365	Karaoke	カラオケ
+a0869d10	Output	音声出力
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	利き手
+f2cd84e0	Right	右手
+3c714f08	Left	左手
+bc7c68c7	L/R when closed	閉じたときのL/R
+79225879	Hold L	L長押し
+ff3d72a9	Hold R	R長押し
+cf5af281	Hold ZL	ZL長押し
+5d5677b1	Hold ZR	ZR長押し
+cec9b587	Default	初期設定
+d87eda32	None	なし
+8be861c8	Play/pause	再生/一時停止
+265341c8	Previous	前の曲
+b0bea80c	Next	次の曲
+4071e277	Back 5 s	5秒戻る
+feb2028f	Forward 5 s	5秒進む
+516c5a1c	Favorite	星を付ける
+8075716e	Search	検索
+3afc8b1c	Screens off	画面オフ
+ea86cb6b	Play on startup	起動時に再生
+ce22a94c	Music	音楽
+dbdf6da9	Rescan card	再スキャン
+71d9be88	Toy leaflets	おもちゃの説明書
+d3295240	Show again	もう一度表示
+523b497d	Songs	曲数
+5a674186	Skipped files	読めないファイル
+e6d540cb	Version	バージョン
+e5cc1e81	Credits	クレジット
+f4946cf7	Sun	日
+ad469255	Mon	月
+852db12c	Tue	火
+e779fe40	Wed	水
+97902b5f	Thu	木
+c9f69ea5	Fri	金
+d846a6d5	Sat	土
+ffc00c04	S	日
+c478f24c	M	月
+776b0fae	T	火
+58944329	W	水
+5ca59b38	T	木
+39954888	F	金
+179aed30	S	土
+5f504f7e	Sunday	日曜日
+2f4b3608	Monday	月曜日
+d4baf722	Tuesday	火曜日
+c169060b	Wednesday	水曜日
+bda06ed3	Thursday	木曜日
+2723f534	Friday	金曜日
+056509cd	Saturday	土曜日
+39e588ca	January	1月
+3f20382f	February	2月
+60b2c19d	March	3月
+5a7ae229	April	4月
+cd07294d	May	5月
+9c70e175	June	6月
+8292bdd0	July	7月
+68a3d5ba	August	8月
+54f5854b	September	9月
+18428864	October	10月
+71ac0e51	November	11月
+5eab6985	December	12月
+44e27259	Jan	1月
+c752e28e	Feb	2月
+4883b43e	Mar	3月
+28b555cc	Apr	4月
+b87e6be0	May	5月
+508795b2	Jun	6月
+c4042c89	Jul	7月
+6bfc47ba	Aug	8月
+54b79b54	Sep	9月
+582f7302	Oct	10月
+99267dfa	Nov	11月
+8862411e	Dec	12月
+2ebf0162	Jan {0}	1月{0}日
+77174ca3	Feb {0}	2月{0}日
+7bd50f11	Mar {0}	3月{0}日
+afb03789	Apr {0}	4月{0}日
+5f5bf736	May {0}	5月{0}日
+95beb07f	Jun {0}	6月{0}日
+342ec836	Jul {0}	7月{0}日
+ab78615f	Aug {0}	8月{0}日
+ccf37ce3	Sep {0}	9月{0}日
+50aeed8d	Oct {0}	10月{0}日
+e5dc20e3	Nov {0}	11月{0}日
+47fa3649	Dec {0}	12月{0}日
+3357807d	The graphics chip has stopped	描画チップが停止しました
+4e609a2b	Turn the console off and on again	本体の電源を入れ直してください
+a37dc928	Details are saved on the SD card	詳細はSDカードに保存しました
+7322cb91	Added	追加済
+be0f0b3d	Add all	すべて追加
+d633b2e9	{0} song|{0} songs	{0}曲
+04862c81	{0} min	{0}分
+d34cfd72	{0} h {1} min	{0}時間{1}分
+57253e7b	{0} h	{0}時間
+66b36522	{0}, {1}	{1}（{0}）
+4ca147f4	{0} {1}	{1}年{0}
+6e100074	Loading {0}	読み込み中 {0}
+5cd4ecab	{0} added|{0} added	{0}曲追加済み
+a66992af	{0} song|{0} songs	{0}曲
+69b920a5	{0} album|{0} albums	アルバム{0}枚
+fdf57905	{0} artist|{0} artists	歌手{0}組
+8ca59c18	Stopped: too many files won't play	再生できない曲が続いたため停止
+2ade8a90	Heavy for this 3DS: it may skip	本体の負荷が高く音が途切れる場合があります
+1c2e4bb0	Too much for this 3DS: the sound skips	本体の負荷が高く音が途切れます
+7205b718	No sound: restart the app	音が出ません · アプリを再起動
+65e57abc	Paused: headphones unplugged	イヤホンが抜けたため一時停止
+129b1184	Paused: closed without headphones	イヤホンなしで本体を閉じたため一時停止
+371743e5	Unpacking · {0}%	展開中 · {0}%
+7aa8ca53	Going to {0} · {1}%	{0}へ移動中 · {1}%
+1ea323cb	Card full	SDカードがいっぱい
+b8a0aca7	Can't write to the card	SDカードに書き込めません
+787e25ca	No card	SDカードなし
+d4a8b5ef	{0} song added|{0} songs added	{0}曲追加
+d27df6fc	{0} song gone|{0} songs gone	{0}曲が見つかりません
+aafaec1e	Too many songs: some are left out	曲が多いため一部を省略
+106756e5	Not enough memory	メモリ不足
+f9c88859	Not changed	変更できませんでした
+544b16f4	Only {0} song saved|Only {0} songs saved	{0}曲だけ保存しました
+440f2405	Timer: any button stops it	タイマー · どのボタンでも停止
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	アラーム · Yで5分後に再通知、他のボタンで停止
+a93616bc	File missing	ファイルなし
+a7d07506	Password-protected	パスワード付き
+c3ba5d58	Split archive	分割された圧縮ファイル
+bda2c069	Format not supported	非対応の形式
+8a70480d	Damaged file	壊れたファイル
+d57f2f0a	Can't read the card	SDカードを読み込めません
+5e3d869a	File too big	ファイルサイズ超過
+22b45a3f	Too heavy for this 3DS	この本体には負荷が高すぎるファイル
+111d6ee9	Stopped	中止
+23e8202b	No answer from the camera	カメラの応答なし
+059b4284	Photo not saved	写真を保存できません
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	Xで巻いてAで撮影。小窓をタッチするとのぞける
+36af5561	Tap its body and the lens looks at you	本体をタッチすると、レンズがこちらを向く
+fabe7c84	Tap a print to see it among the photos	出てきた写真をタッチすると、写真で開く
+2496bf7c	Sorry!	はずれ
+aaa22f56	try again	もう一度
+3bbf47d5	Turn the crank all the way round: a capsule comes out	ハンドルを大きく1回まわすと、カプセルが出る
+f9ce8184	Tap the slip to play the song on it	紙をタッチすると、書いてある曲が流れる
+b8bce023	Tap the slip that stands in front to see the last capsule again	手前に立てた紙をタッチすると、最後のカプセルがまた出る
+65d3616b	Draw circles on a hub to wind the tape	穴の上で円を描くと、テープが巻かれる
+53775c1b	Drag it to turn it. Press X for side B	本体を引くと回り、Xを押すと裏返る
+6863914b	Tap the pencil to take it out, a hub to put it back	鉛筆をタッチすると抜け、穴をタッチすると刺さる
+479a2f58	Drag the case to turn it, tap it to open it	ケースを引くと回り、タッチすると開く
+39a246e8	Turn the disc to wind. The red light is where it reads	ディスクを回すと早送り。赤い光が読み取り位置
+f6f46365	Tap the pencil: the disc spins on it	鉛筆をタッチすると、ディスクがその上で回る
+f974d706	Drag it to turn it. Tap the mat to put it straight	本体を引くと回り、マットをタッチすると元の向き
+da06911a	Tap the label: into the drive	ラベルをタッチすると、ドライブに入る
+70544adb	Slide the tab on the back: the label is locked	裏のつまみをずらすと、ラベルがロックされる
+b7c70632	Y stands it on its head. Drag it to turn it any way	Yを押すと逆さに立つ。引くと好きな向きに回る
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	ねじを回して巻く。木の台をタッチすると別の曲
+e3aabb60	Stickers from the drawer can take the snowman's place	引き出しのシールを雪だるまの場所に置ける
+de2d6386	Turn the ring: the pieces of glass tumble	リングを回すと、ガラスのかけらが転がる
+268b17d5	Lean the console: they fall to that side	本体を傾けると、そちらへ落ちる
+49138f94	Tap the glass: they jump. Drag it: the picture moves	ガラスをタッチするとはね、引くと絵が動く
+d439d81e	Tap a name: another kind of switch goes in	名前をタッチすると、別のスイッチに替わる
+daea3a55	Press slowly with the circle pad: its force is drawn	スライドパッドでゆっくり押すと、力が描かれる
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	マットを引くと回り、タッチすると元の向き
+ef80ffe9	Push the screen sideways or press X to rotate it	頭を横に押すかXを押すと、画面が横になる
+caa020ff	A connects to TENA, where the paper plane is	AでTENAに接続すると、紙飛行機を受け取れる
+1c66d44f	Turn the crank, or wind the key on the left and let go	ハンドルは回す。左のねじは巻いて放す
+50a7f2cb	Tap the name to choose from all the tunes	名札をタッチすると、曲の一覧が出る
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	シリンダーをタッチすると広がり、自分で曲を作れる
+9573a898	Make a new tune	新しい曲を作る
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	ごみ箱がいっぱいです。この曲を捨てると、いちばん古いものが完全に消えます
+ef2ffafd	Keep	残す
+32a0b1e3	Move to bin	ごみ箱へ
+cf901911	Tap the star on its strap: it becomes a heart	ストラップの星をタッチすると、ハートになる
+c23b08f5	Closed, press the side button twice: it rings	閉じて横のボタンを2回押すと、ベルが鳴る
+75f056db	Call 116 for the time. Hold * for silent mode	116にかけると時刻。*を長押しするとマナーモード
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	マイクに吹くと回る。左下のマークは聞き取る強さ
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	中央の玉をタッチすると別の紙、横の棒で別の棒
+52ddae9d	Drag the empty mat to turn all of it	空いたマットを引くと、全体が回る
+a4e7f192	Best	最高
+6afa2686	The yellow pumps are strongest in the middle	黄色いポンプは、真ん中ほど強い
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	青いふちを持つと傾き、矢印をタッチすると裏返る
+640f8f62	The sign at the left: bubbles that rise to the song	左下のマークは、曲に合わせて上る泡
+8261e579	Take one end and swing it over to the side	端を持って横に振ると、向こうへ倒れる
+46899043	Tap the box: to the stairs, then into two hands	箱をタッチすると階段へ、次は両手へ
+309958b4	Tap the cover: the spring takes its colors	ジャケットをタッチすると、ばねがその色に染まる
+bc21c7f3	The Red Bus	赤いバス
+71b3a318	The Last Bus	最終バス
+024d617c	Hold one side down to see the next song	片側を押さえていると、次の曲が見える
+93c4ff65	Press A while you do: that song plays	そのままAを押すと、その曲が流れる
+a1023cbe	Drag the mat to turn it: there is print on the back	マットを引くと回る。裏にも文字がある
+ded6bd62	Tap a lens to look inside	レンズをタッチすると、中をのぞける
+4d8f6087	Pull the disc out at the top: the next one goes in	上のディスクを抜くと、次のディスクが入る
+85a7ef89	The last disc has the photos from the disposable camera	最後のディスクにはカメラの写真がある
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	PCを探す
+05024610	Check PC address	アドレス確認
+bfa0f815	PC address	PCのアドレス
+a2755184	Finding a PC	PCを検索中
+2c5d3e26	Connecting	接続中
+9f324b5b	Checking PC	PCを確認中
+9d28b343	Checking pairing	登録を確認中
+8e58f378	Files	ファイル一覧
+d2b143e9	Connected	接続済み
+25c77634	Sending to PC	PCへ送信中
+a384f813	Receiving from PC	PCから受信中
+bc036823	Syncing	同期中
+24236f0f	Checking SD	SDを確認中
+fe83f5bb	Starting Wi-Fi	Wi-Fi準備中
+0dafdc1f	Can't read SD	SD読み込みエラー
+86a554bb	Damaged pairing	登録ファイル破損
+56ad8f28	Ready	接続準備完了
+7a63052a	SD full	SDの空き容量不足
+9b779eae	Invalid address	アドレスエラー
+c83d08e3	Lid closed	本体を閉じたため切断
+64596711	Disconnected	接続終了
+f5a516fa	Timed out	タイムアウト
+620e1498	Link lost	接続切れ
+b2741042	Pairing mismatch	別のPCに登録済み
+8111edb9	PC check failed	PCの確認に失敗
+94ba738f	Link error	通信エラー
+fb9bec77	Wi-Fi setup	初回Wi-Fi接続
+e49f9f1d	Open Fliptune on PC	PCでFliptuneを起動
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	PCと同じネットワーク
+fe0a355a	Enter PC address	PCのアドレスを入力
+08a4a8a1	Check paired PC	登録したPCを確認
+eff1bcbd	Then, on the PC	再接続後にPCで操作
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	PCのスリープを解除
+f9fe4959	Restart Fliptune	Fliptuneを再起動
+8a09d020	Restart PC app	PCアプリを再起動
+82af0255	Power off 3DS	本体の電源を切る
+fed499df	Check SD card	SDカードを確認
+1f7c4704	Free space on SD	SDの空きを増やす
+22d7b86d	Reading pairing	登録情報を読み込み中
+f1132893	Paired PC	登録したPC
+d9ee79f0	Same network	同じネットワーク
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · 引き出し
+57ad8996	Tap the router	ルーターをタッチ
+8d26e267	Tap Connect	「接続」をタッチ
+4fbe3254	Open PC app	PCアプリを起動
+4799fe2c	Put SD in PC	SDをPCに挿す
+d98cfe06	SD back in 3DS	SDを本体に戻す
+f99456db	Turn 3DS on	本体の電源を入れる
+f7752939	Done	完了
+acb6d12a	SD error	SDエラー
+05d16a7c	File exists	同名ファイルあり
+2c5aca8f	Canceled	中止しました
+72b5d522	Retry	再試行
+af93bff1	Empty	なし
+6171b369	Copy failed	転送エラー
+f4f511fa	Refused	転送拒否
+46db8d0f	After pairing	登録後に接続
+ec9b5c5c	Canceling	中止処理中
+a02af55f	PC remote	PCリモコン
+18c0283b	Left	残り
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	リストを照合中
+20db550d	Waiting for files	ファイル待ち
+53107237	Song missing	曲がありません
+1d2ead66	PC app · Connect	PCアプリ · Connect
+dfc1a913	Now playing	再生中の曲
+e0c1e7b6	Turn on sharing	本体への送信をオン
+51303b8e	No song	曲なし
+5eb68023	Saved in Notes	メモに保存済み
+dd73e98b	Note	メモ
+743c9b01	PC on this network	同じネットワークのPCのアドレス
+4bb30627	SD card	SDカード
+617927d4	SD paired	SD登録完了
+7e228025	Not connected	未接続
+f4f38a86	Same network	PCと同じネットワーク
+af9168c4	Retry link	再接続
+f3cc32ba	My address	本体のアドレス
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  中止
+68de51cf	B  Disconnect	B  切断
+a7e04814	A  Check SD	A  SDを確認
+de2b6c35	A  Check SD	A  登録を確認
+c8a5d7a9	A  Connect	A  接続
+804b252a	Y  Setup	Y  初回登録
+0b0e8adc	Y  Next steps	Y  次の手順
+f8365148	Y  Address	Y  アドレス入力
+f876949c	X  My PCs	X  自分のPC
+3d298e92	B  Back	B  戻る
+da8bedc6	X  Remote	X  リモコン
+be3d6aa6	A  Cancel	A  転送中止
+bf3731a7	Y  Resume	Y  再開
+1b8c3ba2	Pause	一時停止
+8affd60e	Prev	前
+30cc9b21	Mute	消音
+48beea5c	Y  Cover	Y  画像
+c1941f68	Y  Lyrics	Y  歌詞
+69afaf09	Close	閉じる
+9977bce3	For	宛先
+6468990c	Date	日付
+37842c34	To side A	A面へ
+c20c9dc2	To side B	B面へ
+9b6dc52b	Play from here	ここから再生
+f3496563	Up	上へ
+8e84519c	Down	下へ
+af183bf3	CD 80 min	CD 80分
+f4b8d838	Red	赤
+4af8c1a1	Blue	青
+e3b67b9a	Pink	ピンク
+ace358f8	Wine	ワイン
+43b67182	Undo	元に戻す
+5229ea91	Add this song	再生中の曲を追加
+ddfb61cd	Add the whole queue	キューをすべて追加
+4d8750c5	Write a title	タイトル入力
+ccc6451b	Color	色
+602b80a1	New tape	新しいテープ
+7b8a0c0a	Eject	取り出す
+a6f45917	Add songs	曲を追加
+1c548bae	Play	再生
+e003cafd	More	その他
+c0bc1fc9	Side A	A面
+ce8d2ff1	Side B	B面
+6b2d61c4	Empty book	空の本
+2305ee2c	Auto	自動
+0b04acd4	Korean	韓国語
+392ce32c	Japanese	日本語
+2ab6bf26	Chinese	中国語
+fa02dedb	Western	西欧
+4c14284a	Unfold the corner	折り目を戻す
+37fd1e33	Fold the corner	角を折る
+e17e8c98	Contents	目次
+67810239	Find	検索
+d083dbe8	Enlarge	拡大
+ec803cf1	Wide	広め
+f7d70fae	Paper	紙
+440837a8	White	白
+58ed7e7a	Cream	クリーム
+8af82e7b	Night	夜間
+880886e9	Hold sideways	縦持ち
+5fbf63a1	Upper screen left	上画面が左
+348b9ded	Upper screen right	上画面が右
+bcab0dc3	{0} s	{0}秒
+795a0522	Auto page turn	自動ページめくり
+893952b1	Encoding	文字コード
+80ce4695	Plain text	プレーンテキスト
+454a0e98	Back to my place	読んでいた位置へ
+e5b90ec5	Not found	見つかりません
+1c235732	Picture too big	大きすぎる画像
+9838525a	Picture not supported	非対応の画像形式
+2df465f7	Damaged picture	壊れた画像
+e89bc7d6	Password-protected	パスワード付きの本
+87969544	View-only HWP	閲覧専用HWP
+5cccd6d5	Old HWP document	旧形式のHWP文書
+85250d0d	Can't open RAR or 7Z	RARと7Zは開けません
+771fbff5	Split ZIP file	分割ZIPファイル
+89ffe545	Compression not supported	非対応の圧縮方式
+3eed62cd	Book too big	大きすぎる本
+620799a1	Not on the card	SDカードにありません
+0b8abddb	No books	本がありません
+741a9b54	Searching	検索中
+545a48d8	{0} page|{0} pages	{0}ページ
+e84361f3	New	未読
+903f2591	Start	先頭
+c52f0dea	Page {0}	{0}ページ
+c933c53c	Folded corner	折り目
+4352c79b	needs {0}	{0}に変換
+aa677505	up to {0} on this 3DS	この本体は{0}まで
+38033abe	up to {0} {1}	最大{0} {1}
+04de6bbe	Can't read this file	ファイルを読み込めません
+f34b1c2b	Film files	動画ファイル
+292ecf86	From the start	最初から
+441965f8	Subtitles	字幕
+4642599d	Subtitle time −0.5	字幕調整 −0.5
+b07ac493	Subtitle time +0.5	字幕調整 +0.5
+245f86fa	Picture	画面
+a56325c2	3D	3D
+74850a15	Play anyway	それでも再生
+944970e0	Rewind	巻き戻し
+e9460db4	No films	動画がありません
+ae885513	Fill	フル
+fb816f4f	Fit	全体
+e5c5feb6	L|R	左|右
+057362be	R|L	右|左
+a8a54994	T|B	上|下
+677ed328	B|T	下|上
+d9927230	Left | Right	左 | 右
+18154b3a	Right | Left	右 | 左
+4df61210	Top | Bottom	上 | 下
+707a08f2	Bottom | Top	下 | 上
+d7d00187	Subtitle time {0}	字幕調整 {0}
+01c38bf1	Quality	音質
+9ebb08a8	Reload	再読み込み
+b8031bd6	Effects	エフェクト
+67661478	New copy	別のテープに保存
+82e3622c	Rename	名前を変更
+57d3ee73	Unpin	登録解除
+182440b5	Pin to song	この曲に登録
+3855d14d	Bin	ごみ箱
+414f4b9e	{0} s left	残り{0}秒
+8c1bdcb6	{0} min left	残り{0}分
+0c1459dd	High	高音質
+0334e6af	Standard	標準
+1ade13e9	Too short	短すぎます
+3eea17df	End of tape	テープの終わり
+51509468	Stopped	録音中断
+7eb47e68	Mic stopped	マイク停止
+a11d9294	Card too slow	SDカードの速度不足
+d695dbac	Bad tape	読めないテープ
+ce5bb871	Check card	SDカードを確認
+dfda678b	Copying	コピー中
+4e181063	Writing	書き込み中
+1321a1de	Recording	録音中
+59228aac	Blank tape	未録音のテープ
+997111a1	Microphone	マイク
+2bb3b499	Recording	録音
+c1ad667b	Tapes	テープ
+d7ae3c1b	No recordings	録音がありません
+1bc57414	Recorder	録音機
+d98eefe4	No effect	エフェクトなし
+631400ff	Slow	ゆっくり
+72f0038e	Fast	速く
+21b16825	Reverse	逆再生
+f9b9d7e2	Robot	ロボット
+f0d12c7e	Write	文字入力
+f0b27561	Now playing	再生中の曲
+c59babfd	To do	やること
+ec7f4215	Clipboard	クリップボード
+c4395836	Omit password	パスワードなしで保存
+36e1d56f	Save password	パスワードも保存
+1312eb12	Scan now	読み取る
+e32e9afd	Pick photo	写真を選ぶ
+617041ff	Flip cam	カメラ切替
+b970804a	Make QR	QR作成
+00ce08a3	Save note	メモを保存
+f1bb18d8	Copy	コピー
+ef78eea9	Show QR	QR表示
+f437705d	Password	パスワード表示
+4e327072	To-do list	やることへ
+761ff238	Back	戻る
+0faf3886	Previous	前
+dbf932d6	Paste	貼り付け
+6e2c072b	Photo	写真
+2054a828	Loading to-do list	やることを読み込み中
+9b4f7466	No QR code found	QRコードなし
+ddaf89bc	Already scanned	読み取り済み
+e0a8683c	Camera unavailable	カメラを起動できません
+2d4568ef	Note saved	メモに保存済み
+c22b95ca	Copied	コピー済み
+28ea6981	Photo missing	写真がありません
+860015ae	Note not saved	メモを保存できません
+b77f9aa9	Saving note	メモを保存中
+044e91fc	No text	内容なし
+cbee6f47	No songs	曲がありません
+3dea8ec2	Slide to scroll	上下にスライド
+a1667019	Scan complete	読み取り完了
+86cc7683	Inner · Auto scan	内側 · 自動読み取り
+a50e2f97	Outer · Auto scan	外側 · 自動読み取り
+e064a999	Making a QR code	QRコードを作成中
+ac1d1677	Scanning the photo	写真を読み取り中
+701149b2	Try another photo	別の写真を選ぶ
+f998a626	Scan a photo	写真を読み取る
+32797993	Frame the QR code	QRコードを枠に合わせる
+8199fce0	Text for your QR code	QRコードの内容
+f57d5a9c	To mixtape	テープを作る
+7da157fb	Retry	再試行
+22da10f5	Rescan	再読み取り
+1af0ea89	Name	名前
+c4916c18	Email	メール
+1299d6e8	Phone	電話
+b1b8061d	Address	アドレス
+74d1ddba	Start	開始
+2569ce06	End	終了
+16aa0ee0	Place	場所
+f025aa15	Text	内容
+41e422a1	To	宛先
+1cb27f6e	Other	その他
+f63858e5	Text	文字
+9ddca59f	Playlist	プレイリスト
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	連絡先
+c5ec0806	Phone	電話番号
+ba0b03c4	Message	SMS
+56ca7fa2	Location	位置情報
+5a3bea3e	Event	予定
+b4b5c31a	Every song	1曲ごと
+d58450bc	Put in	入れる
+480466a8	Slide show	スライドショー
+2084c79e	Cut a sticker	切り抜いてシールに
+981e84a5	Adjust 3D	3D調整
+b2444ffb	Back of the photo	裏面
+48bb3d88	Stop	停止
+8a7e3f91	No photos	写真がありません
+6252fc8b	Can't open this photo	写真を開けません
+0add3143	Again	やり直す
+1f58c968	Camera	カメラ
+c74f8f88	Photos	写真
+6cdbbab4	Prints	枚数
+631f5514	From	保存場所
+7e14af82	Not saved	保存できません
+4e511f37	Outer	外側
+86f57894	Inner	内側
+df0f0a18	Curtain	カーテン
+90bad9df	Decorate	らくがき
+e95bd15d	Four	4カット
+b6657035	Single	1枚
+b21535b4	Original	オリジナル
+265350c2	Shoot	撮影
+c6a7ac91	Cancel	中止
+e9faa5d9	Place	置く
+b5ee6fb9	Too long	長すぎます
+31bcee53	Stickers	シール
+141cccd2	Pen	ペン
+bd35afd1	Glitter	ラメ
+3c81867f	Text	文字
+732419fc	Frames	フレーム
+fe70cb27	Film	フィルム
+a63987bd	Redo	やり直し
+b6856689	Hand	手書き
+e448aca9	Print	活字
+6f6c02d5	Bold	太字
+2623e702	Slow	ゆっくり
+25880ef8	Song length	曲の長さ
+2e55afd2	Pause	一時停止
+9048cf0a	Replay	もう一度再生
+42d3b358	Continue	続きから再生
+3a899fa7	White	白い紙
+66723047	Lines	罫線
+7352800e	Squares	方眼
+f4199c1a	Kraft	クラフト紙
+9cb4060a	Black	黒い紙
+adfc06c3	Chalkboard	黒板
+e500e222	Long	縦長
+1319c8ef	Dots	ドット
+669c0145	Cover of the song	曲のジャケット
+491cdb63	Cover of the album	アルバムのジャケット
+487d55c7	Back	奥
+5c6b59d3	Front	手前
+9f19cc53	Layers	レイヤー
+711da82a	Mirror drawing	左右対称
+7cdaec2e	Show grid	グリッド表示
+810975fa	Use as cover	ジャケットにする
+700f79c1	Replay drawing	描き順を再生
+823cec8b	New drawing	新しい絵
+aea79921	Hide other layer	もう一方を隠す
+3fc18a38	Swap layers	前後を入れ替え
+a211854b	Merge layers	レイヤーを結合
+b655a9e0	Clear this layer	このレイヤーをクリア
+a77e7269	Flip horizontally	絵を左右反転
+0f55eacd	Flip vertically	絵を上下反転
+8b5b9cec	Layer depth	レイヤー間の奥行き
+edffea33	Trace over it	写真をなぞる
+2a27c7d3	Paste into drawing	絵に貼る
+ba5c4e93	Remove photo below	下絵を外す
+1395c316	This song	この曲
+978573c0	This album	このアルバム
+f5c976a3	Not a cover	設定しない
+90f4c870	Flip	左右反転
+30ea3f06	Duplicate	複製
+8f0d2382	Save as stamp	スタンプとして保存
+9a585c92	Line	線
+24f744bf	Box	四角
+3bf6801e	Circle	丸
+f4d40170	Filled box	塗りつぶし四角
+88328d5b	Filled circle	塗りつぶし丸
+c3871605	Throw away stamp	スタンプを捨てる
+54a024a8	Can't open this drawing	絵を開けません
+1132e0a4	Turn	回す
+bdc8e391	None yet	まだありません
+cb44c124	My own	自作
+fca26103	CRAYONS	クレヨン
+ec176ae7	New page	新しいページ
+153ba88d	Speed	速さ
+bd361a66	See-through pages	透けるページ
+bb32cc88	New flipbook	新しいパラパラ漫画
+ec813518	Follow the song	曲に合わせる
+139f8e73	Songs of {0}	{0}の曲
+dbf945e9	Count plays	再生回数を集計
+dd60cb70	{0} day|{0} days	{0}日間
+4532a09e	{0} time|{0} times	{0}回
+8a0520ce	{0}, {1}	{0}、{1}
+268b940d	Tear off	紙を切り取る
+769bb516	Clear memory	メモリをクリア
+89c14991	Can't divide by 0	0では割れません
+4007bf08	Over 12 digits	12桁を超えました
+048f8f49	No date	日付なし
+8e14c0ca	This day	この日に
+d2b8e5af	Sticky note	付せん
+b02e2cb4	Drawing	絵
+0f34aa8c	Diary	日記
+8533633f	Flipbook	パラパラ漫画
+9573ac14	Voice	録音
+ac272c44	Today	今日
+98e618fa	Previous month	前月
+284fe4ae	Next month	翌月
+e03b9a43	To-do for this day	この日にやること
+5b45e5a0	Special day	毎年の記念日
+f95bcdce	Today	今日
+c2e4f916	in {0} day|in {0} days	あと{0}日
+868ea4a8	{0} day ago|{0} days ago	{0}日前
+6a570f90	{0}/{1}	{0}/{1}
+b0909ef4	{0}/{1}/{2}	{2}/{0}/{1}
+3d5e98e2	Once	1回のみ
+7ab3f15e	Every day	毎日
+c3133494	Mon-Fri	月～金
+c6f23d62	Sat, Sun	土・日
+51c96aab	Snooze	スヌーズ
+97ba37f1	in {0} min	{0}分後
+9f729c7a	in {0} h {1} min	{0}時間{1}分後
+efb7d464	in {0} d {1} h	{0}日{1}時間後
+ffb8927e	with music	音楽
+fc9f2121	with the bell	ベル
+d54bf80a	Wake with the bell	ベルで起こす
+084e08df	Wake with music	音楽で起こす
+923cd81b	HOUR	時
+c660918f	MIN	分
+fe17feb5	ON	ON
+1a171ea5	OFF	OFF
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	アプリ起動中のみ鳴ります
+7a09c413	Special days	記念日
+94d68eb8	Yearly	毎年
+d859ddea	Delete	削除
+8e9fc432	List is full	リストがいっぱい
+6464a35e	New entry	新規作成
+cd019675	Clear done	完了分を外す
+dba3c44e	Every year	毎年
+57bb9e75	Send as QR	QRで送る
+3612e6ee	Scan a QR code	QRを読み取る
+00e6d0d7	Ring the bell	ベルで知らせる
+5716e4e8	Play music	音楽で知らせる
+f2b9779b	Once more	もう一度
+d443aa6b	Reset	リセット
+9334f94d	{0}:00	{0}分
+54c49381	LAP / RESET	ラップ / リセット
+c35a0180	START / STOP	開始 / 停止
+15799445	Sticky	付せん
+c97cdda4	Draw	絵
+068653ea	Flip	パラパラ
+3f62a771	No date	日付なし
+2dd26d62	Delete for good	完全に削除
+ee024a9b	Restore	元に戻す
+bdd792a7	Open	開く
+bce3087e	Song at the time	そのとき聴いていた曲
+a17fb97b	Weather	天気
+0e59a57e	Stamp	スタンプ
+41349dca	Add a photo	写真を貼る
+0f5d41f0	Previous page	前のページ
+999af100	Next page	次のページ
+e2d87b2e	Another day	別の日
+b9da9427	Sunny	晴れ
+3504120d	Cloudy	くもり
+2614f826	Rain	雨
+4b426d8c	Snow	雪
+d69ab96c	Wind	風
+09bae0fe	Fill	全面
+8c322f4d	Left	左
+ada46e27	Right	右
+5cf997cc	Very good	大変よくできました
+9a7a61bd	Great!	すばらしい！
+1975a5bc	Super!	さいこう！
+1edc8517	Thank you	ありがとう
+b162d1d5	Keep going	がんばろう
+a0a16c46	{1}, {0}	{0}年{1}
+592b558e	Picture diary	絵日記
+7f16b5a4	Today’s entry	きょうの日記
+769b0094	Can't open	開けません
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	原稿用紙
+110142b5	Blank	白紙
+cc1ad87c	Saved as UTF-8	UTF-8で保存しました
+75cee92d	Redo	やり直し
+85f37037	Select all	すべて選択
+1c233f60	Remove photo	写真をはがす
+c05be597	Attach photo	写真を貼り付け
+030000c4	Phone	ケータイ
+31a1d58d	Computer	パソコン
+de8e9348	Keyboard	キー
+d1f15a88	New sheet	新しい紙
+9e87101a	The photo is in the drawer	写真は引き出しの中です
+6f027b4c	The sheet is full	紙がいっぱいです
+f4b47139	Text too long to edit	長すぎて編集できません
+a1e1bff3	{1}/{0}	{0}/{1}
+30490998	Stick to	貼る場所
+eb63e275	Stick	貼る
+cc1054d8	Erase the time	時間を消す
+5ff4b134	Erase all times	時間をすべて消す
+aef4c25e	Plays the music on your SD card	SDカードの音楽を再生
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptuneを起動できません。アプリのファイルをもう一度SDカードにコピーしてください。

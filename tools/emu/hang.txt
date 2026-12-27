@@ -1,0 +1,23 @@
+# Somebody never answers. First the screens: everything goes on, only slower. Then a step of the decoder that never ends, with the
+# rank in front of the pictures: the music stops, but the pages, HOME and POWER still work, trouble.log says who stands still and
+# where, and the player ends by itself. The same with "hang reader" is tools/emu/hang-reader.txt.
+wait 11s
+touch 96 14
+wait 2s
+press A
+wait 3s
+expect playing
+hang screens
+wait 3s
+shot slow
+expect playing
+expect gaps 0
+hang decoder
+wait 18s
+shot told
+wait 4s
+press B
+wait 2s
+shot alive
+wait 2s
+close

@@ -1,0 +1,10 @@
+[package]
+name = "ft-books"
+edition.workspace = true
+version.workspace = true
+license = "MIT"
+
+[dependencies]
+ft-base.workspace = true
+ft-text.workspace = true
+ft-image.workspace = true

@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: MIT
+//! Written by `tools/sounds.py`.
+
+pub const OPEN0: u16 = 0x2800;
+pub const OPEN1: u16 = 0x2801;
+pub const OPEN2: u16 = 0x2802;
+pub const OPEN3: u16 = 0x2803;
+pub const OPEN4: u16 = 0x2804;
+pub const SHUT0: u16 = 0x2805;
+pub const SHUT1: u16 = 0x2806;
+pub const SHUT2: u16 = 0x2807;
+pub const SHUT3: u16 = 0x2808;
+pub const SHUT4: u16 = 0x2809;
+pub const CREAK0: u16 = 0x280A;
+pub const CREAK1: u16 = 0x280B;
+pub const CREAK2: u16 = 0x280C;
+pub const CREAK3: u16 = 0x280D;
+pub const CREAK4: u16 = 0x280E;
+pub const STOP0: u16 = 0x280F;
+pub const STOP1: u16 = 0x2810;
+pub const STOP2: u16 = 0x2811;
+pub const STOP3: u16 = 0x2812;
+pub const STOP4: u16 = 0x2813;
+pub const FREE0: u16 = 0x2814;
+pub const FREE1: u16 = 0x2815;
+pub const FREE2: u16 = 0x2816;
+pub const FREE3: u16 = 0x2817;
+pub const FREE4: u16 = 0x2818;
+pub const SEAT0: u16 = 0x2819;
+pub const SEAT1: u16 = 0x281A;
+pub const SEAT2: u16 = 0x281B;
+pub const SEAT3: u16 = 0x281C;
+pub const SEAT4: u16 = 0x281D;
+pub const CONE0: u16 = 0x281E;
+pub const CONE1: u16 = 0x281F;
+pub const CONE2: u16 = 0x2820;
+pub const CONE3: u16 = 0x2821;
+pub const CONE4: u16 = 0x2822;
+pub const FLICK0: u16 = 0x2823;
+pub const FLICK1: u16 = 0x2824;
+pub const FLICK2: u16 = 0x2825;
+pub const FLICK3: u16 = 0x2826;
+pub const FLICK4: u16 = 0x2827;
+pub const WHIRR0: u16 = 0x2828;
+pub const WHIRR1: u16 = 0x2829;
+
+pub const OPEN: [u16; 5] = [OPEN0, OPEN1, OPEN2, OPEN3, OPEN4];
+pub const SHUT: [u16; 5] = [SHUT0, SHUT1, SHUT2, SHUT3, SHUT4];
+pub const CREAK: [u16; 5] = [CREAK0, CREAK1, CREAK2, CREAK3, CREAK4];
+pub const STOP: [u16; 5] = [STOP0, STOP1, STOP2, STOP3, STOP4];
+pub const FREE: [u16; 5] = [FREE0, FREE1, FREE2, FREE3, FREE4];
+pub const SEAT: [u16; 5] = [SEAT0, SEAT1, SEAT2, SEAT3, SEAT4];
+pub const CONE: [u16; 5] = [CONE0, CONE1, CONE2, CONE3, CONE4];
+pub const FLICK: [u16; 5] = [FLICK0, FLICK1, FLICK2, FLICK3, FLICK4];
+pub const WHIRR: [u16; 2] = [WHIRR0, WHIRR1];

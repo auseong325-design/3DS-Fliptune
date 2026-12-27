@@ -1,0 +1,72 @@
+[workspace]
+members = ["core", "probe", "app", "crates/*", "tools/soft", "tools/desk", "tools/hostile", "tools/songs", "tools/ears", "tools/pages", "tools/chip", "codec/rs"]
+default-members = ["core", "app", "crates/base", "crates/link", "crates/text", "crates/media", "crates/image", "crates/pack", "crates/dsp", "crates/engine", "crates/play", "crates/library", "crates/draw", "crates/view", "crates/table", "crates/shell", "tools/soft", "tools/desk", "tools/hostile", "tools/songs", "tools/ears", "tools/pages", "codec/rs"]
+resolver = "2"
+
+[workspace.package]
+version = "1.0.2"
+edition = "2021"
+
+[workspace.dependencies]
+libm = "0.2"
+ft-base = { path = "crates/base" }
+ft-text = { path = "crates/text" }
+ft-media = { path = "crates/media" }
+ft-image = { path = "crates/image" }
+ft-pack = { path = "crates/pack" }
+ft-dsp = { path = "crates/dsp" }
+ft-engine = { path = "crates/engine" }
+ft-play = { path = "crates/play" }
+ft-library = { path = "crates/library" }
+ft-draw = { path = "crates/draw" }
+ft-view = { path = "crates/view" }
+ft-table = { path = "crates/table" }
+ft-shell = { path = "crates/shell" }
+ft-soft = { path = "tools/soft" }
+ft-codec = { path = "codec/rs" }
+
+# Pictures and long tests on the PC: built again in a second after a change. The console gets `app`.
+[profile.release]
+opt-level = 3
+lto = false
+codegen-units = 16
+incremental = true
+panic = "abort"
+debug = false
+
+# The console. What runs for every sample, corner or letter is made fast, the rest small: 16 KB of code fit into the cache.
+# In crates that are made small a function that tools/count finds too dear gets `#[optimize(speed)]`.
+[profile.app]
+inherits = "release"
+opt-level = "s"
+lto = true
+codegen-units = 1
+incremental = false
+debug = "line-tables-only"
+[profile.app.package]
+ft-dsp = { opt-level = 3 }
+ft-engine = { opt-level = 3 }
+ft-codec = { opt-level = 3 }
+ft-image = { opt-level = 3 }
+ft-pack = { opt-level = 3 }
+ft-draw = { opt-level = 3 }
+libm = { opt-level = 3 }
+# the same with its checks on
+[profile.careful]
+inherits = "app"
+debug-assertions = true
+overflow-checks = true
+
+# tools/desk catches the panics of the player and ends its threads by unwinding
+[profile.desk]
+inherits = "release"
+panic = "unwind"
+debug = "line-tables-only"
+
+# tests with optimisation: some of them play for hours of made-up time
+[profile.test]
+opt-level = 2
+debug = "line-tables-only"
+
+[profile.dev]
+opt-level = 1

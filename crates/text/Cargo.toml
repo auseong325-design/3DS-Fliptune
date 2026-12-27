@@ -1,0 +1,13 @@
+[package]
+name = "ft-text"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "Hangul, search, order, old character sets, line breaking"
+
+[dependencies]
+ft-base.workspace = true
+
+[features]
+# See src/marks.rs
+marks = []

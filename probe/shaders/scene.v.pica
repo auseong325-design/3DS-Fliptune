@@ -1,0 +1,52 @@
+; SPDX-License-Identifier: GPL-3.0-only
+.fvec projection[4], modelView[4]
+.constf k(0.0, 1.0, 0.5, 0.00392156862745098)
+.out outpos position
+.out outclr color
+.out outtc0 texcoord0
+.out outtc1 texcoord1
+.out outnq  normalquat
+.out outview view
+.alias inpos v0
+.alias innrm v1
+.alias inuv  v2
+.alias incol v3
+.proc main
+	mov r0.xyz, inpos
+	mov r0.w, k.yyyy
+	dp4 r1.x, modelView[0], r0
+	dp4 r1.y, modelView[1], r0
+	dp4 r1.z, modelView[2], r0
+	mov r1.w, k.yyyy
+	dp4 outpos.x, projection[0], r1
+	dp4 outpos.y, projection[1], r1
+	dp4 outpos.z, projection[2], r1
+	dp4 outpos.w, projection[3], r1
+	mov outview, -r1
+	mov outtc0, inuv
+	mul outclr, k.wwww, incol
+	dp3 r2.x, modelView[0], innrm
+	dp3 r2.y, modelView[1], innrm
+	dp3 r2.z, modelView[2], innrm
+	dp3 r3.x, r2, r2
+	rsq r3.x, r3.x
+	mul r2.xyz, r2.xyz, r3.x
+	; the room mirrored by a glossy part is looked up by the direction it faces
+	mov r4, k.zzxx
+	mul r8.xy, k.zz, r2.xy
+	add r4.xy, r4.xy, r8.xy
+	mov outtc1, r4
+	; the normal as a turn away from +z
+	mov r5, k.yxxx
+	add r6.x, k.y, r2.z
+	mul r6.x, k.z, r6.x
+	cmp k.x, ge, ge, r6.x
+	rsq r6.x, r6.x
+	mul r7.xyz, k.zzz, r2.xyz
+	jmpc cmp.x, flat
+	rcp r5.z, r6.x
+	mul r5.xy, r7.xy, r6.x
+flat:
+	mov outnq, r5
+	end
+.end

@@ -1,0 +1,76 @@
+# Three buttons get the newer duties by hand (a note on the song, the drawer, the upper screen) and do them while a song plays.
+wait 9s
+touch 96 14
+wait 1s
+press A
+wait 2s
+expect playing
+touch 288 14
+wait 1s
+touch 197 44
+wait 1s
+press DOWN
+wait 200ms
+press DOWN
+wait 200ms
+press DOWN
+wait 200ms
+press DOWN
+wait 200ms
+press A
+wait 1s
+press R
+wait 1s
+touch 240 98
+wait 500ms
+press B
+wait 700ms
+press DOWN
+wait 200ms
+press A
+wait 1s
+press R
+wait 1s
+touch 90 98
+wait 500ms
+press B
+wait 700ms
+press DOWN
+wait 200ms
+press A
+wait 1s
+press R
+wait 1s
+touch 60 125
+wait 500ms
+press B
+wait 700ms
+shot 0-given
+touch 32 14
+wait 2s
+look
+shot 1-play
+press SELECT
+wait 1500ms
+shot 2-upper
+press SELECT
+wait 1500ms
+shot 3-upper
+press SELECT
+wait 1500ms
+shot 4-upper
+press X
+wait 3s
+shot 5-note
+press B
+wait 1500ms
+shot 6-back
+press Y
+wait 2500ms
+shot 7-drawer
+press B
+wait 1500ms
+shot 8-back
+expect playing
+look
+close

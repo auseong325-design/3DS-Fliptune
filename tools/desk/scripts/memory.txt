@@ -1,0 +1,46 @@
+# Where the ordinary memory goes. With 20,000 songs: desk memory tools/desk/scripts/memory.txt --card FOLDER
+# The first start: the whole card is read while music plays, the covers are made, the index is written.
+wait 5s
+wait 60s
+play mixed
+wait 60s
+wait 240s
+wait 600s
+wait 600s
+touch 96 14
+wait 2s
+pad 0 -1 for 20s
+wait 5s
+# the second one: the index of the last time, then another library beside it while the card is looked through
+again
+wait 1s
+wait 3s
+play mixed
+wait 30s
+touch 96 14
+wait 2s
+set Theme 1
+wait 5s
+set Theme 2
+wait 5s
+set Theme 3
+wait 5s
+set Theme 4
+wait 5s
+set Theme 0
+wait 5s
+touch 224 14
+wait 5s
+touch 160 14
+wait 5s
+touch 96 14
+press Y
+wait 1s
+touch 60 120
+wait 10s
+press B
+press B
+lid close
+wait 300s
+lid open
+wait 5s

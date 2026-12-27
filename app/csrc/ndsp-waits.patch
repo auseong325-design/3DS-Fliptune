@@ -1,0 +1,171 @@
+--- a/ndsp_bounded.c
++++ b/ndsp_bounded.c
+@@ -45,7 +45,11 @@
+ 	{
+ 		Result rc = svcWaitSynchronization(irqEvent, timeout_ns);
+ 		if (R_FAILED(rc))
+-			svcBreak(USERBREAK_PANIC); // Shouldn't happen.
++		{	// Shouldn't happen. Callers ask again, so give the processor away instead of ending the program.
++			LightLock_Unlock(&ndspMutex);
++			svcSleepThread(4888000);
++			return false;
++		}
+ 
+ 		waitOk = R_DESCRIPTION(rc) != RD_TIMEOUT;
+ 	}
+@@ -254,20 +258,36 @@
+ 	}
+ 
+ 	u16 val = resume ? 2 : 0;
+-	DSP_WriteProcessPipe(2, &val, 4);
++	u16 say[2] = {val, 0}; // four bytes are sent
++	DSP_WriteProcessPipe(2, say, 4);
+ 
+ 	DSP_SetSemaphore(0x4000);
+-	ndspWaitForIrq(U64_MAX);
++	// Normally answered within a few sound frames. A program that never answers is an error, not a reason to wait for ever.
++	if (!ndspWaitForIrq(2000000000ULL))
++	{
++		rc = MAKERESULT(RL_PERMANENT, RS_INTERNAL, RM_DSP, RD_TIMEOUT);
++		goto _fail4;
++	}
+ 
++	val = 0;
+ 	DSP_ReadPipeIfPossible(2, 0, &val, sizeof(val), NULL);
+ 
+-	u16 vars[16];
+-	DSP_ReadPipeIfPossible(2, 0, vars, val*2, NULL);
+-	for (unsigned i = 0; i < val; i ++)
++	u16 vars[16] = {0};
++	memset(ndspVars, 0, sizeof(ndspVars));
++	if (val <= 16)
++		DSP_ReadPipeIfPossible(2, 0, vars, val*2, NULL);
++	for (unsigned i = 0; i < val && val <= 16; i ++)
+ 	{
+ 		DSP_ConvertProcessAddressFromDspDram(vars[i],           (u32*)&ndspVars[i][0]);
+ 		DSP_ConvertProcessAddressFromDspDram(vars[i] | 0x10000, (u32*)&ndspVars[i][1]);
+ 	}
++	// The code after this writes through these without looking.
++	for (unsigned i = 0; i < 7; i ++)
++		if (!ndspVars[i][0] || !ndspVars[i][1])
++		{
++			rc = MAKERESULT(RL_PERMANENT, RS_INTERNAL, RM_DSP, RD_INVALID_SIZE);
++			goto _fail4;
++		}
+ 
+ 	DSP_SetSemaphore(0x4000);
+ 	frameCount = 0;
+@@ -292,18 +312,23 @@
+ 	}
+ 	return 0;
+ 
++_fail4:
++	svcCloseHandle(dspSem);
++	dspSem = 0;
+ _fail3:
+ 	DSP_RegisterInterruptEvents(0, 2, 2);
+ _fail2:
+ 	svcCloseHandle(irqEvent);
++	irqEvent = 0;
+ _fail1:
+ 	return rc;
+ }
+ 
+ static void ndspFinalize(bool suspend)
+ {
+-	u16 val = suspend ? 3 : 1;
+-	DSP_WriteProcessPipe(2, &val, 4);
++	u16 val = 0;
++	u16 say[2] = {suspend ? 3 : 1, 0}; // four bytes are sent
++	DSP_WriteProcessPipe(2, say, 4);
+ 
+ 	// About 0.5 s; a stalled DSP never answers.
+ 	for (int tries = 0; tries < 100; ++tries)
+@@ -341,1 +366,3 @@ static void ndspHookCallback(DSP_HookType hook)
+-	switch (hook)
++	extern void ft_dsp_suspend(bool asleep);
++	if (hook == DSPHOOK_ONSLEEP) ft_dsp_suspend(true);
++	switch (hook)
+@@ -352,9 +379,10 @@
+ 		case DSPHOOK_ONWAKEUP:
+ 			if (bSleeping)
+ 			{
++				// Without its DSP program the output stays silent and ndspExit still works, as after a cancel.
+ 				Result res = ndspInitialize(true);
+ 				if (R_FAILED(res))
+-					svcBreak(USERBREAK_PANIC); // Shouldn't happen.
++					bCancelReceived = true;
+ 
+ 				bSleeping = false;
+ 				bEnteringSleep = false;
+@@ -380,1 +408,3 @@
++	if (hook == DSPHOOK_ONWAKEUP || hook == DSPHOOK_ONCANCEL)
++		ft_dsp_suspend(false);
+ }
+@@ -395,7 +425,12 @@
+ 	// If we are sleeping, wait for the DSP to wake up
+ 	if (bSleeping)
+ 	{
+-		LightEvent_Wait(&sleepEvent);
++		// Bounded so ndspExit can stop the thread even if the console never told us that it woke up.
++		while (LightEvent_WaitTimeout(&sleepEvent, 100000000LL))
++		{
++			if (!ndspThreadRun)
++				return;
++		}
+ 		LightEvent_Clear(&sleepEvent);
+ 	}
+ 
+@@ -407,10 +442,11 @@
+ 	}
+ 
+ 	// In any other case - wait for the DSP to notify us
+-	// Bounded so ndspExit can stop the thread.
++	// Bounded so ndspExit can stop the thread. About to sleep: whoever says so comes after this thread and wants the lock that
++	// is held during the wait, so going round here would keep him out for ever.
+ 	while (!ndspWaitForIrq(100000000ULL))
+ 	{
+-		if (!ndspThreadRun || !irqEvent)
++		if (!ndspThreadRun || !irqEvent || bEnteringSleep)
+ 			break;
+ 	}
+ 	if (!ndspThreadRun)
+@@ -437,7 +473,6 @@
+ static void ndspThreadMain(void* arg)
+ {
+ 	(void)arg;
+-	ndspThreadRun = true;
+ 	while (ndspThreadRun)
+ 	{
+ 		ndspSync();
+@@ -563,8 +598,13 @@
+ 	ndspUpdateMaster(); // official sw does this upfront, not sure what's the point
+ 	// TODO: initialize effect params
+ 
+-	ndspThread = threadCreate(ndspThreadMain, 0x0, NDSP_THREAD_STACK_SIZE, 0x18, -2, true);
+-	if (!ndspThread) goto _fail3;
++	ndspThreadRun = true;
++	ndspThread = threadCreate(ndspThreadMain, 0x0, NDSP_THREAD_STACK_SIZE, 0x18, -2, false);
++	if (!ndspThread)
++	{
++		rc = MAKERESULT(RL_PERMANENT, RS_OUTOFRESOURCE, RM_DSP, RD_OUT_OF_MEMORY);
++		goto _fail3;
++	}
+ 
+ 	dspHook(&ndspHookCookie, ndspHookCallback);
+ 	return 0;
+@@ -590,9 +630,12 @@
+ 
++	Handle worker = threadGetHandle(ndspThread); // the thread cannot finish until the next store
+ 	ndspThreadRun = false;
+-	threadJoin(ndspThread, U64_MAX);
++	if (svcWaitSynchronization(worker, U64_MAX) == 0)
++		threadFree(ndspThread);
++	ndspThread = NULL;
+ 
+ 	dspUnhook(&ndspHookCookie);
+-	if (!bCancelReceived)
++	if (!bCancelReceived && !bSleeping) // asleep its program has said goodbye already
+ 		ndspFinalize(false);
+ 
+ 	bEnteringSleep = false;

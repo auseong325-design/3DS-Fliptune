@@ -1,0 +1,14 @@
+[package]
+name = "ft-soft"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "Draws a frame on the PC the way the console's picture chip would"
+
+[dependencies]
+ft-base.workspace = true
+ft-draw.workspace = true
+
+[dev-dependencies]
+ft-image.workspace = true
+ft-text.workspace = true

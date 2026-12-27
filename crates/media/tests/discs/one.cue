@@ -1,0 +1,17 @@
+REM GENRE Test
+PERFORMER "Nobody Inc"
+TITLE "Open Rooms"
+FILE "one.bin" BINARY
+  TRACK 01 AUDIO
+    TITLE "First Light"
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    TITLE "Second Room"
+    PERFORMER "Guest"
+    INDEX 00 00:00:23
+    INDEX 01 00:00:28
+  TRACK 03 AUDIO
+    TITLE "Third"
+    INDEX 01 00:00:58
+  TRACK 04 MODE1/2352
+    INDEX 01 00:01:24

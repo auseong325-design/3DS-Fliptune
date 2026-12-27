@@ -1,0 +1,57 @@
+# desk --old --seed 5 --songs 24 --least 9
+# A walk through the whole player, for `desk every`: something goes wrong at each of its steps
+wait 1200ms
+play songs
+wait 1s
+touch 96 14
+wait 300ms
+drag 100 180 to 100 60 for 200ms
+wait 200ms
+touch 160 120
+wait 500ms
+press SELECT
+press R
+wait 1s
+set Theme 1
+wait 1s
+touch 32 14
+wait 1s
+set Theme 2
+wait 1s
+touch 96 14
+wait 300ms
+press Y
+wait 300ms
+touch 60 120
+wait 500ms
+press B
+press B
+touch 224 14
+wait 800ms
+touch 60 90
+wait 1500ms
+touch 160 120
+wait 1s
+press B
+press B
+touch 224 14
+wait 300ms
+touch 160 150
+wait 1500ms
+touch 100 100
+wait 500ms
+lid close
+wait 12s
+lid open
+wait 500ms
+home
+wait 1s
+back
+wait 1s
+set Eq 3
+set Level 2
+wait 12s
+touch 288 14
+wait 1s
+touch 32 14
+wait 25s

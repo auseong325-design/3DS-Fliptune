@@ -1,0 +1,25 @@
+[package]
+name = "ft-shell"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+description = "The player itself, without the console"
+
+[dependencies]
+libm.workspace = true
+ft-base.workspace = true
+ft-text.workspace = true
+ft-media.workspace = true
+ft-image.workspace = true
+ft-dsp.workspace = true
+ft-engine.workspace = true
+ft-play.workspace = true
+ft-library.workspace = true
+ft-draw.workspace = true
+ft-view.workspace = true
+ft-table.workspace = true
+ft-drawer = { path = "../drawer" }
+ft-video = { path = "../video" }
+
+[dev-dependencies]
+ft-link = { path = "../link" }

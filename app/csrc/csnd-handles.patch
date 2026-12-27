@@ -1,0 +1,28 @@
+--- csnd.c
++++ csnd.c
+@@ -206,2 +206,2 @@
+-		ret = -1;
+-		goto cleanup1;
++		ret = -1;
++		goto cleanup2;
+@@ -216,4 +216,7 @@
+-	if (R_SUCCEEDED(ret)) return 0;
+-
+-cleanup2:
+-	svcCloseHandle(csndSharedMemBlock);
++	if (R_SUCCEEDED(ret)) return 0;
++	svcUnmapMemoryBlock(csndSharedMemBlock, (u32)csndSharedMem);
++
++cleanup2:
++	svcCloseHandle(csndMutex);
++	svcCloseHandle(csndSharedMemBlock);
++	CSND_Shutdown();
+@@ -242,2 +245,3 @@
+-	CSND_Shutdown();
+-	svcCloseHandle(csndHandle);
++	CSND_Shutdown();
++	svcCloseHandle(csndMutex);
++	svcCloseHandle(csndHandle);
+@@ -277 +281 @@
+-	u32* ret = (u32*)&ptr[4];
++	u32* ret = (u32*)&csndSharedMem[(csndCmdCurOff + 8) >> 2];

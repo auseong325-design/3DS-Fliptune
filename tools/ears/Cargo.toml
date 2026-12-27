@@ -1,0 +1,13 @@
+[package]
+name = "ft-ears"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+description = "Real songs through the player's readers, decoders and engine, beside FFmpeg"
+
+[dependencies]
+ft-base.workspace = true
+ft-codec.workspace = true
+ft-dsp.workspace = true
+ft-engine.workspace = true
+ft-media.workspace = true

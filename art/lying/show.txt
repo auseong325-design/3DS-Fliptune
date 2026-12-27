@@ -1,0 +1,139 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+to 177 88
+wait .1
+shot pressed
+up
+wait .5
+film turn 8 0.4
+to 160 20
+to 260 20 .3
+up
+wait .8
+shot lying
+hold X
+hold -
+wait 1
+hold Y
+hold -
+wait 1
+shot whole
+to 160 60
+to 135 60 .3
+shot half
+to 60 60 .3
+up
+wait .6
+shot whole lying
+hold X
+hold -
+wait 1
+film shut 8 0.7
+hold A
+hold -
+wait 1.2
+shot shut
+film open 8 0.8
+hold A
+hold -
+wait 1.4
+hold Y
+hold -
+wait 1
+to 160 90
+up
+wait 1.2
+shot link
+wait 2.4
+shot service
+hold A
+hold -
+wait .4
+shot offer
+hold A
+hold -
+wait 2
+shot get
+wait 4
+shot got
+hold A
+hold -
+wait 1
+shot ready
+hold A
+hold -
+wait .3
+hold A
+hold -
+film fly 8 1.6
+wait .3
+hold B
+hold -
+wait .35
+hold B
+hold -
+wait .35
+hold B
+hold -
+wait .4
+shot fly
+wait 3
+shot over
+new
+pause
+wait 13
+shot dark
+to 109 122
+wait .1
+shot woken
+up
+# the bill, and a telephone whose owner does not want one
+new
+play
+wait 1
+to 160 90
+up
+wait 3.6
+hold DOWN
+hold -
+wait .3
+hold A
+hold -
+wait .5
+shot bill
+to 123 74 .1
+up
+wait .6
+to 160 90
+up
+wait .6
+shot off
+# both eyes, near, lying, whole and folded; then whole and turned in the hand
+new
+wait 1
+eyes both near
+to 160 20
+to 260 20 .3
+up
+wait 1
+eyes both lying
+hold X
+hold -
+wait 1
+hold Y
+hold -
+wait 1.2
+eyes both whole
+hold A
+hold -
+wait 1.4
+eyes both shut
+hold A
+hold -
+wait 1.4
+to 30 200
+to 110 150 .4
+up
+wait 1.2
+shot turned whole

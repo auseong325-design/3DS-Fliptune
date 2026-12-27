@@ -1,0 +1,161 @@
+--- a/libavcodec/bonk.c
++++ b/libavcodec/bonk.c
+@@ -25,6 +25,7 @@
+ #include "decode.h"
+ #define BITSTREAM_READER_LE
+ #include "get_bits.h"
++#include "rare.h"
+ 
+ typedef struct BitCount {
+     uint8_t bit;
+@@ -52,6 +53,7 @@
+     int *input_samples;
+     uint8_t quant[2048];
+     BitCount *bits;
++    int runs;
+ } BonkContext;
+ 
+ static av_cold int bonk_close(AVCodecContext *avctx)
+@@ -121,7 +123,9 @@
+     if (!s->samples[0] || !s->samples[1])
+         return AVERROR(ENOMEM);
+ 
+-    s->bits = av_calloc(s->max_framesize * 8, sizeof(*s->bits));
++    // one for every bit of a packet took 4 MB: a list has a few runs for each of its numbers
++    s->runs = FFMAX(s->samples_per_packet, 2048) * 16;
++    s->bits = av_calloc(s->runs, sizeof(*s->bits));
+     if (!s->bits)
+         return AVERROR(ENOMEM);
+ 
+@@ -168,7 +172,7 @@
+     while (n_zeros < entries) {
+         int steplet = step >> 8;
+ 
+-        if (get_bits_left(&s->gb) <= 0)
++        if (get_bits_left(&s->gb) <= 0 || x + 2 > s->runs)
+             return AVERROR_INVALIDDATA;
+ 
+         if (!get_bits1(&s->gb)) {
+@@ -269,16 +273,9 @@
+ 
+ static int predictor_calc_error(int *k, int *state, int order, int error)
+ {
+-    int i, x = error - (unsigned)shift_down(k[order-1] * (unsigned)state[order-1], LATTICE_SHIFT);
+-    int *k_ptr = &(k[order-2]),
+-        *state_ptr = &(state[order-2]);
++    int x = error - (unsigned)shift_down(k[order-1] * (unsigned)state[order-1], LATTICE_SHIFT);
+ 
+-    for (i = order-2; i >= 0; i--, k_ptr--, state_ptr--) {
+-        unsigned k_value = *k_ptr, state_value = *state_ptr;
+-
+-        x -= (unsigned) shift_down(k_value * (unsigned)state_value, LATTICE_SHIFT);
+-        state_ptr[1] = state_value + shift_down(k_value * x, LATTICE_SHIFT);
+-    }
++    x = ft_bonk_taps(k + order - 1, state + order - 1, order - 1, x);
+ 
+     // don't drift too far, to avoid overflows
+     x = av_clip(x, -(SAMPLE_FACTOR << 16), SAMPLE_FACTOR << 16);
+--- a/libavcodec/interplayacm.c
++++ b/libavcodec/interplayacm.c
+@@ -100,7 +100,8 @@
+         av_log(avctx, AV_LOG_ERROR, "Block of %d samples is too large\n", s->block_len);
+         return AVERROR_INVALIDDATA;
+     }
+-    s->max_framesize = s->block_len;
++    // Bytes of a block in the worst case: for each column 5 bits, for each number 16.
++    s->max_framesize = 2 * s->block_len + s->cols + 8;
+ 
+     s->block   = av_calloc(s->block_len, sizeof(int));
+     s->wrapbuf = av_calloc(s->wrapbuf_len, sizeof(int));
+--- a/libavcodec/rka.c
++++ b/libavcodec/rka.c
+@@ -27,6 +27,11 @@
+ #include "codec_internal.h"
+ #include "bytestream.h"
+ #include "decode.h"
++#include "rare.h"
++
++/* The sound before a segment, and the longest segment there is: at 192 kHz */
++#define HISTORY 2560
++#define ROOM (HISTORY + 35664)
+ 
+ typedef struct ACoder {
+     GetByteContext gb;
+@@ -78,8 +83,8 @@
+ 
+     Model64 mdl64[4][11];
+ 
+-    int32_t buf0[131072+2560];
+-    int32_t buf1[131072+2560];
++    int32_t buf0[ROOM];
++    int32_t buf1[ROOM];
+ } ChContext;
+ 
+ typedef struct RKAContext {
+@@ -257,7 +262,7 @@
+     int low;
+ 
+     low = ac->low;
+-    help = ac->high / (unsigned)(freq2 + freq1);
++    help = ft_divide(ac->high, freq2 + freq1, 2);
+     value = ac->value;
+     add = freq1 * help;
+     ac->high = help;
+@@ -325,13 +330,13 @@
+     if (freq == 0)
+         return -1;
+ 
+-    new_high = ac->high / freq;
++    new_high = freq & (freq - 1) ? ft_divide(ac->high, freq, 2) : ac->high >> ff_ctz(freq);
+     ac->high = new_high;
+ 
+     if (new_high == 0)
+         return -1;
+ 
+-    *result = (ac->value - ac->low) / new_high;
++    *result = ft_divide(ac->value - ac->low, new_high, new_high >> 15 ? 1 : 2);
+ 
+     return 0;
+ }
+@@ -677,6 +682,7 @@
+     Model64 *mdl64;
+     int split, val, last_val = 0, ret;
+     unsigned rsize, idx = 3, bits = 0, m = 0;
++    int32_t taps[257];
+ 
+     if (ctx->qfactor == 0) {
+         if (amdl_decode_int(&ctx->fshift, ac, &bits, 15) < 0)
+@@ -696,6 +702,9 @@
+     if (size <= 1)
+         return 0;
+ 
++    for (int i = 0; i < filt.size; i++)
++        taps[filt.size - 1 - i] = filt.coeffs[i] * (i < 15 ? 2U : 1U);
++
+     for (int x = 0; x < size;) {
+         if (amdl_decode_int(&ctx->position, ac, &idx, 10) < 0)
+             return -1;
+@@ -706,7 +715,7 @@
+ 
+         rsize = FFMIN(split, size - x);
+         for (int y = 0; y < rsize; y++, off++) {
+-            int midx, shift = idx, *src, sum = 16;
++            int midx, shift = idx, sum;
+ 
+             if (off >= FF_ARRAY_ELEMS(ctx->buf0))
+                 return -1;
+@@ -725,13 +734,7 @@
+             if (ret < 0)
+                 return -1;
+             last_val = val;
+-            src = &ctx->buf1[off + -1];
+-            for (int i = 0; i < filt.size && i < 15; i++)
+-                sum += filt.coeffs[i] * (unsigned)src[-i];
+-            sum = sum * 2U;
+-            for (int i = 15; i < filt.size; i++)
+-                sum += filt.coeffs[i] * (unsigned)src[-i];
+-            sum = sum >> 6;
++            sum = (int32_t)(ft_rka_taps(taps, &ctx->buf1[off] - filt.size, filt.size) + 32U) >> 6;
+             if (ctx->qfactor == 0) {
+                 if (bits == 0) {
+                     ctx->buf1[off] = sum + val;

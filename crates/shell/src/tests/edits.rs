@@ -1,0 +1,517 @@
+// SPDX-License-Identifier: GPL-3.0-only
+//! What the owner changes: lists, names, files into the tin. On the screens at once, on the card soon after, and never half.
+use super::*;
+use ft_library::lists::List;
+use ft_view::model::{Kind, Note, Playing};
+use ft_view::Shelf;
+
+const LIST: &str = "/3ds/Fliptune/lists/";
+
+/// Everything that was changed is on the card.
+fn calm(b: &mut Bench) {
+    b.until("the card", |b| b.p.worker.calm());
+    b.run(100);
+}
+fn list(b: &Bench, name: &str) -> u32 {
+    b.shown().lists.all.iter().position(|l| l.name == name).unwrap() as u32
+}
+fn titles(b: &Bench, s: Shelf) -> Vec<String> {
+    (0..b.shown().rows(s)).map(|i| b.shown().row(s, i).unwrap().name.into()).collect()
+}
+fn id(b: &Bench, title: &str) -> u32 {
+    (0..b.shown().lib.len() as u32).find(|&i| b.shown().lib.song(i).title == title).unwrap()
+}
+fn text(b: &Bench, path: &str) -> String {
+    String::from_utf8(b.fake.mem.read(path, 1 << 20).unwrap()).unwrap()
+}
+/// The lists as the next start will find them
+fn again(b: Bench) -> Bench {
+    let mut b = Bench::ready(b.leave());
+    b.until("lists", |b| b.shown().listed && b.p.worker.calm());
+    b
+}
+
+#[test]
+fn discarding_an_unwritten_list_leaves_a_neighbour_with_its_name() {
+    for rename in [false, true] {
+        let mut b = Bench::ready(music(1, 3, 60_000));
+        b.until("lists", |b| b.shown().listed);
+        calm(&mut b);
+        if rename {
+            b.wish(Intent::NewList("old".into(), false));
+            calm(&mut b);
+            b = again(b);
+        }
+        let other = format!("{LIST}taken.m3u8");
+        b.fake.mem.put(&other, *b"neighbour");
+        let edit = if rename { Intent::ListName(0, "taken".into()) } else { Intent::NewList("taken".into(), false) };
+        b.view().unwrap().wishes.extend([edit, Intent::ListThrow(0)]);
+        b.fake.wakes[MAIN].store(true, Relaxed);
+        b.main();
+        let m = b.leave();
+        assert_eq!(m.read(&other, 50).unwrap(), b"neighbour");
+        assert_eq!(m.size(&format!("{LIST}old.m3u8")), Err(Error::Missing));
+    }
+}
+#[test]
+fn a_full_list_says_how_many_songs_were_kept() {
+    let mut b = Bench::ready(music(1, 2, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    let limit = ft_library::lists::LONGEST;
+    b.wish(Intent::NewList("가득".into(), false));
+    b.wish(Intent::ListAdd(0, vec![0; limit - 1]));
+    assert_eq!(b.shown().note(), None);
+    b.wish(Intent::ListAdd(0, vec![1, 0]));
+    assert_eq!(b.shown().rows(Shelf::List(0)), limit as u32);
+    assert_eq!(b.shown().note(), Some(Note::NotAll(limit as u32)));
+    assert_eq!(b.shown().row(Shelf::List(0), limit as u32 - 1).unwrap().kind, Kind::Song(1));
+}
+#[test]
+fn a_list_is_made_and_changed() {
+    let mut b = Bench::ready(music(3, 3, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    b.wish(Intent::PlayAll(Shelf::Album(1), false));
+    b.wish(Intent::NewList("밤: 길".into(), true));
+    b.wish(Intent::NewList("밤: 길".into(), false));
+    assert_eq!(titles(&b, Shelf::Lists), ["밤: 길", "밤: 길 2"], "at once");
+    b.wish(Intent::ListMove(0, 2, 0));
+    b.wish(Intent::ListRemove(0, 1));
+    let more = vec![id(&b, "Song 2-1"), id(&b, "Song 2-1")];
+    b.wish(Intent::ListAdd(1, more));
+    calm(&mut b);
+    assert!(b.loud);
+    assert_eq!(titles(&b, Shelf::List(0)), ["Song 1-3", "Song 1-2"]);
+    let first = text(&b, &format!("{LIST}밤_ 길.m3u8"));
+    assert!(first.contains("\n../../../Music/Album 001/03 Song 1-3.au\n"), "{first}");
+    b.wish(Intent::ListName(1, "낮".into()));
+    calm(&mut b);
+    let mut b = again(b);
+    assert_eq!(titles(&b, Shelf::Lists), ["낮", "밤: 길"]);
+    let i = list(&b, "낮");
+    assert_eq!(titles(&b, Shelf::List(i)), ["Song 2-1", "Song 2-1"]);
+    // it plays under its own name after the start, too
+    b.wish(Intent::Play(Shelf::List(i), 1));
+    assert_eq!(b.title(), "Song 2-1");
+    // thrown away, and back out of the tin
+    b.wish(Intent::ListThrow(i));
+    assert_eq!(titles(&b, Shelf::Lists), ["밤: 길"]);
+    calm(&mut b);
+    assert_eq!(b.fake.mem.size(&format!("{LIST}낮.m3u8")), Err(Error::Missing));
+    let tin = ft_drawer::store::list(&*b.fake.mem, "Trash").unwrap();
+    assert_eq!(tin.len(), 1);
+    ft_drawer::store::restore(&*b.fake.mem, &tin[0]).unwrap();
+    b.wish(Intent::Look);
+    b.until("it is back", |b| b.shown().rows(Shelf::Lists) == 2);
+    assert_eq!(titles(&b, Shelf::Lists), ["낮", "밤: 길"]);
+}
+#[test]
+fn a_list_from_elsewhere_goes_into_the_tin_before_its_first_change() {
+    let m = music(2, 2, 60_000);
+    let old = "#EXTM3U\r\n# mine\r\nAlbum 000\\01 Song 0-1.au\r\ngone.mp3\r\nAlbum 001\\02 Song 1-2.au\r\n";
+    m.put("/Music/old.m3u", old.as_bytes());
+    let mut b = Bench::ready(m);
+    b.until("lists", |b| b.shown().rows(Shelf::Lists) == 1);
+    b.wish(Intent::ListMove(0, 1, 0));
+    calm(&mut b);
+    assert_eq!(b.fake.mem.size("/Music/old.m3u"), Err(Error::Missing));
+    let new = text(&b, "/Music/old.m3u8");
+    assert!(new.contains("# mine\n") && new.contains("\ngone.mp3\n"), "{new}");
+    let tin = ft_drawer::store::list(&*b.fake.mem, "Trash").unwrap();
+    assert_eq!((tin.len(), &*tin[0].from), (1, "/Music/old.m3u"));
+    assert_eq!(text(&b, &tin[0].path()), old);
+    b.wish(Intent::ListMove(0, 1, 0));
+    calm(&mut b);
+    assert_eq!(ft_drawer::store::list(&*b.fake.mem, "Trash").unwrap().len(), 1, "only once");
+    let b = again(b);
+    assert_eq!(titles(&b, Shelf::List(0)), ["Song 0-1", "Song 1-2"]);
+}
+#[test]
+fn taking_all_walks_a_folder_once_and_skips_missing_and_broken_files() {
+    let mut b = Bench::ready(music(3, 4, 10_000));
+    b.until("lists", |b| b.shown().listed);
+    let m = &mut b.p.ui.shown;
+    let expected = m.lib.inside(0);
+    assert_eq!(expected.len(), 12);
+    m.broken.push(expected[1]);
+    m.leaving.push(expected[2]);
+    let mut picked = vec![expected[5]];
+    m.select_all(Shelf::Folder(0), &mut picked, 5);
+    assert_eq!(picked, [expected[5], expected[0], expected[3], expected[4], expected[6]]);
+    m.select_all(Shelf::Folder(0), &mut picked, m.list_limit());
+    assert_eq!(picked.len(), 10);
+    assert!(!picked.contains(&expected[1]) && !picked.contains(&expected[2]));
+    let mut all = Vec::new();
+    m.select_all(Shelf::Genre(0), &mut all, m.list_limit());
+    assert_eq!(all.len(), 10);
+    use ft_library::find::Hit;
+    m.found = vec![Hit::Album(0), Hit::Song(expected[1]), Hit::Song(expected[4]), Hit::Song(expected[3])];
+    let mut found = Vec::new();
+    m.select_all(Shelf::Found, &mut found, m.list_limit());
+    assert_eq!(found, [expected[4], expected[3]]);
+    let mut albums = Vec::new();
+    m.select_all(Shelf::Albums, &mut albums, m.list_limit());
+    assert_eq!(albums.len(), 10);
+}
+#[test]
+fn a_file_on_its_way_out_cannot_be_queued_again() {
+    let mut b = Bench::ready(music(1, 3, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    let [a, gone, c] = ["Song 0-1", "Song 0-2", "Song 0-3"].map(|s| id(&b, s));
+    let (path, _) = b.shown().file_of(gone);
+    let row = b.shown().find(Shelf::Songs, Kind::Song(gone)).unwrap();
+    assert_eq!(b.shown().song_of(&path, "/", None), Some(gone));
+    // No worker step between the edit and the requests from the tape and the other pages.
+    let send = |b: &mut Bench, intent| {
+        b.view().unwrap().wishes.push(intent);
+        b.fake.wakes[MAIN].store(true, Relaxed);
+        b.main();
+    };
+    send(&mut b, Intent::Throw(gone));
+    assert!(b.shown().leaving.contains(&gone));
+    assert_eq!(b.shown().song_of(&path, "/", None), None);
+    assert!(b.shown().row(Shelf::Songs, row).unwrap().broken);
+    let remains = ["Song 0-1", "Song 0-3"];
+    send(&mut b, Intent::PlaySide(vec![gone, a, c], 2));
+    assert_eq!(b.title(), "Song 0-3");
+    assert_eq!(titles(&b, Shelf::Queue), remains);
+    for i in [
+        Intent::Relist(vec![a, gone, c]),
+        Intent::Push(gone, true),
+        Intent::Append(Shelf::Songs, row),
+        Intent::Play(Shelf::Songs, row),
+        Intent::PlaySide(vec![gone, a, c], 0),
+    ] {
+        send(&mut b, i);
+        assert_eq!(b.title(), "Song 0-3");
+        assert_eq!(titles(&b, Shelf::Queue), remains);
+    }
+    send(&mut b, Intent::PlayAll(Shelf::Songs, false));
+    assert_eq!(titles(&b, Shelf::Queue), remains);
+    send(&mut b, Intent::Play(Shelf::Songs, 2));
+    assert_eq!(b.title(), "Song 0-3");
+    assert_eq!(titles(&b, Shelf::Queue), remains);
+    b.until("the song has gone", |b| b.shown().lib.len() == 2);
+    assert_eq!(b.shown().song_of(&path, "/", None), None);
+    assert_eq!(titles(&b, Shelf::Queue), remains);
+}
+#[test]
+fn a_song_goes_into_the_tin_while_it_plays() {
+    let m = music(2, 3, 60_000);
+    m.put("/Music/Album 001/02 Song 1-2.lrc", *b"[00:01.00]words");
+    let mut b = Bench::ready(m);
+    b.until("lists", |b| b.shown().listed);
+    let folder = b.shown().lib.song(id(&b, "Song 1-2")).folder;
+    b.wish(Intent::Play(Shelf::Folder(folder), 1));
+    b.wish(Intent::NewList("a".into(), true));
+    let song = id(&b, "Song 1-2");
+    b.wish(Intent::Star(song, true));
+    b.run(1_000);
+    let files = |b: &Bench| b.fake.mem.paths().into_iter().filter(|p| p.contains("1-2")).count();
+    assert_eq!((b.title().as_str(), files(&b)), ("Song 1-2", 2));
+    b.wish(Intent::Throw(song));
+    assert_eq!(b.title(), "Song 1-3", "the next one first");
+    assert_eq!(titles(&b, Shelf::Folder(folder)), ["Song 1-1", "Song 1-3"], "at once");
+    b.until("the card", |b| b.shown().lib.len() == 5);
+    assert_eq!((files(&b), b.shown().stars.len(), b.shown().rows(Shelf::Queue)), (0, 0, 2));
+    assert!(b.loud && b.shown().note().is_none());
+    calm(&mut b);
+    let tin = ft_drawer::store::list(&*b.fake.mem, "Trash").unwrap();
+    assert_eq!((tin.len(), &*tin[0].song.title), (1, "Song 1-2"));
+    // the list keeps a line for it, and everything is as before when it is back
+    let mut b = again(b);
+    assert_eq!(titles(&b, Shelf::List(0)), ["Song 1-1", "Song 1-3"]);
+    ft_drawer::store::restore(&*b.fake.mem, &tin[0]).unwrap();
+    b.wish(Intent::Look);
+    b.until("it is back", |b| b.shown().lib.len() == 6 && b.shown().lists.all[0].songs.len() == 3);
+    assert_eq!((files(&b), b.shown().stars.len()), (2, 1));
+    assert_eq!(titles(&b, Shelf::List(0)), ["Song 1-1", "Song 1-2", "Song 1-3"]);
+}
+#[test]
+fn a_file_gets_another_name() {
+    for playing in [false, true] {
+        let m = music(2, 3, 60_000);
+        m.put("/Music/Album 001/02 Song 1-2.lrc", *b"[00:01.00]words");
+        let mut b = Bench::ready(m);
+        b.until("lists", |b| b.shown().listed);
+        let song = id(&b, "Song 1-2");
+        b.wish(Intent::PlayAll(Shelf::Album(b.shown().lib.song(song).album), false));
+        b.wish(Intent::NewList("a".into(), true));
+        b.wish(Intent::Star(song, true));
+        if playing {
+            b.wish(Intent::Next);
+        }
+        b.run(12_000);
+        let before = b.shown().now();
+        let (ms, title) = (before.ms, before.title.to_string());
+        assert!(!b.shown().free(song, "01 Song 1-1") && !b.shown().free(song, "a/b") && b.shown().free(song, "x"));
+        b.wish(Intent::Rename(song, "02 밤".into()));
+        b.until("the card", |b| b.shown().lib.by_path("/Music/Album 001/02 밤.au").is_some());
+        b.until("sound", |b| b.loud);
+        calm(&mut b);
+        let now = b.shown().now();
+        assert_eq!(now.title, if playing { "밤" } else { &*title });
+        assert!(now.state == Playing::Yes && now.ms >= ms && now.ms < ms + 9_000, "{} {ms}", now.ms);
+        let paths = b.fake.mem.paths();
+        let there = |n: &str| paths.iter().any(|p| p.ends_with(n));
+        assert!(there("/02 밤.au") && there("/02 밤.lrc") && !there("/02 Song 1-2.au") && !there("/02 Song 1-2.lrc"));
+        assert!(text(&b, &format!("{LIST}a.m3u8")).contains("/02 밤.au\n"));
+        let b = again(b);
+        assert_eq!(titles(&b, Shelf::Stars), ["밤"]);
+        assert_eq!(titles(&b, Shelf::List(0)), ["Song 1-1", "밤", "Song 1-3"]);
+        assert_eq!(
+            b.fake.opened.lock().unwrap().iter().filter(|p| p.ends_with(".au")).count(),
+            2,
+            "the present song and the next"
+        );
+    }
+}
+#[test]
+fn a_rename_cannot_spend_the_last_star() {
+    let mem = music(1, 2, 20_000);
+    let old = "/Music/Album 000/01 Song 0-1.au";
+    let new = "/Music/Album 000/new.au";
+    let mut marks = ft_library::Marks::default();
+    for n in 1..ft_library::marks::MOST as u64 {
+        marks.star(n, true);
+    }
+    marks.star(ft_library::mark(old), true);
+    mem.make_dir("/3ds").unwrap();
+    mem.make_dir("/3ds/Fliptune").unwrap();
+    marks.save(&mem).unwrap();
+    let mut b = Bench::ready(mem);
+    b.until("lists", |b| b.shown().listed);
+    let song = id(&b, "Song 0-1");
+    b.wish(Intent::Rename(song, "new".into()));
+    b.until("rename refused", |b| b.shown().note() == Some(Note::NotDone));
+    calm(&mut b);
+    let mem = b.leave();
+    let marks = ft_library::Marks::load(&*mem);
+    assert_eq!(mem.size(new), Err(Error::Missing));
+    assert!(mem.size(old).is_ok() && marks.starred(ft_library::mark(old)));
+    assert_eq!(marks.stars().len(), ft_library::marks::MOST);
+}
+
+#[test]
+fn only_the_size_of_the_letters() {
+    let mut b = Bench::ready(music(1, 2, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    let song = id(&b, "Song 0-1");
+    b.wish(Intent::Star(song, true));
+    b.wish(Intent::Rename(song, "01 SONG 0-1".into()));
+    b.until("the card", |b| {
+        b.shown()
+            .lib
+            .by_path("/music/album 000/01 song 0-1.au")
+            .is_some_and(|i| b.shown().lib.song(i).title == "SONG 0-1")
+    });
+    calm(&mut b);
+    assert!(b.fake.mem.paths().contains(&"/Music/Album 000/01 SONG 0-1.au".into()));
+    let mut b = again(b);
+    let song = b.shown().lib.by_path("/Music/Album 000/01 SONG 0-1.au").unwrap();
+    assert_eq!(b.shown().row(Shelf::Stars, 0).map(|r| r.kind), Some(Kind::Song(song)));
+    b.until("the new spelling", |b| titles(b, Shelf::Stars) == ["SONG 0-1"]);
+}
+#[test]
+fn an_older_save_cannot_confirm_a_refused_queue() {
+    let mut b = Bench::ready(music(1, 3, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    calm(&mut b);
+    let lists = (1..ft_library::lists::MOST).map(|i| List::made(&format!("list {i}"), vec![]));
+    b.p.ui.shown.lists.all = lists.collect();
+    b.wish(Intent::PlayAll(Shelf::Songs, false));
+    b.run(1_000);
+    b.until[WORKER] = b.fake.now.load(Relaxed) + 500_000;
+    b.wish(Intent::NewList("earlier".into(), true));
+    b.wish(Intent::Remove(2));
+    let before = b.shown().saved_queue();
+    b.wish(Intent::NewList("later".into(), true));
+    assert_eq!(b.shown().note(), Some(Note::NotDone));
+    calm(&mut b);
+    assert!(b.fake.mem.size(&format!("{LIST}earlier.m3u8")).is_ok());
+    assert_eq!(b.fake.mem.size(&format!("{LIST}later.m3u8")), Err(Error::Missing));
+    assert_eq!(b.shown().saved_queue(), before);
+}
+
+#[test]
+fn only_a_queue_written_to_the_card_confirms_the_save() {
+    let mut b = Bench::ready(music(1, 3, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    calm(&mut b);
+    b.wish(Intent::NewList("first".into(), true));
+    assert_eq!(b.shown().saved_queue(), 0);
+    calm(&mut b);
+    let saved = b.shown().saved_queue();
+    assert_ne!(saved, 0);
+    b.wish(Intent::NewList("empty".into(), false));
+    calm(&mut b);
+    assert_eq!(b.shown().saved_queue(), saved);
+    b.fake.errors.store(u32::MAX, Relaxed);
+    b.fake.full.store(true, Relaxed);
+    b.wish(Intent::NewList("second".into(), true));
+    b.until("card full", |b| b.shown().note() == Some(Note::CardFull));
+    assert_eq!(b.shown().saved_queue(), saved);
+}
+
+#[test]
+fn a_card_that_takes_nothing() {
+    for full in [false, true] {
+        let mut b = Bench::ready(music(1, 3, 60_000));
+        b.until("lists", |b| b.shown().listed);
+        calm(&mut b);
+        b.run(70_000);
+        while b.shown().note().is_some() {}
+        b.fake.errors.store(u32::MAX, Relaxed);
+        b.fake.full.store(full, Relaxed);
+        let song = id(&b, "Song 0-2");
+        let folder = b.shown().lib.song(song).folder;
+        b.wish(Intent::NewList("a".into(), false));
+        b.wish(Intent::Throw(song));
+        assert_eq!((b.shown().rows(Shelf::Lists), b.shown().rows(Shelf::Folder(folder))), (1, 2));
+        let what = if full { Note::CardFull } else { Note::CardLocked };
+        b.until("a word", |b| b.shown().note() == Some(what.clone()));
+        // what is shown is what is there
+        b.until("back", |b| (b.shown().rows(Shelf::Lists), b.shown().rows(Shelf::Folder(folder))) == (0, 3));
+        assert_eq!(b.shown().lib.len(), 3);
+        b.fake.errors.store(0, Relaxed);
+        b.wish(Intent::Throw(song));
+        b.until("the card", |b| b.shown().lib.len() == 2);
+    }
+}
+#[test]
+fn nothing_is_lost_when_the_player_is_left_at_once() {
+    let mut b = Bench::ready(music(2, 2, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    b.wish(Intent::PlayAll(Shelf::Album(0), false));
+    let (one, two) = (id(&b, "Song 0-2"), id(&b, "Song 1-1"));
+    b.wish(Intent::Star(two, true));
+    for i in [Intent::NewList("a".into(), true), Intent::Throw(one), Intent::Rename(two, "x".into())] {
+        b.view().unwrap().wishes.push(i);
+    }
+    b.fake.wakes[MAIN].store(true, Relaxed);
+    b.main();
+    let mut b = Bench::ready(b.leave());
+    b.until("lists", |b| {
+        b.shown().listed && b.shown().lib.len() == 3 && b.shown().lib.by_path("/Music/Album 001/x.au").is_some()
+    });
+    assert_eq!((titles(&b, Shelf::Stars), titles(&b, Shelf::Lists)), (vec!["x".into()], vec!["a".into()]));
+    assert_eq!(b.shown().lists.all[0].lost, 1);
+}
+/// The card is pulled out after every single write, and read by the next start.
+#[test]
+fn a_cut_at_every_write() {
+    let mut whole = 0;
+    for cut in 1..200 {
+        let m = music(1, 3, 20_000);
+        m.put("/Music/Album 000/02 Song 0-2.lrc", *b"words");
+        m.put("/Music/l.m3u", *b"Album 000/03 Song 0-3.au\n#x\n");
+        let mut b = Bench::ready(m);
+        b.until("lists", |b| b.shown().listed);
+        calm(&mut b);
+        let (one, two) = (id(&b, "Song 0-2"), id(&b, "Song 0-1"));
+        b.wish(Intent::Star(two, true));
+        // The rename must preserve a saved star. Its first write may wait a minute.
+        b.run(70_000);
+        assert!(ft_library::Marks::load(&*b.fake.mem).starred(b.shown().lib.mark(two)), "before cut {cut}");
+        b.wish(Intent::PlayAll(Shelf::Songs, false));
+        b.wish(Intent::Toggle);
+        b.fake.cut.store(cut, Relaxed);
+        for i in [Intent::NewList("a".into(), true), Intent::ListAdd(0, vec![two]), Intent::Throw(one)] {
+            b.wish(i);
+        }
+        b.wish(Intent::Rename(two, "01 x".into()));
+        b.run(30_000);
+        let done = b.fake.cut.swap(0, Relaxed) > 1;
+        whole += done as u32;
+        let mem = b.fake.mem.clone();
+        drop(b);
+        let mut b = Bench::ready(mem);
+        calm(&mut b);
+        let paths = b.fake.mem.paths();
+        let there = |end: &str| paths.iter().filter(|p| p.ends_with(end) && p.starts_with("/Music")).count();
+        let tin = ft_drawer::store::list(&*b.fake.mem, "Trash").unwrap();
+        let song = tin.iter().filter(|n| n.from.ends_with(".au")).count();
+        assert_eq!(there("Song 0-2.au") + song, 1, "{cut}");
+        assert_eq!(there("Song 0-2.lrc"), 1 - song, "{cut}");
+        assert_eq!((there("Song 0-1.au") + there("01 x.au"), there("Song 0-3.au")), (1, 1), "{cut}");
+        assert_eq!(titles(&b, Shelf::Stars).len(), 1, "{cut}");
+        assert_eq!(b.shown().lib.len(), 3 - song, "{cut}");
+        // the old list, or the new one and the old one in the tin
+        let old = there("/l.m3u") > 0 || tin.iter().any(|n| n.from == "/Music/l.m3u");
+        let l = b.shown().lists.all.iter().find(|l| l.name == "l").unwrap();
+        assert!(old && [1, 2].contains(&(l.songs.len() as u32 + l.lost)), "{cut} {l:?}");
+        assert!(!done || (song, there("01 x.au"), there("/l.m3u8")) == (1, 1, 1), "{cut}");
+        if done {
+            break;
+        }
+    }
+    assert_eq!(whole, 1);
+}
+/// Ten thousand things that fingers can do with lists and the queue, while songs come and go and get names. In the end the
+/// card holds what the screens show.
+#[test]
+fn ten_thousand_changes() {
+    let mut b = Bench::ready(music(5, 6, 20_000));
+    b.until("lists", |b| b.shown().listed);
+    b.wish(Intent::PlayAll(Shelf::Songs, false));
+    let mut r = ft_base::Rng::new(9);
+    // the lists as they have to be, by the paths of their songs
+    let paths = |b: &Bench, l: &List| l.songs.iter().map(|&s| b.shown().lib.song(s).path()).collect::<Vec<_>>();
+    let mut n = 0;
+    for step in 0..10_000 {
+        let songs = b.shown().lib.len() as u32;
+        let lists = b.shown().lists.all.len() as u32;
+        let any = |r: &mut ft_base::Rng, n: u32| r.below(n.max(1));
+        let l = any(&mut r, lists);
+        let rows = b.shown().rows(Shelf::List(l));
+        let queue = b.shown().rows(Shelf::Queue);
+        let i = match r.below(40) {
+            0 if lists < 12 => Intent::NewList(["a", "B", "밤", "x:y"][r.below(4) as usize].into(), r.below(2) == 0),
+            1 if lists > 4 => Intent::ListThrow(l),
+            2 => Intent::ListName(l, ["a", "b", "낮", "?"][r.below(4) as usize].into()),
+            3 if songs > 12 && r.below(9) == 0 => Intent::Throw(any(&mut r, songs)),
+            4 if r.below(4) == 0 => {
+                n += 1;
+                Intent::Rename(any(&mut r, songs), format!("{n} 이름"))
+            }
+            5 => Intent::PlayAll(Shelf::List(l), r.below(2) == 0),
+            6 => Intent::Shuffle(r.below(2) == 0),
+            7 => Intent::Next,
+            8 => Intent::Toggle,
+            9..12 => Intent::Remove(any(&mut r, queue)),
+            12..15 => Intent::Move(any(&mut r, queue), any(&mut r, queue)),
+            15..18 => Intent::Push(any(&mut r, songs), r.below(3) > 0),
+            18..20 => Intent::Append(Shelf::Songs, any(&mut r, songs)),
+            20..26 => Intent::ListAdd(l, (0..r.below(4)).map(|_| r.below(songs)).collect()),
+            26..32 => Intent::ListRemove(l, any(&mut r, rows)),
+            _ => Intent::ListMove(l, any(&mut r, rows), any(&mut r, rows)),
+        };
+        b.view().unwrap().wishes.push(i);
+        b.fake.wakes[MAIN].store(true, Relaxed);
+        if r.below(8) == 0 {
+            b.run(5 + 5 * r.below(100) as u64);
+        }
+        if step % 1_000 == 999 {
+            calm(&mut b);
+            let shown: Vec<_> =
+                b.shown().lists.all.iter().map(|l| (l.name.clone(), l.path.clone(), paths(&b, l))).collect();
+            let lib = b.shown().lib.clone();
+            let mut card = ft_library::Lists::default();
+            while !card.step(&*b.fake.mem, &lib).unwrap() {}
+            let mut card: Vec<_> = card.all.iter().map(|l| (l.name.clone(), l.path.clone(), paths(&b, l))).collect();
+            let mut shown = shown;
+            (card.sort(), shown.sort());
+            assert_eq!(shown, card, "{step}");
+            let files = |p: &&String| p.ends_with(".au") && p.starts_with("/Music");
+            let mut there: Vec<_> = b.fake.mem.paths().iter().filter(files).cloned().collect();
+            let mut known: Vec<_> = (0..lib.len() as u32).map(|i| lib.song(i).path()).collect();
+            (there.sort(), known.sort());
+            assert_eq!(there, known, "{step}");
+            let kind = |i| b.shown().row(Shelf::Queue, i).unwrap().kind;
+            assert!(
+                (0..b.shown().rows(Shelf::Queue)).all(|i| matches!(kind(i), Kind::Song(s) if (s as usize) < lib.len()))
+            );
+        }
+    }
+    let tin = ft_drawer::store::list(&*b.fake.mem, "Trash").unwrap();
+    assert_eq!(b.shown().lib.len() + tin.iter().filter(|n| n.path().ends_with(".au")).count(), 30, "no song is lost");
+}

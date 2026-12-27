@@ -1,0 +1,13 @@
+[package]
+build = "../../codec/choice.rs"
+name = "ft-video"
+edition.workspace = true
+version.workspace = true
+license = "MIT"
+
+[dependencies]
+ft-base.workspace = true
+ft-text.workspace = true
+ft-image.workspace = true
+ft-media.workspace = true
+ft-engine.workspace = true

@@ -1,0 +1,846 @@
+key	English	Indonesian
+# term: song = Lagu
+# term: artist = Artis
+# term: album = Album
+# term: cover = Sampul
+# term: playlist = Daftar putar
+# term: library = Pustaka
+# term: queue = Antrean
+# term: drawer = Laci
+# term: settings = Setelan
+# term: favorites = Favorit
+# term: shuffle = Acak
+# term: repeat = Ulang
+# term: lyrics = Lirik
+# term: file = Berkas
+# term: folder = Folder
+# term: card = Kartu
+# term: screen = Layar
+# term: memory = Memori
+# term: save = Simpan
+# term: saved = Disimpan
+# term: add = Tambah
+# term: remove = Keluarkan
+# term: bin = Sampah
+# term: delete = Hapus
+# term: tape = Kaset
+# term: recording = Rekaman
+# term: note = Catatan
+# term: drawing = Gambar
+# term: photo = Foto
+# term: sticker = Stiker
+# term: flipbook = Buku animasi
+b0ac4196	Play	Putar
+dca0f492	Library	Pustaka
+4a7df85b	Queue	Antrean
+d93fcbe7	Drawer	Laci
+5762abce	Settings	Setelan
+09a505fe	Albums	Album
+40f520f0	Songs	Lagu
+acf5733c	Artists	Artis
+4e62646f	Genres	Genre
+c89b7ad3	Folders	Folder
+6e593284	Playlists	Daftar putar
+9c925cbd	Favorites	Favorit
+dd21a09f	Recent	Terakhir
+f5c00cc1	No genre	Tanpa genre
+0aa5c914	All	Semua
+e9fe8722	Shuffle	Acak
+d4cf0761	Clear	Kosongkan
+7d4b1c10	Clear?	Kosongkan?
+4d54bf84	Save	Simpan
+5f4c0b45	Saved	Disimpan
+45121a44	Edit	Edit
+0545aeff	Add	Tambah
+0649fc0e	Done	Selesai
+aa54a45c	New playlist	Daftar baru
+fc58196b	Next	Berikut
+f851b767	Added	Ditambah
+bff2131e	Next	Berikut
+78832f38	Remove	Keluarkan
+90d8f41a	Throw away	Buang
+936b8a09	Throw away?	Buang?
+bd2457bd	↑ Up	↑ Atas
+95acfad7	Repeat	Ulang
+8b0eef2f	Shuffle	Acak
+61850eba	Lyrics	Lirik
+16a632e5	Menu	Menu
+f9c73a65	Off	Mati
+1e183115	On	Nyala
+d268f633	All	Semua
+4462ef40	One	Satu
+44462428	Go to album	Ke album
+8ccb4efc	Lyrics timing	Atur waktu lirik
+16c64ac2	A-B repeat	Ulang A-B
+4da8fe75	Sleep timer	Timer tidur
+c7ce9679	15 min	15 mnt
+b62f6a69	30 min	30 mnt
+dc778ddd	60 min	60 mnt
+2f010ccd	90 min	90 mnt
+493b0d6f	min	mnt
+9b18cdb6	After this song	Setelah lagu ini
+e94d12a0	Song info	Info lagu
+9103b524	Title	Judul
+8fc8b527	Artist	Artis
+e94a18b9	Album	Album
+19a2aac6	Year	Tahun
+37e51c67	Track	Nomor
+414ecb27	Length	Durasi
+20a96629	Format	Format
+4a5769b2	Folder	Folder
+443cdaf8	File	Berkas
+eb81196c	No music on the card	Tak ada musik di kartu
+a6d6f1ea	No favorites	Belum ada favorit
+df4e6401	Nothing played yet	Belum ada yang diputar
+1d22518f	No playlists	Belum ada daftar
+45477f02	Empty queue	Antrean kosong
+ce5ef316	Empty playlist	Daftar kosong
+58fa0411	Empty folder	Folder kosong
+0b7aa466	No matches	Tak ada hasil
+5f44dbeb	Not playing	Tidak diputar
+7e19ca2b	Can't play this file	Berkas tak bisa diputar
+f8b23184	Loading	Membaca
+3a3f5905	Space	Spasi
+125792f3	Show	Lihat
+ea67eccc	Screen	Layar
+16ba6df0	Sound	Suara
+6b12c152	Controls	Kontrol
+93d78b97	Card	Kartu
+fb1e7d43	Theme	Tema
+681bb438	Language	Bahasa
+8e70aaed	Console language	Bahasa konsol
+9ca447ae	Text size	Ukuran teks
+16cde6ad	Normal	Normal
+8a398253	Large	Besar
+0b2197ad	3D depth	Kedalaman 3D
+c5bd0f9c	Tilt to shine	Kilau saat miring
+af1f5132	Movement	Gerakan
+e2adfef1	Screen off	Layar mati
+209990ca	Never	Tak pernah
+b367b8c5	30s	30 dtk
+c1a27a42	1m	1 mnt
+549d8f7a	3m	3 mnt
+1ea1d67e	Screen saver	Pengaman layar
+7271bc38	Clock	Jam
+f6b3cdf4	Song	Lagu
+789e4c45	Analog	Analog
+75c1529d	Record	Piringan
+6138ac02	Night sky	Langit malam
+3762f45c	Cassette	Kaset
+b482ae2c	Water clock	Jam air
+0b1d47ea	X  Turn off saver	X  Matikan pengaman
+c22d431f	Screen saver off	Pengaman layar mati
+497cbe71	Startup	Saat mulai
+8c339a12	Sticky notes	Catatan tempel
+a32d955c	Open	Terbuka
+3db43b04	Folded	Terlipat
+ad8e9c6d	Add a note	Beri catatan
+56bd87e0	Picture	Gambar
+6c74bf83	With sound	Bersuara
+8c29ad46	Clicks	Bunyi tombol
+8ea54697	Paused	Saat jeda
+dbbfd32c	Soft	Pelan
+4bf7bdd3	Equalizer	Ekualiser
+5f8118ac	Upper screen	Layar atas
+ce27a3e0	Wheel	Roda
+96764664	List view	Daftar
+98188795	Scene	Adegan
+2d744d74	Cover	Sampul
+340bd0fa	Spectrum	Spektrum
+cf44c376	Bass	Bas
+11a8c3ba	Treble	Trebel
+295ca464	Vocal	Vokal
+f2de9e5b	Late night	Malam
+4ef7dcf6	Headphones	Earphone
+bdc12df2	Speakers	Speaker
+bd129cdf	Custom	Khusus
+13107d1c	Volume leveling	Ratakan volume
+336ab123	Song	Lagu
+136293be	Sound mode	Mode suara
+ef886534	Radio	Radio
+c14394c8	Tape	Kaset
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Keluaran
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Tangan utama
+f2cd84e0	Right	Kanan
+3c714f08	Left	Kiri
+bc7c68c7	L/R when closed	L/R saat ditutup
+79225879	Hold L	Tahan L
+ff3d72a9	Hold R	Tahan R
+cf5af281	Hold ZL	Tahan ZL
+5d5677b1	Hold ZR	Tahan ZR
+cec9b587	Default	Bawaan
+d87eda32	None	Tidak ada
+8be861c8	Play/pause	Putar/jeda
+265341c8	Previous	Sebelumnya
+b0bea80c	Next	Berikut
+4071e277	Back 5 s	Mundur 5 dtk
+feb2028f	Forward 5 s	Maju 5 dtk
+516c5a1c	Favorite	Favorit
+8075716e	Search	Cari
+3afc8b1c	Screens off	Matikan layar
+ea86cb6b	Play on startup	Putar saat mulai
+ce22a94c	Music	Musik
+dbdf6da9	Rescan card	Pindai ulang kartu
+71d9be88	Toy leaflets	Petunjuk mainan
+d3295240	Show again	Lihat lagi
+523b497d	Songs	Lagu
+5a674186	Skipped files	Berkas dilewati
+e6d540cb	Version	Versi
+e5cc1e81	Credits	Kredit
+f4946cf7	Sun	Min
+ad469255	Mon	Sen
+852db12c	Tue	Sel
+e779fe40	Wed	Rab
+97902b5f	Thu	Kam
+c9f69ea5	Fri	Jum
+d846a6d5	Sat	Sab
+ffc00c04	S	M
+c478f24c	M	S
+776b0fae	T	S
+58944329	W	R
+5ca59b38	T	K
+39954888	F	J
+179aed30	S	S
+5f504f7e	Sunday	Minggu
+2f4b3608	Monday	Senin
+d4baf722	Tuesday	Selasa
+c169060b	Wednesday	Rabu
+bda06ed3	Thursday	Kamis
+2723f534	Friday	Jumat
+056509cd	Saturday	Sabtu
+39e588ca	January	Januari
+3f20382f	February	Februari
+60b2c19d	March	Maret
+5a7ae229	April	April
+cd07294d	May	Mei
+9c70e175	June	Juni
+8292bdd0	July	Juli
+68a3d5ba	August	Agustus
+54f5854b	September	September
+18428864	October	Oktober
+71ac0e51	November	November
+5eab6985	December	Desember
+44e27259	Jan	Jan
+c752e28e	Feb	Feb
+4883b43e	Mar	Mar
+28b555cc	Apr	Apr
+b87e6be0	May	Mei
+508795b2	Jun	Jun
+c4042c89	Jul	Jul
+6bfc47ba	Aug	Agu
+54b79b54	Sep	Sep
+582f7302	Oct	Okt
+99267dfa	Nov	Nov
+8862411e	Dec	Des
+2ebf0162	Jan {0}	{0} Jan
+77174ca3	Feb {0}	{0} Feb
+7bd50f11	Mar {0}	{0} Mar
+afb03789	Apr {0}	{0} Apr
+5f5bf736	May {0}	{0} Mei
+95beb07f	Jun {0}	{0} Jun
+342ec836	Jul {0}	{0} Jul
+ab78615f	Aug {0}	{0} Agu
+ccf37ce3	Sep {0}	{0} Sep
+50aeed8d	Oct {0}	{0} Okt
+e5dc20e3	Nov {0}	{0} Nov
+47fa3649	Dec {0}	{0} Des
+3357807d	The graphics chip has stopped	Cip grafis berhenti
+4e609a2b	Turn the console off and on again	Matikan lalu nyalakan lagi konsol
+a37dc928	Details are saved on the SD card	Rincian tersimpan di kartu SD
+7322cb91	Added	Ditambah
+be0f0b3d	Add all	Tambah semua
+d633b2e9	{0} song|{0} songs	{0} lagu
+04862c81	{0} min	{0} mnt
+d34cfd72	{0} h {1} min	{0} j {1} mnt
+57253e7b	{0} h	{0} j
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Membaca {0}
+5cd4ecab	{0} added|{0} added	{0} ditambah
+a66992af	{0} song|{0} songs	{0} lagu
+69b920a5	{0} album|{0} albums	{0} album
+fdf57905	{0} artist|{0} artists	{0} artis
+8ca59c18	Stopped: too many files won't play	Berhenti: banyak berkas gagal diputar
+2ade8a90	Heavy for this 3DS: it may skip	Berat untuk 3DS ini, suara bisa tersendat
+1c2e4bb0	Too much for this 3DS: the sound skips	3DS ini kewalahan, suara tersendat
+7205b718	No sound: restart the app	Tak ada suara: buka ulang aplikasi
+65e57abc	Paused: headphones unplugged	Jeda: earphone dicabut
+129b1184	Paused: closed without headphones	Jeda: ditutup tanpa earphone
+371743e5	Unpacking · {0}%	Mengekstrak · {0}%
+7aa8ca53	Going to {0} · {1}%	Menuju {0} · {1}%
+1ea323cb	Card full	Kartu penuh
+b8a0aca7	Can't write to the card	Tak bisa menulis ke kartu
+787e25ca	No card	Tanpa kartu
+d4a8b5ef	{0} song added|{0} songs added	{0} lagu baru
+d27df6fc	{0} song gone|{0} songs gone	{0} lagu hilang
+aafaec1e	Too many songs: some are left out	Lagu terlalu banyak, sebagian dilewati
+106756e5	Not enough memory	Memori kurang
+f9c88859	Not changed	Tak berubah
+544b16f4	Only {0} song saved|Only {0} songs saved	Hanya {0} lagu tersimpan
+440f2405	Timer: any button stops it	Timer: tekan tombol apa pun untuk berhenti
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Alarm: Y tunda 5 mnt, lainnya mematikan
+a93616bc	File missing	Berkas hilang
+a7d07506	Password-protected	Dilindungi sandi
+c3ba5d58	Split archive	Arsip terpisah
+bda2c069	Format not supported	Format tak didukung
+8a70480d	Damaged file	Berkas rusak
+d57f2f0a	Can't read the card	Kartu tak terbaca
+5e3d869a	File too big	Berkas terlalu besar
+22b45a3f	Too heavy for this 3DS	Terlalu berat untuk 3DS ini
+111d6ee9	Stopped	Berhenti
+23e8202b	No answer from the camera	Kamera tak merespons
+059b4284	Photo not saved	Foto gagal disimpan
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X memutar film, A memotret. Ketuk jendela kecil untuk melihat
+36af5561	Tap its body and the lens looks at you	Ketuk bodinya: lensa menghadap Anda
+fabe7c84	Tap a print to see it among the photos	Ketuk hasil cetak untuk melihatnya di antara foto
+2496bf7c	Sorry!	Zonk
+aaa22f56	try again	coba lagi
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Putar engkol satu putaran penuh: kapsul keluar
+f9ce8184	Tap the slip to play the song on it	Ketuk kertas untuk memutar lagu yang tertulis
+b8bce023	Tap the slip that stands in front to see the last capsule again	Ketuk kertas yang berdiri di depan untuk melihat kapsul terakhir lagi
+65d3616b	Draw circles on a hub to wind the tape	Buat lingkaran di lubang untuk menggulung pita
+53775c1b	Drag it to turn it. Press X for side B	Seret untuk memutar. Tekan X untuk sisi B
+6863914b	Tap the pencil to take it out, a hub to put it back	Ketuk pensil untuk mencabut, lubang untuk memasang
+479a2f58	Drag the case to turn it, tap it to open it	Seret kotak untuk memutar, ketuk untuk membuka
+39a246e8	Turn the disc to wind. The red light is where it reads	Putar cakram untuk menggulung. Lampu merah menandai posisi baca
+f6f46365	Tap the pencil: the disc spins on it	Ketuk pensil agar cakram berputar di atasnya
+f974d706	Drag it to turn it. Tap the mat to put it straight	Seret untuk memutar. Ketuk alas untuk meluruskan
+da06911a	Tap the label: into the drive	Ketuk label untuk memasukkan ke pembaca
+70544adb	Slide the tab on the back: the label is locked	Geser kait di belakang untuk mengunci label
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y membalikkannya. Seret untuk memutar ke segala arah
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Putar kunci untuk memutar pegasnya. Ketuk kayu: lagu lain
+e3aabb60	Stickers from the drawer can take the snowman's place	Stiker dari laci bisa menggantikan boneka salju
+de2d6386	Turn the ring: the pieces of glass tumble	Putar cincin: pecahan kaca berguling
+268b17d5	Lean the console: they fall to that side	Miringkan konsol: pecahannya jatuh ke sisi itu
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Ketuk kaca: pecahannya melompat. Seret: gambarnya bergerak
+d439d81e	Tap a name: another kind of switch goes in	Ketuk nama untuk memasang jenis sakelar lain
+daea3a55	Press slowly with the circle pad: its force is drawn	Tekan perlahan dengan Circle Pad: gayanya digambar
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Seret alas untuk memutar, ketuk untuk meluruskan
+ef80ffe9	Push the screen sideways or press X to rotate it	Dorong kepalanya ke samping, atau tekan X: layar rebah
+caa020ff	A connects to TENA, where the paper plane is	A menyambung ke TENA, tempat pesawat kertas berada
+1c66d44f	Turn the crank, or wind the key on the left and let go	Putar engkol, atau putar kunci di kiri lalu lepaskan
+50a7f2cb	Tap the name to choose from all the tunes	Ketuk nama untuk memilih dari semua lagu
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Ketuk silinder untuk membukanya dan membuat lagu
+9573a898	Make a new tune	Buat lagu baru
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Tempat sampah penuh. Jika lagu ini masuk, isi yang paling lama akan hilang selamanya
+ef2ffafd	Keep	Simpan
+32a0b1e3	Move to bin	Ke sampah
+cf901911	Tap the star on its strap: it becomes a heart	Ketuk bintang di talinya: berubah menjadi hati
+c23b08f5	Closed, press the side button twice: it rings	Saat tertutup, tekan tombol samping dua kali: berdering
+75f056db	Call 116 for the time. Hold * for silent mode	Hubungi 116 untuk cek waktu. Tahan * untuk mode senyap
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Tiup mikrofon. Tanda di kiri mengatur kepekaannya
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Ketuk manik untuk kertas lain, tongkat di sebelahnya untuk tongkat lain
+52ddae9d	Drag the empty mat to turn all of it	Seret alas kosong untuk memutar semuanya
+a4e7f192	Best	Rekor
+6afa2686	The yellow pumps are strongest in the middle	Pompa kuning paling kuat di tengah
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Tahan tepi biru untuk memiringkan. Ketuk panah untuk membalik
+640f8f62	The sign at the left: bubbles that rise to the song	Tanda di kiri: gelembung yang naik mengikuti lagu
+8261e579	Take one end and swing it over to the side	Pegang satu ujung lalu ayunkan ke samping
+46899043	Tap the box: to the stairs, then into two hands	Ketuk kotak: ke tangga, lalu ke dua tangan
+309958b4	Tap the cover: the spring takes its colors	Ketuk sampul: pegas mengambil warnanya
+bc21c7f3	The Red Bus	Bus Merah
+71b3a318	The Last Bus	Bus Terakhir
+024d617c	Hold one side down to see the next song	Tahan satu sisi untuk melihat lagu berikutnya
+93c4ff65	Press A while you do: that song plays	Sambil menahan, tekan A: lagu itu diputar
+a1023cbe	Drag the mat to turn it: there is print on the back	Seret alas untuk memutar: di belakangnya juga ada tulisan
+ded6bd62	Tap a lens to look inside	Ketuk lensa untuk melihat ke dalam
+4d8f6087	Pull the disc out at the top: the next one goes in	Tarik cakram di atas: cakram berikutnya masuk
+85a7ef89	The last disc has the photos from the disposable camera	Cakram terakhir berisi foto dari kamera
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Cari PC
+05024610	Check PC address	Cek alamat PC
+bfa0f815	PC address	Alamat PC
+a2755184	Finding a PC	Mencari PC
+2c5d3e26	Connecting	Menyambung
+9f324b5b	Checking PC	Memeriksa PC
+9d28b343	Checking pairing	Memeriksa pasangan
+8e58f378	Files	Berkas
+d2b143e9	Connected	Terhubung
+25c77634	Sending to PC	Mengirim ke PC
+a384f813	Receiving from PC	Menerima dari PC
+bc036823	Syncing	Sinkronisasi
+24236f0f	Checking SD	Memeriksa SD
+fe83f5bb	Starting Wi-Fi	Memulai Wi-Fi
+0dafdc1f	Can't read SD	SD tak terbaca
+86a554bb	Damaged pairing	Data pasangan rusak
+56ad8f28	Ready	Siap
+7a63052a	SD full	SD penuh
+9b779eae	Invalid address	Alamat salah
+c83d08e3	Lid closed	Tertutup
+64596711	Disconnected	Terputus
+f5a516fa	Timed out	Waktu habis
+620e1498	Link lost	Terputus
+b2741042	Pairing mismatch	Dipasangkan ke PC lain
+8111edb9	PC check failed	PC gagal diverifikasi
+94ba738f	Link error	Galat koneksi
+fb9bec77	Wi-Fi setup	Atur Wi-Fi
+e49f9f1d	Open Fliptune on PC	Buka Fliptune di PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Satu jaringan dengan PC
+fe0a355a	Enter PC address	Isi alamat PC
+08a4a8a1	Check paired PC	Cek PC pasangan
+eff1bcbd	Then, on the PC	Di PC setelah tersambung lagi
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Bangunkan PC
+f9fe4959	Restart Fliptune	Mulai ulang Fliptune
+8a09d020	Restart PC app	Buka ulang di PC
+82af0255	Power off 3DS	Matikan 3DS
+fed499df	Check SD card	Cek kartu SD
+1f7c4704	Free space on SD	Kosongkan ruang di SD
+22d7b86d	Reading pairing	Membaca pasangan
+f1132893	Paired PC	PC pasangan
+d9ee79f0	Same network	Satu jaringan
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Laci
+57ad8996	Tap the router	Ketuk router
+8d26e267	Tap Connect	Ketuk Hubungkan
+4fbe3254	Open PC app	Buka aplikasi PC
+4799fe2c	Put SD in PC	Masukkan SD ke PC
+d98cfe06	SD back in 3DS	Kembalikan SD ke 3DS
+f99456db	Turn 3DS on	Nyalakan 3DS
+f7752939	Done	Selesai
+acb6d12a	SD error	Galat SD
+05d16a7c	File exists	Berkas sudah ada
+2c5aca8f	Canceled	Dibatalkan
+72b5d522	Retry	Ulang
+af93bff1	Empty	Kosong
+6171b369	Copy failed	Gagal menyalin
+f4f511fa	Refused	Ditolak
+46db8d0f	After pairing	Usai dipasangkan
+ec9b5c5c	Canceling	Membatalkan
+a02af55f	PC remote	Remot PC
+18c0283b	Left	Sisa
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Mencocokkan daftar
+20db550d	Waiting for files	Menunggu berkas
+53107237	Song missing	Lagu hilang
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Sedang diputar
+e0c1e7b6	Turn on sharing	Aktifkan berbagi
+51303b8e	No song	Tak ada lagu
+5eb68023	Saved in Notes	Disimpan di Catatan
+dd73e98b	Note	Catatan
+743c9b01	PC on this network	PC di jaringan ini
+4bb30627	SD card	Kartu SD
+617927d4	SD paired	SD dipasangkan
+7e228025	Not connected	Tak terhubung
+f4f38a86	Same network	Satu jaringan
+af9168c4	Retry link	Hubungkan lagi
+f3cc32ba	My address	Alamat saya
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Batal
+68de51cf	B  Disconnect	B  Putuskan
+a7e04814	A  Check SD	A  Cek SD
+de2b6c35	A  Check SD	A  Cek SD
+c8a5d7a9	A  Connect	A  Hubungkan
+804b252a	Y  Setup	Y  Atur
+0b0e8adc	Y  Next steps	Y  Selanjutnya
+f8365148	Y  Address	Y  Alamat
+f876949c	X  My PCs	X  PC saya
+3d298e92	B  Back	B  Kembali
+da8bedc6	X  Remote	X  Remot
+be3d6aa6	A  Cancel	A  Batal
+bf3731a7	Y  Resume	Y  Lanjut
+1b8c3ba2	Pause	Jeda
+8affd60e	Prev	Sblm.
+30cc9b21	Mute	Bisu
+48beea5c	Y  Cover	Y  Sampul
+c1941f68	Y  Lyrics	Y  Lirik
+69afaf09	Close	Tutup
+9977bce3	For	Untuk
+6468990c	Date	Tanggal
+37842c34	To side A	Ke sisi A
+c20c9dc2	To side B	Ke sisi B
+9b6dc52b	Play from here	Putar dari sini
+f3496563	Up	Naik
+8e84519c	Down	Turun
+af183bf3	CD 80 min	CD 80 mnt
+f4b8d838	Red	Merah
+4af8c1a1	Blue	Biru
+e3b67b9a	Pink	Merah muda
+ace358f8	Wine	Marun
+43b67182	Undo	Urungkan
+5229ea91	Add this song	Tambah lagu ini
+ddfb61cd	Add the whole queue	Tambah semua antrean
+4d8750c5	Write a title	Tulis judul
+ccc6451b	Color	Warna
+602b80a1	New tape	Kaset baru
+7b8a0c0a	Eject	Keluar
+a6f45917	Add songs	Tambah lagu
+1c548bae	Play	Putar
+e003cafd	More	Lain
+c0bc1fc9	Side A	Sisi A
+ce8d2ff1	Side B	Sisi B
+6b2d61c4	Empty book	Buku kosong
+2305ee2c	Auto	Otomatis
+0b04acd4	Korean	Korea
+392ce32c	Japanese	Jepang
+2ab6bf26	Chinese	Tionghoa
+fa02dedb	Western	Eropa Barat
+4c14284a	Unfold the corner	Buka lipatan
+37fd1e33	Fold the corner	Lipat sudut
+e17e8c98	Contents	Daftar isi
+67810239	Find	Cari
+d083dbe8	Enlarge	Perbesar
+ec803cf1	Wide	Lebar
+f7d70fae	Paper	Kertas
+440837a8	White	Putih
+58ed7e7a	Cream	Krem
+8af82e7b	Night	Malam
+880886e9	Hold sideways	Pegang menyamping
+5fbf63a1	Upper screen left	Layar atas di kiri
+348b9ded	Upper screen right	Layar atas di kanan
+bcab0dc3	{0} s	{0} dtk
+795a0522	Auto page turn	Balik otomatis
+893952b1	Encoding	Pengodean
+80ce4695	Plain text	Teks biasa
+454a0e98	Back to my place	Kembali ke bacaan
+e5b90ec5	Not found	Tak ditemukan
+1c235732	Picture too big	Gambar terlalu besar
+9838525a	Picture not supported	Gambar tak didukung
+2df465f7	Damaged picture	Gambar rusak
+e89bc7d6	Password-protected	Dilindungi sandi
+87969544	View-only HWP	HWP hanya baca
+5cccd6d5	Old HWP document	Dokumen HWP lama
+85250d0d	Can't open RAR or 7Z	RAR dan 7Z tak bisa dibuka
+771fbff5	Split ZIP file	ZIP terbagi
+89ffe545	Compression not supported	Kompresi tak didukung
+3eed62cd	Book too big	Buku terlalu besar
+620799a1	Not on the card	Tak ada di kartu
+0b8abddb	No books	Tak ada buku
+741a9b54	Searching	Mencari
+545a48d8	{0} page|{0} pages	{0} halaman
+e84361f3	New	Baru
+903f2591	Start	Awal
+c52f0dea	Page {0}	Halaman {0}
+c933c53c	Folded corner	Sudut terlipat
+4352c79b	needs {0}	perlu {0}
+aa677505	up to {0} on this 3DS	maks. {0} di 3DS ini
+38033abe	up to {0} {1}	maks. {0} {1}
+04de6bbe	Can't read this file	Berkas tak terbaca
+f34b1c2b	Film files	Berkas film
+292ecf86	From the start	Dari awal
+441965f8	Subtitles	Subtitel
+4642599d	Subtitle time −0.5	Subtitel −0,5 dtk
+b07ac493	Subtitle time +0.5	Subtitel +0,5 dtk
+245f86fa	Picture	Gambar
+a56325c2	3D	3D
+74850a15	Play anyway	Tetap putar
+944970e0	Rewind	Mundur
+e9460db4	No films	Tak ada film
+ae885513	Fill	Penuh
+fb816f4f	Fit	Pas
+e5c5feb6	L|R	L|R
+057362be	R|L	R|L
+a8a54994	T|B	A|B
+677ed328	B|T	B|A
+d9927230	Left | Right	Kiri | Kanan
+18154b3a	Right | Left	Kanan | Kiri
+4df61210	Top | Bottom	Atas | Bawah
+707a08f2	Bottom | Top	Bawah | Atas
+d7d00187	Subtitle time {0}	Subtitel {0} dtk
+01c38bf1	Quality	Mutu
+9ebb08a8	Reload	Muat lagi
+b8031bd6	Effects	Efek
+67661478	New copy	Salinan baru
+82e3622c	Rename	Ganti nama
+57d3ee73	Unpin	Lepas
+182440b5	Pin to song	Tautkan ke lagu
+3855d14d	Bin	Sampah
+414f4b9e	{0} s left	Sisa {0} dtk
+8c1bdcb6	{0} min left	Sisa {0} mnt
+0c1459dd	High	Tinggi
+0334e6af	Standard	Standar
+1ade13e9	Too short	Terlalu pendek
+3eea17df	End of tape	Pita habis
+51509468	Stopped	Terhenti
+7eb47e68	Mic stopped	Mikrofon mati
+a11d9294	Card too slow	Kartu lambat
+d695dbac	Bad tape	Kaset rusak
+ce5bb871	Check card	Cek kartu
+dfda678b	Copying	Menyalin
+4e181063	Writing	Menulis
+1321a1de	Recording	Merekam
+59228aac	Blank tape	Kaset kosong
+997111a1	Microphone	Mikrofon
+2bb3b499	Recording	Rekaman
+c1ad667b	Tapes	Kaset
+d7ae3c1b	No recordings	Tak ada rekaman
+1bc57414	Recorder	Perekam
+d98eefe4	No effect	Tanpa efek
+631400ff	Slow	Lambat
+72f0038e	Fast	Cepat
+21b16825	Reverse	Terbalik
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Tulis
+f0b27561	Now playing	Sedang diputar
+c59babfd	To do	Tugas
+ec7f4215	Clipboard	Papan klip
+c4395836	Omit password	Tanpa sandi
+36e1d56f	Save password	Simpan sandi
+1312eb12	Scan now	Pindai
+e32e9afd	Pick photo	Pilih foto
+617041ff	Flip cam	Alihkan
+b970804a	Make QR	Buat QR
+00ce08a3	Save note	Catat
+f1bb18d8	Copy	Salin
+ef78eea9	Show QR	Lihat QR
+f437705d	Password	Sandi
+4e327072	To-do list	Ke tugas
+761ff238	Back	Kembali
+0faf3886	Previous	Sebelumnya
+dbf932d6	Paste	Tempel
+6e2c072b	Photo	Foto
+2054a828	Loading to-do list	Memuat tugas
+9b4f7466	No QR code found	Kode QR tak ditemukan
+ddaf89bc	Already scanned	Sudah dipindai
+e0a8683c	Camera unavailable	Kamera tak tersedia
+2d4568ef	Note saved	Catatan disimpan
+c22b95ca	Copied	Disalin
+28ea6981	Photo missing	Foto hilang
+860015ae	Note not saved	Catatan gagal disimpan
+b77f9aa9	Saving note	Menyimpan catatan
+044e91fc	No text	Tak ada teks
+cbee6f47	No songs	Tak ada lagu
+3dea8ec2	Slide to scroll	Geser untuk menggulir
+a1667019	Scan complete	Selesai dipindai
+86cc7683	Inner · Auto scan	Dalam · Pindai otomatis
+a50e2f97	Outer · Auto scan	Luar · Pindai otomatis
+e064a999	Making a QR code	Membuat kode QR
+ac1d1677	Scanning the photo	Memindai foto
+701149b2	Try another photo	Pilih foto lain
+f998a626	Scan a photo	Pindai foto
+32797993	Frame the QR code	Posisikan QR dalam kotak
+8199fce0	Text for your QR code	Teks untuk kode QR
+f57d5a9c	To mixtape	Ke kaset
+7da157fb	Retry	Ulang
+22da10f5	Rescan	Pindai lagi
+1af0ea89	Name	Nama
+c4916c18	Email	Surel
+1299d6e8	Phone	Telepon
+b1b8061d	Address	Alamat
+74d1ddba	Start	Mulai
+2569ce06	End	Akhir
+16aa0ee0	Place	Tempat
+f025aa15	Text	Teks
+41e422a1	To	Kepada
+1cb27f6e	Other	Lainnya
+f63858e5	Text	Teks
+9ddca59f	Playlist	Daftar putar
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontak
+c5ec0806	Phone	Telepon
+ba0b03c4	Message	Pesan
+56ca7fa2	Location	Lokasi
+5a3bea3e	Event	Acara
+b4b5c31a	Every song	Per lagu
+d58450bc	Put in	Masukkan
+480466a8	Slide show	Tayangan slide
+2084c79e	Cut a sticker	Gunting stiker
+981e84a5	Adjust 3D	Atur 3D
+b2444ffb	Back of the photo	Belakang
+48bb3d88	Stop	Hentikan
+8a7e3f91	No photos	Tak ada foto
+6252fc8b	Can't open this photo	Foto tak bisa dibuka
+0add3143	Again	Lagi
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Foto
+6cdbbab4	Prints	Jumlah
+631f5514	From	Dari
+7e14af82	Not saved	Tak tersimpan
+4e511f37	Outer	Luar
+86f57894	Inner	Dalam
+df0f0a18	Curtain	Tirai
+90bad9df	Decorate	Hias
+e95bd15d	Four	Empat
+b6657035	Single	Satu
+b21535b4	Original	Asli
+265350c2	Shoot	Jepret
+c6a7ac91	Cancel	Batal
+e9faa5d9	Place	Taruh
+b5ee6fb9	Too long	Terlalu panjang
+31bcee53	Stickers	Stiker
+141cccd2	Pen	Pena
+bd35afd1	Glitter	Kelip
+3c81867f	Text	Teks
+732419fc	Frames	Bingkai
+fe70cb27	Film	Film
+a63987bd	Redo	Ulangi
+b6856689	Hand	Tangan
+e448aca9	Print	Cetak
+6f6c02d5	Bold	Tebal
+2623e702	Slow	Lambat
+25880ef8	Song length	Durasi lagu
+2e55afd2	Pause	Jeda
+9048cf0a	Replay	Putar lagi
+42d3b358	Continue	Lanjut
+3a899fa7	White	Putih
+66723047	Lines	Bergaris
+7352800e	Squares	Kotak
+f4199c1a	Kraft	Cokelat
+9cb4060a	Black	Hitam
+adfc06c3	Chalkboard	Papan tulis
+e500e222	Long	Panjang
+1319c8ef	Dots	Titik
+669c0145	Cover of the song	Sampul lagu
+491cdb63	Cover of the album	Sampul album
+487d55c7	Back	Bawah
+5c6b59d3	Front	Atas
+9f19cc53	Layers	Lapisan
+711da82a	Mirror drawing	Gambar simetris
+7cdaec2e	Show grid	Lihat kisi
+810975fa	Use as cover	Jadikan sampul
+700f79c1	Replay drawing	Putar proses gambar
+823cec8b	New drawing	Gambar baru
+aea79921	Hide other layer	Sembunyikan lapisan lain
+3fc18a38	Swap layers	Tukar lapisan
+a211854b	Merge layers	Gabung lapisan
+b655a9e0	Clear this layer	Bersihkan lapisan
+a77e7269	Flip horizontally	Balik mendatar
+0f55eacd	Flip vertically	Balik tegak
+8b5b9cec	Layer depth	Kedalaman lapisan
+edffea33	Trace over it	Jiplak
+2a27c7d3	Paste into drawing	Tempel di gambar
+ba5c4e93	Remove photo below	Lepas foto di bawah
+1395c316	This song	Lagu ini
+978573c0	This album	Album ini
+f5c976a3	Not a cover	Bukan sampul
+90f4c870	Flip	Balik
+30ea3f06	Duplicate	Gandakan
+8f0d2382	Save as stamp	Simpan sebagai cap
+9a585c92	Line	Garis
+24f744bf	Box	Kotak
+3bf6801e	Circle	Lingkaran
+f4d40170	Filled box	Kotak isi
+88328d5b	Filled circle	Lingkaran isi
+c3871605	Throw away stamp	Buang cap
+54a024a8	Can't open this drawing	Gambar tak bisa dibuka
+1132e0a4	Turn	Putar
+bdc8e391	None yet	Belum ada
+cb44c124	My own	Milik saya
+fca26103	CRAYONS	KRAYON
+ec176ae7	New page	Halaman baru
+153ba88d	Speed	Kecepatan
+bd361a66	See-through pages	Halaman tembus pandang
+bb32cc88	New flipbook	Buku animasi baru
+ec813518	Follow the song	Ikuti lagu
+139f8e73	Songs of {0}	Lagu bulan {0}
+dbf945e9	Count plays	Hitung pemutaran
+dd60cb70	{0} day|{0} days	{0} hari
+4532a09e	{0} time|{0} times	{0} kali
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Sobek
+769bb516	Clear memory	Hapus memori
+89c14991	Can't divide by 0	Tak bisa dibagi 0
+4007bf08	Over 12 digits	Lebih dari 12 digit
+048f8f49	No date	Tanpa tanggal
+8e14c0ca	This day	Ke tanggal ini
+d2b8e5af	Sticky note	Catatan tempel
+b02e2cb4	Drawing	Gambar
+0f34aa8c	Diary	Buku harian
+8533633f	Flipbook	Buku animasi
+9573ac14	Voice	Suara
+ac272c44	Today	Hari ini
+98e618fa	Previous month	Bulan sebelumnya
+284fe4ae	Next month	Bulan berikutnya
+e03b9a43	To-do for this day	Tugas tanggal ini
+5b45e5a0	Special day	Hari penting
+f95bcdce	Today	Hari ini
+c2e4f916	in {0} day|in {0} days	{0} hari lagi
+868ea4a8	{0} day ago|{0} days ago	{0} hari lalu
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	Sekali
+7ab3f15e	Every day	Setiap hari
+c3133494	Mon-Fri	Sen–Jum
+c6f23d62	Sat, Sun	Sab, Min
+51c96aab	Snooze	Tunda
+97ba37f1	in {0} min	{0} mnt lagi
+9f729c7a	in {0} h {1} min	{0} j {1} mnt lagi
+efb7d464	in {0} d {1} h	{0} hr {1} j lagi
+ffb8927e	with music	dengan musik
+fc9f2121	with the bell	dengan bel
+d54bf80a	Wake with the bell	Bangunkan dengan bel
+084e08df	Wake with music	Bangunkan dengan musik
+923cd81b	HOUR	JAM
+c660918f	MIN	MNT
+fe17feb5	ON	NYALA
+1a171ea5	OFF	MATI
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	BERBUNYI HANYA SAAT APLIKASI TERBUKA
+7a09c413	Special days	Hari
+94d68eb8	Yearly	Tahunan
+d859ddea	Delete	Hapus
+8e9fc432	List is full	Daftar penuh
+6464a35e	New entry	Entri baru
+cd019675	Clear done	Hapus yang selesai
+dba3c44e	Every year	Setiap tahun
+57bb9e75	Send as QR	Kirim via QR
+3612e6ee	Scan a QR code	Baca QR
+00e6d0d7	Ring the bell	Bunyikan bel
+5716e4e8	Play music	Putar musik
+f2b9779b	Once more	Sekali lagi
+d443aa6b	Reset	Nolkan
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	PUTARAN / NOL
+c35a0180	START / STOP	MULAI / HENTI
+15799445	Sticky	Tempel
+c97cdda4	Draw	Sketsa
+068653ea	Flip	Buku
+3f62a771	No date	Tanpa tanggal
+2dd26d62	Delete for good	Hapus permanen
+ee024a9b	Restore	Pulihkan
+bdd792a7	Open	Buka
+bce3087e	Song at the time	Lagu saat itu
+a17fb97b	Weather	Cuaca
+0e59a57e	Stamp	Stempel
+41349dca	Add a photo	Tempel foto
+0f5d41f0	Previous page	Halaman sebelumnya
+999af100	Next page	Halaman berikutnya
+e2d87b2e	Another day	Hari lain
+b9da9427	Sunny	Cerah
+3504120d	Cloudy	Berawan
+2614f826	Rain	Hujan
+4b426d8c	Snow	Salju
+d69ab96c	Wind	Angin
+09bae0fe	Fill	Penuh
+8c322f4d	Left	Kiri
+ada46e27	Right	Kanan
+5cf997cc	Very good	Bagus sekali
+9a7a61bd	Great!	Hebat!
+1975a5bc	Super!	Luar biasa!
+1edc8517	Thank you	Terima kasih
+b162d1d5	Keep going	Terus semangat
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Jurnal gambar
+7f16b5a4	Today’s entry	Catatan hari ini
+769b0094	Can't open	Tak bisa dibuka
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Kotak huruf
+110142b5	Blank	Polos
+cc1ad87c	Saved as UTF-8	Disimpan sebagai UTF-8
+75cee92d	Redo	Ulangi
+85f37037	Select all	Pilih semua
+1c233f60	Remove photo	Lepas foto
+c05be597	Attach photo	Lampirkan foto
+030000c4	Phone	Ponsel
+31a1d58d	Computer	Komputer
+de8e9348	Keyboard	Tombol
+d1f15a88	New sheet	Lembar baru
+9e87101a	The photo is in the drawer	Foto ada di laci
+6f027b4c	The sheet is full	Lembar sudah penuh
+f4b47139	Text too long to edit	Teks terlalu panjang untuk diedit
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Tempel di
+eb63e275	Stick	Tempel
+cc1054d8	Erase the time	Hapus waktu
+5ff4b134	Erase all times	Hapus semua waktu
+aef4c25e	Plays the music on your SD card	Memutar musik di kartu SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune tak bisa dimulai. Salin ulang aplikasi ke kartu SD.

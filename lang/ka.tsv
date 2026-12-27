@@ -1,0 +1,855 @@
+key	English	Georgian
+# term: song = სიმღერა
+# term: artist = არტისტი
+# term: album = ალბომი
+# term: cover = ყდა
+# term: playlist = სია
+# term: library = მუსიკა
+# term: queue = რიგი
+# term: drawer = უჯრა
+# term: settings = ოფციები
+# term: favorites = რჩეული
+# term: shuffle = არევა
+# term: repeat = გამეორ.
+# term: lyrics = ტექსტი
+# term: sound effect = ხმის ეფექტი
+# term: file = ფაილი
+# term: folder = ფოლდერი
+# term: card = ბარათი
+# term: screen = ეკრანი
+# term: screen saver = ეკრანის დამცავი
+# term: memory = მეხსიერება
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connection = დაკავშირება
+# term: pairing = დაწყვილება
+# term: save = შენახვა
+# term: add = ჩასმა
+# term: remove = ამოღება
+# term: throw away = გადაგდება
+# term: bin = ურნა
+# term: delete = წაშლა
+# term: tape = კასეტა
+# term: recording = ჩანაწერი
+# term: note = ჩანაწერი
+# term: sticky note = მისაკრავი ფურცელი
+# term: to do = საქმეები
+# term: drawing = ნახატი
+# term: picture = სურათი
+# term: photo = ფოტო
+# term: sticker = სტიკერები
+# term: flipbook = ფლიპბუკი
+b0ac4196	Play	დაკვრა
+dca0f492	Library	მუსიკა
+4a7df85b	Queue	რიგი
+d93fcbe7	Drawer	უჯრა
+5762abce	Settings	ოფციები
+09a505fe	Albums	ალბომი
+40f520f0	Songs	სიმღერა
+acf5733c	Artists	არტისტი
+4e62646f	Genres	ჟანრი
+c89b7ad3	Folders	ფოლდერი
+6e593284	Playlists	სიები
+9c925cbd	Favorites	რჩეული
+dd21a09f	Recent	ბოლო
+f5c00cc1	No genre	ჟანრის გარეშე
+0aa5c914	All	ყველა
+e9fe8722	Shuffle	არევა
+d4cf0761	Clear	დაცლა
+7d4b1c10	Clear?	დაიცალოს?
+4d54bf84	Save	შენახვა
+5f4c0b45	Saved	შეინახა
+45121a44	Edit	შეცვლა
+0545aeff	Add	ჩასმა
+0649fc0e	Done	მზად
+aa54a45c	New playlist	ახალი სია
+fc58196b	Next	შემდეგ
+f851b767	Added	ჩაისვა
+bff2131e	Next	შემდეგ
+78832f38	Remove	ამოღება
+90d8f41a	Throw away	წაშლა
+936b8a09	Throw away?	წაიშალოს?
+bd2457bd	↑ Up	↑ ზემოთ
+95acfad7	Repeat	გამეორ.
+8b0eef2f	Shuffle	არევა
+61850eba	Lyrics	ტექსტი
+16a632e5	Menu	მენიუ
+f9c73a65	Off	არა
+1e183115	On	კი
+d268f633	All	ყველა
+4462ef40	One	ერთი
+44462428	Go to album	ალბომზე გადასვლა
+8ccb4efc	Lyrics timing	ტექსტის სინქრონიზაცია
+16c64ac2	A-B repeat	A-B გამეორება
+4da8fe75	Sleep timer	ძილის ტაიმერი
+c7ce9679	15 min	15 წთ
+b62f6a69	30 min	30 წთ
+dc778ddd	60 min	60 წთ
+2f010ccd	90 min	90 წთ
+493b0d6f	min	წთ
+9b18cdb6	After this song	ამ სიმღერის შემდეგ
+e94d12a0	Song info	სიმღერის შესახებ
+9103b524	Title	სათაური
+8fc8b527	Artist	არტისტი
+e94a18b9	Album	ალბომი
+19a2aac6	Year	წელი
+37e51c67	Track	ნომერი
+414ecb27	Length	დრო
+20a96629	Format	ფორმატი
+4a5769b2	Folder	ფოლდერი
+443cdaf8	File	ფაილი
+eb81196c	No music on the card	ბარათზე მუსიკა არ არის
+a6d6f1ea	No favorites	რჩეულები არ არის
+df4e6401	Nothing played yet	ჯერ არაფერი დაკრულა
+1d22518f	No playlists	სიები არ არის
+45477f02	Empty queue	რიგი ცარიელია
+ce5ef316	Empty playlist	ცარიელი სია
+58fa0411	Empty folder	ცარიელი ფოლდერი
+0b7aa466	No matches	ვერ მოიძებნა
+5f44dbeb	Not playing	არაფერი იკვრება
+7e19ca2b	Can't play this file	ფაილის დაკვრა ვერ მოხერხდა
+f8b23184	Loading	იკითხება…
+3a3f5905	Space	ჰარი
+125792f3	Show	ჩვენება
+ea67eccc	Screen	ეკრანი
+16ba6df0	Sound	ხმა
+6b12c152	Controls	მართვა
+93d78b97	Card	ბარათი
+fb1e7d43	Theme	თემა
+681bb438	Language	ენა
+8e70aaed	Console language	სისტემის ენა
+9ca447ae	Text size	ტექსტის ზომა
+16cde6ad	Normal	ჩვეული
+8a398253	Large	დიდი
+0b2197ad	3D depth	3D სიღრმე
+c5bd0f9c	Tilt to shine	ბზინვა დახრისას
+af1f5132	Movement	მოძრაობა
+e2adfef1	Screen off	ეკრანის გათიშვა
+209990ca	Never	არასდროს
+b367b8c5	30s	30 წმ
+c1a27a42	1m	1 წთ
+549d8f7a	3m	3 წთ
+1ea1d67e	Screen saver	ეკრანის დამცავი
+7271bc38	Clock	საათი
+f6b3cdf4	Song	სიმღერა
+789e4c45	Analog	ისრებიანი
+75c1529d	Record	ფირფიტა
+6138ac02	Night sky	ღამის ცა
+3762f45c	Cassette	კასეტა
+b482ae2c	Water clock	წყლის საათი
+0b1d47ea	X  Turn off saver	X  დამცავის გათიშვა
+c22d431f	Screen saver off	დამცავი გაითიშა
+497cbe71	Startup	გაშვება
+8c339a12	Sticky notes	მისაკრავი ფურცლები
+a32d955c	Open	გაშლილი
+3db43b04	Folded	დაკეცილი
+ad8e9c6d	Add a note	ფურცლის მიკვრა
+56bd87e0	Picture	სურათი
+6c74bf83	With sound	ხმით
+8c29ad46	Clicks	ღილაკის ხმა
+8ea54697	Paused	პაუზისას
+dbbfd32c	Soft	ჩუმი
+4bf7bdd3	Equalizer	ეკვალაიზერი
+5f8118ac	Upper screen	ზედა ეკრანი
+ce27a3e0	Wheel	ბორბალი
+96764664	List view	სია
+98188795	Scene	სცენა
+2d744d74	Cover	ყდა
+340bd0fa	Spectrum	სპექტრი
+cf44c376	Bass	ბასი
+11a8c3ba	Treble	მაღალი
+295ca464	Vocal	ვოკალი
+f2de9e5b	Late night	გვიანი ღამე
+4ef7dcf6	Headphones	ყურსასმენები
+bdc12df2	Speakers	დინამიკები
+bd129cdf	Custom	ჩემი
+13107d1c	Volume leveling	ხმის გათანაბრება
+336ab123	Song	სიმღერა
+136293be	Sound mode	ხმის ეფექტი
+ef886534	Radio	რადიო
+c14394c8	Tape	კასეტა
+ec06de2f	8-bit	8 ბიტი
+c6d0c365	Karaoke	კარაოკე
+a0869d10	Output	გამოსასვლელი
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	წამყვანი ხელი
+f2cd84e0	Right	მარჯვენა
+3c714f08	Left	მარცხენა
+bc7c68c7	L/R when closed	L/R დახურვისას
+79225879	Hold L	L ხანგრძლივად
+ff3d72a9	Hold R	R ხანგრძლივად
+cf5af281	Hold ZL	ZL ხანგრძლივად
+5d5677b1	Hold ZR	ZR ხანგრძლივად
+cec9b587	Default	საწყისი
+d87eda32	None	არაფერი
+8be861c8	Play/pause	დაკვრა/პაუზა
+265341c8	Previous	წინა
+b0bea80c	Next	შემდეგ
+4071e277	Back 5 s	5 წმ უკან
+feb2028f	Forward 5 s	5 წმ წინ
+516c5a1c	Favorite	რჩეულებში
+8075716e	Search	ძებნა
+3afc8b1c	Screens off	ეკრანის გათიშვა
+ea86cb6b	Play on startup	დაკვრა გაშვებისას
+ce22a94c	Music	მუსიკა
+dbdf6da9	Rescan card	კვლავ წაკითხვა
+71d9be88	Toy leaflets	ინსტრუქციები
+d3295240	Show again	ხელახლა ჩვენება
+523b497d	Songs	სიმღერა
+5a674186	Skipped files	გამოტოვებული
+e6d540cb	Version	ვერსია
+e5cc1e81	Credits	მადლობა
+f4946cf7	Sun	კვი
+ad469255	Mon	ორშ
+852db12c	Tue	სამ
+e779fe40	Wed	ოთხ
+97902b5f	Thu	ხუთ
+c9f69ea5	Fri	პარ
+d846a6d5	Sat	შაბ
+ffc00c04	S	კ
+c478f24c	M	ო
+776b0fae	T	ს
+58944329	W	ო
+5ca59b38	T	ხ
+39954888	F	პ
+179aed30	S	შ
+5f504f7e	Sunday	კვირა
+2f4b3608	Monday	ორშაბათი
+d4baf722	Tuesday	სამშაბათი
+c169060b	Wednesday	ოთხშაბათი
+bda06ed3	Thursday	ხუთშაბათი
+2723f534	Friday	პარასკევი
+056509cd	Saturday	შაბათი
+39e588ca	January	იანვარი
+3f20382f	February	თებერვალი
+60b2c19d	March	მარტი
+5a7ae229	April	აპრილი
+cd07294d	May	მაისი
+9c70e175	June	ივნისი
+8292bdd0	July	ივლისი
+68a3d5ba	August	აგვისტო
+54f5854b	September	სექტემბერი
+18428864	October	ოქტომბერი
+71ac0e51	November	ნოემბერი
+5eab6985	December	დეკემბერი
+44e27259	Jan	იან
+c752e28e	Feb	თებ
+4883b43e	Mar	მარ
+28b555cc	Apr	აპრ
+b87e6be0	May	მაი
+508795b2	Jun	ივნ
+c4042c89	Jul	ივლ
+6bfc47ba	Aug	აგვ
+54b79b54	Sep	სექ
+582f7302	Oct	ოქტ
+99267dfa	Nov	ნოე
+8862411e	Dec	დეკ
+2ebf0162	Jan {0}	{0} იან
+77174ca3	Feb {0}	{0} თებ
+7bd50f11	Mar {0}	{0} მარ
+afb03789	Apr {0}	{0} აპრ
+5f5bf736	May {0}	{0} მაი
+95beb07f	Jun {0}	{0} ივნ
+342ec836	Jul {0}	{0} ივლ
+ab78615f	Aug {0}	{0} აგვ
+ccf37ce3	Sep {0}	{0} სექ
+50aeed8d	Oct {0}	{0} ოქტ
+e5dc20e3	Nov {0}	{0} ნოე
+47fa3649	Dec {0}	{0} დეკ
+3357807d	The graphics chip has stopped	გრაფიკული ჩიპი გაჩერდა
+4e609a2b	Turn the console off and on again	გამორთეთ მოწყობილობა და ისევ ჩართეთ
+a37dc928	Details are saved on the SD card	დეტალები SD ბარათზეა შენახული
+7322cb91	Added	ჩაისვა
+be0f0b3d	Add all	+ ყველა
+d633b2e9	{0} song|{0} songs	{0} სიმღერა|{0} სიმღერა
+04862c81	{0} min	{0} წთ
+d34cfd72	{0} h {1} min	{0} სთ {1} წთ
+57253e7b	{0} h	{0} სთ
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	იკითხება {0}…
+5cd4ecab	{0} added|{0} added	დაემატა {0}|დაემატა {0}
+a66992af	{0} song|{0} songs	{0} სიმღერა|{0} სიმღერა
+69b920a5	{0} album|{0} albums	{0} ალბომი|{0} ალბომი
+fdf57905	{0} artist|{0} artists	{0} არტისტი|{0} არტისტი
+8ca59c18	Stopped: too many files won't play	დაკვრა შეწყდა ხშირი შეცდომების გამო
+2ade8a90	Heavy for this 3DS: it may skip	ამ 3DS-ზე ხმა შეიძლება წყვეტილი იყოს
+1c2e4bb0	Too much for this 3DS: the sound skips	გადატვირთვის გამო ამ 3DS-ზე ხმა წყდება
+7205b718	No sound: restart the app	ხმა არ არის. ხელახლა გაუშვით აპი
+65e57abc	Paused: headphones unplugged	პაუზა · ყურსასმენები გამოერთო
+129b1184	Paused: closed without headphones	პაუზა · დაიხურა ყურსასმენების გარეშე
+371743e5	Unpacking · {0}%	იხსნება · {0}%
+7aa8ca53	Going to {0} · {1}%	გადასვლა {0}-ზე · {1}%
+1ea323cb	Card full	ბარათი სავსეა
+b8a0aca7	Can't write to the card	ბარათზე ვერ ჩაიწერა
+787e25ca	No card	ბარათი არ არის
+d4a8b5ef	{0} song added|{0} songs added	{0} ახალი სიმღერა|{0} ახალი სიმღერა
+d27df6fc	{0} song gone|{0} songs gone	აკლია {0} სიმღერა|აკლია {0} სიმღერა
+aafaec1e	Too many songs: some are left out	ბევრი სიმღერაა. ნაწილი გამოტოვდა
+106756e5	Not enough memory	მეხსიერება არ კმარა
+f9c88859	Not changed	არ შეცვლილა
+544b16f4	Only {0} song saved|Only {0} songs saved	შეინახა მხოლოდ {0} სიმღერა|შეინახა მხოლოდ {0} სიმღერა
+440f2405	Timer: any button stops it	ტაიმერი · აჩერებს ნებისმიერი ღილაკი
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	მაღვიძარა · Y: +5 წთ, სხვა ღილაკი აჩერებს
+a93616bc	File missing	ფაილი ვერ მოიძებნა
+a7d07506	Password-protected	დაცულია პაროლით
+c3ba5d58	Split archive	დაყოფილი არქივი
+bda2c069	Format not supported	უცნობი ფორმატი
+8a70480d	Damaged file	დაზიანებული ფაილი
+d57f2f0a	Can't read the card	ბარათი ვერ იკითხება
+5e3d869a	File too big	ფაილი ძალიან დიდია
+22b45a3f	Too heavy for this 3DS	ძალიან მძიმეა ამ 3DS-ისთვის
+111d6ee9	Stopped	შეჩერდა
+23e8202b	No answer from the camera	კამერა არ პასუხობს
+059b4284	Photo not saved	ფოტო არ შენახულა
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X ახვევს, A იღებს ფოტოს. გასახედად სარკმელს შეეხეთ
+36af5561	Tap its body and the lens looks at you	შეეხეთ კორპუსს და ობიექტივი თქვენკენ მობრუნდება
+fabe7c84	Tap a print to see it among the photos	დაბეჭდილ ფოტოს შეეხეთ და ფოტოებში გაიხსნება
+2496bf7c	Sorry!	ცარიელია
+aaa22f56	try again	კიდევ სცადეთ
+3bbf47d5	Turn the crank all the way round: a capsule comes out	სახელური სრულად დაატრიალეთ და კაფსულა გადმოვა
+f9ce8184	Tap the slip to play the song on it	შეეხეთ ფურცელს და მასზე დაწერილი სიმღერა დაუკრავს
+b8bce023	Tap the slip that stands in front to see the last capsule again	შეეხეთ წინ მდგომ ფურცელს და ბოლო კაფსულას ისევ ნახავთ
+65d3616b	Draw circles on a hub to wind the tape	ფირის გადასახვევად ხვრელს წრეები შემოავლეთ
+53775c1b	Drag it to turn it. Press X for side B	მოსატრიალებლად გაათრიეთ. B მხარისთვის დააჭირეთ X-ს
+6863914b	Tap the pencil to take it out, a hub to put it back	ამოსაღებად ფანქარს შეეხეთ, ჩასასმელად — ხვრელს
+479a2f58	Drag the case to turn it, tap it to open it	მოსატრიალებლად გაათრიეთ კოლოფი, გასახსნელად შეეხეთ
+39a246e8	Turn the disc to wind. The red light is where it reads	გადასახვევად დაატრიალეთ დისკი. წითელი შუქი კითხულობს
+f6f46365	Tap the pencil: the disc spins on it	შეეხეთ ფანქარს და დისკი მასზე დატრიალდება
+f974d706	Drag it to turn it. Tap the mat to put it straight	მოსატრიალებლად გაათრიეთ, გასასწორებლად საფენს შეეხეთ
+da06911a	Tap the label: into the drive	წამკითხველში ჩასადებად ეტიკეტს შეეხეთ
+70544adb	Slide the tab on the back: the label is locked	ეტიკეტის ჩასაკეტად უკანა ჩამრთველი გასწიეთ
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y თავდაყირა აყენებს. მოსატრიალებლად გაათრიეთ
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	დასაქოქად გასაღები ატრიალეთ. სხვა მელოდია: შეეხეთ ხეს
+e3aabb60	Stickers from the drawer can take the snowman's place	უჯრის სტიკერებს თოვლის კაცის ადგილის დაკავება შეუძლია
+de2d6386	Turn the ring: the pieces of glass tumble	დაატრიალეთ რგოლი და შუშის ნატეხები გადაგორდება
+268b17d5	Lean the console: they fall to that side	დახარეთ მოწყობილობა და იმ მხარეს ჩამოცვივა
+49138f94	Tap the glass: they jump. Drag it: the picture moves	შეეხეთ შუშას და შეხტება. გაათრიეთ და სურათი დაიძვრება
+d439d81e	Tap a name: another kind of switch goes in	სხვა გადამრთველის ჩასასმელად შეეხეთ სახელს
+daea3a55	Press slowly with the circle pad: its force is drawn	ნელა დააჭირეთ წრიული ჯოისტიკით და ნახავთ ძალას
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	მოსატრიალებლად გაათრიეთ საფენი, გასასწორებლად შეეხეთ
+ef80ffe9	Push the screen sideways or press X to rotate it	თავი გვერდზე გასწიეთ ან დააჭირეთ X-ს და ეკრანი დაწვება
+caa020ff	A connects to TENA, where the paper plane is	A უკავშირდება TENA-ს, სადაც ქაღალდის თვითმფრინავია
+1c66d44f	Turn the crank, or wind the key on the left and let go	ატრიალეთ სახელური ან დაქოქეთ მარცხენა გასაღები
+50a7f2cb	Tap the name to choose from all the tunes	ყველა მელოდიიდან ასარჩევად სახელს შეეხეთ
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	შეეხეთ ცილინდრს: გაიშლება და მელოდიას შექმნით
+9573a898	Make a new tune	ახალი მელოდია
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	ურნა სავსეა. თუ ეს მელოდია ჩავარდება, უძველესი ელემენტი სამუდამოდ წაიშლება
+ef2ffafd	Keep	დატოვება
+32a0b1e3	Move to bin	ურნაში გადატანა
+cf901911	Tap the star on its strap: it becomes a heart	შეეხეთ თასმის ვარსკვლავს და გულად იქცევა
+c23b08f5	Closed, press the side button twice: it rings	დახურულზე გვერდით ღილაკს ორჯერ დააჭირეთ და დარეკავს
+75f056db	Call 116 for the time. Hold * for silent mode	დროის გასაგებად დარეკეთ 116-ზე. ჩუმი რეჟიმისთვის დააყოვნეთ *
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	ჩაბერეთ მიკროფონში. მარცხენა ნიშანი მგრძნობელობას აყენებს
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	სხვა ქაღალდი: შეეხეთ მძივს. სხვა ჯოხი: შეეხეთ გვერდით ჯოხს
+52ddae9d	Drag the empty mat to turn all of it	ყველაფრის მოსატრიალებლად ცარიელი საფენი გაათრიეთ
+a4e7f192	Best	რეკორდი
+6afa2686	The yellow pumps are strongest in the middle	ყვითელი ტუმბოები შუაში ყველაზე ძლიერია
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	დასახრელად ლურჯი კიდე გეჭიროთ. ისრებით გადააბრუნებთ
+640f8f62	The sign at the left: bubbles that rise to the song	მარცხენა ნიშანი: ბუშტები, რომლებიც სიმღერას აჰყვება
+8261e579	Take one end and swing it over to the side	აიღეთ ერთი ბოლო და გვერდზე გადააგდეთ
+46899043	Tap the box: to the stairs, then into two hands	შეეხეთ კოლოფს: კიბეზე, მერე ორ ხელში
+309958b4	Tap the cover: the spring takes its colors	შეეხეთ ყდას და ზამბარა მის ფერებს მიიღებს
+bc21c7f3	The Red Bus	წითელი ავტობუსი
+71b3a318	The Last Bus	ბოლო ავტობუსი
+024d617c	Hold one side down to see the next song	შემდეგი სიმღერის სანახავად ერთ მხარეს დააჭირეთ
+93c4ff65	Press A while you do: that song plays	ამ დროს დააჭირეთ A-ს და ის სიმღერა დაუკრავს
+a1023cbe	Drag the mat to turn it: there is print on the back	მოსატრიალებლად გაათრიეთ საფენი. უკანაც წარწერაა
+ded6bd62	Tap a lens to look inside	შიგნით ჩასახედად ლინზას შეეხეთ
+4d8f6087	Pull the disc out at the top: the next one goes in	ამოიღეთ დისკი ზემოდან და შემდეგი ჩაჯდება
+85a7ef89	The last disc has the photos from the disposable camera	ბოლო დისკზე კამერით გადაღებული ფოტოებია
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	PC-ის ძებნა
+05024610	Check PC address	მისამართის შემოწმება
+bfa0f815	PC address	PC-ის მისამართი
+a2755184	Finding a PC	ეძებს PC-ს…
+2c5d3e26	Connecting	უკავშირდება…
+9f324b5b	Checking PC	ამოწმებს PC-ს…
+9d28b343	Checking pairing	ამოწმებს დაწყვილებას…
+8e58f378	Files	ფაილები
+d2b143e9	Connected	დაკავშირებულია
+25c77634	Sending to PC	იგზავნება PC-ზე…
+a384f813	Receiving from PC	მიღება PC-დან…
+bc036823	Syncing	სინქრონიზაცია
+24236f0f	Checking SD	ამოწმებს SD-ს…
+fe83f5bb	Starting Wi-Fi	ირთვება Wi-Fi…
+0dafdc1f	Can't read SD	SD ვერ იკითხება
+86a554bb	Damaged pairing	დაწყვილება დაზიანდა
+56ad8f28	Ready	მზად
+7a63052a	SD full	SD სავსეა
+9b779eae	Invalid address	მცდარი მისამართი
+c83d08e3	Lid closed	დახურულია
+64596711	Disconnected	გათიშულია
+f5a516fa	Timed out	დრო ამოიწურა
+620e1498	Link lost	კავშირი გაწყდა
+b2741042	Pairing mismatch	დაწყვილებულია სხვა PC
+8111edb9	PC check failed	PC ვერ შემოწმდა
+94ba738f	Link error	კავშირის შეცდომა
+fb9bec77	Wi-Fi setup	Wi-Fi-ის გამართვა
+e49f9f1d	Open Fliptune on PC	გახსენით Fliptune PC-ზე
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	PC-ის ქსელი
+fe0a355a	Enter PC address	შეიყვანეთ PC-ის მისამართი
+08a4a8a1	Check paired PC	შეამოწმეთ დაწყვილებული PC
+eff1bcbd	Then, on the PC	PC-ზე დაკავშირების შემდეგ
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	გააღვიძეთ PC
+f9fe4959	Restart Fliptune	ხელახლა გაუშვით Fliptune
+8a09d020	Restart PC app	ხელახლა გაუშვით PC-ის აპი
+82af0255	Power off 3DS	გამორთეთ 3DS
+fed499df	Check SD card	შეამოწმეთ SD ბარათი
+1f7c4704	Free space on SD	გაათავისუფლეთ SD
+22d7b86d	Reading pairing	დაწყვილების წაკითხვა…
+f1132893	Paired PC	დაწყვილებული PC
+d9ee79f0	Same network	იგივე ქსელი
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · უჯრა
+57ad8996	Tap the router	შეეხეთ როუტერს
+8d26e267	Tap Connect	შეეხეთ: დაკავშირება
+4fbe3254	Open PC app	გახსენით PC-ის აპი
+4799fe2c	Put SD in PC	ჩადეთ SD PC-ში
+d98cfe06	SD back in 3DS	დააბრუნეთ SD 3DS-ში
+f99456db	Turn 3DS on	ჩართეთ 3DS
+f7752939	Done	მზად
+acb6d12a	SD error	SD-ის შეცდომა
+05d16a7c	File exists	ფაილი არსებობს
+2c5aca8f	Canceled	გაუქმდა
+72b5d522	Retry	კვლავ
+af93bff1	Empty	ცარიელი
+6171b369	Copy failed	ასლი ვერ შეიქმნა
+f4f511fa	Refused	უარყოფილია
+46db8d0f	After pairing	დაწყვილების შემდეგ
+ec9b5c5c	Canceling	უქმდება…
+a02af55f	PC remote	PC-ის პულტი
+18c0283b	Left	დარჩა
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	ადარებს სიებს…
+20db550d	Waiting for files	ელოდება ფაილებს…
+53107237	Song missing	სიმღერა ვერ მოიძებნა
+1d2ead66	PC app · Connect	PC-ის აპი · Connect
+dfc1a913	Now playing	ახლა იკვრება
+e0c1e7b6	Turn on sharing	ჩართეთ გაზიარება
+51303b8e	No song	სიმღერა არ არის
+5eb68023	Saved in Notes	შენახულია ჩანაწერებში
+dd73e98b	Note	ტექსტი
+743c9b01	PC on this network	PC ამ ქსელში
+4bb30627	SD card	SD ბარათი
+617927d4	SD paired	SD დაწყვილდა
+7e228025	Not connected	კავშირი არ არის
+f4f38a86	Same network	იგივე ქსელი
+af9168c4	Retry link	კვლავ დაკავშირება
+f3cc32ba	My address	ჩემი მისამართი
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  გაუქმება
+68de51cf	B  Disconnect	B  გათიშვა
+a7e04814	A  Check SD	A  SD შემოწმება
+de2b6c35	A  Check SD	A  SD შემოწმება
+c8a5d7a9	A  Connect	A  დაკავშირება
+804b252a	Y  Setup	Y  გამართვა
+0b0e8adc	Y  Next steps	Y  შემდეგი
+f8365148	Y  Address	Y  მისამართი
+f876949c	X  My PCs	X  ჩემი PC-ები
+3d298e92	B  Back	B  უკან
+da8bedc6	X  Remote	X  პულტი
+be3d6aa6	A  Cancel	A  გაუქმება
+bf3731a7	Y  Resume	Y  გაგრძელება
+1b8c3ba2	Pause	პაუზა
+8affd60e	Prev	წინა
+30cc9b21	Mute	დადუმება
+48beea5c	Y  Cover	Y  ყდა
+c1941f68	Y  Lyrics	Y  ტექსტი
+69afaf09	Close	დახურვა
+9977bce3	For	ვისთვის
+6468990c	Date	თარიღი
+37842c34	To side A	A მხარეს
+c20c9dc2	To side B	B მხარეს
+9b6dc52b	Play from here	აქედან დაკვრა
+f3496563	Up	ზემოთ
+8e84519c	Down	ქვემოთ
+af183bf3	CD 80 min	CD 80 წთ
+f4b8d838	Red	წითელი
+4af8c1a1	Blue	ლურჯი
+e3b67b9a	Pink	ვარდისფერი
+ace358f8	Wine	ბორდოსფერი
+43b67182	Undo	გაუქმება
+5229ea91	Add this song	ამ სიმღერის დამატება
+ddfb61cd	Add the whole queue	მთელი რიგის დამატება
+4d8750c5	Write a title	სათაურის ჩაწერა
+ccc6451b	Color	ფერი
+602b80a1	New tape	ახალი კასეტა
+7b8a0c0a	Eject	გამოღება
+a6f45917	Add songs	სიმღერები
+1c548bae	Play	დაკვრა
+e003cafd	More	მეტი
+c0bc1fc9	Side A	მხარე A
+ce8d2ff1	Side B	მხარე B
+6b2d61c4	Empty book	ცარიელი წიგნი
+2305ee2c	Auto	ავტო
+0b04acd4	Korean	კორეული
+392ce32c	Japanese	იაპონური
+2ab6bf26	Chinese	ჩინური
+fa02dedb	Western	დასავლური
+4c14284a	Unfold the corner	კუთხის გასწორება
+37fd1e33	Fold the corner	კუთხის გადაკეცვა
+e17e8c98	Contents	სარჩევი
+67810239	Find	ძებნა
+d083dbe8	Enlarge	გადიდება
+ec803cf1	Wide	ფართო
+f7d70fae	Paper	ქაღალდი
+440837a8	White	თეთრი
+58ed7e7a	Cream	კრემისფერი
+8af82e7b	Night	ღამე
+880886e9	Hold sideways	გვერდულად
+5fbf63a1	Upper screen left	ზედა ეკრანი მარცხნივ
+348b9ded	Upper screen right	ზედა ეკრანი მარჯვნივ
+bcab0dc3	{0} s	{0} წმ
+795a0522	Auto page turn	ავტომატური გადაფურცვლა
+893952b1	Encoding	კოდირება
+80ce4695	Plain text	უბრალო ტექსტი
+454a0e98	Back to my place	ჩემს ადგილზე დაბრუნება
+e5b90ec5	Not found	ვერ მოიძებნა
+1c235732	Picture too big	სურათი ძალიან დიდია
+9838525a	Picture not supported	უცნობი ფორმატი
+2df465f7	Damaged picture	დაზიანებული სურათი
+e89bc7d6	Password-protected	პაროლით დაცული
+87969544	View-only HWP	HWP მხოლოდ სანახავად
+5cccd6d5	Old HWP document	ძველი HWP დოკუმენტი
+85250d0d	Can't open RAR or 7Z	RAR და 7Z არ იხსნება
+771fbff5	Split ZIP file	დაყოფილი ZIP ფაილი
+89ffe545	Compression not supported	შეკუმშვის უცნობი მეთოდი
+3eed62cd	Book too big	წიგნი ძალიან დიდია
+620799a1	Not on the card	ბარათზე არ არის
+0b8abddb	No books	წიგნები არ არის
+741a9b54	Searching	ეძებს…
+545a48d8	{0} page|{0} pages	{0} გვერდი|{0} გვერდი
+e84361f3	New	ახალი
+903f2591	Start	დასაწყისი
+c52f0dea	Page {0}	გვერდი {0}
+c933c53c	Folded corner	გადაკეცილი კუთხე
+4352c79b	needs {0}	საჭიროა {0}
+aa677505	up to {0} on this 3DS	ამ 3DS-ზე მაქს. {0}
+38033abe	up to {0} {1}	მაქს. {0} {1}
+04de6bbe	Can't read this file	ფაილი ვერ იკითხება
+f34b1c2b	Film files	ვიდეოფაილები
+292ecf86	From the start	თავიდან
+441965f8	Subtitles	ტიტრები
+4642599d	Subtitle time −0.5	ტიტრები −0,5 წმ
+b07ac493	Subtitle time +0.5	ტიტრები +0,5 წმ
+245f86fa	Picture	სურათი
+a56325c2	3D	3D
+74850a15	Play anyway	მაინც გაშვება
+944970e0	Rewind	გადახვევა
+e9460db4	No films	ფილმები არ არის
+ae885513	Fill	სავსე
+fb816f4f	Fit	ეტევა
+e5c5feb6	L|R	L|R
+057362be	R|L	R|L
+a8a54994	T|B	ზ|ქ
+677ed328	B|T	ქ|ზ
+d9927230	Left | Right	მარცხენა | მარჯვენა
+18154b3a	Right | Left	მარჯვენა | მარცხენა
+4df61210	Top | Bottom	ზედა | ქვედა
+707a08f2	Bottom | Top	ქვედა | ზედა
+d7d00187	Subtitle time {0}	ტიტრები {0} წმ
+01c38bf1	Quality	ხარისხი
+9ebb08a8	Reload	განახლება
+b8031bd6	Effects	ეფექტები
+67661478	New copy	ახალი ასლი
+82e3622c	Rename	გადარქმევა
+57d3ee73	Unpin	მოხსნა
+182440b5	Pin to song	მიბმა სიმღერაზე
+3855d14d	Bin	ურნა
+414f4b9e	{0} s left	დარჩა {0} წმ
+8c1bdcb6	{0} min left	{0} წთ
+0c1459dd	High	მაღალი
+0334e6af	Standard	საშუალო
+1ade13e9	Too short	ძალიან მოკლეა
+3eea17df	End of tape	ფირი დასრულდა
+51509468	Stopped	შეწყდა
+7eb47e68	Mic stopped	მიკროფონი გაითიშა
+a11d9294	Card too slow	ბარათი ნელია
+d695dbac	Bad tape	ფირი არ იკითხება
+ce5bb871	Check card	ბარათის შემოწმება
+dfda678b	Copying	ასლის შექმნა…
+4e181063	Writing	იწერება…
+1321a1de	Recording	ხმის ჩაწერა…
+59228aac	Blank tape	ცარიელი კასეტა
+997111a1	Microphone	მიკროფონი
+2bb3b499	Recording	ჩანაწერი
+c1ad667b	Tapes	კასეტა
+d7ae3c1b	No recordings	ჩანაწერები არ არის
+1bc57414	Recorder	ჩამწერი
+d98eefe4	No effect	ეფექტის გარეშე
+631400ff	Slow	ნელა
+72f0038e	Fast	ჩქარა
+21b16825	Reverse	უკუღმა
+f9b9d7e2	Robot	რობოტი
+f0d12c7e	Write	წერა
+f0b27561	Now playing	ახლა იკვრება
+c59babfd	To do	საქმეები
+ec7f4215	Clipboard	გაცვლის ბუფერი
+c4395836	Omit password	პაროლის გარეშე
+36e1d56f	Save password	პაროლის შენახვა
+1312eb12	Scan now	სკანირება
+e32e9afd	Pick photo	არჩევა
+617041ff	Flip cam	გადართვა
+b970804a	Make QR	QR შექმნა
+00ce08a3	Save note	შენახვა
+f1bb18d8	Copy	კოპირება
+ef78eea9	Show QR	QR-ის ნახვა
+f437705d	Password	პაროლი
+4e327072	To-do list	საქმეებში
+761ff238	Back	უკან
+0faf3886	Previous	წინა
+dbf932d6	Paste	ჩასმა
+6e2c072b	Photo	ფოტო
+2054a828	Loading to-do list	საქმეები იტვირთება…
+9b4f7466	No QR code found	QR კოდი ვერ მოიძებნა
+ddaf89bc	Already scanned	უკვე დასკანერდა
+e0a8683c	Camera unavailable	კამერა მიუწვდომელია
+2d4568ef	Note saved	ჩანაწერი შენახულია
+c22b95ca	Copied	დაკოპირდა
+28ea6981	Photo missing	ფოტო არ არის
+860015ae	Note not saved	ჩანაწერი არ შენახულა
+b77f9aa9	Saving note	ჩანაწერი ინახება…
+044e91fc	No text	ტექსტი არ არის
+cbee6f47	No songs	სიმღერები არ არის
+3dea8ec2	Slide to scroll	ასრიალეთ თითი
+a1667019	Scan complete	სკანირება დასრულდა
+86cc7683	Inner · Auto scan	შიდა · ავტოსკანირება
+a50e2f97	Outer · Auto scan	გარე · ავტოსკანირება
+e064a999	Making a QR code	იქმნება QR კოდი…
+ac1d1677	Scanning the photo	ფოტოს სკანირება…
+701149b2	Try another photo	სხვა ფოტოს არჩევა
+f998a626	Scan a photo	ფოტოს სკანირება
+32797993	Frame the QR code	მოაქციეთ QR კოდი ჩარჩოში
+8199fce0	Text for your QR code	ტექსტი QR კოდისთვის
+f57d5a9c	To mixtape	კრებულში
+7da157fb	Retry	კვლავ
+22da10f5	Rescan	თავიდან
+1af0ea89	Name	სახელი
+c4916c18	Email	ელფოსტა
+1299d6e8	Phone	ტელეფონი
+b1b8061d	Address	მისამართი
+74d1ddba	Start	დაწყება
+2569ce06	End	დასრულება
+16aa0ee0	Place	ადგილი
+f025aa15	Text	ტექსტი
+41e422a1	To	ვის
+1cb27f6e	Other	სხვა
+f63858e5	Text	ტექსტი
+9ddca59f	Playlist	სია
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	კონტაქტი
+c5ec0806	Phone	ტელეფონი
+ba0b03c4	Message	შეტყობინება
+56ca7fa2	Location	მდებარეობა
+5a3bea3e	Event	მოვლენა
+b4b5c31a	Every song	თითო სიმღერაზე
+d58450bc	Put in	ჩასმა
+480466a8	Slide show	სლაიდშოუ
+2084c79e	Cut a sticker	სტიკერის ამოჭრა
+981e84a5	Adjust 3D	3D-ის გასწორება
+b2444ffb	Back of the photo	უკანა მხარე
+48bb3d88	Stop	სტოპი
+8a7e3f91	No photos	ფოტოები არ არის
+6252fc8b	Can't open this photo	ფოტო არ იხსნება
+0add3143	Again	ისევ
+1f58c968	Camera	კამერა
+c74f8f88	Photos	ფოტოები
+6cdbbab4	Prints	რაოდენობა
+631f5514	From	წყარო
+7e14af82	Not saved	არ შეინახა
+4e511f37	Outer	გარე
+86f57894	Inner	შიდა
+df0f0a18	Curtain	ფარდა
+90bad9df	Decorate	მორთვა
+e95bd15d	Four	ოთხი
+b6657035	Single	ერთი
+b21535b4	Original	ორიგინალი
+265350c2	Shoot	ფოტო
+c6a7ac91	Cancel	გაუქმება
+e9faa5d9	Place	დასმა
+b5ee6fb9	Too long	არ ეტევა
+31bcee53	Stickers	სტიკერები
+141cccd2	Pen	კალამი
+bd35afd1	Glitter	ბრჭყვიალა
+3c81867f	Text	ტექსტი
+732419fc	Frames	ჩარჩო
+fe70cb27	Film	ფირი
+a63987bd	Redo	კვლავ
+b6856689	Hand	ხელნაწერი
+e448aca9	Print	ნაბეჭდი
+6f6c02d5	Bold	მუქი
+2623e702	Slow	ნელა
+25880ef8	Song length	სიმღ. დრო
+2e55afd2	Pause	პაუზა
+9048cf0a	Replay	თავიდან
+42d3b358	Continue	გაგრძელება
+3a899fa7	White	თეთრი
+66723047	Lines	ხაზები
+7352800e	Squares	უჯრები
+f4199c1a	Kraft	ყავისფერი
+9cb4060a	Black	შავი
+adfc06c3	Chalkboard	დაფა
+e500e222	Long	გრძელი
+1319c8ef	Dots	წერტილები
+669c0145	Cover of the song	სიმღერის ყდა
+491cdb63	Cover of the album	ალბომის ყდა
+487d55c7	Back	უკანა
+5c6b59d3	Front	წინა
+9f19cc53	Layers	შრეები
+711da82a	Mirror drawing	სარკისებური ხატვა
+7cdaec2e	Show grid	ბადის ჩვენება
+810975fa	Use as cover	ყდად გამოყენება
+700f79c1	Replay drawing	ხატვის გამეორება
+823cec8b	New drawing	ახალი ნახატი
+aea79921	Hide other layer	სხვა შრის დამალვა
+3fc18a38	Swap layers	შრეების გაცვლა
+a211854b	Merge layers	შრეების შერწყმა
+b655a9e0	Clear this layer	ამ შრის გასუფთავება
+a77e7269	Flip horizontally	ჰორიზონტალური არეკვლა
+0f55eacd	Flip vertically	ვერტიკალური არეკვლა
+8b5b9cec	Layer depth	შრის სიღრმე
+edffea33	Trace over it	კონტურის გადაყოლა
+2a27c7d3	Paste into drawing	ნახატში ჩასმა
+ba5c4e93	Remove photo below	ქვედა ფოტოს ამოღება
+1395c316	This song	სიმღერა
+978573c0	This album	ეს ალბომი
+f5c976a3	Not a cover	ყდა არ არის
+90f4c870	Flip	გადაბრუნება
+30ea3f06	Duplicate	გაორმაგება
+8f0d2382	Save as stamp	შტამპად შენახვა
+9a585c92	Line	ხაზი
+24f744bf	Box	მართკუთხედი
+3bf6801e	Circle	წრე
+f4d40170	Filled box	სავსე მართკუთხედი
+88328d5b	Filled circle	შევსებული წრე
+c3871605	Throw away stamp	შტამპის გადაგდება
+54a024a8	Can't open this drawing	ნახატი არ იხსნება
+1132e0a4	Turn	ბრუნვა
+bdc8e391	None yet	ჯერ არ არის
+cb44c124	My own	ჩემი
+fca26103	CRAYONS	ცვილის ფანქრები
+ec176ae7	New page	ახალი გვერდი
+153ba88d	Speed	სიჩქარე
+bd361a66	See-through pages	გამჭვირვალე გვერდები
+bb32cc88	New flipbook	ახალი ფლიპბუკი
+ec813518	Follow the song	სიმღერის რიტმში
+139f8e73	Songs of {0}	სიმღერები · {0}
+dbf945e9	Count plays	მოსმენები
+dd60cb70	{0} day|{0} days	{0} დღე|{0} დღე
+4532a09e	{0} time|{0} times	{0}-ჯერ|{0}-ჯერ
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	მოხევა
+769bb516	Clear memory	მეხსიერების გასუფთავება
+89c14991	Can't divide by 0	0-ზე გაყოფა შეუძლებელია
+4007bf08	Over 12 digits	12 ციფრზე მეტი
+048f8f49	No date	უთარიღო
+8e14c0ca	This day	ამ დღეს
+d2b8e5af	Sticky note	მისაკრავი ფურცელი
+b02e2cb4	Drawing	ნახატი
+0f34aa8c	Diary	დღიური
+8533633f	Flipbook	ფლიპბუკი
+9573ac14	Voice	ხმა
+ac272c44	Today	დღეს
+98e618fa	Previous month	წინა თვე
+284fe4ae	Next month	შემდეგი თვე
+e03b9a43	To-do for this day	ამ დღის საქმეები
+5b45e5a0	Special day	წლისთავი
+f95bcdce	Today	დღეს
+c2e4f916	in {0} day|in {0} days	{0} დღეში|{0} დღეში
+868ea4a8	{0} day ago|{0} days ago	{0} დღის წინ|{0} დღის წინ
+6a570f90	{0}/{1}	{1}.{0}
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	ერთხელ
+7ab3f15e	Every day	ყოველდღე
+c3133494	Mon-Fri	ორშ–პარ
+c6f23d62	Sat, Sun	შაბ, კვი
+51c96aab	Snooze	გადადება
+97ba37f1	in {0} min	{0} წთ-ში
+9f729c7a	in {0} h {1} min	{0} სთ {1} წთ-ში
+efb7d464	in {0} d {1} h	{0} დღე {1} სთ-ში
+ffb8927e	with music	მუსიკით
+fc9f2121	with the bell	ზარით
+d54bf80a	Wake with the bell	გაღვიძება ზარით
+084e08df	Wake with music	გაღვიძება მუსიკით
+923cd81b	HOUR	საათი
+c660918f	MIN	წუთი
+fe17feb5	ON	კი
+1a171ea5	OFF	არა
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	რეკავს მხოლოდ მაშინ, როცა აპი ღიაა
+7a09c413	Special days	თარიღები
+94d68eb8	Yearly	წლიური
+d859ddea	Delete	წაშლა
+8e9fc432	List is full	სია სავსეა
+6464a35e	New entry	ახალი ჩანაწერი
+cd019675	Clear done	შესრულებულის წაშლა
+dba3c44e	Every year	ყოველ წელს
+57bb9e75	Send as QR	QR-ით გაგზავნა
+3612e6ee	Scan a QR code	QR-ის წაკითხვა
+00e6d0d7	Ring the bell	ზარის დარეკვა
+5716e4e8	Play music	მუსიკის დაკვრა
+f2b9779b	Once more	კიდევ
+d443aa6b	Reset	განულება
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	წრე / განულება
+c35a0180	START / STOP	დაწყება / გაჩერება
+15799445	Sticky	სტიკ
+c97cdda4	Draw	ნახ.
+068653ea	Flip	ფლიპ
+3f62a771	No date	უთარიღო
+2dd26d62	Delete for good	სამუდამოდ წაშლა
+ee024a9b	Restore	აღდგენა
+bdd792a7	Open	გახსნა
+bce3087e	Song at the time	იმ დროის სიმღერა
+a17fb97b	Weather	ამინდი
+0e59a57e	Stamp	შტამპი
+41349dca	Add a photo	ფოტოს ჩაკვრა
+0f5d41f0	Previous page	წინა გვერდი
+999af100	Next page	შემდეგი გვერდი
+e2d87b2e	Another day	სხვა დღე
+b9da9427	Sunny	მზე
+3504120d	Cloudy	ღრუბელი
+2614f826	Rain	წვიმა
+4b426d8c	Snow	თოვლი
+d69ab96c	Wind	ქარი
+09bae0fe	Fill	მთლიანი
+8c322f4d	Left	მარცხნივ
+ada46e27	Right	მარჯვნივ
+5cf997cc	Very good	ძალიან კარგი
+9a7a61bd	Great!	ყოჩაღ!
+1975a5bc	Super!	შესანიშნავი!
+1edc8517	Thank you	გმადლობ
+b162d1d5	Keep going	ასე გააგრძელე
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	სურათებიანი დღიური
+7f16b5a4	Today’s entry	დღის ჩანაწერი
+769b0094	Can't open	არ იხსნება
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	ასოების უჯრები
+110142b5	Blank	სუფთა
+cc1ad87c	Saved as UTF-8	შეინახა UTF-8-ად
+75cee92d	Redo	გამეორება
+85f37037	Select all	ყველას მონიშვნა
+1c233f60	Remove photo	ფოტოს მოხსნა
+c05be597	Attach photo	ფოტოს მიმაგრება
+030000c4	Phone	ტელეფონი
+31a1d58d	Computer	კომპიუტერი
+de8e9348	Keyboard	ღილაკები
+d1f15a88	New sheet	ახალი ფურცელი
+9e87101a	The photo is in the drawer	ფოტო უჯრაშია
+6f027b4c	The sheet is full	ფურცელი სავსეა
+f4b47139	Text too long to edit	ტექსტი ძალიან გრძელია შესასწორებლად
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	სად მიეკრას
+eb63e275	Stick	მიკვრა
+cc1054d8	Erase the time	დროის წაშლა
+5ff4b134	Erase all times	ყველა დროის წაშლა
+aef4c25e	Plays the music on your SD card	უკრავს მუსიკას SD ბარათიდან
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune ვერ გაეშვა. ხელახლა დააკოპირეთ აპი SD ბარათზე.

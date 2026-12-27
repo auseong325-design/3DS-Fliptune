@@ -1,0 +1,846 @@
+key	English	Thai
+# term: song = เพลง
+# term: artist = ศิลปิน
+# term: album = อัลบั้ม
+# term: cover = ปก
+# term: playlist = เพลย์ลิสต์
+# term: library = คลัง
+# term: queue = คิว
+# term: drawer = ลิ้นชัก
+# term: settings = ตั้งค่า
+# term: favorites = รายการโปรด
+# term: shuffle = สุ่มเล่น
+# term: repeat = เล่นซ้ำ
+# term: lyrics = เนื้อเพลง
+# term: file = ไฟล์
+# term: folder = โฟลเดอร์
+# term: card = การ์ด
+# term: screen = หน้าจอ
+# term: memory = หน่วยความจำ
+# term: save = บันทึก
+# term: saved = บันทึกแล้ว
+# term: add = เพิ่ม
+# term: remove = เอาออก
+# term: bin = ถังขยะ
+# term: delete = ลบ
+# term: tape = เทป
+# term: recording = เสียงที่อัด
+# term: note = โน้ต
+# term: drawing = ภาพวาด
+# term: photo = รูปถ่าย
+# term: sticker = สติกเกอร์
+# term: flipbook = สมุดภาพพลิก
+b0ac4196	Play	เล่น
+dca0f492	Library	คลัง
+4a7df85b	Queue	คิว
+d93fcbe7	Drawer	ลิ้นชัก
+5762abce	Settings	ตั้งค่า
+09a505fe	Albums	อัลบั้ม
+40f520f0	Songs	เพลง
+acf5733c	Artists	ศิลปิน
+4e62646f	Genres	แนวเพลง
+c89b7ad3	Folders	โฟลเดอร์
+6e593284	Playlists	เพลย์ลิสต์
+9c925cbd	Favorites	รายการโปรด
+dd21a09f	Recent	ล่าสุด
+f5c00cc1	No genre	ไม่ระบุแนว
+0aa5c914	All	ทั้งหมด
+e9fe8722	Shuffle	สุ่ม
+d4cf0761	Clear	ล้าง
+7d4b1c10	Clear?	ล้างไหม
+4d54bf84	Save	บันทึก
+5f4c0b45	Saved	บันทึกแล้ว
+45121a44	Edit	แก้ไข
+0545aeff	Add	เพิ่ม
+0649fc0e	Done	เสร็จ
+aa54a45c	New playlist	เพลย์ลิสต์ใหม่
+fc58196b	Next	ถัดไป
+f851b767	Added	เพิ่มแล้ว
+bff2131e	Next	ถัดไป
+78832f38	Remove	เอาออก
+90d8f41a	Throw away	ทิ้ง
+936b8a09	Throw away?	ทิ้งไหม
+bd2457bd	↑ Up	↑ ขึ้น
+95acfad7	Repeat	เล่นซ้ำ
+8b0eef2f	Shuffle	สุ่มเล่น
+61850eba	Lyrics	เนื้อเพลง
+16a632e5	Menu	เมนู
+f9c73a65	Off	ปิด
+1e183115	On	เปิด
+d268f633	All	ทั้งหมด
+4462ef40	One	หนึ่ง
+44462428	Go to album	ไปที่อัลบั้ม
+8ccb4efc	Lyrics timing	จับเวลาเนื้อเพลง
+16c64ac2	A-B repeat	เล่นซ้ำ A-B
+4da8fe75	Sleep timer	ตั้งเวลาปิด
+c7ce9679	15 min	15 นาที
+b62f6a69	30 min	30 นาที
+dc778ddd	60 min	60 นาที
+2f010ccd	90 min	90 นาที
+493b0d6f	min	นาที
+9b18cdb6	After this song	จบเพลงนี้
+e94d12a0	Song info	ข้อมูลเพลง
+9103b524	Title	ชื่อเพลง
+8fc8b527	Artist	ศิลปิน
+e94a18b9	Album	อัลบั้ม
+19a2aac6	Year	ปี
+37e51c67	Track	ลำดับ
+414ecb27	Length	ความยาว
+20a96629	Format	รูปแบบ
+4a5769b2	Folder	โฟลเดอร์
+443cdaf8	File	ไฟล์
+eb81196c	No music on the card	ไม่มีเพลงในการ์ด
+a6d6f1ea	No favorites	ไม่มีรายการโปรด
+df4e6401	Nothing played yet	ยังไม่ได้เล่นเพลง
+1d22518f	No playlists	ไม่มีเพลย์ลิสต์
+45477f02	Empty queue	คิวว่าง
+ce5ef316	Empty playlist	เพลย์ลิสต์ว่าง
+58fa0411	Empty folder	โฟลเดอร์ว่าง
+0b7aa466	No matches	ไม่พบผลลัพธ์
+5f44dbeb	Not playing	ไม่ได้เล่นเพลง
+7e19ca2b	Can't play this file	เล่นไฟล์นี้ไม่ได้
+f8b23184	Loading	กำลังอ่าน
+3a3f5905	Space	เว้นวรรค
+125792f3	Show	แสดง
+ea67eccc	Screen	หน้าจอ
+16ba6df0	Sound	เสียง
+6b12c152	Controls	ควบคุม
+93d78b97	Card	การ์ด
+fb1e7d43	Theme	ธีม
+681bb438	Language	ภาษา
+8e70aaed	Console language	ภาษาของเครื่อง
+9ca447ae	Text size	ขนาดตัวอักษร
+16cde6ad	Normal	ปกติ
+8a398253	Large	ใหญ่
+0b2197ad	3D depth	ความลึก 3D
+c5bd0f9c	Tilt to shine	แวววาวเมื่อเอียง
+af1f5132	Movement	การเคลื่อนไหว
+e2adfef1	Screen off	ปิดหน้าจอ
+209990ca	Never	ไม่ปิด
+b367b8c5	30s	30 วิ
+c1a27a42	1m	1 นาที
+549d8f7a	3m	3 นาที
+1ea1d67e	Screen saver	ภาพพักหน้าจอ
+7271bc38	Clock	นาฬิกา
+f6b3cdf4	Song	เพลง
+789e4c45	Analog	แบบเข็ม
+75c1529d	Record	แผ่นเสียง
+6138ac02	Night sky	ฟ้ายามค่ำ
+3762f45c	Cassette	เทปคาสเซ็ต
+b482ae2c	Water clock	นาฬิกาน้ำ
+0b1d47ea	X  Turn off saver	X  ปิดภาพพักหน้าจอ
+c22d431f	Screen saver off	ปิดภาพพักหน้าจอแล้ว
+497cbe71	Startup	เมื่อเริ่ม
+8c339a12	Sticky notes	โน้ตแปะ
+a32d955c	Open	กางออก
+3db43b04	Folded	พับไว้
+ad8e9c6d	Add a note	เพิ่มโน้ต
+56bd87e0	Picture	รูปภาพ
+6c74bf83	With sound	พร้อมเสียง
+8c29ad46	Clicks	เสียงปุ่ม
+8ea54697	Paused	เมื่อหยุดพัก
+dbbfd32c	Soft	เบา
+4bf7bdd3	Equalizer	อีควอไลเซอร์
+5f8118ac	Upper screen	จอบน
+ce27a3e0	Wheel	วงล้อ
+96764664	List view	รายการ
+98188795	Scene	ฉาก
+2d744d74	Cover	ปก
+340bd0fa	Spectrum	สเปกตรัม
+cf44c376	Bass	ทุ้ม
+11a8c3ba	Treble	แหลม
+295ca464	Vocal	เสียงร้อง
+f2de9e5b	Late night	ดึก
+4ef7dcf6	Headphones	หูฟัง
+bdc12df2	Speakers	ลำโพง
+bd129cdf	Custom	กำหนดเอง
+13107d1c	Volume leveling	ปรับเสียงให้เท่ากัน
+336ab123	Song	เพลง
+136293be	Sound mode	โหมดเสียง
+ef886534	Radio	วิทยุ
+c14394c8	Tape	เทป
+ec06de2f	8-bit	8 บิต
+c6d0c365	Karaoke	คาราโอเกะ
+a0869d10	Output	เสียงออก
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	มือถนัด
+f2cd84e0	Right	ขวา
+3c714f08	Left	ซ้าย
+bc7c68c7	L/R when closed	L/R เมื่อพับฝา
+79225879	Hold L	กด L ค้าง
+ff3d72a9	Hold R	กด R ค้าง
+cf5af281	Hold ZL	กด ZL ค้าง
+5d5677b1	Hold ZR	กด ZR ค้าง
+cec9b587	Default	ค่าเริ่มต้น
+d87eda32	None	ไม่มี
+8be861c8	Play/pause	เล่น/พัก
+265341c8	Previous	เพลงก่อน
+b0bea80c	Next	เพลงถัดไป
+4071e277	Back 5 s	ถอย 5 วิ
+feb2028f	Forward 5 s	ข้าม 5 วิ
+516c5a1c	Favorite	เพลงโปรด
+8075716e	Search	ค้นหา
+3afc8b1c	Screens off	ปิดหน้าจอ
+ea86cb6b	Play on startup	เล่นเมื่อเปิดแอป
+ce22a94c	Music	เพลง
+dbdf6da9	Rescan card	สแกนการ์ดอีกครั้ง
+71d9be88	Toy leaflets	คู่มือของเล่น
+d3295240	Show again	ดูอีกครั้ง
+523b497d	Songs	เพลง
+5a674186	Skipped files	ไฟล์ที่ข้าม
+e6d540cb	Version	เวอร์ชัน
+e5cc1e81	Credits	เครดิต
+f4946cf7	Sun	อา.
+ad469255	Mon	จ.
+852db12c	Tue	อ.
+e779fe40	Wed	พ.
+97902b5f	Thu	พฤ.
+c9f69ea5	Fri	ศ.
+d846a6d5	Sat	ส.
+ffc00c04	S	อา
+c478f24c	M	จ
+776b0fae	T	อ
+58944329	W	พ
+5ca59b38	T	พฤ
+39954888	F	ศ
+179aed30	S	ส
+5f504f7e	Sunday	วันอาทิตย์
+2f4b3608	Monday	วันจันทร์
+d4baf722	Tuesday	วันอังคาร
+c169060b	Wednesday	วันพุธ
+bda06ed3	Thursday	วันพฤหัสบดี
+2723f534	Friday	วันศุกร์
+056509cd	Saturday	วันเสาร์
+39e588ca	January	มกราคม
+3f20382f	February	กุมภาพันธ์
+60b2c19d	March	มีนาคม
+5a7ae229	April	เมษายน
+cd07294d	May	พฤษภาคม
+9c70e175	June	มิถุนายน
+8292bdd0	July	กรกฎาคม
+68a3d5ba	August	สิงหาคม
+54f5854b	September	กันยายน
+18428864	October	ตุลาคม
+71ac0e51	November	พฤศจิกายน
+5eab6985	December	ธันวาคม
+44e27259	Jan	ม.ค.
+c752e28e	Feb	ก.พ.
+4883b43e	Mar	มี.ค.
+28b555cc	Apr	เม.ย.
+b87e6be0	May	พ.ค.
+508795b2	Jun	มิ.ย.
+c4042c89	Jul	ก.ค.
+6bfc47ba	Aug	ส.ค.
+54b79b54	Sep	ก.ย.
+582f7302	Oct	ต.ค.
+99267dfa	Nov	พ.ย.
+8862411e	Dec	ธ.ค.
+2ebf0162	Jan {0}	{0} ม.ค.
+77174ca3	Feb {0}	{0} ก.พ.
+7bd50f11	Mar {0}	{0} มี.ค.
+afb03789	Apr {0}	{0} เม.ย.
+5f5bf736	May {0}	{0} พ.ค.
+95beb07f	Jun {0}	{0} มิ.ย.
+342ec836	Jul {0}	{0} ก.ค.
+ab78615f	Aug {0}	{0} ส.ค.
+ccf37ce3	Sep {0}	{0} ก.ย.
+50aeed8d	Oct {0}	{0} ต.ค.
+e5dc20e3	Nov {0}	{0} พ.ย.
+47fa3649	Dec {0}	{0} ธ.ค.
+3357807d	The graphics chip has stopped	ชิปกราฟิกหยุดทำงาน
+4e609a2b	Turn the console off and on again	ปิดเครื่องแล้วเปิดใหม่อีกครั้ง
+a37dc928	Details are saved on the SD card	บันทึกรายละเอียดไว้ในการ์ด SD แล้ว
+7322cb91	Added	เพิ่มแล้ว
+be0f0b3d	Add all	เพิ่มทั้งหมด
+d633b2e9	{0} song|{0} songs	{0} เพลง
+04862c81	{0} min	{0} นาที
+d34cfd72	{0} h {1} min	{0} ชม. {1} นาที
+57253e7b	{0} h	{0} ชม.
+66b36522	{0}, {1}	{0} {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	กำลังอ่าน {0}
+5cd4ecab	{0} added|{0} added	เพิ่มแล้ว {0} เพลง
+a66992af	{0} song|{0} songs	{0} เพลง
+69b920a5	{0} album|{0} albums	{0} อัลบั้ม
+fdf57905	{0} artist|{0} artists	{0} ศิลปิน
+8ca59c18	Stopped: too many files won't play	หยุดเพราะมีหลายไฟล์ที่เล่นไม่ได้ติดกัน
+2ade8a90	Heavy for this 3DS: it may skip	ไฟล์หนักสำหรับ 3DS นี้ เสียงอาจสะดุด
+1c2e4bb0	Too much for this 3DS: the sound skips	ไฟล์หนักเกินไปสำหรับ 3DS นี้ เสียงจึงสะดุด
+7205b718	No sound: restart the app	ไม่มีเสียง ให้ปิดแล้วเปิดแอปใหม่
+65e57abc	Paused: headphones unplugged	หยุดพักเพราะถอดหูฟัง
+129b1184	Paused: closed without headphones	หยุดพักเพราะพับฝาโดยไม่เสียบหูฟัง
+371743e5	Unpacking · {0}%	กำลังแตกไฟล์ · {0}%
+7aa8ca53	Going to {0} · {1}%	กำลังไปที่ {0} · {1}%
+1ea323cb	Card full	การ์ดเต็ม
+b8a0aca7	Can't write to the card	เขียนลงการ์ดไม่ได้
+787e25ca	No card	ไม่มีการ์ด
+d4a8b5ef	{0} song added|{0} songs added	เพิ่ม {0} เพลง
+d27df6fc	{0} song gone|{0} songs gone	หายไป {0} เพลง
+aafaec1e	Too many songs: some are left out	เพลงมากเกินไป จึงข้ามบางเพลง
+106756e5	Not enough memory	หน่วยความจำไม่พอ
+f9c88859	Not changed	ไม่ได้เปลี่ยน
+544b16f4	Only {0} song saved|Only {0} songs saved	บันทึกได้เพียง {0} เพลง
+440f2405	Timer: any button stops it	จับเวลา: กดปุ่มใดก็ได้เพื่อหยุด
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	ปลุก: กด Y เพื่อเลื่อน 5 นาที กดปุ่มอื่นเพื่อหยุด
+a93616bc	File missing	ไม่พบไฟล์
+a7d07506	Password-protected	มีรหัสผ่าน
+c3ba5d58	Split archive	ไฟล์บีบอัดแบบแบ่งส่วน
+bda2c069	Format not supported	ไม่รองรับรูปแบบนี้
+8a70480d	Damaged file	ไฟล์เสีย
+d57f2f0a	Can't read the card	อ่านการ์ดไม่ได้
+5e3d869a	File too big	ไฟล์ใหญ่เกินไป
+22b45a3f	Too heavy for this 3DS	หนักเกินไปสำหรับ 3DS นี้
+111d6ee9	Stopped	หยุดแล้ว
+23e8202b	No answer from the camera	กล้องไม่ตอบสนอง
+059b4284	Photo not saved	บันทึกรูปไม่ได้
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X เลื่อนฟิล์ม A ถ่ายรูป แตะช่องเล็กเพื่อมองผ่าน
+36af5561	Tap its body and the lens looks at you	แตะตัวกล้อง แล้วเลนส์จะหันมาหาคุณ
+fabe7c84	Tap a print to see it among the photos	แตะรูปที่ออกมาเพื่อดูในรูปถ่าย
+2496bf7c	Sorry!	พลาด
+aaa22f56	try again	ลองอีกครั้ง
+3bbf47d5	Turn the crank all the way round: a capsule comes out	หมุนมือหมุนให้ครบรอบ แล้วแคปซูลจะออกมา
+f9ce8184	Tap the slip to play the song on it	แตะกระดาษเพื่อเล่นเพลงที่เขียนไว้
+b8bce023	Tap the slip that stands in front to see the last capsule again	แตะกระดาษที่ตั้งอยู่ด้านหน้าเพื่อดูแคปซูลล่าสุดอีกครั้ง
+65d3616b	Draw circles on a hub to wind the tape	วาดวงกลมรอบรูเพื่อกรอเทป
+53775c1b	Drag it to turn it. Press X for side B	ลากเพื่อหมุน กด X เพื่อพลิกไปด้าน B
+6863914b	Tap the pencil to take it out, a hub to put it back	แตะดินสอเพื่อดึงออก แตะรูเพื่อใส่กลับ
+479a2f58	Drag the case to turn it, tap it to open it	ลากกล่องเพื่อหมุน แตะเพื่อเปิด
+39a246e8	Turn the disc to wind. The red light is where it reads	หมุนแผ่นเพื่อกรอ แสงสีแดงบอกตำแหน่งที่อ่าน
+f6f46365	Tap the pencil: the disc spins on it	แตะดินสอแล้วแผ่นจะหมุนอยู่บนดินสอ
+f974d706	Drag it to turn it. Tap the mat to put it straight	ลากเพื่อหมุน แตะแผ่นรองเพื่อจัดให้ตรง
+da06911a	Tap the label: into the drive	แตะฉลากเพื่อใส่เข้าไดรฟ์
+70544adb	Slide the tab on the back: the label is locked	เลื่อนสลักด้านหลังเพื่อล็อกฉลาก
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y จับคว่ำหัวลง ลากเพื่อหมุนไปทางใดก็ได้
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	หมุนกุญแจเพื่อไขลาน แตะฐานไม้เพื่อเปลี่ยนเพลง
+e3aabb60	Stickers from the drawer can take the snowman's place	สติกเกอร์ในลิ้นชักใช้แทนตุ๊กตาหิมะได้
+de2d6386	Turn the ring: the pieces of glass tumble	หมุนวงแหวน แล้วเศษแก้วจะกลิ้ง
+268b17d5	Lean the console: they fall to that side	เอียงเครื่อง แล้วเศษแก้วจะตกไปด้านนั้น
+49138f94	Tap the glass: they jump. Drag it: the picture moves	แตะกระจก เศษแก้วจะกระโดด ลากแล้วภาพจะขยับ
+d439d81e	Tap a name: another kind of switch goes in	แตะชื่อเพื่อเปลี่ยนเป็นสวิตช์ชนิดอื่น
+daea3a55	Press slowly with the circle pad: its force is drawn	กดช้า ๆ ด้วย Circle Pad เพื่อวาดเส้นแรงกด
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	ลากแผ่นรองเพื่อหมุน แตะเพื่อจัดให้ตรง
+ef80ffe9	Push the screen sideways or press X to rotate it	ดันส่วนหัวไปด้านข้างหรือกด X แล้วจอจะนอนลง
+caa020ff	A connects to TENA, where the paper plane is	A เชื่อมต่อ TENA ซึ่งมีเครื่องบินกระดาษ
+1c66d44f	Turn the crank, or wind the key on the left and let go	หมุนมือหมุน หรือไขกุญแจด้านซ้ายแล้วปล่อย
+50a7f2cb	Tap the name to choose from all the tunes	แตะชื่อเพื่อเลือกจากทุกทำนอง
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	แตะกระบอกเพื่อคลี่ออกแล้วแต่งเพลงเอง
+9573a898	Make a new tune	ทำนองใหม่
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	ถังขยะเต็มแล้ว หากทิ้งทำนองนี้ สิ่งที่เก่าที่สุดในถังจะหายไปถาวร
+ef2ffafd	Keep	เก็บ
+32a0b1e3	Move to bin	ย้ายไปถังขยะ
+cf901911	Tap the star on its strap: it becomes a heart	แตะดาวที่สายห้อย แล้วจะกลายเป็นหัวใจ
+c23b08f5	Closed, press the side button twice: it rings	ขณะพับอยู่ กดปุ่มข้างสองครั้ง แล้วเสียงจะดัง
+75f056db	Call 116 for the time. Hold * for silent mode	โทร 116 เพื่อฟังเวลา กด * ค้างไว้เพื่อปิดเสียง
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	เป่าไมโครโฟน เครื่องหมายด้านซ้ายใช้ปรับความไว
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	แตะลูกปัดเพื่อเปลี่ยนกระดาษ แตะก้านข้าง ๆ เพื่อเปลี่ยนก้าน
+52ddae9d	Drag the empty mat to turn all of it	ลากแผ่นรองที่ว่างเพื่อหมุนทั้งหมด
+a4e7f192	Best	สูงสุด
+6afa2686	The yellow pumps are strongest in the middle	ปั๊มสีเหลืองแรงที่สุดตรงกลาง
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	จับขอบสีน้ำเงินเพื่อเอียง แตะลูกศรเพื่อพลิก
+640f8f62	The sign at the left: bubbles that rise to the song	เครื่องหมายด้านซ้าย: ฟองที่ลอยขึ้นตามเพลง
+8261e579	Take one end and swing it over to the side	จับปลายข้างหนึ่งแล้วเหวี่ยงไปด้านข้าง
+46899043	Tap the box: to the stairs, then into two hands	แตะกล่อง: ไปที่บันได แล้วไปที่สองมือ
+309958b4	Tap the cover: the spring takes its colors	แตะปก แล้วสปริงจะเปลี่ยนเป็นสีของปก
+bc21c7f3	The Red Bus	รถเมล์สีแดง
+71b3a318	The Last Bus	รถเมล์เที่ยวสุดท้าย
+024d617c	Hold one side down to see the next song	กดด้านหนึ่งค้างไว้เพื่อดูเพลงถัดไป
+93c4ff65	Press A while you do: that song plays	กดค้างไว้แล้วกด A เพื่อเล่นเพลงนั้น
+a1023cbe	Drag the mat to turn it: there is print on the back	ลากแผ่นรองเพื่อหมุน ด้านหลังก็มีข้อความ
+ded6bd62	Tap a lens to look inside	แตะเลนส์เพื่อมองเข้าไปข้างใน
+4d8f6087	Pull the disc out at the top: the next one goes in	ดึงแผ่นออกด้านบน แล้วแผ่นถัดไปจะเข้าแทน
+85a7ef89	The last disc has the photos from the disposable camera	แผ่นสุดท้ายมีรูปจากกล้อง
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	หา PC
+05024610	Check PC address	ตรวจที่อยู่ PC
+bfa0f815	PC address	ที่อยู่ PC
+a2755184	Finding a PC	กำลังหา PC
+2c5d3e26	Connecting	กำลังเชื่อมต่อ
+9f324b5b	Checking PC	กำลังตรวจ PC
+9d28b343	Checking pairing	กำลังตรวจการจับคู่
+8e58f378	Files	ไฟล์
+d2b143e9	Connected	เชื่อมต่อแล้ว
+25c77634	Sending to PC	กำลังส่งไปยัง PC
+a384f813	Receiving from PC	กำลังรับจาก PC
+bc036823	Syncing	กำลังซิงค์
+24236f0f	Checking SD	กำลังตรวจ SD
+fe83f5bb	Starting Wi-Fi	กำลังเปิด Wi-Fi
+0dafdc1f	Can't read SD	อ่าน SD ไม่ได้
+86a554bb	Damaged pairing	ข้อมูลจับคู่เสีย
+56ad8f28	Ready	พร้อม
+7a63052a	SD full	SD เต็ม
+9b779eae	Invalid address	ที่อยู่ไม่ถูกต้อง
+c83d08e3	Lid closed	พับฝาอยู่
+64596711	Disconnected	ตัดการเชื่อมต่อแล้ว
+f5a516fa	Timed out	หมดเวลา
+620e1498	Link lost	การเชื่อมต่อหลุด
+b2741042	Pairing mismatch	จับคู่กับ PC อื่นอยู่
+8111edb9	PC check failed	ตรวจ PC ไม่ผ่าน
+94ba738f	Link error	เชื่อมต่อผิดพลาด
+fb9bec77	Wi-Fi setup	ตั้งค่า Wi-Fi
+e49f9f1d	Open Fliptune on PC	เปิด Fliptune บน PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	เครือข่ายเดียวกับ PC
+fe0a355a	Enter PC address	ใส่ที่อยู่ PC
+08a4a8a1	Check paired PC	ตรวจ PC ที่จับคู่
+eff1bcbd	Then, on the PC	บน PC เมื่อเชื่อมต่อใหม่
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	ปลุก PC
+f9fe4959	Restart Fliptune	เปิด Fliptune ใหม่
+8a09d020	Restart PC app	เปิดแอปบน PC ใหม่
+82af0255	Power off 3DS	ปิดเครื่อง 3DS
+fed499df	Check SD card	ตรวจการ์ด SD
+1f7c4704	Free space on SD	เพิ่มพื้นที่ว่างใน SD
+22d7b86d	Reading pairing	กำลังอ่านข้อมูลจับคู่
+f1132893	Paired PC	PC ที่จับคู่
+d9ee79f0	Same network	เครือข่ายเดียวกัน
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · ลิ้นชัก
+57ad8996	Tap the router	แตะเราเตอร์
+8d26e267	Tap Connect	แตะ “เชื่อมต่อ”
+4fbe3254	Open PC app	เปิดแอปบน PC
+4799fe2c	Put SD in PC	ใส่ SD ใน PC
+d98cfe06	SD back in 3DS	ใส่ SD กลับใน 3DS
+f99456db	Turn 3DS on	เปิดเครื่อง 3DS
+f7752939	Done	เสร็จ
+acb6d12a	SD error	SD ผิดพลาด
+05d16a7c	File exists	มีไฟล์อยู่แล้ว
+2c5aca8f	Canceled	ยกเลิกแล้ว
+72b5d522	Retry	ลองใหม่
+af93bff1	Empty	ว่าง
+6171b369	Copy failed	คัดลอกไม่ได้
+f4f511fa	Refused	ถูกปฏิเสธ
+46db8d0f	After pairing	หลังจับคู่
+ec9b5c5c	Canceling	กำลังยกเลิก
+a02af55f	PC remote	รีโมต PC
+18c0283b	Left	เหลือ
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	กำลังเทียบรายการ
+20db550d	Waiting for files	กำลังรอไฟล์
+53107237	Song missing	ไม่พบเพลง
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	กำลังเล่น
+e0c1e7b6	Turn on sharing	เปิดการแชร์
+51303b8e	No song	ไม่มีเพลง
+5eb68023	Saved in Notes	บันทึกในโน้ตแล้ว
+dd73e98b	Note	โน้ต
+743c9b01	PC on this network	PC ในเครือข่ายนี้
+4bb30627	SD card	การ์ด SD
+617927d4	SD paired	จับคู่ SD แล้ว
+7e228025	Not connected	ไม่ได้เชื่อมต่อ
+f4f38a86	Same network	เครือข่ายเดียวกัน
+af9168c4	Retry link	เชื่อมต่อใหม่
+f3cc32ba	My address	ที่อยู่ของฉัน
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  ยกเลิก
+68de51cf	B  Disconnect	B  ตัดการเชื่อมต่อ
+a7e04814	A  Check SD	A  ตรวจ SD
+de2b6c35	A  Check SD	A  ตรวจ SD
+c8a5d7a9	A  Connect	A  เชื่อมต่อ
+804b252a	Y  Setup	Y  ตั้งค่า
+0b0e8adc	Y  Next steps	Y  ขั้นต่อไป
+f8365148	Y  Address	Y  ที่อยู่
+f876949c	X  My PCs	X  PC ของฉัน
+3d298e92	B  Back	B  กลับ
+da8bedc6	X  Remote	X  รีโมต
+be3d6aa6	A  Cancel	A  ยกเลิก
+bf3731a7	Y  Resume	Y  เล่นต่อ
+1b8c3ba2	Pause	พัก
+8affd60e	Prev	ก่อน
+30cc9b21	Mute	ปิดเสียง
+48beea5c	Y  Cover	Y  ปก
+c1941f68	Y  Lyrics	Y  เนื้อเพลง
+69afaf09	Close	ปิด
+9977bce3	For	แด่
+6468990c	Date	วันที่
+37842c34	To side A	ไปด้าน A
+c20c9dc2	To side B	ไปด้าน B
+9b6dc52b	Play from here	เล่นจากตรงนี้
+f3496563	Up	ขึ้น
+8e84519c	Down	ลง
+af183bf3	CD 80 min	CD 80 นาที
+f4b8d838	Red	แดง
+4af8c1a1	Blue	น้ำเงิน
+e3b67b9a	Pink	ชมพู
+ace358f8	Wine	แดงไวน์
+43b67182	Undo	เลิกทำ
+5229ea91	Add this song	เพิ่มเพลงนี้
+ddfb61cd	Add the whole queue	เพิ่มทั้งคิว
+4d8750c5	Write a title	เขียนชื่อ
+ccc6451b	Color	สี
+602b80a1	New tape	เทปใหม่
+7b8a0c0a	Eject	เอาออก
+a6f45917	Add songs	เพิ่มเพลง
+1c548bae	Play	เล่น
+e003cafd	More	อื่น ๆ
+c0bc1fc9	Side A	ด้าน A
+ce8d2ff1	Side B	ด้าน B
+6b2d61c4	Empty book	หนังสือว่าง
+2305ee2c	Auto	อัตโนมัติ
+0b04acd4	Korean	เกาหลี
+392ce32c	Japanese	ญี่ปุ่น
+2ab6bf26	Chinese	จีน
+fa02dedb	Western	ยุโรปตะวันตก
+4c14284a	Unfold the corner	คลี่มุมหน้า
+37fd1e33	Fold the corner	พับมุมหน้า
+e17e8c98	Contents	สารบัญ
+67810239	Find	ค้นหา
+d083dbe8	Enlarge	ขยาย
+ec803cf1	Wide	กว้าง
+f7d70fae	Paper	กระดาษ
+440837a8	White	ขาว
+58ed7e7a	Cream	ครีม
+8af82e7b	Night	กลางคืน
+880886e9	Hold sideways	ถือแนวตะแคง
+5fbf63a1	Upper screen left	จอบนอยู่ซ้าย
+348b9ded	Upper screen right	จอบนอยู่ขวา
+bcab0dc3	{0} s	{0} วิ
+795a0522	Auto page turn	พลิกหน้าอัตโนมัติ
+893952b1	Encoding	รหัสอักขระ
+80ce4695	Plain text	ข้อความล้วน
+454a0e98	Back to my place	กลับไปจุดที่อ่านค้าง
+e5b90ec5	Not found	ไม่พบ
+1c235732	Picture too big	รูปใหญ่เกินไป
+9838525a	Picture not supported	ไม่รองรับรูปนี้
+2df465f7	Damaged picture	รูปเสีย
+e89bc7d6	Password-protected	ล็อกด้วยรหัสผ่าน
+87969544	View-only HWP	HWP อ่านอย่างเดียว
+5cccd6d5	Old HWP document	เอกสาร HWP รุ่นเก่า
+85250d0d	Can't open RAR or 7Z	เปิด RAR หรือ 7Z ไม่ได้
+771fbff5	Split ZIP file	ZIP แบ่งส่วน
+89ffe545	Compression not supported	ไม่รองรับวิธีบีบอัดนี้
+3eed62cd	Book too big	หนังสือใหญ่เกินไป
+620799a1	Not on the card	ไม่มีในการ์ด
+0b8abddb	No books	ไม่มีหนังสือ
+741a9b54	Searching	กำลังค้นหา
+545a48d8	{0} page|{0} pages	{0} หน้า
+e84361f3	New	ใหม่
+903f2591	Start	ต้นเล่ม
+c52f0dea	Page {0}	หน้า {0}
+c933c53c	Folded corner	มุมที่พับไว้
+4352c79b	needs {0}	ต้องใช้ {0}
+aa677505	up to {0} on this 3DS	3DS นี้รองรับถึง {0}
+38033abe	up to {0} {1}	สูงสุด {0} {1}
+04de6bbe	Can't read this file	อ่านไฟล์นี้ไม่ได้
+f34b1c2b	Film files	ไฟล์วิดีโอ
+292ecf86	From the start	ตั้งแต่ต้น
+441965f8	Subtitles	คำบรรยาย
+4642599d	Subtitle time −0.5	เวลาคำบรรยาย −0.5
+b07ac493	Subtitle time +0.5	เวลาคำบรรยาย +0.5
+245f86fa	Picture	ภาพ
+a56325c2	3D	3D
+74850a15	Play anyway	เล่นทั้งอย่างนี้
+944970e0	Rewind	กรอกลับ
+e9460db4	No films	ไม่มีวิดีโอ
+ae885513	Fill	เต็มจอ
+fb816f4f	Fit	พอดี
+e5c5feb6	L|R	ซ|ข
+057362be	R|L	ข|ซ
+a8a54994	T|B	บ|ล
+677ed328	B|T	ล|บ
+d9927230	Left | Right	ซ้าย | ขวา
+18154b3a	Right | Left	ขวา | ซ้าย
+4df61210	Top | Bottom	บน | ล่าง
+707a08f2	Bottom | Top	ล่าง | บน
+d7d00187	Subtitle time {0}	เวลาคำบรรยาย {0}
+01c38bf1	Quality	คุณภาพ
+9ebb08a8	Reload	โหลดใหม่
+b8031bd6	Effects	เอฟเฟกต์
+67661478	New copy	สำเนาใหม่
+82e3622c	Rename	เปลี่ยนชื่อ
+57d3ee73	Unpin	เลิกผูก
+182440b5	Pin to song	ผูกกับเพลง
+3855d14d	Bin	ทิ้ง
+414f4b9e	{0} s left	เหลือ {0} วิ
+8c1bdcb6	{0} min left	เหลือ {0} นาที
+0c1459dd	High	สูง
+0334e6af	Standard	มาตรฐาน
+1ade13e9	Too short	สั้นเกินไป
+3eea17df	End of tape	สุดเทป
+51509468	Stopped	หยุดแล้ว
+7eb47e68	Mic stopped	ไมค์หยุดทำงาน
+a11d9294	Card too slow	การ์ดช้าเกินไป
+d695dbac	Bad tape	เทปเสีย
+ce5bb871	Check card	ตรวจการ์ด
+dfda678b	Copying	กำลังคัดลอก
+4e181063	Writing	กำลังเขียน
+1321a1de	Recording	กำลังอัดเสียง
+59228aac	Blank tape	เทปเปล่า
+997111a1	Microphone	ไมโครโฟน
+2bb3b499	Recording	เสียงที่อัด
+c1ad667b	Tapes	เทป
+d7ae3c1b	No recordings	ไม่มีเสียงที่อัด
+1bc57414	Recorder	เครื่องอัดเสียง
+d98eefe4	No effect	ไม่มีเอฟเฟกต์
+631400ff	Slow	ช้า
+72f0038e	Fast	เร็ว
+21b16825	Reverse	ย้อนกลับ
+f9b9d7e2	Robot	หุ่นยนต์
+f0d12c7e	Write	เขียน
+f0b27561	Now playing	กำลังเล่น
+c59babfd	To do	งาน
+ec7f4215	Clipboard	คลิปบอร์ด
+c4395836	Omit password	ไม่เก็บรหัสผ่าน
+36e1d56f	Save password	เก็บรหัสผ่าน
+1312eb12	Scan now	สแกนเลย
+e32e9afd	Pick photo	เลือกรูป
+617041ff	Flip cam	สลับกล้อง
+b970804a	Make QR	สร้าง QR
+00ce08a3	Save note	บันทึกโน้ต
+f1bb18d8	Copy	คัดลอก
+ef78eea9	Show QR	แสดง QR
+f437705d	Password	รหัสผ่าน
+4e327072	To-do list	เพิ่มในงาน
+761ff238	Back	กลับ
+0faf3886	Previous	ก่อนหน้า
+dbf932d6	Paste	วาง
+6e2c072b	Photo	รูปถ่าย
+2054a828	Loading to-do list	กำลังโหลดงาน
+9b4f7466	No QR code found	ไม่พบรหัส QR
+ddaf89bc	Already scanned	สแกนแล้ว
+e0a8683c	Camera unavailable	เปิดกล้องไม่ได้
+2d4568ef	Note saved	บันทึกโน้ตแล้ว
+c22b95ca	Copied	คัดลอกแล้ว
+28ea6981	Photo missing	ไม่พบรูป
+860015ae	Note not saved	บันทึกโน้ตไม่ได้
+b77f9aa9	Saving note	กำลังบันทึกโน้ต
+044e91fc	No text	ไม่มีข้อความ
+cbee6f47	No songs	ไม่มีเพลง
+3dea8ec2	Slide to scroll	ปัดเพื่อเลื่อน
+a1667019	Scan complete	สแกนเสร็จแล้ว
+86cc7683	Inner · Auto scan	กล้องใน · สแกนอัตโนมัติ
+a50e2f97	Outer · Auto scan	กล้องนอก · สแกนอัตโนมัติ
+e064a999	Making a QR code	กำลังสร้างรหัส QR
+ac1d1677	Scanning the photo	กำลังสแกนรูป
+701149b2	Try another photo	เลือกรูปอื่น
+f998a626	Scan a photo	สแกนจากรูปถ่าย
+32797993	Frame the QR code	ให้รหัส QR อยู่ในกรอบ
+8199fce0	Text for your QR code	ข้อความสำหรับรหัส QR
+f57d5a9c	To mixtape	ใส่มิกซ์เทป
+7da157fb	Retry	ลองใหม่
+22da10f5	Rescan	สแกนใหม่
+1af0ea89	Name	ชื่อ
+c4916c18	Email	อีเมล
+1299d6e8	Phone	โทรศัพท์
+b1b8061d	Address	ที่อยู่
+74d1ddba	Start	เริ่ม
+2569ce06	End	สิ้นสุด
+16aa0ee0	Place	สถานที่
+f025aa15	Text	ข้อความ
+41e422a1	To	ถึง
+1cb27f6e	Other	อื่น ๆ
+f63858e5	Text	ข้อความ
+9ddca59f	Playlist	เพลย์ลิสต์
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	ผู้ติดต่อ
+c5ec0806	Phone	โทรศัพท์
+ba0b03c4	Message	ข้อความสั้น
+56ca7fa2	Location	ตำแหน่ง
+5a3bea3e	Event	กิจกรรม
+b4b5c31a	Every song	ตามเพลง
+d58450bc	Put in	ใส่
+480466a8	Slide show	สไลด์โชว์
+2084c79e	Cut a sticker	ตัดสติกเกอร์
+981e84a5	Adjust 3D	ปรับ 3D
+b2444ffb	Back of the photo	ด้านหลัง
+48bb3d88	Stop	หยุด
+8a7e3f91	No photos	ไม่มีรูป
+6252fc8b	Can't open this photo	เปิดรูปนี้ไม่ได้
+0add3143	Again	อีกครั้ง
+1f58c968	Camera	กล้อง
+c74f8f88	Photos	รูปถ่าย
+6cdbbab4	Prints	จำนวน
+631f5514	From	จาก
+7e14af82	Not saved	บันทึกไม่ได้
+4e511f37	Outer	ด้านนอก
+86f57894	Inner	ด้านใน
+df0f0a18	Curtain	ม่าน
+90bad9df	Decorate	ตกแต่ง
+e95bd15d	Four	สี่รูป
+b6657035	Single	รูปเดียว
+b21535b4	Original	ต้นฉบับ
+265350c2	Shoot	ถ่าย
+c6a7ac91	Cancel	ยกเลิก
+e9faa5d9	Place	วาง
+b5ee6fb9	Too long	ยาวเกินไป
+31bcee53	Stickers	สติกเกอร์
+141cccd2	Pen	ปากกา
+bd35afd1	Glitter	กลิตเตอร์
+3c81867f	Text	ข้อความ
+732419fc	Frames	กรอบ
+fe70cb27	Film	ฟิล์ม
+a63987bd	Redo	ทำซ้ำ
+b6856689	Hand	ลายมือ
+e448aca9	Print	ตัวพิมพ์
+6f6c02d5	Bold	ตัวหนา
+2623e702	Slow	ช้า
+25880ef8	Song length	เท่าเพลง
+2e55afd2	Pause	พัก
+9048cf0a	Replay	ดูซ้ำ
+42d3b358	Continue	ดูต่อ
+3a899fa7	White	ขาว
+66723047	Lines	เส้นบรรทัด
+7352800e	Squares	ตาราง
+f4199c1a	Kraft	น้ำตาล
+9cb4060a	Black	ดำ
+adfc06c3	Chalkboard	กระดานดำ
+e500e222	Long	ยาว
+1319c8ef	Dots	จุด
+669c0145	Cover of the song	ปกเพลง
+491cdb63	Cover of the album	ปกอัลบั้ม
+487d55c7	Back	หลัง
+5c6b59d3	Front	หน้า
+9f19cc53	Layers	เลเยอร์
+711da82a	Mirror drawing	วาดแบบสมมาตร
+7cdaec2e	Show grid	แสดงตาราง
+810975fa	Use as cover	ใช้เป็นปก
+700f79c1	Replay drawing	ดูขั้นตอนการวาด
+823cec8b	New drawing	ภาพวาดใหม่
+aea79921	Hide other layer	ซ่อนอีกเลเยอร์
+3fc18a38	Swap layers	สลับเลเยอร์
+a211854b	Merge layers	รวมเลเยอร์
+b655a9e0	Clear this layer	ล้างเลเยอร์นี้
+a77e7269	Flip horizontally	พลิกซ้ายขวา
+0f55eacd	Flip vertically	พลิกบนล่าง
+8b5b9cec	Layer depth	ความลึกเลเยอร์
+edffea33	Trace over it	ลอกลาย
+2a27c7d3	Paste into drawing	วางในภาพวาด
+ba5c4e93	Remove photo below	เอารูปที่รองออก
+1395c316	This song	เพลงนี้
+978573c0	This album	อัลบั้มนี้
+f5c976a3	Not a cover	ไม่ใช่ปก
+90f4c870	Flip	พลิก
+30ea3f06	Duplicate	ทำสำเนา
+8f0d2382	Save as stamp	เก็บเป็นตราประทับ
+9a585c92	Line	เส้น
+24f744bf	Box	สี่เหลี่ยม
+3bf6801e	Circle	วงกลม
+f4d40170	Filled box	สี่เหลี่ยมทึบ
+88328d5b	Filled circle	วงกลมทึบ
+c3871605	Throw away stamp	ทิ้งตราประทับ
+54a024a8	Can't open this drawing	เปิดภาพวาดนี้ไม่ได้
+1132e0a4	Turn	หมุน
+bdc8e391	None yet	ยังไม่มี
+cb44c124	My own	ของฉัน
+fca26103	CRAYONS	สีเทียน
+ec176ae7	New page	หน้าใหม่
+153ba88d	Speed	ความเร็ว
+bd361a66	See-through pages	หน้าที่มองทะลุ
+bb32cc88	New flipbook	สมุดภาพพลิกใหม่
+ec813518	Follow the song	ตามจังหวะเพลง
+139f8e73	Songs of {0}	เพลงเดือน{0}
+dbf945e9	Count plays	นับครั้งที่เล่น
+dd60cb70	{0} day|{0} days	{0} วัน
+4532a09e	{0} time|{0} times	{0} ครั้ง
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	ฉีกออก
+769bb516	Clear memory	ล้างหน่วยความจำ
+89c14991	Can't divide by 0	หารด้วย 0 ไม่ได้
+4007bf08	Over 12 digits	เกิน 12 หลัก
+048f8f49	No date	ไม่ระบุวันที่
+8e14c0ca	This day	วันที่นี้
+d2b8e5af	Sticky note	โน้ตแปะ
+b02e2cb4	Drawing	ภาพวาด
+0f34aa8c	Diary	ไดอารี
+8533633f	Flipbook	สมุดภาพพลิก
+9573ac14	Voice	เสียงพูด
+ac272c44	Today	วันนี้
+98e618fa	Previous month	เดือนก่อน
+284fe4ae	Next month	เดือนถัดไป
+e03b9a43	To-do for this day	งานของวันที่นี้
+5b45e5a0	Special day	วันครบรอบ
+f95bcdce	Today	วันนี้
+c2e4f916	in {0} day|in {0} days	อีก {0} วัน
+868ea4a8	{0} day ago|{0} days ago	{0} วันก่อน
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	ครั้งเดียว
+7ab3f15e	Every day	ทุกวัน
+c3133494	Mon-Fri	จ.–ศ.
+c6f23d62	Sat, Sun	ส., อา.
+51c96aab	Snooze	เลื่อนปลุก
+97ba37f1	in {0} min	อีก {0} นาที
+9f729c7a	in {0} h {1} min	อีก {0} ชม. {1} นาที
+efb7d464	in {0} d {1} h	อีก {0} วัน {1} ชม.
+ffb8927e	with music	ด้วยเพลง
+fc9f2121	with the bell	ด้วยเสียงกระดิ่ง
+d54bf80a	Wake with the bell	ปลุกด้วยเสียงกระดิ่ง
+084e08df	Wake with music	ปลุกด้วยเพลง
+923cd81b	HOUR	ชั่วโมง
+c660918f	MIN	นาที
+fe17feb5	ON	เปิด
+1a171ea5	OFF	ปิด
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	ดังเฉพาะตอนเปิดแอปอยู่
+7a09c413	Special days	วันสำคัญ
+94d68eb8	Yearly	ทุกปี
+d859ddea	Delete	ลบ
+8e9fc432	List is full	รายการเต็ม
+6464a35e	New entry	รายการใหม่
+cd019675	Clear done	ลบงานที่เสร็จแล้ว
+dba3c44e	Every year	ทุกปี
+57bb9e75	Send as QR	ส่งเป็น QR
+3612e6ee	Scan a QR code	อ่าน QR
+00e6d0d7	Ring the bell	ใช้กระดิ่ง
+5716e4e8	Play music	เล่นเพลง
+f2b9779b	Once more	อีกครั้ง
+d443aa6b	Reset	เริ่มใหม่
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	รอบ / ล้าง
+c35a0180	START / STOP	เริ่ม / หยุด
+15799445	Sticky	โน้ตแปะ
+c97cdda4	Draw	ภาพวาด
+068653ea	Flip	พลิก
+3f62a771	No date	ไม่ระบุวันที่
+2dd26d62	Delete for good	ลบถาวร
+ee024a9b	Restore	กู้คืน
+bdd792a7	Open	เปิด
+bce3087e	Song at the time	เพลงในตอนนั้น
+a17fb97b	Weather	อากาศ
+0e59a57e	Stamp	ตราประทับ
+41349dca	Add a photo	ติดรูปถ่าย
+0f5d41f0	Previous page	หน้าก่อน
+999af100	Next page	หน้าถัดไป
+e2d87b2e	Another day	วันอื่น
+b9da9427	Sunny	แดดออก
+3504120d	Cloudy	เมฆมาก
+2614f826	Rain	ฝนตก
+4b426d8c	Snow	หิมะ
+d69ab96c	Wind	ลมแรง
+09bae0fe	Fill	เต็ม
+8c322f4d	Left	ซ้าย
+ada46e27	Right	ขวา
+5cf997cc	Very good	ดีมาก
+9a7a61bd	Great!	เก่งมาก!
+1975a5bc	Super!	ยอดเยี่ยม!
+1edc8517	Thank you	ขอบคุณ
+b162d1d5	Keep going	สู้ต่อไป
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	ไดอารีภาพ
+7f16b5a4	Today’s entry	บันทึกวันนี้
+769b0094	Can't open	เปิดไม่ได้
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	ช่องตัวอักษร
+110142b5	Blank	เปล่า
+cc1ad87c	Saved as UTF-8	บันทึกเป็น UTF-8 แล้ว
+75cee92d	Redo	ทำซ้ำ
+85f37037	Select all	เลือกทั้งหมด
+1c233f60	Remove photo	เอารูปออก
+c05be597	Attach photo	แนบรูปถ่าย
+030000c4	Phone	มือถือ
+31a1d58d	Computer	คอมพิวเตอร์
+de8e9348	Keyboard	แป้นพิมพ์
+d1f15a88	New sheet	กระดาษใหม่
+9e87101a	The photo is in the drawer	รูปถ่ายอยู่ในลิ้นชัก
+6f027b4c	The sheet is full	กระดาษเต็มแล้ว
+f4b47139	Text too long to edit	ข้อความยาวเกินกว่าจะแก้ไข
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	แปะที่
+eb63e275	Stick	แปะ
+cc1054d8	Erase the time	ลบเวลา
+5ff4b134	Erase all times	ลบเวลาทั้งหมด
+aef4c25e	Plays the music on your SD card	เล่นเพลงจากการ์ด SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	เปิด Fliptune ไม่ได้ โปรดคัดลอกแอปลงการ์ด SD อีกครั้ง

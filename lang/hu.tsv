@@ -1,0 +1,816 @@
+key	English	Hungarian
+# term: settings = Beállítások
+b0ac4196	Play	Indítás
+dca0f492	Library	Zenék
+4a7df85b	Queue	Sor
+d93fcbe7	Drawer	Fiók
+5762abce	Settings	Beállítások
+09a505fe	Albums	Albumok
+40f520f0	Songs	Dalok
+acf5733c	Artists	Előadók
+4e62646f	Genres	Műfajok
+c89b7ad3	Folders	Mappák
+6e593284	Playlists	Listák
+9c925cbd	Favorites	Kedvencek
+dd21a09f	Recent	Legutóbbi
+f5c00cc1	No genre	Nincs műfaj
+0aa5c914	All	Mind
+e9fe8722	Shuffle	Kever
+d4cf0761	Clear	Ürítés
+7d4b1c10	Clear?	Ürítés?
+4d54bf84	Save	Mentés
+5f4c0b45	Saved	Mentve
+45121a44	Edit	Szerk.
+0545aeff	Add	Betesz
+0649fc0e	Done	Kész
+aa54a45c	New playlist	Új lista
+fc58196b	Next	Köv.
+f851b767	Added	Betéve
+bff2131e	Next	Köv.
+78832f38	Remove	Kivesz
+90d8f41a	Throw away	Kukába
+936b8a09	Throw away?	Kukába?
+bd2457bd	↑ Up	↑ Fel
+95acfad7	Repeat	Ismétlés
+8b0eef2f	Shuffle	Keverés
+61850eba	Lyrics	Szöveg
+16a632e5	Menu	Menü
+f9c73a65	Off	Ki
+1e183115	On	Be
+d268f633	All	Mind
+4462ef40	One	Egy
+44462428	Go to album	Az albumhoz
+8ccb4efc	Lyrics timing	Dalszöveg időzítése
+16c64ac2	A-B repeat	A-B ismétlés
+4da8fe75	Sleep timer	Alvásidőzítő
+c7ce9679	15 min	15 perc
+b62f6a69	30 min	30 perc
+dc778ddd	60 min	60 perc
+2f010ccd	90 min	90 perc
+493b0d6f	min	perc
+9b18cdb6	After this song	E dal után
+e94d12a0	Song info	Dal adatai
+9103b524	Title	Cím
+8fc8b527	Artist	Előadó
+e94a18b9	Album	Album
+19a2aac6	Year	Év
+37e51c67	Track	Sorszám
+414ecb27	Length	Hossz
+20a96629	Format	Formátum
+4a5769b2	Folder	Mappa
+443cdaf8	File	Fájl
+eb81196c	No music on the card	Nincs zene a kártyán
+a6d6f1ea	No favorites	Nincs kedvenc
+df4e6401	Nothing played yet	Még semmi sem szólt
+1d22518f	No playlists	Nincs lista
+45477f02	Empty queue	Üres a sor
+ce5ef316	Empty playlist	Üres lista
+58fa0411	Empty folder	Üres mappa
+0b7aa466	No matches	Nincs találat
+5f44dbeb	Not playing	Nem szól zene
+7e19ca2b	Can't play this file	Nem játszható le
+f8b23184	Loading	Olvasás
+3a3f5905	Space	Szóköz
+125792f3	Show	Mutat
+ea67eccc	Screen	Kijelző
+16ba6df0	Sound	Hang
+6b12c152	Controls	Vezérlés
+93d78b97	Card	Kártya
+fb1e7d43	Theme	Téma
+681bb438	Language	Nyelv
+8e70aaed	Console language	A konzol nyelve
+9ca447ae	Text size	Betűméret
+16cde6ad	Normal	Normál
+8a398253	Large	Nagy
+0b2197ad	3D depth	3D-mélység
+c5bd0f9c	Tilt to shine	Döntésre csillog
+af1f5132	Movement	Mozgás
+e2adfef1	Screen off	Kijelző ki
+209990ca	Never	Soha
+b367b8c5	30s	30 mp
+c1a27a42	1m	1 p
+549d8f7a	3m	3 p
+1ea1d67e	Screen saver	Képernyővédő
+7271bc38	Clock	Óra
+f6b3cdf4	Song	Dal
+789e4c45	Analog	Mutatós
+75c1529d	Record	Bakelit
+6138ac02	Night sky	Csillagos ég
+3762f45c	Cassette	Kazetta
+b482ae2c	Water clock	Vízcseppek
+0b1d47ea	X  Turn off saver	X  Védő kikapcsolása
+c22d431f	Screen saver off	Képernyővédő ki
+497cbe71	Startup	Indítás
+8c339a12	Sticky notes	Cetlik
+a32d955c	Open	Nyitva
+3db43b04	Folded	Behajtva
+ad8e9c6d	Add a note	+ Jegyzet
+56bd87e0	Picture	Kép
+6c74bf83	With sound	Hanggal
+8c29ad46	Clicks	Kattogás
+8ea54697	Paused	Szünetben
+dbbfd32c	Soft	Halk
+4bf7bdd3	Equalizer	Hangszín
+5f8118ac	Upper screen	Felső kijelző
+ce27a3e0	Wheel	Kerék
+96764664	List view	Lista
+98188795	Scene	Jelenet
+2d744d74	Cover	Borító
+340bd0fa	Spectrum	Spektrum
+cf44c376	Bass	Mély
+11a8c3ba	Treble	Magas
+295ca464	Vocal	Ének
+f2de9e5b	Late night	Éjszaka
+4ef7dcf6	Headphones	Fülhallgató
+bdc12df2	Speakers	Hangszóró
+bd129cdf	Custom	Egyéni
+13107d1c	Volume leveling	Hangerő-kiegyenlítés
+336ab123	Song	Dal
+136293be	Sound mode	Hangzás
+ef886534	Radio	Rádió
+c14394c8	Tape	Kazetta
+ec06de2f	8-bit	8 bites
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Kimenet
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Írókéz
+f2cd84e0	Right	Jobb
+3c714f08	Left	Bal
+bc7c68c7	L/R when closed	L/R csukva
+79225879	Hold L	L hosszan
+ff3d72a9	Hold R	R hosszan
+cf5af281	Hold ZL	ZL hosszan
+5d5677b1	Hold ZR	ZR hosszan
+cec9b587	Default	Alapérték
+d87eda32	None	Nincs
+8be861c8	Play/pause	Indít/szünet
+265341c8	Previous	Előző
+b0bea80c	Next	Következő
+4071e277	Back 5 s	5 mp vissza
+feb2028f	Forward 5 s	5 mp előre
+516c5a1c	Favorite	Kedvenc
+8075716e	Search	Keresés
+3afc8b1c	Screens off	Kijelzők ki
+ea86cb6b	Play on startup	Zene indításkor
+ce22a94c	Music	Zene
+dbdf6da9	Rescan card	Újraolvasás
+71d9be88	Toy leaflets	Játékútmutatók
+d3295240	Show again	Újra mutat
+523b497d	Songs	Dalok
+5a674186	Skipped files	Kihagyott fájlok
+e6d540cb	Version	Verzió
+e5cc1e81	Credits	Készítők
+f4946cf7	Sun	V
+ad469255	Mon	H
+852db12c	Tue	K
+e779fe40	Wed	Sze
+97902b5f	Thu	Cs
+c9f69ea5	Fri	P
+d846a6d5	Sat	Szo
+ffc00c04	S	V
+c478f24c	M	H
+776b0fae	T	K
+58944329	W	Sz
+5ca59b38	T	Cs
+39954888	F	P
+179aed30	S	Sz
+5f504f7e	Sunday	vasárnap
+2f4b3608	Monday	hétfő
+d4baf722	Tuesday	kedd
+c169060b	Wednesday	szerda
+bda06ed3	Thursday	csütörtök
+2723f534	Friday	péntek
+056509cd	Saturday	szombat
+39e588ca	January	január
+3f20382f	February	február
+60b2c19d	March	március
+5a7ae229	April	április
+cd07294d	May	május
+9c70e175	June	június
+8292bdd0	July	július
+68a3d5ba	August	augusztus
+54f5854b	September	szeptember
+18428864	October	október
+71ac0e51	November	november
+5eab6985	December	december
+44e27259	Jan	jan.
+c752e28e	Feb	febr.
+4883b43e	Mar	márc.
+28b555cc	Apr	ápr.
+b87e6be0	May	máj.
+508795b2	Jun	jún.
+c4042c89	Jul	júl.
+6bfc47ba	Aug	aug.
+54b79b54	Sep	szept.
+582f7302	Oct	okt.
+99267dfa	Nov	nov.
+8862411e	Dec	dec.
+2ebf0162	Jan {0}	jan. {0}.
+77174ca3	Feb {0}	febr. {0}.
+7bd50f11	Mar {0}	márc. {0}.
+afb03789	Apr {0}	ápr. {0}.
+5f5bf736	May {0}	máj. {0}.
+95beb07f	Jun {0}	jún. {0}.
+342ec836	Jul {0}	júl. {0}.
+ab78615f	Aug {0}	aug. {0}.
+ccf37ce3	Sep {0}	szept. {0}.
+50aeed8d	Oct {0}	okt. {0}.
+e5dc20e3	Nov {0}	nov. {0}.
+47fa3649	Dec {0}	dec. {0}.
+3357807d	The graphics chip has stopped	Leállt a grafikus chip
+4e609a2b	Turn the console off and on again	Kapcsolja ki, majd be a konzolt
+a37dc928	Details are saved on the SD card	Részletek az SD-kártyán
+7322cb91	Added	Betéve
+be0f0b3d	Add all	+ Mind
+d633b2e9	{0} song|{0} songs	{0} dal|{0} dal
+04862c81	{0} min	{0} perc
+d34cfd72	{0} h {1} min	{0} ó {1} p
+57253e7b	{0} h	{0} ó
+66b36522	{0}, {1}	{1}, {0}
+4ca147f4	{0} {1}	{1}. {0}
+6e100074	Loading {0}	Olvasás: {0}
+5cd4ecab	{0} added|{0} added	{0} hozzáadva|{0} hozzáadva
+a66992af	{0} song|{0} songs	{0} dal|{0} dal
+69b920a5	{0} album|{0} albums	{0} album|{0} album
+fdf57905	{0} artist|{0} artists	{0} előadó|{0} előadó
+8ca59c18	Stopped: too many files won't play	Leállt: túl sok lejátszási hiba
+2ade8a90	Heavy for this 3DS: it may skip	Ezen a 3DS-en akadozhat a hang
+1c2e4bb0	Too much for this 3DS: the sound skips	A fájl túl nagy terhelés, a hang akadozik
+7205b718	No sound: restart the app	Nincs hang: indítsa újra az appot
+65e57abc	Paused: headphones unplugged	Szünet: a fülhallgató kihúzva
+129b1184	Paused: closed without headphones	Szünet: lecsukva, fülhallgató nélkül
+371743e5	Unpacking · {0}%	Kicsomagolás · {0}%
+7aa8ca53	Going to {0} · {1}%	Ugrás ide: {0} · {1}%
+1ea323cb	Card full	Tele a kártya
+b8a0aca7	Can't write to the card	A kártya nem írható
+787e25ca	No card	Nincs kártya
+d4a8b5ef	{0} song added|{0} songs added	{0} új dal|{0} új dal
+d27df6fc	{0} song gone|{0} songs gone	{0} dal eltűnt|{0} dal eltűnt
+aafaec1e	Too many songs: some are left out	Túl sok dal: néhány kimaradt
+106756e5	Not enough memory	Kevés a memória
+f9c88859	Not changed	Nem változott
+544b16f4	Only {0} song saved|Only {0} songs saved	Csak {0} dal mentve|Csak {0} dal mentve
+440f2405	Timer: any button stops it	Időzítő: bármely gomb leállítja
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Ébresztő: Y +5 perc, más gomb leállítja
+a93616bc	File missing	Hiányzó fájl
+a7d07506	Password-protected	Jelszóval védett
+c3ba5d58	Split archive	Darabolt archívum
+bda2c069	Format not supported	Nem támogatott formátum
+8a70480d	Damaged file	Sérült fájl
+d57f2f0a	Can't read the card	A kártya nem olvasható
+5e3d869a	File too big	Túl nagy fájl
+22b45a3f	Too heavy for this 3DS	Túl nagy terhelés ennek a 3DS-nek
+111d6ee9	Stopped	Leállt
+23e8202b	No answer from the camera	A kamera nem válaszol
+059b4284	Photo not saved	A fotó mentése sikertelen
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X: filmtekerés, A: fénykép. A kis ablakra koppintva át lehet nézni
+36af5561	Tap its body and the lens looks at you	A gépvázra koppintva az objektív Önre néz
+fabe7c84	Tap a print to see it among the photos	A képre koppintva az megnyílik a fotók között
+2496bf7c	Sorry!	Sajnos
+aaa22f56	try again	új próba
+3bbf47d5	Turn the crank all the way round: a capsule comes out	A kart egyszer teljesen körbetekerve kapszula esik ki
+f9ce8184	Tap the slip to play the song on it	A cédulára koppintva megszólal a rajta lévő dal
+b8bce023	Tap the slip that stands in front to see the last capsule again	Az elöl álló cédulára koppintva újra látható az utolsó kapszula
+65d3616b	Draw circles on a hub to wind the tape	A csévén körözve tekerhető a szalag
+53775c1b	Drag it to turn it. Press X for side B	Húzással forgatható. X: B oldal
+6863914b	Tap the pencil to take it out, a hub to put it back	Koppintás a ceruzára: ki, a csévére: be
+479a2f58	Drag the case to turn it, tap it to open it	Húzással forgatható, koppintásra nyílik a tok
+39a246e8	Turn the disc to wind. The red light is where it reads	A lemez forgatása teker, a piros fény az olvasás helye
+f6f46365	Tap the pencil: the disc spins on it	A ceruzára koppintva azon forog a lemez
+f974d706	Drag it to turn it. Tap the mat to put it straight	Húzással forgatható, az alátétre koppintva visszaáll
+da06911a	Tap the label: into the drive	A címkére koppintva a meghajtóba kerül
+70544adb	Slide the tab on the back: the label is locked	A hátoldali pöcök eltolása zárolja a címkét
+b7c70632	Y stands it on its head. Drag it to turn it any way	Az Y fejre állítja. Húzással bármerre forgatható
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	A kulcsot elforgatva felhúzható. Koppintás a fára: másik dallam
+e3aabb60	Stickers from the drawer can take the snowman's place	A fiók matricái a hóember helyére kerülhetnek
+de2d6386	Turn the ring: the pieces of glass tumble	A gyűrűt forgatva átgördülnek az üvegdarabok
+268b17d5	Lean the console: they fall to that side	A konzolt megdöntve arra az oldalra esnek
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Az üvegre koppintva ugranak, húzásra mozog a kép
+d439d81e	Tap a name: another kind of switch goes in	Névre koppintva másik kapcsoló kerül a helyére
+daea3a55	Press slowly with the circle pad: its force is drawn	Lassú nyomás a Circle Paddel: kirajzolódik az ereje
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Az alátét húzásával forgatható, koppintásra visszaáll
+ef80ffe9	Push the screen sideways or press X to rotate it	A fejet oldalra tolva vagy az X gombbal elfekszik a kijelző
+caa020ff	A connects to TENA, where the paper plane is	Az A a TENA szolgáltatáshoz csatlakozik: ott van a papírrepülő
+1c66d44f	Turn the crank, or wind the key on the left and let go	Tekerje a kart, vagy húzza fel a bal oldali kulcsot
+50a7f2cb	Tap the name to choose from all the tunes	A névre koppintva az összes dallamból lehet választani
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	A hengerre koppintva kiterül, és saját dallam írható
+9573a898	Make a new tune	Új dallam
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	A kuka megtelt. Ha ez a dallam belekerül, a benne lévő legrégebbi elem végleg eltűnik
+ef2ffafd	Keep	Megtart
+32a0b1e3	Move to bin	Kukába
+cf901911	Tap the star on its strap: it becomes a heart	A pánton lévő csillagra koppintva szív lesz belőle
+c23b08f5	Closed, press the side button twice: it rings	Összecsukva az oldalsó gomb kétszeri megnyomására csörög
+75f056db	Call 116 for the time. Hold * for silent mode	A 116 hívásakor hallható az idő. * nyomva tartva: néma mód
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Fújjon a mikrofonba. A bal oldali jel az érzékenységet állítja
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Koppintás a gyöngyre: másik papír, a mellette lévő pálcára: másik pálca
+52ddae9d	Drag the empty mat to turn all of it	Az üres alátétet húzva minden elfordul
+a4e7f192	Best	Rekord
+6afa2686	The yellow pumps are strongest in the middle	A sárga pumpák középen a legerősebbek
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	A kék peremet fogva dönthető, a nyilakra koppintva megfordul
+640f8f62	The sign at the left: bubbles that rise to the song	A bal oldali jel: a dalra felszálló buborékok
+8261e579	Take one end and swing it over to the side	Az egyik végét megfogva oldalra átlendíthető
+46899043	Tap the box: to the stairs, then into two hands	A dobozra koppintva: lépcső, majd két kéz
+309958b4	Tap the cover: the spring takes its colors	A borítóra koppintva a rugó felveszi a színeit
+bc21c7f3	The Red Bus	A piros busz
+71b3a318	The Last Bus	Az utolsó busz
+024d617c	Hold one side down to see the next song	Az egyik oldalát nyomva tartva látszik a következő dal
+93c4ff65	Press A while you do: that song plays	Közben az A megnyomására az a dal szólal meg
+a1023cbe	Drag the mat to turn it: there is print on the back	Az alátétet húzva forgatható: a hátoldalán is van szöveg
+ded6bd62	Tap a lens to look inside	A lencsére koppintva be lehet nézni
+4d8f6087	Pull the disc out at the top: the next one goes in	A korongot felül kihúzva a következő kerül be
+85a7ef89	The last disc has the photos from the disposable camera	Az utolsó korongon a kamera fotói vannak
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	PC keresése
+05024610	Check PC address	PC-cím ellenőrzése
+bfa0f815	PC address	PC-cím
+a2755184	Finding a PC	PC keresése
+2c5d3e26	Connecting	Kapcsolódás
+9f324b5b	Checking PC	PC ellenőrzése
+9d28b343	Checking pairing	Párosítás ellenőrzése
+8e58f378	Files	Fájlok
+d2b143e9	Connected	Kapcsolódva
+25c77634	Sending to PC	Küldés PC-re
+a384f813	Receiving from PC	Fogadás PC-ről
+bc036823	Syncing	Szinkron
+24236f0f	Checking SD	SD ellenőrzése
+fe83f5bb	Starting Wi-Fi	Wi-Fi indítása
+0dafdc1f	Can't read SD	SD-olvasási hiba
+86a554bb	Damaged pairing	Hibás párosítás
+56ad8f28	Ready	Kész
+7a63052a	SD full	SD tele
+9b779eae	Invalid address	Hibás cím
+c83d08e3	Lid closed	Lecsukva
+64596711	Disconnected	Leválasztva
+f5a516fa	Timed out	Időtúllépés
+620e1498	Link lost	Megszakadt
+b2741042	Pairing mismatch	Másik PC-vel párosítva
+8111edb9	PC check failed	PC-ellenőrzési hiba
+94ba738f	Link error	Kapcsolathiba
+fb9bec77	Wi-Fi setup	Wi-Fi beállítása
+e49f9f1d	Open Fliptune on PC	Fliptune indítása PC-n
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	A PC hálózatán
+fe0a355a	Enter PC address	PC-cím megadása
+08a4a8a1	Check paired PC	Párosított PC ellenőrzése
+eff1bcbd	Then, on the PC	Újracsatlakozás után a PC-n
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	PC ébresztése
+f9fe4959	Restart Fliptune	Fliptune újraindítása
+8a09d020	Restart PC app	PC-s app újraindítása
+82af0255	Power off 3DS	3DS kikapcsolása
+fed499df	Check SD card	SD-kártya ellenőrzése
+1f7c4704	Free space on SD	Hely felszabadítása az SD-n
+22d7b86d	Reading pairing	Párosítás olvasása
+f1132893	Paired PC	Párosított PC
+d9ee79f0	Same network	Azonos hálózat
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Fiók
+57ad8996	Tap the router	Koppintás a routerre
+8d26e267	Tap Connect	Kapcsolódás gomb
+4fbe3254	Open PC app	PC-s app indítása
+4799fe2c	Put SD in PC	SD a PC-be
+d98cfe06	SD back in 3DS	SD vissza a 3DS-be
+f99456db	Turn 3DS on	3DS bekapcsolása
+f7752939	Done	Kész
+acb6d12a	SD error	SD-hiba
+05d16a7c	File exists	Már létezik
+2c5aca8f	Canceled	Megszakítva
+72b5d522	Retry	Újra
+af93bff1	Empty	Üres
+6171b369	Copy failed	Másolási hiba
+f4f511fa	Refused	Elutasítva
+46db8d0f	After pairing	Párosítás után
+ec9b5c5c	Canceling	Megszakítás
+a02af55f	PC remote	PC-távvezérlő
+18c0283b	Left	Hátra
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Listák összevetése
+20db550d	Waiting for files	Várakozás fájlokra
+53107237	Song missing	Hiányzó dal
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Most szól
+e0c1e7b6	Turn on sharing	Megosztás be
+51303b8e	No song	Nincs dal
+5eb68023	Saved in Notes	Jegyzet mentve
+dd73e98b	Note	Jegyzet
+743c9b01	PC on this network	PC ezen a hálózaton
+4bb30627	SD card	SD-kártya
+617927d4	SD paired	SD párosítva
+7e228025	Not connected	Nincs kapcsolat
+f4f38a86	Same network	Azonos hálózat
+af9168c4	Retry link	Újrakapcsolás
+f3cc32ba	My address	Saját cím
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Mégse
+68de51cf	B  Disconnect	B  Leválasztás
+a7e04814	A  Check SD	A  SD ellenőrzése
+de2b6c35	A  Check SD	A  SD ellenőrzése
+c8a5d7a9	A  Connect	A  Kapcsolódás
+804b252a	Y  Setup	Y  Beállítás
+0b0e8adc	Y  Next steps	Y  Tovább
+f8365148	Y  Address	Y  Cím
+f876949c	X  My PCs	X  PC-im
+3d298e92	B  Back	B  Vissza
+da8bedc6	X  Remote	X  Távirányító
+be3d6aa6	A  Cancel	A  Mégse
+bf3731a7	Y  Resume	Y  Folytatás
+1b8c3ba2	Pause	Szünet
+8affd60e	Prev	Előző
+30cc9b21	Mute	Némít
+48beea5c	Y  Cover	Y  Borító
+c1941f68	Y  Lyrics	Y  Szöveg
+69afaf09	Close	Bezár
+9977bce3	For	Kinek
+6468990c	Date	Dátum
+37842c34	To side A	A oldalra
+c20c9dc2	To side B	B oldalra
+9b6dc52b	Play from here	Indítás innen
+f3496563	Up	Fel
+8e84519c	Down	Le
+af183bf3	CD 80 min	CD 80 perc
+f4b8d838	Red	Piros
+4af8c1a1	Blue	Kék
+e3b67b9a	Pink	Rózsaszín
+ace358f8	Wine	Bordó
+43b67182	Undo	Visszavon
+5229ea91	Add this song	E dal hozzáadása
+ddfb61cd	Add the whole queue	Teljes sor hozzáadása
+4d8750c5	Write a title	Cím megadása
+ccc6451b	Color	Szín
+602b80a1	New tape	Új kazetta
+7b8a0c0a	Eject	Kiad
+a6f45917	Add songs	+ Dalok
+1c548bae	Play	Indít
+e003cafd	More	Egyéb
+c0bc1fc9	Side A	A oldal
+ce8d2ff1	Side B	B oldal
+6b2d61c4	Empty book	Üres könyv
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Koreai
+392ce32c	Japanese	Japán
+2ab6bf26	Chinese	Kínai
+fa02dedb	Western	Nyugati
+4c14284a	Unfold the corner	Sarok kihajtása
+37fd1e33	Fold the corner	Sarok behajtása
+e17e8c98	Contents	Tartalom
+67810239	Find	Keres
+d083dbe8	Enlarge	Nagyítás
+ec803cf1	Wide	Tág
+f7d70fae	Paper	Papír
+440837a8	White	Fehér
+58ed7e7a	Cream	Krém
+8af82e7b	Night	Éjjel
+880886e9	Hold sideways	Oldalra fordítva
+5fbf63a1	Upper screen left	Felső kijelző balra
+348b9ded	Upper screen right	Felső kijelző jobbra
+bcab0dc3	{0} s	{0} mp
+795a0522	Auto page turn	Automatikus lapozás
+893952b1	Encoding	Kódolás
+80ce4695	Plain text	Nyers szöveg
+454a0e98	Back to my place	Vissza az olvasáshoz
+e5b90ec5	Not found	Nincs találat
+1c235732	Picture too big	Túl nagy kép
+9838525a	Picture not supported	Nem támogatott kép
+2df465f7	Damaged picture	Sérült kép
+e89bc7d6	Password-protected	Jelszóval védett
+87969544	View-only HWP	HWP csak olvasásra
+5cccd6d5	Old HWP document	Régi HWP-fájl
+85250d0d	Can't open RAR or 7Z	RAR és 7Z nem nyitható meg
+771fbff5	Split ZIP file	Darabolt ZIP
+89ffe545	Compression not supported	Nem támogatott tömörítés
+3eed62cd	Book too big	Túl nagy könyv
+620799a1	Not on the card	Nincs a kártyán
+0b8abddb	No books	Nincs könyv
+741a9b54	Searching	Keresés
+545a48d8	{0} page|{0} pages	{0} oldal|{0} oldal
+e84361f3	New	Új
+903f2591	Start	Eleje
+c52f0dea	Page {0}	{0}. oldal
+c933c53c	Folded corner	Behajtott sarok
+4352c79b	needs {0}	{0} szükséges
+aa677505	up to {0} on this 3DS	ezen a 3DS-en max. {0}
+38033abe	up to {0} {1}	max. {0} {1}
+04de6bbe	Can't read this file	A fájl nem olvasható
+f34b1c2b	Film files	Videófájlok
+292ecf86	From the start	Az elejétől
+441965f8	Subtitles	Felirat
+4642599d	Subtitle time −0.5	Felirat −0,5 mp
+b07ac493	Subtitle time +0.5	Felirat +0,5 mp
+245f86fa	Picture	Kép
+a56325c2	3D	3D
+74850a15	Play anyway	Lejátszás így is
+944970e0	Rewind	Visszateker
+e9460db4	No films	Nincs film
+ae885513	Fill	Kitölt
+fb816f4f	Fit	Igazít
+e5c5feb6	L|R	B|J
+057362be	R|L	J|B
+a8a54994	T|B	F|L
+677ed328	B|T	L|F
+d9927230	Left | Right	Bal | Jobb
+18154b3a	Right | Left	Jobb | Bal
+4df61210	Top | Bottom	Fent | Lent
+707a08f2	Bottom | Top	Lent | Fent
+d7d00187	Subtitle time {0}	Felirat {0} mp
+01c38bf1	Quality	Minőség
+9ebb08a8	Reload	Újratölt
+b8031bd6	Effects	Effektek
+67661478	New copy	Új másolat
+82e3622c	Rename	Átnevez
+57d3ee73	Unpin	Leold
+182440b5	Pin to song	Dalhoz csatol
+3855d14d	Bin	Kuka
+414f4b9e	{0} s left	Még {0} mp
+8c1bdcb6	{0} min left	Még {0} perc
+0c1459dd	High	Kiváló
+0334e6af	Standard	Normál
+1ade13e9	Too short	Túl rövid
+3eea17df	End of tape	Szalag vége
+51509468	Stopped	Megszakadt
+7eb47e68	Mic stopped	Mikrofonhiba
+a11d9294	Card too slow	Lassú kártya
+d695dbac	Bad tape	Hibás kazetta
+ce5bb871	Check card	Kártyaellenőrzés
+dfda678b	Copying	Másolás
+4e181063	Writing	Írás
+1321a1de	Recording	Felvétel folyik
+59228aac	Blank tape	Üres kazetta
+997111a1	Microphone	Mikrofon
+2bb3b499	Recording	Felvétel
+c1ad667b	Tapes	Kazetták
+d7ae3c1b	No recordings	Nincs felvétel
+1bc57414	Recorder	Felvevő
+d98eefe4	No effect	Nincs effekt
+631400ff	Slow	Lassú
+72f0038e	Fast	Gyors
+21b16825	Reverse	Visszafelé
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Írás
+f0b27561	Now playing	Most szól
+c59babfd	To do	Teendők
+ec7f4215	Clipboard	Vágólap
+c4395836	Omit password	Jelszó nélkül
+36e1d56f	Save password	Jelszó mentése
+1312eb12	Scan now	Beolvas
+e32e9afd	Pick photo	Fotóválasztás
+617041ff	Flip cam	Váltás
+b970804a	Make QR	QR készítése
+00ce08a3	Save note	Mentés
+f1bb18d8	Copy	Másol
+ef78eea9	Show QR	QR mutatása
+f437705d	Password	Jelszó
+4e327072	To-do list	Teendőkhöz
+761ff238	Back	Vissza
+0faf3886	Previous	Előző
+dbf932d6	Paste	Beilleszt
+6e2c072b	Photo	Fotó
+2054a828	Loading to-do list	Teendők betöltése
+9b4f7466	No QR code found	Nincs QR-kód
+ddaf89bc	Already scanned	Már beolvasva
+e0a8683c	Camera unavailable	A kamera nem elérhető
+2d4568ef	Note saved	Jegyzet mentve
+c22b95ca	Copied	Másolva
+28ea6981	Photo missing	Hiányzó fotó
+860015ae	Note not saved	Sikertelen mentés
+b77f9aa9	Saving note	Jegyzet mentése
+044e91fc	No text	Nincs szöveg
+cbee6f47	No songs	Nincs dal
+3dea8ec2	Slide to scroll	Húzással görgethető
+a1667019	Scan complete	Beolvasva
+86cc7683	Inner · Auto scan	Belső · automatikus
+a50e2f97	Outer · Auto scan	Külső · automatikus
+e064a999	Making a QR code	QR-kód készítése
+ac1d1677	Scanning the photo	QR keresése a fotón
+701149b2	Try another photo	Másik fotó választása
+f998a626	Scan a photo	Fotó beolvasása
+32797993	Frame the QR code	A QR-kód a keretbe kerüljön
+8199fce0	Text for your QR code	A QR-kód szövege
+f57d5a9c	To mixtape	Kazettára
+7da157fb	Retry	Újra
+22da10f5	Rescan	Újraolvas
+1af0ea89	Name	Név
+c4916c18	Email	E-mail
+1299d6e8	Phone	Telefon
+b1b8061d	Address	Cím
+74d1ddba	Start	Kezdés
+2569ce06	End	Vége
+16aa0ee0	Place	Hely
+f025aa15	Text	Szöveg
+41e422a1	To	Címzett
+1cb27f6e	Other	Egyéb
+f63858e5	Text	Szöveg
+9ddca59f	Playlist	Lista
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Névjegy
+c5ec0806	Phone	Telefon
+ba0b03c4	Message	Üzenet
+56ca7fa2	Location	Helyzet
+5a3bea3e	Event	Esemény
+b4b5c31a	Every song	Dalonként
+d58450bc	Put in	Betesz
+480466a8	Slide show	Diavetítés
+2084c79e	Cut a sticker	Matrica kivágása
+981e84a5	Adjust 3D	3D igazítása
+b2444ffb	Back of the photo	Hátlap
+48bb3d88	Stop	Állj
+8a7e3f91	No photos	Nincs fotó
+6252fc8b	Can't open this photo	A fotó nem nyitható meg
+0add3143	Again	Újra
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Fotók
+6cdbbab4	Prints	Darab
+631f5514	From	Mappa
+7e14af82	Not saved	Nincs mentve
+4e511f37	Outer	Külső
+86f57894	Inner	Belső
+df0f0a18	Curtain	Függöny
+90bad9df	Decorate	Díszít
+e95bd15d	Four	Négy
+b6657035	Single	Egy
+b21535b4	Original	Eredeti
+265350c2	Shoot	Fotózás
+c6a7ac91	Cancel	Mégse
+e9faa5d9	Place	Letesz
+b5ee6fb9	Too long	Túl hosszú
+31bcee53	Stickers	Matricák
+141cccd2	Pen	Toll
+bd35afd1	Glitter	Csillám
+3c81867f	Text	Szöveg
+732419fc	Frames	Keretek
+fe70cb27	Film	Film
+a63987bd	Redo	Újra
+b6856689	Hand	Kézírás
+e448aca9	Print	Gépi
+6f6c02d5	Bold	Vastag
+2623e702	Slow	Lassú
+25880ef8	Song length	Dal hossza
+2e55afd2	Pause	Szünet
+9048cf0a	Replay	Újrajátszás
+42d3b358	Continue	Folytatás
+3a899fa7	White	Fehér
+66723047	Lines	Vonalas
+7352800e	Squares	Kockás
+f4199c1a	Kraft	Barna
+9cb4060a	Black	Fekete
+adfc06c3	Chalkboard	Tábla
+e500e222	Long	Álló
+1319c8ef	Dots	Pontok
+669c0145	Cover of the song	Dalborító
+491cdb63	Cover of the album	Albumborító
+487d55c7	Back	Alsó
+5c6b59d3	Front	Felső
+9f19cc53	Layers	Rétegek
+711da82a	Mirror drawing	Tükörrajz
+7cdaec2e	Show grid	Rács mutatása
+810975fa	Use as cover	Borítóként
+700f79c1	Replay drawing	Rajz visszajátszása
+823cec8b	New drawing	Új rajz
+aea79921	Hide other layer	Másik réteg elrejtése
+3fc18a38	Swap layers	Rétegek cseréje
+a211854b	Merge layers	Rétegek egyesítése
+b655a9e0	Clear this layer	Réteg ürítése
+a77e7269	Flip horizontally	Vízszintes tükrözés
+0f55eacd	Flip vertically	Függőleges tükrözés
+8b5b9cec	Layer depth	Rétegmélység
+edffea33	Trace over it	Átrajzolás
+2a27c7d3	Paste into drawing	Rajzba illesztés
+ba5c4e93	Remove photo below	Alsó fotó eltávolítása
+1395c316	This song	Ez a dal
+978573c0	This album	Ez az album
+f5c976a3	Not a cover	Nem borító
+90f4c870	Flip	Tükröz
+30ea3f06	Duplicate	Másolat
+8f0d2382	Save as stamp	Mentés pecsétként
+9a585c92	Line	Vonal
+24f744bf	Box	Téglalap
+3bf6801e	Circle	Kör
+f4d40170	Filled box	Teli téglalap
+88328d5b	Filled circle	Teli kör
+c3871605	Throw away stamp	Pecsét a kukába
+54a024a8	Can't open this drawing	A rajz nem nyitható meg
+1132e0a4	Turn	Forgat
+bdc8e391	None yet	Még nincs
+cb44c124	My own	Saját
+fca26103	CRAYONS	ZSÍRKRÉTÁK
+ec176ae7	New page	Új oldal
+153ba88d	Speed	Sebesség
+bd361a66	See-through pages	Áttetsző oldalak
+bb32cc88	New flipbook	Új pörgetős füzet
+ec813518	Follow the song	A dal ütemére
+139f8e73	Songs of {0}	Dalok: {0}
+dbf945e9	Count plays	Lejátszások száma
+dd60cb70	{0} day|{0} days	{0} nap|{0} nap
+4532a09e	{0} time|{0} times	{0} alkalom|{0} alkalom
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Letép
+769bb516	Clear memory	Memória törlése
+89c14991	Can't divide by 0	Nullával nem lehet osztani
+4007bf08	Over 12 digits	Több mint 12 számjegy
+048f8f49	No date	Dátum nélkül
+8e14c0ca	This day	Erre a napra
+d2b8e5af	Sticky note	Cetli
+b02e2cb4	Drawing	Rajz
+0f34aa8c	Diary	Napló
+8533633f	Flipbook	Pörgetős füzet
+9573ac14	Voice	Hang
+ac272c44	Today	Ma
+98e618fa	Previous month	Előző hónap
+284fe4ae	Next month	Köv. hónap
+e03b9a43	To-do for this day	Napi teendők
+5b45e5a0	Special day	Évforduló
+f95bcdce	Today	Ma
+c2e4f916	in {0} day|in {0} days	{0} nap múlva|{0} nap múlva
+868ea4a8	{0} day ago|{0} days ago	{0} napja|{0} napja
+6a570f90	{0}/{1}	{0}. {1}.
+b0909ef4	{0}/{1}/{2}	{2}. {0}. {1}.
+3d5e98e2	Once	Egyszer
+7ab3f15e	Every day	Naponta
+c3133494	Mon-Fri	H–P
+c6f23d62	Sat, Sun	Szo, V
+51c96aab	Snooze	Szundi
+97ba37f1	in {0} min	{0} perc múlva
+9f729c7a	in {0} h {1} min	{0} ó {1} p múlva
+efb7d464	in {0} d {1} h	{0} n {1} ó múlva
+ffb8927e	with music	zenével
+fc9f2121	with the bell	csengővel
+d54bf80a	Wake with the bell	Ébresztés csengővel
+084e08df	Wake with music	Ébresztés zenével
+923cd81b	HOUR	ÓRA
+c660918f	MIN	PERC
+fe17feb5	ON	BE
+1a171ea5	OFF	KI
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	CSAK NYITOTT APP MELLETT CSÖRÖG
+7a09c413	Special days	Dátumok
+94d68eb8	Yearly	Évente
+d859ddea	Delete	Törlés
+8e9fc432	List is full	Tele a lista
+6464a35e	New entry	Új bejegyzés
+cd019675	Clear done	Készek törlése
+dba3c44e	Every year	Évente
+57bb9e75	Send as QR	QR-küldés
+3612e6ee	Scan a QR code	QR beolvasása
+00e6d0d7	Ring the bell	Csengő
+5716e4e8	Play music	Zene
+f2b9779b	Once more	Még egyszer
+d443aa6b	Reset	Nulláz
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	KÖR / NULLÁZ
+c35a0180	START / STOP	INDÍT / ÁLLJ
+15799445	Sticky	Cetli
+c97cdda4	Draw	Rajz
+068653ea	Flip	Füzet
+3f62a771	No date	Dátum nélkül
+2dd26d62	Delete for good	Végleges törlés
+ee024a9b	Restore	Visszaállít
+bdd792a7	Open	Megnyit
+bce3087e	Song at the time	Az akkori dal
+a17fb97b	Weather	Időjárás
+0e59a57e	Stamp	Pecsét
+41349dca	Add a photo	Fotó beragasztása
+0f5d41f0	Previous page	Előző oldal
+999af100	Next page	Következő oldal
+e2d87b2e	Another day	Másik nap
+b9da9427	Sunny	Napos
+3504120d	Cloudy	Felhős
+2614f826	Rain	Eső
+4b426d8c	Snow	Hó
+d69ab96c	Wind	Szél
+09bae0fe	Fill	Teljes
+8c322f4d	Left	Balra
+ada46e27	Right	Jobbra
+5cf997cc	Very good	Nagyon jó
+9a7a61bd	Great!	Szép munka!
+1975a5bc	Super!	Kiváló!
+1edc8517	Thank you	Köszönöm
+b162d1d5	Keep going	Csak így tovább
+a0a16c46	{1}, {0}	{0}. {1}
+592b558e	Picture diary	Képes napló
+7f16b5a4	Today’s entry	Mai bejegyzés
+769b0094	Can't open	Nem nyitható meg
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Betűkockák
+110142b5	Blank	Üres
+cc1ad87c	Saved as UTF-8	UTF-8-ként mentve
+75cee92d	Redo	Újra
+85f37037	Select all	Mindent kijelöl
+1c233f60	Remove photo	Fotó levétele
+c05be597	Attach photo	Fotó csatolása
+030000c4	Phone	Telefon
+31a1d58d	Computer	Számítógép
+de8e9348	Keyboard	Gombok
+d1f15a88	New sheet	Új lap
+9e87101a	The photo is in the drawer	A fotó a fiókban van
+6f027b4c	The sheet is full	A lap megtelt
+f4b47139	Text too long to edit	A szöveg túl hosszú a szerkesztéshez
+a1e1bff3	{1}/{0}	{0}. {1}.
+30490998	Stick to	Hová
+eb63e275	Stick	Ragasztás
+cc1054d8	Erase the time	Idő törlése
+5ff4b134	Erase all times	Minden idő törlése
+aef4c25e	Plays the music on your SD card	Zenelejátszó SD-kártyához
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	A Fliptune nem indul. Másolja újra az alkalmazást az SD-kártyára.

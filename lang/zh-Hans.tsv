@@ -1,0 +1,852 @@
+key	English	Chinese (simplified)
+# term: library 音乐库
+# term: queue 队列
+# term: drawer 抽屉
+# term: settings 设置
+# term: album 专辑
+# term: song 歌曲 (首 as counter)
+# term: artist 歌手
+# term: playlist 播放列表
+# term: favorite 收藏
+# term: folder 文件夹
+# term: file 文件
+# term: document 文档
+# term: play 播放
+# term: pause 暂停
+# term: repeat 循环
+# term: shuffle 随机播放, 随机 on the small list button
+# term: lyrics 歌词
+# term: cover 封面
+# term: sleep timer 定时停止
+# term: equalizer 均衡器
+# term: earphones 耳机
+# term: screen 屏幕 (上屏幕)
+# term: console 主机
+# term: memory card SD卡
+# term: pairing 配对
+# term: connect 连接
+# term: cancel 取消
+# term: can't X 无法X, 正在X while it lasts
+# term: memo 记事, notepad 记事本, sticky note 便利贴
+# term: throw away 丢弃, bin 回收站
+# term: tape 磁带
+# term: sticker 贴纸, stamp 印章, photo booth 大头贴
+# term: film 视频
+# term: QR code 二维码
+# term: to do 待办
+# term: PC 电脑, its program 电脑端
+# The program on the PC speaks only Korean and English: names of its keys and pages stay English here.
+b0ac4196	Play	播放
+dca0f492	Library	音乐库
+4a7df85b	Queue	队列
+d93fcbe7	Drawer	抽屉
+5762abce	Settings	设置
+09a505fe	Albums	专辑
+40f520f0	Songs	歌曲
+acf5733c	Artists	歌手
+4e62646f	Genres	曲风
+c89b7ad3	Folders	文件夹
+6e593284	Playlists	播放列表
+9c925cbd	Favorites	收藏
+dd21a09f	Recent	最近
+f5c00cc1	No genre	未标注曲风
+0aa5c914	All	全部
+e9fe8722	Shuffle	随机
+d4cf0761	Clear	清空
+7d4b1c10	Clear?	清空？
+4d54bf84	Save	保存
+5f4c0b45	Saved	已保存
+45121a44	Edit	编辑
+0545aeff	Add	添加
+0649fc0e	Done	完成
+aa54a45c	New playlist	新建播放列表
+fc58196b	Next	下一首
+f851b767	Added	已添加
+bff2131e	Next	下个
+78832f38	Remove	移除
+90d8f41a	Throw away	丢弃
+936b8a09	Throw away?	丢弃？
+bd2457bd	↑ Up	↑ 上一级
+95acfad7	Repeat	循环
+8b0eef2f	Shuffle	随机播放
+61850eba	Lyrics	歌词
+16a632e5	Menu	菜单
+f9c73a65	Off	关
+1e183115	On	开
+d268f633	All	全部
+4462ef40	One	单曲
+44462428	Go to album	转到专辑
+8ccb4efc	Lyrics timing	歌词同步
+16c64ac2	A-B repeat	A-B循环
+4da8fe75	Sleep timer	定时停止
+c7ce9679	15 min	15分钟
+b62f6a69	30 min	30分钟
+dc778ddd	60 min	60分钟
+2f010ccd	90 min	90分钟
+493b0d6f	min	分钟
+9b18cdb6	After this song	播完这首
+e94d12a0	Song info	歌曲信息
+9103b524	Title	标题
+8fc8b527	Artist	歌手
+e94a18b9	Album	专辑
+19a2aac6	Year	年份
+37e51c67	Track	曲目号
+414ecb27	Length	时长
+20a96629	Format	格式
+4a5769b2	Folder	文件夹
+443cdaf8	File	文件
+eb81196c	No music on the card	SD卡中没有音乐
+a6d6f1ea	No favorites	没有收藏
+df4e6401	Nothing played yet	没有播放记录
+1d22518f	No playlists	没有播放列表
+45477f02	Empty queue	队列为空
+ce5ef316	Empty playlist	空列表
+58fa0411	Empty folder	空文件夹
+0b7aa466	No matches	没有结果
+5f44dbeb	Not playing	未播放
+7e19ca2b	Can't play this file	无法播放此文件
+f8b23184	Loading	正在读取
+3a3f5905	Space	空格
+125792f3	Show	结果
+ea67eccc	Screen	屏幕
+16ba6df0	Sound	声音
+6b12c152	Controls	操作
+93d78b97	Card	SD卡
+fb1e7d43	Theme	主题
+681bb438	Language	语言
+8e70aaed	Console language	跟随主机
+9ca447ae	Text size	文字大小
+16cde6ad	Normal	标准
+8a398253	Large	大
+0b2197ad	3D depth	3D深度
+c5bd0f9c	Tilt to shine	倾斜时反光
+af1f5132	Movement	动态效果
+e2adfef1	Screen off	关闭屏幕
+209990ca	Never	从不
+b367b8c5	30s	30秒
+c1a27a42	1m	1分
+549d8f7a	3m	3分
+1ea1d67e	Screen saver	屏保
+7271bc38	Clock	时钟
+f6b3cdf4	Song	歌曲信息
+789e4c45	Analog	指针时钟
+75c1529d	Record	唱片
+6138ac02	Night sky	星空
+3762f45c	Cassette	磁带
+b482ae2c	Water clock	水滴时钟
+0b1d47ea	X  Turn off saver	X  关闭屏保
+c22d431f	Screen saver off	屏保已关闭
+497cbe71	Startup	启动画面
+8c339a12	Sticky notes	便利贴
+a32d955c	Open	展开
+3db43b04	Folded	折起
+ad8e9c6d	Add a note	贴便利贴
+56bd87e0	Picture	仅画面
+6c74bf83	With sound	画面和声音
+8c29ad46	Clicks	按键音
+8ea54697	Paused	暂停时
+dbbfd32c	Soft	轻声
+4bf7bdd3	Equalizer	均衡器
+5f8118ac	Upper screen	上屏幕
+ce27a3e0	Wheel	转盘
+96764664	List view	列表显示
+98188795	Scene	场景
+2d744d74	Cover	封面
+340bd0fa	Spectrum	频谱
+cf44c376	Bass	低音
+11a8c3ba	Treble	高音
+295ca464	Vocal	人声
+f2de9e5b	Late night	夜间
+4ef7dcf6	Headphones	耳机
+bdc12df2	Speakers	扬声器
+bd129cdf	Custom	自定义
+13107d1c	Volume leveling	音量平衡
+336ab123	Song	歌曲
+136293be	Sound mode	音效
+ef886534	Radio	收音机
+c14394c8	Tape	磁带
+ec06de2f	8-bit	8位机
+c6d0c365	Karaoke	卡拉OK
+a0869d10	Output	声音输出
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	惯用手
+f2cd84e0	Right	右手
+3c714f08	Left	左手
+bc7c68c7	L/R when closed	合盖后使用L/R
+79225879	Hold L	长按L
+ff3d72a9	Hold R	长按R
+cf5af281	Hold ZL	长按ZL
+5d5677b1	Hold ZR	长按ZR
+cec9b587	Default	默认
+d87eda32	None	无
+8be861c8	Play/pause	播放/暂停
+265341c8	Previous	上一首
+b0bea80c	Next	下一首
+4071e277	Back 5 s	后退5秒
+feb2028f	Forward 5 s	前进5秒
+516c5a1c	Favorite	收藏
+8075716e	Search	搜索
+3afc8b1c	Screens off	关闭屏幕
+ea86cb6b	Play on startup	启动时播放
+ce22a94c	Music	音乐
+dbdf6da9	Rescan card	重新扫描
+71d9be88	Toy leaflets	玩具说明书
+d3295240	Show again	再次显示
+523b497d	Songs	歌曲数
+5a674186	Skipped files	跳过的文件
+e6d540cb	Version	版本
+e5cc1e81	Credits	许可与致谢
+f4946cf7	Sun	周日
+ad469255	Mon	周一
+852db12c	Tue	周二
+e779fe40	Wed	周三
+97902b5f	Thu	周四
+c9f69ea5	Fri	周五
+d846a6d5	Sat	周六
+ffc00c04	S	日
+c478f24c	M	一
+776b0fae	T	二
+58944329	W	三
+5ca59b38	T	四
+39954888	F	五
+179aed30	S	六
+5f504f7e	Sunday	星期日
+2f4b3608	Monday	星期一
+d4baf722	Tuesday	星期二
+c169060b	Wednesday	星期三
+bda06ed3	Thursday	星期四
+2723f534	Friday	星期五
+056509cd	Saturday	星期六
+39e588ca	January	1月
+3f20382f	February	2月
+60b2c19d	March	3月
+5a7ae229	April	4月
+cd07294d	May	5月
+9c70e175	June	6月
+8292bdd0	July	7月
+68a3d5ba	August	8月
+54f5854b	September	9月
+18428864	October	10月
+71ac0e51	November	11月
+5eab6985	December	12月
+44e27259	Jan	1月
+c752e28e	Feb	2月
+4883b43e	Mar	3月
+28b555cc	Apr	4月
+b87e6be0	May	5月
+508795b2	Jun	6月
+c4042c89	Jul	7月
+6bfc47ba	Aug	8月
+54b79b54	Sep	9月
+582f7302	Oct	10月
+99267dfa	Nov	11月
+8862411e	Dec	12月
+2ebf0162	Jan {0}	1月{0}日
+77174ca3	Feb {0}	2月{0}日
+7bd50f11	Mar {0}	3月{0}日
+afb03789	Apr {0}	4月{0}日
+5f5bf736	May {0}	5月{0}日
+95beb07f	Jun {0}	6月{0}日
+342ec836	Jul {0}	7月{0}日
+ab78615f	Aug {0}	8月{0}日
+ccf37ce3	Sep {0}	9月{0}日
+50aeed8d	Oct {0}	10月{0}日
+e5dc20e3	Nov {0}	11月{0}日
+47fa3649	Dec {0}	12月{0}日
+3357807d	The graphics chip has stopped	图形芯片已停止工作
+4e609a2b	Turn the console off and on again	请关闭主机电源后再开机
+a37dc928	Details are saved on the SD card	详情已保存到SD卡
+7322cb91	Added	已添加
+be0f0b3d	Add all	全部添加
+d633b2e9	{0} song|{0} songs	{0}首
+04862c81	{0} min	{0}分
+d34cfd72	{0} h {1} min	{0}小时{1}分
+57253e7b	{0} h	{0}小时
+66b36522	{0}, {1}	{1} {0}
+4ca147f4	{0} {1}	{1}年{0}
+6e100074	Loading {0}	正在读取 {0}
+5cd4ecab	{0} added|{0} added	已添加{0}首
+a66992af	{0} song|{0} songs	{0}首歌曲
+69b920a5	{0} album|{0} albums	{0}张专辑
+fdf57905	{0} artist|{0} artists	{0}位歌手
+8ca59c18	Stopped: too many files won't play	连续多首歌曲无法播放，已停止
+2ade8a90	Heavy for this 3DS: it may skip	本机播放此文件时可能会卡顿
+1c2e4bb0	Too much for this 3DS: the sound skips	本机播放此文件时声音断续
+7205b718	No sound: restart the app	没有声音 · 请重启应用
+65e57abc	Paused: headphones unplugged	耳机已拔出，暂停播放
+129b1184	Paused: closed without headphones	合盖时未插耳机，已暂停
+371743e5	Unpacking · {0}%	正在解压 · {0}%
+7aa8ca53	Going to {0} · {1}%	正在跳转到{0} · {1}%
+1ea323cb	Card full	SD卡已满
+b8a0aca7	Can't write to the card	无法写入SD卡
+787e25ca	No card	没有SD卡
+d4a8b5ef	{0} song added|{0} songs added	新增{0}首
+d27df6fc	{0} song gone|{0} songs gone	{0}首已不在SD卡中
+aafaec1e	Too many songs: some are left out	歌曲过多，部分未收录
+106756e5	Not enough memory	内存不足
+f9c88859	Not changed	未能更改
+544b16f4	Only {0} song saved|Only {0} songs saved	只保存了{0}首
+440f2405	Timer: any button stops it	计时器 · 按任意键停止
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	闹钟 · 按Y键5分钟后再响，按其他键停止
+a93616bc	File missing	文件不存在
+a7d07506	Password-protected	有密码保护
+c3ba5d58	Split archive	分卷压缩文件
+bda2c069	Format not supported	不支持的格式
+8a70480d	Damaged file	文件已损坏
+d57f2f0a	Can't read the card	无法读取SD卡
+5e3d869a	File too big	文件过大
+22b45a3f	Too heavy for this 3DS	对本机来说负荷过高的文件
+111d6ee9	Stopped	已中止
+23e8202b	No answer from the camera	相机无响应
+059b4284	Photo not saved	照片保存失败
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	按X卷片，按A拍照。点小窗可贴眼取景
+36af5561	Tap its body and the lens looks at you	点机身，镜头会转向自己
+fabe7c84	Tap a print to see it among the photos	点洗出的照片，会在照片中打开
+2496bf7c	Sorry!	谢谢惠顾
+aaa22f56	try again	再试一次
+3bbf47d5	Turn the crank all the way round: a capsule comes out	把手柄转满一圈，扭蛋就会出来
+f9ce8184	Tap the slip to play the song on it	点纸条，播放上面写的歌曲
+b8bce023	Tap the slip that stands in front to see the last capsule again	点前面立着的纸条，再看最后一颗扭蛋
+65d3616b	Draw circles on a hub to wind the tape	在孔上画圈可卷动磁带
+53775c1b	Drag it to turn it. Press X for side B	拖动可转动，按X翻到B面
+6863914b	Tap the pencil to take it out, a hub to put it back	点铅笔可拔出，点孔可插回
+479a2f58	Drag the case to turn it, tap it to open it	拖动盒子可转动，点一下可打开
+39a246e8	Turn the disc to wind. The red light is where it reads	转动光盘可快进。红光处是读取位置
+f6f46365	Tap the pencil: the disc spins on it	点铅笔，光盘会在上面旋转
+f974d706	Drag it to turn it. Tap the mat to put it straight	拖动可转动，点垫子可摆正
+da06911a	Tap the label: into the drive	点标签，放入驱动器
+70544adb	Slide the tab on the back: the label is locked	拨动背面的卡扣，标签就会锁定
+b7c70632	Y stands it on its head. Drag it to turn it any way	按Y可倒立。拖动可向任意方向转动
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	转动发条上弦。点木座换一首曲子
+e3aabb60	Stickers from the drawer can take the snowman's place	抽屉里的贴纸可以代替雪人
+de2d6386	Turn the ring: the pieces of glass tumble	转动圆环，玻璃碎片会翻滚
+268b17d5	Lean the console: they fall to that side	倾斜主机，碎片会落向那一侧
+49138f94	Tap the glass: they jump. Drag it: the picture moves	点玻璃，碎片会跳起；拖动则图案移动
+d439d81e	Tap a name: another kind of switch goes in	点名称，换上另一种轴体
+daea3a55	Press slowly with the circle pad: its force is drawn	用滑杆慢慢按下，会画出力度
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	拖动垫子可转动，点垫子可摆正
+ef80ffe9	Push the screen sideways or press X to rotate it	把头部向旁边推或按X，屏幕会横过来
+caa020ff	A connects to TENA, where the paper plane is	按A连接TENA，可收到纸飞机
+1c66d44f	Turn the crank, or wind the key on the left and let go	转动手柄，或拧左边的发条后松开
+50a7f2cb	Tap the name to choose from all the tunes	点名称，从所有曲子中选择
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	点圆筒，它会展开，可自己编曲
+9573a898	Make a new tune	制作新曲子
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	回收站已满。丢弃这首曲子后，其中最早的一项将永久消失
+ef2ffafd	Keep	保留
+32a0b1e3	Move to bin	移到回收站
+cf901911	Tap the star on its strap: it becomes a heart	点挂绳上的星星，会变成爱心
+c23b08f5	Closed, press the side button twice: it rings	合上后按两次侧键，铃声会响
+75f056db	Call 116 for the time. Hold * for silent mode	拨打116报时。长按*进入静音模式
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	对着麦克风吹气。左下标志调节灵敏度
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	点中间的珠子换纸，点旁边的杆换杆
+52ddae9d	Drag the empty mat to turn all of it	拖动空白的垫子，整体一起转动
+a4e7f192	Best	最高
+6afa2686	The yellow pumps are strongest in the middle	黄色的泵越按中间越有力
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	按住蓝边可倾斜，点箭头可翻转
+640f8f62	The sign at the left: bubbles that rise to the song	左下标志：随歌曲上升的气泡
+8261e579	Take one end and swing it over to the side	抓住一端向旁边甩，就会翻过去
+46899043	Tap the box: to the stairs, then into two hands	点盒子：先到楼梯，再到双手
+309958b4	Tap the cover: the spring takes its colors	点封面，弹簧会染上它的颜色
+bc21c7f3	The Red Bus	红色公交车
+71b3a318	The Last Bus	末班车
+024d617c	Hold one side down to see the next song	按住一侧，可看到下一首歌曲
+93c4ff65	Press A while you do: that song plays	按住时再按A，播放那首歌曲
+a1023cbe	Drag the mat to turn it: there is print on the back	拖动垫子可转动，背面也有文字
+ded6bd62	Tap a lens to look inside	点镜片，看看里面
+4d8f6087	Pull the disc out at the top: the next one goes in	抽出上方的圆盘，下一张会插入
+85a7ef89	The last disc has the photos from the disposable camera	最后一张圆盘里是相机拍的照片
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	查找电脑
+05024610	Check PC address	检查电脑地址
+bfa0f815	PC address	电脑地址
+a2755184	Finding a PC	正在查找电脑
+2c5d3e26	Connecting	正在连接
+9f324b5b	Checking PC	正在检查电脑
+9d28b343	Checking pairing	正在检查配对
+8e58f378	Files	文件列表
+d2b143e9	Connected	已连接
+25c77634	Sending to PC	正在发送到电脑
+a384f813	Receiving from PC	正在从电脑接收
+bc036823	Syncing	正在同步
+24236f0f	Checking SD	正在检查SD卡
+fe83f5bb	Starting Wi-Fi	正在准备Wi-Fi
+0dafdc1f	Can't read SD	无法读取SD卡
+86a554bb	Damaged pairing	配对文件损坏
+56ad8f28	Ready	连接就绪
+7a63052a	SD full	SD卡空间不足
+9b779eae	Invalid address	地址错误
+c83d08e3	Lid closed	已合盖
+64596711	Disconnected	已断开连接
+f5a516fa	Timed out	响应超时
+620e1498	Link lost	连接中断
+b2741042	Pairing mismatch	已与其他电脑配对
+8111edb9	PC check failed	无法验证电脑
+94ba738f	Link error	通信错误
+fb9bec77	Wi-Fi setup	首次Wi-Fi连接
+e49f9f1d	Open Fliptune on PC	在电脑上打开Fliptune
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	与电脑连接同一网络
+fe0a355a	Enter PC address	输入电脑地址
+08a4a8a1	Check paired PC	检查已配对电脑
+eff1bcbd	Then, on the PC	重连后在电脑上操作
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	唤醒电脑
+f9fe4959	Restart Fliptune	重启Fliptune
+8a09d020	Restart PC app	重启电脑端程序
+82af0255	Power off 3DS	关闭主机电源
+fed499df	Check SD card	检查SD卡
+1f7c4704	Free space on SD	腾出SD卡空间
+22d7b86d	Reading pairing	正在读取配对信息
+f1132893	Paired PC	已配对电脑
+d9ee79f0	Same network	同一网络
+9725d225	PC · Connect	电脑 · Connect
+551dfce9	3DS · Drawer	3DS · 抽屉
+57ad8996	Tap the router	点击路由器
+8d26e267	Tap Connect	点击“连接”
+4fbe3254	Open PC app	打开电脑端程序
+4799fe2c	Put SD in PC	将SD卡插入电脑
+d98cfe06	SD back in 3DS	将SD卡插回主机
+f99456db	Turn 3DS on	重新开机
+f7752939	Done	完成
+acb6d12a	SD error	SD卡错误
+05d16a7c	File exists	已有同名文件
+2c5aca8f	Canceled	已取消
+72b5d522	Retry	重试
+af93bff1	Empty	空
+6171b369	Copy failed	传输错误
+f4f511fa	Refused	已被拒绝
+46db8d0f	After pairing	配对后连接
+ec9b5c5c	Canceling	正在取消
+a02af55f	PC remote	电脑遥控器
+18c0283b	Left	剩余
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	正在比对列表
+20db550d	Waiting for files	等待文件
+53107237	Song missing	歌曲不存在
+1d2ead66	PC app · Connect	电脑端 · Connect
+dfc1a913	Now playing	正在播放
+e0c1e7b6	Turn on sharing	开启“发送到主机”
+51303b8e	No song	没有歌曲
+5eb68023	Saved in Notes	已存入记事本
+dd73e98b	Note	记事
+743c9b01	PC on this network	同一网络内的电脑地址
+4bb30627	SD card	SD卡
+617927d4	SD paired	SD卡已配对
+7e228025	Not connected	未连接
+f4f38a86	Same network	与电脑连接同一网络
+af9168c4	Retry link	重新连接
+f3cc32ba	My address	本机地址
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  取消
+68de51cf	B  Disconnect	B  断开
+a7e04814	A  Check SD	A  检查SD卡
+de2b6c35	A  Check SD	A  检查配对
+c8a5d7a9	A  Connect	A  连接
+804b252a	Y  Setup	Y  首次配对
+0b0e8adc	Y  Next steps	Y  下一步
+f8365148	Y  Address	Y  输入地址
+f876949c	X  My PCs	X  我的电脑
+3d298e92	B  Back	B  返回
+da8bedc6	X  Remote	X  遥控
+be3d6aa6	A  Cancel	A  取消传输
+bf3731a7	Y  Resume	Y  继续播放
+1b8c3ba2	Pause	暂停
+8affd60e	Prev	上个
+30cc9b21	Mute	静音
+48beea5c	Y  Cover	Y  封面
+c1941f68	Y  Lyrics	Y  歌词
+69afaf09	Close	关闭
+9977bce3	For	送给
+6468990c	Date	日期
+37842c34	To side A	移至A面
+c20c9dc2	To side B	移至B面
+9b6dc52b	Play from here	从这里播放
+f3496563	Up	上移
+8e84519c	Down	下移
+af183bf3	CD 80 min	CD 80分钟
+f4b8d838	Red	红
+4af8c1a1	Blue	蓝
+e3b67b9a	Pink	粉红
+ace358f8	Wine	酒红
+43b67182	Undo	撤销
+5229ea91	Add this song	添加当前歌曲
+ddfb61cd	Add the whole queue	添加队列中的所有歌曲
+4d8750c5	Write a title	输入标题
+ccc6451b	Color	颜色
+602b80a1	New tape	新磁带
+7b8a0c0a	Eject	退带
+a6f45917	Add songs	添加歌曲
+1c548bae	Play	播放
+e003cafd	More	更多
+c0bc1fc9	Side A	A面
+ce8d2ff1	Side B	B面
+6b2d61c4	Empty book	书中没有内容
+2305ee2c	Auto	自动
+0b04acd4	Korean	韩文
+392ce32c	Japanese	日文
+2ab6bf26	Chinese	中文
+fa02dedb	Western	西欧
+4c14284a	Unfold the corner	展开折角
+37fd1e33	Fold the corner	折角
+e17e8c98	Contents	目录
+67810239	Find	查找
+d083dbe8	Enlarge	放大
+ec803cf1	Wide	宽松
+f7d70fae	Paper	纸张
+440837a8	White	白色
+58ed7e7a	Cream	米黄
+8af82e7b	Night	夜间
+880886e9	Hold sideways	竖屏阅读
+5fbf63a1	Upper screen left	上屏幕在左
+348b9ded	Upper screen right	上屏幕在右
+bcab0dc3	{0} s	{0}秒
+795a0522	Auto page turn	自动翻页
+893952b1	Encoding	编码
+80ce4695	Plain text	纯文本
+454a0e98	Back to my place	返回原位置
+e5b90ec5	Not found	没有找到
+1c235732	Picture too big	图片过大
+9838525a	Picture not supported	不支持的图片格式
+2df465f7	Damaged picture	图片已损坏
+e89bc7d6	Password-protected	受密码保护的书
+87969544	View-only HWP	只读HWP文档
+5cccd6d5	Old HWP document	旧版HWP文档
+85250d0d	Can't open RAR or 7Z	无法打开RAR和7Z
+771fbff5	Split ZIP file	分卷ZIP压缩包
+89ffe545	Compression not supported	不支持的压缩方式
+3eed62cd	Book too big	书籍过大
+620799a1	Not on the card	不在SD卡中
+0b8abddb	No books	没有书
+741a9b54	Searching	正在查找
+545a48d8	{0} page|{0} pages	{0}页
+e84361f3	New	未读
+903f2591	Start	开头
+c52f0dea	Page {0}	第{0}页
+c933c53c	Folded corner	折角书页
+4352c79b	needs {0}	需转换为{0}
+aa677505	up to {0} on this 3DS	本机最高{0}
+38033abe	up to {0} {1}	最高{0} {1}
+04de6bbe	Can't read this file	无法读取此文件
+f34b1c2b	Film files	视频文件
+292ecf86	From the start	从头播放
+441965f8	Subtitles	字幕
+4642599d	Subtitle time −0.5	字幕延迟 −0.5
+b07ac493	Subtitle time +0.5	字幕延迟 +0.5
+245f86fa	Picture	画面
+a56325c2	3D	3D
+74850a15	Play anyway	仍然播放
+944970e0	Rewind	倒带
+e9460db4	No films	没有视频
+ae885513	Fill	填满
+fb816f4f	Fit	完整
+e5c5feb6	L|R	左|右
+057362be	R|L	右|左
+a8a54994	T|B	上|下
+677ed328	B|T	下|上
+d9927230	Left | Right	左 | 右
+18154b3a	Right | Left	右 | 左
+4df61210	Top | Bottom	上 | 下
+707a08f2	Bottom | Top	下 | 上
+d7d00187	Subtitle time {0}	字幕延迟 {0}
+01c38bf1	Quality	音质
+9ebb08a8	Reload	重新读取
+b8031bd6	Effects	音效
+67661478	New copy	另存为新磁带
+82e3622c	Rename	重命名
+57d3ee73	Unpin	取消关联
+182440b5	Pin to song	关联当前歌曲
+3855d14d	Bin	回收站
+414f4b9e	{0} s left	剩余{0}秒
+8c1bdcb6	{0} min left	剩余{0}分钟
+0c1459dd	High	高音质
+0334e6af	Standard	标准
+1ade13e9	Too short	太短
+3eea17df	End of tape	磁带已录满
+51509468	Stopped	录音中断
+7eb47e68	Mic stopped	麦克风中断
+a11d9294	Card too slow	SD卡写入过慢
+d695dbac	Bad tape	无法读取磁带
+ce5bb871	Check card	检查SD卡
+dfda678b	Copying	正在复制
+4e181063	Writing	正在写入
+1321a1de	Recording	正在录音
+59228aac	Blank tape	空白磁带
+997111a1	Microphone	麦克风
+2bb3b499	Recording	录音
+c1ad667b	Tapes	磁带
+d7ae3c1b	No recordings	没有录音
+1bc57414	Recorder	录音机
+d98eefe4	No effect	无音效
+631400ff	Slow	慢速
+72f0038e	Fast	快速
+21b16825	Reverse	倒放
+f9b9d7e2	Robot	机器人
+f0d12c7e	Write	输入文字
+f0b27561	Now playing	正在播放
+c59babfd	To do	待办
+ec7f4215	Clipboard	剪贴板
+c4395836	Omit password	保存时不含密码
+36e1d56f	Save password	同时保存密码
+1312eb12	Scan now	立即扫描
+e32e9afd	Pick photo	选择照片
+617041ff	Flip cam	切换镜头
+b970804a	Make QR	生成二维码
+00ce08a3	Save note	保存到记事本
+f1bb18d8	Copy	复制
+ef78eea9	Show QR	显示二维码
+f437705d	Password	显示密码
+4e327072	To-do list	加入待办
+761ff238	Back	返回
+0faf3886	Previous	上个
+dbf932d6	Paste	粘贴
+6e2c072b	Photo	照片
+2054a828	Loading to-do list	正在读取待办
+9b4f7466	No QR code found	未找到二维码
+ddaf89bc	Already scanned	已扫描过
+e0a8683c	Camera unavailable	无法启动相机
+2d4568ef	Note saved	已存入记事本
+c22b95ca	Copied	已复制
+28ea6981	Photo missing	找不到照片
+860015ae	Note not saved	无法保存记事
+b77f9aa9	Saving note	正在保存记事
+044e91fc	No text	没有内容
+cbee6f47	No songs	没有歌曲
+3dea8ec2	Slide to scroll	上下滑动
+a1667019	Scan complete	扫描完成
+86cc7683	Inner · Auto scan	内侧摄像头 · 自动扫描
+a50e2f97	Outer · Auto scan	外侧摄像头 · 自动扫描
+e064a999	Making a QR code	正在生成二维码
+ac1d1677	Scanning the photo	正在扫描照片
+701149b2	Try another photo	换一张照片
+f998a626	Scan a photo	扫描照片
+32797993	Frame the QR code	将二维码放入框内
+8199fce0	Text for your QR code	二维码内容
+f57d5a9c	To mixtape	制作合辑磁带
+7da157fb	Retry	重试
+22da10f5	Rescan	重新扫描
+1af0ea89	Name	名称
+c4916c18	Email	电子邮件
+1299d6e8	Phone	电话
+b1b8061d	Address	地址
+74d1ddba	Start	开始
+2569ce06	End	结束
+16aa0ee0	Place	地点
+f025aa15	Text	内容
+41e422a1	To	收件人
+1cb27f6e	Other	其他
+f63858e5	Text	文本
+9ddca59f	Playlist	播放列表
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	联系人
+c5ec0806	Phone	电话号码
+ba0b03c4	Message	短信
+56ca7fa2	Location	位置
+5a3bea3e	Event	日程
+b4b5c31a	Every song	每首歌换一张
+d58450bc	Put in	放入
+480466a8	Slide show	幻灯片放映
+2084c79e	Cut a sticker	剪成贴纸
+981e84a5	Adjust 3D	3D对齐
+b2444ffb	Back of the photo	背面
+48bb3d88	Stop	停止
+8a7e3f91	No photos	没有照片
+6252fc8b	Can't open this photo	无法打开照片
+0add3143	Again	重来
+1f58c968	Camera	相机
+c74f8f88	Photos	照片
+6cdbbab4	Prints	张数
+631f5514	From	来源
+7e14af82	Not saved	未能保存
+4e511f37	Outer	外侧
+86f57894	Inner	内侧
+df0f0a18	Curtain	帘子
+90bad9df	Decorate	涂鸦
+e95bd15d	Four	四格
+b6657035	Single	单张
+b21535b4	Original	原图
+265350c2	Shoot	拍摄
+c6a7ac91	Cancel	取消
+e9faa5d9	Place	放置
+b5ee6fb9	Too long	太长
+31bcee53	Stickers	贴纸
+141cccd2	Pen	笔
+bd35afd1	Glitter	闪粉
+3c81867f	Text	文字
+732419fc	Frames	相框
+fe70cb27	Film	胶片
+a63987bd	Redo	重做
+b6856689	Hand	手写体
+e448aca9	Print	印刷体
+6f6c02d5	Bold	粗体
+2623e702	Slow	慢速
+25880ef8	Song length	与歌曲等长
+2e55afd2	Pause	暂停
+9048cf0a	Replay	重播
+42d3b358	Continue	继续播放
+3a899fa7	White	白纸
+66723047	Lines	横线
+7352800e	Squares	方格
+f4199c1a	Kraft	牛皮纸
+9cb4060a	Black	黑纸
+adfc06c3	Chalkboard	黑板
+e500e222	Long	竖版
+1319c8ef	Dots	像素画
+669c0145	Cover of the song	歌曲封面
+491cdb63	Cover of the album	专辑封面
+487d55c7	Back	下层
+5c6b59d3	Front	上层
+9f19cc53	Layers	图层
+711da82a	Mirror drawing	对称绘制
+7cdaec2e	Show grid	显示网格
+810975fa	Use as cover	设为封面
+700f79c1	Replay drawing	回放绘画过程
+823cec8b	New drawing	新建图画
+aea79921	Hide other layer	隐藏另一层
+3fc18a38	Swap layers	交换图层
+a211854b	Merge layers	合并图层
+b655a9e0	Clear this layer	清空当前图层
+a77e7269	Flip horizontally	水平翻转画布
+0f55eacd	Flip vertically	垂直翻转画布
+8b5b9cec	Layer depth	图层间距
+edffea33	Trace over it	设为描图底稿
+2a27c7d3	Paste into drawing	粘贴到画布
+ba5c4e93	Remove photo below	移除底稿
+1395c316	This song	这首歌
+978573c0	This album	这张专辑
+f5c976a3	Not a cover	不设为封面
+90f4c870	Flip	水平翻转
+30ea3f06	Duplicate	复制一份
+8f0d2382	Save as stamp	存为印章
+9a585c92	Line	线条
+24f744bf	Box	矩形
+3bf6801e	Circle	圆圈
+f4d40170	Filled box	实心矩形
+88328d5b	Filled circle	实心圆
+c3871605	Throw away stamp	丢弃此印章
+54a024a8	Can't open this drawing	无法打开这幅画
+1132e0a4	Turn	旋转
+bdc8e391	None yet	还没有
+cb44c124	My own	我的
+fca26103	CRAYONS	蜡笔
+ec176ae7	New page	新建页
+153ba88d	Speed	速度
+bd361a66	See-through pages	透视页数
+bb32cc88	New flipbook	新建手翻书
+ec813518	Follow the song	跟随歌曲节奏
+139f8e73	Songs of {0}	{0}的歌
+dbf945e9	Count plays	统计播放次数
+dd60cb70	{0} day|{0} days	{0}天
+4532a09e	{0} time|{0} times	{0}次
+8a0520ce	{0}, {1}	{0}，{1}
+268b940d	Tear off	撕下纸条
+769bb516	Clear memory	清除存储值
+89c14991	Can't divide by 0	不能除以0
+4007bf08	Over 12 digits	超过12位数
+048f8f49	No date	无日期
+8e14c0ca	This day	移到这天
+d2b8e5af	Sticky note	便利贴
+b02e2cb4	Drawing	图画
+0f34aa8c	Diary	日记
+8533633f	Flipbook	手翻书
+9573ac14	Voice	录音
+ac272c44	Today	今天
+98e618fa	Previous month	上个月
+284fe4ae	Next month	下个月
+e03b9a43	To-do for this day	当日待办
+5b45e5a0	Special day	当日纪念日
+f95bcdce	Today	今天
+c2e4f916	in {0} day|in {0} days	还有{0}天
+868ea4a8	{0} day ago|{0} days ago	{0}天前
+6a570f90	{0}/{1}	{0}/{1}
+b0909ef4	{0}/{1}/{2}	{2}/{0}/{1}
+3d5e98e2	Once	仅一次
+7ab3f15e	Every day	每天
+c3133494	Mon-Fri	周一至周五
+c6f23d62	Sat, Sun	周六、周日
+51c96aab	Snooze	稍后提醒
+97ba37f1	in {0} min	{0}分钟后
+9f729c7a	in {0} h {1} min	{0}小时{1}分钟后
+efb7d464	in {0} d {1} h	{0}天{1}小时后
+ffb8927e	with music	音乐
+fc9f2121	with the bell	铃声
+d54bf80a	Wake with the bell	铃声唤醒
+084e08df	Wake with music	音乐唤醒
+923cd81b	HOUR	时
+c660918f	MIN	分
+fe17feb5	ON	开
+1a171ea5	OFF	关
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	仅在应用打开时响铃
+7a09c413	Special days	纪念日
+94d68eb8	Yearly	每年
+d859ddea	Delete	删除
+8e9fc432	List is full	列表已满
+6464a35e	New entry	新建
+cd019675	Clear done	清除已完成项
+dba3c44e	Every year	每年
+57bb9e75	Send as QR	用二维码发送
+3612e6ee	Scan a QR code	扫码接收
+00e6d0d7	Ring the bell	铃声提醒
+5716e4e8	Play music	音乐提醒
+f2b9779b	Once more	再来一次
+d443aa6b	Reset	归零
+9334f94d	{0}:00	{0}分钟
+54c49381	LAP / RESET	计圈 / 归零
+c35a0180	START / STOP	开始 / 停止
+15799445	Sticky	便利贴
+c97cdda4	Draw	图画
+068653ea	Flip	手翻书
+3f62a771	No date	无日期
+2dd26d62	Delete for good	永久删除
+ee024a9b	Restore	还原
+bdd792a7	Open	打开
+bce3087e	Song at the time	当时播放的歌曲
+a17fb97b	Weather	天气
+0e59a57e	Stamp	印章
+41349dca	Add a photo	贴照片
+0f5d41f0	Previous page	上一页
+999af100	Next page	下一页
+e2d87b2e	Another day	其他日期
+b9da9427	Sunny	晴
+3504120d	Cloudy	阴
+2614f826	Rain	雨
+4b426d8c	Snow	雪
+d69ab96c	Wind	风
+09bae0fe	Fill	铺满
+8c322f4d	Left	左侧
+ada46e27	Right	右侧
+5cf997cc	Very good	非常好
+9a7a61bd	Great!	真棒！
+1975a5bc	Super!	太棒了！
+1edc8517	Thank you	谢谢
+b162d1d5	Keep going	继续加油
+a0a16c46	{1}, {0}	{0}年{1}
+592b558e	Picture diary	图画日记
+7f16b5a4	Today’s entry	今天的日记
+769b0094	Can't open	无法打开
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	稿纸
+110142b5	Blank	白纸
+cc1ad87c	Saved as UTF-8	已存为UTF-8
+75cee92d	Redo	重做
+85f37037	Select all	全选
+1c233f60	Remove photo	取下照片
+c05be597	Attach photo	附上照片
+030000c4	Phone	手机
+31a1d58d	Computer	电脑
+de8e9348	Keyboard	键盘
+d1f15a88	New sheet	新纸
+9e87101a	The photo is in the drawer	照片在抽屉里
+6f027b4c	The sheet is full	纸已写满
+f4b47139	Text too long to edit	文字太长，无法编辑
+a1e1bff3	{1}/{0}	{0}/{1}
+30490998	Stick to	贴在
+eb63e275	Stick	贴上
+cc1054d8	Erase the time	擦除时间
+5ff4b134	Erase all times	擦除所有时间
+aef4c25e	Plays the music on your SD card	播放SD卡中的音乐
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	无法启动Fliptune。请将应用文件重新复制到SD卡。

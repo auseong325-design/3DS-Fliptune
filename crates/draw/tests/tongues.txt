@@ -1,0 +1,37 @@
+ko	노래 제목	설정	재생 목록	앨범 12장	여름밤에 들은 노래
+en	Song title	Settings	Playlists	12 albums	heard on a summer night
+ja	夏の終わり	設定	プレイリスト	アルバム 12枚	夏の夜に聴いた歌
+zh-Hans	夏天的歌	设置	播放列表	12 张专辑	夏天晚上听过的歌
+zh-Hant	夏天的歌	設定	播放清單	12 張專輯	夏天晚上聽過的歌
+ru	Летний вечер	Настройки	Плейлисты	12 альбомов	песня летней ночи
+uk	Літній вечір	Налаштування	Списки їх	12 альбомів	пісня з ґанку, її їжак
+be	Летні вечар	Налады	Спісы ў	12 альбомаў	песня ўлетку
+bg	Лятна вечер	Настройки	Плейлисти	12 албума	чух я през лятото
+sr	Љубав и џез	Подешавања	Листе њих	12 албума	ноћ, ђаци, жеља
+mk	Ѓаволска ноќ	Поставки	Ѕвезди љ	12 албуми	песна од ќошето
+kk	Жазғы түн	Баптаулар	Ән тізімдері	12 альбом	Үңгір, қыс, өлең, һәм ұя
+mn	Зуны шөнө	Тохиргоо	Дууны жагсаалт	12 цомог	Өвөл, үүл, дуу
+el	Καλοκαίρι	Ρυθμίσεις	Λίστες	12 άλμπουμ	μια νύχτα του Ιούλη, ξέρω
+tr	Yaz gecesi	Ayarlar	Çalma listesi	12 albüm	ağustos şarkısı, İnci
+az	Yay gecəsi	Tənzimləmə	Siyahılar	12 albom	gecə mahnısı, Əhməd
+uz	Yoz kechasi	Sozlamalar	Roʻyxatlar	12 albom	oʻsha kecha gʻazal
+vi	Đêm mùa hè	Cài đặt	Danh sách phát	12 đĩa nhạc	bài hát nghe đêm ấy, ngẫu nhiên
+pl	Letnia noc	Ustawienia	Listy odtw.	12 albumów	źródło, żółw, łąka, ćma
+cs	Letní noc	Nastavení	Přehrávání	12 alb	příliš žluťoučký kůň úpěl
+hu	Nyári éj	Beállítások	Listák	12 album	árvíztűrő tükörfúrógép
+ro	Noapte de vară	Setări	Liste și	12 albume	știu că țin, în mână
+is	Sumarnótt	Stillingar	Lagalistar	12 plötur	þetta lag, ævi, ðö
+fr	Nuit d’été	Réglages	Listes	12 albums	un cœur, garçon, où êtes-vous
+de	Sommernacht	Einstellungen	Wiedergabe	12 Alben	schöne Grüße für dich
+es	Noche de verano	Ajustes	Listas	12 álbumes	¿la canción del niño?
+lv	Vasaras nakts	Iestatījumi	Saraksti	12 albumi	šķiet, ģitāra, ņem, ļoti
+lt	Vasaros naktis	Nustatymai	Grojaraščiai	12 albumų	ąžuolas, ėjo, į, ūkas
+sq	Natë vere	Cilësimet	Listat	12 albume	një këngë, çdo natë
+cy	Noson haf	Gosodiadau	Rhestrau	12 albwm	dŵr, tŷ, cân yr haf
+eo	Somera nokto	Agordoj	Listoj	12 albumoj	ĝi, ŝi, ĉu, ĥoro, ĵaŭdo, aŭ
+ka	ზაფხულის ღამე	პარამეტრები	სიები	12 ალბომი	ზაფხულის ღამის სიმღერა
+hy	Ամառային գիշեր	Կարգավորումներ	Ցանկեր	12 ալբոմ	ամառային գիշերվա երգ
+th	คืนฤดูร้อน	ตั้งค่า	เพลย์ลิสต์	12 อัลบั้ม	เพลงที่ฟังคืนนั้น น้ำ ปิ่น
+he	לילה של קיץ	הגדרות	רשימות	12 אלבומים	שיר ששמענו בלילה, צליל
+ar	ليلة صيف	الإعدادات	قوائم التشغيل	12 ألبومًا	أغنية سمعناها في الصيف
+fa	شب تابستان	تنظیمات	فهرست پخش	۱۲ آلبوم	ترانه‌ای که شنیدیم، گل و ژاله

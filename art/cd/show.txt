@@ -1,0 +1,134 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+play
+wait 1
+shot rest
+film open 8 0.7
+to 270 105
+up
+wait .7
+wait .5
+shot open
+film takeout 8 1.3
+hold X .05
+hold -
+wait 1.3
+wait .6
+shot out
+film over 8 0.7
+hold A .05
+hold -
+wait .11
+shot edge
+wait 1.1
+shot back
+film throw 8 0.5
+to 230 90
+round 160 105 70 0 100 .2
+up
+wait .2
+hold Y .05
+hold -
+wait .1
+shot fast
+wait 6
+hold X .05
+hold -
+wait 1.6
+shot again
+to 230 105
+round 168 104 60 0 -200 .8
+shot wind
+up
+wait .3
+film shut 8 0.7
+hold A .05
+hold -
+wait .9
+shot shut
+cover -
+wait .5
+shot nocover
+hold A .05
+hold -
+wait .15
+shot half
+hold A .05
+hold -
+wait 1
+shot sleeve
+# the pen alone: hub, pull, thrown, stopped, back at the tray
+new
+play
+wait .3
+to 60 60
+up
+wait 1
+to 168 105
+up
+wait .5
+shot free
+film pull 8 1.3
+to 215 80
+to 240 70 .15
+up
+wait 1.5
+round 168 104 60 180 40 .3
+up
+wait .05
+film stop 6 0.4
+wait .1
+to 215 120
+wait .3
+up
+shot stopped
+wait .2
+film home 8 1.3
+to 60 170
+up
+wait 1.7
+shot home
+# with the stub, out of the shut case; turned over it goes with the pen, too
+new
+wait .3
+to 292 130
+up
+wait 2.2
+shot stub
+hold A .05
+hold -
+wait 1
+round 168 104 60 0 100 .5
+shot under
+up
+# a lid that is let go
+new
+pause
+wait .3
+film drop 8 0.6
+to 262 105
+to 205 105 .25
+shot held
+up
+wait 1
+shot fallen
+# the covers are still on their way
+new
+wait .3
+cover late
+wait .5
+shot late
+# turned in the hand: its back, and open
+new
+play
+wait .5
+to 60 60
+to 250 66 .25
+wait .2
+up
+wait .9
+shot turned
+to 60 60
+to 300 60 .3
+wait .3
+shot behind
+up

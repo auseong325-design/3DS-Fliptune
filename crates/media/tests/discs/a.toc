@@ -1,0 +1,46 @@
+CD_DA
+
+CD_TEXT {
+  LANGUAGE_MAP {
+    0 : EN
+  }
+  LANGUAGE 0 {
+    TITLE "Open Rooms"
+    PERFORMER "Nobody Inc"
+  }
+}
+
+// Track 1
+TRACK AUDIO
+NO COPY
+TWO_CHANNEL_AUDIO
+CD_TEXT {
+  LANGUAGE 0 {
+    TITLE "First Light"
+  }
+}
+FILE "a.bin" 00:00:00 00:00:23
+
+// Track 2
+TRACK AUDIO
+NO COPY
+TWO_CHANNEL_AUDIO
+CD_TEXT {
+  LANGUAGE 0 {
+    TITLE "Second Room"
+    PERFORMER "Guest"
+  }
+}
+FILE "a.bin" 00:00:23 00:00:35
+START 00:00:05
+
+// Track 3
+TRACK AUDIO
+NO COPY
+TWO_CHANNEL_AUDIO
+CD_TEXT {
+  LANGUAGE 0 {
+    TITLE "Third"
+  }
+}
+FILE "a.bin" 00:00:58 00:00:41

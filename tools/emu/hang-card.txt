@@ -1,0 +1,19 @@
+# The card never answers again: reader and worker hang in it. The song goes on until its ring is empty, then a line says that
+# nothing is heard; the pages, HOME, sleep and the end still work. Nothing can be written about it to such a card.
+wait 11s
+touch 96 14
+wait 2s
+press A
+wait 5s
+expect playing
+hang card
+touch 32 14
+wait 21s
+shot told
+away home
+wait 5s
+shot after-home
+away asleep
+wait 5s
+shot after-sleep
+close

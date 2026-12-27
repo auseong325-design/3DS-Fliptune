@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: MIT
+//! Written by `tools/sounds.py`.
+
+pub const CLAW0: u16 = 0x2B00;
+pub const CLAW1: u16 = 0x2B01;
+pub const CLAW2: u16 = 0x2B02;
+pub const CLAW3: u16 = 0x2B03;
+pub const CLAW4: u16 = 0x2B04;
+pub const LEVER0: u16 = 0x2B05;
+pub const LEVER1: u16 = 0x2B06;
+pub const LEVER2: u16 = 0x2B07;
+pub const LEVER3: u16 = 0x2B08;
+pub const LEVER4: u16 = 0x2B09;
+pub const RETURN0: u16 = 0x2B0A;
+pub const RETURN1: u16 = 0x2B0B;
+pub const RETURN2: u16 = 0x2B0C;
+pub const RETURN3: u16 = 0x2B0D;
+pub const RETURN4: u16 = 0x2B0E;
+pub const DETENT0: u16 = 0x2B0F;
+pub const DETENT1: u16 = 0x2B10;
+pub const DETENT2: u16 = 0x2B11;
+pub const DETENT3: u16 = 0x2B12;
+pub const DETENT4: u16 = 0x2B13;
+pub const SLIDE0: u16 = 0x2B14;
+pub const SLIDE1: u16 = 0x2B15;
+pub const SLIDE2: u16 = 0x2B16;
+pub const SLIDE3: u16 = 0x2B17;
+pub const DROP0: u16 = 0x2B18;
+pub const DROP1: u16 = 0x2B19;
+pub const DROP2: u16 = 0x2B1A;
+pub const DROP3: u16 = 0x2B1B;
+pub const DROP4: u16 = 0x2B1C;
+pub const HAND0: u16 = 0x2B1D;
+pub const HAND1: u16 = 0x2B1E;
+pub const HAND2: u16 = 0x2B1F;
+pub const HAND3: u16 = 0x2B20;
+pub const HAND4: u16 = 0x2B21;
+pub const DOWN0: u16 = 0x2B22;
+pub const DOWN1: u16 = 0x2B23;
+pub const DOWN2: u16 = 0x2B24;
+pub const RATTLE0: u16 = 0x2B25;
+pub const RATTLE1: u16 = 0x2B26;
+pub const RATTLE2: u16 = 0x2B27;
+pub const RATTLE3: u16 = 0x2B28;
+pub const RATTLE4: u16 = 0x2B29;
+
+pub const CLAW: [u16; 5] = [CLAW0, CLAW1, CLAW2, CLAW3, CLAW4];
+pub const LEVER: [u16; 5] = [LEVER0, LEVER1, LEVER2, LEVER3, LEVER4];
+pub const RETURN: [u16; 5] = [RETURN0, RETURN1, RETURN2, RETURN3, RETURN4];
+pub const DETENT: [u16; 5] = [DETENT0, DETENT1, DETENT2, DETENT3, DETENT4];
+pub const SLIDE: [u16; 4] = [SLIDE0, SLIDE1, SLIDE2, SLIDE3];
+pub const DROP: [u16; 5] = [DROP0, DROP1, DROP2, DROP3, DROP4];
+pub const HAND: [u16; 5] = [HAND0, HAND1, HAND2, HAND3, HAND4];
+pub const DOWN: [u16; 3] = [DOWN0, DOWN1, DOWN2];
+pub const RATTLE: [u16; 5] = [RATTLE0, RATTLE1, RATTLE2, RATTLE3, RATTLE4];

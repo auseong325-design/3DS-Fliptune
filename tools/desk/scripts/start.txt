@@ -1,0 +1,13 @@
+# The third start: the first one makes the library, the second one still finishes covers
+wait 90s
+play songs
+wait 30s
+again
+wait 60s
+press A
+wait 20s
+again
+wait 1500ms
+press A
+expect sound within 1s
+wait 1s

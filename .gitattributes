@@ -1,0 +1,44 @@
+# Preserve unknown formats, legacy encodings and byte-exact test inputs.
+* -text
+*.rs text eol=lf
+*.c text eol=lf
+*.cpp text eol=lf
+*.h text eol=lf
+*.S text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.tsv text eol=lf
+*.yml text eol=lf
+*.patch text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+
+*.bin binary
+*.png binary
+*.jpg binary
+*.wav binary
+*.MPO binary
+*.fpk binary
+*.wma binary
+*.mpc binary
+/assets/** binary
+/crates/books/tests/data/** binary
+/crates/image/tests/data/** binary
+/crates/media/tests/chapters/** binary
+/crates/media/tests/discs/** binary
+/crates/media/tests/packed/** binary
+/crates/pack/tests/** binary
+/crates/photo/tests/data/** binary
+/crates/video/tests/old/** binary
+/tools/soft/tests/data/*.etc1* binary
+/tools/soft/tests/data/*.ftg binary
+/tools/desk/books/** binary
+/tools/desk/drawer/** binary
+
+/assets/** linguist-generated
+/crates/view/src/art/*.rs linguist-generated
+/crates/table/src/art/*.rs linguist-generated
+/lang/words.tsv linguist-generated

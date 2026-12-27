@@ -1,0 +1,818 @@
+key	English	Filipino
+# term: drawer = Drawer
+# term: shuffle = Shuffle
+# term: lyrics = Lyrics
+b0ac4196	Play	Tugtog
+dca0f492	Library	Musika
+4a7df85b	Queue	Pila
+d93fcbe7	Drawer	Drawer
+5762abce	Settings	Mga setting
+09a505fe	Albums	Album
+40f520f0	Songs	Kanta
+acf5733c	Artists	Artista
+4e62646f	Genres	Genre
+c89b7ad3	Folders	Folder
+6e593284	Playlists	Playlist
+9c925cbd	Favorites	Paborito
+dd21a09f	Recent	Kamakailan
+f5c00cc1	No genre	Walang genre
+0aa5c914	All	Lahat
+e9fe8722	Shuffle	Shuffle
+d4cf0761	Clear	Linisin
+7d4b1c10	Clear?	Linisin?
+4d54bf84	Save	I-save
+5f4c0b45	Saved	Nai-save
+45121a44	Edit	I-edit
+0545aeff	Add	Idagdag
+0649fc0e	Done	Tapos
+aa54a45c	New playlist	Bagong playlist
+fc58196b	Next	Sunod
+f851b767	Added	Naidagdag
+bff2131e	Next	Sunod
+78832f38	Remove	Alisin
+90d8f41a	Throw away	Itapon
+936b8a09	Throw away?	Itapon?
+bd2457bd	↑ Up	↑ Taas
+95acfad7	Repeat	Ulit
+8b0eef2f	Shuffle	Shuffle
+61850eba	Lyrics	Lyrics
+16a632e5	Menu	Menu
+f9c73a65	Off	Off
+1e183115	On	On
+d268f633	All	Lahat
+4462ef40	One	Isa
+44462428	Go to album	Sa album
+8ccb4efc	Lyrics timing	Oras ng lyrics
+16c64ac2	A-B repeat	Ulit A-B
+4da8fe75	Sleep timer	Sleep timer
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Pagkatapos ng kanta
+e94d12a0	Song info	Info ng kanta
+9103b524	Title	Pamagat
+8fc8b527	Artist	Artista
+e94a18b9	Album	Album
+19a2aac6	Year	Taon
+37e51c67	Track	Track
+414ecb27	Length	Haba
+20a96629	Format	Format
+4a5769b2	Folder	Folder
+443cdaf8	File	File
+eb81196c	No music on the card	Walang musika sa card
+a6d6f1ea	No favorites	Walang paborito
+df4e6401	Nothing played yet	Wala pang pinatugtog
+1d22518f	No playlists	Walang playlist
+45477f02	Empty queue	Walang nakapila
+ce5ef316	Empty playlist	Walang laman
+58fa0411	Empty folder	Walang laman
+0b7aa466	No matches	Walang tugma
+5f44dbeb	Not playing	Walang tumutugtog
+7e19ca2b	Can't play this file	Hindi mapatugtog ang file
+f8b23184	Loading	Binabasa
+3a3f5905	Space	Space
+125792f3	Show	Ipakita
+ea67eccc	Screen	Screen
+16ba6df0	Sound	Tunog
+6b12c152	Controls	Kontrol
+93d78b97	Card	Card
+fb1e7d43	Theme	Tema
+681bb438	Language	Wika
+8e70aaed	Console language	Wika ng console
+9ca447ae	Text size	Laki ng titik
+16cde6ad	Normal	Normal
+8a398253	Large	Malaki
+0b2197ad	3D depth	Lalim ng 3D
+c5bd0f9c	Tilt to shine	Kislap pagkiling
+af1f5132	Movement	Galaw
+e2adfef1	Screen off	Patayin ang screen
+209990ca	Never	Huwag
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Screensaver
+7271bc38	Clock	Orasan
+f6b3cdf4	Song	Kanta
+789e4c45	Analog	Analog
+75c1529d	Record	Plaka
+6138ac02	Night sky	Langit sa gabi
+3762f45c	Cassette	Tape
+b482ae2c	Water clock	Orasang tubig
+0b1d47ea	X  Turn off saver	X  Patayin ang screensaver
+c22d431f	Screen saver off	Naka-off ang screensaver
+497cbe71	Startup	Sa pagbukas
+8c339a12	Sticky notes	Mga talang dikit
+a32d955c	Open	Nakabukas
+3db43b04	Folded	Nakatupi
+ad8e9c6d	Add a note	Maglagay ng tala
+56bd87e0	Picture	Larawan
+6c74bf83	With sound	May tunog
+8c29ad46	Clicks	Klik
+8ea54697	Paused	Nakahinto
+dbbfd32c	Soft	Mahina
+4bf7bdd3	Equalizer	Equalizer
+5f8118ac	Upper screen	Itaas na screen
+ce27a3e0	Wheel	Gulong
+96764664	List view	Listahan
+98188795	Scene	Eksena
+2d744d74	Cover	Pabalat
+340bd0fa	Spectrum	Spectrum
+cf44c376	Bass	Bass
+11a8c3ba	Treble	Treble
+295ca464	Vocal	Boses
+f2de9e5b	Late night	Gabi
+4ef7dcf6	Headphones	Earphone
+bdc12df2	Speakers	Speaker
+bd129cdf	Custom	Custom
+13107d1c	Volume leveling	Pantayin ang lakas
+336ab123	Song	Kanta
+136293be	Sound mode	Uri ng tunog
+ef886534	Radio	Radyo
+c14394c8	Tape	Tape
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Output
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Kamay na gamit
+f2cd84e0	Right	Kanan
+3c714f08	Left	Kaliwa
+bc7c68c7	L/R when closed	L/R pag nakasara
+79225879	Hold L	I-hold L
+ff3d72a9	Hold R	I-hold R
+cf5af281	Hold ZL	I-hold ZL
+5d5677b1	Hold ZR	I-hold ZR
+cec9b587	Default	Default
+d87eda32	None	Wala
+8be861c8	Play/pause	I-play/i-pause
+265341c8	Previous	Nauna
+b0bea80c	Next	Sunod
+4071e277	Back 5 s	Balik 5 s
+feb2028f	Forward 5 s	Abante 5 s
+516c5a1c	Favorite	Paborito
+8075716e	Search	Hanap
+3afc8b1c	Screens off	Patayin ang screen
+ea86cb6b	Play on startup	Tugtog sa pagbukas
+ce22a94c	Music	Musika
+dbdf6da9	Rescan card	Basahin muli ang card
+71d9be88	Toy leaflets	Gabay sa laruan
+d3295240	Show again	Ipakita muli
+523b497d	Songs	Kanta
+5a674186	Skipped files	Nilaktawang file
+e6d540cb	Version	Bersyon
+e5cc1e81	Credits	Mga gumawa
+f4946cf7	Sun	Lin
+ad469255	Mon	Lun
+852db12c	Tue	Mar
+e779fe40	Wed	Miy
+97902b5f	Thu	Huw
+c9f69ea5	Fri	Biy
+d846a6d5	Sat	Sab
+ffc00c04	S	L
+c478f24c	M	L
+776b0fae	T	M
+58944329	W	M
+5ca59b38	T	H
+39954888	F	B
+179aed30	S	S
+5f504f7e	Sunday	Linggo
+2f4b3608	Monday	Lunes
+d4baf722	Tuesday	Martes
+c169060b	Wednesday	Miyerkules
+bda06ed3	Thursday	Huwebes
+2723f534	Friday	Biyernes
+056509cd	Saturday	Sabado
+39e588ca	January	Enero
+3f20382f	February	Pebrero
+60b2c19d	March	Marso
+5a7ae229	April	Abril
+cd07294d	May	Mayo
+9c70e175	June	Hunyo
+8292bdd0	July	Hulyo
+68a3d5ba	August	Agosto
+54f5854b	September	Setyembre
+18428864	October	Oktubre
+71ac0e51	November	Nobyembre
+5eab6985	December	Disyembre
+44e27259	Jan	Ene
+c752e28e	Feb	Peb
+4883b43e	Mar	Mar
+28b555cc	Apr	Abr
+b87e6be0	May	May
+508795b2	Jun	Hun
+c4042c89	Jul	Hul
+6bfc47ba	Aug	Ago
+54b79b54	Sep	Set
+582f7302	Oct	Okt
+99267dfa	Nov	Nob
+8862411e	Dec	Dis
+2ebf0162	Jan {0}	Ene {0}
+77174ca3	Feb {0}	Peb {0}
+7bd50f11	Mar {0}	Mar {0}
+afb03789	Apr {0}	Abr {0}
+5f5bf736	May {0}	Mayo {0}
+95beb07f	Jun {0}	Hun {0}
+342ec836	Jul {0}	Hul {0}
+ab78615f	Aug {0}	Ago {0}
+ccf37ce3	Sep {0}	Set {0}
+50aeed8d	Oct {0}	Okt {0}
+e5dc20e3	Nov {0}	Nob {0}
+47fa3649	Dec {0}	Dis {0}
+3357807d	The graphics chip has stopped	Huminto ang graphics chip
+4e609a2b	Turn the console off and on again	Patayin at buksang muli ang console
+a37dc928	Details are saved on the SD card	Nasa SD card ang mga detalye
+7322cb91	Added	Naidagdag
+be0f0b3d	Add all	Idagdag lahat
+d633b2e9	{0} song|{0} songs	{0} kanta|{0} na kanta
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} oras {1} min
+57253e7b	{0} h	{0} oras
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Binabasa: {0}
+5cd4ecab	{0} added|{0} added	{0} idinagdag|{0} na idinagdag
+a66992af	{0} song|{0} songs	{0} kanta|{0} na kanta
+69b920a5	{0} album|{0} albums	{0} album|{0} na album
+fdf57905	{0} artist|{0} artists	{0} artista|{0} na artista
+8ca59c18	Stopped: too many files won't play	Huminto: maraming file ang ayaw tumugtog
+2ade8a90	Heavy for this 3DS: it may skip	Maaaring maputol ang tunog sa 3DS na ito
+1c2e4bb0	Too much for this 3DS: the sound skips	Hirap ang 3DS na ito, putol-putol ang tunog
+7205b718	No sound: restart the app	Walang tunog: buksang muli ang app
+65e57abc	Paused: headphones unplugged	Huminto: natanggal ang earphone
+129b1184	Paused: closed without headphones	Huminto: isinara nang walang earphone
+371743e5	Unpacking · {0}%	Ina-unpack · {0}%
+7aa8ca53	Going to {0} · {1}%	Papunta sa {0} · {1}%
+1ea323cb	Card full	Puno ang card
+b8a0aca7	Can't write to the card	Hindi masulatan ang card
+787e25ca	No card	Walang card
+d4a8b5ef	{0} song added|{0} songs added	{0} bagong kanta|{0} na bagong kanta
+d27df6fc	{0} song gone|{0} songs gone	{0} kantang nawala|{0} na kantang nawala
+aafaec1e	Too many songs: some are left out	Sobra ang mga kanta, may nilaktawan
+106756e5	Not enough memory	Kulang ang memorya
+f9c88859	Not changed	Di nabago
+544b16f4	Only {0} song saved|Only {0} songs saved	{0} kanta lang ang nai-save|{0} na kanta lang ang nai-save
+440f2405	Timer: any button stops it	Timer: pindutin ang kahit ano para ihinto
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Alarm: Y para sa 5 min pa, iba para ihinto
+a93616bc	File missing	Nawawala ang file
+a7d07506	Password-protected	May password
+c3ba5d58	Split archive	Hating archive
+bda2c069	Format not supported	Di suportado ang format
+8a70480d	Damaged file	Sirang file
+d57f2f0a	Can't read the card	Di mabasa ang card
+5e3d869a	File too big	Napakalaki ng file
+22b45a3f	Too heavy for this 3DS	Masyadong mabigat sa 3DS na ito
+111d6ee9	Stopped	Huminto
+23e8202b	No answer from the camera	Di tumutugon ang kamera
+059b4284	Photo not saved	Di nai-save ang litrato
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X ang nag-iikot ng film, A ang kumukuha. Tapikin ang bintana para sumilip
+36af5561	Tap its body and the lens looks at you	Tapikin ang katawan: haharap sa iyo ang lens
+fabe7c84	Tap a print to see it among the photos	Tapikin ang lumabas na larawan para makita sa mga litrato
+2496bf7c	Sorry!	Talo
+aaa22f56	try again	subukan muli
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Ikutin nang buo ang pihitan: may lalabas na kapsula
+f9ce8184	Tap the slip to play the song on it	Tapikin ang papel para tugtugin ang kantang nakasulat
+b8bce023	Tap the slip that stands in front to see the last capsule again	Tapikin ang papel sa harap para makita ulit ang huling kapsula
+65d3616b	Draw circles on a hub to wind the tape	Gumuhit ng bilog sa butas para ikutin ang tape
+53775c1b	Drag it to turn it. Press X for side B	I-drag para paikutin. Pindutin ang X para sa B
+6863914b	Tap the pencil to take it out, a hub to put it back	Tapikin ang lapis para alisin, ang butas para ibalik
+479a2f58	Drag the case to turn it, tap it to open it	I-drag ang lalagyan para paikutin, tapikin para buksan
+39a246e8	Turn the disc to wind. The red light is where it reads	Paikutin ang disc. Ipinapakita ng pulang ilaw ang binabasa
+f6f46365	Tap the pencil: the disc spins on it	Tapikin ang lapis para umikot ang disc sa ibabaw nito
+f974d706	Drag it to turn it. Tap the mat to put it straight	I-drag para paikutin. Tapikin ang sapin para ituwid
+da06911a	Tap the label: into the drive	Tapikin ang etiketa para ipasok sa drive
+70544adb	Slide the tab on the back: the label is locked	I-slide ang tab sa likod para i-lock ang etiketa
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y ang nagpapabaligtad. I-drag para paikutin kahit saan
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Ikutin ang susi para paandarin. Tapikin ang kahoy: ibang himig
+e3aabb60	Stickers from the drawer can take the snowman's place	Puwedeng pumalit ang mga sticker ng drawer sa taong niyebe
+de2d6386	Turn the ring: the pieces of glass tumble	Ikutin ang singsing: gugulong ang mga piraso ng salamin
+268b17d5	Lean the console: they fall to that side	Ikiling ang console: babagsak sila sa panig na iyon
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Tapikin ang salamin: tatalon sila. I-drag: gagalaw ang larawan
+d439d81e	Tap a name: another kind of switch goes in	Tapikin ang pangalan para maglagay ng ibang switch
+daea3a55	Press slowly with the circle pad: its force is drawn	Dahan-dahang pindutin gamit ang Circle Pad: iguguhit ang puwersa
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	I-drag ang sapin para paikutin, tapikin para ituwid
+ef80ffe9	Push the screen sideways or press X to rotate it	Itulak ang ulo sa gilid, o pindutin ang X: hihiga ang screen
+caa020ff	A connects to TENA, where the paper plane is	A ang kumokonekta sa TENA, kung nasaan ang eroplanong papel
+1c66d44f	Turn the crank, or wind the key on the left and let go	Ikutin ang pihitan, o pihitin ang susi sa kaliwa at bitawan
+50a7f2cb	Tap the name to choose from all the tunes	Tapikin ang pangalan para pumili sa lahat ng himig
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Tapikin ang silindro para buksan at gumawa ng himig
+9573a898	Make a new tune	Bagong himig
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Puno na ang basura. Kapag itinapon ang himig na ito, tuluyang mawawala ang pinakaluma roon
+ef2ffafd	Keep	Itira
+32a0b1e3	Move to bin	Sa basurahan
+cf901911	Tap the star on its strap: it becomes a heart	Tapikin ang bituin sa tali: magiging puso ito
+c23b08f5	Closed, press the side button twice: it rings	Kapag nakasara, pindutin nang dalawang beses ang buton sa gilid para tumunog
+75f056db	Call 116 for the time. Hold * for silent mode	Tawagan ang 116 para sa oras. Pindutin nang matagal ang * para sa tahimik na mode
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Hipan ang mikropono. Ang tanda sa kaliwa ang nagtatakda ng sensitibidad
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Tapikin ang butil para sa ibang papel, ang patpat para sa ibang patpat
+52ddae9d	Drag the empty mat to turn all of it	I-drag ang bakanteng sapin para paikutin ang lahat
+a4e7f192	Best	Rekord
+6afa2686	The yellow pumps are strongest in the middle	Pinakamalakas sa gitna ang mga dilaw na pump
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Hawakan ang asul na gilid para ikiling. Tapikin ang mga arrow para baligtarin
+640f8f62	The sign at the left: bubbles that rise to the song	Ang tanda sa kaliwa: mga bulang umaakyat kasabay ng kanta
+8261e579	Take one end and swing it over to the side	Hawakan ang isang dulo at ihagis sa gilid
+46899043	Tap the box: to the stairs, then into two hands	Tapikin ang kahon: sa hagdan, tapos sa dalawang kamay
+309958b4	Tap the cover: the spring takes its colors	Tapikin ang pabalat: kukunin ng spring ang mga kulay nito
+bc21c7f3	The Red Bus	Ang Pulang Bus
+71b3a318	The Last Bus	Ang Huling Bus
+024d617c	Hold one side down to see the next song	Diinan ang isang gilid para makita ang susunod na kanta
+93c4ff65	Press A while you do: that song plays	Habang nakadiin, pindutin ang A: tutugtog ang kantang iyon
+a1023cbe	Drag the mat to turn it: there is print on the back	I-drag ang sapin para paikutin: may nakasulat din sa likod
+ded6bd62	Tap a lens to look inside	Tapikin ang lente para sumilip sa loob
+4d8f6087	Pull the disc out at the top: the next one goes in	Hugutin ang disk sa itaas: papasok ang susunod
+85a7ef89	The last disc has the photos from the disposable camera	Nasa huling disk ang mga litrato mula sa camera
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Hanapin ang PC
+05024610	Check PC address	Suriin ang adres ng PC
+bfa0f815	PC address	Adres ng PC
+a2755184	Finding a PC	Hinahanap ang PC
+2c5d3e26	Connecting	Kumokonekta
+9f324b5b	Checking PC	Sinusuri ang PC
+9d28b343	Checking pairing	Sinusuri ang pairing
+8e58f378	Files	Mga file
+d2b143e9	Connected	Konektado
+25c77634	Sending to PC	Ipinapadala sa PC
+a384f813	Receiving from PC	Tumatanggap mula sa PC
+bc036823	Syncing	Sini-sync
+24236f0f	Checking SD	Sinusuri ang SD
+fe83f5bb	Starting Wi-Fi	Binubuksan ang Wi-Fi
+0dafdc1f	Can't read SD	Di mabasa ang SD
+86a554bb	Damaged pairing	Sira ang pairing
+56ad8f28	Ready	Handa
+7a63052a	SD full	Puno ang SD
+9b779eae	Invalid address	Maling adres
+c83d08e3	Lid closed	Nakasara
+64596711	Disconnected	Nadiskonekta
+f5a516fa	Timed out	Ubos ang oras
+620e1498	Link lost	Naputol
+b2741042	Pairing mismatch	Ibang PC ang kapares
+8111edb9	PC check failed	Di natiyak ang PC
+94ba738f	Link error	Di makakonekta
+fb9bec77	Wi-Fi setup	I-set up ang Wi-Fi
+e49f9f1d	Open Fliptune on PC	Buksan ang Fliptune sa PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Parehong network ng PC
+fe0a355a	Enter PC address	Ilagay ang adres ng PC
+08a4a8a1	Check paired PC	Suriin ang kapares na PC
+eff1bcbd	Then, on the PC	Sa PC pagkakonekta muli
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Gisingin ang PC
+f9fe4959	Restart Fliptune	Buksang muli ang Fliptune
+8a09d020	Restart PC app	Buksang muli ang app sa PC
+82af0255	Power off 3DS	Patayin ang 3DS
+fed499df	Check SD card	Suriin ang SD card
+1f7c4704	Free space on SD	Magbakante sa SD
+22d7b86d	Reading pairing	Binabasa ang pairing
+f1132893	Paired PC	Kapares na PC
+d9ee79f0	Same network	Iisang network
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Drawer
+57ad8996	Tap the router	Tapikin ang router
+8d26e267	Tap Connect	Tapikin ang Ikonekta
+4fbe3254	Open PC app	Buksan sa PC
+4799fe2c	Put SD in PC	Ipasok ang SD sa PC
+d98cfe06	SD back in 3DS	Ibalik ang SD sa 3DS
+f99456db	Turn 3DS on	Buksan ang 3DS
+f7752939	Done	Tapos
+acb6d12a	SD error	Error sa SD
+05d16a7c	File exists	May file na
+2c5aca8f	Canceled	Kinansela
+72b5d522	Retry	Ulit
+af93bff1	Empty	Wala
+6171b369	Copy failed	Di nakopya
+f4f511fa	Refused	Tinanggihan
+46db8d0f	After pairing	Matapos ipares
+ec9b5c5c	Canceling	Kinakansela
+a02af55f	PC remote	Remote ng PC
+18c0283b	Left	Natira
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Inihahambing ang listahan
+20db550d	Waiting for files	Hinihintay ang mga file
+53107237	Song missing	Nawalang kanta
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Tumutugtog
+e0c1e7b6	Turn on sharing	Payagan ang pagbabahagi
+51303b8e	No song	Walang kanta
+5eb68023	Saved in Notes	Nasa mga tala na
+dd73e98b	Note	Tala
+743c9b01	PC on this network	PC sa network na ito
+4bb30627	SD card	SD card
+617927d4	SD paired	Napares ang SD
+7e228025	Not connected	Di konektado
+f4f38a86	Same network	Iisang network
+af9168c4	Retry link	Ikonekta muli
+f3cc32ba	My address	Aking adres
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Kanselahin
+68de51cf	B  Disconnect	B  Idiskonekta
+a7e04814	A  Check SD	A  Suriin ang SD
+de2b6c35	A  Check SD	A  Suriin ang SD
+c8a5d7a9	A  Connect	A  Ikonekta
+804b252a	Y  Setup	Y  Ipares
+0b0e8adc	Y  Next steps	Y  Susunod
+f8365148	Y  Address	Y  Adres
+f876949c	X  My PCs	X  Mga PC ko
+3d298e92	B  Back	B  Balik
+da8bedc6	X  Remote	X  Remote
+be3d6aa6	A  Cancel	A  Kanselahin
+bf3731a7	Y  Resume	Y  Ituloy
+1b8c3ba2	Pause	I-pause
+8affd60e	Prev	Nauna
+30cc9b21	Mute	I-mute
+48beea5c	Y  Cover	Y  Pabalat
+c1941f68	Y  Lyrics	Y  Lyrics
+69afaf09	Close	Isara
+9977bce3	For	Para kay
+6468990c	Date	Petsa
+37842c34	To side A	Sa panig A
+c20c9dc2	To side B	Sa panig B
+9b6dc52b	Play from here	I-play mula rito
+f3496563	Up	Taas
+8e84519c	Down	Baba
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Pula
+4af8c1a1	Blue	Asul
+e3b67b9a	Pink	Rosas
+ace358f8	Wine	Maroon
+43b67182	Undo	Bawiin
+5229ea91	Add this song	Idagdag ang kantang ito
+ddfb61cd	Add the whole queue	Idagdag ang buong pila
+4d8750c5	Write a title	Isulat ang pamagat
+ccc6451b	Color	Kulay
+602b80a1	New tape	Bagong tape
+7b8a0c0a	Eject	Ilabas
+a6f45917	Add songs	+ Kanta
+1c548bae	Play	I-play
+e003cafd	More	Iba pa
+c0bc1fc9	Side A	Panig A
+ce8d2ff1	Side B	Panig B
+6b2d61c4	Empty book	Blangkong aklat
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Koreano
+392ce32c	Japanese	Hapones
+2ab6bf26	Chinese	Tsino
+fa02dedb	Western	Kanluranin
+4c14284a	Unfold the corner	Ituwid ang sulok
+37fd1e33	Fold the corner	Itupi ang sulok
+e17e8c98	Contents	Nilalaman
+67810239	Find	Hanap
+d083dbe8	Enlarge	Lakihan
+ec803cf1	Wide	Malapad
+f7d70fae	Paper	Papel
+440837a8	White	Puti
+58ed7e7a	Cream	Krema
+8af82e7b	Night	Gabi
+880886e9	Hold sideways	Itagilid
+5fbf63a1	Upper screen left	Itaas na screen sa kaliwa
+348b9ded	Upper screen right	Itaas na screen sa kanan
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Awtomatikong lipat
+893952b1	Encoding	Encoding
+80ce4695	Plain text	Payak na teksto
+454a0e98	Back to my place	Balik sa binabasa
+e5b90ec5	Not found	Di nakita
+1c235732	Picture too big	Napakalaki ng larawan
+9838525a	Picture not supported	Di suportado ang larawan
+2df465f7	Damaged picture	Sirang larawan
+e89bc7d6	Password-protected	May password
+87969544	View-only HWP	HWP na mababasa lang
+5cccd6d5	Old HWP document	Lumang HWP
+85250d0d	Can't open RAR or 7Z	Di mabuksan ang RAR o 7Z
+771fbff5	Split ZIP file	Hinati-hating ZIP
+89ffe545	Compression not supported	Di suportado ang compression
+3eed62cd	Book too big	Napakalaki ng aklat
+620799a1	Not on the card	Wala sa card
+0b8abddb	No books	Walang aklat
+741a9b54	Searching	Naghahanap
+545a48d8	{0} page|{0} pages	{0} pahina|{0} na pahina
+e84361f3	New	Bago
+903f2591	Start	Simula
+c52f0dea	Page {0}	Pahina {0}
+c933c53c	Folded corner	Tuping sulok
+4352c79b	needs {0}	kailangan ng {0}
+aa677505	up to {0} on this 3DS	hanggang {0} sa 3DS na ito
+38033abe	up to {0} {1}	hanggang {0} {1}
+04de6bbe	Can't read this file	Di mabasa ang file
+f34b1c2b	Film files	Mga pelikula
+292ecf86	From the start	Sa simula
+441965f8	Subtitles	Subtitle
+4642599d	Subtitle time −0.5	Subtitle −0.5 s
+b07ac493	Subtitle time +0.5	Subtitle +0.5 s
+245f86fa	Picture	Larawan
+a56325c2	3D	3D
+74850a15	Play anyway	I-play pa rin
+944970e0	Rewind	I-rewind
+e9460db4	No films	Walang pelikula
+ae885513	Fill	Puno
+fb816f4f	Fit	Kasya
+e5c5feb6	L|R	L|R
+057362be	R|L	R|L
+a8a54994	T|B	T|B
+677ed328	B|T	B|T
+d9927230	Left | Right	Kaliwa | Kanan
+18154b3a	Right | Left	Kanan | Kaliwa
+4df61210	Top | Bottom	Taas | Baba
+707a08f2	Bottom | Top	Baba | Taas
+d7d00187	Subtitle time {0}	Subtitle {0} s
+01c38bf1	Quality	Kalidad
+9ebb08a8	Reload	I-reload
+b8031bd6	Effects	Mga epekto
+67661478	New copy	Bagong kopya
+82e3622c	Rename	I-rename
+57d3ee73	Unpin	Ihiwalay
+182440b5	Pin to song	Ikabit sa kanta
+3855d14d	Bin	Basura
+414f4b9e	{0} s left	{0} s pa
+8c1bdcb6	{0} min left	{0} min pa
+0c1459dd	High	Mataas
+0334e6af	Standard	Karaniwan
+1ade13e9	Too short	Maikli masyado
+3eea17df	End of tape	Dulo ng tape
+51509468	Stopped	Naputol
+7eb47e68	Mic stopped	Huminto ang mic
+a11d9294	Card too slow	Mabagal ang card
+d695dbac	Bad tape	Sirang tape
+ce5bb871	Check card	Suriin ang card
+dfda678b	Copying	Kinokopya
+4e181063	Writing	Isinusulat
+1321a1de	Recording	Nagre-record
+59228aac	Blank tape	Blangkong tape
+997111a1	Microphone	Mikropono
+2bb3b499	Recording	Rekording
+c1ad667b	Tapes	Mga tape
+d7ae3c1b	No recordings	Walang rekording
+1bc57414	Recorder	Rekorder
+d98eefe4	No effect	Walang epekto
+631400ff	Slow	Mabagal
+72f0038e	Fast	Mabilis
+21b16825	Reverse	Pabaliktad
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Sumulat
+f0b27561	Now playing	Tumutugtog
+c59babfd	To do	Gawain
+ec7f4215	Clipboard	Clipboard
+c4395836	Omit password	Walang password
+36e1d56f	Save password	Isama ang password
+1312eb12	Scan now	I-scan
+e32e9afd	Pick photo	Pumili
+617041ff	Flip cam	Palit
+b970804a	Make QR	Gumawa ng QR
+00ce08a3	Save note	Itala
+f1bb18d8	Copy	Kopyahin
+ef78eea9	Show QR	Tingnan QR
+f437705d	Password	Password
+4e327072	To-do list	Sa gawain
+761ff238	Back	Balik
+0faf3886	Previous	Nauna
+dbf932d6	Paste	Idikit
+6e2c072b	Photo	Litrato
+2054a828	Loading to-do list	Kinukuha ang gawain
+9b4f7466	No QR code found	Walang QR code
+ddaf89bc	Already scanned	Na-scan na
+e0a8683c	Camera unavailable	Di magamit ang kamera
+2d4568ef	Note saved	Naitala
+c22b95ca	Copied	Nakopya
+28ea6981	Photo missing	Nawalang litrato
+860015ae	Note not saved	Di naitala
+b77f9aa9	Saving note	Itinatala
+044e91fc	No text	Walang teksto
+cbee6f47	No songs	Walang kanta
+3dea8ec2	Slide to scroll	Ihagod pataas-pababa
+a1667019	Scan complete	Na-scan na
+86cc7683	Inner · Auto scan	Loob · Auto scan
+a50e2f97	Outer · Auto scan	Labas · Auto scan
+e064a999	Making a QR code	Ginagawa ang QR code
+ac1d1677	Scanning the photo	Sinusuri ang litrato
+701149b2	Try another photo	Ibang litrato
+f998a626	Scan a photo	I-scan ang litrato
+32797993	Frame the QR code	Itapat ang QR sa kahon
+8199fce0	Text for your QR code	Teksto para sa QR
+f57d5a9c	To mixtape	Sa tape
+7da157fb	Retry	Ulit
+22da10f5	Rescan	Ulitin
+1af0ea89	Name	Pangalan
+c4916c18	Email	Email
+1299d6e8	Phone	Telepono
+b1b8061d	Address	Adres
+74d1ddba	Start	Simula
+2569ce06	End	Wakas
+16aa0ee0	Place	Lugar
+f025aa15	Text	Teksto
+41e422a1	To	Para kay
+1cb27f6e	Other	Iba pa
+f63858e5	Text	Teksto
+9ddca59f	Playlist	Playlist
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontak
+c5ec0806	Phone	Telepono
+ba0b03c4	Message	Mensahe
+56ca7fa2	Location	Lokasyon
+5a3bea3e	Event	Kaganapan
+b4b5c31a	Every song	Bawat kanta
+d58450bc	Put in	Ipasok
+480466a8	Slide show	Slideshow
+2084c79e	Cut a sticker	Gupitin ang sticker
+981e84a5	Adjust 3D	Ayusin ang 3D
+b2444ffb	Back of the photo	Likod
+48bb3d88	Stop	Hinto
+8a7e3f91	No photos	Walang litrato
+6252fc8b	Can't open this photo	Di mabuksan ang litrato
+0add3143	Again	Muli
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Mga litrato
+6cdbbab4	Prints	Bilang
+631f5514	From	Mula
+7e14af82	Not saved	Di nai-save
+4e511f37	Outer	Labas
+86f57894	Inner	Loob
+df0f0a18	Curtain	Kurtina
+90bad9df	Decorate	Palamutian
+e95bd15d	Four	Apat
+b6657035	Single	Isa
+b21535b4	Original	Orihinal
+265350c2	Shoot	Kunan
+c6a7ac91	Cancel	Kanselahin
+e9faa5d9	Place	Ilagay
+b5ee6fb9	Too long	Sobrang haba
+31bcee53	Stickers	Sticker
+141cccd2	Pen	Pen
+bd35afd1	Glitter	Kinang
+3c81867f	Text	Teksto
+732419fc	Frames	Mga frame
+fe70cb27	Film	Film
+a63987bd	Redo	Ulitin
+b6856689	Hand	Sulat
+e448aca9	Print	Limbag
+6f6c02d5	Bold	Makapal
+2623e702	Slow	Mabagal
+25880ef8	Song length	Buong kanta
+2e55afd2	Pause	I-pause
+9048cf0a	Replay	Ulitin
+42d3b358	Continue	Ituloy
+3a899fa7	White	Puti
+66723047	Lines	May linya
+7352800e	Squares	Parisukat
+f4199c1a	Kraft	Kayumanggi
+9cb4060a	Black	Itim
+adfc06c3	Chalkboard	Pisara
+e500e222	Long	Mahaba
+1319c8ef	Dots	Tuldok
+669c0145	Cover of the song	Pabalat ng kanta
+491cdb63	Cover of the album	Pabalat ng album
+487d55c7	Back	Likod
+5c6b59d3	Front	Harap
+9f19cc53	Layers	Patong
+711da82a	Mirror drawing	Simetrikong guhit
+7cdaec2e	Show grid	Ipakita ang grid
+810975fa	Use as cover	Gawing pabalat
+700f79c1	Replay drawing	Ipakita ang pagguhit
+823cec8b	New drawing	Bagong guhit
+aea79921	Hide other layer	Itago ang ibang patong
+3fc18a38	Swap layers	Palitan ang puwesto
+a211854b	Merge layers	Pagsamahin
+b655a9e0	Clear this layer	Burahin ang patong
+a77e7269	Flip horizontally	Baligtarin pahalang
+0f55eacd	Flip vertically	Baligtarin patayo
+8b5b9cec	Layer depth	Lalim ng patong
+edffea33	Trace over it	Bakatin
+2a27c7d3	Paste into drawing	Idikit sa guhit
+ba5c4e93	Remove photo below	Alisin ang litrato sa ilalim
+1395c316	This song	Kantang ito
+978573c0	This album	Album na ito
+f5c976a3	Not a cover	Di pabalat
+90f4c870	Flip	Baligtad
+30ea3f06	Duplicate	I-duplicate
+8f0d2382	Save as stamp	Gawing tatak
+9a585c92	Line	Linya
+24f744bf	Box	Kahon
+3bf6801e	Circle	Bilog
+f4d40170	Filled box	Solidong kahon
+88328d5b	Filled circle	Solidong bilog
+c3871605	Throw away stamp	Itapon ang tatak
+54a024a8	Can't open this drawing	Di mabuksan ang guhit
+1132e0a4	Turn	Ikot
+bdc8e391	None yet	Wala pa
+cb44c124	My own	Akin
+fca26103	CRAYONS	KRAYON
+ec176ae7	New page	Bagong pahina
+153ba88d	Speed	Bilis
+bd361a66	See-through pages	Mga naaaninag na pahina
+bb32cc88	New flipbook	Bagong flipbook
+ec813518	Follow the song	Sabayan ang kanta
+139f8e73	Songs of {0}	Mga kanta: {0}
+dbf945e9	Count plays	Bilangin
+dd60cb70	{0} day|{0} days	{0} araw|{0} na araw
+4532a09e	{0} time|{0} times	{0} beses|{0} na beses
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Punitin
+769bb516	Clear memory	Burahin ang memorya
+89c14991	Can't divide by 0	Di mahahati sa 0
+4007bf08	Over 12 digits	Higit sa 12 digit
+048f8f49	No date	Walang petsa
+8e14c0ca	This day	Araw na ito
+d2b8e5af	Sticky note	Dikit na tala
+b02e2cb4	Drawing	Guhit
+0f34aa8c	Diary	Talaarawan
+8533633f	Flipbook	Flipbook
+9573ac14	Voice	Boses
+ac272c44	Today	Ngayon
+98e618fa	Previous month	Nakaraang buwan
+284fe4ae	Next month	Susunod na buwan
+e03b9a43	To-do for this day	Gawain sa araw na ito
+5b45e5a0	Special day	Anibersaryo
+f95bcdce	Today	Ngayon
+c2e4f916	in {0} day|in {0} days	{0} araw pa|{0} na araw pa
+868ea4a8	{0} day ago|{0} days ago	{0} araw na|{0} na araw na
+6a570f90	{0}/{1}	{0}/{1}
+b0909ef4	{0}/{1}/{2}	{0}/{1}/{2}
+3d5e98e2	Once	Minsan
+7ab3f15e	Every day	Araw-araw
+c3133494	Mon-Fri	Lun–Biy
+c6f23d62	Sat, Sun	Sab, Lin
+51c96aab	Snooze	I-snooze
+97ba37f1	in {0} min	{0} min pa
+9f729c7a	in {0} h {1} min	{0} oras {1} min pa
+efb7d464	in {0} d {1} h	{0} araw {1} oras pa
+ffb8927e	with music	sa musika
+fc9f2121	with the bell	sa kampana
+d54bf80a	Wake with the bell	Gising sa kampana
+084e08df	Wake with music	Gising sa musika
+923cd81b	HOUR	ORAS
+c660918f	MIN	MIN
+fe17feb5	ON	ON
+1a171ea5	OFF	OFF
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	TUTUNOG LANG KUNG BUKAS ANG APP
+7a09c413	Special days	Araw
+94d68eb8	Yearly	Taunan
+d859ddea	Delete	Burahin
+8e9fc432	List is full	Puno ang listahan
+6464a35e	New entry	Bagong tala
+cd019675	Clear done	Alisin ang tapos
+dba3c44e	Every year	Taun-taon
+57bb9e75	Send as QR	Ipadala bilang QR
+3612e6ee	Scan a QR code	Basahin ang QR
+00e6d0d7	Ring the bell	Kampana
+5716e4e8	Play music	Magpatugtog
+f2b9779b	Once more	Isa pa
+d443aa6b	Reset	I-reset
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	IKOT / RESET
+c35a0180	START / STOP	SIMULA / HINTO
+15799445	Sticky	Dikit
+c97cdda4	Draw	Guhit
+068653ea	Flip	Flip
+3f62a771	No date	Walang petsa
+2dd26d62	Delete for good	Burahin nang tuluyan
+ee024a9b	Restore	Ibalik
+bdd792a7	Open	Buksan
+bce3087e	Song at the time	Kanta noon
+a17fb97b	Weather	Panahon
+0e59a57e	Stamp	Tatak
+41349dca	Add a photo	Idikit ang litrato
+0f5d41f0	Previous page	Nakaraang pahina
+999af100	Next page	Susunod na pahina
+e2d87b2e	Another day	Ibang araw
+b9da9427	Sunny	Maaraw
+3504120d	Cloudy	Maulap
+2614f826	Rain	Ulan
+4b426d8c	Snow	Niyebe
+d69ab96c	Wind	Hangin
+09bae0fe	Fill	Buo
+8c322f4d	Left	Kaliwa
+ada46e27	Right	Kanan
+5cf997cc	Very good	Napakahusay
+9a7a61bd	Great!	Ang galing!
+1975a5bc	Super!	Magaling!
+1edc8517	Thank you	Salamat
+b162d1d5	Keep going	Ipagpatuloy
+a0a16c46	{1}, {0}	{1}, {0}
+592b558e	Picture diary	Talaarawang may larawan
+7f16b5a4	Today’s entry	Tala ngayong araw
+769b0094	Can't open	Di mabuksan
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Kahon ng titik
+110142b5	Blank	Blangko
+cc1ad87c	Saved as UTF-8	Nai-save bilang UTF-8
+75cee92d	Redo	Ulitin
+85f37037	Select all	Piliin lahat
+1c233f60	Remove photo	Alisin ang litrato
+c05be597	Attach photo	Ikabit ang litrato
+030000c4	Phone	Telepono
+31a1d58d	Computer	Computer
+de8e9348	Keyboard	Keyboard
+d1f15a88	New sheet	Bagong papel
+9e87101a	The photo is in the drawer	Nasa drawer ang litrato
+6f027b4c	The sheet is full	Puno na ang papel
+f4b47139	Text too long to edit	Masyadong mahaba para i-edit
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Idikit sa
+eb63e275	Stick	Idikit
+cc1054d8	Erase the time	Burahin ang oras
+5ff4b134	Erase all times	Burahin lahat ng oras
+aef4c25e	Plays the music on your SD card	Pinatutugtog ang musika sa SD card
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Di mabuksan ang Fliptune. Kopyahing muli ang app sa SD card.

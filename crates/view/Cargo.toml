@@ -1,0 +1,23 @@
+[package]
+name = "ft-view"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "Screens, touch and buttons, themes, toys"
+
+[dependencies]
+ft-base.workspace = true
+ft-text.workspace = true
+ft-draw.workspace = true
+libm.workspace = true
+ft-toys = { path = "../toys" }
+ft-drawer = { path = "../drawer" }
+ft-image.workspace = true
+ft-photo = { path = "../photo" }
+
+[features]
+# See crates/text/src/marks.rs
+marks = ["ft-draw/marks"]
+
+[dev-dependencies]
+ft-soft.workspace = true

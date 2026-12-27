@@ -1,0 +1,852 @@
+key	English	Finnish
+# term: song = kappale
+# term: artist = artisti
+# term: album = albumi
+# term: cover = kansi
+# term: playlist = soittolista
+# term: library = kirjasto
+# term: queue = jono
+# term: drawer = laatikko
+# term: settings = asetukset
+# term: favorites = suosikit
+# term: shuffle, mix = sekoita
+# term: repeat = kertaus
+# term: lyrics = sanat
+# term: sound effect = äänitehoste
+# term: file = tiedosto
+# term: folder = kansio
+# term: card = kortti
+# term: console = konsoli
+# term: screen = näyttö
+# term: screen saver = näytönsäästäjä
+# term: memory = muisti
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connect, connection = yhdistä, yhteys
+# term: pairing = pariliitos
+# term: save, saved = tallenna, tallennettu
+# term: add, added = lisää, lisätty
+# term: remove = poista
+# term: throw away, bin = siirrä roskiin, roskakori
+# term: delete = poista
+# term: tape = kasetti
+# term: recording = äänite
+# term: note, slip, sticky notes = muistiinpano, lappu, muistilaput
+# term: to do = tehtävät
+# term: drawing, picture, photo = piirros, kuva, valokuva
+# term: sticker, stamp = tarra, leima
+# term: flip book = plärä
+b0ac4196	Play	Soi
+dca0f492	Library	Kirjasto
+4a7df85b	Queue	Jono
+d93fcbe7	Drawer	Laatikko
+5762abce	Settings	Asetukset
+09a505fe	Albums	Albumit
+40f520f0	Songs	Kappaleet
+acf5733c	Artists	Artistit
+4e62646f	Genres	Tyylit
+c89b7ad3	Folders	Kansiot
+6e593284	Playlists	Listat
+9c925cbd	Favorites	Suosikit
+dd21a09f	Recent	Äskeiset
+f5c00cc1	No genre	Ei tyyliä
+0aa5c914	All	Kaikki
+e9fe8722	Shuffle	Sekoita
+d4cf0761	Clear	Tyhjää
+7d4b1c10	Clear?	Tyhjää?
+4d54bf84	Save	Tallenna
+5f4c0b45	Saved	Tallessa
+45121a44	Edit	Muokkaa
+0545aeff	Add	+
+0649fc0e	Done	Valmis
+aa54a45c	New playlist	Uusi soittolista
+fc58196b	Next	Seur.
+f851b767	Added	Lisätty
+bff2131e	Next	Seur.
+78832f38	Remove	Poista
+90d8f41a	Throw away	Roskakoriin
+936b8a09	Throw away?	Roskakoriin?
+bd2457bd	↑ Up	↑ Ylös
+95acfad7	Repeat	Kertaus
+8b0eef2f	Shuffle	Sekoita
+61850eba	Lyrics	Sanat
+16a632e5	Menu	Valikko
+f9c73a65	Off	Pois
+1e183115	On	Päällä
+d268f633	All	Kaikki
+4462ef40	One	Yksi
+44462428	Go to album	Albumiin
+8ccb4efc	Lyrics timing	Sanojen ajoitus
+16c64ac2	A-B repeat	A-B-kertaus
+4da8fe75	Sleep timer	Uniajastin
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Kappaleen jälkeen
+e94d12a0	Song info	Tiedot
+9103b524	Title	Nimi
+8fc8b527	Artist	Artisti
+e94a18b9	Album	Albumi
+19a2aac6	Year	Vuosi
+37e51c67	Track	Raita
+414ecb27	Length	Kesto
+20a96629	Format	Muoto
+4a5769b2	Folder	Kansio
+443cdaf8	File	Tiedosto
+eb81196c	No music on the card	Kortilla ei ole musiikkia
+a6d6f1ea	No favorites	Ei suosikkeja
+df4e6401	Nothing played yet	Ei vielä soitettu
+1d22518f	No playlists	Ei soittolistoja
+45477f02	Empty queue	Jono on tyhjä
+ce5ef316	Empty playlist	Tyhjä soittolista
+58fa0411	Empty folder	Tyhjä kansio
+0b7aa466	No matches	Ei osumia
+5f44dbeb	Not playing	Ei soi
+7e19ca2b	Can't play this file	Tiedostoa ei voi toistaa
+f8b23184	Loading	Luetaan…
+3a3f5905	Space	Väli
+125792f3	Show	Näytä
+ea67eccc	Screen	Näyttö
+16ba6df0	Sound	Ääni
+6b12c152	Controls	Ohjaus
+93d78b97	Card	Kortti
+fb1e7d43	Theme	Teema
+681bb438	Language	Kieli
+8e70aaed	Console language	Konsolin kieli
+9ca447ae	Text size	Tekstikoko
+16cde6ad	Normal	Normaali
+8a398253	Large	Suuri
+0b2197ad	3D depth	3D-syvyys
+c5bd0f9c	Tilt to shine	Kiilto kallistaessa
+af1f5132	Movement	Liike
+e2adfef1	Screen off	Näyttö pois
+209990ca	Never	Ei koskaan
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Näytönsäästäjä
+7271bc38	Clock	Kello
+f6b3cdf4	Song	Kappale
+789e4c45	Analog	Viisarit
+75c1529d	Record	Vinyyli
+6138ac02	Night sky	Tähtitaivas
+3762f45c	Cassette	Kasetti
+b482ae2c	Water clock	Vesikello
+0b1d47ea	X  Turn off saver	X  Poista käytöstä
+c22d431f	Screen saver off	Näytönsäästäjä pois
+497cbe71	Startup	Käynnistys
+8c339a12	Sticky notes	Muistilaput
+a32d955c	Open	Auki
+3db43b04	Folded	Taitettu
+ad8e9c6d	Add a note	Lisää lappu
+56bd87e0	Picture	Kuva
+6c74bf83	With sound	Äänen kanssa
+8c29ad46	Clicks	Napsahdus
+8ea54697	Paused	Tauolla
+dbbfd32c	Soft	Hiljaa
+4bf7bdd3	Equalizer	Taajuuskorjain
+5f8118ac	Upper screen	Ylänäyttö
+ce27a3e0	Wheel	Pyörä
+96764664	List view	Luettelo
+98188795	Scene	Näkymä
+2d744d74	Cover	Kansi
+340bd0fa	Spectrum	Spektri
+cf44c376	Bass	Basso
+11a8c3ba	Treble	Diskantti
+295ca464	Vocal	Laulu
+f2de9e5b	Late night	Yötila
+4ef7dcf6	Headphones	Kuulokkeet
+bdc12df2	Speakers	Kaiuttimet
+bd129cdf	Custom	Oma
+13107d1c	Volume leveling	Äänentasaus
+336ab123	Song	Kappale
+136293be	Sound mode	Äänitehoste
+ef886534	Radio	Radio
+c14394c8	Tape	Nauha
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Lähtö
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Kätisyys
+f2cd84e0	Right	Oikea
+3c714f08	Left	Vasen
+bc7c68c7	L/R when closed	L/R kansi kiinni
+79225879	Hold L	Pidä L
+ff3d72a9	Hold R	Pidä R
+cf5af281	Hold ZL	Pidä ZL
+5d5677b1	Hold ZR	Pidä ZR
+cec9b587	Default	Oletus
+d87eda32	None	Ei mitään
+8be861c8	Play/pause	Soita/tauko
+265341c8	Previous	Edellinen
+b0bea80c	Next	Seuraava
+4071e277	Back 5 s	5 s taakse
+feb2028f	Forward 5 s	5 s eteen
+516c5a1c	Favorite	Suosikki
+8075716e	Search	Haku
+3afc8b1c	Screens off	Näytöt pois
+ea86cb6b	Play on startup	Soita käynnistettäessä
+ce22a94c	Music	Musiikki
+dbdf6da9	Rescan card	Lue kortti taas
+71d9be88	Toy leaflets	Lelujen ohjeet
+d3295240	Show again	Näytä taas
+523b497d	Songs	Kappaleet
+5a674186	Skipped files	Ohitetut tiedostot
+e6d540cb	Version	Versio
+e5cc1e81	Credits	Lisenssit
+f4946cf7	Sun	su
+ad469255	Mon	ma
+852db12c	Tue	ti
+e779fe40	Wed	ke
+97902b5f	Thu	to
+c9f69ea5	Fri	pe
+d846a6d5	Sat	la
+ffc00c04	S	S
+c478f24c	M	M
+776b0fae	T	T
+58944329	W	K
+5ca59b38	T	T
+39954888	F	P
+179aed30	S	L
+5f504f7e	Sunday	sunnuntai
+2f4b3608	Monday	maanantai
+d4baf722	Tuesday	tiistai
+c169060b	Wednesday	keskiviikko
+bda06ed3	Thursday	torstai
+2723f534	Friday	perjantai
+056509cd	Saturday	lauantai
+39e588ca	January	tammikuu
+3f20382f	February	helmikuu
+60b2c19d	March	maaliskuu
+5a7ae229	April	huhtikuu
+cd07294d	May	toukokuu
+9c70e175	June	kesäkuu
+8292bdd0	July	heinäkuu
+68a3d5ba	August	elokuu
+54f5854b	September	syyskuu
+18428864	October	lokakuu
+71ac0e51	November	marraskuu
+5eab6985	December	joulukuu
+44e27259	Jan	tammi
+c752e28e	Feb	helmi
+4883b43e	Mar	maal.
+28b555cc	Apr	huhti
+b87e6be0	May	touko
+508795b2	Jun	kesä
+c4042c89	Jul	heinä
+6bfc47ba	Aug	elo
+54b79b54	Sep	syys
+582f7302	Oct	loka
+99267dfa	Nov	marr.
+8862411e	Dec	joulu
+2ebf0162	Jan {0}	{0}.1.
+77174ca3	Feb {0}	{0}.2.
+7bd50f11	Mar {0}	{0}.3.
+afb03789	Apr {0}	{0}.4.
+5f5bf736	May {0}	{0}.5.
+95beb07f	Jun {0}	{0}.6.
+342ec836	Jul {0}	{0}.7.
+ab78615f	Aug {0}	{0}.8.
+ccf37ce3	Sep {0}	{0}.9.
+50aeed8d	Oct {0}	{0}.10.
+e5dc20e3	Nov {0}	{0}.11.
+47fa3649	Dec {0}	{0}.12.
+3357807d	The graphics chip has stopped	Grafiikkapiiri ei vastaa
+4e609a2b	Turn the console off and on again	Sammuta konsoli ja käynnistä se uudelleen
+a37dc928	Details are saved on the SD card	Tiedot on tallennettu SD-kortille
+7322cb91	Added	Lisätty
+be0f0b3d	Add all	+ Kaikki
+d633b2e9	{0} song|{0} songs	{0} kappale|{0} kappaletta
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} t {1} min
+57253e7b	{0} h	{0} t
+66b36522	{0}, {1}	{0} {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Luetaan {0}
+5cd4ecab	{0} added|{0} added	Lisätty {0}|Lisätty {0}
+a66992af	{0} song|{0} songs	{0} kappale|{0} kappaletta
+69b920a5	{0} album|{0} albums	{0} albumi|{0} albumia
+fdf57905	{0} artist|{0} artists	{0} artisti|{0} artistia
+8ca59c18	Stopped: too many files won't play	Toisto pysäytetty: liikaa virheitä
+2ade8a90	Heavy for this 3DS: it may skip	Ääni voi pätkiä tällä 3DS:llä
+1c2e4bb0	Too much for this 3DS: the sound skips	Ääni pätkii: 3DS:n teho ei riitä
+7205b718	No sound: restart the app	Ei ääntä: käynnistä sovellus uudelleen
+65e57abc	Paused: headphones unplugged	Tauko: kuulokkeet irrotettu
+129b1184	Paused: closed without headphones	Tauko: kansi suljettu ilman kuulokkeita
+371743e5	Unpacking · {0}%	Puretaan · {0} %
+7aa8ca53	Going to {0} · {1}%	Siirrytään kohtaan {0} · {1} %
+1ea323cb	Card full	Kortti täynnä
+b8a0aca7	Can't write to the card	Kortille ei voi kirjoittaa
+787e25ca	No card	Ei korttia
+d4a8b5ef	{0} song added|{0} songs added	{0} uusi kappale|{0} uutta kappaletta
+d27df6fc	{0} song gone|{0} songs gone	{0} kappale puuttuu|{0} kappaletta puuttuu
+aafaec1e	Too many songs: some are left out	Liikaa kappaleita: osa jäi pois
+106756e5	Not enough memory	Muisti ei riitä
+f9c88859	Not changed	Ei muutettu
+544b16f4	Only {0} song saved|Only {0} songs saved	Vain {0} kappale tallennettu|Vain {0} kappaletta tallennettu
+440f2405	Timer: any button stops it	Ajastin: pysäytä millä tahansa painikkeella
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Herätys: Y torkuttaa 5 min, muut pysäyttävät
+a93616bc	File missing	Tiedosto puuttuu
+a7d07506	Password-protected	Suojattu salasanalla
+c3ba5d58	Split archive	Jaettu arkisto
+bda2c069	Format not supported	Muotoa ei tueta
+8a70480d	Damaged file	Viallinen tiedosto
+d57f2f0a	Can't read the card	Korttia ei voi lukea
+5e3d869a	File too big	Liian iso tiedosto
+22b45a3f	Too heavy for this 3DS	Liian raskas tälle 3DS:lle
+111d6ee9	Stopped	Pysäytetty
+23e8202b	No answer from the camera	Kamera ei vastaa
+059b4284	Photo not saved	Kuvaa ei tallennettu
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X kelaa filmiä, A ottaa kuvan. Katso läpi napauttamalla pikku ikkunaa
+36af5561	Tap its body and the lens looks at you	Napauta runkoa: objektiivi kääntyy sinuun
+fabe7c84	Tap a print to see it among the photos	Avaa kuva muiden kuvien joukossa napauttamalla sitä
+2496bf7c	Sorry!	Tyhjä
+aaa22f56	try again	yritä uudelleen
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Kierrä kampea täysi kierros, niin kapseli tulee ulos
+f9ce8184	Tap the slip to play the song on it	Soita lapun kappale napauttamalla lappua
+b8bce023	Tap the slip that stands in front to see the last capsule again	Näe viimeisin kapseli uudelleen napauttamalla edessä olevaa lappua
+65d3616b	Draw circles on a hub to wind the tape	Kelaa nauhaa piirtämällä ympyröitä reikään
+53775c1b	Drag it to turn it. Press X for side B	Kierrä vetämällä. X tuo esiin B-puolen
+6863914b	Tap the pencil to take it out, a hub to put it back	Irrota kynä napauttamalla sitä ja palauta napauttamalla reikää
+479a2f58	Drag the case to turn it, tap it to open it	Kierrä koteloa vetämällä ja avaa napauttamalla
+39a246e8	Turn the disc to wind. The red light is where it reads	Kelaa pyörittämällä levyä. Punainen valo osoittaa lukukohdan
+f6f46365	Tap the pencil: the disc spins on it	Napauta kynää, niin levy pyörii sen päällä
+f974d706	Drag it to turn it. Tap the mat to put it straight	Kierrä vetämällä. Suorista napauttamalla alustaa
+da06911a	Tap the label: into the drive	Aseta levy asemaan napauttamalla etikettiä
+70544adb	Slide the tab on the back: the label is locked	Lukitse etiketti siirtämällä takapuolen kytkintä
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y kääntää sen ylösalaisin. Kierrä mihin suuntaan vain vetämällä
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Vedä jousi kääntämällä avainta. Napauta puuta: toinen sävelmä
+e3aabb60	Stickers from the drawer can take the snowman's place	Laatikon tarrat voivat ottaa lumiukon paikan
+de2d6386	Turn the ring: the pieces of glass tumble	Kierrä rengasta: lasinpalat pyörivät
+268b17d5	Lean the console: they fall to that side	Kallista konsolia: ne putoavat sille puolelle
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Napauta lasia: ne hyppäävät. Vedä: kuva liikkuu
+d439d81e	Tap a name: another kind of switch goes in	Vaihda kytkin napauttamalla nimeä
+daea3a55	Press slowly with the circle pad: its force is drawn	Paina hitaasti ympyräohjaimella: voima piirtyy näkyviin
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Kierrä vetämällä alustaa. Suorista napauttamalla alustaa
+ef80ffe9	Push the screen sideways or press X to rotate it	Työnnä yläosaa sivulle tai paina X: näyttö kääntyy kyljelleen
+caa020ff	A connects to TENA, where the paper plane is	A yhdistää TENAan, jossa paperilennokki on
+1c66d44f	Turn the crank, or wind the key on the left and let go	Kierrä kampea tai vedä jousi vasemmalla avaimella
+50a7f2cb	Tap the name to choose from all the tunes	Valitse kaikista sävelmistä napauttamalla nimeä
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Napauta lieriötä: se avautuu, ja voit tehdä sävelmän
+9573a898	Make a new tune	Uusi sävelmä
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Roskakori on täynnä. Jos sävelmä siirretään sinne, sen vanhin kohde katoaa pysyvästi
+ef2ffafd	Keep	Säilytä
+32a0b1e3	Move to bin	Roskakoriin
+cf901911	Tap the star on its strap: it becomes a heart	Napauta hihnan tähteä: siitä tulee sydän
+c23b08f5	Closed, press the side button twice: it rings	Paina sivupainiketta kahdesti kannen ollessa kiinni: se soi
+75f056db	Call 116 for the time. Hold * for silent mode	Soita numeroon 116, niin kuulet kellonajan. Äänetön: pidä * painettuna
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Puhalla mikrofoniin. Vasemman reunan merkki säätää herkkyyttä
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Napauta helmeä: toinen paperi. Napauta tikkua vieressä: toinen tikku
+52ddae9d	Drag the empty mat to turn all of it	Käännä kaikkea vetämällä tyhjää alustaa
+a4e7f192	Best	Ennätys
+6afa2686	The yellow pumps are strongest in the middle	Keltaiset pumput ovat keskeltä voimakkaimmat
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Kallista pitämällä sinisestä reunasta. Nuolet kääntävät ympäri
+640f8f62	The sign at the left: bubbles that rise to the song	Merkki vasemmalla: kuplat nousevat kappaleen tahtiin
+8261e579	Take one end and swing it over to the side	Tartu toiseen päähän ja heilauta se sivulle
+46899043	Tap the box: to the stairs, then into two hands	Napauta laatikkoa: portaille, sitten kahteen käteen
+309958b4	Tap the cover: the spring takes its colors	Napauta kantta: jousi saa sen värit
+bc21c7f3	The Red Bus	Punainen bussi
+71b3a318	The Last Bus	Viimeinen bussi
+024d617c	Hold one side down to see the next song	Näet seuraavan kappaleen pitämällä toista reunaa painettuna
+93c4ff65	Press A while you do: that song plays	Paina samalla A: kappale soi
+a1023cbe	Drag the mat to turn it: there is print on the back	Kierrä vetämällä alustaa: takanakin on tekstiä
+ded6bd62	Tap a lens to look inside	Katso sisään napauttamalla linssiä
+4d8f6087	Pull the disc out at the top: the next one goes in	Vedä levy ulos ylhäältä: seuraava menee sisään
+85a7ef89	The last disc has the photos from the disposable camera	Viimeisellä levyllä ovat kameran kuvat
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Etsi PC
+05024610	Check PC address	Tarkista PC-osoite
+bfa0f815	PC address	PC-osoite
+a2755184	Finding a PC	Etsitään PC:tä…
+2c5d3e26	Connecting	Yhdistetään…
+9f324b5b	Checking PC	Tarkistetaan PC…
+9d28b343	Checking pairing	Tarkistetaan pari…
+8e58f378	Files	Tiedostot
+d2b143e9	Connected	Yhdistetty
+25c77634	Sending to PC	Lähetys PC:lle…
+a384f813	Receiving from PC	Vastaanotto PC:ltä…
+bc036823	Syncing	Synkr.
+24236f0f	Checking SD	SD-tarkistus…
+fe83f5bb	Starting Wi-Fi	Wi-Fi käynnistyy…
+0dafdc1f	Can't read SD	SD-lukuvirhe
+86a554bb	Damaged pairing	Pariliitos vioittunut
+56ad8f28	Ready	Valmis
+7a63052a	SD full	SD täynnä
+9b779eae	Invalid address	Virheellinen osoite
+c83d08e3	Lid closed	Kansi kiinni
+64596711	Disconnected	Katkaistu
+f5a516fa	Timed out	Aikakatkaisu
+620e1498	Link lost	Yhteys katkesi
+b2741042	Pairing mismatch	Parina toinen PC
+8111edb9	PC check failed	PC-tarkistus epäonnistui
+94ba738f	Link error	Yhteysvirhe
+fb9bec77	Wi-Fi setup	Wi-Fi-asetus
+e49f9f1d	Open Fliptune on PC	Avaa Fliptune PC:llä
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Sama verkko kuin PC:llä
+fe0a355a	Enter PC address	Anna PC-osoite
+08a4a8a1	Check paired PC	Tarkista PC-pari
+eff1bcbd	Then, on the PC	PC:llä yhteyden palattua
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Herätä PC
+f9fe4959	Restart Fliptune	Avaa Fliptune taas
+8a09d020	Restart PC app	Avaa PC-ohjelma taas
+82af0255	Power off 3DS	Sammuta 3DS
+fed499df	Check SD card	Tarkista SD-kortti
+1f7c4704	Free space on SD	Vapauta SD-tilaa
+22d7b86d	Reading pairing	Luetaan paria…
+f1132893	Paired PC	PC-pari
+d9ee79f0	Same network	Sama verkko
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Laatikko
+57ad8996	Tap the router	Napauta reititintä
+8d26e267	Tap Connect	Napauta Yhdistä
+4fbe3254	Open PC app	Avaa PC-ohjelma
+4799fe2c	Put SD in PC	Aseta SD PC:hen
+d98cfe06	SD back in 3DS	SD takaisin 3DS:ään
+f99456db	Turn 3DS on	Käynnistä 3DS
+f7752939	Done	Valmis
+acb6d12a	SD error	SD-virhe
+05d16a7c	File exists	Nimi käytössä
+2c5aca8f	Canceled	Peruttu
+72b5d522	Retry	Uudelleen
+af93bff1	Empty	Tyhjä
+6171b369	Copy failed	Kopiointivirhe
+f4f511fa	Refused	Hylätty
+46db8d0f	After pairing	Pariliitoksen jälkeen
+ec9b5c5c	Canceling	Perutaan…
+a02af55f	PC remote	PC-ohjain
+18c0283b	Left	Jäljellä
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Verrataan listoja…
+20db550d	Waiting for files	Odotetaan tiedostoja…
+53107237	Song missing	Kappale puuttuu
+1d2ead66	PC app · Connect	PC-ohjelma · Connect
+dfc1a913	Now playing	Nyt soi
+e0c1e7b6	Turn on sharing	Ota jako käyttöön
+51303b8e	No song	Ei kappaletta
+5eb68023	Saved in Notes	Muistio tallennettu
+dd73e98b	Note	Muistio
+743c9b01	PC on this network	PC tässä verkossa
+4bb30627	SD card	SD-kortti
+617927d4	SD paired	SD liitetty
+7e228025	Not connected	Ei yhteyttä
+f4f38a86	Same network	Sama verkko
+af9168c4	Retry link	Yhdistä taas
+f3cc32ba	My address	Oma osoite
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Peruuta
+68de51cf	B  Disconnect	B  Katkaise
+a7e04814	A  Check SD	A  Tarkista SD
+de2b6c35	A  Check SD	A  Tarkista SD
+c8a5d7a9	A  Connect	A  Yhdistä
+804b252a	Y  Setup	Y  Määritä
+0b0e8adc	Y  Next steps	Y  Seuraavaksi
+f8365148	Y  Address	Y  Osoite
+f876949c	X  My PCs	X  Omat PC:t
+3d298e92	B  Back	B  Takaisin
+da8bedc6	X  Remote	X  Ohjain
+be3d6aa6	A  Cancel	A  Peruuta
+bf3731a7	Y  Resume	Y  Jatka
+1b8c3ba2	Pause	Tauko
+8affd60e	Prev	Edell.
+30cc9b21	Mute	Mykistä
+48beea5c	Y  Cover	Y  Kansi
+c1941f68	Y  Lyrics	Y  Sanat
+69afaf09	Close	Sulje
+9977bce3	For	Kenelle
+6468990c	Date	Pvm
+37842c34	To side A	A-puolelle
+c20c9dc2	To side B	B-puolelle
+9b6dc52b	Play from here	Soita tästä
+f3496563	Up	Ylös
+8e84519c	Down	Alas
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Punainen
+4af8c1a1	Blue	Sininen
+e3b67b9a	Pink	Roosa
+ace358f8	Wine	Viini
+43b67182	Undo	Kumoa
+5229ea91	Add this song	Lisää kappale
+ddfb61cd	Add the whole queue	Lisää koko jono
+4d8750c5	Write a title	Kirjoita nimi
+ccc6451b	Color	Väri
+602b80a1	New tape	Uusi kasetti
+7b8a0c0a	Eject	Ota ulos
+a6f45917	Add songs	+ Kappaleita
+1c548bae	Play	Toista
+e003cafd	More	Lisää
+c0bc1fc9	Side A	Puoli A
+ce8d2ff1	Side B	Puoli B
+6b2d61c4	Empty book	Tyhjä kirja
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Korea
+392ce32c	Japanese	Japani
+2ab6bf26	Chinese	Kiina
+fa02dedb	Western	Länsi
+4c14284a	Unfold the corner	Suorista kulma
+37fd1e33	Fold the corner	Taita kulma
+e17e8c98	Contents	Sisältö
+67810239	Find	Etsi
+d083dbe8	Enlarge	Suurenna
+ec803cf1	Wide	Väljä
+f7d70fae	Paper	Paperi
+440837a8	White	Valkoinen
+58ed7e7a	Cream	Kerma
+8af82e7b	Night	Yö
+880886e9	Hold sideways	Pidä sivuttain
+5fbf63a1	Upper screen left	Ylänäyttö vasemmalla
+348b9ded	Upper screen right	Ylänäyttö oikealla
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Aut. sivunvaihto
+893952b1	Encoding	Merkistö
+80ce4695	Plain text	Pelkkä teksti
+454a0e98	Back to my place	Takaisin lukukohtaan
+e5b90ec5	Not found	Ei löytynyt
+1c235732	Picture too big	Liian iso kuva
+9838525a	Picture not supported	Kuvamuotoa ei tueta
+2df465f7	Damaged picture	Viallinen kuva
+e89bc7d6	Password-protected	Salasanasuojattu
+87969544	View-only HWP	HWP vain lukuun
+5cccd6d5	Old HWP document	Vanha HWP-asiakirja
+85250d0d	Can't open RAR or 7Z	RAR ja 7Z eivät avaudu
+771fbff5	Split ZIP file	Jaettu ZIP-tiedosto
+89ffe545	Compression not supported	Pakkausta ei tueta
+3eed62cd	Book too big	Liian iso kirja
+620799a1	Not on the card	Ei kortilla
+0b8abddb	No books	Ei kirjoja
+741a9b54	Searching	Etsitään…
+545a48d8	{0} page|{0} pages	{0} sivu|{0} sivua
+e84361f3	New	Uusi
+903f2591	Start	Alku
+c52f0dea	Page {0}	Sivu {0}
+c933c53c	Folded corner	Taitos
+4352c79b	needs {0}	vaatii {0}
+aa677505	up to {0} on this 3DS	tällä 3DS:llä enintään {0}
+38033abe	up to {0} {1}	enintään {0} {1}
+04de6bbe	Can't read this file	Tiedostoa ei voi lukea
+f34b1c2b	Film files	Videot
+292ecf86	From the start	Alusta
+441965f8	Subtitles	Tekstitys
+4642599d	Subtitle time −0.5	Tekstitys −0,5 s
+b07ac493	Subtitle time +0.5	Tekstitys +0,5 s
+245f86fa	Picture	Kuva
+a56325c2	3D	3D
+74850a15	Play anyway	Toista silti
+944970e0	Rewind	Kelaa
+e9460db4	No films	Ei videoita
+ae885513	Fill	Täytä
+fb816f4f	Fit	Koko
+e5c5feb6	L|R	V|O
+057362be	R|L	O|V
+a8a54994	T|B	Y|A
+677ed328	B|T	A|Y
+d9927230	Left | Right	Vasen | Oikea
+18154b3a	Right | Left	Oikea | Vasen
+4df61210	Top | Bottom	Ylä | Ala
+707a08f2	Bottom | Top	Ala | Ylä
+d7d00187	Subtitle time {0}	Tekstitys {0} s
+01c38bf1	Quality	Laatu
+9ebb08a8	Reload	Lataa taas
+b8031bd6	Effects	Tehosteet
+67661478	New copy	Uusi kopio
+82e3622c	Rename	Nimeä
+57d3ee73	Unpin	Irrota
+182440b5	Pin to song	Liitä kappaleeseen
+3855d14d	Bin	Hylkää
+414f4b9e	{0} s left	{0} s jälj.
+8c1bdcb6	{0} min left	{0} min jälj.
+0c1459dd	High	Hyvä
+0334e6af	Standard	Vakio
+1ade13e9	Too short	Liian lyhyt
+3eea17df	End of tape	Nauha lopussa
+51509468	Stopped	Keskeytetty
+7eb47e68	Mic stopped	Mikrofonivirhe
+a11d9294	Card too slow	Hidas kortti
+d695dbac	Bad tape	Nauhavirhe
+ce5bb871	Check card	Tarkista kortti
+dfda678b	Copying	Kopioidaan…
+4e181063	Writing	Tallennus…
+1321a1de	Recording	Äänitetään…
+59228aac	Blank tape	Tyhjä nauha
+997111a1	Microphone	Mikrofoni
+2bb3b499	Recording	Äänite
+c1ad667b	Tapes	Nauhat
+d7ae3c1b	No recordings	Ei äänitteitä
+1bc57414	Recorder	Nauhuri
+d98eefe4	No effect	Ei tehostetta
+631400ff	Slow	Hidas
+72f0038e	Fast	Nopea
+21b16825	Reverse	Takaperin
+f9b9d7e2	Robot	Robotti
+f0d12c7e	Write	Kirjoita
+f0b27561	Now playing	Nyt soi
+c59babfd	To do	Tehtävät
+ec7f4215	Clipboard	Leikepöytä
+c4395836	Omit password	Ilman salasanaa
+36e1d56f	Save password	Tallenna salasana
+1312eb12	Scan now	Lue nyt
+e32e9afd	Pick photo	Valitse kuva
+617041ff	Flip cam	Vaihda
+b970804a	Make QR	Luo QR
+00ce08a3	Save note	Muistioon
+f1bb18d8	Copy	Kopioi
+ef78eea9	Show QR	Näytä QR
+f437705d	Password	Salasana
+4e327072	To-do list	Tehtäviin
+761ff238	Back	Takaisin
+0faf3886	Previous	Edellinen
+dbf932d6	Paste	Liitä
+6e2c072b	Photo	Kuva
+2054a828	Loading to-do list	Ladataan tehtäviä…
+9b4f7466	No QR code found	QR-koodia ei löytynyt
+ddaf89bc	Already scanned	Luettu jo
+e0a8683c	Camera unavailable	Kamera ei käytettävissä
+2d4568ef	Note saved	Muistio tallennettu
+c22b95ca	Copied	Kopioitu
+28ea6981	Photo missing	Kuva puuttuu
+860015ae	Note not saved	Muistiota ei tallennettu
+b77f9aa9	Saving note	Tallennetaan…
+044e91fc	No text	Ei tekstiä
+cbee6f47	No songs	Ei kappaleita
+3dea8ec2	Slide to scroll	Vieritä pyyhkäisemällä
+a1667019	Scan complete	Luku valmis
+86cc7683	Inner · Auto scan	Sisä · Automaattiluku
+a50e2f97	Outer · Auto scan	Ulko · Automaattiluku
+e064a999	Making a QR code	Luodaan QR-koodia…
+ac1d1677	Scanning the photo	Luetaan kuvaa…
+701149b2	Try another photo	Kokeile toista kuvaa
+f998a626	Scan a photo	Skannaa kuva
+32797993	Frame the QR code	Kohdista QR-koodi ruutuun
+8199fce0	Text for your QR code	QR-koodin teksti
+f57d5a9c	To mixtape	Kasetille
+7da157fb	Retry	Uudelleen
+22da10f5	Rescan	Lue taas
+1af0ea89	Name	Nimi
+c4916c18	Email	S-posti
+1299d6e8	Phone	Puhelin
+b1b8061d	Address	Osoite
+74d1ddba	Start	Alku
+2569ce06	End	Loppu
+16aa0ee0	Place	Paikka
+f025aa15	Text	Teksti
+41e422a1	To	Saaja
+1cb27f6e	Other	Muu
+f63858e5	Text	Teksti
+9ddca59f	Playlist	Soittolista
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Yhteystieto
+c5ec0806	Phone	Puhelin
+ba0b03c4	Message	Tekstiviesti
+56ca7fa2	Location	Sijainti
+5a3bea3e	Event	Tapahtuma
+b4b5c31a	Every song	Kappaleittain
+d58450bc	Put in	Lisää
+480466a8	Slide show	Kuvaesitys
+2084c79e	Cut a sticker	Leikkaa tarra
+981e84a5	Adjust 3D	Säädä 3D
+b2444ffb	Back of the photo	Kääntöpuoli
+48bb3d88	Stop	Seis
+8a7e3f91	No photos	Ei kuvia
+6252fc8b	Can't open this photo	Kuvaa ei voi avata
+0add3143	Again	Taas
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Kuvat
+6cdbbab4	Prints	Kuvia
+631f5514	From	Lähde
+7e14af82	Not saved	Ei tallennettu
+4e511f37	Outer	Ulko
+86f57894	Inner	Sisä
+df0f0a18	Curtain	Verho
+90bad9df	Decorate	Koristele
+e95bd15d	Four	Neljä
+b6657035	Single	Yksi
+b21535b4	Original	Alkuperäinen
+265350c2	Shoot	Kuvaa
+c6a7ac91	Cancel	Peruuta
+e9faa5d9	Place	Aseta
+b5ee6fb9	Too long	Liian pitkä
+31bcee53	Stickers	Tarrat
+141cccd2	Pen	Kynä
+bd35afd1	Glitter	Kimalle
+3c81867f	Text	Teksti
+732419fc	Frames	Kehykset
+fe70cb27	Film	Filmi
+a63987bd	Redo	Uudelleen
+b6856689	Hand	Käsin
+e448aca9	Print	Painettu
+6f6c02d5	Bold	Lihava
+2623e702	Slow	Hidas
+25880ef8	Song length	Raidan kesto
+2e55afd2	Pause	Tauko
+9048cf0a	Replay	Näytä taas
+42d3b358	Continue	Jatka
+3a899fa7	White	Valkoinen
+66723047	Lines	Viivat
+7352800e	Squares	Ruudut
+f4199c1a	Kraft	Ruskea
+9cb4060a	Black	Musta
+adfc06c3	Chalkboard	Liitutaulu
+e500e222	Long	Pysty
+1319c8ef	Dots	Pisteet
+669c0145	Cover of the song	Kappaleen kansi
+491cdb63	Cover of the album	Albumin kansi
+487d55c7	Back	Taka
+5c6b59d3	Front	Etu
+9f19cc53	Layers	Tasot
+711da82a	Mirror drawing	Piirrä peilikuvana
+7cdaec2e	Show grid	Näytä ruudukko
+810975fa	Use as cover	Käytä kantena
+700f79c1	Replay drawing	Toista piirros
+823cec8b	New drawing	Uusi piirros
+aea79921	Hide other layer	Piilota toinen taso
+3fc18a38	Swap layers	Vaihda tasoja
+a211854b	Merge layers	Yhdistä tasot
+b655a9e0	Clear this layer	Tyhjennä taso
+a77e7269	Flip horizontally	Peilaa vaakaan
+0f55eacd	Flip vertically	Peilaa pystyyn
+8b5b9cec	Layer depth	Tasojen syvyys
+edffea33	Trace over it	Piirrä läpi
+2a27c7d3	Paste into drawing	Liitä piirrokseen
+ba5c4e93	Remove photo below	Poista pohjakuva
+1395c316	This song	Tämä kappale
+978573c0	This album	Tämä albumi
+f5c976a3	Not a cover	Ei kansi
+90f4c870	Flip	Peilaa
+30ea3f06	Duplicate	Monista
+8f0d2382	Save as stamp	Tallenna leimana
+9a585c92	Line	Viiva
+24f744bf	Box	Ruutu
+3bf6801e	Circle	Ympyrä
+f4d40170	Filled box	Täysi ruutu
+88328d5b	Filled circle	Täysi ympyrä
+c3871605	Throw away stamp	Hylkää leima
+54a024a8	Can't open this drawing	Piirrosta ei voi avata
+1132e0a4	Turn	Kierrä
+bdc8e391	None yet	Ei vielä
+cb44c124	My own	Omat
+fca26103	CRAYONS	VAHALIIDUT
+ec176ae7	New page	Uusi sivu
+153ba88d	Speed	Nopeus
+bd361a66	See-through pages	Läpikuultavat sivut
+bb32cc88	New flipbook	Uusi plärä
+ec813518	Follow the song	Kappaleen tahtiin
+139f8e73	Songs of {0}	Kappaleet: {0}
+dbf945e9	Count plays	Laske soitot
+dd60cb70	{0} day|{0} days	{0} päivä|{0} päivää
+4532a09e	{0} time|{0} times	{0} kerta|{0} kertaa
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Repäise
+769bb516	Clear memory	Tyhjennä muisti
+89c14991	Can't divide by 0	Nollalla ei voi jakaa
+4007bf08	Over 12 digits	Yli 12 numeroa
+048f8f49	No date	Ei päivää
+8e14c0ca	This day	Tälle päivälle
+d2b8e5af	Sticky note	Muistilappu
+b02e2cb4	Drawing	Piirros
+0f34aa8c	Diary	Päiväkirja
+8533633f	Flipbook	Plärä
+9573ac14	Voice	Ääni
+ac272c44	Today	Tänään
+98e618fa	Previous month	Edellinen kuukausi
+284fe4ae	Next month	Seuraava kuukausi
+e03b9a43	To-do for this day	Päivän tehtävät
+5b45e5a0	Special day	Merkkipäivä
+f95bcdce	Today	Tänään
+c2e4f916	in {0} day|in {0} days	{0} päivän päästä|{0} päivän päästä
+868ea4a8	{0} day ago|{0} days ago	{0} päivä sitten|{0} päivää sitten
+6a570f90	{0}/{1}	{1}.{0}.
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Kerran
+7ab3f15e	Every day	Joka päivä
+c3133494	Mon-Fri	ma–pe
+c6f23d62	Sat, Sun	la, su
+51c96aab	Snooze	Torkku
+97ba37f1	in {0} min	{0} min päästä
+9f729c7a	in {0} h {1} min	{0} t {1} min päästä
+efb7d464	in {0} d {1} h	{0} pv {1} t päästä
+ffb8927e	with music	musiikilla
+fc9f2121	with the bell	kellolla
+d54bf80a	Wake with the bell	Herätä kellolla
+084e08df	Wake with music	Herätä musiikilla
+923cd81b	HOUR	TUNTI
+c660918f	MIN	MIN
+fe17feb5	ON	ON
+1a171ea5	OFF	EI
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	SOI VAIN SOVELLUKSEN OLLESSA AUKI
+7a09c413	Special days	Päivät
+94d68eb8	Yearly	Vuosit.
+d859ddea	Delete	Poista
+8e9fc432	List is full	Lista täynnä
+6464a35e	New entry	Uusi merkintä
+cd019675	Clear done	Poista valmiit
+dba3c44e	Every year	Joka vuosi
+57bb9e75	Send as QR	Lähetä QR
+3612e6ee	Scan a QR code	Lue QR
+00e6d0d7	Ring the bell	Soita kelloa
+5716e4e8	Play music	Soita musiikkia
+f2b9779b	Once more	Vielä kerran
+d443aa6b	Reset	Nollaa
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	KIERROS / NOLLA
+c35a0180	START / STOP	ALKU / SEIS
+15799445	Sticky	Lappu
+c97cdda4	Draw	Piirros
+068653ea	Flip	Plärä
+3f62a771	No date	Ei päivää
+2dd26d62	Delete for good	Poista pysyvästi
+ee024a9b	Restore	Palauta
+bdd792a7	Open	Avaa
+bce3087e	Song at the time	Silloin soinut kappale
+a17fb97b	Weather	Sää
+0e59a57e	Stamp	Leima
+41349dca	Add a photo	Liitä kuva
+0f5d41f0	Previous page	Edellinen sivu
+999af100	Next page	Seuraava sivu
+e2d87b2e	Another day	Toinen päivä
+b9da9427	Sunny	Aurinko
+3504120d	Cloudy	Pilvi
+2614f826	Rain	Sade
+4b426d8c	Snow	Lumi
+d69ab96c	Wind	Tuuli
+09bae0fe	Fill	Koko
+8c322f4d	Left	Vasen
+ada46e27	Right	Oikea
+5cf997cc	Very good	Hyvin tehty
+9a7a61bd	Great!	Hienoa!
+1975a5bc	Super!	Mahtavaa!
+1edc8517	Thank you	Kiitos
+b162d1d5	Keep going	Jatka samoin
+a0a16c46	{1}, {0}	{1}{0}
+592b558e	Picture diary	Kuvapäiväkirja
+7f16b5a4	Today’s entry	Päivän merkintä
+769b0094	Can't open	Ei voi avata
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Kirjainruudut
+110142b5	Blank	Tyhjä
+cc1ad87c	Saved as UTF-8	Tallennettu UTF-8:na
+75cee92d	Redo	Tee uudelleen
+85f37037	Select all	Valitse kaikki
+1c233f60	Remove photo	Irrota kuva
+c05be597	Attach photo	Kiinnitä kuva
+030000c4	Phone	Puhelin
+31a1d58d	Computer	Tietokone
+de8e9348	Keyboard	Näppäimet
+d1f15a88	New sheet	Uusi arkki
+9e87101a	The photo is in the drawer	Kuva on laatikossa
+6f027b4c	The sheet is full	Arkki on täynnä
+f4b47139	Text too long to edit	Teksti on liian pitkä muokattavaksi
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	Minne
+eb63e275	Stick	Kiinnitä
+cc1054d8	Erase the time	Pyyhi aika
+5ff4b134	Erase all times	Pyyhi kaikki ajat
+aef4c25e	Plays the music on your SD card	Soittaa musiikkia SD-kortilta
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune ei käynnisty. Kopioi sovellus uudelleen SD-kortille.

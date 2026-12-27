@@ -1,0 +1,846 @@
+key	English	Mongolian
+# term: song = Дуу
+# term: artist = Дуучин
+# term: album = Цомог
+# term: cover = Нүүр
+# term: playlist = Жагсаалт
+# term: library = Сан
+# term: queue = Дараалал
+# term: drawer = Шургуулга
+# term: settings = Тохиргоо
+# term: favorites = Дуртай
+# term: shuffle = Холих
+# term: repeat = Давтах
+# term: lyrics = Дууны үг
+# term: file = Файл
+# term: folder = Хавтас
+# term: card = Карт
+# term: screen = Дэлгэц
+# term: memory = Санах ой
+# term: save = Хадгалах
+# term: saved = Хадгалав
+# term: add = Нэмэх
+# term: remove = Хасах
+# term: bin = Хог
+# term: delete = Устгах
+# term: tape = Кассет
+# term: recording = Бичлэг
+# term: note = Тэмдэглэл
+# term: drawing = Зураг
+# term: photo = Зураг
+# term: sticker = Наалт
+# term: flipbook = Хөдөлгөөнт ном
+b0ac4196	Play	Тоглуул
+dca0f492	Library	Сан
+4a7df85b	Queue	Дараалал
+d93fcbe7	Drawer	Шургуулга
+5762abce	Settings	Тохиргоо
+09a505fe	Albums	Цомог
+40f520f0	Songs	Дуу
+acf5733c	Artists	Дуучин
+4e62646f	Genres	Төрөл
+c89b7ad3	Folders	Хавтас
+6e593284	Playlists	Жагсаалт
+9c925cbd	Favorites	Дуртай
+dd21a09f	Recent	Сүүлийн
+f5c00cc1	No genre	Төрөлгүй
+0aa5c914	All	Бүгд
+e9fe8722	Shuffle	Холих
+d4cf0761	Clear	Хоослох
+7d4b1c10	Clear?	Хоослох уу?
+4d54bf84	Save	Хадгалах
+5f4c0b45	Saved	Хадгалав
+45121a44	Edit	Засах
+0545aeff	Add	Нэмэх
+0649fc0e	Done	Болсон
+aa54a45c	New playlist	Шинэ жагсаалт
+fc58196b	Next	Дараах
+f851b767	Added	Нэмэв
+bff2131e	Next	Дараах
+78832f38	Remove	Хасах
+90d8f41a	Throw away	Хаях
+936b8a09	Throw away?	Хаях уу?
+bd2457bd	↑ Up	↑ Дээш
+95acfad7	Repeat	Давтах
+8b0eef2f	Shuffle	Холих
+61850eba	Lyrics	Дууны үг
+16a632e5	Menu	Цэс
+f9c73a65	Off	Унтраа
+1e183115	On	Асаа
+d268f633	All	Бүгд
+4462ef40	One	Нэг
+44462428	Go to album	Цомог руу
+8ccb4efc	Lyrics timing	Үг тааруулах
+16c64ac2	A-B repeat	A-B давтах
+4da8fe75	Sleep timer	Унтах таймер
+c7ce9679	15 min	15 мин
+b62f6a69	30 min	30 мин
+dc778ddd	60 min	60 мин
+2f010ccd	90 min	90 мин
+493b0d6f	min	мин
+9b18cdb6	After this song	Энэ дууны дараа
+e94d12a0	Song info	Дууны тухай
+9103b524	Title	Нэр
+8fc8b527	Artist	Дуучин
+e94a18b9	Album	Цомог
+19a2aac6	Year	Он
+37e51c67	Track	Дугаар
+414ecb27	Length	Хугацаа
+20a96629	Format	Формат
+4a5769b2	Folder	Хавтас
+443cdaf8	File	Файл
+eb81196c	No music on the card	Карт дээр дуу алга
+a6d6f1ea	No favorites	Дуртай дуу алга
+df4e6401	Nothing played yet	Дуу тоглоогүй байна
+1d22518f	No playlists	Жагсаалт алга
+45477f02	Empty queue	Дараалал хоосон
+ce5ef316	Empty playlist	Хоосон жагсаалт
+58fa0411	Empty folder	Хоосон хавтас
+0b7aa466	No matches	Олдсонгүй
+5f44dbeb	Not playing	Дуу тоглоогүй
+7e19ca2b	Can't play this file	Файлыг тоглуулахгүй байна
+f8b23184	Loading	Уншиж байна
+3a3f5905	Space	Зай
+125792f3	Show	Үзэх
+ea67eccc	Screen	Дэлгэц
+16ba6df0	Sound	Дуу
+6b12c152	Controls	Удирдлага
+93d78b97	Card	Карт
+fb1e7d43	Theme	Загвар
+681bb438	Language	Хэл
+8e70aaed	Console language	Консолын хэл
+9ca447ae	Text size	Үсгийн хэмжээ
+16cde6ad	Normal	Ердийн
+8a398253	Large	Том
+0b2197ad	3D depth	3D гүн
+c5bd0f9c	Tilt to shine	Хазайхад гялалзах
+af1f5132	Movement	Хөдөлгөөн
+e2adfef1	Screen off	Дэлгэц унтрах
+209990ca	Never	Үгүй
+b367b8c5	30s	30 с
+c1a27a42	1m	1 мин
+549d8f7a	3m	3 мин
+1ea1d67e	Screen saver	Дэлгэц амраагч
+7271bc38	Clock	Цаг
+f6b3cdf4	Song	Дуу
+789e4c45	Analog	Зүүтэй
+75c1529d	Record	Пянз
+6138ac02	Night sky	Одтой шөнө
+3762f45c	Cassette	Кассет
+b482ae2c	Water clock	Усан цаг
+0b1d47ea	X  Turn off saver	X  Амраагчийг унтраах
+c22d431f	Screen saver off	Амраагч унтарлаа
+497cbe71	Startup	Эхлэл
+8c339a12	Sticky notes	Наадаг цаас
+a32d955c	Open	Нээлттэй
+3db43b04	Folded	Нугалсан
+ad8e9c6d	Add a note	Тэмдэглэл нэмэх
+56bd87e0	Picture	Зураг
+6c74bf83	With sound	Дуутай
+8c29ad46	Clicks	Товчны дуу
+8ea54697	Paused	Зогсоход
+dbbfd32c	Soft	Сул
+4bf7bdd3	Equalizer	Эквалайзер
+5f8118ac	Upper screen	Дээд дэлгэц
+ce27a3e0	Wheel	Хүрд
+96764664	List view	Жагсаалт
+98188795	Scene	Үзэгдэл
+2d744d74	Cover	Нүүр
+340bd0fa	Spectrum	Спектр
+cf44c376	Bass	Басс
+11a8c3ba	Treble	Өндөр
+295ca464	Vocal	Хоолой
+f2de9e5b	Late night	Шөнийн
+4ef7dcf6	Headphones	Чихэвч
+bdc12df2	Speakers	Чанга яригч
+bd129cdf	Custom	Өөрийн
+13107d1c	Volume leveling	Дууны хүч тэнцүүлэх
+336ab123	Song	Дуу
+136293be	Sound mode	Дууны горим
+ef886534	Radio	Радио
+c14394c8	Tape	Кассет
+ec06de2f	8-bit	8 бит
+c6d0c365	Karaoke	Караоке
+a0869d10	Output	Гаралт
+6a68c902	32 kHz	32 кГц
+efc4ec9e	47 kHz	47 кГц
+9e4a97a0	Main hand	Бичих гар
+f2cd84e0	Right	Баруун
+3c714f08	Left	Зүүн
+bc7c68c7	L/R when closed	Хаалттай үед L/R
+79225879	Hold L	L удаан
+ff3d72a9	Hold R	R удаан
+cf5af281	Hold ZL	ZL удаан
+5d5677b1	Hold ZR	ZR удаан
+cec9b587	Default	Үндсэн
+d87eda32	None	Байхгүй
+8be861c8	Play/pause	Тоглуул/түр зогс
+265341c8	Previous	Өмнөх
+b0bea80c	Next	Дараах
+4071e277	Back 5 s	5 с ухрах
+feb2028f	Forward 5 s	5 с урагш
+516c5a1c	Favorite	Дуртай
+8075716e	Search	Хайх
+3afc8b1c	Screens off	Дэлгэц унтраах
+ea86cb6b	Play on startup	Нээхэд тоглуулах
+ce22a94c	Music	Хөгжим
+dbdf6da9	Rescan card	Картыг дахин унших
+71d9be88	Toy leaflets	Тоглоомын заавар
+d3295240	Show again	Дахин үзэх
+523b497d	Songs	Дуу
+5a674186	Skipped files	Алгассан файл
+e6d540cb	Version	Хувилбар
+e5cc1e81	Credits	Бүтээгчид
+f4946cf7	Sun	Ня
+ad469255	Mon	Да
+852db12c	Tue	Мя
+e779fe40	Wed	Лх
+97902b5f	Thu	Пү
+c9f69ea5	Fri	Ба
+d846a6d5	Sat	Бя
+ffc00c04	S	Н
+c478f24c	M	Д
+776b0fae	T	М
+58944329	W	Л
+5ca59b38	T	П
+39954888	F	Б
+179aed30	S	Б
+5f504f7e	Sunday	Ням
+2f4b3608	Monday	Даваа
+d4baf722	Tuesday	Мягмар
+c169060b	Wednesday	Лхагва
+bda06ed3	Thursday	Пүрэв
+2723f534	Friday	Баасан
+056509cd	Saturday	Бямба
+39e588ca	January	1-р сар
+3f20382f	February	2-р сар
+60b2c19d	March	3-р сар
+5a7ae229	April	4-р сар
+cd07294d	May	5-р сар
+9c70e175	June	6-р сар
+8292bdd0	July	7-р сар
+68a3d5ba	August	8-р сар
+54f5854b	September	9-р сар
+18428864	October	10-р сар
+71ac0e51	November	11-р сар
+5eab6985	December	12-р сар
+44e27259	Jan	1-р
+c752e28e	Feb	2-р
+4883b43e	Mar	3-р
+28b555cc	Apr	4-р
+b87e6be0	May	5-р
+508795b2	Jun	6-р
+c4042c89	Jul	7-р
+6bfc47ba	Aug	8-р
+54b79b54	Sep	9-р
+582f7302	Oct	10-р
+99267dfa	Nov	11-р
+8862411e	Dec	12-р
+2ebf0162	Jan {0}	1/{0}
+77174ca3	Feb {0}	2/{0}
+7bd50f11	Mar {0}	3/{0}
+afb03789	Apr {0}	4/{0}
+5f5bf736	May {0}	5/{0}
+95beb07f	Jun {0}	6/{0}
+342ec836	Jul {0}	7/{0}
+ab78615f	Aug {0}	8/{0}
+ccf37ce3	Sep {0}	9/{0}
+50aeed8d	Oct {0}	10/{0}
+e5dc20e3	Nov {0}	11/{0}
+47fa3649	Dec {0}	12/{0}
+3357807d	The graphics chip has stopped	График чип зогслоо
+4e609a2b	Turn the console off and on again	Консолоо унтраагаад дахин асаана уу
+a37dc928	Details are saved on the SD card	Дэлгэрэнгүйг SD картанд хадгалав
+7322cb91	Added	Нэмэв
+be0f0b3d	Add all	Бүгдийг нэм
+d633b2e9	{0} song|{0} songs	{0} дуу|{0} дуу
+04862c81	{0} min	{0} мин
+d34cfd72	{0} h {1} min	{0} цаг {1} мин
+57253e7b	{0} h	{0} цаг
+66b36522	{0}, {1}	{1}, {0}
+4ca147f4	{0} {1}	{1} оны {0}
+6e100074	Loading {0}	Уншиж байна: {0}
+5cd4ecab	{0} added|{0} added	{0} дуу нэмэв|{0} дуу нэмэв
+a66992af	{0} song|{0} songs	{0} дуу|{0} дуу
+69b920a5	{0} album|{0} albums	{0} цомог|{0} цомог
+fdf57905	{0} artist|{0} artists	{0} дуучин|{0} дуучин
+8ca59c18	Stopped: too many files won't play	Олон файл тоглоогүй тул зогслоо
+2ade8a90	Heavy for this 3DS: it may skip	Энэ 3DS дээр дуу тасалдаж магадгүй
+1c2e4bb0	Too much for this 3DS: the sound skips	Энэ 3DS ачааллаа дийлэхгүй, дуу тасалдаж байна
+7205b718	No sound: restart the app	Дуугүй байна: аппыг дахин нээнэ үү
+65e57abc	Paused: headphones unplugged	Түр зогсов: чихэвч салсан
+129b1184	Paused: closed without headphones	Түр зогсов: чихэвчгүй хаасан
+371743e5	Unpacking · {0}%	Задалж байна · {0}%
+7aa8ca53	Going to {0} · {1}%	{0} руу шилжиж байна · {1}%
+1ea323cb	Card full	Карт дүүрсэн
+b8a0aca7	Can't write to the card	Карт руу бичих боломжгүй
+787e25ca	No card	Карт алга
+d4a8b5ef	{0} song added|{0} songs added	{0} дуу нэмэгдэв|{0} дуу нэмэгдэв
+d27df6fc	{0} song gone|{0} songs gone	{0} дуу алга болсон|{0} дуу алга болсон
+aafaec1e	Too many songs: some are left out	Хэт олон дуутай тул заримыг алгасав
+106756e5	Not enough memory	Санах ой хүрэхгүй
+f9c88859	Not changed	Өөрчлөгдөөгүй
+544b16f4	Only {0} song saved|Only {0} songs saved	Зөвхөн {0} дуу хадгалав|Зөвхөн {0} дуу хадгалав
+440f2405	Timer: any button stops it	Таймер: дурын товчоор зогсооно
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Сэрүүлэг: Y 5 мин хойшлуулна, бусад нь зогсооно
+a93616bc	File missing	Файл алга
+a7d07506	Password-protected	Нууц үгтэй
+c3ba5d58	Split archive	Хуваасан архив
+bda2c069	Format not supported	Формат дэмжихгүй
+8a70480d	Damaged file	Гэмтсэн файл
+d57f2f0a	Can't read the card	Карт унших боломжгүй
+5e3d869a	File too big	Файл хэт том
+22b45a3f	Too heavy for this 3DS	Энэ 3DS-д хэт хүнд
+111d6ee9	Stopped	Зогсов
+23e8202b	No answer from the camera	Камер хариу өгөхгүй байна
+059b4284	Photo not saved	Зураг хадгалагдсангүй
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X хальс эргүүлнэ, A зураг авна. Жижиг цонхыг товшвол харна
+36af5561	Tap its body and the lens looks at you	Их биеийг товшвол дуран тан руу харна
+fabe7c84	Tap a print to see it among the photos	Гарсан зургийг товшвол зургуудын дунд нээгдэнэ
+2496bf7c	Sorry!	Хоосон
+aaa22f56	try again	дахин оролд
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Бариулыг бүтэн нэг эргүүлбэл капсул гарна
+f9ce8184	Tap the slip to play the song on it	Цаасыг товшвол бичсэн дуу нь тоглоно
+b8bce023	Tap the slip that stands in front to see the last capsule again	Урд зогсох цаасыг товшвол сүүлчийн капсул дахин гарна
+65d3616b	Draw circles on a hub to wind the tape	Дамрыг тойруулж зурвал тууз ороогдоно
+53775c1b	Drag it to turn it. Press X for side B	Чирвэл эргэнэ. X дарвал B тал руу эргэнэ
+6863914b	Tap the pencil to take it out, a hub to put it back	Харандааг товшиж авна, дамрыг товшиж хийнэ
+479a2f58	Drag the case to turn it, tap it to open it	Хайрцгийг чирвэл эргэнэ, товшвол нээгдэнэ
+39a246e8	Turn the disc to wind. The red light is where it reads	Дискийг эргүүлж гүйлгэнэ. Улаан гэрэл уншиж буй газрыг заана
+f6f46365	Tap the pencil: the disc spins on it	Харандааг товшвол диск түүн дээр эргэнэ
+f974d706	Drag it to turn it. Tap the mat to put it straight	Чирвэл эргэнэ, дэвсгэрийг товшвол тэгширнэ
+da06911a	Tap the label: into the drive	Шошгыг товшвол уншигчид орно
+70544adb	Slide the tab on the back: the label is locked	Ар талын түгжээг гулсуулбал шошго түгжинэ
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y дарвал хөмрөгдөнө. Чирвэл хаашаа ч эргэнэ
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Түлхүүрийг мушгиж цэнэглэнэ. Модыг товшвол өөр аялгуу
+e3aabb60	Stickers from the drawer can take the snowman's place	Шургуулганы наалт цасан хүний оронд орж болно
+de2d6386	Turn the ring: the pieces of glass tumble	Цагиргийг эргүүлбэл шилний хэлтэрхий өнхөрнө
+268b17d5	Lean the console: they fall to that side	Консолыг хазайлгавал тэр тал руу унана
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Шилийг товшвол үсэрнэ, чирвэл зураг хөдөлнө
+d439d81e	Tap a name: another kind of switch goes in	Нэрийг товшвол өөр төрлийн свич орно
+daea3a55	Press slowly with the circle pad: its force is drawn	Circle Pad-аар аажуухан дарвал хүч нь зурагдана
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Дэвсгэрийг чирвэл эргэнэ, товшвол тэгширнэ
+ef80ffe9	Push the screen sideways or press X to rotate it	Толгойг хажуу тийш түлхэх буюу X дарвал дэлгэц хэвтэнэ
+caa020ff	A connects to TENA, where the paper plane is	A дарвал цаасан онгоцтой TENA-д холбогдоно
+1c66d44f	Turn the crank, or wind the key on the left and let go	Бариулыг эргүүлэх, эсвэл зүүн түлхүүрийг мушгиад тавина
+50a7f2cb	Tap the name to choose from all the tunes	Нэрийг товшвол бүх аялгуунаас сонгоно
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Цилиндрийг товшвол дэлгэгдэж, өөрөө аялгуу зохионо
+9573a898	Make a new tune	Шинэ аялгуу
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Хог дүүрсэн. Энэ аялгууг хаявал доторх хамгийн хуучин зүйл бүрмөсөн устана
+ef2ffafd	Keep	Үлдээх
+32a0b1e3	Move to bin	Хог руу
+cf901911	Tap the star on its strap: it becomes a heart	Оосрын одыг товшвол зүрх болно
+c23b08f5	Closed, press the side button twice: it rings	Хаалттай үед хажуугийн товчийг хоёр удаа дарвал дуугарна
+75f056db	Call 116 for the time. Hold * for silent mode	116 руу залгавал цаг хэлнэ. * удаан дарвал чимээгүй горим
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Микрофон руу үлээнэ. Зүүн талын тэмдэг мэдрэмжийг тохируулна
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Сувсыг товшвол өөр цаас, хажуугийн савааг товшвол өөр саваа
+52ddae9d	Drag the empty mat to turn all of it	Хоосон дэвсгэрийг чирвэл бүгд эргэнэ
+a4e7f192	Best	Дээд
+6afa2686	The yellow pumps are strongest in the middle	Шар шахуургын дунд хэсэг хамгийн хүчтэй
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Цэнхэр ирмэгээс барьвал хазайна, сумыг товшвол хөмрөгдөнө
+640f8f62	The sign at the left: bubbles that rise to the song	Зүүн талын тэмдэг: дууг дагаж хөөрөх бөмбөлөг
+8261e579	Take one end and swing it over to the side	Нэг үзүүрээс нь бариад хажуу тийш давуулна
+46899043	Tap the box: to the stairs, then into two hands	Хайрцгийг товшвол шат руу, дараа нь хоёр гарт
+309958b4	Tap the cover: the spring takes its colors	Нүүрийг товшвол пүрш түүний өнгийг авна
+bc21c7f3	The Red Bus	Улаан автобус
+71b3a318	The Last Bus	Сүүлчийн автобус
+024d617c	Hold one side down to see the next song	Нэг талыг дарж байвал дараагийн дуу харагдана
+93c4ff65	Press A while you do: that song plays	Дарсан хэвээр A дарвал тэр дуу тоглоно
+a1023cbe	Drag the mat to turn it: there is print on the back	Дэвсгэрийг чирвэл эргэнэ, ар талд ч бичиг бий
+ded6bd62	Tap a lens to look inside	Линзийг товшвол дотор нь харна
+4d8f6087	Pull the disc out at the top: the next one goes in	Дискийг дээрээс нь сугалбал дараагийнх нь орно
+85a7ef89	The last disc has the photos from the disposable camera	Сүүлчийн дискэнд камерын зураг бий
+6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
+b50fffad	Find PC	PC хайх
+05024610	Check PC address	PC хаяг шалгах
+bfa0f815	PC address	PC хаяг
+a2755184	Finding a PC	PC хайж байна
+2c5d3e26	Connecting	Холбож байна
+9f324b5b	Checking PC	PC шалгаж байна
+9d28b343	Checking pairing	Хослол шалгаж байна
+8e58f378	Files	Файлууд
+d2b143e9	Connected	Холбогдсон
+25c77634	Sending to PC	PC рүү илгээж байна
+a384f813	Receiving from PC	PC-ээс авч байна
+bc036823	Syncing	Синк
+24236f0f	Checking SD	SD шалгаж байна
+fe83f5bb	Starting Wi-Fi	Wi-Fi асааж байна
+0dafdc1f	Can't read SD	SD уншсангүй
+86a554bb	Damaged pairing	Хослол гэмтсэн
+56ad8f28	Ready	Бэлэн
+7a63052a	SD full	SD дүүрсэн
+9b779eae	Invalid address	Буруу хаяг
+c83d08e3	Lid closed	Таг хаалттай
+64596711	Disconnected	Салсан
+f5a516fa	Timed out	Хугацаа дуусав
+620e1498	Link lost	Тасарлаа
+b2741042	Pairing mismatch	Өөр PC-тэй хосолсон
+8111edb9	PC check failed	PC танигдсангүй
+94ba738f	Link error	Сүлжээний алдаа
+fb9bec77	Wi-Fi setup	Wi-Fi тохируулах
+e49f9f1d	Open Fliptune on PC	PC дээр Fliptune нээх
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	PC-тэй нэг сүлжээнд
+fe0a355a	Enter PC address	PC хаяг оруулах
+08a4a8a1	Check paired PC	Хосолсон PC шалгах
+eff1bcbd	Then, on the PC	Дахин холбоод PC дээр
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	PC сэрээх
+f9fe4959	Restart Fliptune	Fliptune дахин нээх
+8a09d020	Restart PC app	PC дээр дахин нээх
+82af0255	Power off 3DS	3DS унтраах
+fed499df	Check SD card	SD карт шалгах
+1f7c4704	Free space on SD	SD дээр зай гаргах
+22d7b86d	Reading pairing	Хослол уншиж байна
+f1132893	Paired PC	Хосолсон PC
+d9ee79f0	Same network	Нэг сүлжээ
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Шургуулга
+57ad8996	Tap the router	Чиглүүлэгчийг товших
+8d26e267	Tap Connect	«Холбох» товших
+4fbe3254	Open PC app	PC апп нээх
+4799fe2c	Put SD in PC	SD-г PC-д хийх
+d98cfe06	SD back in 3DS	SD-г 3DS-д буцаах
+f99456db	Turn 3DS on	3DS асаах
+f7752939	Done	Болсон
+acb6d12a	SD error	SD алдаа
+05d16a7c	File exists	Файл байна
+2c5aca8f	Canceled	Цуцлав
+72b5d522	Retry	Дахих
+af93bff1	Empty	Хоосон
+6171b369	Copy failed	Хуулаагүй
+f4f511fa	Refused	Татгалзав
+46db8d0f	After pairing	Хосолсны дараа
+ec9b5c5c	Canceling	Цуцалж байна
+a02af55f	PC remote	PC удирдлага
+18c0283b	Left	Үлдсэн
+a87d70f0	{0}/s	{0}/с
+a981dd11	Comparing lists	Жагсаалт тулгаж байна
+20db550d	Waiting for files	Файл хүлээж байна
+53107237	Song missing	Дуу олдсонгүй
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Одоо тоглож буй
+e0c1e7b6	Turn on sharing	Хуваалцахыг асаах
+51303b8e	No song	Дуу алга
+5eb68023	Saved in Notes	Тэмдэглэлд хадгалав
+dd73e98b	Note	Тэмдэглэл
+743c9b01	PC on this network	Энэ сүлжээний PC
+4bb30627	SD card	SD карт
+617927d4	SD paired	SD хослов
+7e228025	Not connected	Холбогдоогүй
+f4f38a86	Same network	Нэг сүлжээ
+af9168c4	Retry link	Дахин холбох
+f3cc32ba	My address	Миний хаяг
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Цуцлах
+68de51cf	B  Disconnect	B  Салгах
+a7e04814	A  Check SD	A  SD шалгах
+de2b6c35	A  Check SD	A  SD шалгах
+c8a5d7a9	A  Connect	A  Холбох
+804b252a	Y  Setup	Y  Тохиргоо
+0b0e8adc	Y  Next steps	Y  Дараах
+f8365148	Y  Address	Y  Хаяг
+f876949c	X  My PCs	X  Миний PC
+3d298e92	B  Back	B  Буцах
+da8bedc6	X  Remote	X  Удирдлага
+be3d6aa6	A  Cancel	A  Цуцлах
+bf3731a7	Y  Resume	Y  Үргэлжлүүлэх
+1b8c3ba2	Pause	Түр зогс
+8affd60e	Prev	Өмнөх
+30cc9b21	Mute	Дуугүй
+48beea5c	Y  Cover	Y  Нүүр
+c1941f68	Y  Lyrics	Y  Дууны үг
+69afaf09	Close	Хаах
+9977bce3	For	Хэнд
+6468990c	Date	Огноо
+37842c34	To side A	A тал руу
+c20c9dc2	To side B	B тал руу
+9b6dc52b	Play from here	Эндээс тоглуулах
+f3496563	Up	Дээш
+8e84519c	Down	Доош
+af183bf3	CD 80 min	CD 80 мин
+f4b8d838	Red	Улаан
+4af8c1a1	Blue	Цэнхэр
+e3b67b9a	Pink	Ягаан
+ace358f8	Wine	Хүрэн
+43b67182	Undo	Буцаах
+5229ea91	Add this song	Энэ дууг нэмэх
+ddfb61cd	Add the whole queue	Дарааллыг нэмэх
+4d8750c5	Write a title	Нэр бичих
+ccc6451b	Color	Өнгө
+602b80a1	New tape	Шинэ кассет
+7b8a0c0a	Eject	Гаргах
+a6f45917	Add songs	Дуу нэмэх
+1c548bae	Play	Тоглуул
+e003cafd	More	Өөр
+c0bc1fc9	Side A	A тал
+ce8d2ff1	Side B	B тал
+6b2d61c4	Empty book	Хоосон ном
+2305ee2c	Auto	Авто
+0b04acd4	Korean	Солонгос
+392ce32c	Japanese	Япон
+2ab6bf26	Chinese	Хятад
+fa02dedb	Western	Өрнөд
+4c14284a	Unfold the corner	Буланг тэнийлгэх
+37fd1e33	Fold the corner	Буланг нугалах
+e17e8c98	Contents	Гарчиг
+67810239	Find	Хайх
+d083dbe8	Enlarge	Томруулах
+ec803cf1	Wide	Өргөн
+f7d70fae	Paper	Цаас
+440837a8	White	Цагаан
+58ed7e7a	Cream	Шаргал
+8af82e7b	Night	Шөнө
+880886e9	Hold sideways	Хажуугаар барих
+5fbf63a1	Upper screen left	Дээд дэлгэц зүүн талд
+348b9ded	Upper screen right	Дээд дэлгэц баруун талд
+bcab0dc3	{0} s	{0} с
+795a0522	Auto page turn	Автоматаар эргүүлэх
+893952b1	Encoding	Кодчилол
+80ce4695	Plain text	Энгийн бичвэр
+454a0e98	Back to my place	Уншсан газраа очих
+e5b90ec5	Not found	Олдсонгүй
+1c235732	Picture too big	Зураг хэт том
+9838525a	Picture not supported	Зургийг дэмжихгүй
+2df465f7	Damaged picture	Гэмтсэн зураг
+e89bc7d6	Password-protected	Нууц үгтэй
+87969544	View-only HWP	Зөвхөн унших HWP
+5cccd6d5	Old HWP document	Хуучин HWP баримт
+85250d0d	Can't open RAR or 7Z	RAR, 7Z нээгдэхгүй
+771fbff5	Split ZIP file	Хуваасан ZIP
+89ffe545	Compression not supported	Шахалтыг дэмжихгүй
+3eed62cd	Book too big	Ном хэт том
+620799a1	Not on the card	Карт дээр алга
+0b8abddb	No books	Ном алга
+741a9b54	Searching	Хайж байна
+545a48d8	{0} page|{0} pages	{0} хуудас|{0} хуудас
+e84361f3	New	Шинэ
+903f2591	Start	Эхлэл
+c52f0dea	Page {0}	{0}-р хуудас
+c933c53c	Folded corner	Нугалсан булан
+4352c79b	needs {0}	{0} хэрэгтэй
+aa677505	up to {0} on this 3DS	энэ 3DS дээр дээд тал нь {0}
+38033abe	up to {0} {1}	дээд тал нь {0} {1}
+04de6bbe	Can't read this file	Файл унших боломжгүй
+f34b1c2b	Film files	Кино файл
+292ecf86	From the start	Эхнээс нь
+441965f8	Subtitles	Хадмал
+4642599d	Subtitle time −0.5	Хадмал −0.5 с
+b07ac493	Subtitle time +0.5	Хадмал +0.5 с
+245f86fa	Picture	Дүрс
+a56325c2	3D	3D
+74850a15	Play anyway	Ямар ч гэсэн тоглуулах
+944970e0	Rewind	Ухраах
+e9460db4	No films	Кино алга
+ae885513	Fill	Дүүрэн
+fb816f4f	Fit	Багтаах
+e5c5feb6	L|R	З|Б
+057362be	R|L	Б|З
+a8a54994	T|B	T|B
+677ed328	B|T	B|T
+d9927230	Left | Right	Зүүн | Баруун
+18154b3a	Right | Left	Баруун | Зүүн
+4df61210	Top | Bottom	Дээд | Доод
+707a08f2	Bottom | Top	Доод | Дээд
+d7d00187	Subtitle time {0}	Хадмал {0} с
+01c38bf1	Quality	Чанар
+9ebb08a8	Reload	Шинэчлэх
+b8031bd6	Effects	Эффект
+67661478	New copy	Шинэ хувь
+82e3622c	Rename	Нэр солих
+57d3ee73	Unpin	Салгах
+182440b5	Pin to song	Дуунд бэхлэх
+3855d14d	Bin	Хог
+414f4b9e	{0} s left	{0} с үлдэв
+8c1bdcb6	{0} min left	{0} мин үлдэв
+0c1459dd	High	Өндөр
+0334e6af	Standard	Ердийн
+1ade13e9	Too short	Хэт богино
+3eea17df	End of tape	Тууз дуусав
+51509468	Stopped	Зогсов
+7eb47e68	Mic stopped	Микрофон салав
+a11d9294	Card too slow	Карт удаан
+d695dbac	Bad tape	Кассет гэмтсэн
+ce5bb871	Check card	Карт шалгах
+dfda678b	Copying	Хуулж байна
+4e181063	Writing	Бичиж байна
+1321a1de	Recording	Бичиж байна
+59228aac	Blank tape	Хоосон кассет
+997111a1	Microphone	Микрофон
+2bb3b499	Recording	Бичлэг
+c1ad667b	Tapes	Кассет
+d7ae3c1b	No recordings	Бичлэг алга
+1bc57414	Recorder	Диктофон
+d98eefe4	No effect	Эффектгүй
+631400ff	Slow	Удаан
+72f0038e	Fast	Хурдан
+21b16825	Reverse	Урвуу
+f9b9d7e2	Robot	Робот
+f0d12c7e	Write	Бичих
+f0b27561	Now playing	Одоо тоглож буй
+c59babfd	To do	Ажил
+ec7f4215	Clipboard	Түр сан
+c4395836	Omit password	Нууц үггүй
+36e1d56f	Save password	Нууц үг хадгалах
+1312eb12	Scan now	Унших
+e32e9afd	Pick photo	Зураг сонгох
+617041ff	Flip cam	Солих
+b970804a	Make QR	QR үүсгэх
+00ce08a3	Save note	Тэмдэглэх
+f1bb18d8	Copy	Хуулах
+ef78eea9	Show QR	QR үзэх
+f437705d	Password	Нууц үг
+4e327072	To-do list	Ажилд нэмэх
+761ff238	Back	Буцах
+0faf3886	Previous	Өмнөх
+dbf932d6	Paste	Буулгах
+6e2c072b	Photo	Фото
+2054a828	Loading to-do list	Ажил ачаалж байна
+9b4f7466	No QR code found	QR код олдсонгүй
+ddaf89bc	Already scanned	Аль хэдийн уншсан
+e0a8683c	Camera unavailable	Камер асахгүй байна
+2d4568ef	Note saved	Хадгалав
+c22b95ca	Copied	Хуулав
+28ea6981	Photo missing	Зураг алга
+860015ae	Note not saved	Тэмдэглэл хадгалаагүй
+b77f9aa9	Saving note	Тэмдэглэж байна
+044e91fc	No text	Бичвэр алга
+cbee6f47	No songs	Дуу алга
+3dea8ec2	Slide to scroll	Гулсуулж гүйлгэнэ
+a1667019	Scan complete	Уншиж дуусав
+86cc7683	Inner · Auto scan	Дотор · Авто унших
+a50e2f97	Outer · Auto scan	Гадна · Авто унших
+e064a999	Making a QR code	QR код үүсгэж байна
+ac1d1677	Scanning the photo	Зургаас QR хайж байна
+701149b2	Try another photo	Өөр зураг сонгох
+f998a626	Scan a photo	Зураг уншуулах
+32797993	Frame the QR code	QR кодыг хүрээнд багтаах
+8199fce0	Text for your QR code	QR кодын бичвэр
+f57d5a9c	To mixtape	Кассет руу
+7da157fb	Retry	Дахих
+22da10f5	Rescan	Дахин унших
+1af0ea89	Name	Нэр
+c4916c18	Email	Имэйл
+1299d6e8	Phone	Утас
+b1b8061d	Address	Хаяг
+74d1ddba	Start	Эхлэх
+2569ce06	End	Дуусах
+16aa0ee0	Place	Газар
+f025aa15	Text	Бичвэр
+41e422a1	To	Хэнд
+1cb27f6e	Other	Бусад
+f63858e5	Text	Бичвэр
+9ddca59f	Playlist	Жагсаалт
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Харилцагч
+c5ec0806	Phone	Утас
+ba0b03c4	Message	Мессеж
+56ca7fa2	Location	Байршил
+5a3bea3e	Event	Үйл явдал
+b4b5c31a	Every song	Дуу бүрд
+d58450bc	Put in	Оруулах
+480466a8	Slide show	Слайд шоу
+2084c79e	Cut a sticker	Наалт хайчлах
+981e84a5	Adjust 3D	3D тааруулах
+b2444ffb	Back of the photo	Ар тал
+48bb3d88	Stop	Зогсоох
+8a7e3f91	No photos	Зураг алга
+6252fc8b	Can't open this photo	Зураг нээгдэхгүй
+0add3143	Again	Дахин
+1f58c968	Camera	Камер
+c74f8f88	Photos	Зураг
+6cdbbab4	Prints	Тоо
+631f5514	From	Хавтас
+7e14af82	Not saved	Хадгалсангүй
+4e511f37	Outer	Гадна
+86f57894	Inner	Дотор
+df0f0a18	Curtain	Хөшиг
+90bad9df	Decorate	Чимэх
+e95bd15d	Four	Дөрөв
+b6657035	Single	Нэг
+b21535b4	Original	Эх зураг
+265350c2	Shoot	Дарах
+c6a7ac91	Cancel	Цуцлах
+e9faa5d9	Place	Тавих
+b5ee6fb9	Too long	Хэт урт
+31bcee53	Stickers	Наалт
+141cccd2	Pen	Үзэг
+bd35afd1	Glitter	Гялтгар
+3c81867f	Text	Бичиг
+732419fc	Frames	Хүрээ
+fe70cb27	Film	Хальс
+a63987bd	Redo	Дахих
+b6856689	Hand	Бичмэл
+e448aca9	Print	Дармал
+6f6c02d5	Bold	Бүдүүн
+2623e702	Slow	Удаан
+25880ef8	Song length	Бүтэн дуу
+2e55afd2	Pause	Түр зогс
+9048cf0a	Replay	Дахин үзэх
+42d3b358	Continue	Үргэлжлүүлэх
+3a899fa7	White	Цагаан
+66723047	Lines	Шугамтай
+7352800e	Squares	Дөрвөлжин
+f4199c1a	Kraft	Бор
+9cb4060a	Black	Хар
+adfc06c3	Chalkboard	Самбар
+e500e222	Long	Урт
+1319c8ef	Dots	Цэг
+669c0145	Cover of the song	Дууны нүүр
+491cdb63	Cover of the album	Цомгийн нүүр
+487d55c7	Back	Ард
+5c6b59d3	Front	Урд
+9f19cc53	Layers	Давхарга
+711da82a	Mirror drawing	Тольдож зурах
+7cdaec2e	Show grid	Тор харуулах
+810975fa	Use as cover	Нүүр болгох
+700f79c1	Replay drawing	Зурсан явцыг үзэх
+823cec8b	New drawing	Шинэ зураг
+aea79921	Hide other layer	Нөгөө давхаргыг нуух
+3fc18a38	Swap layers	Давхарга солих
+a211854b	Merge layers	Давхарга нэгтгэх
+b655a9e0	Clear this layer	Давхарга цэвэрлэх
+a77e7269	Flip horizontally	Хэвтээ эргүүлэх
+0f55eacd	Flip vertically	Босоо эргүүлэх
+8b5b9cec	Layer depth	Давхаргын гүн
+edffea33	Trace over it	Давхарлаж зурах
+2a27c7d3	Paste into drawing	Зурагт буулгах
+ba5c4e93	Remove photo below	Доорх зургийг салгах
+1395c316	This song	Энэ дуу
+978573c0	This album	Энэ цомог
+f5c976a3	Not a cover	Нүүр биш
+90f4c870	Flip	Тольдох
+30ea3f06	Duplicate	Хуулбарлах
+8f0d2382	Save as stamp	Тамга болгох
+9a585c92	Line	Шугам
+24f744bf	Box	Дөрвөлжин
+3bf6801e	Circle	Тойрог
+f4d40170	Filled box	Будсан дөрвөлжин
+88328d5b	Filled circle	Дугуй
+c3871605	Throw away stamp	Тамга хаях
+54a024a8	Can't open this drawing	Зураг нээгдэхгүй
+1132e0a4	Turn	Эргүүлэх
+bdc8e391	None yet	Алга
+cb44c124	My own	Минийх
+fca26103	CRAYONS	ЛАВАН ХАРАНДАА
+ec176ae7	New page	Шинэ хуудас
+153ba88d	Speed	Хурд
+bd361a66	See-through pages	Нэвт харагдах хуудас
+bb32cc88	New flipbook	Шинэ хөдөлгөөнт ном
+ec813518	Follow the song	Дууны хэмнэлээр
+139f8e73	Songs of {0}	Дуу: {0}
+dbf945e9	Count plays	Сонссон тоо
+dd60cb70	{0} day|{0} days	{0} өдөр|{0} өдөр
+4532a09e	{0} time|{0} times	{0} удаа|{0} удаа
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Таслах
+769bb516	Clear memory	Санах ой цэвэрлэх
+89c14991	Can't divide by 0	0-д хувааж болохгүй
+4007bf08	Over 12 digits	12 орноос хэтрэв
+048f8f49	No date	Огноогүй
+8e14c0ca	This day	Энэ өдөрт
+d2b8e5af	Sticky note	Наадаг цаас
+b02e2cb4	Drawing	Зураг
+0f34aa8c	Diary	Өдр. дэвтэр
+8533633f	Flipbook	Хөдөлгөөнт ном
+9573ac14	Voice	Яриа
+ac272c44	Today	Өнөөдөр
+98e618fa	Previous month	Өмнөх сар
+284fe4ae	Next month	Дараа сар
+e03b9a43	To-do for this day	Энэ өдрийн ажил
+5b45e5a0	Special day	Тэмдэглэлт өдөр
+f95bcdce	Today	Өнөөдөр
+c2e4f916	in {0} day|in {0} days	{0} хоногт|{0} хоногт
+868ea4a8	{0} day ago|{0} days ago	{0} хоног өмнө|{0} хоног өмнө
+6a570f90	{0}/{1}	{0}/{1}
+b0909ef4	{0}/{1}/{2}	{2}/{0}/{1}
+3d5e98e2	Once	Нэг удаа
+7ab3f15e	Every day	Өдөр бүр
+c3133494	Mon-Fri	Да–Ба
+c6f23d62	Sat, Sun	Бя, Ня
+51c96aab	Snooze	Хойшлуулах
+97ba37f1	in {0} min	{0} мин дараа
+9f729c7a	in {0} h {1} min	{0} цаг {1} мин дараа
+efb7d464	in {0} d {1} h	{0} ө {1} цаг дараа
+ffb8927e	with music	хөгжмөөр
+fc9f2121	with the bell	хонхоор
+d54bf80a	Wake with the bell	Хонхоор сэрээх
+084e08df	Wake with music	Хөгжмөөр сэрээх
+923cd81b	HOUR	ЦАГ
+c660918f	MIN	МИН
+fe17feb5	ON	АСАА
+1a171ea5	OFF	УНТР
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	ЗӨВХӨН АПП НЭЭЛТТЭЙ ҮЕД ДУУГАРНА
+7a09c413	Special days	Өдрүүд
+94d68eb8	Yearly	Жил бүр
+d859ddea	Delete	Устгах
+8e9fc432	List is full	Жагсаалт дүүрсэн
+6464a35e	New entry	Шинэ мөр
+cd019675	Clear done	Дууссаныг хасах
+dba3c44e	Every year	Жил бүр
+57bb9e75	Send as QR	QR илгээх
+3612e6ee	Scan a QR code	QR унших
+00e6d0d7	Ring the bell	Хонх дуугаргах
+5716e4e8	Play music	Хөгжим тоглуулах
+f2b9779b	Once more	Дахиад
+d443aa6b	Reset	Тэглэх
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	ТОЙРОГ / ТЭГ
+c35a0180	START / STOP	ЭХЛЭХ / ЗОГСОХ
+15799445	Sticky	Наалт
+c97cdda4	Draw	Зураг
+068653ea	Flip	Ном
+3f62a771	No date	Огноогүй
+2dd26d62	Delete for good	Бүрмөсөн устгах
+ee024a9b	Restore	Сэргээх
+bdd792a7	Open	Нээх
+bce3087e	Song at the time	Тэр үеийн дуу
+a17fb97b	Weather	Цаг агаар
+0e59a57e	Stamp	Тамга
+41349dca	Add a photo	Зураг наах
+0f5d41f0	Previous page	Өмнөх хуудас
+999af100	Next page	Дараах хуудас
+e2d87b2e	Another day	Өөр өдөр
+b9da9427	Sunny	Нартай
+3504120d	Cloudy	Үүлтэй
+2614f826	Rain	Бороо
+4b426d8c	Snow	Цас
+d69ab96c	Wind	Салхи
+09bae0fe	Fill	Бүтэн
+8c322f4d	Left	Зүүн
+ada46e27	Right	Баруун
+5cf997cc	Very good	Маш сайн
+9a7a61bd	Great!	Гоё байна!
+1975a5bc	Super!	Онц!
+1edc8517	Thank you	Баярлалаа
+b162d1d5	Keep going	Үргэлжлүүл
+a0a16c46	{1}, {0}	{0}/{1}
+592b558e	Picture diary	Зурагт дэвтэр
+7f16b5a4	Today’s entry	Өдрийн тэмдэглэл
+769b0094	Can't open	Нээгдэхгүй
+333baef8	{0} KB	{0} КБ
+c3b2d078	{0} MB	{0} МБ
+e4b22c85	Letter squares	Үсгийн нүд
+110142b5	Blank	Хоосон
+cc1ad87c	Saved as UTF-8	UTF-8-аар хадгалав
+75cee92d	Redo	Дахих
+85f37037	Select all	Бүгдийг сонгох
+1c233f60	Remove photo	Зургийг салгах
+c05be597	Attach photo	Зураг хавсаргах
+030000c4	Phone	Утас
+31a1d58d	Computer	Компьютер
+de8e9348	Keyboard	Товчлуур
+d1f15a88	New sheet	Шинэ цаас
+9e87101a	The photo is in the drawer	Зураг шургуулгад байна
+6f027b4c	The sheet is full	Цаас дүүрсэн
+f4b47139	Text too long to edit	Засахад хэт урт бичвэр
+a1e1bff3	{1}/{0}	{0}/{1}
+30490998	Stick to	Наах газар
+eb63e275	Stick	Наах
+cc1054d8	Erase the time	Цагийг арилгах
+5ff4b134	Erase all times	Бүх цагийг арилгах
+aef4c25e	Plays the music on your SD card	SD картын хөгжим тоглуулна
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune эхлэхгүй байна. Аппыг SD карт руу дахин хуулна уу.

@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: GPL-3.0-only
+# What the installed version (.cia) tells the console about itself. tools/cia/rsf.py fills in the three lists between @: the
+# kernel calls, the services and the modules behind them are read from the finished program, so none can be forgotten.
+# Where nothing is said, the values are those that Luma3DS gives a .3dsx (sysmodules/loader/source/hbldr.c), so that both
+# kinds of the player run under the same conditions.
+
+BasicInfo:
+  Title: "Fliptune"
+  ProductCode: "CTR-P-FLIP"
+  Logo: Homebrew
+
+RomFs:
+  RootPath: "$(ROMFS)"
+
+TitleInfo:
+  Category: Application
+  # Outside the numbers of titles that were sold (0x300 to 0xF7FFF) and in no entry of Universal-Updater's list (2026-12-25).
+  # It must never change: a player with another number would be installed beside the old one.
+  UniqueId: 0xFBEA7
+
+Option:
+  UseOnSD: true
+  FreeProductCode: true
+  MediaFootPadding: false
+  EnableCrypt: false
+  EnableCompress: true
+
+AccessControlInfo:
+  CoreVersion: 2
+  DescVersion: 2
+  ReleaseKernelMajor: "02"
+  ReleaseKernelMinor: "44"                # system 8.0: from here on the kernel maps linear memory at 0x30000000
+  UseExtSaveData: false
+  FileSystemAccess:
+    - DirectSdmc
+
+  MemoryType: Application
+  SystemMode: 64MB                      # more would restart the console and close the HOME menu
+  IdealProcessor: 0
+  AffinityMask: 1
+  Priority: 16                          # the main thread at 0x30, as under the Homebrew Launcher
+  MaxCpu: 0xD9                          # up to 89 % of the second core; the program asks for 25
+  HandleTableSize: 0x200
+  DisableDebug: false
+  EnableForceDebug: false
+  CanWriteSharedPage: true
+  CanUsePrivilegedPriority: false
+  CanUseNonAlphabetAndNumber: true
+  PermitMainFunctionArgument: true
+  CanShareDeviceMemory: true
+  RunnableOnSleep: false
+  SpecialMemoryArrange: true
+
+  # New consoles: all of the memory and the third core; the program asks for the faster clock itself, and only when it needs it
+  SystemModeExt: 124MB
+  CpuSpeed: 268MHz
+  EnableL2Cache: false
+  CanAccessCore2: true
+
+  IORegisterMapping:
+    - 1ff00000-1ff7ffff                 # memory of the DSP
+  MemoryMapping:
+    - 1f000000-1f5fffff:r               # memory of the picture chip
+
+  SystemCallAccess:
+@calls@
+
+  ServiceAccessControl:
+@services@
+
+SystemControlInfo:
+  SaveDataSize: 0KB
+  RemasterVersion: $(MAJOR)
+  StackSize: 0x1000                     # only for the first lines of libctru; the real one is __stacksize__ in sys.c
+
+  Dependency:
+@modules@

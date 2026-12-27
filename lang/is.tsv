@@ -1,0 +1,852 @@
+key	English	Icelandic
+# term: song = lag
+# term: artist = flytjandi
+# term: album = plata
+# term: cover = umslag
+# term: playlist = spilunarlisti
+# term: library = safn
+# term: queue = biðröð
+# term: drawer = skúffa
+# term: settings = stillingar
+# term: favorites = eftirlæti
+# term: shuffle, mix = stokka
+# term: repeat = endurtaka
+# term: lyrics = texti
+# term: sound effect = hljóðbrella
+# term: file = skrá
+# term: folder = mappa
+# term: card = kort
+# term: console = tölva
+# term: screen = skjár
+# term: screen saver = skjávari
+# term: memory = minni
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connect, connection = tengja, tenging
+# term: pairing = pörun
+# term: save, saved = vista, vistað
+# term: add, added = bæta við, bætt við
+# term: remove = fjarlægja
+# term: throw away, bin = henda, rusl
+# term: delete = eyða
+# term: tape = snælda
+# term: recording = upptaka
+# term: note, slip, sticky notes = minnispunktur, miði, minnismiðar
+# term: to do = verkefni
+# term: drawing, picture, photo = teikning, mynd, ljósmynd
+# term: sticker, stamp = límmiði, stimpill
+# term: flip book = flettibók
+b0ac4196	Play	Spila
+dca0f492	Library	Safn
+4a7df85b	Queue	Biðröð
+d93fcbe7	Drawer	Skúffa
+5762abce	Settings	Stillingar
+09a505fe	Albums	Plötur
+40f520f0	Songs	Lög
+acf5733c	Artists	Flytjendur
+4e62646f	Genres	Stefnur
+c89b7ad3	Folders	Möppur
+6e593284	Playlists	Listar
+9c925cbd	Favorites	Eftirlæti
+dd21a09f	Recent	Nýlegt
+f5c00cc1	No genre	Óflokkað
+0aa5c914	All	Öll
+e9fe8722	Shuffle	Stokka
+d4cf0761	Clear	Tæma
+7d4b1c10	Clear?	Tæma?
+4d54bf84	Save	Vista
+5f4c0b45	Saved	Vistað
+45121a44	Edit	Breyta
+0545aeff	Add	+
+0649fc0e	Done	Lokið
+aa54a45c	New playlist	Nýr listi
+fc58196b	Next	Næst
+f851b767	Added	Í röð
+bff2131e	Next	Næst
+78832f38	Remove	Fjarlægja
+90d8f41a	Throw away	Henda
+936b8a09	Throw away?	Henda?
+bd2457bd	↑ Up	↑ Upp
+95acfad7	Repeat	Síspila
+8b0eef2f	Shuffle	Stokka
+61850eba	Lyrics	Texti
+16a632e5	Menu	Valmynd
+f9c73a65	Off	Af
+1e183115	On	Á
+d268f633	All	Öll
+4462ef40	One	Eitt
+44462428	Go to album	Á plötu
+8ccb4efc	Lyrics timing	Tímasetja texta
+16c64ac2	A-B repeat	Endurtaka A-B
+4da8fe75	Sleep timer	Svefntími
+c7ce9679	15 min	15 mín
+b62f6a69	30 min	30 mín
+dc778ddd	60 min	60 mín
+2f010ccd	90 min	90 mín
+493b0d6f	min	mín
+9b18cdb6	After this song	Eftir þetta lag
+e94d12a0	Song info	Um lagið
+9103b524	Title	Titill
+8fc8b527	Artist	Flytjandi
+e94a18b9	Album	Plata
+19a2aac6	Year	Ár
+37e51c67	Track	Númer
+414ecb27	Length	Lengd
+20a96629	Format	Snið
+4a5769b2	Folder	Mappa
+443cdaf8	File	Skrá
+eb81196c	No music on the card	Engin tónlist á kortinu
+a6d6f1ea	No favorites	Ekkert í eftirlæti
+df4e6401	Nothing played yet	Ekkert spilað enn
+1d22518f	No playlists	Engir spilunarlistar
+45477f02	Empty queue	Biðröðin er tóm
+ce5ef316	Empty playlist	Tómur listi
+58fa0411	Empty folder	Tóm mappa
+0b7aa466	No matches	Ekkert fannst
+5f44dbeb	Not playing	Ekkert í spilun
+7e19ca2b	Can't play this file	Ekki hægt að spila skrána
+f8b23184	Loading	Les…
+3a3f5905	Space	Bil
+125792f3	Show	Sýna
+ea67eccc	Screen	Skjár
+16ba6df0	Sound	Hljóð
+6b12c152	Controls	Stýring
+93d78b97	Card	Kort
+fb1e7d43	Theme	Þema
+681bb438	Language	Tungumál
+8e70aaed	Console language	Tungumál tölvu
+9ca447ae	Text size	Leturstærð
+16cde6ad	Normal	Venjuleg
+8a398253	Large	Stór
+0b2197ad	3D depth	3D-dýpt
+c5bd0f9c	Tilt to shine	Glampi við halla
+af1f5132	Movement	Hreyfing
+e2adfef1	Screen off	Slökkva á skjá
+209990ca	Never	Aldrei
+b367b8c5	30s	30 s
+c1a27a42	1m	1 mín
+549d8f7a	3m	3 mín
+1ea1d67e	Screen saver	Skjávari
+7271bc38	Clock	Klukka
+f6b3cdf4	Song	Lag
+789e4c45	Analog	Vísar
+75c1529d	Record	Plata
+6138ac02	Night sky	Stjörnuhiminn
+3762f45c	Cassette	Snælda
+b482ae2c	Water clock	Vatnsklukka
+0b1d47ea	X  Turn off saver	X  Slökkva á skjávara
+c22d431f	Screen saver off	Slökkt á skjávara
+497cbe71	Startup	Ræsing
+8c339a12	Sticky notes	Minnismiðar
+a32d955c	Open	Opinn
+3db43b04	Folded	Brotinn
+ad8e9c6d	Add a note	Festa miða
+56bd87e0	Picture	Mynd
+6c74bf83	With sound	Með hljóði
+8c29ad46	Clicks	Smellir
+8ea54697	Paused	Í hléi
+dbbfd32c	Soft	Lágt
+4bf7bdd3	Equalizer	Tónjafnari
+5f8118ac	Upper screen	Efri skjár
+ce27a3e0	Wheel	Hjól
+96764664	List view	Listi
+98188795	Scene	Svið
+2d744d74	Cover	Umslag
+340bd0fa	Spectrum	Tíðniróf
+cf44c376	Bass	Bassi
+11a8c3ba	Treble	Diskantur
+295ca464	Vocal	Söngur
+f2de9e5b	Late night	Næturstilling
+4ef7dcf6	Headphones	Heyrnartól
+bdc12df2	Speakers	Hátalarar
+bd129cdf	Custom	Sérsniðið
+13107d1c	Volume leveling	Jafna hljóðstyrk
+336ab123	Song	Lag
+136293be	Sound mode	Hljóðbrella
+ef886534	Radio	Útvarp
+c14394c8	Tape	Band
+ec06de2f	8-bit	8 bita
+c6d0c365	Karaoke	Karókí
+a0869d10	Output	Úttak
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Skrifhönd
+f2cd84e0	Right	Hægri
+3c714f08	Left	Vinstri
+bc7c68c7	L/R when closed	L/R með lokið niðri
+79225879	Hold L	Halda L
+ff3d72a9	Hold R	Halda R
+cf5af281	Hold ZL	Halda ZL
+5d5677b1	Hold ZR	Halda ZR
+cec9b587	Default	Sjálfgefið
+d87eda32	None	Ekkert
+8be861c8	Play/pause	Spila/hlé
+265341c8	Previous	Fyrra
+b0bea80c	Next	Næsta
+4071e277	Back 5 s	Aftur 5 s
+feb2028f	Forward 5 s	Áfram 5 s
+516c5a1c	Favorite	Eftirlæti
+8075716e	Search	Leita
+3afc8b1c	Screens off	Slökkva á skjám
+ea86cb6b	Play on startup	Spila við ræsingu
+ce22a94c	Music	Tónlist
+dbdf6da9	Rescan card	Lesa kort aftur
+71d9be88	Toy leaflets	Leiðbeiningar
+d3295240	Show again	Sýna aftur
+523b497d	Songs	Lög
+5a674186	Skipped files	Skrám sleppt
+e6d540cb	Version	Útgáfa
+e5cc1e81	Credits	Leyfi
+f4946cf7	Sun	su
+ad469255	Mon	má
+852db12c	Tue	þr
+e779fe40	Wed	mi
+97902b5f	Thu	fi
+c9f69ea5	Fri	fö
+d846a6d5	Sat	la
+ffc00c04	S	S
+c478f24c	M	M
+776b0fae	T	Þ
+58944329	W	M
+5ca59b38	T	F
+39954888	F	F
+179aed30	S	L
+5f504f7e	Sunday	sunnudagur
+2f4b3608	Monday	mánudagur
+d4baf722	Tuesday	þriðjudagur
+c169060b	Wednesday	miðvikudagur
+bda06ed3	Thursday	fimmtudagur
+2723f534	Friday	föstudagur
+056509cd	Saturday	laugardagur
+39e588ca	January	janúar
+3f20382f	February	febrúar
+60b2c19d	March	mars
+5a7ae229	April	apríl
+cd07294d	May	maí
+9c70e175	June	júní
+8292bdd0	July	júlí
+68a3d5ba	August	ágúst
+54f5854b	September	september
+18428864	October	október
+71ac0e51	November	nóvember
+5eab6985	December	desember
+44e27259	Jan	jan.
+c752e28e	Feb	feb.
+4883b43e	Mar	mars
+28b555cc	Apr	apr.
+b87e6be0	May	maí
+508795b2	Jun	júní
+c4042c89	Jul	júlí
+6bfc47ba	Aug	ágú.
+54b79b54	Sep	sep.
+582f7302	Oct	okt.
+99267dfa	Nov	nóv.
+8862411e	Dec	des.
+2ebf0162	Jan {0}	{0}. jan.
+77174ca3	Feb {0}	{0}. feb.
+7bd50f11	Mar {0}	{0}. mars
+afb03789	Apr {0}	{0}. apr.
+5f5bf736	May {0}	{0}. maí
+95beb07f	Jun {0}	{0}. júní
+342ec836	Jul {0}	{0}. júlí
+ab78615f	Aug {0}	{0}. ágú.
+ccf37ce3	Sep {0}	{0}. sep.
+50aeed8d	Oct {0}	{0}. okt.
+e5dc20e3	Nov {0}	{0}. nóv.
+47fa3649	Dec {0}	{0}. des.
+3357807d	The graphics chip has stopped	Skjákubburinn er hættur að svara
+4e609a2b	Turn the console off and on again	Slökktu á tölvunni og kveiktu aftur
+a37dc928	Details are saved on the SD card	Nánari upplýsingar á SD-kortinu
+7322cb91	Added	Bætt við
+be0f0b3d	Add all	+ Öll
+d633b2e9	{0} song|{0} songs	{0} lag|{0} lög
+04862c81	{0} min	{0} mín
+d34cfd72	{0} h {1} min	{0} klst. {1} mín
+57253e7b	{0} h	{0} klst.
+66b36522	{0}, {1}	{0} {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Les {0}
+5cd4ecab	{0} added|{0} added	Bætt við: {0}|Bætt við: {0}
+a66992af	{0} song|{0} songs	{0} lag|{0} lög
+69b920a5	{0} album|{0} albums	{0} plata|{0} plötur
+fdf57905	{0} artist|{0} artists	{0} flytjandi|{0} flytjendur
+8ca59c18	Stopped: too many files won't play	Stopp: of margar villur í spilun
+2ade8a90	Heavy for this 3DS: it may skip	Hljóð gæti hökt á þessari 3DS
+1c2e4bb0	Too much for this 3DS: the sound skips	Hljóð höktir: of mikið álag á 3DS
+7205b718	No sound: restart the app	Ekkert hljóð: endurræstu forritið
+65e57abc	Paused: headphones unplugged	Hlé: heyrnartól tekin úr sambandi
+129b1184	Paused: closed without headphones	Hlé: tölvu lokað án heyrnartóla
+371743e5	Unpacking · {0}%	Afþjappar · {0}%
+7aa8ca53	Going to {0} · {1}%	Fer á {0} · {1}%
+1ea323cb	Card full	Kort fullt
+b8a0aca7	Can't write to the card	Ekki hægt að skrifa á kortið
+787e25ca	No card	Ekkert kort
+d4a8b5ef	{0} song added|{0} songs added	{0} nýtt lag|{0} ný lög
+d27df6fc	{0} song gone|{0} songs gone	{0} lag vantar|{0} lög vantar
+aafaec1e	Too many songs: some are left out	Of mörg lög: sumum sleppt
+106756e5	Not enough memory	Of lítið minni
+f9c88859	Not changed	Óbreytt
+544b16f4	Only {0} song saved|Only {0} songs saved	Aðeins {0} lag vistað|Aðeins {0} lög vistuð
+440f2405	Timer: any button stops it	Tímamælir: allir hnappar stöðva
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Vekjari: Y frestar um 5 mín, aðrir stöðva
+a93616bc	File missing	Skrá vantar
+a7d07506	Password-protected	Varið með lykilorði
+c3ba5d58	Split archive	Skipt safnskrá
+bda2c069	Format not supported	Snið ekki stutt
+8a70480d	Damaged file	Skemmd skrá
+d57f2f0a	Can't read the card	Ekki hægt að lesa kortið
+5e3d869a	File too big	Of stór skrá
+22b45a3f	Too heavy for this 3DS	Of þungt fyrir þessa 3DS
+111d6ee9	Stopped	Stöðvað
+23e8202b	No answer from the camera	Myndavélin svarar ekki
+059b4284	Photo not saved	Mynd ekki vistuð
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X spólar filmunni, A tekur mynd. Snertu litla gluggann til að horfa í gegn
+36af5561	Tap its body and the lens looks at you	Snertu myndavélina: linsan snýr að þér
+fabe7c84	Tap a print to see it among the photos	Snertu mynd til að sjá hana meðal myndanna
+2496bf7c	Sorry!	Tap
+aaa22f56	try again	reyndu aftur
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Snúðu sveifinni heilan hring og hylki kemur út
+f9ce8184	Tap the slip to play the song on it	Snertu miðann til að spila lagið á honum
+b8bce023	Tap the slip that stands in front to see the last capsule again	Snertu miðann sem stendur fremst til að sjá síðasta hylkið aftur
+65d3616b	Draw circles on a hub to wind the tape	Teiknaðu hringi í gatinu til að spóla
+53775c1b	Drag it to turn it. Press X for side B	Dragðu til að snúa. Ýttu á X fyrir hlið B
+6863914b	Tap the pencil to take it out, a hub to put it back	Snertu blýantinn til að taka hann úr og gat til að setja hann í
+479a2f58	Drag the case to turn it, tap it to open it	Dragðu hulstrið til að snúa því, snertu það til að opna
+39a246e8	Turn the disc to wind. The red light is where it reads	Snúðu disknum til að spóla. Rauða ljósið sýnir hvar lesið er
+f6f46365	Tap the pencil: the disc spins on it	Snertu blýantinn og diskurinn snýst á honum
+f974d706	Drag it to turn it. Tap the mat to put it straight	Dragðu til að snúa. Snertu mottuna til að rétta af
+da06911a	Tap the label: into the drive	Snertu miðann til að setja í drifið
+70544adb	Slide the tab on the back: the label is locked	Renndu flipanum aftan á til að læsa miðanum
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y setur hana á hvolf. Dragðu til að snúa henni í allar áttir
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Snúðu lyklinum til að trekkja. Snertu viðinn til að fá annað lag
+e3aabb60	Stickers from the drawer can take the snowman's place	Límmiðar úr skúffunni geta komið í stað snjókarlsins
+de2d6386	Turn the ring: the pieces of glass tumble	Snúðu hringnum: glerbrotin velta
+268b17d5	Lean the console: they fall to that side	Hallaðu tölvunni: þau falla til þeirrar hliðar
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Snertu glerið: þau hoppa. Dragðu: myndin hreyfist
+d439d81e	Tap a name: another kind of switch goes in	Snertu nafn til að skipta um rofa
+daea3a55	Press slowly with the circle pad: its force is drawn	Ýttu hægt með hringpúðanum: krafturinn teiknast
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Dragðu mottuna til að snúa. Snertu mottuna til að rétta af
+ef80ffe9	Push the screen sideways or press X to rotate it	Ýttu hausnum til hliðar eða ýttu á X: skjárinn leggst
+caa020ff	A connects to TENA, where the paper plane is	A tengist TENA, þar sem pappírsflugvélin er
+1c66d44f	Turn the crank, or wind the key on the left and let go	Snúðu sveifinni eða trekktu upp með lyklinum vinstra megin
+50a7f2cb	Tap the name to choose from all the tunes	Snertu nafnið til að velja úr öllum lögunum
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Snertu valsinn: hann opnast og þú býrð til lag
+9573a898	Make a new tune	Nýtt lag
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Ruslið er fullt. Ef lagið fer þangað hverfur það elsta þar fyrir fullt og allt
+ef2ffafd	Keep	Halda
+32a0b1e3	Move to bin	Í ruslið
+cf901911	Tap the star on its strap: it becomes a heart	Snertu stjörnuna á bandinu: hún verður hjarta
+c23b08f5	Closed, press the side button twice: it rings	Ýttu tvisvar á hliðarhnappinn þegar hann er lokaður: hann hringir
+75f056db	Call 116 for the time. Hold * for silent mode	Hringdu í 116 til að vita hvað klukkan er. Haltu * fyrir hljóðlaust
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Blástu í hljóðnemann. Merkið til vinstri stillir næmið
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Snertu perluna fyrir annan pappír, prikið við hliðina fyrir annað prik
+52ddae9d	Drag the empty mat to turn all of it	Dragðu auðu mottuna til að snúa öllu
+a4e7f192	Best	Met
+6afa2686	The yellow pumps are strongest in the middle	Gulu dælurnar eru sterkastar í miðjunni
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Haltu í bláu brúnina til að halla. Snertu örvarnar til að snúa við
+640f8f62	The sign at the left: bubbles that rise to the song	Merkið til vinstri: loftbólur sem stíga með laginu
+8261e579	Take one end and swing it over to the side	Taktu í annan endann og sveiflaðu honum til hliðar
+46899043	Tap the box: to the stairs, then into two hands	Snertu öskjuna: í stigann, síðan í tvær hendur
+309958b4	Tap the cover: the spring takes its colors	Snertu umslagið: gormurinn fær liti þess
+bc21c7f3	The Red Bus	Rauði strætóinn
+71b3a318	The Last Bus	Síðasti strætó
+024d617c	Hold one side down to see the next song	Haltu annarri hliðinni niðri til að sjá næsta lag
+93c4ff65	Press A while you do: that song plays	Ýttu á A á meðan: það lag spilast
+a1023cbe	Drag the mat to turn it: there is print on the back	Dragðu mottuna til að snúa: það er texti á bakhliðinni
+ded6bd62	Tap a lens to look inside	Snertu linsu til að horfa inn
+4d8f6087	Pull the disc out at the top: the next one goes in	Dragðu skífuna út að ofan: sú næsta fer í
+85a7ef89	The last disc has the photos from the disposable camera	Á síðustu skífunni eru myndirnar úr myndavélinni
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Finna PC
+05024610	Check PC address	Athuga vistfang PC
+bfa0f815	PC address	Vistfang PC
+a2755184	Finding a PC	Leita að PC…
+2c5d3e26	Connecting	Tengi…
+9f324b5b	Checking PC	Athuga PC…
+9d28b343	Checking pairing	Athuga pörun…
+8e58f378	Files	Skrár
+d2b143e9	Connected	Tengt
+25c77634	Sending to PC	Sendi í PC…
+a384f813	Receiving from PC	Tek við frá PC…
+bc036823	Syncing	Samstilli
+24236f0f	Checking SD	Athuga SD…
+fe83f5bb	Starting Wi-Fi	Ræsi Wi-Fi…
+0dafdc1f	Can't read SD	SD-lesvilla
+86a554bb	Damaged pairing	Pörun skemmd
+56ad8f28	Ready	Tilbúið
+7a63052a	SD full	SD fullt
+9b779eae	Invalid address	Ógilt vistfang
+c83d08e3	Lid closed	Lok niðri
+64596711	Disconnected	Aftengt
+f5a516fa	Timed out	Tími útrunninn
+620e1498	Link lost	Samband rofið
+b2741042	Pairing mismatch	Parað við aðra PC
+8111edb9	PC check failed	Athugun PC mistókst
+94ba738f	Link error	Tengivilla
+fb9bec77	Wi-Fi setup	Stilla Wi-Fi
+e49f9f1d	Open Fliptune on PC	Opna Fliptune á PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Sama net og PC
+fe0a355a	Enter PC address	Slá inn vistfang PC
+08a4a8a1	Check paired PC	Athuga paraða PC
+eff1bcbd	Then, on the PC	Á PC eftir endurtengingu
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Vekja PC
+f9fe4959	Restart Fliptune	Endurræsa Fliptune
+8a09d020	Restart PC app	Endurræsa PC-forrit
+82af0255	Power off 3DS	Slökkva á 3DS
+fed499df	Check SD card	Athuga SD-kort
+1f7c4704	Free space on SD	Losa pláss á SD
+22d7b86d	Reading pairing	Les pörun…
+f1132893	Paired PC	Pöruð PC
+d9ee79f0	Same network	Sama net
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Skúffa
+57ad8996	Tap the router	Snerta beini
+8d26e267	Tap Connect	Snerta Tengja
+4fbe3254	Open PC app	Opna PC-forrit
+4799fe2c	Put SD in PC	Setja SD í PC
+d98cfe06	SD back in 3DS	SD aftur í 3DS
+f99456db	Turn 3DS on	Kveikja á 3DS
+f7752939	Done	Lokið
+acb6d12a	SD error	SD-villa
+05d16a7c	File exists	Skráin er til
+2c5aca8f	Canceled	Hætt við
+72b5d522	Retry	Aftur
+af93bff1	Empty	Tómt
+6171b369	Copy failed	Afritun mistókst
+f4f511fa	Refused	Hafnað
+46db8d0f	After pairing	Eftir pörun
+ec9b5c5c	Canceling	Hætti við…
+a02af55f	PC remote	Stýra PC
+18c0283b	Left	Eftir
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Ber saman lista…
+20db550d	Waiting for files	Bíð eftir skrám…
+53107237	Song missing	Lag vantar
+1d2ead66	PC app · Connect	PC-forrit · Connect
+dfc1a913	Now playing	Í spilun
+e0c1e7b6	Turn on sharing	Virkja deilingu
+51303b8e	No song	Ekkert lag
+5eb68023	Saved in Notes	Miði vistaður
+dd73e98b	Note	Glósa
+743c9b01	PC on this network	PC á þessu neti
+4bb30627	SD card	SD-kort
+617927d4	SD paired	SD parað
+7e228025	Not connected	Ekki tengt
+f4f38a86	Same network	Sama net
+af9168c4	Retry link	Tengja aftur
+f3cc32ba	My address	Mitt vistfang
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Hætta við
+68de51cf	B  Disconnect	B  Aftengja
+a7e04814	A  Check SD	A  Athuga SD
+de2b6c35	A  Check SD	A  Athuga SD
+c8a5d7a9	A  Connect	A  Tengja
+804b252a	Y  Setup	Y  Uppsetning
+0b0e8adc	Y  Next steps	Y  Næstu skref
+f8365148	Y  Address	Y  Vistfang
+f876949c	X  My PCs	X  Mínar PC
+3d298e92	B  Back	B  Til baka
+da8bedc6	X  Remote	X  Stýra PC
+be3d6aa6	A  Cancel	A  Hætta við
+bf3731a7	Y  Resume	Y  Halda áfram
+1b8c3ba2	Pause	Hlé
+8affd60e	Prev	Fyrra
+30cc9b21	Mute	Þagga
+48beea5c	Y  Cover	Y  Umslag
+c1941f68	Y  Lyrics	Y  Texti
+69afaf09	Close	Loka
+9977bce3	For	Til
+6468990c	Date	Dags.
+37842c34	To side A	Á hlið A
+c20c9dc2	To side B	Á hlið B
+9b6dc52b	Play from here	Spila héðan
+f3496563	Up	Upp
+8e84519c	Down	Niður
+af183bf3	CD 80 min	CD 80 mín
+f4b8d838	Red	Rautt
+4af8c1a1	Blue	Blátt
+e3b67b9a	Pink	Bleikt
+ace358f8	Wine	Vínrautt
+43b67182	Undo	Afturkalla
+5229ea91	Add this song	Bæta laginu við
+ddfb61cd	Add the whole queue	Bæta allri röðinni við
+4d8750c5	Write a title	Skrifa titil
+ccc6451b	Color	Litur
+602b80a1	New tape	Ný snælda
+7b8a0c0a	Eject	Taka út
+a6f45917	Add songs	+ Lög
+1c548bae	Play	Spila
+e003cafd	More	Meira
+c0bc1fc9	Side A	Hlið A
+ce8d2ff1	Side B	Hlið B
+6b2d61c4	Empty book	Tóm bók
+2305ee2c	Auto	Sjálfv.
+0b04acd4	Korean	Kóreska
+392ce32c	Japanese	Japanska
+2ab6bf26	Chinese	Kínverska
+fa02dedb	Western	Vestrænt
+4c14284a	Unfold the corner	Rétta úr horninu
+37fd1e33	Fold the corner	Brjóta horn
+e17e8c98	Contents	Efni
+67810239	Find	Finna
+d083dbe8	Enlarge	Stækka
+ec803cf1	Wide	Stórt
+f7d70fae	Paper	Pappír
+440837a8	White	Hvítur
+58ed7e7a	Cream	Rjómalitur
+8af82e7b	Night	Nótt
+880886e9	Hold sideways	Halda á hlið
+5fbf63a1	Upper screen left	Efri skjár vinstra megin
+348b9ded	Upper screen right	Efri skjár hægra megin
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Fletta sjálfkrafa
+893952b1	Encoding	Stafakóðun
+80ce4695	Plain text	Hreinn texti
+454a0e98	Back to my place	Aftur á lesstað
+e5b90ec5	Not found	Fannst ekki
+1c235732	Picture too big	Of stór mynd
+9838525a	Picture not supported	Myndsnið ekki stutt
+2df465f7	Damaged picture	Skemmd mynd
+e89bc7d6	Password-protected	Læst með lykilorði
+87969544	View-only HWP	HWP í lesham
+5cccd6d5	Old HWP document	Gamalt HWP-skjal
+85250d0d	Can't open RAR or 7Z	Ekki hægt að opna RAR eða 7Z
+771fbff5	Split ZIP file	Skipt ZIP-skrá
+89ffe545	Compression not supported	Þjöppun ekki studd
+3eed62cd	Book too big	Of stór bók
+620799a1	Not on the card	Ekki á korti
+0b8abddb	No books	Engar bækur
+741a9b54	Searching	Leita…
+545a48d8	{0} page|{0} pages	{0} síða|{0} síður
+e84361f3	New	Ný
+903f2591	Start	Byrjun
+c52f0dea	Page {0}	Síða {0}
+c933c53c	Folded corner	Brot á horni
+4352c79b	needs {0}	þarf {0}
+aa677505	up to {0} on this 3DS	allt að {0} á þessari 3DS
+38033abe	up to {0} {1}	allt að {0} {1}
+04de6bbe	Can't read this file	Ekki hægt að lesa skrána
+f34b1c2b	Film files	Myndskeið
+292ecf86	From the start	Frá byrjun
+441965f8	Subtitles	Skjátexti
+4642599d	Subtitle time −0.5	Skjátexti −0,5 s
+b07ac493	Subtitle time +0.5	Skjátexti +0,5 s
+245f86fa	Picture	Mynd
+a56325c2	3D	3D
+74850a15	Play anyway	Spila samt
+944970e0	Rewind	Spóla
+e9460db4	No films	Engin myndskeið
+ae885513	Fill	Fylla
+fb816f4f	Fit	Öll
+e5c5feb6	L|R	V|H
+057362be	R|L	H|V
+a8a54994	T|B	E|N
+677ed328	B|T	N|E
+d9927230	Left | Right	Vinstri | Hægri
+18154b3a	Right | Left	Hægri | Vinstri
+4df61210	Top | Bottom	Efri | Neðri
+707a08f2	Bottom | Top	Neðri | Efri
+d7d00187	Subtitle time {0}	Skjátexti {0} s
+01c38bf1	Quality	Gæði
+9ebb08a8	Reload	Endurlesa
+b8031bd6	Effects	Brellur
+67661478	New copy	Nýtt afrit
+82e3622c	Rename	Endurnefna
+57d3ee73	Unpin	Losa
+182440b5	Pin to song	Festa við lag
+3855d14d	Bin	Henda
+414f4b9e	{0} s left	{0} s eftir
+8c1bdcb6	{0} min left	{0} mín eftir
+0c1459dd	High	Mikil
+0334e6af	Standard	Venjuleg
+1ade13e9	Too short	Of stutt
+3eea17df	End of tape	Band á enda
+51509468	Stopped	Stöðvað
+7eb47e68	Mic stopped	Hljóðnemavilla
+a11d9294	Card too slow	Of hægt kort
+d695dbac	Bad tape	Bandvilla
+ce5bb871	Check card	Athuga kort
+dfda678b	Copying	Afrita…
+4e181063	Writing	Skrifa…
+1321a1de	Recording	Tek upp…
+59228aac	Blank tape	Tómt band
+997111a1	Microphone	Hljóðnemi
+2bb3b499	Recording	Upptaka
+c1ad667b	Tapes	Snældur
+d7ae3c1b	No recordings	Engar upptökur
+1bc57414	Recorder	Upptökutæki
+d98eefe4	No effect	Án brellu
+631400ff	Slow	Hægt
+72f0038e	Fast	Hratt
+21b16825	Reverse	Afturábak
+f9b9d7e2	Robot	Vélmenni
+f0d12c7e	Write	Skrifa
+f0b27561	Now playing	Í spilun
+c59babfd	To do	Verkefni
+ec7f4215	Clipboard	Klemmuspjald
+c4395836	Omit password	Án lykilorðs
+36e1d56f	Save password	Vista lykilorð
+1312eb12	Scan now	Lesa nú
+e32e9afd	Pick photo	Velja mynd
+617041ff	Flip cam	Skipta
+b970804a	Make QR	Búa til QR
+00ce08a3	Save note	Vista miða
+f1bb18d8	Copy	Afrita
+ef78eea9	Show QR	Sýna QR
+f437705d	Password	Lykilorð
+4e327072	To-do list	Í verkefni
+761ff238	Back	Til baka
+0faf3886	Previous	Fyrri
+dbf932d6	Paste	Líma
+6e2c072b	Photo	Mynd
+2054a828	Loading to-do list	Sæki verkefni…
+9b4f7466	No QR code found	Enginn QR-kóði
+ddaf89bc	Already scanned	Þegar lesið
+e0a8683c	Camera unavailable	Myndavél ekki tiltæk
+2d4568ef	Note saved	Miði vistaður
+c22b95ca	Copied	Afritað
+28ea6981	Photo missing	Mynd vantar
+860015ae	Note not saved	Miði ekki vistaður
+b77f9aa9	Saving note	Vista miða…
+044e91fc	No text	Enginn texti
+cbee6f47	No songs	Engin lög
+3dea8ec2	Slide to scroll	Strjúktu upp eða niður
+a1667019	Scan complete	Lestri lokið
+86cc7683	Inner · Auto scan	Innri · Sjálflestur
+a50e2f97	Outer · Auto scan	Ytri · Sjálflestur
+e064a999	Making a QR code	Bý til QR-kóða…
+ac1d1677	Scanning the photo	Skanna mynd…
+701149b2	Try another photo	Prófa aðra mynd
+f998a626	Scan a photo	Skanna mynd
+32797993	Frame the QR code	Settu QR-kóðann í rammann
+8199fce0	Text for your QR code	Texti fyrir QR-kóða
+f57d5a9c	To mixtape	Á safnspólu
+7da157fb	Retry	Aftur
+22da10f5	Rescan	Lesa aftur
+1af0ea89	Name	Nafn
+c4916c18	Email	Netfang
+1299d6e8	Phone	Sími
+b1b8061d	Address	Vistfang
+74d1ddba	Start	Upphaf
+2569ce06	End	Lok
+16aa0ee0	Place	Staður
+f025aa15	Text	Texti
+41e422a1	To	Til
+1cb27f6e	Other	Annað
+f63858e5	Text	Texti
+9ddca59f	Playlist	Spilunarlisti
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Tengiliður
+c5ec0806	Phone	Sími
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Staðsetning
+5a3bea3e	Event	Viðburður
+b4b5c31a	Every song	Með lagi
+d58450bc	Put in	Setja inn
+480466a8	Slide show	Myndasýning
+2084c79e	Cut a sticker	Klippa út límmiða
+981e84a5	Adjust 3D	Stilla 3D
+b2444ffb	Back of the photo	Bakhlið
+48bb3d88	Stop	Stopp
+8a7e3f91	No photos	Engar myndir
+6252fc8b	Can't open this photo	Ekki hægt að opna mynd
+0add3143	Again	Aftur
+1f58c968	Camera	Myndavél
+c74f8f88	Photos	Myndir
+6cdbbab4	Prints	Eintök
+631f5514	From	Úr
+7e14af82	Not saved	Ekki vistað
+4e511f37	Outer	Ytri
+86f57894	Inner	Innri
+df0f0a18	Curtain	Tjald
+90bad9df	Decorate	Skreyta
+e95bd15d	Four	Fjórar
+b6657035	Single	Ein
+b21535b4	Original	Upprunalegt
+265350c2	Shoot	Taka
+c6a7ac91	Cancel	Hætta við
+e9faa5d9	Place	Setja
+b5ee6fb9	Too long	Of langt
+31bcee53	Stickers	Límmiðar
+141cccd2	Pen	Penni
+bd35afd1	Glitter	Glimmer
+3c81867f	Text	Texti
+732419fc	Frames	Rammar
+fe70cb27	Film	Filma
+a63987bd	Redo	Endurtaka
+b6856689	Hand	Skrift
+e448aca9	Print	Prent
+6f6c02d5	Bold	Feitt
+2623e702	Slow	Hægt
+25880ef8	Song length	Lengd lags
+2e55afd2	Pause	Hlé
+9048cf0a	Replay	Sýna aftur
+42d3b358	Continue	Halda áfram
+3a899fa7	White	Hvítur
+66723047	Lines	Línur
+7352800e	Squares	Reitir
+f4199c1a	Kraft	Brúnn
+9cb4060a	Black	Svartur
+adfc06c3	Chalkboard	Tafla
+e500e222	Long	Há
+1319c8ef	Dots	Dílar
+669c0145	Cover of the song	Umslag lags
+491cdb63	Cover of the album	Plötuumslag
+487d55c7	Back	Aftan
+5c6b59d3	Front	Framan
+9f19cc53	Layers	Lög
+711da82a	Mirror drawing	Teikna samhverft
+7cdaec2e	Show grid	Sýna grind
+810975fa	Use as cover	Nota sem umslag
+700f79c1	Replay drawing	Spila teikningu
+823cec8b	New drawing	Ný teikning
+aea79921	Hide other layer	Fela hitt lagið
+3fc18a38	Swap layers	Víxla lögum
+a211854b	Merge layers	Sameina lög
+b655a9e0	Clear this layer	Tæma lag
+a77e7269	Flip horizontally	Spegla lárétt
+0f55eacd	Flip vertically	Spegla lóðrétt
+8b5b9cec	Layer depth	Dýpt laga
+edffea33	Trace over it	Teikna ofan á
+2a27c7d3	Paste into drawing	Líma í teikningu
+ba5c4e93	Remove photo below	Fjarlægja mynd undir
+1395c316	This song	Þetta lag
+978573c0	This album	Þessi plata
+f5c976a3	Not a cover	Ekki umslag
+90f4c870	Flip	Spegla
+30ea3f06	Duplicate	Afrita
+8f0d2382	Save as stamp	Vista sem stimpil
+9a585c92	Line	Lína
+24f744bf	Box	Kassi
+3bf6801e	Circle	Hringur
+f4d40170	Filled box	Fylltur kassi
+88328d5b	Filled circle	Fylltur hringur
+c3871605	Throw away stamp	Henda stimpli
+54a024a8	Can't open this drawing	Ekki hægt að opna teikningu
+1132e0a4	Turn	Snúa
+bdc8e391	None yet	Engin enn
+cb44c124	My own	Mínir
+fca26103	CRAYONS	VAXLITIR
+ec176ae7	New page	Ný síða
+153ba88d	Speed	Hraði
+bd361a66	See-through pages	Gegnsæjar síður
+bb32cc88	New flipbook	Ný flettibók
+ec813518	Follow the song	Fylgja laginu
+139f8e73	Songs of {0}	Lög: {0}
+dbf945e9	Count plays	Telja spilanir
+dd60cb70	{0} day|{0} days	{0} dagur|{0} dagar
+4532a09e	{0} time|{0} times	{0} sinni|{0} sinnum
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Rífa af
+769bb516	Clear memory	Hreinsa minni
+89c14991	Can't divide by 0	Ekki má deila með 0
+4007bf08	Over 12 digits	Yfir 12 tölustafir
+048f8f49	No date	Ódagsett
+8e14c0ca	This day	Þennan dag
+d2b8e5af	Sticky note	Minnismiði
+b02e2cb4	Drawing	Teikning
+0f34aa8c	Diary	Dagbók
+8533633f	Flipbook	Flettibók
+9573ac14	Voice	Rödd
+ac272c44	Today	Í dag
+98e618fa	Previous month	Fyrri mánuður
+284fe4ae	Next month	Næsti mánuður
+e03b9a43	To-do for this day	Verkefni dagsins
+5b45e5a0	Special day	Merkisdagur
+f95bcdce	Today	Í dag
+c2e4f916	in {0} day|in {0} days	eftir {0} dag|eftir {0} daga
+868ea4a8	{0} day ago|{0} days ago	fyrir {0} degi|fyrir {0} dögum
+6a570f90	{0}/{1}	{1}.{0}.
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Einu sinni
+7ab3f15e	Every day	Daglega
+c3133494	Mon-Fri	má–fö
+c6f23d62	Sat, Sun	la, su
+51c96aab	Snooze	Blunda
+97ba37f1	in {0} min	eftir {0} mín
+9f729c7a	in {0} h {1} min	eftir {0} klst. {1} mín
+efb7d464	in {0} d {1} h	eftir {0} d {1} klst.
+ffb8927e	with music	með tónlist
+fc9f2121	with the bell	með bjöllu
+d54bf80a	Wake with the bell	Vekja með bjöllu
+084e08df	Wake with music	Vekja með tónlist
+923cd81b	HOUR	KLST
+c660918f	MIN	MÍN
+fe17feb5	ON	Á
+1a171ea5	OFF	AF
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	HRINGIR AÐEINS MEÐ FORRITIÐ OPIÐ
+7a09c413	Special days	Dagar
+94d68eb8	Yearly	Árlega
+d859ddea	Delete	Eyða
+8e9fc432	List is full	Listi fullur
+6464a35e	New entry	Ný færsla
+cd019675	Clear done	Fjarlægja lokin verk
+dba3c44e	Every year	Á hverju ári
+57bb9e75	Send as QR	Senda sem QR
+3612e6ee	Scan a QR code	Lesa QR
+00e6d0d7	Ring the bell	Hringja bjöllu
+5716e4e8	Play music	Spila tónlist
+f2b9779b	Once more	Einu sinni enn
+d443aa6b	Reset	Núllstilla
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	HRINGUR / NÚLL
+c35a0180	START / STOP	BYRJA / STOPP
+15799445	Sticky	Miði
+c97cdda4	Draw	Teikning
+068653ea	Flip	Bók
+3f62a771	No date	Ódagsett
+2dd26d62	Delete for good	Eyða endanlega
+ee024a9b	Restore	Endurheimta
+bdd792a7	Open	Opna
+bce3087e	Song at the time	Lagið sem var í spilun
+a17fb97b	Weather	Veður
+0e59a57e	Stamp	Stimpill
+41349dca	Add a photo	Líma inn mynd
+0f5d41f0	Previous page	Fyrri síða
+999af100	Next page	Næsta síða
+e2d87b2e	Another day	Annar dagur
+b9da9427	Sunny	Sól
+3504120d	Cloudy	Skýjað
+2614f826	Rain	Rigning
+4b426d8c	Snow	Snjór
+d69ab96c	Wind	Rok
+09bae0fe	Fill	Fylla
+8c322f4d	Left	Vinstri
+ada46e27	Right	Hægri
+5cf997cc	Very good	Mjög gott
+9a7a61bd	Great!	Flott!
+1975a5bc	Super!	Frábært!
+1edc8517	Thank you	Takk
+b162d1d5	Keep going	Áfram svona
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Myndadagbók
+7f16b5a4	Today’s entry	Færsla dagsins
+769b0094	Can't open	Ekki hægt að opna
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Stafareitir
+110142b5	Blank	Autt
+cc1ad87c	Saved as UTF-8	Vistað sem UTF-8
+75cee92d	Redo	Endurtaka
+85f37037	Select all	Velja allt
+1c233f60	Remove photo	Fjarlægja mynd
+c05be597	Attach photo	Festa mynd
+030000c4	Phone	Sími
+31a1d58d	Computer	Tölva
+de8e9348	Keyboard	Lyklar
+d1f15a88	New sheet	Nýtt blað
+9e87101a	The photo is in the drawer	Myndin er í skúffunni
+6f027b4c	The sheet is full	Blaðið er fullt
+f4b47139	Text too long to edit	Of langur texti til að breyta
+a1e1bff3	{1}/{0}	{1}. {0}
+30490998	Stick to	Líma á
+eb63e275	Stick	Líma á
+cc1054d8	Erase the time	Stroka út tímann
+5ff4b134	Erase all times	Stroka út alla tíma
+aef4c25e	Plays the music on your SD card	Spilar tónlist af SD-kortinu
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune getur ekki ræst. Afritaðu forritið aftur á SD-kortið.

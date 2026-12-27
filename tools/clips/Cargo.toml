@@ -1,0 +1,17 @@
+[package]
+name = "ft-clip-read"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "ft-clip-read"
+path = "read.rs"
+
+[dependencies]
+ft-media = { path = "../../crates/media" }
+ft-codec = { path = "../../codec/rs" }
+ft-engine = { path = "../../crates/engine" }

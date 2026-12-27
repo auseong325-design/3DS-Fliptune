@@ -1,0 +1,45 @@
+# HOME, the power button (which takes the same way) and sleep, with music and without, and at last closed from the HOME menu.
+# For an app built with checks. Look afterwards: no line in trouble.log but those about memory and stacks, and one that
+# the sound was reopened: the last sleep takes the DSP in the middle of a song.
+away home
+wait 4s
+shot after-opening
+wait 12s
+touch 96 14
+wait 1s
+shot list
+press A
+wait 3s
+shot chosen
+expect playing
+away home
+wait 5s
+shot after-home
+expect playing
+touch 224 14
+wait 2s
+away home
+wait 5s
+shot drawer
+touch 32 14
+wait 1s
+press A
+wait 1s
+expect stopped
+lid close
+wait 1s
+away asleep
+wait 5s
+lid open
+wait 2s
+shot after-sleep
+press A
+wait 2s
+expect playing
+away asleep
+wait 5s
+shot after-forced-sleep
+expect gaps 0
+away home
+wait 700ms
+close

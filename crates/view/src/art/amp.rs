@@ -1,0 +1,58 @@
+// SPDX-License-Identifier: MIT
+//! Written by `tools/pack.py`: what is in `assets/amp.ftg`.
+#![cfg_attr(rustfmt, rustfmt::skip)]
+use ft_draw::{Nine, Sprite, Tex};
+
+pub const G_PLAY: Sprite = Sprite { tex: Tex(0xE01), x: 0, y: 0, w: 320, h: 240, scale: 1 };
+pub const G_LIST: Sprite = Sprite { tex: Tex(0xE03), x: 0, y: 0, w: 320, h: 240, scale: 1 };
+pub const ROOM: Sprite = Sprite { tex: Tex(0xE02), x: 0, y: 0, w: 416, h: 240, scale: 1 };
+pub const WALL: Sprite = Sprite { tex: Tex(0xE00), x: 0, y: 0, w: 416, h: 240, scale: 1 };
+pub const COLUMN: Sprite = Sprite { tex: Tex(0xE04), x: 236, y: 0, w: 12, h: 60, scale: 1 };
+pub const CLIP: Sprite = Sprite { tex: Tex(0xE04), x: 160, y: 124, w: 8, h: 24, scale: 1 };
+pub const RIDER: Sprite = Sprite { tex: Tex(0xE04), x: 232, y: 108, w: 12, h: 10, scale: 1 };
+pub const RAIL: Sprite = Sprite { tex: Tex(0xE07), x: 0, y: 0, w: 140, h: 10, scale: 1 };
+pub const KEY: Nine = Nine { sprite: Sprite { tex: Tex(0xE04), x: 132, y: 76, w: 24, h: 20, scale: 1 }, edge: [4, 4, 4, 4], repeat: false };
+pub const KEY_DOWN: Nine = Nine { sprite: Sprite { tex: Tex(0xE04), x: 132, y: 100, w: 24, h: 20, scale: 1 }, edge: [4, 4, 4, 4], repeat: false };
+pub const DARK: Nine = Nine { sprite: Sprite { tex: Tex(0xE04), x: 132, y: 124, w: 24, h: 20, scale: 1 }, edge: [4, 4, 4, 4], repeat: false };
+pub const SLOT: Nine = Nine { sprite: Sprite { tex: Tex(0xE04), x: 160, y: 76, w: 24, h: 20, scale: 1 }, edge: [4, 4, 4, 4], repeat: false };
+pub const PLATE: Nine = Nine { sprite: Sprite { tex: Tex(0xE04), x: 160, y: 100, w: 24, h: 20, scale: 1 }, edge: [8, 8, 8, 8], repeat: false };
+pub const BIG: Sprite = Sprite { tex: Tex(0xE04), x: 0, y: 0, w: 88, h: 92, scale: 1 };
+pub const BIG_DOWN: Sprite = Sprite { tex: Tex(0xE04), x: 0, y: 96, w: 88, h: 92, scale: 1 };
+pub const SIDE: Sprite = Sprite { tex: Tex(0xE04), x: 92, y: 0, w: 68, h: 72, scale: 1 };
+pub const SIDE_DOWN: Sprite = Sprite { tex: Tex(0xE04), x: 164, y: 0, w: 68, h: 72, scale: 1 };
+pub const ROUND: Sprite = Sprite { tex: Tex(0xE04), x: 136, y: 190, w: 28, h: 26, scale: 1 };
+pub const ROUND_DOWN: Sprite = Sprite { tex: Tex(0xE04), x: 136, y: 220, w: 28, h: 26, scale: 1 };
+pub const TAB: Sprite = Sprite { tex: Tex(0xE04), x: 0, y: 228, w: 64, h: 28, scale: 1 };
+pub const TAB_DOWN: Sprite = Sprite { tex: Tex(0xE04), x: 68, y: 192, w: 64, h: 28, scale: 1 };
+pub const TAB_ON: Sprite = Sprite { tex: Tex(0xE04), x: 68, y: 224, w: 64, h: 28, scale: 1 };
+pub const FADER: Sprite = Sprite { tex: Tex(0xE04), x: 188, y: 76, w: 22, h: 16, scale: 1 };
+pub const KNOB: Sprite = Sprite { tex: Tex(0xE04), x: 214, y: 76, w: 14, h: 15, scale: 1 };
+pub const EMPTY: Sprite = Sprite { tex: Tex(0xE05), x: 0, y: 0, w: 126, h: 58, scale: 1 };
+pub const SLEEVE: Sprite = Sprite { tex: Tex(0xE06), x: 0, y: 0, w: 64, h: 64, scale: 1 };
+pub const BLANK: Sprite = Sprite { tex: Tex(0xE04), x: 252, y: 0, w: 4, h: 4, scale: 1 };
+pub const SPOT: Sprite = Sprite { tex: Tex(0xE04), x: 0, y: 192, w: 64, h: 32, scale: 1 };
+pub const S_PLAY: Sprite = Sprite { tex: Tex(0xE04), x: 92, y: 76, w: 36, h: 38, scale: 1 };
+pub const S_PAUSE: Sprite = Sprite { tex: Tex(0xE04), x: 92, y: 118, w: 36, h: 38, scale: 1 };
+pub const S_NEXT: Sprite = Sprite { tex: Tex(0xE04), x: 92, y: 160, w: 34, h: 26, scale: 1 };
+pub const S_PREV: Sprite = Sprite { tex: Tex(0xE04), x: 130, y: 160, w: 34, h: 26, scale: 1 };
+pub const M_PLAY: Sprite = Sprite { tex: Tex(0xE04), x: 172, y: 136, w: 7, h: 8, scale: 1 };
+pub const M_PAUSE: Sprite = Sprite { tex: Tex(0xE04), x: 248, y: 108, w: 8, h: 9, scale: 1 };
+pub const STAR: Sprite = Sprite { tex: Tex(0xE04), x: 232, y: 93, w: 15, h: 11, scale: 1 };
+pub const STAR_OFF: Sprite = Sprite { tex: Tex(0xE04), x: 188, y: 96, w: 15, h: 11, scale: 1 };
+pub const STAR_ROW: Sprite = Sprite { tex: Tex(0xE04), x: 206, y: 112, w: 11, h: 11, scale: 1 };
+pub const PLAYS: Sprite = Sprite { tex: Tex(0xE04), x: 221, y: 122, w: 10, h: 8, scale: 1 };
+pub const TICK: Sprite = Sprite { tex: Tex(0xE04), x: 214, y: 95, w: 14, h: 13, scale: 1 };
+pub const DOT: Sprite = Sprite { tex: Tex(0xE04), x: 202, y: 127, w: 10, h: 7, scale: 1 };
+pub const GRIP: Sprite = Sprite { tex: Tex(0xE04), x: 187, y: 124, w: 11, h: 7, scale: 1 };
+pub const UP: Sprite = Sprite { tex: Tex(0xE04), x: 147, y: 148, w: 9, h: 8, scale: 1 };
+pub const SHIFT: Sprite = Sprite { tex: Tex(0xE04), x: 187, y: 135, w: 9, h: 9, scale: 1 };
+pub const BACK: Sprite = Sprite { tex: Tex(0xE04), x: 188, y: 111, w: 14, h: 9, scale: 1 };
+pub const K_ALBUM: Sprite = Sprite { tex: Tex(0xE04), x: 232, y: 77, w: 15, h: 12, scale: 1 };
+pub const K_ARTIST: Sprite = Sprite { tex: Tex(0xE04), x: 248, y: 121, w: 8, h: 9, scale: 1 };
+pub const K_FOLDER: Sprite = Sprite { tex: Tex(0xE04), x: 132, y: 148, w: 11, h: 8, scale: 1 };
+pub const BATTERY: Sprite = Sprite { tex: Tex(0xE04), x: 236, y: 64, w: 20, h: 9, scale: 1 };
+pub const BOLT: Sprite = Sprite { tex: Tex(0xE04), x: 251, y: 77, w: 5, h: 6, scale: 1 };
+pub const PHONES: Sprite = Sprite { tex: Tex(0xE04), x: 172, y: 124, w: 11, h: 8, scale: 1 };
+pub const MOON: Sprite = Sprite { tex: Tex(0xE04), x: 235, y: 122, w: 8, h: 8, scale: 1 };
+pub const BOX_SIDE: Tex = Tex(0xE08);
+pub const BOX: Tex = Tex(0xE09);

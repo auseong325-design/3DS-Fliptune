@@ -1,0 +1,40 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+film turn 8 1.6
+round 160 103 85 60 -120 .8
+up
+wait .8
+shot turned
+new
+wait .5
+film push 8 1
+to 160 100
+to 200 130 .6
+up
+wait .4
+shot pushed
+new
+wait .3
+film flick 8 2
+# the pen leaves in the movement: the ring runs on
+round 160 103 85 60 0 .15
+up
+wait 1.8
+shot flicked
+new
+cover 3
+wait 1.5
+shot other
+cover -
+wait 1.5
+shot none
+new
+tilt .8 .6 .4
+wait 1
+shot leaning
+wait 1.5
+shot heap
+new
+wait 1
+eyes both rest

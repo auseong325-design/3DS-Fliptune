@@ -1,0 +1,14 @@
+# A step of the reader that never ends, as with a card that does not answer: see hang.txt.
+wait 11s
+touch 96 14
+wait 2s
+press A
+wait 3s
+expect playing
+hang reader
+wait 20s
+press B
+wait 2s
+shot alive
+wait 2s
+close

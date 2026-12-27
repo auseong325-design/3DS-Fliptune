@@ -1,0 +1,33 @@
+# Test-only LCD service. A normal unarmed run exercises the real service adapter separately.
+wait 9s
+lcd model
+touch 96 14
+wait 1s
+press A
+wait 3s
+touch 32 14
+wait 1s
+expect playing
+expect lcd 7
+shot before
+# Force a sleep even though the headphones would normally keep the DSP playing.
+# APT takes the DSP before announcing sleep. A paused song must still play on request afterwards.
+plug in
+wait 2s
+lid close
+wait 1s
+expect lcd 4
+expect playing
+away asleep
+wait 4s
+lid open
+wait 2s
+expect lcd 7
+expect stopped
+press A
+wait 3s
+expect playing
+expect gaps 0
+shot recovered
+look
+close

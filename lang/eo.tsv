@@ -1,0 +1,854 @@
+key	English	Esperanto
+# term: song = Kanto
+# term: artist = Artisto
+# term: album = Albumo
+# term: cover = Kovrilo
+# term: playlist = Ludlisto
+# term: library = Biblioteko
+# term: queue = Vico
+# term: drawer = Tirkesto
+# term: settings = Agordoj
+# term: favorites = Ŝatataj
+# term: shuffle = Miksi
+# term: repeat = Ripeti
+# term: lyrics = Teksto
+# term: sound effect = Sonefekto
+# term: file = Dosiero
+# term: folder = Dosierujo
+# term: card = Karto
+# term: screen = Ekrano
+# term: screen saver = Ekrankurteno
+# term: memory = Memoro
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connection = Konekti
+# term: pairing = Parigo
+# term: save = Konservi
+# term: add = Aldoni
+# term: remove = Forigi
+# term: throw away = Forĵeti
+# term: bin = Rubujo
+# term: delete = Forviŝi
+# term: tape = Kasedo
+# term: recording = Registraĵo
+# term: note = Noto
+# term: to do = Taskoj
+# term: drawing = Desegno
+# term: picture = Bildo
+# term: photo = Foto
+# term: sticker = Glumarkoj
+# term: flipbook = Folilibro
+b0ac4196	Play	Ludi
+dca0f492	Library	Biblioteko
+4a7df85b	Queue	Vico
+d93fcbe7	Drawer	Tirkesto
+5762abce	Settings	Agordoj
+09a505fe	Albums	Albumoj
+40f520f0	Songs	Kantoj
+acf5733c	Artists	Artistoj
+4e62646f	Genres	Ĝenroj
+c89b7ad3	Folders	Dosierujoj
+6e593284	Playlists	Ludlistoj
+9c925cbd	Favorites	Ŝatataj
+dd21a09f	Recent	Lastaj
+f5c00cc1	No genre	Sen ĝenro
+0aa5c914	All	Ĉiuj
+e9fe8722	Shuffle	Miksi
+d4cf0761	Clear	Vakigi
+7d4b1c10	Clear?	Ĉu vakigi?
+4d54bf84	Save	Konservi
+5f4c0b45	Saved	Prete
+45121a44	Edit	Redakti
+0545aeff	Add	Aldoni
+0649fc0e	Done	Prete
+aa54a45c	New playlist	Nova ludlisto
+fc58196b	Next	Sekva
+f851b767	Added	Aldonita
+bff2131e	Next	Sekva
+78832f38	Remove	Forigi
+90d8f41a	Throw away	Forĵeti
+936b8a09	Throw away?	Ĉu forĵeti?
+bd2457bd	↑ Up	↑ Supren
+95acfad7	Repeat	Ripeti
+8b0eef2f	Shuffle	Miksi
+61850eba	Lyrics	Teksto
+16a632e5	Menu	Menuo
+f9c73a65	Off	Ne
+1e183115	On	Jes
+d268f633	All	Ĉiuj
+4462ef40	One	Unu
+44462428	Go to album	Al la albumo
+8ccb4efc	Lyrics timing	Tempigi tekston
+16c64ac2	A-B repeat	Ripeti A-B
+4da8fe75	Sleep timer	Dormotempigilo
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Post ĉi tiu kanto
+e94d12a0	Song info	Pri la kanto
+9103b524	Title	Titolo
+8fc8b527	Artist	Artisto
+e94a18b9	Album	Albumo
+19a2aac6	Year	Jaro
+37e51c67	Track	Trako
+414ecb27	Length	Daŭro
+20a96629	Format	Formato
+4a5769b2	Folder	Dosierujo
+443cdaf8	File	Dosiero
+eb81196c	No music on the card	Neniu muziko sur la karto
+a6d6f1ea	No favorites	Neniu ŝatata kanto
+df4e6401	Nothing played yet	Nenio ludita ankoraŭ
+1d22518f	No playlists	Neniu ludlisto
+45477f02	Empty queue	Malplena vico
+ce5ef316	Empty playlist	Malplena ludlisto
+58fa0411	Empty folder	Malplena dosierujo
+0b7aa466	No matches	Neniu rezulto
+5f44dbeb	Not playing	Nenio ludas
+7e19ca2b	Can't play this file	Ne eblas ludi la dosieron
+f8b23184	Loading	Legas…
+3a3f5905	Space	Spaco
+125792f3	Show	Montri
+ea67eccc	Screen	Ekrano
+16ba6df0	Sound	Sono
+6b12c152	Controls	Regiloj
+93d78b97	Card	Karto
+fb1e7d43	Theme	Etoso
+681bb438	Language	Lingvo
+8e70aaed	Console language	Lingvo de la konzolo
+9ca447ae	Text size	Tekstogrando
+16cde6ad	Normal	Normala
+8a398253	Large	Granda
+0b2197ad	3D depth	3D-profundo
+c5bd0f9c	Tilt to shine	Brilo ĉe klino
+af1f5132	Movement	Moviĝo
+e2adfef1	Screen off	Malŝalti ekranon
+209990ca	Never	Neniam
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Ekrankurteno
+7271bc38	Clock	Horloĝo
+f6b3cdf4	Song	Kanto
+789e4c45	Analog	Analoga
+75c1529d	Record	Disko
+6138ac02	Night sky	Nokta ĉielo
+3762f45c	Cassette	Kasedo
+b482ae2c	Water clock	Akvohorloĝo
+0b1d47ea	X  Turn off saver	X  Malŝalti kurtenon
+c22d431f	Screen saver off	Ekrankurteno malŝaltita
+497cbe71	Startup	Ĉe starto
+8c339a12	Sticky notes	Glunotoj
+a32d955c	Open	Malfermita
+3db43b04	Folded	Faldita
+ad8e9c6d	Add a note	Aldoni noton
+56bd87e0	Picture	Bildo
+6c74bf83	With sound	Kun sono
+8c29ad46	Clicks	Klakoj
+8ea54697	Paused	Dum paŭzo
+dbbfd32c	Soft	Mallaŭta
+4bf7bdd3	Equalizer	Egaligilo
+5f8118ac	Upper screen	Supra ekrano
+ce27a3e0	Wheel	Rado
+96764664	List view	Listo
+98188795	Scene	Sceno
+2d744d74	Cover	Kovrilo
+340bd0fa	Spectrum	Spektro
+cf44c376	Bass	Basoj
+11a8c3ba	Treble	Altoj
+295ca464	Vocal	Voĉo
+f2de9e5b	Late night	Nokte
+4ef7dcf6	Headphones	Aŭdiloj
+bdc12df2	Speakers	Laŭtparoliloj
+bd129cdf	Custom	Propra
+13107d1c	Volume leveling	Egaligi laŭtecon
+336ab123	Song	Kanto
+136293be	Sound mode	Sonefekto
+ef886534	Radio	Radio
+c14394c8	Tape	Kasedo
+ec06de2f	8-bit	8-bita
+c6d0c365	Karaoke	Karaokeo
+a0869d10	Output	Eligo
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Skribmano
+f2cd84e0	Right	Dekstra
+3c714f08	Left	Maldekstra
+bc7c68c7	L/R when closed	L/R ĉe fermo
+79225879	Hold L	Teni L
+ff3d72a9	Hold R	Teni R
+cf5af281	Hold ZL	Teni ZL
+5d5677b1	Hold ZR	Teni ZR
+cec9b587	Default	Defaŭlta
+d87eda32	None	Nenio
+8be861c8	Play/pause	Ludi/paŭzi
+265341c8	Previous	Antaŭa
+b0bea80c	Next	Sekva
+4071e277	Back 5 s	Reen 5 s
+feb2028f	Forward 5 s	Antaŭen 5 s
+516c5a1c	Favorite	Ŝati
+8075716e	Search	Serĉi
+3afc8b1c	Screens off	Malŝalti ekranojn
+ea86cb6b	Play on startup	Ludi ĉe starto
+ce22a94c	Music	Muziko
+dbdf6da9	Rescan card	Relegi karton
+71d9be88	Toy leaflets	Ludilaj gvidiloj
+d3295240	Show again	Remontri
+523b497d	Songs	Kantoj
+5a674186	Skipped files	Preterlasitaj
+e6d540cb	Version	Versio
+e5cc1e81	Credits	Dankoj
+f4946cf7	Sun	dim
+ad469255	Mon	lun
+852db12c	Tue	mar
+e779fe40	Wed	mer
+97902b5f	Thu	ĵaŭ
+c9f69ea5	Fri	ven
+d846a6d5	Sat	sab
+ffc00c04	S	D
+c478f24c	M	L
+776b0fae	T	M
+58944329	W	M
+5ca59b38	T	Ĵ
+39954888	F	V
+179aed30	S	S
+5f504f7e	Sunday	dimanĉo
+2f4b3608	Monday	lundo
+d4baf722	Tuesday	mardo
+c169060b	Wednesday	merkredo
+bda06ed3	Thursday	ĵaŭdo
+2723f534	Friday	vendredo
+056509cd	Saturday	sabato
+39e588ca	January	januaro
+3f20382f	February	februaro
+60b2c19d	March	marto
+5a7ae229	April	aprilo
+cd07294d	May	majo
+9c70e175	June	junio
+8292bdd0	July	julio
+68a3d5ba	August	aŭgusto
+54f5854b	September	septembro
+18428864	October	oktobro
+71ac0e51	November	novembro
+5eab6985	December	decembro
+44e27259	Jan	jan
+c752e28e	Feb	feb
+4883b43e	Mar	mar
+28b555cc	Apr	apr
+b87e6be0	May	maj
+508795b2	Jun	jun
+c4042c89	Jul	jul
+6bfc47ba	Aug	aŭg
+54b79b54	Sep	sep
+582f7302	Oct	okt
+99267dfa	Nov	nov
+8862411e	Dec	dec
+2ebf0162	Jan {0}	{0}-a jan
+77174ca3	Feb {0}	{0}-a feb
+7bd50f11	Mar {0}	{0}-a mar
+afb03789	Apr {0}	{0}-a apr
+5f5bf736	May {0}	{0}-a maj
+95beb07f	Jun {0}	{0}-a jun
+342ec836	Jul {0}	{0}-a jul
+ab78615f	Aug {0}	{0}-a aŭg
+ccf37ce3	Sep {0}	{0}-a sep
+50aeed8d	Oct {0}	{0}-a okt
+e5dc20e3	Nov {0}	{0}-a nov
+47fa3649	Dec {0}	{0}-a dec
+3357807d	The graphics chip has stopped	La grafika procesoro haltis
+4e609a2b	Turn the console off and on again	Malŝaltu kaj reŝaltu la konzolon
+a37dc928	Details are saved on the SD card	Detaloj konservitaj sur la SD-karto
+7322cb91	Added	Aldonita
+be0f0b3d	Add all	Aldoni ĉiujn
+d633b2e9	{0} song|{0} songs	{0} kanto|{0} kantoj
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} h {1} min
+57253e7b	{0} h	{0} h
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Legas {0}…
+5cd4ecab	{0} added|{0} added	{0} aldonita|{0} aldonitaj
+a66992af	{0} song|{0} songs	{0} kanto|{0} kantoj
+69b920a5	{0} album|{0} albums	{0} albumo|{0} albumoj
+fdf57905	{0} artist|{0} artists	{0} artisto|{0} artistoj
+8ca59c18	Stopped: too many files won't play	Haltis pro tro da neludeblaj dosieroj
+2ade8a90	Heavy for this 3DS: it may skip	La sono eble interrompiĝos sur ĉi tiu 3DS
+1c2e4bb0	Too much for this 3DS: the sound skips	Tro peza por ĉi tiu 3DS. La sono interrompiĝas
+7205b718	No sound: restart the app	Neniu sono. Restartigu la apon
+65e57abc	Paused: headphones unplugged	Paŭzo · aŭdiloj malkonektitaj
+129b1184	Paused: closed without headphones	Paŭzo · fermita sen aŭdiloj
+371743e5	Unpacking · {0}%	Malpakado · {0}%
+7aa8ca53	Going to {0} · {1}%	Iras al {0} · {1}%
+1ea323cb	Card full	Karto plena
+b8a0aca7	Can't write to the card	Ne eblas skribi sur la karton
+787e25ca	No card	Neniu karto
+d4a8b5ef	{0} song added|{0} songs added	{0} nova kanto|{0} novaj kantoj
+d27df6fc	{0} song gone|{0} songs gone	{0} kanto mankas|{0} kantoj mankas
+aafaec1e	Too many songs: some are left out	Tro da kantoj. Kelkaj estas preterlasitaj
+106756e5	Not enough memory	Nesufiĉa memoro
+f9c88859	Not changed	Sen ŝanĝo
+544b16f4	Only {0} song saved|Only {0} songs saved	Nur {0} kanto konservita|Nur {0} kantoj konservitaj
+440f2405	Timer: any button stops it	Tempigilo · ĉiu butono haltigas ĝin
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Vekilo · Y prokrastas 5 min, aliaj haltigas
+a93616bc	File missing	Dosiero mankas
+a7d07506	Password-protected	Protektita per pasvorto
+c3ba5d58	Split archive	Dividita arkivo
+bda2c069	Format not supported	Formato nesubtenata
+8a70480d	Damaged file	Difektita dosiero
+d57f2f0a	Can't read the card	Ne eblas legi la karton
+5e3d869a	File too big	Dosiero tro granda
+22b45a3f	Too heavy for this 3DS	Tro peza por ĉi tiu 3DS
+111d6ee9	Stopped	Haltis
+23e8202b	No answer from the camera	La fotilo ne respondas
+059b4284	Photo not saved	Foto ne konservita
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X streĉas, A fotas. Tuŝu la fenestreton por rigardi tra ĝi
+36af5561	Tap its body and the lens looks at you	Tuŝu la korpon, kaj la lenso rigardas vin
+fabe7c84	Tap a print to see it among the photos	Tuŝu elirintan foton por vidi ĝin inter la fotoj
+2496bf7c	Sorry!	Nenio
+aaa22f56	try again	Reprovu
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Turnu la kranktenilon plene ĉirkaŭe: kapsulo elfalas
+f9ce8184	Tap the slip to play the song on it	Tuŝu la slipon por ludi la kanton sur ĝi
+b8bce023	Tap the slip that stands in front to see the last capsule again	Tuŝu la slipon antaŭe por revidi la lastan kapsulon
+65d3616b	Draw circles on a hub to wind the tape	Desegnu cirklojn ĉirkaŭ la truo por bobeni la bendon
+53775c1b	Drag it to turn it. Press X for side B	Trenu por turni. Premu X por flanko B
+6863914b	Tap the pencil to take it out, a hub to put it back	Tuŝu la krajonon por elpreni ĝin, la truon por remeti ĝin
+479a2f58	Drag the case to turn it, tap it to open it	Trenu por turni la skatolon, tuŝu por malfermi
+39a246e8	Turn the disc to wind. The red light is where it reads	Turnu la diskon por bobeni. La ruĝa lumo montras la legopunkton
+f6f46365	Tap the pencil: the disc spins on it	Tuŝu la krajonon por turni la diskon sur ĝi
+f974d706	Drag it to turn it. Tap the mat to put it straight	Trenu por turni. Tuŝu la maton por rektigi
+da06911a	Tap the label: into the drive	Tuŝu la etikedon por enmeti ĝin en la legilon
+70544adb	Slide the tab on the back: the label is locked	Ŝovu la langeton dorse por ŝlosi la etikedon
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y renversas ĝin. Trenu por turni ĝin ĉiudirekten
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Turnu la ŝlosilon por streĉi. Tuŝu la lignon por alia melodio
+e3aabb60	Stickers from the drawer can take the snowman's place	Glumarkoj el la tirkesto povas anstataŭi la neĝhomon
+de2d6386	Turn the ring: the pieces of glass tumble	Turnu la ringon: la vitropecoj ruliĝas
+268b17d5	Lean the console: they fall to that side	Klinu la konzolon: ili falas al tiu flanko
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Tuŝu la vitron: ili saltas. Trenu: la bildo moviĝas
+d439d81e	Tap a name: another kind of switch goes in	Tuŝu nomon por enmeti alian ŝaltilon
+daea3a55	Press slowly with the circle pad: its force is drawn	Premu malrapide per la ronda stirilo por vidi la forton
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Trenu la maton por turni. Tuŝu la maton por rektigi
+ef80ffe9	Push the screen sideways or press X to rotate it	Puŝu la kapon flanken aŭ premu X: la ekrano kuŝas
+caa020ff	A connects to TENA, where the paper plane is	A konektas al TENA, kie estas la papera aviadilo
+1c66d44f	Turn the crank, or wind the key on the left and let go	Turnu la kranktenilon, aŭ streĉu la ŝlosilon maldekstre kaj lasu
+50a7f2cb	Tap the name to choose from all the tunes	Tuŝu la nomon por elekti el ĉiuj melodioj
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Tuŝu la cilindron: ĝi malvolviĝas, kaj vi kreas melodion
+9573a898	Make a new tune	Nova melodio
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	La rubujo estas plena. Se ĉi tiu melodio eniros, la plej malnova ero malaperos por ĉiam
+ef2ffafd	Keep	Teni
+32a0b1e3	Move to bin	En rubujon
+cf901911	Tap the star on its strap: it becomes a heart	Tuŝu la stelon sur la rimeno: ĝi fariĝas koro
+c23b08f5	Closed, press the side button twice: it rings	Kiam la telefono estas fermita, premu la flankan butonon dufoje por sonorigi ĝin
+75f056db	Call 116 for the time. Hold * for silent mode	Voku 116 por aŭdi la horon. Longe premu * por silenta reĝimo
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Blovu al la mikrofono. La signo maldekstre agordas la aŭdemon
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Tuŝu la bidon por alia papero, la bastonon apude por alia bastono
+52ddae9d	Drag the empty mat to turn all of it	Trenu la malplenan maton por turni ĉion
+a4e7f192	Best	Rekordo
+6afa2686	The yellow pumps are strongest in the middle	La flavaj pumpiloj plej fortas en la mezo
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Tenu la bluan randon por klini. Tuŝu la sagojn por renversi
+640f8f62	The sign at the left: bubbles that rise to the song	La signo maldekstre: bobeloj, kiuj leviĝas laŭ la kanto
+8261e579	Take one end and swing it over to the side	Prenu unu finon kaj svingu ĝin flanken
+46899043	Tap the box: to the stairs, then into two hands	Tuŝu la skatolon: al la ŝtuparo, poste en du manojn
+309958b4	Tap the cover: the spring takes its colors	Tuŝu la kovrilon: la risorto prenas ĝiajn kolorojn
+bc21c7f3	The Red Bus	La ruĝa buso
+71b3a318	The Last Bus	La lasta buso
+024d617c	Hold one side down to see the next song	Tenu unu flankon premata por vidi la sekvan kanton
+93c4ff65	Press A while you do: that song plays	Dume premu A: tiu kanto ludas
+a1023cbe	Drag the mat to turn it: there is print on the back	Trenu la maton por turni: ankaŭ dorse estas teksto
+ded6bd62	Tap a lens to look inside	Tuŝu lenson por rigardi internen
+4d8f6087	Pull the disc out at the top: the next one goes in	Eltiru la diskon supre: la sekva eniras
+85a7ef89	The last disc has the photos from the disposable camera	Sur la lasta disko estas la fotoj de la fotilo
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Trovi PC
+05024610	Check PC address	Kontroli PC-adreson
+bfa0f815	PC address	PC-adreso
+a2755184	Finding a PC	Serĉas PC…
+2c5d3e26	Connecting	Konektas…
+9f324b5b	Checking PC	Kontrolas PC…
+9d28b343	Checking pairing	Kontrolas parigon…
+8e58f378	Files	Dosieroj
+d2b143e9	Connected	Konektita
+25c77634	Sending to PC	Sendas al PC…
+a384f813	Receiving from PC	Ricevas de PC…
+bc036823	Syncing	Sinkronigi
+24236f0f	Checking SD	Kontrolas SD…
+fe83f5bb	Starting Wi-Fi	Startigas Wi-Fi…
+0dafdc1f	Can't read SD	SD nelegebla
+86a554bb	Damaged pairing	Difektita parigo
+56ad8f28	Ready	Preta
+7a63052a	SD full	SD plena
+9b779eae	Invalid address	Nevalida adreso
+c83d08e3	Lid closed	Kovrilo fermita
+64596711	Disconnected	Malkonektita
+f5a516fa	Timed out	Tempo elĉerpita
+620e1498	Link lost	Ligo perdita
+b2741042	Pairing mismatch	Parigita kun alia PC
+8111edb9	PC check failed	Kontrolo de PC fiaskis
+94ba738f	Link error	Konekteraro
+fb9bec77	Wi-Fi setup	Agordi Wi-Fi
+e49f9f1d	Open Fliptune on PC	Malfermi Fliptune en PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Sama reto kiel PC
+fe0a355a	Enter PC address	Entajpi PC-adreson
+08a4a8a1	Check paired PC	Kontroli parigitan PC
+eff1bcbd	Then, on the PC	En PC post rekonekto
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Veki PC
+f9fe4959	Restart Fliptune	Restartigi Fliptune
+8a09d020	Restart PC app	Restartigi PC-apon
+82af0255	Power off 3DS	Malŝalti 3DS
+fed499df	Check SD card	Kontroli SD-karton
+1f7c4704	Free space on SD	Liberigi lokon sur SD
+22d7b86d	Reading pairing	Legas parigon…
+f1132893	Paired PC	Parigita PC
+d9ee79f0	Same network	Sama reto
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Tirkesto
+57ad8996	Tap the router	Tuŝi la enkursigilon
+8d26e267	Tap Connect	Tuŝi Konekti
+4fbe3254	Open PC app	Malfermi PC-apon
+4799fe2c	Put SD in PC	Meti SD en PC
+d98cfe06	SD back in 3DS	Remeti SD en 3DS
+f99456db	Turn 3DS on	Ŝalti 3DS
+f7752939	Done	Prete
+acb6d12a	SD error	SD-eraro
+05d16a7c	File exists	Jam ekzistas
+2c5aca8f	Canceled	Nuligita
+72b5d522	Retry	Reprovi
+af93bff1	Empty	Malplena
+6171b369	Copy failed	Kopio fiaskis
+f4f511fa	Refused	Rifuzita
+46db8d0f	After pairing	Post parigo
+ec9b5c5c	Canceling	Nuligas…
+a02af55f	PC remote	Regi PC
+18c0283b	Left	Restas
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Komparas listojn…
+20db550d	Waiting for files	Atendas dosierojn…
+53107237	Song missing	Mankas kanto
+1d2ead66	PC app · Connect	PC-apo · Connect
+dfc1a913	Now playing	Nun ludata
+e0c1e7b6	Turn on sharing	Ŝalti kundividon
+51303b8e	No song	Neniu kanto
+5eb68023	Saved in Notes	En notoj konservita
+dd73e98b	Note	Noto
+743c9b01	PC on this network	PC en ĉi tiu reto
+4bb30627	SD card	SD-karto
+617927d4	SD paired	SD parigita
+7e228025	Not connected	Sen konekto
+f4f38a86	Same network	Sama reto
+af9168c4	Retry link	Rekonekti
+f3cc32ba	My address	Mia adreso
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Nuligi
+68de51cf	B  Disconnect	B  Malkonekti
+a7e04814	A  Check SD	A  Kontroli SD
+de2b6c35	A  Check SD	A  Kontroli SD
+c8a5d7a9	A  Connect	A  Konekti
+804b252a	Y  Setup	Y  Agordi
+0b0e8adc	Y  Next steps	Y  Sekvaj paŝoj
+f8365148	Y  Address	Y  Adreso
+f876949c	X  My PCs	X  Miaj PC-oj
+3d298e92	B  Back	B  Reen
+da8bedc6	X  Remote	X  Teleregilo
+be3d6aa6	A  Cancel	A  Nuligi
+bf3731a7	Y  Resume	Y  Daŭrigi
+1b8c3ba2	Pause	Paŭzi
+8affd60e	Prev	Antaŭa
+30cc9b21	Mute	Silentigi
+48beea5c	Y  Cover	Y  Kovrilo
+c1941f68	Y  Lyrics	Y  Teksto
+69afaf09	Close	Fermi
+9977bce3	For	Por
+6468990c	Date	Dato
+37842c34	To side A	Al flanko A
+c20c9dc2	To side B	Al flanko B
+9b6dc52b	Play from here	Ludi de ĉi tie
+f3496563	Up	Supren
+8e84519c	Down	Suben
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Ruĝa
+4af8c1a1	Blue	Blua
+e3b67b9a	Pink	Roza
+ace358f8	Wine	Vinruĝa
+43b67182	Undo	Malfari
+5229ea91	Add this song	Aldoni ĉi tiun kanton
+ddfb61cd	Add the whole queue	Aldoni la tutan vicon
+4d8750c5	Write a title	Skribi titolon
+ccc6451b	Color	Koloro
+602b80a1	New tape	Nova kasedo
+7b8a0c0a	Eject	Elĵeti
+a6f45917	Add songs	+ Kantoj
+1c548bae	Play	Ludi
+e003cafd	More	Pli
+c0bc1fc9	Side A	Flanko A
+ce8d2ff1	Side B	Flanko B
+6b2d61c4	Empty book	Malplena libro
+2305ee2c	Auto	Aŭtom.
+0b04acd4	Korean	Korea
+392ce32c	Japanese	Japana
+2ab6bf26	Chinese	Ĉina
+fa02dedb	Western	Okcidenta
+4c14284a	Unfold the corner	Malfaldi angulon
+37fd1e33	Fold the corner	Faldi angulon
+e17e8c98	Contents	Enhavo
+67810239	Find	Serĉi
+d083dbe8	Enlarge	Pligrandigi
+ec803cf1	Wide	Larĝa
+f7d70fae	Paper	Papero
+440837a8	White	Blanka
+58ed7e7a	Cream	Krema
+8af82e7b	Night	Nokta
+880886e9	Hold sideways	Teni flanke
+5fbf63a1	Upper screen left	Supra ekrano maldekstre
+348b9ded	Upper screen right	Supra ekrano dekstre
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Aŭtomate paĝumi
+893952b1	Encoding	Kodado
+80ce4695	Plain text	Simpla teksto
+454a0e98	Back to my place	Reen al mia loko
+e5b90ec5	Not found	Ne trovita
+1c235732	Picture too big	Bildo tro granda
+9838525a	Picture not supported	Bildo nesubtenata
+2df465f7	Damaged picture	Difektita bildo
+e89bc7d6	Password-protected	Ŝlosita per pasvorto
+87969544	View-only HWP	Nurlegebla HWP
+5cccd6d5	Old HWP document	Malnova HWP-dokumento
+85250d0d	Can't open RAR or 7Z	Ne eblas malfermi RAR aŭ 7Z
+771fbff5	Split ZIP file	Dividita ZIP
+89ffe545	Compression not supported	Kunpremo nesubtenata
+3eed62cd	Book too big	Libro tro granda
+620799a1	Not on the card	Ne sur la karto
+0b8abddb	No books	Neniu libro
+741a9b54	Searching	Serĉas…
+545a48d8	{0} page|{0} pages	{0} paĝo|{0} paĝoj
+e84361f3	New	Nova
+903f2591	Start	Komenco
+c52f0dea	Page {0}	Paĝo {0}
+c933c53c	Folded corner	Faldita angulo
+4352c79b	needs {0}	bezonas {0}
+aa677505	up to {0} on this 3DS	ĝis {0} sur ĉi tiu 3DS
+38033abe	up to {0} {1}	ĝis {0} {1}
+04de6bbe	Can't read this file	Ne eblas legi la dosieron
+f34b1c2b	Film files	Filmdosieroj
+292ecf86	From the start	De la komenco
+441965f8	Subtitles	Subtekstoj
+4642599d	Subtitle time −0.5	Subtekstoj −0,5 s
+b07ac493	Subtitle time +0.5	Subtekstoj +0,5 s
+245f86fa	Picture	Bildo
+a56325c2	3D	3D
+74850a15	Play anyway	Tamen ludi
+944970e0	Rewind	Rebobeni
+e9460db4	No films	Neniu filmo
+ae885513	Fill	Plenigi
+fb816f4f	Fit	Adapti
+e5c5feb6	L|R	M|D
+057362be	R|L	D|M
+a8a54994	T|B	S|M
+677ed328	B|T	M|S
+d9927230	Left | Right	Maldek. | Dekstre
+18154b3a	Right | Left	Dekstre | Maldek.
+4df61210	Top | Bottom	Supre | Malsupre
+707a08f2	Bottom | Top	Malsupre | Supre
+d7d00187	Subtitle time {0}	Subtekstoj {0} s
+01c38bf1	Quality	Kvalito
+9ebb08a8	Reload	Reŝargi
+b8031bd6	Effects	Efektoj
+67661478	New copy	Nova kopio
+82e3622c	Rename	Alinomi
+57d3ee73	Unpin	Malligi
+182440b5	Pin to song	Ligi al kanto
+3855d14d	Bin	Rubujo
+414f4b9e	{0} s left	Restas {0} s
+8c1bdcb6	{0} min left	Restas {0} min
+0c1459dd	High	Alta
+0334e6af	Standard	Norma
+1ade13e9	Too short	Tro mallonga
+3eea17df	End of tape	Fino de bendo
+51509468	Stopped	Haltis
+7eb47e68	Mic stopped	Mikrofono haltis
+a11d9294	Card too slow	Karto tro malrapida
+d695dbac	Bad tape	Bendo difektita
+ce5bb871	Check card	Kontroli karton
+dfda678b	Copying	Kopias…
+4e181063	Writing	Skribas…
+1321a1de	Recording	Registras…
+59228aac	Blank tape	Malplena kasedo
+997111a1	Microphone	Mikrofono
+2bb3b499	Recording	Registraĵo
+c1ad667b	Tapes	Kasedoj
+d7ae3c1b	No recordings	Neniu registraĵo
+1bc57414	Recorder	Registrilo
+d98eefe4	No effect	Sen efekto
+631400ff	Slow	Malrapida
+72f0038e	Fast	Rapida
+21b16825	Reverse	Inverse
+f9b9d7e2	Robot	Roboto
+f0d12c7e	Write	Skribi
+f0b27561	Now playing	Nun ludata
+c59babfd	To do	Taskoj
+ec7f4215	Clipboard	Tondujo
+c4395836	Omit password	Sen pasvorto
+36e1d56f	Save password	Konservi pasvorton
+1312eb12	Scan now	Skani nun
+e32e9afd	Pick photo	Elekti foton
+617041ff	Flip cam	Ŝanĝi
+b970804a	Make QR	Fari QR
+00ce08a3	Save note	Konservi
+f1bb18d8	Copy	Kopii
+ef78eea9	Show QR	Montri QR
+f437705d	Password	Pasvorto
+4e327072	To-do list	Al taskoj
+761ff238	Back	Reen
+0faf3886	Previous	Antaŭa
+dbf932d6	Paste	Alglui
+6e2c072b	Photo	Foto
+2054a828	Loading to-do list	Ŝargas taskojn…
+9b4f7466	No QR code found	Neniu QR-kodo
+ddaf89bc	Already scanned	Jam skanita
+e0a8683c	Camera unavailable	Fotilo ne disponebla
+2d4568ef	Note saved	Noto konservita
+c22b95ca	Copied	Kopiita
+28ea6981	Photo missing	Foto mankas
+860015ae	Note not saved	Noto ne konservita
+b77f9aa9	Saving note	Konservas noton…
+044e91fc	No text	Neniu teksto
+cbee6f47	No songs	Neniu kanto
+3dea8ec2	Slide to scroll	Ŝovu por rulumi
+a1667019	Scan complete	Skanado finita
+86cc7683	Inner · Auto scan	Interna · Aŭtomata skano
+a50e2f97	Outer · Auto scan	Ekstera · Aŭtomata skano
+e064a999	Making a QR code	Kreas QR-kodon…
+ac1d1677	Scanning the photo	Skanas foton…
+701149b2	Try another photo	Provu alian foton
+f998a626	Scan a photo	Skani foton
+32797993	Frame the QR code	Enkadrigu la QR-kodon
+8199fce0	Text for your QR code	Teksto por QR-kodo
+f57d5a9c	To mixtape	Al mikskasedo
+7da157fb	Retry	Reprovi
+22da10f5	Rescan	Reskani
+1af0ea89	Name	Nomo
+c4916c18	Email	Retpoŝto
+1299d6e8	Phone	Telefono
+b1b8061d	Address	Adreso
+74d1ddba	Start	Komenco
+2569ce06	End	Fino
+16aa0ee0	Place	Loko
+f025aa15	Text	Enhavo
+41e422a1	To	Al
+1cb27f6e	Other	Alia
+f63858e5	Text	Teksto
+9ddca59f	Playlist	Ludlisto
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontakto
+c5ec0806	Phone	Telefono
+ba0b03c4	Message	Mesaĝo
+56ca7fa2	Location	Loko
+5a3bea3e	Event	Evento
+b4b5c31a	Every song	Laŭ kanto
+d58450bc	Put in	Enmeti
+480466a8	Slide show	Bildoprezento
+2084c79e	Cut a sticker	Eltranĉi glumarkon
+981e84a5	Adjust 3D	Ĝustigi 3D
+b2444ffb	Back of the photo	Dorso
+48bb3d88	Stop	Halti
+8a7e3f91	No photos	Neniu foto
+6252fc8b	Can't open this photo	Ne eblas malfermi la foton
+0add3143	Again	Denove
+1f58c968	Camera	Fotilo
+c74f8f88	Photos	Fotoj
+6cdbbab4	Prints	Kopioj
+631f5514	From	El
+7e14af82	Not saved	Ne konservita
+4e511f37	Outer	Ekstera
+86f57894	Inner	Interna
+df0f0a18	Curtain	Kurteno
+90bad9df	Decorate	Ornami
+e95bd15d	Four	Kvar
+b6657035	Single	Unu
+b21535b4	Original	Originalo
+265350c2	Shoot	Foti
+c6a7ac91	Cancel	Nuligi
+e9faa5d9	Place	Meti
+b5ee6fb9	Too long	Tro longa
+31bcee53	Stickers	Glumarkoj
+141cccd2	Pen	Skribilo
+bd35afd1	Glitter	Brileroj
+3c81867f	Text	Teksto
+732419fc	Frames	Kadroj
+fe70cb27	Film	Filmo
+a63987bd	Redo	Refari
+b6856689	Hand	Mana
+e448aca9	Print	Presa
+6f6c02d5	Bold	Grasa
+2623e702	Slow	Malrapida
+25880ef8	Song length	Kantodaŭro
+2e55afd2	Pause	Paŭzi
+9048cf0a	Replay	Reludi
+42d3b358	Continue	Daŭrigi
+3a899fa7	White	Blanka
+66723047	Lines	Linioj
+7352800e	Squares	Kvadratoj
+f4199c1a	Kraft	Bruna
+9cb4060a	Black	Nigra
+adfc06c3	Chalkboard	Nigra tabulo
+e500e222	Long	Alta
+1319c8ef	Dots	Punktoj
+669c0145	Cover of the song	Kovrilo de kanto
+491cdb63	Cover of the album	Kovrilo de albumo
+487d55c7	Back	Fono
+5c6b59d3	Front	Antaŭo
+9f19cc53	Layers	Tavoloj
+711da82a	Mirror drawing	Desegni spegule
+7cdaec2e	Show grid	Montri kradon
+810975fa	Use as cover	Uzi kiel kovrilon
+700f79c1	Replay drawing	Reludi desegnon
+823cec8b	New drawing	Nova desegno
+aea79921	Hide other layer	Kaŝi alian tavolon
+3fc18a38	Swap layers	Interŝanĝi tavolojn
+a211854b	Merge layers	Kunigi tavolojn
+b655a9e0	Clear this layer	Vakigi ĉi tiun tavolon
+a77e7269	Flip horizontally	Speguli horizontale
+0f55eacd	Flip vertically	Speguli vertikale
+8b5b9cec	Layer depth	Tavolprofundo
+edffea33	Trace over it	Paŭsi
+2a27c7d3	Paste into drawing	Alglui en desegnon
+ba5c4e93	Remove photo below	Forigi suban foton
+1395c316	This song	Ĉi tiu kanto
+978573c0	This album	Ĉi tiu albumo
+f5c976a3	Not a cover	Ne kovrilo
+90f4c870	Flip	Speguli
+30ea3f06	Duplicate	Duobligi
+8f0d2382	Save as stamp	Konservi kiel stampon
+9a585c92	Line	Linio
+24f744bf	Box	Rektangulo
+3bf6801e	Circle	Cirklo
+f4d40170	Filled box	Plena rektangulo
+88328d5b	Filled circle	Plena cirklo
+c3871605	Throw away stamp	Forĵeti stampon
+54a024a8	Can't open this drawing	Ne eblas malfermi la desegnon
+1132e0a4	Turn	Turni
+bdc8e391	None yet	Ankoraŭ nenio
+cb44c124	My own	Propraj
+fca26103	CRAYONS	VAKSKRAJONOJ
+ec176ae7	New page	Nova paĝo
+153ba88d	Speed	Rapido
+bd361a66	See-through pages	Travideblaj paĝoj
+bb32cc88	New flipbook	Nova folilibro
+ec813518	Follow the song	Laŭ la kanto
+139f8e73	Songs of {0}	Kantoj de {0}
+dbf945e9	Count plays	Nombri ludojn
+dd60cb70	{0} day|{0} days	{0} tago|{0} tagoj
+4532a09e	{0} time|{0} times	{0} fojo|{0} fojoj
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Deŝiri
+769bb516	Clear memory	Vakigi memoron
+89c14991	Can't divide by 0	Ne eblas dividi per 0
+4007bf08	Over 12 digits	Pli ol 12 ciferoj
+048f8f49	No date	Sen dato
+8e14c0ca	This day	Ĉi tiu tago
+d2b8e5af	Sticky note	Glunoto
+b02e2cb4	Drawing	Desegno
+0f34aa8c	Diary	Taglibro
+8533633f	Flipbook	Folilibro
+9573ac14	Voice	Voĉo
+ac272c44	Today	Hodiaŭ
+98e618fa	Previous month	Antaŭa monato
+284fe4ae	Next month	Sekva monato
+e03b9a43	To-do for this day	Taskoj de tiu tago
+5b45e5a0	Special day	Datreveno
+f95bcdce	Today	Hodiaŭ
+c2e4f916	in {0} day|in {0} days	post {0} tago|post {0} tagoj
+868ea4a8	{0} day ago|{0} days ago	antaŭ {0} tago|antaŭ {0} tagoj
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	Unufoje
+7ab3f15e	Every day	Ĉiutage
+c3133494	Mon-Fri	lun–ven
+c6f23d62	Sat, Sun	sab, dim
+51c96aab	Snooze	Prokrasti
+97ba37f1	in {0} min	post {0} min
+9f729c7a	in {0} h {1} min	post {0} h {1} min
+efb7d464	in {0} d {1} h	post {0} t {1} h
+ffb8927e	with music	per muziko
+fc9f2121	with the bell	per sonorilo
+d54bf80a	Wake with the bell	Veki per sonorilo
+084e08df	Wake with music	Veki per muziko
+923cd81b	HOUR	HORO
+c660918f	MIN	MIN
+fe17feb5	ON	JES
+1a171ea5	OFF	NE
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	SONORAS NUR DUM LA APO ESTAS MALFERMITA
+7a09c413	Special days	Datoj
+94d68eb8	Yearly	Ĉiujare
+d859ddea	Delete	Forviŝi
+8e9fc432	List is full	Listo plena
+6464a35e	New entry	Nova ero
+cd019675	Clear done	Forigi faritajn
+dba3c44e	Every year	Ĉiujare
+57bb9e75	Send as QR	Sendi kiel QR
+3612e6ee	Scan a QR code	Legi QR
+00e6d0d7	Ring the bell	Sonorigi
+5716e4e8	Play music	Ludi muzikon
+f2b9779b	Once more	Refoje
+d443aa6b	Reset	Al nulo
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	RONDO / NULO
+c35a0180	START / STOP	STARTO / HALTO
+15799445	Sticky	Glunoto
+c97cdda4	Draw	Desegno
+068653ea	Flip	Foliumi
+3f62a771	No date	Sen dato
+2dd26d62	Delete for good	Forviŝi definitive
+ee024a9b	Restore	Restarigi
+bdd792a7	Open	Malfermi
+bce3087e	Song at the time	Tiama kanto
+a17fb97b	Weather	Vetero
+0e59a57e	Stamp	Stampo
+41349dca	Add a photo	Alglui foton
+0f5d41f0	Previous page	Antaŭa paĝo
+999af100	Next page	Sekva paĝo
+e2d87b2e	Another day	Alia tago
+b9da9427	Sunny	Suno
+3504120d	Cloudy	Nuboj
+2614f826	Rain	Pluvo
+4b426d8c	Snow	Neĝo
+d69ab96c	Wind	Vento
+09bae0fe	Fill	Plena
+8c322f4d	Left	Maldekstre
+ada46e27	Right	Dekstre
+5cf997cc	Very good	Tre bone
+9a7a61bd	Great!	Bonege!
+1975a5bc	Super!	Bravege!
+1edc8517	Thank you	Dankon
+b162d1d5	Keep going	Daŭrigu tiel
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Bilda taglibro
+7f16b5a4	Today’s entry	La hodiaŭa paĝo
+769b0094	Can't open	Ne malfermeblas
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Literkvadratoj
+110142b5	Blank	Malplena
+cc1ad87c	Saved as UTF-8	Konservita kiel UTF-8
+75cee92d	Redo	Refari
+85f37037	Select all	Elekti ĉion
+1c233f60	Remove photo	Depreni foton
+c05be597	Attach photo	Alfiksi foton
+030000c4	Phone	Telefono
+31a1d58d	Computer	Komputilo
+de8e9348	Keyboard	Klavaro
+d1f15a88	New sheet	Nova folio
+9e87101a	The photo is in the drawer	La foto estas en la tirkesto
+6f027b4c	The sheet is full	La folio estas plena
+f4b47139	Text too long to edit	Teksto tro longa por redakti
+a1e1bff3	{1}/{0}	{0}-{1}
+30490998	Stick to	Alglui al
+eb63e275	Stick	Alglui
+cc1054d8	Erase the time	Forviŝi la tempon
+5ff4b134	Erase all times	Forviŝi ĉiujn tempojn
+aef4c25e	Plays the music on your SD card	Ludas muzikon de via SD-karto
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune ne povas starti. Kopiu la apon denove sur la SD-karton.

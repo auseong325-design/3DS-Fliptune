@@ -1,0 +1,847 @@
+key	English	Basque
+# term: Song = Abestia
+# term: Artist = Artista
+# term: Album = Albuma
+# term: Cover = Azala
+# term: Playlist = Zerrenda
+# term: Library = Musika
+# term: Queue = Ilara
+# term: Drawer = Tiradera
+# term: Settings = Ezarpenak
+# term: Favorites = Gogokoak
+# term: Shuffle = Ausaz
+# term: Repeat = Errepikatu
+# term: Lyrics = Letra
+# term: File = Fitxategia
+# term: Folder = Karpeta
+# term: Card = Txartela
+# term: Screen = Pantaila
+# term: Screen saver = Pantaila-babeslea
+# term: Save = Gorde
+# term: Saved = Gordeta
+# term: Add = Gehitu
+# term: Remove = Kendu
+# term: Bin = Zakarrontzia
+# term: Delete = Ezabatu
+# term: Tape = Zinta
+# term: Recording = Grabazioa
+# term: Note = Oharra
+# term: To do = Lanak
+# term: Drawing = Marrazkia
+# term: Photo = Argazkia
+# term: Stickers = Eranskailuak
+# term: Flipbook = Animazioa
+b0ac4196	Play	Jo
+dca0f492	Library	Musika
+4a7df85b	Queue	Ilara
+d93fcbe7	Drawer	Tiradera
+5762abce	Settings	Ezarpenak
+09a505fe	Albums	Albumak
+40f520f0	Songs	Abestiak
+acf5733c	Artists	Artistak
+4e62646f	Genres	Generoak
+c89b7ad3	Folders	Karpetak
+6e593284	Playlists	Zerrendak
+9c925cbd	Favorites	Gogokoak
+dd21a09f	Recent	Azkenak
+f5c00cc1	No genre	Generorik ez
+0aa5c914	All	Denak
+e9fe8722	Shuffle	Ausaz
+d4cf0761	Clear	Hustu
+7d4b1c10	Clear?	Hustu?
+4d54bf84	Save	Gorde
+5f4c0b45	Saved	Gordeta
+45121a44	Edit	Editatu
+0545aeff	Add	Gehitu
+0649fc0e	Done	Eginda
+aa54a45c	New playlist	Zerrenda berria
+fc58196b	Next	Gero
+f851b767	Added	Gehituta
+bff2131e	Next	Gero
+78832f38	Remove	Kendu
+90d8f41a	Throw away	Bota
+936b8a09	Throw away?	Bota?
+bd2457bd	↑ Up	↑ Gora
+95acfad7	Repeat	Begizta
+8b0eef2f	Shuffle	Ausaz
+61850eba	Lyrics	Letra
+16a632e5	Menu	Menua
+f9c73a65	Off	Ez
+1e183115	On	Bai
+d268f633	All	Denak
+4462ef40	One	Bat
+44462428	Go to album	Albumera
+8ccb4efc	Lyrics timing	Letraren denborak
+16c64ac2	A-B repeat	A-B errepikatu
+4da8fe75	Sleep timer	Lo-tenporizadorea
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Abesti hau amaitzean
+e94d12a0	Song info	Abestiaz
+9103b524	Title	Izenburua
+8fc8b527	Artist	Artista
+e94a18b9	Album	Albuma
+19a2aac6	Year	Urtea
+37e51c67	Track	Pista
+414ecb27	Length	Iraupena
+20a96629	Format	Formatua
+4a5769b2	Folder	Karpeta
+443cdaf8	File	Fitxategia
+eb81196c	No music on the card	Ez dago musikarik txartelean
+a6d6f1ea	No favorites	Gogokorik ez
+df4e6401	Nothing played yet	Oraindik ez da ezer jo
+1d22518f	No playlists	Zerrendarik ez
+45477f02	Empty queue	Ilara hutsik
+ce5ef316	Empty playlist	Zerrenda hutsa
+58fa0411	Empty folder	Karpeta hutsa
+0b7aa466	No matches	Emaitzarik ez
+5f44dbeb	Not playing	Ez da ezer entzuten
+7e19ca2b	Can't play this file	Ezin da fitxategia jo
+f8b23184	Loading	Irakurtzen
+3a3f5905	Space	Zuriunea
+125792f3	Show	Erakutsi
+ea67eccc	Screen	Pantaila
+16ba6df0	Sound	Soinua
+6b12c152	Controls	Kontrolak
+93d78b97	Card	Txartela
+fb1e7d43	Theme	Gaia
+681bb438	Language	Hizkuntza
+8e70aaed	Console language	Kontsolarena
+9ca447ae	Text size	Letra-neurria
+16cde6ad	Normal	Arrunta
+8a398253	Large	Handia
+0b2197ad	3D depth	3D sakonera
+c5bd0f9c	Tilt to shine	Distira okertzean
+af1f5132	Movement	Mugimendua
+e2adfef1	Screen off	Itzali pantaila
+209990ca	Never	Inoiz ez
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Pantaila-babeslea
+7271bc38	Clock	Erlojua
+f6b3cdf4	Song	Abestia
+789e4c45	Analog	Orratzak
+75c1529d	Record	Biniloa
+6138ac02	Night sky	Gau izartsua
+3762f45c	Cassette	Kasetea
+b482ae2c	Water clock	Tantak
+0b1d47ea	X  Turn off saver	X  Itzali babeslea
+c22d431f	Screen saver off	Babeslea itzalita
+497cbe71	Startup	Abiatzean
+8c339a12	Sticky notes	Ohar itsaskorrak
+a32d955c	Open	Irekita
+3db43b04	Folded	Tolestuta
+ad8e9c6d	Add a note	Gehitu oharra
+56bd87e0	Picture	Irudia
+6c74bf83	With sound	Soinuarekin
+8c29ad46	Clicks	Klikak
+8ea54697	Paused	Pausan
+dbbfd32c	Soft	Leun
+4bf7bdd3	Equalizer	Ekualizadorea
+5f8118ac	Upper screen	Goiko pantaila
+ce27a3e0	Wheel	Gurpila
+96764664	List view	Zerrenda
+98188795	Scene	Eszena
+2d744d74	Cover	Azala
+340bd0fa	Spectrum	Espektroa
+cf44c376	Bass	Baxuak
+11a8c3ba	Treble	Altuak
+295ca464	Vocal	Ahotsa
+f2de9e5b	Late night	Gauez
+4ef7dcf6	Headphones	Entzungailuak
+bdc12df2	Speakers	Bozgorailuak
+bd129cdf	Custom	Neurrira
+13107d1c	Volume leveling	Bolumena berdindu
+336ab123	Song	Abestia
+136293be	Sound mode	Efektua
+ef886534	Radio	Irratia
+c14394c8	Tape	Kasetea
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Karaokea
+a0869d10	Output	Irteera
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Esku nagusia
+f2cd84e0	Right	Eskuina
+3c714f08	Left	Ezkerra
+bc7c68c7	L/R when closed	L/R itxita dagoela
+79225879	Hold L	Eutsi L
+ff3d72a9	Hold R	Eutsi R
+cf5af281	Hold ZL	Eutsi ZL
+5d5677b1	Hold ZR	Eutsi ZR
+cec9b587	Default	Lehenetsia
+d87eda32	None	Ezer ez
+8be861c8	Play/pause	Jo/pausatu
+265341c8	Previous	Aurrekoa
+b0bea80c	Next	Hurrengoa
+4071e277	Back 5 s	5 s atzera
+feb2028f	Forward 5 s	5 s aurrera
+516c5a1c	Favorite	Gogoko egin
+8075716e	Search	Bilatu
+3afc8b1c	Screens off	Itzali pantailak
+ea86cb6b	Play on startup	Jo abiatzean
+ce22a94c	Music	Musika
+dbdf6da9	Rescan card	Irakurri berriz
+71d9be88	Toy leaflets	Jostailuen gidak
+d3295240	Show again	Erakutsi berriz
+523b497d	Songs	Abestiak
+5a674186	Skipped files	Baztertutakoak
+e6d540cb	Version	Bertsioa
+e5cc1e81	Credits	Kredituak
+f4946cf7	Sun	ig.
+ad469255	Mon	al.
+852db12c	Tue	ar.
+e779fe40	Wed	az.
+97902b5f	Thu	og.
+c9f69ea5	Fri	or.
+d846a6d5	Sat	lr.
+ffc00c04	S	I
+c478f24c	M	A
+776b0fae	T	A
+58944329	W	A
+5ca59b38	T	O
+39954888	F	O
+179aed30	S	L
+5f504f7e	Sunday	Igandea
+2f4b3608	Monday	Astelehena
+d4baf722	Tuesday	Asteartea
+c169060b	Wednesday	Asteazkena
+bda06ed3	Thursday	Osteguna
+2723f534	Friday	Ostirala
+056509cd	Saturday	Larunbata
+39e588ca	January	Urtarrila
+3f20382f	February	Otsaila
+60b2c19d	March	Martxoa
+5a7ae229	April	Apirila
+cd07294d	May	Maiatza
+9c70e175	June	Ekaina
+8292bdd0	July	Uztaila
+68a3d5ba	August	Abuztua
+54f5854b	September	Iraila
+18428864	October	Urria
+71ac0e51	November	Azaroa
+5eab6985	December	Abendua
+44e27259	Jan	Urt.
+c752e28e	Feb	Ots.
+4883b43e	Mar	Mar.
+28b555cc	Apr	Api.
+b87e6be0	May	Mai.
+508795b2	Jun	Eka.
+c4042c89	Jul	Uzt.
+6bfc47ba	Aug	Abu.
+54b79b54	Sep	Ira.
+582f7302	Oct	Urr.
+99267dfa	Nov	Aza.
+8862411e	Dec	Abe.
+2ebf0162	Jan {0}	urt. {0}
+77174ca3	Feb {0}	ots. {0}
+7bd50f11	Mar {0}	mar. {0}
+afb03789	Apr {0}	api. {0}
+5f5bf736	May {0}	mai. {0}
+95beb07f	Jun {0}	eka. {0}
+342ec836	Jul {0}	uzt. {0}
+ab78615f	Aug {0}	abu. {0}
+ccf37ce3	Sep {0}	ira. {0}
+50aeed8d	Oct {0}	urr. {0}
+e5dc20e3	Nov {0}	aza. {0}
+47fa3649	Dec {0}	abe. {0}
+3357807d	The graphics chip has stopped	Txip grafikoak ez du erantzuten
+4e609a2b	Turn the console off and on again	Itzali eta piztu berriro kontsola
+a37dc928	Details are saved on the SD card	Xehetasunak SD txartelean
+7322cb91	Added	Gehituta
+be0f0b3d	Add all	Gehitu denak
+d633b2e9	{0} song|{0} songs	Abesti bat|{0} abesti
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} h {1} min
+57253e7b	{0} h	{0} h
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{1} · {0}
+6e100074	Loading {0}	Irakurtzen: {0}
+5cd4ecab	{0} added|{0} added	Bat gehituta|{0} gehituta
+a66992af	{0} song|{0} songs	Abesti bat|{0} abesti
+69b920a5	{0} album|{0} albums	Album bat|{0} album
+fdf57905	{0} artist|{0} artists	Artista bat|{0} artista
+8ca59c18	Stopped: too many files won't play	Gelditu da: errore gehiegi jarraian
+2ade8a90	Heavy for this 3DS: it may skip	3DS honetan soinua eten daiteke
+1c2e4bb0	Too much for this 3DS: the sound skips	Gehiegi 3DS honentzat: soinua eten egiten da
+7205b718	No sound: restart the app	Soinurik ez: berrabiarazi aplikazioa
+65e57abc	Paused: headphones unplugged	Pausa: entzungailuak deskonektatuta
+129b1184	Paused: closed without headphones	Pausa: entzungailurik gabe itxita
+371743e5	Unpacking · {0}%	Deskonprimatzen · {0}%
+7aa8ca53	Going to {0} · {1}%	{0} unera joaten · {1}%
+1ea323cb	Card full	Txartela beteta
+b8a0aca7	Can't write to the card	Ezin da txartelean idatzi
+787e25ca	No card	Txartelik ez
+d4a8b5ef	{0} song added|{0} songs added	Abesti berri bat|{0} abesti berri
+d27df6fc	{0} song gone|{0} songs gone	Abesti bat falta da|{0} abesti falta dira
+aafaec1e	Too many songs: some are left out	Abesti gehiegi: batzuk kanpoan geratu dira
+106756e5	Not enough memory	Memoria gutxi
+f9c88859	Not changed	Ez da aldatu
+544b16f4	Only {0} song saved|Only {0} songs saved	Abesti bakarra gorde da|{0} abesti soilik gorde dira
+440f2405	Timer: any button stops it	Tenporizadorea: edozein botoik gelditzen du
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Alarma: Y +5 min, besteak gelditzeko
+a93616bc	File missing	Fitxategia falta da
+a7d07506	Password-protected	Pasahitzez babestua
+c3ba5d58	Split archive	Artxibo zatitua
+bda2c069	Format not supported	Formatua ez da onartzen
+8a70480d	Damaged file	Fitxategi hondatua
+d57f2f0a	Can't read the card	Ezin da txartela irakurri
+5e3d869a	File too big	Fitxategi handiegia
+22b45a3f	Too heavy for this 3DS	Astunegia 3DS honentzat
+111d6ee9	Stopped	Geldituta
+23e8202b	No answer from the camera	Kamerak ez du erantzuten
+059b4284	Photo not saved	Argazkia ez da gorde
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X: filma aurrera, A: argazkia. Ukitu leihatila bertatik begiratzeko
+36af5561	Tap its body and the lens looks at you	Ukitu gorputza: objektiboak zuri begiratuko dizu
+fabe7c84	Tap a print to see it among the photos	Ukitu kopia bat argazkien artean ikusteko
+2496bf7c	Sorry!	Huts
+aaa22f56	try again	Saiatu berriro
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Eman bira oso bat eragingailuari: kapsula bat aterako da
+f9ce8184	Tap the slip to play the song on it	Ukitu papertxoa bertan idatzitako abestia entzuteko
+b8bce023	Tap the slip that stands in front to see the last capsule again	Ukitu aurreko papertxoa azken kapsula berriro ikusteko
+65d3616b	Draw circles on a hub to wind the tape	Marraztu zirkuluak ardatzean zinta biltzeko
+53775c1b	Drag it to turn it. Press X for side B	Arrastatu biratzeko. X botoia B alderako
+6863914b	Tap the pencil to take it out, a hub to put it back	Ukitu arkatza ateratzeko, eta zuloa sartzeko
+479a2f58	Drag the case to turn it, tap it to open it	Arrastatu kutxa biratzeko eta ukitu irekitzeko
+39a246e8	Turn the disc to wind. The red light is where it reads	Biratu diskoa aurreratzeko. Argi gorriak irakurketa-puntua adierazten du
+f6f46365	Tap the pencil: the disc spins on it	Ukitu arkatza eta diskoa haren gainean biratuko da
+f974d706	Drag it to turn it. Tap the mat to put it straight	Arrastatu biratzeko. Ukitu oinarria zuzentzeko
+da06911a	Tap the label: into the drive	Ukitu etiketa disketea unitatean sartzeko
+70544adb	Slide the tab on the back: the label is locked	Mugitu atzeko fitxa etiketa blokeatzeko
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y sakatuta buruz behera jartzen da. Arrastatu edonora biratzeko
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Biratu giltza soka emateko. Ukitu egurra: beste doinu bat
+e3aabb60	Stickers from the drawer can take the snowman's place	Tiraderako eranskailuek elur-panpinaren lekua har dezakete
+de2d6386	Turn the ring: the pieces of glass tumble	Biratu eraztuna: beira zatiak jiraka dabiltza
+268b17d5	Lean the console: they fall to that side	Okertu kontsola: alde horretara erortzen dira
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Ukitu beira: salto egiten dute. Arrastatu: irudia mugitzen da
+d439d81e	Tap a name: another kind of switch goes in	Ukitu izen bat: beste etengailu bat sartzen da
+daea3a55	Press slowly with the circle pad: its force is drawn	Sakatu poliki botoi lerrakorrarekin: indarra paperean marrazten da
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Arrastatu oinarria biratzeko. Ukitu zuzentzeko
+ef80ffe9	Push the screen sideways or press X to rotate it	Bultzatu burua alde batera edo sakatu X: pantaila etzan egiten da
+caa020ff	A connects to TENA, where the paper plane is	A botoiak TENArekin konektatzen du: han dago paperezko hegazkina
+1c66d44f	Turn the crank, or wind the key on the left and let go	Biratu eragingailua, edo eman soka ezkerreko giltzari eta askatu
+50a7f2cb	Tap the name to choose from all the tunes	Ukitu izena doinu guztien artean aukeratzeko
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Ukitu zilindroa: zabaldu egiten da, eta doinu bat sor dezakezu
+9573a898	Make a new tune	Doinu berria
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Zakarrontzia beteta dago. Doinu hau sartzen bada, bertako zaharrena betiko desagertuko da
+ef2ffafd	Keep	Mantendu
+32a0b1e3	Move to bin	Zakarrontzira
+cf901911	Tap the star on its strap: it becomes a heart	Ukitu uhaleko izarra: bihotz bihurtzen da
+c23b08f5	Closed, press the side button twice: it rings	Itxita, sakatu bi aldiz alboko botoia: jo egiten du
+75f056db	Call 116 for the time. Hold * for silent mode	Deitu 116ra ordua jakiteko. Eduki sakatuta *: modu isila
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Egin putz mikrofonoan. Ezkerreko ikurrak sentikortasuna doitzen du
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Ukitu alea: beste paper bat. Ondoko makila: beste makila bat
+52ddae9d	Drag the empty mat to turn all of it	Arrastatu oinarri hutsa dena biratzeko
+a4e7f192	Best	Marka
+6afa2686	The yellow pumps are strongest in the middle	Ponpa horiak erdian dira indartsuenak
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Eutsi ertz urdinari okertzeko. Ukitu geziak iraultzeko
+640f8f62	The sign at the left: bubbles that rise to the song	Ezkerreko ikurra: abestiarekin igotzen diren burbuilak
+8261e579	Take one end and swing it over to the side	Hartu mutur bat eta bota alde batera
+46899043	Tap the box: to the stairs, then into two hands	Ukitu kutxa: eskaileretara, eta gero bi eskuetara
+309958b4	Tap the cover: the spring takes its colors	Ukitu azala: malgukiak haren koloreak hartzen ditu
+bc21c7f3	The Red Bus	Autobus gorria
+71b3a318	The Last Bus	Azken autobusa
+024d617c	Hold one side down to see the next song	Eduki sakatuta alde bat hurrengo abestia ikusteko
+93c4ff65	Press A while you do: that song plays	Bitartean sakatu A: abesti hori entzungo da
+a1023cbe	Drag the mat to turn it: there is print on the back	Arrastatu oinarria biratzeko: atzean ere testua dago
+ded6bd62	Tap a lens to look inside	Ukitu leiar bat barrura begiratzeko
+4d8f6087	Pull the disc out at the top: the next one goes in	Atera diskoa goitik: hurrengoa sartzen da
+85a7ef89	The last disc has the photos from the disposable camera	Azken diskoan kamerako argazkiak daude
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Bilatu PCa
+05024610	Check PC address	Egiaztatu PCaren helbidea
+bfa0f815	PC address	PCaren helbidea
+a2755184	Finding a PC	PCa bilatzen
+2c5d3e26	Connecting	Konektatzen
+9f324b5b	Checking PC	PCa egiaztatzen
+9d28b343	Checking pairing	Lotura egiaztatzen
+8e58f378	Files	Fitxategiak
+d2b143e9	Connected	Konektatuta
+25c77634	Sending to PC	PCra bidaltzen
+a384f813	Receiving from PC	PCtik jasotzen
+bc036823	Syncing	Sinkr.
+24236f0f	Checking SD	SDa egiaztatzen
+fe83f5bb	Starting Wi-Fi	Wi-Fi abiatzen
+0dafdc1f	Can't read SD	Ezin da SDa irakurri
+86a554bb	Damaged pairing	Lotura hondatuta
+56ad8f28	Ready	Prest
+7a63052a	SD full	SDa beteta
+9b779eae	Invalid address	Helbide okerra
+c83d08e3	Lid closed	Tapa itxita
+64596711	Disconnected	Deskonektatuta
+f5a516fa	Timed out	Denbora agortu da
+620e1498	Link lost	Konexioa galduta
+b2741042	Pairing mismatch	Beste PC bati lotuta
+8111edb9	PC check failed	PCa egiaztatu gabe
+94ba738f	Link error	Konexio-errorea
+fb9bec77	Wi-Fi setup	Wi-Fi ezarpenak
+e49f9f1d	Open Fliptune on PC	Ireki Fliptune PCan
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	PCaren sare bera
+fe0a355a	Enter PC address	Idatzi PCaren helbidea
+08a4a8a1	Check paired PC	Egiaztatu lotutako PCa
+eff1bcbd	Then, on the PC	PCan berriz konektatzean
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Esnatu PCa
+f9fe4959	Restart Fliptune	Berrabiarazi Fliptune
+8a09d020	Restart PC app	Berrabiarazi PCko appa
+82af0255	Power off 3DS	Itzali 3DSa
+fed499df	Check SD card	Egiaztatu SDa
+1f7c4704	Free space on SD	Egin lekua SDan
+22d7b86d	Reading pairing	Lotura irakurtzen
+f1132893	Paired PC	Lotutako PCa
+d9ee79f0	Same network	Sare bera
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Tiradera
+57ad8996	Tap the router	Ukitu bideratzailea
+8d26e267	Tap Connect	Ukitu «Konektatu»
+4fbe3254	Open PC app	Ireki PCko appa
+4799fe2c	Put SD in PC	Sartu SDa PCan
+d98cfe06	SD back in 3DS	SDa berriz 3DSra
+f99456db	Turn 3DS on	Piztu 3DSa
+f7752939	Done	Eginda
+acb6d12a	SD error	SD errorea
+05d16a7c	File exists	Badago jada
+2c5aca8f	Canceled	Utzita
+72b5d522	Retry	Berriz
+af93bff1	Empty	Hutsik
+6171b369	Copy failed	Kopia-errorea
+f4f511fa	Refused	Ukatuta
+46db8d0f	After pairing	Lotu ondoren
+ec9b5c5c	Canceling	Uzten
+a02af55f	PC remote	PC agintea
+18c0283b	Left	Falta
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Zerrendak alderatzen
+20db550d	Waiting for files	Fitxategien zain
+53107237	Song missing	Abestia falta da
+1d2ead66	PC app · Connect	PCan · Connect
+dfc1a913	Now playing	Orain jotzen
+e0c1e7b6	Turn on sharing	Gaitu partekatzea
+51303b8e	No song	Abestirik ez
+5eb68023	Saved in Notes	Oharretan gordeta
+dd73e98b	Note	Oharra
+743c9b01	PC on this network	Sare honetako PCa
+4bb30627	SD card	SD txartela
+617927d4	SD paired	SDa lotuta
+7e228025	Not connected	Konexiorik ez
+f4f38a86	Same network	Sare bera
+af9168c4	Retry link	Berriz konektatu
+f3cc32ba	My address	Nire helbidea
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Utzi
+68de51cf	B  Disconnect	B  Deskonektatu
+a7e04814	A  Check SD	A  Egiaztatu SDa
+de2b6c35	A  Check SD	A  Egiaztatu SDa
+c8a5d7a9	A  Connect	A  Konektatu
+804b252a	Y  Setup	Y  Ezarri
+0b0e8adc	Y  Next steps	Y  Urratsak
+f8365148	Y  Address	Y  Helbidea
+f876949c	X  My PCs	X  Nire PCak
+3d298e92	B  Back	B  Atzera
+da8bedc6	X  Remote	X  Agintea
+be3d6aa6	A  Cancel	A  Utzi
+bf3731a7	Y  Resume	Y  Jarraitu
+1b8c3ba2	Pause	Pausa
+8affd60e	Prev	Lehen
+30cc9b21	Mute	Mutu
+48beea5c	Y  Cover	Y  Azala
+c1941f68	Y  Lyrics	Y  Letra
+69afaf09	Close	Itxi
+9977bce3	For	Nori
+6468990c	Date	Data
+37842c34	To side A	A aldera
+c20c9dc2	To side B	B aldera
+9b6dc52b	Play from here	Hemendik jo
+f3496563	Up	Gora
+8e84519c	Down	Behera
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Gorria
+4af8c1a1	Blue	Urdina
+e3b67b9a	Pink	Arrosa
+ace358f8	Wine	Granatea
+43b67182	Undo	Desegin
+5229ea91	Add this song	Gehitu abesti hau
+ddfb61cd	Add the whole queue	Gehitu ilara osoa
+4d8750c5	Write a title	Idatzi izenburua
+ccc6451b	Color	Kolorea
+602b80a1	New tape	Zinta berria
+7b8a0c0a	Eject	Atera
+a6f45917	Add songs	+ Abestiak
+1c548bae	Play	Jo
+e003cafd	More	Beste
+c0bc1fc9	Side A	A aldea
+ce8d2ff1	Side B	B aldea
+6b2d61c4	Empty book	Liburu hutsa
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Koreera
+392ce32c	Japanese	Japoniera
+2ab6bf26	Chinese	Txinera
+fa02dedb	Western	Mendebaldea
+4c14284a	Unfold the corner	Zuzendu izkina
+37fd1e33	Fold the corner	Tolestu izkina
+e17e8c98	Contents	Aurkibidea
+67810239	Find	Bilatu
+d083dbe8	Enlarge	Handitu
+ec803cf1	Wide	Zabala
+f7d70fae	Paper	Papera
+440837a8	White	Zuria
+58ed7e7a	Cream	Krema
+8af82e7b	Night	Gaua
+880886e9	Hold sideways	Etzanda eutsi
+5fbf63a1	Upper screen left	Goiko pantaila ezkerrean
+348b9ded	Upper screen right	Goiko pantaila eskuinean
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Orria berez pasa
+893952b1	Encoding	Kodeketa
+80ce4695	Plain text	Testu soila
+454a0e98	Back to my place	Itzuli irakurgunera
+e5b90ec5	Not found	Ez da aurkitu
+1c235732	Picture too big	Irudi handiegia
+9838525a	Picture not supported	Irudia ez da onartzen
+2df465f7	Damaged picture	Irudi hondatua
+e89bc7d6	Password-protected	Pasahitzarekin babestuta
+87969544	View-only HWP	HWP irakurtzeko soilik
+5cccd6d5	Old HWP document	HWP zaharra
+85250d0d	Can't open RAR or 7Z	Ezin da RAR edo 7Z ireki
+771fbff5	Split ZIP file	ZIP zatitua
+89ffe545	Compression not supported	Konpresioa ez da onartzen
+3eed62cd	Book too big	Liburu handiegia
+620799a1	Not on the card	Ez dago txartelean
+0b8abddb	No books	Libururik ez
+741a9b54	Searching	Bilatzen
+545a48d8	{0} page|{0} pages	Orri bat|{0} orri
+e84361f3	New	Berria
+903f2591	Start	Hasiera
+c52f0dea	Page {0}	{0}. orria
+c933c53c	Folded corner	Izkina tolestua
+4352c79b	needs {0}	{0} behar da
+aa677505	up to {0} on this 3DS	3DS honetan {0} gehienez
+38033abe	up to {0} {1}	{0} {1} gehienez
+04de6bbe	Can't read this file	Ezin da fitxategia irakurri
+f34b1c2b	Film files	Bideoak
+292ecf86	From the start	Hasieratik
+441965f8	Subtitles	Azpitituluak
+4642599d	Subtitle time −0.5	Azpitituluak −0,5 s
+b07ac493	Subtitle time +0.5	Azpitituluak +0,5 s
+245f86fa	Picture	Irudia
+a56325c2	3D	3D
+74850a15	Play anyway	Hala ere jo
+944970e0	Rewind	Birbobinatu
+e9460db4	No films	Filmik ez
+ae885513	Fill	Bete
+fb816f4f	Fit	Osoa
+e5c5feb6	L|R	Ezk|Esk
+057362be	R|L	Esk|Ezk
+a8a54994	T|B	G|B
+677ed328	B|T	B|G
+d9927230	Left | Right	Ezkerra | Eskuina
+18154b3a	Right | Left	Eskuina | Ezkerra
+4df61210	Top | Bottom	Goian | Behean
+707a08f2	Bottom | Top	Behean | Goian
+d7d00187	Subtitle time {0}	Azpitituluak {0} s
+01c38bf1	Quality	Kalitatea
+9ebb08a8	Reload	Birkargatu
+b8031bd6	Effects	Efektuak
+67661478	New copy	Kopia berria
+82e3622c	Rename	Aldatu izena
+57d3ee73	Unpin	Askatu
+182440b5	Pin to song	Lotu abestiari
+3855d14d	Bin	Zakarrontzia
+414f4b9e	{0} s left	{0} s falta
+8c1bdcb6	{0} min left	{0} min falta
+0c1459dd	High	Ona
+0334e6af	Standard	Arrunta
+1ade13e9	Too short	Laburregia
+3eea17df	End of tape	Zinta amaitu da
+51509468	Stopped	Geldituta
+7eb47e68	Mic stopped	Mikroa gelditu da
+a11d9294	Card too slow	Txartel motela
+d695dbac	Bad tape	Zinta hondatua
+ce5bb871	Check card	Egiaztatu SDa
+dfda678b	Copying	Kopiatzen
+4e181063	Writing	Idazten
+1321a1de	Recording	Grabatzen
+59228aac	Blank tape	Zinta hutsa
+997111a1	Microphone	Mikrofonoa
+2bb3b499	Recording	Grabazioa
+c1ad667b	Tapes	Zintak
+d7ae3c1b	No recordings	Grabaziorik ez
+1bc57414	Recorder	Grabagailua
+d98eefe4	No effect	Efekturik ez
+631400ff	Slow	Poliki
+72f0038e	Fast	Azkar
+21b16825	Reverse	Alderantziz
+f9b9d7e2	Robot	Robota
+f0d12c7e	Write	Idatzi
+f0b27561	Now playing	Orain jotzen
+c59babfd	To do	Lanak
+ec7f4215	Clipboard	Arbela
+c4395836	Omit password	Pasahitzik gabe
+36e1d56f	Save password	Pasahitzarekin
+1312eb12	Scan now	Irakurri
+e32e9afd	Pick photo	Argazkia
+617041ff	Flip cam	Beste kamera
+b970804a	Make QR	Sortu QR
+00ce08a3	Save note	Oharretan
+f1bb18d8	Copy	Kopiatu
+ef78eea9	Show QR	Ikusi QR
+f437705d	Password	Pasahitza
+4e327072	To-do list	Lanetara
+761ff238	Back	Atzera
+0faf3886	Previous	Aurrekoa
+dbf932d6	Paste	Itsatsi
+6e2c072b	Photo	Argazkia
+2054a828	Loading to-do list	Lanak kargatzen
+9b4f7466	No QR code found	Ez da QRrik aurkitu
+ddaf89bc	Already scanned	Irakurrita dago
+e0a8683c	Camera unavailable	Kamera ez dago erabilgarri
+2d4568ef	Note saved	Oharra gordeta
+c22b95ca	Copied	Kopiatuta
+28ea6981	Photo missing	Argazkia falta da
+860015ae	Note not saved	Oharra ez da gorde
+b77f9aa9	Saving note	Oharra gordetzen
+044e91fc	No text	Testurik ez
+cbee6f47	No songs	Abestirik ez
+3dea8ec2	Slide to scroll	Irristatu mugitzeko
+a1667019	Scan complete	Irakurrita
+86cc7683	Inner · Auto scan	Barrukoa · auto
+a50e2f97	Outer · Auto scan	Kanpokoa · auto
+e064a999	Making a QR code	QR kodea sortzen
+ac1d1677	Scanning the photo	Argazkian QR bila
+701149b2	Try another photo	Beste argazki bat
+f998a626	Scan a photo	Eskaneatu argazkia
+32797993	Frame the QR code	Sartu QR kodea laukian
+8199fce0	Text for your QR code	QR kodearen testua
+f57d5a9c	To mixtape	Zintara
+7da157fb	Retry	Berriz
+22da10f5	Rescan	Berrirakurri
+1af0ea89	Name	Izena
+c4916c18	Email	E-posta
+1299d6e8	Phone	Tel.
+b1b8061d	Address	Helbidea
+74d1ddba	Start	Hasiera
+2569ce06	End	Amaiera
+16aa0ee0	Place	Lekua
+f025aa15	Text	Testua
+41e422a1	To	Nori
+1cb27f6e	Other	Bestelakoa
+f63858e5	Text	Testua
+9ddca59f	Playlist	Zerrenda
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontaktua
+c5ec0806	Phone	Tel.
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Kokapena
+5a3bea3e	Event	Gertaera
+b4b5c31a	Every song	Abestika
+d58450bc	Put in	Sartu
+480466a8	Slide show	Aurkezpena
+2084c79e	Cut a sticker	Ebaki eranskailua
+981e84a5	Adjust 3D	Doitu 3D
+b2444ffb	Back of the photo	Atzealdea
+48bb3d88	Stop	Gelditu
+8a7e3f91	No photos	Argazkirik ez
+6252fc8b	Can't open this photo	Ezin da argazkia ireki
+0add3143	Again	Berriz
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Argazkiak
+6cdbbab4	Prints	Kopiak
+631f5514	From	Iturria
+7e14af82	Not saved	Ez da gorde
+4e511f37	Outer	Kanpokoa
+86f57894	Inner	Barrukoa
+df0f0a18	Curtain	Gortina
+90bad9df	Decorate	Apaindu
+e95bd15d	Four	Lau
+b6657035	Single	Bat
+b21535b4	Original	Jatorrizkoa
+265350c2	Shoot	Argazkia
+c6a7ac91	Cancel	Utzi
+e9faa5d9	Place	Jarri
+b5ee6fb9	Too long	Luzeegia
+31bcee53	Stickers	Eranskailuak
+141cccd2	Pen	Luma
+bd35afd1	Glitter	Distira
+3c81867f	Text	Testua
+732419fc	Frames	Markoak
+fe70cb27	Film	Filma
+a63987bd	Redo	Berregin
+b6856689	Hand	Eskuz
+e448aca9	Print	Moldez
+6f6c02d5	Bold	Lodia
+2623e702	Slow	Poliki
+25880ef8	Song length	Abesti adina
+2e55afd2	Pause	Pausa
+9048cf0a	Replay	Berriz
+42d3b358	Continue	Jarraitu
+3a899fa7	White	Zuria
+66723047	Lines	Marrak
+7352800e	Squares	Laukiak
+f4199c1a	Kraft	Kraft
+9cb4060a	Black	Beltza
+adfc06c3	Chalkboard	Arbela
+e500e222	Long	Luzea
+1319c8ef	Dots	Puntuak
+669c0145	Cover of the song	Abestiaren azala
+491cdb63	Cover of the album	Albumaren azala
+487d55c7	Back	Atzea
+5c6b59d3	Front	Aurrea
+9f19cc53	Layers	Geruzak
+711da82a	Mirror drawing	Marraztu simetrikoki
+7cdaec2e	Show grid	Erakutsi sareta
+810975fa	Use as cover	Azal gisa erabili
+700f79c1	Replay drawing	Erakutsi marrazketa
+823cec8b	New drawing	Marrazki berria
+aea79921	Hide other layer	Ezkutatu beste geruza
+3fc18a38	Swap layers	Trukatu geruzak
+a211854b	Merge layers	Batu geruzak
+b655a9e0	Clear this layer	Hustu geruza
+a77e7269	Flip horizontally	Irauli horizontalki
+0f55eacd	Flip vertically	Irauli bertikalki
+8b5b9cec	Layer depth	Geruzen sakonera
+edffea33	Trace over it	Kalkatu
+2a27c7d3	Paste into drawing	Itsatsi marrazkian
+ba5c4e93	Remove photo below	Kendu azpiko argazkia
+1395c316	This song	Abesti hau
+978573c0	This album	Album hau
+f5c976a3	Not a cover	Ez da azala
+90f4c870	Flip	Irauli
+30ea3f06	Duplicate	Bikoiztu
+8f0d2382	Save as stamp	Gorde zigilu gisa
+9a585c92	Line	Marra
+24f744bf	Box	Laukia
+3bf6801e	Circle	Zirkulua
+f4d40170	Filled box	Lauki betea
+88328d5b	Filled circle	Zirkulu betea
+c3871605	Throw away stamp	Bota zigilua
+54a024a8	Can't open this drawing	Ezin da marrazkia ireki
+1132e0a4	Turn	Biratu
+bdc8e391	None yet	Oraindik ez
+cb44c124	My own	Nireak
+fca26103	CRAYONS	ARGIZARIAK
+ec176ae7	New page	Orri berria
+153ba88d	Speed	Abiadura
+bd361a66	See-through pages	Orri gardenak
+bb32cc88	New flipbook	Animazio berria
+ec813518	Follow the song	Abestiaren erritmoan
+139f8e73	Songs of {0}	Abestiak: {0}
+dbf945e9	Count plays	Entzunaldiak
+dd60cb70	{0} day|{0} days	Egun bat|{0} egun
+4532a09e	{0} time|{0} times	Behin|{0} aldiz
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Urratu
+769bb516	Clear memory	Garbitu memoria
+89c14991	Can't divide by 0	Ezin da 0z zatitu
+4007bf08	Over 12 digits	12 digitu baino gehiago
+048f8f49	No date	Datarik ez
+8e14c0ca	This day	Egun hau
+d2b8e5af	Sticky note	Ohar itsaskorra
+b02e2cb4	Drawing	Marrazkia
+0f34aa8c	Diary	Egunkaria
+8533633f	Flipbook	Animazioa
+9573ac14	Voice	Ahotsa
+ac272c44	Today	Gaur
+98e618fa	Previous month	Aurreko hila
+284fe4ae	Next month	Hurrengo hila
+e03b9a43	To-do for this day	Eguneko lanak
+5b45e5a0	Special day	Urteurrena
+f95bcdce	Today	Gaur
+c2e4f916	in {0} day|in {0} days	{0} egun barru|{0} egun barru
+868ea4a8	{0} day ago|{0} days ago	duela {0} egun|duela {0} egun
+6a570f90	{0}/{1}	{0}/{1}
+b0909ef4	{0}/{1}/{2}	{2}/{0}/{1}
+3d5e98e2	Once	Behin
+7ab3f15e	Every day	Egunero
+c3133494	Mon-Fri	al.–or.
+c6f23d62	Sat, Sun	lr., ig.
+51c96aab	Snooze	Atzeratu
+97ba37f1	in {0} min	{0} min barru
+9f729c7a	in {0} h {1} min	{0} h {1} min barru
+efb7d464	in {0} d {1} h	{0} e {1} h barru
+ffb8927e	with music	musikaz
+fc9f2121	with the bell	txirrinaz
+d54bf80a	Wake with the bell	Txirrinaz esnatu
+084e08df	Wake with music	Musikaz esnatu
+923cd81b	HOUR	ORDU
+c660918f	MIN	MIN
+fe17feb5	ON	BAI
+1a171ea5	OFF	EZ
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	APLIKAZIOA IREKITA BAKARRIK JOTZEN DU
+7a09c413	Special days	Datak
+94d68eb8	Yearly	Urtero
+d859ddea	Delete	Ezabatu
+8e9fc432	List is full	Zerrenda beteta
+6464a35e	New entry	Sarrera berria
+cd019675	Clear done	Kendu eginak
+dba3c44e	Every year	Urtero
+57bb9e75	Send as QR	Bidali QR gisa
+3612e6ee	Scan a QR code	Irakurri QR
+00e6d0d7	Ring the bell	Txirrina
+5716e4e8	Play music	Musika
+f2b9779b	Once more	Berriro
+d443aa6b	Reset	Zerora
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	ITZULIA / ZERO
+c35a0180	START / STOP	HASI / GELDITU
+15799445	Sticky	Itsaskor
+c97cdda4	Draw	Irudia
+068653ea	Flip	Anim.
+3f62a771	No date	Datarik ez
+2dd26d62	Delete for good	Ezabatu betiko
+ee024a9b	Restore	Leheneratu
+bdd792a7	Open	Ireki
+bce3087e	Song at the time	Orduko abestia
+a17fb97b	Weather	Eguraldia
+0e59a57e	Stamp	Zigilua
+41349dca	Add a photo	Itsatsi argazkia
+0f5d41f0	Previous page	Aurreko orria
+999af100	Next page	Hurrengo orria
+e2d87b2e	Another day	Beste egun bat
+b9da9427	Sunny	Eguzkia
+3504120d	Cloudy	Hodeiak
+2614f826	Rain	Euria
+4b426d8c	Snow	Elurra
+d69ab96c	Wind	Haizea
+09bae0fe	Fill	Osoa
+8c322f4d	Left	Ezkerra
+ada46e27	Right	Eskuina
+5cf997cc	Very good	Oso ondo
+9a7a61bd	Great!	Bikain!
+1975a5bc	Super!	Primeran!
+1edc8517	Thank you	Eskerrik asko
+b162d1d5	Keep going	Jarraitu horrela
+a0a16c46	{1}, {0}	{0} · {1}
+592b558e	Picture diary	Egunkari irudiduna
+7f16b5a4	Today’s entry	Gaurko orria
+769b0094	Can't open	Ezin da ireki
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Letra-laukiak
+110142b5	Blank	Zuria
+cc1ad87c	Saved as UTF-8	UTF-8 gisa gordeta
+75cee92d	Redo	Berregin
+85f37037	Select all	Hautatu dena
+1c233f60	Remove photo	Kendu argazkia
+c05be597	Attach photo	Erantsi argazkia
+030000c4	Phone	Telefonoa
+31a1d58d	Computer	Ordenagailua
+de8e9348	Keyboard	Teklak
+d1f15a88	New sheet	Orri berria
+9e87101a	The photo is in the drawer	Argazkia tiraderan dago
+6f027b4c	The sheet is full	Orria beteta dago
+f4b47139	Text too long to edit	Testua luzeegia da editatzeko
+a1e1bff3	{1}/{0}	{0}/{1}
+30490998	Stick to	Non itsatsi
+eb63e275	Stick	Itsatsi
+cc1054d8	Erase the time	Ezabatu denbora
+5ff4b134	Erase all times	Ezabatu denbora guztiak
+aef4c25e	Plays the music on your SD card	SD txarteleko musika jotzen du
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Ezin da Fliptune abiarazi. Kopiatu berriro aplikazioa SD txartelean.

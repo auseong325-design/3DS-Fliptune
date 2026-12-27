@@ -1,0 +1,120 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+to 220 60
+wait .3
+shot pressed
+up
+new
+wait .3
+hold A
+wait .1
+hold -
+wait .1
+shot flicked
+wait 1
+shot slower
+film coast 8 2.4
+wait 2
+new
+wait .3
+blow 700
+wait .4
+shot whisper
+blow 9000
+film breath 8 1.4
+wait .8
+shot blown
+blow -
+wait .9
+shot after
+# the other stick, and on its head for the other flick
+to 300 180
+up
+wait .18
+film trade 8 .6
+shot trade
+wait 1
+shot straw
+to 25 190
+up
+wait .1
+to 25 190
+up
+hold X
+wait .1
+hold -
+wait .1
+shot deaf
+new
+wait .3
+hold Y
+wait .1
+film swap 8 0.7
+wait .7
+hold -
+new
+wait .3
+hold Y
+wait .28
+shot away
+wait .6
+hold -
+shot flowers
+hold Y
+wait .1
+hold -
+wait 1
+shot sums
+hold Y
+wait .1
+hold -
+wait 1
+shot music
+new
+wait .3
+to 220 60
+film drag 8 0.7
+round 160 105 80 40 -120 .5
+up
+wait .4
+new
+wait .3
+hold A
+wait .1
+hold -
+wait .2
+film taken 8 .7
+hold Y
+wait .1
+hold -
+wait .9
+new
+wait .3
+to 220 60
+film flick 8 .4
+round 160 105 80 40 -60 .12
+up
+wait .3
+new
+wait .3
+to 20 100
+to 180 100 .5
+up
+wait 1
+shot turned
+hold A
+wait .1
+hold -
+wait .2
+hold A
+wait .1
+hold -
+wait .4
+shot behind
+to 20 60
+up
+wait .3
+hold -
+wait 1.5
+shot home

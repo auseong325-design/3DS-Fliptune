@@ -1,0 +1,133 @@
+--- a/wmadec.c
++++ b/wmadec.c
+@@ -845,19 +845,33 @@
+     if (buf_size == 0) {
+         if (s->eof_done)
+             return 0;
++        s->eof_done = 1;
+ 
+-        frame->nb_samples = s->frame_len;
++        frame->nb_samples = 2 * s->frame_len;
+         if ((ret = ff_get_buffer(avctx, frame, 0)) < 0)
+             return ret;
+ 
+-        frame->pts = AV_NOPTS_VALUE;
++        /* The last frame begins in the last packet, and no other comes to finish it. */
++        samples_offset = 0;
++        if (s->last_superframe_len > 0) {
++            init_get_bits(&s->gb, s->last_superframe, s->last_superframe_len * 8);
++            skip_bits(&s->gb, s->last_bitoffset);
++            s->last_superframe_len = 0;
++            ret = wma_decode_frame(s, (float **) frame->extended_data, 0);
++            if (ret < 0 || get_bits_left(&s->gb) < 0) /* a file broken off */
++                return 0;
++            samples_offset = s->frame_len;
++        }
++
++        /* What waits to be overlapped is sound only up to where the last block begins to fade. */
++        len = (s->frame_len - s->block_len) / 2;
+         for (int i = 0; i < s->avctx->ch_layout.nb_channels; i++)
+-            memcpy(frame->extended_data[i], &s->frame_out[i][0],
+-                   frame->nb_samples * sizeof(s->frame_out[i][0]));
++            memcpy(frame->extended_data[i] + samples_offset * sizeof(float),
++                   &s->frame_out[i][0], len * sizeof(float));
+ 
+-        s->last_superframe_len = 0;
+-        s->eof_done = 1;
+-        *got_frame_ptr = 1;
++        frame->pts = AV_NOPTS_VALUE;
++        frame->nb_samples = samples_offset + len;
++        *got_frame_ptr = frame->nb_samples > 0;
+         return 0;
+     }
+     if (buf_size < avctx->block_align) {
+--- a/wmalosslessdec.c
++++ b/wmalosslessdec.c
+@@ -1199,6 +1199,12 @@
+             return 0;
+         if (!decode_frame(s))
+             s->num_saved_bits = 0;
++        /* The last frame of a file broken off is noise from where its bits end. */
++        if (get_bits_left(&s->gb) < 0) {
++            s->num_saved_bits = 0;
++            av_frame_unref(s->frame);
++            return 0;
++        }
+     } else if (s->packet_done || s->packet_loss) {
+         s->packet_done = 0;
+ 
+--- a/wmaprodec.c
++++ b/wmaprodec.c
+@@ -201,6 +201,7 @@
+     uint16_t         samples_per_frame;             ///< number of samples to output
+     uint16_t         trim_start;                    ///< number of samples to skip at start
+     uint16_t         trim_end;                      ///< number of samples to skip at end
++    int              tail;                          ///< number of finished samples behind the last frame
+     uint16_t         log2_frame_size;
+     int8_t           lfe_channel;                   ///< lfe channel index
+     uint8_t          max_num_subframes;
+@@ -1580,8 +1581,11 @@
+         s->num_saved_bits = s->frame_offset;
+         init_put_bits(&s->pb, s->frame_data, MAX_FRAMESIZE);
+         buflen = (s->num_saved_bits      + len + 7) >> 3;
+-    } else
++    } else {
++        /* The last packet of a file may be filled up with more than fits: its frame ends long before that. */
++        len    = FFMIN(len, MAX_FRAMESIZE * 8 - put_bits_count(&s->pb));
+         buflen = (put_bits_count(&s->pb) + len + 7) >> 3;
++    }
+ 
+     if (len <= 0 || buflen > MAX_FRAMESIZE) {
+         avpriv_request_sample(s->avctx, "Too small input buffer");
+@@ -1634,6 +1638,16 @@
+         if (s->eof_done)
+             return 0;
+ 
++        if (avctx->codec_id == AV_CODEC_ID_WMAPRO) {
++            s->eof_done = 1;
++            for (i = 0; i < s->nb_channels; i++)
++                memcpy(frame->extended_data[i], s->channel[i].out,
++                       s->tail * sizeof(*s->channel[i].out));
++            frame->nb_samples = s->tail;
++            *got_frame_ptr = s->tail > 0;
++            return 0;
++        }
++
+         /** clean output buffer and copy last IMDCT samples */
+         for (i = 0; i < s->nb_channels; i++) {
+             memset(frame->extended_data[i], 0,
+@@ -1780,6 +1794,17 @@
+     if (s->packet_loss)
+         return AVERROR_INVALIDDATA;
+ 
++    /* Behind each frame there is more finished sound, up to where its last block begins to fade. What is to be cut off
++     * at the end counts from there. */
++    if (*got_frame_ptr && avctx->codec_id == AV_CODEC_ID_WMAPRO) {
++        int last = 0;
++        for (int ch = 0; ch < s->nb_channels; ch++)
++            last = FFMAX(last, s->channel[ch].subframe_len[s->channel[ch].num_subframes - 1]);
++        s->tail     = (s->samples_per_frame - last) / 2 - s->trim_end;
++        s->trim_end = FFMAX(-s->tail, 0);
++        s->tail     = FFMAX(s->tail, 0);
++    }
++
+     if (s->trim_start && avctx->codec_id == AV_CODEC_ID_WMAPRO) {
+         if (s->trim_start < frame->nb_samples) {
+             for (int ch = 0; ch < frame->ch_layout.nb_channels; ch++)
+@@ -2052,6 +2077,7 @@
+     s->packet_loss = 1;
+     s->skip_packets = 0;
+     s->eof_done = 0;
++    s->tail = 0;
+     s->skip_frame = 1;
+ }
+ 
+@@ -2095,7 +2121,7 @@
+     .init           = wmapro_decode_init,
+     .close          = wmapro_decode_end,
+     FF_CODEC_DECODE_CB(wmapro_decode_packet),
+-    .p.capabilities = AV_CODEC_CAP_DR1,
++    .p.capabilities = AV_CODEC_CAP_DR1 | AV_CODEC_CAP_DELAY,
+     .flush          = wmapro_flush,
+     .caps_internal  = FF_CODEC_CAP_INIT_CLEANUP,
+ };

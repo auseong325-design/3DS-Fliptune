@@ -1,0 +1,847 @@
+key	English	Belarusian
+# term: Song = Песня
+# term: Artist = Выканаўца
+# term: Album = Альбом
+# term: Cover = Вокладка
+# term: Playlist = Плэйліст
+# term: Library = Музыка
+# term: Queue = Чарга
+# term: Drawer = Шуфляда
+# term: Settings = Налады
+# term: Favorites = Любімыя
+# term: Shuffle = Выпадкова
+# term: Repeat = Паўтор
+# term: Lyrics = Тэкст
+# term: File = Файл
+# term: Folder = Папка
+# term: Card = Карта
+# term: Screen = Экран
+# term: Screen saver = Застаўка
+# term: Save = Захаваць
+# term: Saved = Захавана
+# term: Add = Дадаць
+# term: Remove = Прыбраць
+# term: Bin = Сметніца
+# term: Delete = Выдаліць
+# term: Tape = Касета
+# term: Recording = Запіс
+# term: Note = Нататка
+# term: To do = Справы
+# term: Drawing = Малюнак
+# term: Photo = Фота
+# term: Stickers = Налепкі
+# term: Flipbook = Фліпбук
+b0ac4196	Play	Пуск
+dca0f492	Library	Музыка
+4a7df85b	Queue	Чарга
+d93fcbe7	Drawer	Шуфляда
+5762abce	Settings	Налады
+09a505fe	Albums	Альбомы
+40f520f0	Songs	Песні
+acf5733c	Artists	Выканаўцы
+4e62646f	Genres	Жанры
+c89b7ad3	Folders	Папкі
+6e593284	Playlists	Спісы
+9c925cbd	Favorites	Любімыя
+dd21a09f	Recent	Апошнія
+f5c00cc1	No genre	Без жанру
+0aa5c914	All	Усе
+e9fe8722	Shuffle	Мікс
+d4cf0761	Clear	Ачысціць
+7d4b1c10	Clear?	Ачысціць?
+4d54bf84	Save	Захаваць
+5f4c0b45	Saved	Захавана
+45121a44	Edit	Змяніць
+0545aeff	Add	Дадаць
+0649fc0e	Done	Гатова
+aa54a45c	New playlist	Новы плэйліст
+fc58196b	Next	Далей
+f851b767	Added	Гатова
+bff2131e	Next	Далей
+78832f38	Remove	Прыбраць
+90d8f41a	Throw away	У сметніцу
+936b8a09	Throw away?	У сметніцу?
+bd2457bd	↑ Up	↑ Вышэй
+95acfad7	Repeat	Паўтор
+8b0eef2f	Shuffle	Наўгад
+61850eba	Lyrics	Тэкст
+16a632e5	Menu	Меню
+f9c73a65	Off	Выкл.
+1e183115	On	Укл.
+d268f633	All	Усе
+4462ef40	One	Адна
+44462428	Go to album	Да альбома
+8ccb4efc	Lyrics timing	Час радкоў
+16c64ac2	A-B repeat	Паўтор A-B
+4da8fe75	Sleep timer	Таймер сну
+c7ce9679	15 min	15 хв
+b62f6a69	30 min	30 хв
+dc778ddd	60 min	60 хв
+2f010ccd	90 min	90 хв
+493b0d6f	min	хв
+9b18cdb6	After this song	Пасля гэтай песні
+e94d12a0	Song info	Пра песню
+9103b524	Title	Назва
+8fc8b527	Artist	Выканаўца
+e94a18b9	Album	Альбом
+19a2aac6	Year	Год
+37e51c67	Track	Трэк
+414ecb27	Length	Працягласць
+20a96629	Format	Фармат
+4a5769b2	Folder	Папка
+443cdaf8	File	Файл
+eb81196c	No music on the card	На карце няма музыкі
+a6d6f1ea	No favorites	Няма любімых
+df4e6401	Nothing played yet	Гісторыя пустая
+1d22518f	No playlists	Няма плэйлістоў
+45477f02	Empty queue	Чарга пустая
+ce5ef316	Empty playlist	Пусты плэйліст
+58fa0411	Empty folder	Пустая папка
+0b7aa466	No matches	Не знойдзена
+5f44dbeb	Not playing	Нічога не грае
+7e19ca2b	Can't play this file	Файл не прайграецца
+f8b23184	Loading	Чытанне
+3a3f5905	Space	Прабел
+125792f3	Show	Паказаць
+ea67eccc	Screen	Экран
+16ba6df0	Sound	Гук
+6b12c152	Controls	Кнопкі
+93d78b97	Card	Карта
+fb1e7d43	Theme	Тэма
+681bb438	Language	Мова
+8e70aaed	Console language	Як на кансолі
+9ca447ae	Text size	Памер тэксту
+16cde6ad	Normal	Сярэдні
+8a398253	Large	Вялікі
+0b2197ad	3D depth	Глыбіня 3D
+c5bd0f9c	Tilt to shine	Бляск пры нахіле
+af1f5132	Movement	Анімацыя
+e2adfef1	Screen off	Гасіць экран
+209990ca	Never	Ніколі
+b367b8c5	30s	30 с
+c1a27a42	1m	1 хв
+549d8f7a	3m	3 хв
+1ea1d67e	Screen saver	Застаўка
+7271bc38	Clock	Гадзіннік
+f6b3cdf4	Song	Песня
+789e4c45	Analog	Са стрэлкамі
+75c1529d	Record	Пласцінка
+6138ac02	Night sky	Зорнае неба
+3762f45c	Cassette	Касета
+b482ae2c	Water clock	Кроплі
+0b1d47ea	X  Turn off saver	X  Выключыць застаўку
+c22d431f	Screen saver off	Застаўка выключана
+497cbe71	Startup	Пры запуску
+8c339a12	Sticky notes	Стыкеры
+a32d955c	Open	Разгорнута
+3db43b04	Folded	Згорнута
+ad8e9c6d	Add a note	Дадаць цыдулку
+56bd87e0	Picture	Малюнак
+6c74bf83	With sound	З гукам
+8c29ad46	Clicks	Пстрычкі
+8ea54697	Paused	На паўзе
+dbbfd32c	Soft	Ціха
+4bf7bdd3	Equalizer	Эквалайзер
+5f8118ac	Upper screen	Верхні экран
+ce27a3e0	Wheel	Кола
+96764664	List view	Спісам
+98188795	Scene	Сцэна
+2d744d74	Cover	Вокладка
+340bd0fa	Spectrum	Спектр
+cf44c376	Bass	Басы
+11a8c3ba	Treble	Высокія
+295ca464	Vocal	Вакал
+f2de9e5b	Late night	Начны
+4ef7dcf6	Headphones	Навушнікі
+bdc12df2	Speakers	Дынамікі
+bd129cdf	Custom	Свой
+13107d1c	Volume leveling	Выраўноўванне гучнасці
+336ab123	Song	Песня
+136293be	Sound mode	Эфект
+ef886534	Radio	Радыё
+c14394c8	Tape	Касета
+ec06de2f	8-bit	8 біт
+c6d0c365	Karaoke	Караоке
+a0869d10	Output	Выхад
+6a68c902	32 kHz	32 кГц
+efc4ec9e	47 kHz	47 кГц
+9e4a97a0	Main hand	Вядучая рука
+f2cd84e0	Right	Правая
+3c714f08	Left	Левая
+bc7c68c7	L/R when closed	L/R пры закрытай крышцы
+79225879	Hold L	Трымаць L
+ff3d72a9	Hold R	Трымаць R
+cf5af281	Hold ZL	Трымаць ZL
+5d5677b1	Hold ZR	Трымаць ZR
+cec9b587	Default	Стандартна
+d87eda32	None	Нічога
+8be861c8	Play/pause	Пуск/паўза
+265341c8	Previous	Папярэдняя
+b0bea80c	Next	Наступная
+4071e277	Back 5 s	Назад на 5 с
+feb2028f	Forward 5 s	Наперад на 5 с
+516c5a1c	Favorite	У любімыя
+8075716e	Search	Пошук
+3afc8b1c	Screens off	Выключыць экраны
+ea86cb6b	Play on startup	Граць пры запуску
+ce22a94c	Music	Музыка
+dbdf6da9	Rescan card	Перачытаць карту
+71d9be88	Toy leaflets	Пра цацкі
+d3295240	Show again	Паказаць зноў
+523b497d	Songs	Песні
+5a674186	Skipped files	Прапушчана
+e6d540cb	Version	Версія
+e5cc1e81	Credits	Падзякі
+f4946cf7	Sun	нд
+ad469255	Mon	пн
+852db12c	Tue	аў
+e779fe40	Wed	ср
+97902b5f	Thu	чц
+c9f69ea5	Fri	пт
+d846a6d5	Sat	сб
+ffc00c04	S	Н
+c478f24c	M	П
+776b0fae	T	А
+58944329	W	С
+5ca59b38	T	Ч
+39954888	F	П
+179aed30	S	С
+5f504f7e	Sunday	Нядзеля
+2f4b3608	Monday	Панядзелак
+d4baf722	Tuesday	Аўторак
+c169060b	Wednesday	Серада
+bda06ed3	Thursday	Чацвер
+2723f534	Friday	Пятніца
+056509cd	Saturday	Субота
+39e588ca	January	Студзень
+3f20382f	February	Люты
+60b2c19d	March	Сакавік
+5a7ae229	April	Красавік
+cd07294d	May	Май
+9c70e175	June	Чэрвень
+8292bdd0	July	Ліпень
+68a3d5ba	August	Жнівень
+54f5854b	September	Верасень
+18428864	October	Кастрычнік
+71ac0e51	November	Лістапад
+5eab6985	December	Снежань
+44e27259	Jan	Студ
+c752e28e	Feb	Лют
+4883b43e	Mar	Сак
+28b555cc	Apr	Крас
+b87e6be0	May	Май
+508795b2	Jun	Чэрв
+c4042c89	Jul	Ліп
+6bfc47ba	Aug	Жнів
+54b79b54	Sep	Вер
+582f7302	Oct	Каст
+99267dfa	Nov	Ліст
+8862411e	Dec	Снеж
+2ebf0162	Jan {0}	{0} студз.
+77174ca3	Feb {0}	{0} лют.
+7bd50f11	Mar {0}	{0} сак.
+afb03789	Apr {0}	{0} крас.
+5f5bf736	May {0}	{0} мая
+95beb07f	Jun {0}	{0} чэрв.
+342ec836	Jul {0}	{0} ліп.
+ab78615f	Aug {0}	{0} жн.
+ccf37ce3	Sep {0}	{0} вер.
+50aeed8d	Oct {0}	{0} каст.
+e5dc20e3	Nov {0}	{0} ліст.
+47fa3649	Dec {0}	{0} снеж.
+3357807d	The graphics chip has stopped	Графічны чып не адказвае
+4e609a2b	Turn the console off and on again	Выключыце і зноў уключыце кансоль
+a37dc928	Details are saved on the SD card	Падрабязнасці на карце SD
+7322cb91	Added	Гатова
+be0f0b3d	Add all	Дадаць усе
+d633b2e9	{0} song|{0} songs	{0} песня|{0} песні|{0} песень
+04862c81	{0} min	{0} хв
+d34cfd72	{0} h {1} min	{0} гадз {1} хв
+57253e7b	{0} h	{0} гадз
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Чытанне: {0}
+5cd4ecab	{0} added|{0} added	Дададзена: {0}|Дададзена: {0}|Дададзена: {0}
+a66992af	{0} song|{0} songs	{0} песня|{0} песні|{0} песень
+69b920a5	{0} album|{0} albums	{0} альбом|{0} альбомы|{0} альбомаў
+fdf57905	{0} artist|{0} artists	{0} выканаўца|{0} выканаўцы|{0} выканаўцаў
+8ca59c18	Stopped: too many files won't play	Спынена: зашмат памылак запар
+2ade8a90	Heavy for this 3DS: it may skip	На гэтай 3DS гук можа перарывацца
+1c2e4bb0	Too much for this 3DS: the sound skips	3DS не паспявае: гук перарываецца
+7205b718	No sound: restart the app	Няма гуку: перазапусціце праграму
+65e57abc	Paused: headphones unplugged	Паўза: навушнікі адлучаны
+129b1184	Paused: closed without headphones	Паўза: кансоль закрыта без навушнікаў
+371743e5	Unpacking · {0}%	Распакоўка · {0}%
+7aa8ca53	Going to {0} · {1}%	Пераход да {0} · {1}%
+1ea323cb	Card full	Карта поўная
+b8a0aca7	Can't write to the card	Збой запісу на карту
+787e25ca	No card	Няма карты
+d4a8b5ef	{0} song added|{0} songs added	{0} новая песня|{0} новыя песні|{0} новых песень
+d27df6fc	{0} song gone|{0} songs gone	Знікла {0} песня|Зніклі {0} песні|Знікла {0} песень
+aafaec1e	Too many songs: some are left out	Зашмат песень: паказаны не ўсе
+106756e5	Not enough memory	Не хапае памяці
+f9c88859	Not changed	Без змен
+544b16f4	Only {0} song saved|Only {0} songs saved	Захавана толькі {0} песню|Захавана толькі {0} песні|Захавана толькі {0} песень
+440f2405	Timer: any button stops it	Таймер: любая кнопка спыняе
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Будзільнік: Y +5 хв, іншыя — стоп
+a93616bc	File missing	Няма файла
+a7d07506	Password-protected	Абаронены паролем
+c3ba5d58	Split archive	Падзелены архіў
+bda2c069	Format not supported	Фармат не падтрымліваецца
+8a70480d	Damaged file	Файл пашкоджаны
+d57f2f0a	Can't read the card	Карта не чытаецца
+5e3d869a	File too big	Завялікі файл
+22b45a3f	Too heavy for this 3DS	Занадта цяжкі для гэтай 3DS
+111d6ee9	Stopped	Спынена
+23e8202b	No answer from the camera	Камера не адказвае
+059b4284	Photo not saved	Фота не захавана
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X перамотвае, A здымае. Краніце акенца, каб глядзець праз яго
+36af5561	Tap its body and the lens looks at you	Краніце корпус: аб’ектыў павернецца да вас
+fabe7c84	Tap a print to see it among the photos	Краніце здымак, каб убачыць яго сярод фота
+2496bf7c	Sorry!	Міма
+aaa22f56	try again	Яшчэ раз
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Павярніце ручку на поўнае кола: выпадзе капсула
+f9ce8184	Tap the slip to play the song on it	Краніце цыдулку, каб уключыць песню з яе
+b8bce023	Tap the slip that stands in front to see the last capsule again	Краніце цыдулку спераду, каб зноў убачыць апошнюю капсулу
+65d3616b	Draw circles on a hub to wind the tape	Круціце шпульку, каб пераматаць стужку
+53775c1b	Drag it to turn it. Press X for side B	Цягніце, каб круціць. X — на бок B
+6863914b	Tap the pencil to take it out, a hub to put it back	Краніце аловак, каб выняць, адтуліну — каб уставіць
+479a2f58	Drag the case to turn it, tap it to open it	Цягніце футляр, каб круціць, краніце, каб адкрыць
+39a246e8	Turn the disc to wind. The red light is where it reads	Круціце дыск для перамоткі. Чырвонае святло паказвае месца чытання
+f6f46365	Tap the pencil: the disc spins on it	Краніце аловак, і дыск закруціцца на ім
+f974d706	Drag it to turn it. Tap the mat to put it straight	Цягніце, каб круціць. Дотык да дыванка выраўноўвае
+da06911a	Tap the label: into the drive	Краніце этыкетку, каб уставіць у дыскавод
+70544adb	Slide the tab on the back: the label is locked	Ссуньце зашчапку ззаду, каб замкнуць этыкетку
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y пераварочвае. Цягніце, каб круціць у любы бок
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Круціце ключ, каб завесці. Краніце дрэва: іншая мелодыя
+e3aabb60	Stickers from the drawer can take the snowman's place	Налепкі з шуфляды могуць заняць месца снегавіка
+de2d6386	Turn the ring: the pieces of glass tumble	Круціце кольца: шкельцы перасыпаюцца
+268b17d5	Lean the console: they fall to that side	Нахіліце кансоль: яны ўпадуць у той бок
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Краніце шкло: яны падскочаць. Цягніце: малюнак рухаецца
+d439d81e	Tap a name: another kind of switch goes in	Краніце назву, каб уставіць іншы пераключальнік
+daea3a55	Press slowly with the circle pad: its force is drawn	Павольна націскайце круглым джойсцікам: сіла малюецца на паперы
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Цягніце дыванок, каб круціць. Дотык да яго выраўноўвае
+ef80ffe9	Push the screen sideways or press X to rotate it	Ссуньце верх убок або націсніце X: экран ляжа
+caa020ff	A connects to TENA, where the paper plane is	A злучае з TENA, дзе ёсць папяровы самалёцік
+1c66d44f	Turn the crank, or wind the key on the left and let go	Круціце ручку або завядзіце ключ злева і адпусціце
+50a7f2cb	Tap the name to choose from all the tunes	Краніце назву, каб выбраць з усіх мелодый
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Краніце цыліндр: ён разгорнецца, і можна скласці мелодыю
+9573a898	Make a new tune	Новая мелодыя
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Сметніца поўная. Калі пакласці туды гэту мелодыю, самае старое ў ёй знікне назаўсёды
+ef2ffafd	Keep	Пакінуць
+32a0b1e3	Move to bin	У сметніцу
+cf901911	Tap the star on its strap: it becomes a heart	Краніце зорку на раменьчыку: яна стане сэрцам
+c23b08f5	Closed, press the side button twice: it rings	Закрыўшы, двойчы націсніце бакавую кнопку: ён зазвініць
+75f056db	Call 116 for the time. Hold * for silent mode	Патэлефануйце 116, каб даведацца час. Трымайце *: без гуку
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Дзьмуйце ў мікрафон. Значок злева задае адчувальнасць
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Краніце пацерку: іншая папера. Палачку побач: іншая палачка
+52ddae9d	Drag the empty mat to turn all of it	Цягніце пусты дыванок, каб круціць усё
+a4e7f192	Best	Рэкорд
+6afa2686	The yellow pumps are strongest in the middle	Жоўтыя помпы наймацнейшыя пасярэдзіне
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Трымайце сіні край, каб нахіліць. Стрэлкі пераварочваюць
+640f8f62	The sign at the left: bubbles that rise to the song	Значок злева: бурбалкі, што ўздымаюцца пад песню
+8261e579	Take one end and swing it over to the side	Вазьміце адзін канец і перакіньце яго ўбок
+46899043	Tap the box: to the stairs, then into two hands	Краніце скрынку: на лесвіцу, потым у дзве рукі
+309958b4	Tap the cover: the spring takes its colors	Краніце вокладку: спружына набудзе яе колеры
+bc21c7f3	The Red Bus	Чырвоны аўтобус
+71b3a318	The Last Bus	Апошні аўтобус
+024d617c	Hold one side down to see the next song	Трымайце адзін бок, каб убачыць наступную песню
+93c4ff65	Press A while you do: that song plays	Адначасова націсніце A: гэта песня зайграе
+a1023cbe	Drag the mat to turn it: there is print on the back	Цягніце дыванок, каб круціць: на адвароце таксама ёсць тэкст
+ded6bd62	Tap a lens to look inside	Краніце лінзу, каб зазірнуць унутр
+4d8f6087	Pull the disc out at the top: the next one goes in	Выцягніце дыск зверху: уставіцца наступны
+85a7ef89	The last disc has the photos from the disposable camera	На апошнім дыску фота з камеры
+6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
+b50fffad	Find PC	Знайсці ПК
+05024610	Check PC address	Зверыць адрас ПК
+bfa0f815	PC address	Адрас ПК
+a2755184	Finding a PC	Пошук ПК
+2c5d3e26	Connecting	Злучэнне
+9f324b5b	Checking PC	Праверка ПК
+9d28b343	Checking pairing	Праверка пары
+8e58f378	Files	Файлы
+d2b143e9	Connected	Злучана
+25c77634	Sending to PC	Перадача на ПК
+a384f813	Receiving from PC	Прыём з ПК
+bc036823	Syncing	Сінхр.
+24236f0f	Checking SD	Праверка SD
+fe83f5bb	Starting Wi-Fi	Запуск Wi-Fi
+0dafdc1f	Can't read SD	SD не чытаецца
+86a554bb	Damaged pairing	Даныя пары сапсаваны
+56ad8f28	Ready	Гатова
+7a63052a	SD full	SD поўная
+9b779eae	Invalid address	Хібны адрас
+c83d08e3	Lid closed	Крышка закрыта
+64596711	Disconnected	Адлучана
+f5a516fa	Timed out	Час выйшаў
+620e1498	Link lost	Сувязь знікла
+b2741042	Pairing mismatch	У пары з іншым ПК
+8111edb9	PC check failed	Збой праверкі ПК
+94ba738f	Link error	Збой сувязі
+fb9bec77	Wi-Fi setup	Налады Wi-Fi
+e49f9f1d	Open Fliptune on PC	Адкрыць Fliptune на ПК
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Тая ж сетка, што і на ПК
+fe0a355a	Enter PC address	Увесці адрас ПК
+08a4a8a1	Check paired PC	Праверыць ПК у пары
+eff1bcbd	Then, on the PC	На ПК пасля злучэння
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Абудзіць ПК
+f9fe4959	Restart Fliptune	Перазапусціць Fliptune
+8a09d020	Restart PC app	Перазапуск на ПК
+82af0255	Power off 3DS	Выключыць 3DS
+fed499df	Check SD card	Праверыць SD
+1f7c4704	Free space on SD	Вызваліць месца на SD
+22d7b86d	Reading pairing	Чытанне даных пары
+f1132893	Paired PC	ПК у пары
+d9ee79f0	Same network	Тая ж сетка
+9725d225	PC · Connect	ПК · Connect
+551dfce9	3DS · Drawer	3DS · Шуфляда
+57ad8996	Tap the router	Краніце роўтар
+8d26e267	Tap Connect	Краніце «Злучыць»
+4fbe3254	Open PC app	Fliptune на ПК
+4799fe2c	Put SD in PC	Уставіць SD у ПК
+d98cfe06	SD back in 3DS	SD назад у 3DS
+f99456db	Turn 3DS on	Уключыць 3DS
+f7752939	Done	Гатова
+acb6d12a	SD error	Збой SD
+05d16a7c	File exists	Файл ужо ёсць
+2c5aca8f	Canceled	Скасавана
+72b5d522	Retry	Зноў
+af93bff1	Empty	Пуста
+6171b369	Copy failed	Збой капіявання
+f4f511fa	Refused	Адмоўлена
+46db8d0f	After pairing	Пасля спарвання
+ec9b5c5c	Canceling	Скасаванне
+a02af55f	PC remote	Пульт ПК
+18c0283b	Left	Яшчэ
+a87d70f0	{0}/s	{0}/с
+a981dd11	Comparing lists	Зверка спісаў
+20db550d	Waiting for files	Чаканне файлаў
+53107237	Song missing	Песня адсутнічае
+1d2ead66	PC app · Connect	На ПК · Connect
+dfc1a913	Now playing	Цяпер грае
+e0c1e7b6	Turn on sharing	Уключыць перадачу
+51303b8e	No song	Няма песні
+5eb68023	Saved in Notes	Нататка захавана
+dd73e98b	Note	Нататка
+743c9b01	PC on this network	ПК у гэтай сетцы
+4bb30627	SD card	Карта SD
+617927d4	SD paired	SD у пары
+7e228025	Not connected	Няма сувязі
+f4f38a86	Same network	Тая ж сетка
+af9168c4	Retry link	Паўтарыць
+f3cc32ba	My address	Мой адрас
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Скасаваць
+68de51cf	B  Disconnect	B  Адлучыць
+a7e04814	A  Check SD	A  Праверыць SD
+de2b6c35	A  Check SD	A  Праверыць SD
+c8a5d7a9	A  Connect	A  Злучыць
+804b252a	Y  Setup	Y  Налады
+0b0e8adc	Y  Next steps	Y  Далей
+f8365148	Y  Address	Y  Адрас
+f876949c	X  My PCs	X  Мае ПК
+3d298e92	B  Back	B  Назад
+da8bedc6	X  Remote	X  Пульт
+be3d6aa6	A  Cancel	A  Скасаваць
+bf3731a7	Y  Resume	Y  Працягнуць
+1b8c3ba2	Pause	Паўза
+8affd60e	Prev	Назад
+30cc9b21	Mute	Ціша
+48beea5c	Y  Cover	Y  Вокладка
+c1941f68	Y  Lyrics	Y  Тэкст
+69afaf09	Close	Закрыць
+9977bce3	For	Каму
+6468990c	Date	Дата
+37842c34	To side A	На бок A
+c20c9dc2	To side B	На бок B
+9b6dc52b	Play from here	Граць адсюль
+f3496563	Up	Уверх
+8e84519c	Down	Уніз
+af183bf3	CD 80 min	CD 80 хв
+f4b8d838	Red	Чырвоны
+4af8c1a1	Blue	Сіні
+e3b67b9a	Pink	Ружовы
+ace358f8	Wine	Бардо
+43b67182	Undo	Адмяніць
+5229ea91	Add this song	Дадаць гэту песню
+ddfb61cd	Add the whole queue	Дадаць усю чаргу
+4d8750c5	Write a title	Увесці назву
+ccc6451b	Color	Колер
+602b80a1	New tape	Новая касета
+7b8a0c0a	Eject	Выняць
+a6f45917	Add songs	+ Песні
+1c548bae	Play	Пуск
+e003cafd	More	Яшчэ
+c0bc1fc9	Side A	Бок A
+ce8d2ff1	Side B	Бок B
+6b2d61c4	Empty book	Пустая кніга
+2305ee2c	Auto	Аўта
+0b04acd4	Korean	Карэйская
+392ce32c	Japanese	Японская
+2ab6bf26	Chinese	Кітайская
+fa02dedb	Western	Заходняя
+4c14284a	Unfold the corner	Разагнуць ражок
+37fd1e33	Fold the corner	Загнуць ражок
+e17e8c98	Contents	Змест
+67810239	Find	Пошук
+d083dbe8	Enlarge	Павялічыць
+ec803cf1	Wide	Шырокае
+f7d70fae	Paper	Папера
+440837a8	White	Белая
+58ed7e7a	Cream	Крэмавая
+8af82e7b	Night	Ноч
+880886e9	Hold sideways	Трымаць бокам
+5fbf63a1	Upper screen left	Верхні экран злева
+348b9ded	Upper screen right	Верхні экран справа
+bcab0dc3	{0} s	{0} с
+795a0522	Auto page turn	Аўтагартанне
+893952b1	Encoding	Кадзіроўка
+80ce4695	Plain text	Просты тэкст
+454a0e98	Back to my place	Да месца чытання
+e5b90ec5	Not found	Не знойдзена
+1c235732	Picture too big	Завялікая выява
+9838525a	Picture not supported	Фармат не падтрымліваецца
+2df465f7	Damaged picture	Выява пашкоджана
+e89bc7d6	Password-protected	Абаронена паролем
+87969544	View-only HWP	HWP толькі для чытання
+5cccd6d5	Old HWP document	Стары дакумент HWP
+85250d0d	Can't open RAR or 7Z	RAR і 7Z не адкрываюцца
+771fbff5	Split ZIP file	Шматтомны ZIP
+89ffe545	Compression not supported	Сцісканне не падтрымліваецца
+3eed62cd	Book too big	Завялікая кніга
+620799a1	Not on the card	Няма на карце
+0b8abddb	No books	Няма кніг
+741a9b54	Searching	Пошук
+545a48d8	{0} page|{0} pages	{0} старонка|{0} старонкі|{0} старонак
+e84361f3	New	Новая
+903f2591	Start	Пачатак
+c52f0dea	Page {0}	Старонка {0}
+c933c53c	Folded corner	Загнуты ражок
+4352c79b	needs {0}	патрэбны {0}
+aa677505	up to {0} on this 3DS	на гэтай 3DS да {0}
+38033abe	up to {0} {1}	да {0} {1}
+04de6bbe	Can't read this file	Файл не чытаецца
+f34b1c2b	Film files	Відэафайлы
+292ecf86	From the start	З пачатку
+441965f8	Subtitles	Субцітры
+4642599d	Subtitle time −0.5	Субцітры −0,5 с
+b07ac493	Subtitle time +0.5	Субцітры +0,5 с
+245f86fa	Picture	Кадр
+a56325c2	3D	3D
+74850a15	Play anyway	Усё роўна граць
+944970e0	Rewind	Пераматаць
+e9460db4	No films	Няма відэа
+ae885513	Fill	Зум
+fb816f4f	Fit	Цалкам
+e5c5feb6	L|R	Л|П
+057362be	R|L	П|Л
+a8a54994	T|B	В|Н
+677ed328	B|T	Н|В
+d9927230	Left | Right	Злева | Справа
+18154b3a	Right | Left	Справа | Злева
+4df61210	Top | Bottom	Уверсе | Унізе
+707a08f2	Bottom | Top	Унізе | Уверсе
+d7d00187	Subtitle time {0}	Субцітры {0} с
+01c38bf1	Quality	Якасць
+9ebb08a8	Reload	Абнавіць
+b8031bd6	Effects	Эфекты
+67661478	New copy	Новая копія
+82e3622c	Rename	Назва
+57d3ee73	Unpin	Адмацаваць
+182440b5	Pin to song	Да песні
+3855d14d	Bin	Сметніца
+414f4b9e	{0} s left	Яшчэ {0} с
+8c1bdcb6	{0} min left	Яшчэ {0} хв
+0c1459dd	High	Высокая
+0334e6af	Standard	Звычайная
+1ade13e9	Too short	Закоратка
+3eea17df	End of tape	Канец стужкі
+51509468	Stopped	Спынена
+7eb47e68	Mic stopped	Збой мікрафона
+a11d9294	Card too slow	Марудная карта
+d695dbac	Bad tape	Збой чытання
+ce5bb871	Check card	Праверыць карту
+dfda678b	Copying	Капіяванне
+4e181063	Writing	Запіс
+1321a1de	Recording	Ідзе запіс
+59228aac	Blank tape	Чыстая касета
+997111a1	Microphone	Мікрафон
+2bb3b499	Recording	Запіс
+c1ad667b	Tapes	Касеты
+d7ae3c1b	No recordings	Няма запісаў
+1bc57414	Recorder	Дыктафон
+d98eefe4	No effect	Без эфекту
+631400ff	Slow	Павольна
+72f0038e	Fast	Хутка
+21b16825	Reverse	Наадварот
+f9b9d7e2	Robot	Робат
+f0d12c7e	Write	Пісаць
+f0b27561	Now playing	Цяпер грае
+c59babfd	To do	Справы
+ec7f4215	Clipboard	Буфер
+c4395836	Omit password	Без пароля
+36e1d56f	Save password	З паролем
+1312eb12	Scan now	Счытаць
+e32e9afd	Pick photo	Выбраць фота
+617041ff	Flip cam	Іншая камера
+b970804a	Make QR	Стварыць QR
+00ce08a3	Save note	У нататкі
+f1bb18d8	Copy	Капіяваць
+ef78eea9	Show QR	Паказаць QR
+f437705d	Password	Пароль
+4e327072	To-do list	Да спраў
+761ff238	Back	Назад
+0faf3886	Previous	Папярэдні
+dbf932d6	Paste	Уставіць
+6e2c072b	Photo	Фота
+2054a828	Loading to-do list	Чытанне спраў
+9b4f7466	No QR code found	QR-код не знойдзены
+ddaf89bc	Already scanned	Ужо счытана
+e0a8683c	Camera unavailable	Камера недаступная
+2d4568ef	Note saved	Нататка захавана
+c22b95ca	Copied	Скапіявана
+28ea6981	Photo missing	Няма фота
+860015ae	Note not saved	Нататка не захавана
+b77f9aa9	Saving note	Запіс нататкі
+044e91fc	No text	Няма тэксту
+cbee6f47	No songs	Няма песень
+3dea8ec2	Slide to scroll	Гартайце ўверх-уніз
+a1667019	Scan complete	Код счытаны
+86cc7683	Inner · Auto scan	Унутраная · аўта
+a50e2f97	Outer · Auto scan	Вонкавая · аўта
+e064a999	Making a QR code	Стварэнне QR-кода
+ac1d1677	Scanning the photo	Пошук QR на фота
+701149b2	Try another photo	Выбраць іншае фота
+f998a626	Scan a photo	Сканаваць фота
+32797993	Frame the QR code	Змясціце QR-код у рамку
+8199fce0	Text for your QR code	Тэкст для QR-кода
+f57d5a9c	To mixtape	На мікстэйп
+7da157fb	Retry	Зноў
+22da10f5	Rescan	Счытаць яшчэ
+1af0ea89	Name	Імя
+c4916c18	Email	Пошта
+1299d6e8	Phone	Тэлефон
+b1b8061d	Address	Адрас
+74d1ddba	Start	Пачатак
+2569ce06	End	Канец
+16aa0ee0	Place	Месца
+f025aa15	Text	Тэкст
+41e422a1	To	Каму
+1cb27f6e	Other	Іншае
+f63858e5	Text	Тэкст
+9ddca59f	Playlist	Плэйліст
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Кантакт
+c5ec0806	Phone	Тэлефон
+ba0b03c4	Message	СМС
+56ca7fa2	Location	Месца
+5a3bea3e	Event	Падзея
+b4b5c31a	Every song	Па песнях
+d58450bc	Put in	Уставіць
+480466a8	Slide show	Паказ слайдаў
+2084c79e	Cut a sticker	Выразаць налепку
+981e84a5	Adjust 3D	Зрух 3D
+b2444ffb	Back of the photo	Адварот
+48bb3d88	Stop	Стоп
+8a7e3f91	No photos	Няма фота
+6252fc8b	Can't open this photo	Фота не адкрываецца
+0add3143	Again	Зноў
+1f58c968	Camera	Камера
+c74f8f88	Photos	Фота
+6cdbbab4	Prints	Здымкі
+631f5514	From	Папка
+7e14af82	Not saved	Не захавана
+4e511f37	Outer	Знешняя
+86f57894	Inner	Унутраная
+df0f0a18	Curtain	Штора
+90bad9df	Decorate	Упрыгожыць
+e95bd15d	Four	Чатыры
+b6657035	Single	Адзін
+b21535b4	Original	Арыгінал
+265350c2	Shoot	Зняць
+c6a7ac91	Cancel	Скасаваць
+e9faa5d9	Place	Дадаць
+b5ee6fb9	Too long	Не змяшчаецца
+31bcee53	Stickers	Налепкі
+141cccd2	Pen	Ручка
+bd35afd1	Glitter	Бліскаўкі
+3c81867f	Text	Тэкст
+732419fc	Frames	Рамкі
+fe70cb27	Film	Плёнка
+a63987bd	Redo	Зноў
+b6856689	Hand	Ад рукі
+e448aca9	Print	Друк
+6f6c02d5	Bold	Тлусты
+2623e702	Slow	Павольна
+25880ef8	Song length	Як песня
+2e55afd2	Pause	Паўза
+9048cf0a	Replay	Паўтор
+42d3b358	Continue	Працягнуць
+3a899fa7	White	Белая
+66723047	Lines	Лініі
+7352800e	Squares	Клеткі
+f4199c1a	Kraft	Крафт
+9cb4060a	Black	Чорная
+adfc06c3	Chalkboard	Дошка
+e500e222	Long	Доўгі
+1319c8ef	Dots	Кропкі
+669c0145	Cover of the song	Вокладка песні
+491cdb63	Cover of the album	Вокладка альбома
+487d55c7	Back	Задні
+5c6b59d3	Front	Пярэдні
+9f19cc53	Layers	Слаі
+711da82a	Mirror drawing	Маляваць сіметрычна
+7cdaec2e	Show grid	Паказаць сетку
+810975fa	Use as cover	На вокладку
+700f79c1	Replay drawing	Паўтарыць маляванне
+823cec8b	New drawing	Новы малюнак
+aea79921	Hide other layer	Схаваць іншы слой
+3fc18a38	Swap layers	Памяняць слаі
+a211854b	Merge layers	Аб’яднаць слаі
+b655a9e0	Clear this layer	Ачысціць слой
+a77e7269	Flip horizontally	Адбіць па гарызанталі
+0f55eacd	Flip vertically	Адбіць па вертыкалі
+8b5b9cec	Layer depth	Глыбіня слаёў
+edffea33	Trace over it	Абвесці фота
+2a27c7d3	Paste into drawing	Уставіць у малюнак
+ba5c4e93	Remove photo below	Прыбраць фота знізу
+1395c316	This song	Гэта песня
+978573c0	This album	Гэты альбом
+f5c976a3	Not a cover	Не вокладка
+90f4c870	Flip	Люстэркава
+30ea3f06	Duplicate	Капіяваць
+8f0d2382	Save as stamp	Захаваць як штамп
+9a585c92	Line	Лінія
+24f744bf	Box	Рамка
+3bf6801e	Circle	Кола
+f4d40170	Filled box	Прамавугольнік
+88328d5b	Filled circle	Круг
+c3871605	Throw away stamp	Выкінуць штамп
+54a024a8	Can't open this drawing	Малюнак не адкрываецца
+1132e0a4	Turn	Паварот
+bdc8e391	None yet	Яшчэ няма
+cb44c124	My own	Свае
+fca26103	CRAYONS	КРЭЙДКІ
+ec176ae7	New page	Новая старонка
+153ba88d	Speed	Хуткасць
+bd361a66	See-through pages	Празрыстыя старонкі
+bb32cc88	New flipbook	Новы фліпбук
+ec813518	Follow the song	У такт песні
+139f8e73	Songs of {0}	Песні: {0}
+dbf945e9	Count plays	Улік песень
+dd60cb70	{0} day|{0} days	{0} дзень|{0} дні|{0} дзён
+4532a09e	{0} time|{0} times	{0} раз|{0} разы|{0} разоў
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Адарваць
+769bb516	Clear memory	Ачысціць памяць
+89c14991	Can't divide by 0	Нельга дзяліць на 0
+4007bf08	Over 12 digits	Больш за 12 лічбаў
+048f8f49	No date	Без даты
+8e14c0ca	This day	На дату
+d2b8e5af	Sticky note	Стыкер
+b02e2cb4	Drawing	Малюнак
+0f34aa8c	Diary	Дзённік
+8533633f	Flipbook	Фліпбук
+9573ac14	Voice	Голас
+ac272c44	Today	Сёння
+98e618fa	Previous month	Папярэдні месяц
+284fe4ae	Next month	Наступны месяц
+e03b9a43	To-do for this day	Справы на гэты дзень
+5b45e5a0	Special day	Гадавіна
+f95bcdce	Today	Сёння
+c2e4f916	in {0} day|in {0} days	праз {0} дзень|праз {0} дні|праз {0} дзён
+868ea4a8	{0} day ago|{0} days ago	{0} дзень таму|{0} дні таму|{0} дзён таму
+6a570f90	{0}/{1}	{1}.{0}
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Адзін раз
+7ab3f15e	Every day	Штодня
+c3133494	Mon-Fri	пн–пт
+c6f23d62	Sat, Sun	сб, нд
+51c96aab	Snooze	Адкласці
+97ba37f1	in {0} min	праз {0} хв
+9f729c7a	in {0} h {1} min	праз {0} гадз {1} хв
+efb7d464	in {0} d {1} h	праз {0} дн. {1} гадз
+ffb8927e	with music	пад музыку
+fc9f2121	with the bell	пад званок
+d54bf80a	Wake with the bell	Будзіць званком
+084e08df	Wake with music	Будзіць музыкай
+923cd81b	HOUR	ГАДЗ
+c660918f	MIN	ХВ
+fe17feb5	ON	УКЛ
+1a171ea5	OFF	ВЫКЛ
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	ЗВОНІЦЬ, ТОЛЬКІ ПАКУЛЬ ПРАЦУЕ ПЛЭЕР
+7a09c413	Special days	Даты
+94d68eb8	Yearly	Штогод
+d859ddea	Delete	Сцерці
+8e9fc432	List is full	Спіс поўны
+6464a35e	New entry	Новы запіс
+cd019675	Clear done	Прыбраць зробленае
+dba3c44e	Every year	Штогод
+57bb9e75	Send as QR	Даслаць як QR
+3612e6ee	Scan a QR code	Счытаць QR
+00e6d0d7	Ring the bell	Званок
+5716e4e8	Play music	Музыка
+f2b9779b	Once more	Яшчэ раз
+d443aa6b	Reset	Скінуць
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	КОЛА / СКІД
+c35a0180	START / STOP	СТАРТ / СТОП
+15799445	Sticky	Стыкер
+c97cdda4	Draw	Мал.
+068653ea	Flip	Фліпбук
+3f62a771	No date	Без даты
+2dd26d62	Delete for good	Выдаліць назаўжды
+ee024a9b	Restore	Аднавіць
+bdd792a7	Open	Адкрыць
+bce3087e	Song at the time	Што тады грала
+a17fb97b	Weather	Надвор’е
+0e59a57e	Stamp	Штамп
+41349dca	Add a photo	Уклеіць фота
+0f5d41f0	Previous page	Папярэдняя старонка
+999af100	Next page	Наступная старонка
+e2d87b2e	Another day	Іншы дзень
+b9da9427	Sunny	Ясна
+3504120d	Cloudy	Воблачна
+2614f826	Rain	Дождж
+4b426d8c	Snow	Снег
+d69ab96c	Wind	Вецер
+09bae0fe	Fill	Цалкам
+8c322f4d	Left	Злева
+ada46e27	Right	Справа
+5cf997cc	Very good	Малайчына
+9a7a61bd	Great!	Выдатна!
+1975a5bc	Super!	Супер!
+1edc8517	Thank you	Дзякуй
+b162d1d5	Keep going	Так трымаць
+a0a16c46	{1}, {0}	{1} {0} г.
+592b558e	Picture diary	Дзённік з малюнкамі
+7f16b5a4	Today’s entry	Запіс за сёння
+769b0094	Can't open	Не адкрываецца
+333baef8	{0} KB	{0} КБ
+c3b2d078	{0} MB	{0} МБ
+e4b22c85	Letter squares	Клеткі для літар
+110142b5	Blank	Чыстая
+cc1ad87c	Saved as UTF-8	Захавана ў UTF-8
+75cee92d	Redo	Паўтарыць
+85f37037	Select all	Вылучыць усё
+1c233f60	Remove photo	Адмацаваць фота
+c05be597	Attach photo	Прымацаваць фота
+030000c4	Phone	Тэлефон
+31a1d58d	Computer	Камп’ютар
+de8e9348	Keyboard	Клавішы
+d1f15a88	New sheet	Новы аркуш
+9e87101a	The photo is in the drawer	Фота ляжыць у шуфлядзе
+6f027b4c	The sheet is full	Аркуш запоўнены
+f4b47139	Text too long to edit	Тэкст задоўгі для праўкі
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	Куды
+eb63e275	Stick	Прыклеіць
+cc1054d8	Erase the time	Сцерці пазнаку
+5ff4b134	Erase all times	Сцерці ўсе пазнакі
+aef4c25e	Plays the music on your SD card	Грае музыку з карты SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Не ўдалося запусціць Fliptune. Скапіруйце праграму на карту SD яшчэ раз.

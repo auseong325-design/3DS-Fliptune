@@ -1,0 +1,852 @@
+key	English	Serbian
+# term: song = песма
+# term: artist = извођач
+# term: album = албум
+# term: cover = омот
+# term: playlist = плејлиста
+# term: library = збирка
+# term: queue = ред
+# term: drawer = фиока
+# term: settings = поставке
+# term: favorites = омиљене
+# term: shuffle, mix = измешај
+# term: repeat = понови
+# term: lyrics = текст
+# term: sound effect = звучни ефекат
+# term: file = фајл
+# term: folder = фасцикла
+# term: card = картица
+# term: console = конзола
+# term: screen = екран
+# term: screen saver = чувар екрана
+# term: memory = меморија
+# term: PC = рачунар, PC
+# term: Wi-Fi = Wi-Fi
+# term: connect, connection = повежи, веза
+# term: pairing = упаривање
+# term: save, saved = сачувај, сачувано
+# term: add, added = додај, додато
+# term: remove = уклони
+# term: throw away, bin = баци, корпа
+# term: delete = избриши
+# term: tape = касета
+# term: recording = снимак
+# term: note, slip, sticky notes = белешка, цедуља, лепљиве цедуље
+# term: to do = задаци
+# term: drawing, picture, photo = цртеж, слика, фотографија
+# term: sticker, stamp = налепница, печат
+# term: flip book = анимација
+b0ac4196	Play	Свира
+dca0f492	Library	Збирка
+4a7df85b	Queue	Ред
+d93fcbe7	Drawer	Фиока
+5762abce	Settings	Поставке
+09a505fe	Albums	Албуми
+40f520f0	Songs	Песме
+acf5733c	Artists	Извођачи
+4e62646f	Genres	Жанрови
+c89b7ad3	Folders	Фасцикле
+6e593284	Playlists	Листе
+9c925cbd	Favorites	Омиљене
+dd21a09f	Recent	Недавно
+f5c00cc1	No genre	Без жанра
+0aa5c914	All	Све
+e9fe8722	Shuffle	Мешај
+d4cf0761	Clear	Очисти
+7d4b1c10	Clear?	Очисти?
+4d54bf84	Save	Сачувај
+5f4c0b45	Saved	Готово
+45121a44	Edit	Уреди
+0545aeff	Add	Додај
+0649fc0e	Done	Готово
+aa54a45c	New playlist	Нова плејлиста
+fc58196b	Next	Затим
+f851b767	Added	У реду
+bff2131e	Next	Следи
+78832f38	Remove	Уклони
+90d8f41a	Throw away	Баци
+936b8a09	Throw away?	Баци?
+bd2457bd	↑ Up	↑ Горе
+95acfad7	Repeat	Понови
+8b0eef2f	Shuffle	Измешај
+61850eba	Lyrics	Текст
+16a632e5	Menu	Мени
+f9c73a65	Off	Искљ.
+1e183115	On	Укљ.
+d268f633	All	Све
+4462ef40	One	Једна
+44462428	Go to album	На албум
+8ccb4efc	Lyrics timing	Усклади текст
+16c64ac2	A-B repeat	Понови A-B
+4da8fe75	Sleep timer	Тајмер спавања
+c7ce9679	15 min	15 мин
+b62f6a69	30 min	30 мин
+dc778ddd	60 min	60 мин
+2f010ccd	90 min	90 мин
+493b0d6f	min	мин
+9b18cdb6	After this song	После ове песме
+e94d12a0	Song info	О песми
+9103b524	Title	Наслов
+8fc8b527	Artist	Извођач
+e94a18b9	Album	Албум
+19a2aac6	Year	Година
+37e51c67	Track	Број
+414ecb27	Length	Трајање
+20a96629	Format	Формат
+4a5769b2	Folder	Фасцикла
+443cdaf8	File	Фајл
+eb81196c	No music on the card	На картици нема музике
+a6d6f1ea	No favorites	Нема омиљених
+df4e6401	Nothing played yet	Још ништа није свирало
+1d22518f	No playlists	Нема плејлиста
+45477f02	Empty queue	Ред је празан
+ce5ef316	Empty playlist	Празна плејлиста
+58fa0411	Empty folder	Празна фасцикла
+0b7aa466	No matches	Нема резултата
+5f44dbeb	Not playing	Ништа не свира
+7e19ca2b	Can't play this file	Не може да се пусти
+f8b23184	Loading	Читање…
+3a3f5905	Space	Размак
+125792f3	Show	Прикажи
+ea67eccc	Screen	Екран
+16ba6df0	Sound	Звук
+6b12c152	Controls	Контроле
+93d78b97	Card	Картица
+fb1e7d43	Theme	Тема
+681bb438	Language	Језик
+8e70aaed	Console language	Језик конзоле
+9ca447ae	Text size	Величина слова
+16cde6ad	Normal	Обична
+8a398253	Large	Велика
+0b2197ad	3D depth	Дубина 3D
+c5bd0f9c	Tilt to shine	Сјај при нагибу
+af1f5132	Movement	Покрет
+e2adfef1	Screen off	Гашење екрана
+209990ca	Never	Никад
+b367b8c5	30s	30 с
+c1a27a42	1m	1 мин
+549d8f7a	3m	3 мин
+1ea1d67e	Screen saver	Чувар екрана
+7271bc38	Clock	Сат
+f6b3cdf4	Song	Песма
+789e4c45	Analog	Казаљке
+75c1529d	Record	Плоча
+6138ac02	Night sky	Ноћно небо
+3762f45c	Cassette	Касета
+b482ae2c	Water clock	Водени сат
+0b1d47ea	X  Turn off saver	X  Искључи чувар екрана
+c22d431f	Screen saver off	Чувар екрана искључен
+497cbe71	Startup	Покретање
+8c339a12	Sticky notes	Лепљиве цедуље
+a32d955c	Open	Отворено
+3db43b04	Folded	Пресавијено
+ad8e9c6d	Add a note	Додај цедуљу
+56bd87e0	Picture	Слика
+6c74bf83	With sound	Са звуком
+8c29ad46	Clicks	Кликови
+8ea54697	Paused	Пауза
+dbbfd32c	Soft	Тихо
+4bf7bdd3	Equalizer	Еквилајзер
+5f8118ac	Upper screen	Горњи екран
+ce27a3e0	Wheel	Точак
+96764664	List view	Списак
+98188795	Scene	Сцена
+2d744d74	Cover	Омот
+340bd0fa	Spectrum	Спектар
+cf44c376	Bass	Бас
+11a8c3ba	Treble	Високи
+295ca464	Vocal	Вокал
+f2de9e5b	Late night	Ноћ
+4ef7dcf6	Headphones	Слушалице
+bdc12df2	Speakers	Звучници
+bd129cdf	Custom	Лично
+13107d1c	Volume leveling	Уједначи јачину звука
+336ab123	Song	Песма
+136293be	Sound mode	Звучни ефекат
+ef886534	Radio	Радио
+c14394c8	Tape	Трака
+ec06de2f	8-bit	8 бита
+c6d0c365	Karaoke	Караоке
+a0869d10	Output	Излаз
+6a68c902	32 kHz	32 кГц
+efc4ec9e	47 kHz	47 кГц
+9e4a97a0	Main hand	Главна рука
+f2cd84e0	Right	Десна
+3c714f08	Left	Лева
+bc7c68c7	L/R when closed	L/R кад је затворено
+79225879	Hold L	Држи L
+ff3d72a9	Hold R	Држи R
+cf5af281	Hold ZL	Држи ZL
+5d5677b1	Hold ZR	Држи ZR
+cec9b587	Default	Задато
+d87eda32	None	Ништа
+8be861c8	Play/pause	Пусти/пауза
+265341c8	Previous	Претходна
+b0bea80c	Next	Следећа
+4071e277	Back 5 s	Назад 5 с
+feb2028f	Forward 5 s	Напред 5 с
+516c5a1c	Favorite	Омиљено
+8075716e	Search	Тражи
+3afc8b1c	Screens off	Угаси екране
+ea86cb6b	Play on startup	Пусти при покретању
+ce22a94c	Music	Музика
+dbdf6da9	Rescan card	Освежи картицу
+71d9be88	Toy leaflets	Упутства
+d3295240	Show again	Прикажи опет
+523b497d	Songs	Песме
+5a674186	Skipped files	Прескочени фајлови
+e6d540cb	Version	Верзија
+e5cc1e81	Credits	Лиценце
+f4946cf7	Sun	нед
+ad469255	Mon	пон
+852db12c	Tue	уто
+e779fe40	Wed	сре
+97902b5f	Thu	чет
+c9f69ea5	Fri	пет
+d846a6d5	Sat	суб
+ffc00c04	S	Н
+c478f24c	M	П
+776b0fae	T	У
+58944329	W	С
+5ca59b38	T	Ч
+39954888	F	П
+179aed30	S	С
+5f504f7e	Sunday	недеља
+2f4b3608	Monday	понедељак
+d4baf722	Tuesday	уторак
+c169060b	Wednesday	среда
+bda06ed3	Thursday	четвртак
+2723f534	Friday	петак
+056509cd	Saturday	субота
+39e588ca	January	јануар
+3f20382f	February	фебруар
+60b2c19d	March	март
+5a7ae229	April	април
+cd07294d	May	мај
+9c70e175	June	јун
+8292bdd0	July	јул
+68a3d5ba	August	август
+54f5854b	September	септембар
+18428864	October	октобар
+71ac0e51	November	новембар
+5eab6985	December	децембар
+44e27259	Jan	јан.
+c752e28e	Feb	феб.
+4883b43e	Mar	март
+28b555cc	Apr	апр.
+b87e6be0	May	мај
+508795b2	Jun	јун
+c4042c89	Jul	јул
+6bfc47ba	Aug	авг.
+54b79b54	Sep	сеп.
+582f7302	Oct	окт.
+99267dfa	Nov	нов.
+8862411e	Dec	дец.
+2ebf0162	Jan {0}	{0}. јан.
+77174ca3	Feb {0}	{0}. феб.
+7bd50f11	Mar {0}	{0}. март
+afb03789	Apr {0}	{0}. апр.
+5f5bf736	May {0}	{0}. мај
+95beb07f	Jun {0}	{0}. јун
+342ec836	Jul {0}	{0}. јул
+ab78615f	Aug {0}	{0}. авг.
+ccf37ce3	Sep {0}	{0}. сеп.
+50aeed8d	Oct {0}	{0}. окт.
+e5dc20e3	Nov {0}	{0}. нов.
+47fa3649	Dec {0}	{0}. дец.
+3357807d	The graphics chip has stopped	Графички чип не реагује
+4e609a2b	Turn the console off and on again	Искључите конзолу па је поново укључите
+a37dc928	Details are saved on the SD card	Детаљи су сачувани на SD картици
+7322cb91	Added	Додато
+be0f0b3d	Add all	+ Све
+d633b2e9	{0} song|{0} songs	{0} песма|{0} песме|{0} песама
+04862c81	{0} min	{0} мин
+d34cfd72	{0} h {1} min	{0} ч {1} мин
+57253e7b	{0} h	{0} ч
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Читање {0}
+5cd4ecab	{0} added|{0} added	Додато: {0}|Додато: {0}|Додато: {0}
+a66992af	{0} song|{0} songs	{0} песма|{0} песме|{0} песама
+69b920a5	{0} album|{0} albums	{0} албум|{0} албума|{0} албума
+fdf57905	{0} artist|{0} artists	{0} извођач|{0} извођача|{0} извођача
+8ca59c18	Stopped: too many files won't play	Заустављено: превише грешака при пуштању
+2ade8a90	Heavy for this 3DS: it may skip	На овом 3DS-у звук може да прескаче
+1c2e4bb0	Too much for this 3DS: the sound skips	Звук прескаче: 3DS је преоптерећен
+7205b718	No sound: restart the app	Нема звука: поново покрените апликацију
+65e57abc	Paused: headphones unplugged	Пауза: слушалице су ископчане
+129b1184	Paused: closed without headphones	Пауза: конзола затворена без слушалица
+371743e5	Unpacking · {0}%	Распакивање · {0}%
+7aa8ca53	Going to {0} · {1}%	Прелазак на {0} · {1}%
+1ea323cb	Card full	Картица пуна
+b8a0aca7	Can't write to the card	Упис на картицу није могућ
+787e25ca	No card	Без картице
+d4a8b5ef	{0} song added|{0} songs added	{0} нова песма|{0} нове песме|{0} нових песама
+d27df6fc	{0} song gone|{0} songs gone	Недостаје {0} песма|Недостају {0} песме|Недостаје {0} песама
+aafaec1e	Too many songs: some are left out	Превише песама: неке су изостављене
+106756e5	Not enough memory	Недовољно меморије
+f9c88859	Not changed	Без измена
+544b16f4	Only {0} song saved|Only {0} songs saved	Сачувана само {0} песма|Сачуване само {0} песме|Сачувано само {0} песама
+440f2405	Timer: any button stops it	Тајмер: било које дугме га зауставља
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Аларм: Y одлаже 5 мин, остала дугмад гасе
+a93616bc	File missing	Нема фајла
+a7d07506	Password-protected	Заштићено лозинком
+c3ba5d58	Split archive	Подељена архива
+bda2c069	Format not supported	Формат није подржан
+8a70480d	Damaged file	Оштећен фајл
+d57f2f0a	Can't read the card	Грешка читања картице
+5e3d869a	File too big	Превелик фајл
+22b45a3f	Too heavy for this 3DS	Претешко за овај 3DS
+111d6ee9	Stopped	Заустављено
+23e8202b	No answer from the camera	Камера не одговара
+059b4284	Photo not saved	Слика није сачувана
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X премотава филм, A слика. Додирните прозорчић за поглед кроз њега
+36af5561	Tap its body and the lens looks at you	Додирните кућиште: објектив се окреће ка вама
+fabe7c84	Tap a print to see it among the photos	Додирните слику да је видите међу сликама
+2496bf7c	Sorry!	Ништа
+aaa22f56	try again	покушај поново
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Окрените ручицу за пун круг и капсула излази
+f9ce8184	Tap the slip to play the song on it	Додирните цедуљу да пустите песму са ње
+b8bce023	Tap the slip that stands in front to see the last capsule again	Додирните цедуљу испред да опет видите последњу капсулу
+65d3616b	Draw circles on a hub to wind the tape	Кружите по отвору да премотате траку
+53775c1b	Drag it to turn it. Press X for side B	Превуците за окретање. За страну B притисните X
+6863914b	Tap the pencil to take it out, a hub to put it back	Додирните оловку да је извадите, а отвор да је вратите
+479a2f58	Drag the case to turn it, tap it to open it	Превуците кутију да је окренете, додирните је да је отворите
+39a246e8	Turn the disc to wind. The red light is where it reads	Окрећите диск за премотавање. Црвено светло показује место читања
+f6f46365	Tap the pencil: the disc spins on it	Додирните оловку и диск ће се завртети на њој
+f974d706	Drag it to turn it. Tap the mat to put it straight	Превуците за окретање. Додирните подлогу за поравнање
+da06911a	Tap the label: into the drive	Додирните налепницу да убаците дискету
+70544adb	Slide the tab on the back: the label is locked	Померите језичак позади да закључате налепницу
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y је поставља наглавачке. Превуците за окретање у свим смеровима
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Окрећите кључић за навијање. Додирните дрво: друга мелодија
+e3aabb60	Stickers from the drawer can take the snowman's place	Налепнице из фиоке могу да замене снешка
+de2d6386	Turn the ring: the pieces of glass tumble	Окрећите прстен: стакалца се пресипају
+268b17d5	Lean the console: they fall to that side	Нагните конзолу: падају на ту страну
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Додирните стакло: поскоче. Превуците: слика се помера
+d439d81e	Tap a name: another kind of switch goes in	Додирните назив за други прекидач
+daea3a55	Press slowly with the circle pad: its force is drawn	Полако притисните аналогном палицом: сила се исцртава
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Превуците подлогу за окретање. Додирните је за поравнање
+ef80ffe9	Push the screen sideways or press X to rotate it	Гурните главу у страну или притисните X: екран легне
+caa020ff	A connects to TENA, where the paper plane is	A се повезује на TENA, где је папирни авион
+1c66d44f	Turn the crank, or wind the key on the left and let go	Окрећите ручицу или навијте кључићем лево
+50a7f2cb	Tap the name to choose from all the tunes	Додирните назив за избор међу свим мелодијама
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Додирните ваљак: развија се и слажете своју мелодију
+9573a898	Make a new tune	Нова мелодија
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Корпа је пуна. Ако ова мелодија оде у њу, најстарија ствар у њој нестаје заувек
+ef2ffafd	Keep	Задржи
+32a0b1e3	Move to bin	У корпу
+cf901911	Tap the star on its strap: it becomes a heart	Додирните звезду на траци: постаје срце
+c23b08f5	Closed, press the side button twice: it rings	Кад је затворен, двапут притисните бочно дугме: звони
+75f056db	Call 116 for the time. Hold * for silent mode	Позовите 116 за тачно време. Држите * за тихи режим
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Дувајте у микрофон. Знак лево подешава осетљивост
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Додирните перлу: други папир. Штапић поред ње: други штапић
+52ddae9d	Drag the empty mat to turn all of it	Превуците празну подлогу за окретање свега
+a4e7f192	Best	Рекорд
+6afa2686	The yellow pumps are strongest in the middle	Жуте пумпе су најјаче у средини
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Држите плаву ивицу за нагињање. Додирните стрелице за окретање
+640f8f62	The sign at the left: bubbles that rise to the song	Знак лево: мехурићи који се дижу уз песму
+8261e579	Take one end and swing it over to the side	Ухватите један крај и пребаците га у страну
+46899043	Tap the box: to the stairs, then into two hands	Додирните кутију: на степенице, затим у обе руке
+309958b4	Tap the cover: the spring takes its colors	Додирните омот: опруга поприма његове боје
+bc21c7f3	The Red Bus	Црвени аутобус
+71b3a318	The Last Bus	Последњи аутобус
+024d617c	Hold one side down to see the next song	Држите једну страну да видите следећу песму
+93c4ff65	Press A while you do: that song plays	Уз то притисните A: та песма свира
+a1023cbe	Drag the mat to turn it: there is print on the back	Превуците подлогу за окретање: и на полеђини је текст
+ded6bd62	Tap a lens to look inside	Додирните сочиво за поглед унутра
+4d8f6087	Pull the disc out at the top: the next one goes in	Извуците колут горе: улази следећи
+85a7ef89	The last disc has the photos from the disposable camera	На последњем колуту су слике из фотоапарата
+6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
+b50fffad	Find PC	Нађи PC
+05024610	Check PC address	Провери адресу PC-ја
+bfa0f815	PC address	Адреса PC-ја
+a2755184	Finding a PC	Тражим PC…
+2c5d3e26	Connecting	Повезујем…
+9f324b5b	Checking PC	Проверавам PC…
+9d28b343	Checking pairing	Провера упаривања…
+8e58f378	Files	Фајлови
+d2b143e9	Connected	Повезано
+25c77634	Sending to PC	Шаљем на PC…
+a384f813	Receiving from PC	Примам са PC-ја…
+bc036823	Syncing	Усклађујем
+24236f0f	Checking SD	Провера SD-а…
+fe83f5bb	Starting Wi-Fi	Покрећем Wi-Fi…
+0dafdc1f	Can't read SD	Грешка читања SD-а
+86a554bb	Damaged pairing	Грешка упаривања
+56ad8f28	Ready	Спремно
+7a63052a	SD full	SD пун
+9b779eae	Invalid address	Погрешна адреса
+c83d08e3	Lid closed	Затворено
+64596711	Disconnected	Веза прекинута
+f5a516fa	Timed out	Време је истекло
+620e1498	Link lost	Веза пукла
+b2741042	Pairing mismatch	Упарен други PC
+8111edb9	PC check failed	Грешка провере PC-ја
+94ba738f	Link error	Грешка везе
+fb9bec77	Wi-Fi setup	Подеси Wi-Fi
+e49f9f1d	Open Fliptune on PC	Отвори Fliptune на PC-ју
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Иста мрежа као PC
+fe0a355a	Enter PC address	Унеси адресу PC-ја
+08a4a8a1	Check paired PC	Провери упарени PC
+eff1bcbd	Then, on the PC	На PC-ју по повезивању
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Пробуди PC
+f9fe4959	Restart Fliptune	Поново покрени Fliptune
+8a09d020	Restart PC app	Поново отвори на PC-ју
+82af0255	Power off 3DS	Искључи 3DS
+fed499df	Check SD card	Провери SD картицу
+1f7c4704	Free space on SD	Ослободи место на SD-у
+22d7b86d	Reading pairing	Читам упаривање…
+f1132893	Paired PC	Упарени PC
+d9ee79f0	Same network	Иста мрежа
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Фиока
+57ad8996	Tap the router	Додирни рутер
+8d26e267	Tap Connect	Додирни Повежи
+4fbe3254	Open PC app	Отвори PC програм
+4799fe2c	Put SD in PC	Убаци SD у PC
+d98cfe06	SD back in 3DS	SD назад у 3DS
+f99456db	Turn 3DS on	Укључи 3DS
+f7752939	Done	Готово
+acb6d12a	SD error	SD грешка
+05d16a7c	File exists	Име заузето
+2c5aca8f	Canceled	Отказано
+72b5d522	Retry	Понови
+af93bff1	Empty	Празно
+6171b369	Copy failed	Грешка копирања
+f4f511fa	Refused	Одбијено
+46db8d0f	After pairing	После упаривања
+ec9b5c5c	Canceling	Отказујем…
+a02af55f	PC remote	Даљински за PC
+18c0283b	Left	Још
+a87d70f0	{0}/s	{0}/с
+a981dd11	Comparing lists	Поредим спискове…
+20db550d	Waiting for files	Чекам фајлове…
+53107237	Song missing	Нема песме
+1d2ead66	PC app · Connect	Програм на PC-ју · Connect
+dfc1a913	Now playing	Сада свира
+e0c1e7b6	Turn on sharing	Укључи дељење
+51303b8e	No song	Без песме
+5eb68023	Saved in Notes	Белешка сачувана
+dd73e98b	Note	Белешка
+743c9b01	PC on this network	PC на овој мрежи
+4bb30627	SD card	SD картица
+617927d4	SD paired	SD упарен
+7e228025	Not connected	Нема везе
+f4f38a86	Same network	Иста мрежа
+af9168c4	Retry link	Повежи опет
+f3cc32ba	My address	Моја адреса
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Откажи
+68de51cf	B  Disconnect	B  Прекини
+a7e04814	A  Check SD	A  Провери SD
+de2b6c35	A  Check SD	A  Провери SD
+c8a5d7a9	A  Connect	A  Повежи
+804b252a	Y  Setup	Y  Подеси
+0b0e8adc	Y  Next steps	Y  Даље
+f8365148	Y  Address	Y  Адреса
+f876949c	X  My PCs	X  Моји PC-ји
+3d298e92	B  Back	B  Назад
+da8bedc6	X  Remote	X  Даљински
+be3d6aa6	A  Cancel	A  Откажи
+bf3731a7	Y  Resume	Y  Настави
+1b8c3ba2	Pause	Пауза
+8affd60e	Prev	Прет.
+30cc9b21	Mute	Утишај
+48beea5c	Y  Cover	Y  Омот
+c1941f68	Y  Lyrics	Y  Текст
+69afaf09	Close	Затвори
+9977bce3	For	За
+6468990c	Date	Датум
+37842c34	To side A	На страну A
+c20c9dc2	To side B	На страну B
+9b6dc52b	Play from here	Пусти одавде
+f3496563	Up	Горе
+8e84519c	Down	Доле
+af183bf3	CD 80 min	CD 80 мин
+f4b8d838	Red	Црвена
+4af8c1a1	Blue	Плава
+e3b67b9a	Pink	Розе
+ace358f8	Wine	Бордо
+43b67182	Undo	Опозови
+5229ea91	Add this song	Додај ову песму
+ddfb61cd	Add the whole queue	Додај цео ред
+4d8750c5	Write a title	Унеси наслов
+ccc6451b	Color	Боја
+602b80a1	New tape	Нова касета
+7b8a0c0a	Eject	Избаци
+a6f45917	Add songs	Додај песме
+1c548bae	Play	Пусти
+e003cafd	More	Још
+c0bc1fc9	Side A	Страна A
+ce8d2ff1	Side B	Страна B
+6b2d61c4	Empty book	Празна књига
+2305ee2c	Auto	Ауто
+0b04acd4	Korean	Корејско
+392ce32c	Japanese	Јапанско
+2ab6bf26	Chinese	Кинеско
+fa02dedb	Western	Западно
+4c14284a	Unfold the corner	Исправи угао
+37fd1e33	Fold the corner	Савиј угао
+e17e8c98	Contents	Садржај
+67810239	Find	Нађи
+d083dbe8	Enlarge	Увећај
+ec803cf1	Wide	Широк
+f7d70fae	Paper	Папир
+440837a8	White	Бели
+58ed7e7a	Cream	Крем
+8af82e7b	Night	Ноћ
+880886e9	Hold sideways	Држи бочно
+5fbf63a1	Upper screen left	Горњи екран лево
+348b9ded	Upper screen right	Горњи екран десно
+bcab0dc3	{0} s	{0} с
+795a0522	Auto page turn	Аутоматско листање
+893952b1	Encoding	Кодирање
+80ce4695	Plain text	Обичан текст
+454a0e98	Back to my place	Назад на читање
+e5b90ec5	Not found	Није пронађено
+1c235732	Picture too big	Превелика слика
+9838525a	Picture not supported	Слика није подржана
+2df465f7	Damaged picture	Оштећена слика
+e89bc7d6	Password-protected	Заштићено лозинком
+87969544	View-only HWP	HWP само за читање
+5cccd6d5	Old HWP document	Стари HWP документ
+85250d0d	Can't open RAR or 7Z	RAR и 7Z нису подржани
+771fbff5	Split ZIP file	Подељени ZIP
+89ffe545	Compression not supported	Неподржана компресија
+3eed62cd	Book too big	Превелика књига
+620799a1	Not on the card	Није на картици
+0b8abddb	No books	Нема књига
+741a9b54	Searching	Тражим…
+545a48d8	{0} page|{0} pages	{0} страница|{0} странице|{0} страница
+e84361f3	New	Нова
+903f2591	Start	Почетак
+c52f0dea	Page {0}	Стр. {0}
+c933c53c	Folded corner	Савијен угао
+4352c79b	needs {0}	тражи {0}
+aa677505	up to {0} on this 3DS	на овом 3DS-у до {0}
+38033abe	up to {0} {1}	до {0} {1}
+04de6bbe	Can't read this file	Не могу да прочитам фајл
+f34b1c2b	Film files	Видео-фајлови
+292ecf86	From the start	Од почетка
+441965f8	Subtitles	Титлови
+4642599d	Subtitle time −0.5	Титлови −0,5 с
+b07ac493	Subtitle time +0.5	Титлови +0,5 с
+245f86fa	Picture	Слика
+a56325c2	3D	3D
+74850a15	Play anyway	Ипак пусти
+944970e0	Rewind	Премотај
+e9460db4	No films	Нема филмова
+ae885513	Fill	Испуни
+fb816f4f	Fit	Све
+e5c5feb6	L|R	Л|Д
+057362be	R|L	Д|Л
+a8a54994	T|B	Г|Д
+677ed328	B|T	Д|Г
+d9927230	Left | Right	Лево | Десно
+18154b3a	Right | Left	Десно | Лево
+4df61210	Top | Bottom	Горе | Доле
+707a08f2	Bottom | Top	Доле | Горе
+d7d00187	Subtitle time {0}	Титлови {0} с
+01c38bf1	Quality	Квалитет
+9ebb08a8	Reload	Освежи
+b8031bd6	Effects	Ефекти
+67661478	New copy	Нова копија
+82e3622c	Rename	Преименуј
+57d3ee73	Unpin	Откачи
+182440b5	Pin to song	Вежи за песму
+3855d14d	Bin	Корпа
+414f4b9e	{0} s left	Још {0} с
+8c1bdcb6	{0} min left	Још {0} мин
+0c1459dd	High	Висок
+0334e6af	Standard	Обичан
+1ade13e9	Too short	Прекратко
+3eea17df	End of tape	Крај траке
+51509468	Stopped	Прекинуто
+7eb47e68	Mic stopped	Грешка микрофона
+a11d9294	Card too slow	Спора картица
+d695dbac	Bad tape	Лоша трака
+ce5bb871	Check card	Провери картицу
+dfda678b	Copying	Копирам…
+4e181063	Writing	Пишем…
+1321a1de	Recording	Снимам…
+59228aac	Blank tape	Празна касета
+997111a1	Microphone	Микрофон
+2bb3b499	Recording	Снимак
+c1ad667b	Tapes	Касете
+d7ae3c1b	No recordings	Нема снимака
+1bc57414	Recorder	Снимач
+d98eefe4	No effect	Без ефекта
+631400ff	Slow	Споро
+72f0038e	Fast	Брзо
+21b16825	Reverse	Уназад
+f9b9d7e2	Robot	Робот
+f0d12c7e	Write	Напиши
+f0b27561	Now playing	Сада свира
+c59babfd	To do	Задаци
+ec7f4215	Clipboard	Копирани текст
+c4395836	Omit password	Без лозинке
+36e1d56f	Save password	Сачувај лозинку
+1312eb12	Scan now	Очитај
+e32e9afd	Pick photo	Отвори слику
+617041ff	Flip cam	Промени
+b970804a	Make QR	Направи QR
+00ce08a3	Save note	У белешке
+f1bb18d8	Copy	Копирај
+ef78eea9	Show QR	Прикажи QR
+f437705d	Password	Лозинка
+4e327072	To-do list	У задатке
+761ff238	Back	Назад
+0faf3886	Previous	Претходно
+dbf932d6	Paste	Налепи
+6e2c072b	Photo	Слика
+2054a828	Loading to-do list	Учитавам задатке…
+9b4f7466	No QR code found	Нема QR кода
+ddaf89bc	Already scanned	Већ очитано
+e0a8683c	Camera unavailable	Камера није доступна
+2d4568ef	Note saved	Белешка сачувана
+c22b95ca	Copied	Копирано
+28ea6981	Photo missing	Слика недостаје
+860015ae	Note not saved	Белешка није сачувана
+b77f9aa9	Saving note	Чувам белешку…
+044e91fc	No text	Нема текста
+cbee6f47	No songs	Нема песама
+3dea8ec2	Slide to scroll	Превуци за помак
+a1667019	Scan complete	Очитано
+86cc7683	Inner · Auto scan	Унутрашња · Ауто
+a50e2f97	Outer · Auto scan	Спољна · Ауто
+e064a999	Making a QR code	Правим QR код…
+ac1d1677	Scanning the photo	Скенирам слику…
+701149b2	Try another photo	Пробај другу слику
+f998a626	Scan a photo	Скенирај слику
+32797993	Frame the QR code	Смести QR код у оквир
+8199fce0	Text for your QR code	Текст за QR код
+f57d5a9c	To mixtape	На касету
+7da157fb	Retry	Понови
+22da10f5	Rescan	Очитај
+1af0ea89	Name	Назив
+c4916c18	Email	Имејл
+1299d6e8	Phone	Телефон
+b1b8061d	Address	Адреса
+74d1ddba	Start	Од
+2569ce06	End	До
+16aa0ee0	Place	Место
+f025aa15	Text	Текст
+41e422a1	To	За
+1cb27f6e	Other	Остало
+f63858e5	Text	Текст
+9ddca59f	Playlist	Плејлиста
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Контакт
+c5ec0806	Phone	Телефон
+ba0b03c4	Message	СМС
+56ca7fa2	Location	Локација
+5a3bea3e	Event	Догађај
+b4b5c31a	Every song	По песми
+d58450bc	Put in	Убаци
+480466a8	Slide show	Пројекција
+2084c79e	Cut a sticker	Исеци налепницу
+981e84a5	Adjust 3D	Поравнај 3D
+b2444ffb	Back of the photo	Полеђина
+48bb3d88	Stop	Стани
+8a7e3f91	No photos	Нема слика
+6252fc8b	Can't open this photo	Слика се не може отворити
+0add3143	Again	Опет
+1f58c968	Camera	Камера
+c74f8f88	Photos	Слике
+6cdbbab4	Prints	Копије
+631f5514	From	Из
+7e14af82	Not saved	Није сачувано
+4e511f37	Outer	Спољна
+86f57894	Inner	Унутрашња
+df0f0a18	Curtain	Завеса
+90bad9df	Decorate	Украси
+e95bd15d	Four	Четири
+b6657035	Single	Једна
+b21535b4	Original	Оригинал
+265350c2	Shoot	Сликај
+c6a7ac91	Cancel	Откажи
+e9faa5d9	Place	Постави
+b5ee6fb9	Too long	Предуго
+31bcee53	Stickers	Налепнице
+141cccd2	Pen	Оловка
+bd35afd1	Glitter	Шљокице
+3c81867f	Text	Текст
+732419fc	Frames	Оквири
+fe70cb27	Film	Филм
+a63987bd	Redo	Понови
+b6856689	Hand	Руком
+e448aca9	Print	Штампа
+6f6c02d5	Bold	Масно
+2623e702	Slow	Споро
+25880ef8	Song length	Као песма
+2e55afd2	Pause	Пауза
+9048cf0a	Replay	Понови
+42d3b358	Continue	Настави
+3a899fa7	White	Бели
+66723047	Lines	Линије
+7352800e	Squares	Квадрати
+f4199c1a	Kraft	Смеђи
+9cb4060a	Black	Црни
+adfc06c3	Chalkboard	Табла
+e500e222	Long	Висок
+1319c8ef	Dots	Тачке
+669c0145	Cover of the song	Омот песме
+491cdb63	Cover of the album	Омот албума
+487d55c7	Back	Позади
+5c6b59d3	Front	Испред
+9f19cc53	Layers	Слојеви
+711da82a	Mirror drawing	Цртај симетрично
+7cdaec2e	Show grid	Прикажи мрежу
+810975fa	Use as cover	Користи као омот
+700f79c1	Replay drawing	Прикажи цртање
+823cec8b	New drawing	Нови цртеж
+aea79921	Hide other layer	Сакриј други слој
+3fc18a38	Swap layers	Замени слојеве
+a211854b	Merge layers	Споји слојеве
+b655a9e0	Clear this layer	Очисти слој
+a77e7269	Flip horizontally	Окрени водоравно
+0f55eacd	Flip vertically	Окрени усправно
+8b5b9cec	Layer depth	Дубина слојева
+edffea33	Trace over it	Прецртај
+2a27c7d3	Paste into drawing	Налепи у цртеж
+ba5c4e93	Remove photo below	Уклони слику испод
+1395c316	This song	Ова песма
+978573c0	This album	Овај албум
+f5c976a3	Not a cover	Није омот
+90f4c870	Flip	Преврни
+30ea3f06	Duplicate	Удвостручи
+8f0d2382	Save as stamp	Сачувај као печат
+9a585c92	Line	Линија
+24f744bf	Box	Оквир
+3bf6801e	Circle	Круг
+f4d40170	Filled box	Пун оквир
+88328d5b	Filled circle	Пун круг
+c3871605	Throw away stamp	Баци печат
+54a024a8	Can't open this drawing	Цртеж се не може отворити
+1132e0a4	Turn	Окрени
+bdc8e391	None yet	Још нема
+cb44c124	My own	Моји
+fca26103	CRAYONS	БОЈИЦЕ
+ec176ae7	New page	Нова страна
+153ba88d	Speed	Брзина
+bd361a66	See-through pages	Провидне стране
+bb32cc88	New flipbook	Нова анимација
+ec813518	Follow the song	У ритму песме
+139f8e73	Songs of {0}	Песме: {0}
+dbf945e9	Count plays	Броји слушања
+dd60cb70	{0} day|{0} days	{0} дан|{0} дана|{0} дана
+4532a09e	{0} time|{0} times	{0} пут|{0} пута|{0} пута
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Отцепи
+769bb516	Clear memory	Очисти меморију
+89c14991	Can't divide by 0	Дељење са 0 није могуће
+4007bf08	Over 12 digits	Више од 12 цифара
+048f8f49	No date	Без датума
+8e14c0ca	This day	На тај дан
+d2b8e5af	Sticky note	Цедуља
+b02e2cb4	Drawing	Цртеж
+0f34aa8c	Diary	Дневник
+8533633f	Flipbook	Анимација
+9573ac14	Voice	Глас
+ac272c44	Today	Данас
+98e618fa	Previous month	Прошли месец
+284fe4ae	Next month	Идући месец
+e03b9a43	To-do for this day	Задаци за тај дан
+5b45e5a0	Special day	Годишњица
+f95bcdce	Today	Данас
+c2e4f916	in {0} day|in {0} days	за {0} дан|за {0} дана|за {0} дана
+868ea4a8	{0} day ago|{0} days ago	пре {0} дан|пре {0} дана|пре {0} дана
+6a570f90	{0}/{1}	{1}. {0}.
+b0909ef4	{0}/{1}/{2}	{1}. {0}. {2}.
+3d5e98e2	Once	Једном
+7ab3f15e	Every day	Сваког дана
+c3133494	Mon-Fri	пон–пет
+c6f23d62	Sat, Sun	суб, нед
+51c96aab	Snooze	Одложи
+97ba37f1	in {0} min	за {0} мин
+9f729c7a	in {0} h {1} min	за {0} ч {1} мин
+efb7d464	in {0} d {1} h	за {0} д {1} ч
+ffb8927e	with music	уз музику
+fc9f2121	with the bell	уз звоно
+d54bf80a	Wake with the bell	Пробуди звоном
+084e08df	Wake with music	Пробуди музиком
+923cd81b	HOUR	САТ
+c660918f	MIN	МИН
+fe17feb5	ON	УКЉ
+1a171ea5	OFF	ИСКЉ
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	ЗВОНИ САМО ДОК ЈЕ АПЛИКАЦИЈА ОТВОРЕНА
+7a09c413	Special days	Датуми
+94d68eb8	Yearly	Годишње
+d859ddea	Delete	Избриши
+8e9fc432	List is full	Списак је пун
+6464a35e	New entry	Нови унос
+cd019675	Clear done	Уклони готове
+dba3c44e	Every year	Сваке године
+57bb9e75	Send as QR	Пошаљи као QR
+3612e6ee	Scan a QR code	Очитај QR
+00e6d0d7	Ring the bell	Позвони
+5716e4e8	Play music	Пусти музику
+f2b9779b	Once more	Још једном
+d443aa6b	Reset	На нулу
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	КРУГ / НУЛА
+c35a0180	START / STOP	СТАРТ / СТОП
+15799445	Sticky	Цедуља
+c97cdda4	Draw	Цртеж
+068653ea	Flip	Филм
+3f62a771	No date	Без датума
+2dd26d62	Delete for good	Трајно избриши
+ee024a9b	Restore	Врати
+bdd792a7	Open	Отвори
+bce3087e	Song at the time	Шта је тада свирало
+a17fb97b	Weather	Време
+0e59a57e	Stamp	Печат
+41349dca	Add a photo	Залепи слику
+0f5d41f0	Previous page	Претходна страна
+999af100	Next page	Следећа страна
+e2d87b2e	Another day	Други дан
+b9da9427	Sunny	Сунчано
+3504120d	Cloudy	Облачно
+2614f826	Rain	Киша
+4b426d8c	Snow	Снег
+d69ab96c	Wind	Ветар
+09bae0fe	Fill	Цела
+8c322f4d	Left	Лево
+ada46e27	Right	Десно
+5cf997cc	Very good	Врло добро
+9a7a61bd	Great!	Браво!
+1975a5bc	Super!	Одлично!
+1edc8517	Thank you	Хвала
+b162d1d5	Keep going	Само тако даље
+a0a16c46	{1}, {0}	{1} {0}.
+592b558e	Picture diary	Сликовни дневник
+7f16b5a4	Today’s entry	Данашњи запис
+769b0094	Can't open	Не може се отворити
+333baef8	{0} KB	{0} КБ
+c3b2d078	{0} MB	{0} МБ
+e4b22c85	Letter squares	Поља за слова
+110142b5	Blank	Празно
+cc1ad87c	Saved as UTF-8	Сачувано као UTF-8
+75cee92d	Redo	Понови
+85f37037	Select all	Изабери све
+1c233f60	Remove photo	Уклони слику
+c05be597	Attach photo	Приложи слику
+030000c4	Phone	Телефон
+31a1d58d	Computer	Рачунар
+de8e9348	Keyboard	Тастери
+d1f15a88	New sheet	Нови лист
+9e87101a	The photo is in the drawer	Слика је у фиоци
+6f027b4c	The sheet is full	Лист је пун
+f4b47139	Text too long to edit	Текст је предугачак за измену
+a1e1bff3	{1}/{0}	{1}. {0}.
+30490998	Stick to	Залепи на
+eb63e275	Stick	Залепи
+cc1054d8	Erase the time	Обриши време
+5ff4b134	Erase all times	Обриши сва времена
+aef4c25e	Plays the music on your SD card	Пушта музику са SD картице
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune не може да се покрене. Поново копирајте апликацију на SD картицу.

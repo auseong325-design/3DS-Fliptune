@@ -1,0 +1,67 @@
+--- a/makerom/src/romfs_fs.c
++++ b/makerom/src/romfs_fs.c
+@@ -52,6 +52,16 @@
+ 	return PopulateDir(dir);
+ }
+ 
++static int ByPathOfDir(const void *a, const void *b)
++{
++	return strcmp(((const romfs_dir*)a)->path, ((const romfs_dir*)b)->path);
++}
++
++static int ByPathOfFile(const void *a, const void *b)
++{
++	return strcmp(((const romfs_file*)a)->path, ((const romfs_file*)b)->path);
++}
++
+ int PopulateDir(romfs_dir *dir)
+ {
+ 	_OSDIR *dp, *tmp_dp;
+@@ -107,6 +117,10 @@
+ 
+ 	os_closedir(dp);
+ 
++	// The system hands out the names in any order
++	qsort(dir->child, dir->u_child, sizeof(romfs_dir), ByPathOfDir);
++	qsort(dir->file, dir->u_file, sizeof(romfs_file), ByPathOfFile);
++
+ 	return 0;
+ }
+ 
+--- a/makerom/src/utils.c
++++ b/makerom/src/utils.c
+@@ -157,7 +157,9 @@
+ // Pseudo-Random Number Generator
+ void initRand(void)
+ {
+-	srand(time(0));
++	// The numbers of the ticket and of the content come from here; whoever wants the same file again says where to begin
++	const char *begin = getenv("SOURCE_DATE_EPOCH");
++	srand(begin ? strtoul(begin, NULL, 10) : time(0));
+ }
+ 
+ u8 u8GetRand(void)
+--- a/makerom/src/version.h
++++ b/makerom/src/version.h
+@@ -1,7 +1,7 @@
+ #pragma once
+ #define APP_NAME	"CTR MAKEROM"
+ #define BIN_NAME	"makerom"
+-#define VER_MAJOR	0
+-#define VER_MINOR	19
+-#define VER_PATCH	0
++#define APP_MAJOR	0
++#define APP_MINOR	19
++#define APP_PATCH	0
+ #define AUTHORS		"3DSGuy"
+--- a/makerom/src/user_settings.c
++++ b/makerom/src/user_settings.c
+@@ -933,7 +933,7 @@
+ 
+ void DisplayBanner(void)
+ {
+-	printf("%s v%d.%d.%d (C) %s\n", APP_NAME, VER_MAJOR, VER_MINOR, VER_PATCH, AUTHORS);
++	printf("%s v%d.%d.%d (C) %s\n", APP_NAME, APP_MAJOR, APP_MINOR, APP_PATCH, AUTHORS);
+ 	printf("Built: %s %s\n\n", __TIME__, __DATE__);
+ }
+ 

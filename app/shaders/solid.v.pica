@@ -1,0 +1,84 @@
+; SPDX-License-Identifier: GPL-3.0-only
+; Solid things: place and light in the space of the eye. Every component of every output has to be written once, see flat.v.pica.
+
+; The same places in both programs, see flat.v.pica
+.fvec eye, screen, picture, lens, gap, place[3], tint
+; lens: f, -f / a, near / (near - far), near * far / (near - far)      gap: how far an eye sees a thing move, by z and always
+; Also the same: a constant that changes behind a draw may not arrive (docs/HARDWARE.md, chapter 8)
+.constf k(-0.5, 1.0, 0.0, 0.00392156862745098)
+
+.out outpos position
+.out outclr color
+.out outtc0 texcoord0
+.out outtc1 texcoord1
+.out outnq  normalquat
+.out outview view
+.alias inpos v0
+.alias innrm v1
+.alias inuv  v2
+.alias incol v3
+
+.entry solid
+.proc solid
+	mov r0.xyz, inpos.xyzz
+	mov r0.w, k.yyyy
+	dp4 r1.x, place[0], r0
+	dp4 r1.y, place[1], r0
+	dp4 r1.z, place[2], r0
+
+	; each eye stands a little to the side; what lies on the glass stays where it is
+	mul r2.x, gap.xxxx, r1.zzzz
+	add r2.x, gap.yyyy, r2.xxxx
+	mul r2.x, eye.xxxx, r2.xxxx
+	add r2.x, r1.xxxx, r2.xxxx
+	mul outpos.x, lens.xxxx, r1.yyyy
+	mul outpos.y, lens.yyyy, r2.xxxx
+	mul r2.z, lens.zzzz, r1.zzzz
+	add outpos.z, lens.wwww, r2.zzzz
+	mov outpos.w, -r1.zzzz
+
+	mul r3, tint, incol
+	mul outclr, k.wwww, r3
+	mov outview, -r1.xyzz
+	mov r3, k.yyyy
+	add r3.y, r3.yyyy, -inuv.yyyy
+	mov r3.xzw, inuv.xxxx
+	mov outtc0, r3
+
+	; r4: normal, length 1
+	dp3 r4.x, place[0], innrm
+	dp3 r4.y, place[1], innrm
+	dp3 r4.z, place[2], innrm
+	dp3 r5.x, r4, r4
+	rsq r5.x, r5.x
+	mul r4.xyz, r4.xyzz, r5.xxxx
+
+	; the room is looked up half way between the mirrored way to the eye and the way straight ahead
+	dp3 r5.x, r1, r1
+	rsq r5.x, r5.x
+	mul r5.xyz, -r1.xyzz, r5.xxxx
+	dp3 r6.x, r4, r5
+	add r6.x, r6.xxxx, r6.xxxx
+	mul r6.xyz, r6.xxxx, r4.xyzz
+	add r6.xyz, r6.xyzz, -r5.xyzz
+	add r6.z, k.yyyy, r6.zzzz
+	dp3 r7.x, r6, r6
+	rsq r7.x, r7.x
+	mul r6.xy, r6.xyyy, r7.xxxx
+	mul r6.xy, -k.xxxx, r6.xyyy
+	add outtc1, -k.xxxx, r6.xyyy
+
+	; the normal as a turn away from +z: with c = sqrt((1 + z) / 2) it is (x / 2c, y / 2c, c, 0)
+	mov r7, k.yzzz
+	add r8.x, k.yyyy, r4.zzzz
+	mul r8.x, -k.xxxx, r8.xxxx
+	cmp k.zzzz, ge, ge, r8.xxxx
+	rsq r8.x, r8.x
+	mul r9.xy, -k.xxxx, r4.xyyy
+	jmpc cmp.x, turned
+	rcp r7.z, r8.x
+	mul r7.xy, r9.xyyy, r8.xxxx
+turned:
+	mov outnq, r7
+	end
+.end

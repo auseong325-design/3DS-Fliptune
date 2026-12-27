@@ -1,0 +1,854 @@
+key	English	Welsh
+# term: song = Cân
+# term: artist = Artist
+# term: album = Albwm
+# term: cover = Clawr
+# term: playlist = Rhestr
+# term: library = Llyfrgell
+# term: queue = Ciw
+# term: drawer = Drôr
+# term: settings = Gosodiadau
+# term: favorites = Ffefrynnau
+# term: shuffle = Cymysgu
+# term: repeat = Ailadrodd
+# term: lyrics = Geiriau
+# term: sound effect = Effaith sain
+# term: file = Ffeil
+# term: folder = Ffolder
+# term: card = Cerdyn
+# term: screen = Sgrin
+# term: screen saver = Arbedwr sgrin
+# term: memory = Cof
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connection = Cysylltu
+# term: pairing = Paru
+# term: save = Cadw
+# term: add = + Cân
+# term: remove = Tynnu
+# term: throw away = Taflu
+# term: bin = Bin
+# term: delete = Dileu
+# term: tape = Tâp
+# term: recording = Recordiad
+# term: note = Nodyn
+# term: to do = Tasgau
+# term: drawing = Lluniad
+# term: picture = Llun
+# term: photo = Llun
+# term: sticker = Sticeri
+# term: flipbook = Llyfr fflicio
+b0ac4196	Play	Chwarae
+dca0f492	Library	Llyfrgell
+4a7df85b	Queue	Ciw
+d93fcbe7	Drawer	Drôr
+5762abce	Settings	Gosodiadau
+09a505fe	Albums	Albymau
+40f520f0	Songs	Caneuon
+acf5733c	Artists	Artistiaid
+4e62646f	Genres	Arddulliau
+c89b7ad3	Folders	Ffolderi
+6e593284	Playlists	Rhestrau
+9c925cbd	Favorites	Ffefrynnau
+dd21a09f	Recent	Diweddar
+f5c00cc1	No genre	Dim arddull
+0aa5c914	All	Y cyfan
+e9fe8722	Shuffle	Cymysg
+d4cf0761	Clear	Clirio
+7d4b1c10	Clear?	Clirio?
+4d54bf84	Save	Cadw
+5f4c0b45	Saved	Cadwyd
+45121a44	Edit	Golygu
+0545aeff	Add	+ Cân
+0649fc0e	Done	Gorffen
+aa54a45c	New playlist	Rhestr newydd
+fc58196b	Next	Nesaf
+f851b767	Added	Rhoddwyd
+bff2131e	Next	Nesaf
+78832f38	Remove	Tynnu
+90d8f41a	Throw away	Taflu
+936b8a09	Throw away?	Taflu?
+bd2457bd	↑ Up	↑ I fyny
+95acfad7	Repeat	Ailadrodd
+8b0eef2f	Shuffle	Cymysgu
+61850eba	Lyrics	Geiriau
+16a632e5	Menu	Dewislen
+f9c73a65	Off	I ffwrdd
+1e183115	On	Ymlaen
+d268f633	All	Y cyfan
+4462ef40	One	Un
+44462428	Go to album	I’r albwm
+8ccb4efc	Lyrics timing	Amseru geiriau
+16c64ac2	A-B repeat	Ailadrodd A-B
+4da8fe75	Sleep timer	Amserydd cwsg
+c7ce9679	15 min	15 mun
+b62f6a69	30 min	30 mun
+dc778ddd	60 min	60 mun
+2f010ccd	90 min	90 mun
+493b0d6f	min	mun
+9b18cdb6	After this song	Ar ôl y gân hon
+e94d12a0	Song info	Manylion y gân
+9103b524	Title	Teitl
+8fc8b527	Artist	Artist
+e94a18b9	Album	Albwm
+19a2aac6	Year	Blwyddyn
+37e51c67	Track	Trac
+414ecb27	Length	Hyd
+20a96629	Format	Fformat
+4a5769b2	Folder	Ffolder
+443cdaf8	File	Ffeil
+eb81196c	No music on the card	Dim cerddoriaeth ar y cerdyn
+a6d6f1ea	No favorites	Dim ffefrynnau
+df4e6401	Nothing played yet	Heb chwarae dim eto
+1d22518f	No playlists	Dim rhestrau
+45477f02	Empty queue	Ciw gwag
+ce5ef316	Empty playlist	Rhestr wag
+58fa0411	Empty folder	Ffolder wag
+0b7aa466	No matches	Dim canlyniadau
+5f44dbeb	Not playing	Dim byd yn chwarae
+7e19ca2b	Can't play this file	Methu chwarae’r ffeil
+f8b23184	Loading	Yn darllen…
+3a3f5905	Space	Bwlch
+125792f3	Show	Dangos
+ea67eccc	Screen	Sgrin
+16ba6df0	Sound	Sain
+6b12c152	Controls	Rheolyddion
+93d78b97	Card	Cerdyn
+fb1e7d43	Theme	Thema
+681bb438	Language	Iaith
+8e70aaed	Console language	Iaith y consol
+9ca447ae	Text size	Maint testun
+16cde6ad	Normal	Arferol
+8a398253	Large	Mawr
+0b2197ad	3D depth	Dyfnder 3D
+c5bd0f9c	Tilt to shine	Disgleirio ar ogwydd
+af1f5132	Movement	Symudiad
+e2adfef1	Screen off	Diffodd sgrin
+209990ca	Never	Byth
+b367b8c5	30s	30 e
+c1a27a42	1m	1 mun
+549d8f7a	3m	3 mun
+1ea1d67e	Screen saver	Arbedwr sgrin
+7271bc38	Clock	Cloc
+f6b3cdf4	Song	Cân
+789e4c45	Analog	Analog
+75c1529d	Record	Record
+6138ac02	Night sky	Awyr y nos
+3762f45c	Cassette	Casét
+b482ae2c	Water clock	Cloc dŵr
+0b1d47ea	X  Turn off saver	X  Diffodd yr arbedwr
+c22d431f	Screen saver off	Arbedwr sgrin i ffwrdd
+497cbe71	Startup	Cychwyn
+8c339a12	Sticky notes	Nodiadau gludiog
+a32d955c	Open	Ar agor
+3db43b04	Folded	Wedi plygu
+ad8e9c6d	Add a note	Ychwanegu nodyn
+56bd87e0	Picture	Llun
+6c74bf83	With sound	Gyda sain
+8c29ad46	Clicks	Cliciau
+8ea54697	Paused	Ar saib
+dbbfd32c	Soft	Tawel
+4bf7bdd3	Equalizer	Cyfartalwr
+5f8118ac	Upper screen	Sgrin uchaf
+ce27a3e0	Wheel	Olwyn
+96764664	List view	Rhestr
+98188795	Scene	Golygfa
+2d744d74	Cover	Clawr
+340bd0fa	Spectrum	Sbectrwm
+cf44c376	Bass	Bas
+11a8c3ba	Treble	Trebl
+295ca464	Vocal	Llais
+f2de9e5b	Late night	Hwyr y nos
+4ef7dcf6	Headphones	Clustffonau
+bdc12df2	Speakers	Seinyddion
+bd129cdf	Custom	Personol
+13107d1c	Volume leveling	Cysoni lefel y sain
+336ab123	Song	Cân
+136293be	Sound mode	Effaith sain
+ef886534	Radio	Radio
+c14394c8	Tape	Casét
+ec06de2f	8-bit	8 did
+c6d0c365	Karaoke	Carioci
+a0869d10	Output	Allbwn
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Llaw ysgrifennu
+f2cd84e0	Right	De
+3c714f08	Left	Chwith
+bc7c68c7	L/R when closed	L/R â’r caead ar gau
+79225879	Hold L	Dal L
+ff3d72a9	Hold R	Dal R
+cf5af281	Hold ZL	Dal ZL
+5d5677b1	Hold ZR	Dal ZR
+cec9b587	Default	Diofyn
+d87eda32	None	Dim
+8be861c8	Play/pause	Chwarae/saib
+265341c8	Previous	Blaenorol
+b0bea80c	Next	Nesaf
+4071e277	Back 5 s	Nôl 5 e
+feb2028f	Forward 5 s	Ymlaen 5 e
+516c5a1c	Favorite	Ffefryn
+8075716e	Search	Chwilio
+3afc8b1c	Screens off	Diffodd sgriniau
+ea86cb6b	Play on startup	Chwarae wrth gychwyn
+ce22a94c	Music	Cerddoriaeth
+dbdf6da9	Rescan card	Ailsganio’r cerdyn
+71d9be88	Toy leaflets	Taflenni teganau
+d3295240	Show again	Dangos eto
+523b497d	Songs	Caneuon
+5a674186	Skipped files	Hepgorwyd
+e6d540cb	Version	Fersiwn
+e5cc1e81	Credits	Diolchiadau
+f4946cf7	Sun	Sul
+ad469255	Mon	Llun
+852db12c	Tue	Maw
+e779fe40	Wed	Mer
+97902b5f	Thu	Iau
+c9f69ea5	Fri	Gwe
+d846a6d5	Sat	Sad
+ffc00c04	S	S
+c478f24c	M	Ll
+776b0fae	T	M
+58944329	W	M
+5ca59b38	T	I
+39954888	F	G
+179aed30	S	S
+5f504f7e	Sunday	Dydd Sul
+2f4b3608	Monday	Dydd Llun
+d4baf722	Tuesday	Dydd Mawrth
+c169060b	Wednesday	Dydd Mercher
+bda06ed3	Thursday	Dydd Iau
+2723f534	Friday	Dydd Gwener
+056509cd	Saturday	Dydd Sadwrn
+39e588ca	January	Ionawr
+3f20382f	February	Chwefror
+60b2c19d	March	Mawrth
+5a7ae229	April	Ebrill
+cd07294d	May	Mai
+9c70e175	June	Mehefin
+8292bdd0	July	Gorffennaf
+68a3d5ba	August	Awst
+54f5854b	September	Medi
+18428864	October	Hydref
+71ac0e51	November	Tachwedd
+5eab6985	December	Rhagfyr
+44e27259	Jan	Ion
+c752e28e	Feb	Chwe
+4883b43e	Mar	Maw
+28b555cc	Apr	Ebr
+b87e6be0	May	Mai
+508795b2	Jun	Meh
+c4042c89	Jul	Gorff
+6bfc47ba	Aug	Awst
+54b79b54	Sep	Medi
+582f7302	Oct	Hyd
+99267dfa	Nov	Tach
+8862411e	Dec	Rhag
+2ebf0162	Jan {0}	{0} Ion
+77174ca3	Feb {0}	{0} Chwe
+7bd50f11	Mar {0}	{0} Maw
+afb03789	Apr {0}	{0} Ebr
+5f5bf736	May {0}	{0} Mai
+95beb07f	Jun {0}	{0} Meh
+342ec836	Jul {0}	{0} Gorff
+ab78615f	Aug {0}	{0} Awst
+ccf37ce3	Sep {0}	{0} Medi
+50aeed8d	Oct {0}	{0} Hyd
+e5dc20e3	Nov {0}	{0} Tach
+47fa3649	Dec {0}	{0} Rhag
+3357807d	The graphics chip has stopped	Mae’r sglodyn graffeg wedi stopio
+4e609a2b	Turn the console off and on again	Diffoddwch y consol a’i droi ymlaen eto
+a37dc928	Details are saved on the SD card	Mae’r manylion ar y cerdyn SD
+7322cb91	Added	Rhoddwyd
+be0f0b3d	Add all	+ Y cyfan
+d633b2e9	{0} song|{0} songs	{0} cân|{0} gân|{0} gân|{0} cân|{0} chân|{0} cân
+04862c81	{0} min	{0} mun
+d34cfd72	{0} h {1} min	{0} awr {1} mun
+57253e7b	{0} h	{0} awr
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Yn darllen {0}…
+5cd4ecab	{0} added|{0} added	+{0}|+{0}|+{0}|+{0}|+{0}|+{0}
+a66992af	{0} song|{0} songs	{0} cân|{0} gân|{0} gân|{0} cân|{0} chân|{0} cân
+69b920a5	{0} album|{0} albums	{0} albwm|{0} albwm|{0} albwm|{0} albwm|{0} albwm|{0} albwm
+fdf57905	{0} artist|{0} artists	{0} artist|{0} artist|{0} artist|{0} artist|{0} artist|{0} artist
+8ca59c18	Stopped: too many files won't play	Wedi stopio. Gormod o ffeiliau’n methu chwarae
+2ade8a90	Heavy for this 3DS: it may skip	Gall y sain dorri ar y 3DS hwn
+1c2e4bb0	Too much for this 3DS: the sound skips	Gormod i’r 3DS hwn. Mae’r sain yn torri
+7205b718	No sound: restart the app	Dim sain. Ailgychwynnwch yr ap
+65e57abc	Paused: headphones unplugged	Saib · clustffonau wedi’u datgysylltu
+129b1184	Paused: closed without headphones	Saib · caewyd heb glustffonau
+371743e5	Unpacking · {0}%	Yn dadbacio · {0}%
+7aa8ca53	Going to {0} · {1}%	Yn mynd i {0} · {1}%
+1ea323cb	Card full	Cerdyn llawn
+b8a0aca7	Can't write to the card	Methu ysgrifennu i’r cerdyn
+787e25ca	No card	Dim cerdyn
+d4a8b5ef	{0} song added|{0} songs added	{0} cân newydd|{0} gân newydd|{0} gân newydd|{0} cân newydd|{0} chân newydd|{0} cân newydd
+d27df6fc	{0} song gone|{0} songs gone	{0} cân ar goll|{0} gân ar goll|{0} gân ar goll|{0} cân ar goll|{0} chân ar goll|{0} cân ar goll
+aafaec1e	Too many songs: some are left out	Gormod o ganeuon. Hepgorwyd rhai
+106756e5	Not enough memory	Dim digon o gof
+f9c88859	Not changed	Heb newid
+544b16f4	Only {0} song saved|Only {0} songs saved	Dim ond {0} cân a gadwyd|Dim ond {0} gân a gadwyd|Dim ond {0} gân a gadwyd|Dim ond {0} cân a gadwyd|Dim ond {0} chân a gadwyd|Dim ond {0} cân a gadwyd
+440f2405	Timer: any button stops it	Amserydd · unrhyw fotwm i stopio
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Larwm · Y i hepian 5 mun, y lleill i stopio
+a93616bc	File missing	Ffeil ar goll
+a7d07506	Password-protected	Wedi’i gloi â chyfrinair
+c3ba5d58	Split archive	Archif hollt
+bda2c069	Format not supported	Fformat heb ei gefnogi
+8a70480d	Damaged file	Ffeil wedi’i difrodi
+d57f2f0a	Can't read the card	Methu darllen y cerdyn
+5e3d869a	File too big	Ffeil rhy fawr
+22b45a3f	Too heavy for this 3DS	Rhy drwm i’r 3DS hwn
+111d6ee9	Stopped	Wedi stopio
+23e8202b	No answer from the camera	Dim ymateb gan y camera
+059b4284	Photo not saved	Heb gadw’r llun
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X yn weindio, A yn tynnu llun. Tapiwch y ffenestr fach i edrych
+36af5561	Tap its body and the lens looks at you	Tapiwch y corff ac mae’r lens yn edrych arnoch
+fabe7c84	Tap a print to see it among the photos	Tapiwch brint i’w weld ymysg y lluniau
+2496bf7c	Sorry!	Dim byd
+aaa22f56	try again	Ceisiwch eto
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Trowch y ddolen yr holl ffordd rownd: daw capsiwl allan
+f9ce8184	Tap the slip to play the song on it	Tapiwch y papur i chwarae’r gân sydd arno
+b8bce023	Tap the slip that stands in front to see the last capsule again	Tapiwch y papur sy’n sefyll o’ch blaen i weld y capsiwl olaf eto
+65d3616b	Draw circles on a hub to wind the tape	Lluniwch gylchoedd o gwmpas y twll i weindio’r tâp
+53775c1b	Drag it to turn it. Press X for side B	Llusgwch i droi. Pwyswch X am ochr B
+6863914b	Tap the pencil to take it out, a hub to put it back	Tapiwch y pensil i’w dynnu a’r twll i’w roi’n ôl
+479a2f58	Drag the case to turn it, tap it to open it	Llusgwch y cas i’w droi a thapiwch i’w agor
+39a246e8	Turn the disc to wind. The red light is where it reads	Trowch y ddisg i weindio. Mae’r golau coch yn dangos y man darllen
+f6f46365	Tap the pencil: the disc spins on it	Tapiwch y pensil i droelli’r ddisg arno
+f974d706	Drag it to turn it. Tap the mat to put it straight	Llusgwch i droi. Tapiwch y mat i’w sythu
+da06911a	Tap the label: into the drive	Tapiwch y label i’w roi yn y gyriant
+70544adb	Slide the tab on the back: the label is locked	Llithrwch y tab ar y cefn i gloi’r label
+b7c70632	Y stands it on its head. Drag it to turn it any way	Mae Y yn ei droi ben i waered. Llusgwch i’w droi i unrhyw gyfeiriad
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Trowch yr allwedd i weindio. Tapiwch y pren am alaw arall
+e3aabb60	Stickers from the drawer can take the snowman's place	Gall sticeri o’r drôr gymryd lle’r dyn eira
+de2d6386	Turn the ring: the pieces of glass tumble	Trowch y cylch: mae’r darnau gwydr yn treiglo
+268b17d5	Lean the console: they fall to that side	Gogwyddwch y consol: maen nhw’n syrthio i’r ochr honno
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Tapiwch y gwydr: maen nhw’n neidio. Llusgwch: mae’r llun yn symud
+d439d81e	Tap a name: another kind of switch goes in	Tapiwch enw i roi switsh arall i mewn
+daea3a55	Press slowly with the circle pad: its force is drawn	Pwyswch yn araf â’r pad cylch i weld y grym
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Llusgwch y mat i’w droi. Tapiwch y mat i’w sythu
+ef80ffe9	Push the screen sideways or press X to rotate it	Gwthiwch y pen i’r ochr neu pwyswch X: mae’r sgrin yn gorwedd
+caa020ff	A connects to TENA, where the paper plane is	Mae A yn cysylltu â TENA, lle mae’r awyren bapur
+1c66d44f	Turn the crank, or wind the key on the left and let go	Trowch y ddolen, neu weindiwch yr allwedd ar y chwith a gollwng
+50a7f2cb	Tap the name to choose from all the tunes	Tapiwch yr enw i ddewis o’r holl alawon
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Tapiwch y silindr: mae’n agor, a gallwch greu alaw
+9573a898	Make a new tune	Alaw newydd
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Mae’r bin yn llawn. Os aiff yr alaw hon i mewn, bydd y peth hynaf ynddo wedi mynd am byth
+ef2ffafd	Keep	Cadw
+32a0b1e3	Move to bin	I’r bin
+cf901911	Tap the star on its strap: it becomes a heart	Tapiwch y seren ar y strap: mae’n troi’n galon
+c23b08f5	Closed, press the side button twice: it rings	Ar gau, pwyswch y botwm ochr ddwywaith: mae’n canu
+75f056db	Call 116 for the time. Hold * for silent mode	Ffoniwch 116 am yr amser. Daliwch * am y modd tawel
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Chwythwch i’r meicroffon. Mae’r arwydd ar y chwith yn gosod ei glyw
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Tapiwch y glain am bapur arall, y ffon wrth ei ymyl am ffon arall
+52ddae9d	Drag the empty mat to turn all of it	Llusgwch y mat gwag i droi’r cyfan
+a4e7f192	Best	Gorau
+6afa2686	The yellow pumps are strongest in the middle	Mae’r pympiau melyn gryfaf yn y canol
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Daliwch yr ymyl las i ogwyddo. Tapiwch y saethau i droi drosodd
+640f8f62	The sign at the left: bubbles that rise to the song	Yr arwydd ar y chwith: swigod sy’n codi gyda’r gân
+8261e579	Take one end and swing it over to the side	Cymerwch un pen a’i siglo drosodd i’r ochr
+46899043	Tap the box: to the stairs, then into two hands	Tapiwch y blwch: i’r grisiau, yna i ddwy law
+309958b4	Tap the cover: the spring takes its colors	Tapiwch y clawr: mae’r sbring yn cymryd ei liwiau
+bc21c7f3	The Red Bus	Y Bws Coch
+71b3a318	The Last Bus	Y Bws Olaf
+024d617c	Hold one side down to see the next song	Daliwch un ochr i lawr i weld y gân nesaf
+93c4ff65	Press A while you do: that song plays	Pwyswch A yr un pryd: mae’r gân honno’n chwarae
+a1023cbe	Drag the mat to turn it: there is print on the back	Llusgwch y mat i’w droi: mae print ar y cefn hefyd
+ded6bd62	Tap a lens to look inside	Tapiwch lens i edrych i mewn
+4d8f6087	Pull the disc out at the top: the next one goes in	Tynnwch y ddisg allan o’r top: mae’r nesaf yn mynd i mewn
+85a7ef89	The last disc has the photos from the disposable camera	Ar y ddisg olaf mae’r lluniau o’r camera
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Canfod PC
+05024610	Check PC address	Gwirio cyfeiriad PC
+bfa0f815	PC address	Cyfeiriad PC
+a2755184	Finding a PC	Yn chwilio am PC…
+2c5d3e26	Connecting	Yn cysylltu…
+9f324b5b	Checking PC	Yn gwirio PC…
+9d28b343	Checking pairing	Yn gwirio’r paru…
+8e58f378	Files	Ffeiliau
+d2b143e9	Connected	Wedi cysylltu
+25c77634	Sending to PC	Yn anfon i PC…
+a384f813	Receiving from PC	Yn derbyn o PC…
+bc036823	Syncing	Cysoni
+24236f0f	Checking SD	Yn gwirio SD…
+fe83f5bb	Starting Wi-Fi	Yn cychwyn Wi-Fi…
+0dafdc1f	Can't read SD	Methu darllen SD
+86a554bb	Damaged pairing	Paru diffygiol
+56ad8f28	Ready	Parod
+7a63052a	SD full	SD llawn
+9b779eae	Invalid address	Cyfeiriad annilys
+c83d08e3	Lid closed	Caead ar gau
+64596711	Disconnected	Wedi datgysylltu
+f5a516fa	Timed out	Amser ar ben
+620e1498	Link lost	Cyswllt coll
+b2741042	Pairing mismatch	Wedi paru â PC arall
+8111edb9	PC check failed	Methu gwirio PC
+94ba738f	Link error	Gwall cysylltu
+fb9bec77	Wi-Fi setup	Gosod Wi-Fi
+e49f9f1d	Open Fliptune on PC	Agor Fliptune ar PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Yr un rhwydwaith â’r PC
+fe0a355a	Enter PC address	Rhoi cyfeiriad PC
+08a4a8a1	Check paired PC	Gwirio’r PC wedi’i baru
+eff1bcbd	Then, on the PC	Ar y PC ar ôl ailgysylltu
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Deffro PC
+f9fe4959	Restart Fliptune	Ailgychwyn Fliptune
+8a09d020	Restart PC app	Ailgychwyn ap y PC
+82af0255	Power off 3DS	Diffodd 3DS
+fed499df	Check SD card	Gwirio cerdyn SD
+1f7c4704	Free space on SD	Gwneud lle ar SD
+22d7b86d	Reading pairing	Yn darllen y paru…
+f1132893	Paired PC	PC wedi’i baru
+d9ee79f0	Same network	Yr un rhwydwaith
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Drôr
+57ad8996	Tap the router	Tapio’r llwybrydd
+8d26e267	Tap Connect	Tapio Cysylltu
+4fbe3254	Open PC app	Agor ap y PC
+4799fe2c	Put SD in PC	Rhoi SD yn y PC
+d98cfe06	SD back in 3DS	SD yn ôl yn y 3DS
+f99456db	Turn 3DS on	Troi’r 3DS ymlaen
+f7752939	Done	Gorffen
+acb6d12a	SD error	Gwall SD
+05d16a7c	File exists	Ffeil yn bodoli
+2c5aca8f	Canceled	Diddymwyd
+72b5d522	Retry	Ailgynnig
+af93bff1	Empty	Gwag
+6171b369	Copy failed	Methu copïo
+f4f511fa	Refused	Gwrthodwyd
+46db8d0f	After pairing	Ar ôl paru
+ec9b5c5c	Canceling	Yn diddymu…
+a02af55f	PC remote	Rheoli PC
+18c0283b	Left	Ar ôl
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Yn cymharu rhestrau…
+20db550d	Waiting for files	Yn aros am ffeiliau…
+53107237	Song missing	Cân ar goll
+1d2ead66	PC app · Connect	Ap PC · Connect
+dfc1a913	Now playing	Yn chwarae
+e0c1e7b6	Turn on sharing	Galluogi rhannu
+51303b8e	No song	Dim cân
+5eb68023	Saved in Notes	Cadwyd yn y Nodiadau
+dd73e98b	Note	Nodyn
+743c9b01	PC on this network	PC ar y rhwydwaith
+4bb30627	SD card	Cerdyn SD
+617927d4	SD paired	SD wedi’i baru
+7e228025	Not connected	Heb gysylltu
+f4f38a86	Same network	Yr un rhwydwaith
+af9168c4	Retry link	Ailgysylltu
+f3cc32ba	My address	Fy nghyfeiriad
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Diddymu
+68de51cf	B  Disconnect	B  Datgysylltu
+a7e04814	A  Check SD	A  Gwirio SD
+de2b6c35	A  Check SD	A  Gwirio SD
+c8a5d7a9	A  Connect	A  Cysylltu
+804b252a	Y  Setup	Y  Gosod
+0b0e8adc	Y  Next steps	Y  Camau nesaf
+f8365148	Y  Address	Y  Cyfeiriad
+f876949c	X  My PCs	X  Fy PCs
+3d298e92	B  Back	B  Nôl
+da8bedc6	X  Remote	X  Rheolydd
+be3d6aa6	A  Cancel	A  Diddymu
+bf3731a7	Y  Resume	Y  Ailddechrau
+1b8c3ba2	Pause	Saib
+8affd60e	Prev	Cynt
+30cc9b21	Mute	Tewi
+48beea5c	Y  Cover	Y  Clawr
+c1941f68	Y  Lyrics	Y  Geiriau
+69afaf09	Close	Cau
+9977bce3	For	I
+6468990c	Date	Dyddiad
+37842c34	To side A	I ochr A
+c20c9dc2	To side B	I ochr B
+9b6dc52b	Play from here	Chwarae o fan hyn
+f3496563	Up	I fyny
+8e84519c	Down	I lawr
+af183bf3	CD 80 min	CD 80 mun
+f4b8d838	Red	Coch
+4af8c1a1	Blue	Glas
+e3b67b9a	Pink	Pinc
+ace358f8	Wine	Coch gwin
+43b67182	Undo	Dadwneud
+5229ea91	Add this song	Ychwanegu’r gân hon
+ddfb61cd	Add the whole queue	Ychwanegu’r ciw cyfan
+4d8750c5	Write a title	Ysgrifennu teitl
+ccc6451b	Color	Lliw
+602b80a1	New tape	Tâp newydd
+7b8a0c0a	Eject	Tynnu
+a6f45917	Add songs	+ Caneuon
+1c548bae	Play	Chwarae
+e003cafd	More	Mwy
+c0bc1fc9	Side A	Ochr A
+ce8d2ff1	Side B	Ochr B
+6b2d61c4	Empty book	Llyfr gwag
+2305ee2c	Auto	Awto
+0b04acd4	Korean	Coreeg
+392ce32c	Japanese	Japaneg
+2ab6bf26	Chinese	Tsieinëeg
+fa02dedb	Western	Gorllewinol
+4c14284a	Unfold the corner	Dadblygu’r gornel
+37fd1e33	Fold the corner	Plygu’r gornel
+e17e8c98	Contents	Cynnwys
+67810239	Find	Ffeindio
+d083dbe8	Enlarge	Chwyddo
+ec803cf1	Wide	Llydan
+f7d70fae	Paper	Papur
+440837a8	White	Gwyn
+58ed7e7a	Cream	Hufen
+8af82e7b	Night	Nos
+880886e9	Hold sideways	Dal ar ei ochr
+5fbf63a1	Upper screen left	Sgrin uchaf i’r chwith
+348b9ded	Upper screen right	Sgrin uchaf i’r dde
+bcab0dc3	{0} s	{0} e
+795a0522	Auto page turn	Troi’n awtomatig
+893952b1	Encoding	Amgodio
+80ce4695	Plain text	Testun plaen
+454a0e98	Back to my place	Yn ôl i’m lle
+e5b90ec5	Not found	Heb ganfod
+1c235732	Picture too big	Llun rhy fawr
+9838525a	Picture not supported	Llun heb ei gefnogi
+2df465f7	Damaged picture	Llun wedi’i ddifrodi
+e89bc7d6	Password-protected	Dan glo â chyfrinair
+87969544	View-only HWP	HWP i’w weld yn unig
+5cccd6d5	Old HWP document	Hen ddogfen HWP
+85250d0d	Can't open RAR or 7Z	Methu agor RAR neu 7Z
+771fbff5	Split ZIP file	Ffeil ZIP ranedig
+89ffe545	Compression not supported	Cywasgu heb ei gefnogi
+3eed62cd	Book too big	Llyfr rhy fawr
+620799a1	Not on the card	Ddim ar y cerdyn
+0b8abddb	No books	Dim llyfrau
+741a9b54	Searching	Yn chwilio…
+545a48d8	{0} page|{0} pages	{0} tudalen|{0} dudalen|{0} dudalen|{0} tudalen|{0} thudalen|{0} tudalen
+e84361f3	New	Newydd
+903f2591	Start	Dechrau
+c52f0dea	Page {0}	Tudalen {0}
+c933c53c	Folded corner	Cornel wedi’i phlygu
+4352c79b	needs {0}	angen {0}
+aa677505	up to {0} on this 3DS	hyd at {0} ar y 3DS hwn
+38033abe	up to {0} {1}	hyd at {0} {1}
+04de6bbe	Can't read this file	Methu darllen y ffeil
+f34b1c2b	Film files	Ffeiliau fideo
+292ecf86	From the start	O’r dechrau
+441965f8	Subtitles	Isdeitlau
+4642599d	Subtitle time −0.5	Amser isdeitlau −0.5
+b07ac493	Subtitle time +0.5	Amser isdeitlau +0.5
+245f86fa	Picture	Llun
+a56325c2	3D	3D
+74850a15	Play anyway	Chwarae serch hynny
+944970e0	Rewind	Ailddirwyn
+e9460db4	No films	Dim ffilmiau
+ae885513	Fill	Llenwi
+fb816f4f	Fit	Ffitio
+e5c5feb6	L|R	C|D
+057362be	R|L	D|C
+a8a54994	T|B	T|G
+677ed328	B|T	G|T
+d9927230	Left | Right	Chwith | De
+18154b3a	Right | Left	De | Chwith
+4df61210	Top | Bottom	Top | Gwaelod
+707a08f2	Bottom | Top	Gwaelod | Top
+d7d00187	Subtitle time {0}	Amser isdeitlau {0}
+01c38bf1	Quality	Ansawdd
+9ebb08a8	Reload	Ail-lwytho
+b8031bd6	Effects	Effeithiau
+67661478	New copy	Copi newydd
+82e3622c	Rename	Ailenwi
+57d3ee73	Unpin	Dadbinio
+182440b5	Pin to song	Pinio wrth gân
+3855d14d	Bin	Bin
+414f4b9e	{0} s left	{0} e ar ôl
+8c1bdcb6	{0} min left	{0} mun ar ôl
+0c1459dd	High	Uchel
+0334e6af	Standard	Safonol
+1ade13e9	Too short	Rhy fyr
+3eea17df	End of tape	Diwedd y tâp
+51509468	Stopped	Wedi stopio
+7eb47e68	Mic stopped	Meic wedi stopio
+a11d9294	Card too slow	Cerdyn rhy araf
+d695dbac	Bad tape	Tâp diffygiol
+ce5bb871	Check card	Gwirio cerdyn
+dfda678b	Copying	Yn copïo…
+4e181063	Writing	Yn ysgrifennu…
+1321a1de	Recording	Yn recordio…
+59228aac	Blank tape	Tâp gwag
+997111a1	Microphone	Meicroffon
+2bb3b499	Recording	Recordiad
+c1ad667b	Tapes	Tapiau
+d7ae3c1b	No recordings	Dim recordiadau
+1bc57414	Recorder	Recordydd
+d98eefe4	No effect	Dim effaith
+631400ff	Slow	Araf
+72f0038e	Fast	Cyflym
+21b16825	Reverse	Am yn ôl
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Ysgrifennu
+f0b27561	Now playing	Yn chwarae
+c59babfd	To do	Tasgau
+ec7f4215	Clipboard	Clipfwrdd
+c4395836	Omit password	Heb gyfrinair
+36e1d56f	Save password	Cadw cyfrinair
+1312eb12	Scan now	Sganio nawr
+e32e9afd	Pick photo	Dewis llun
+617041ff	Flip cam	Newid
+b970804a	Make QR	Creu QR
+00ce08a3	Save note	Cadw nodyn
+f1bb18d8	Copy	Copïo
+ef78eea9	Show QR	Dangos QR
+f437705d	Password	Cyfrinair
+4e327072	To-do list	I’r tasgau
+761ff238	Back	Nôl
+0faf3886	Previous	Blaenorol
+dbf932d6	Paste	Gludo
+6e2c072b	Photo	Llun
+2054a828	Loading to-do list	Yn llwytho tasgau…
+9b4f7466	No QR code found	Dim cod QR
+ddaf89bc	Already scanned	Wedi sganio eisoes
+e0a8683c	Camera unavailable	Camera ddim ar gael
+2d4568ef	Note saved	Cadwyd y nodyn
+c22b95ca	Copied	Copïwyd
+28ea6981	Photo missing	Llun ar goll
+860015ae	Note not saved	Heb gadw’r nodyn
+b77f9aa9	Saving note	Yn cadw’r nodyn…
+044e91fc	No text	Dim testun
+cbee6f47	No songs	Dim caneuon
+3dea8ec2	Slide to scroll	Llithro i sgrolio
+a1667019	Scan complete	Sgan wedi gorffen
+86cc7683	Inner · Auto scan	Mewnol · Sgan awtomatig
+a50e2f97	Outer · Auto scan	Allanol · Sgan awtomatig
+e064a999	Making a QR code	Yn creu cod QR…
+ac1d1677	Scanning the photo	Yn sganio’r llun…
+701149b2	Try another photo	Dewis llun arall
+f998a626	Scan a photo	Sganio llun
+32797993	Frame the QR code	Rhowch y cod QR yn y ffrâm
+8199fce0	Text for your QR code	Testun y cod QR
+f57d5a9c	To mixtape	I’r tâp
+7da157fb	Retry	Ailgynnig
+22da10f5	Rescan	Ailsganio
+1af0ea89	Name	Enw
+c4916c18	Email	E-bost
+1299d6e8	Phone	Ffôn
+b1b8061d	Address	Cyfeiriad
+74d1ddba	Start	Dechrau
+2569ce06	End	Diwedd
+16aa0ee0	Place	Lle
+f025aa15	Text	Testun
+41e422a1	To	At
+1cb27f6e	Other	Arall
+f63858e5	Text	Testun
+9ddca59f	Playlist	Rhestr
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Cyswllt
+c5ec0806	Phone	Ffôn
+ba0b03c4	Message	Neges
+56ca7fa2	Location	Lleoliad
+5a3bea3e	Event	Digwyddiad
+b4b5c31a	Every song	Fesul cân
+d58450bc	Put in	Gosod
+480466a8	Slide show	Sioe sleidiau
+2084c79e	Cut a sticker	Torri sticer
+981e84a5	Adjust 3D	Addasu 3D
+b2444ffb	Back of the photo	Cefn
+48bb3d88	Stop	Stopio
+8a7e3f91	No photos	Dim lluniau
+6252fc8b	Can't open this photo	Methu agor y llun
+0add3143	Again	Eto
+1f58c968	Camera	Camera
+c74f8f88	Photos	Lluniau
+6cdbbab4	Prints	Printiau
+631f5514	From	O
+7e14af82	Not saved	Heb ei gadw
+4e511f37	Outer	Allanol
+86f57894	Inner	Mewnol
+df0f0a18	Curtain	Llen
+90bad9df	Decorate	Addurno
+e95bd15d	Four	Pedwar
+b6657035	Single	Un
+b21535b4	Original	Gwreiddiol
+265350c2	Shoot	Tynnu
+c6a7ac91	Cancel	Diddymu
+e9faa5d9	Place	Gosod
+b5ee6fb9	Too long	Rhy hir
+31bcee53	Stickers	Sticeri
+141cccd2	Pen	Pen
+bd35afd1	Glitter	Gliter
+3c81867f	Text	Testun
+732419fc	Frames	Fframiau
+fe70cb27	Film	Ffilm
+a63987bd	Redo	Ail-wneud
+b6856689	Hand	Llaw
+e448aca9	Print	Print
+6f6c02d5	Bold	Trwm
+2623e702	Slow	Araf
+25880ef8	Song length	Hyd y gân
+2e55afd2	Pause	Saib
+9048cf0a	Replay	Eto
+42d3b358	Continue	Parhau
+3a899fa7	White	Gwyn
+66723047	Lines	Llinellau
+7352800e	Squares	Sgwariau
+f4199c1a	Kraft	Brown
+9cb4060a	Black	Du
+adfc06c3	Chalkboard	Bwrdd du
+e500e222	Long	Hir
+1319c8ef	Dots	Dotiau
+669c0145	Cover of the song	Clawr y gân
+491cdb63	Cover of the album	Clawr yr albwm
+487d55c7	Back	Cefn
+5c6b59d3	Front	Blaen
+9f19cc53	Layers	Haenau
+711da82a	Mirror drawing	Lluniadu cymesur
+7cdaec2e	Show grid	Dangos grid
+810975fa	Use as cover	Defnyddio fel clawr
+700f79c1	Replay drawing	Ailchwarae’r lluniad
+823cec8b	New drawing	Lluniad newydd
+aea79921	Hide other layer	Cuddio’r haen arall
+3fc18a38	Swap layers	Cyfnewid haenau
+a211854b	Merge layers	Uno haenau
+b655a9e0	Clear this layer	Clirio’r haen hon
+a77e7269	Flip horizontally	Fflipio’n llorweddol
+0f55eacd	Flip vertically	Fflipio’n fertigol
+8b5b9cec	Layer depth	Dyfnder haen
+edffea33	Trace over it	Dargopïo
+2a27c7d3	Paste into drawing	Gludo i’r lluniad
+ba5c4e93	Remove photo below	Tynnu’r llun oddi tano
+1395c316	This song	Y gân hon
+978573c0	This album	Yr albwm hwn
+f5c976a3	Not a cover	Nid clawr
+90f4c870	Flip	Fflipio
+30ea3f06	Duplicate	Dyblygu
+8f0d2382	Save as stamp	Cadw fel stamp
+9a585c92	Line	Llinell
+24f744bf	Box	Petryal
+3bf6801e	Circle	Cylch
+f4d40170	Filled box	Petryal llawn
+88328d5b	Filled circle	Cylch llawn
+c3871605	Throw away stamp	Taflu’r stamp
+54a024a8	Can't open this drawing	Methu agor y lluniad
+1132e0a4	Turn	Troi
+bdc8e391	None yet	Dim eto
+cb44c124	My own	Fy rhai i
+fca26103	CRAYONS	CREONAU
+ec176ae7	New page	Tudalen newydd
+153ba88d	Speed	Cyflymder
+bd361a66	See-through pages	Tudalennau tryloyw
+bb32cc88	New flipbook	Llyfr fflicio newydd
+ec813518	Follow the song	Dilyn y gân
+139f8e73	Songs of {0}	Caneuon {0}
+dbf945e9	Count plays	Cyfrif chwarae
+dd60cb70	{0} day|{0} days	{0} diwrnod|{0} diwrnod|{0} ddiwrnod|{0} diwrnod|{0} diwrnod|{0} diwrnod
+4532a09e	{0} time|{0} times	{0} gwaith|unwaith|dwywaith|{0} gwaith|{0} gwaith|{0} gwaith
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Rhwygo
+769bb516	Clear memory	Clirio’r cof
+89c14991	Can't divide by 0	Methu rhannu â 0
+4007bf08	Over 12 digits	Dros 12 digid
+048f8f49	No date	Dim dyddiad
+8e14c0ca	This day	Y dydd hwn
+d2b8e5af	Sticky note	Nodyn gludiog
+b02e2cb4	Drawing	Lluniad
+0f34aa8c	Diary	Dyddiadur
+8533633f	Flipbook	Llyfr fflicio
+9573ac14	Voice	Llais
+ac272c44	Today	Heddiw
+98e618fa	Previous month	Mis blaenorol
+284fe4ae	Next month	Mis nesaf
+e03b9a43	To-do for this day	Tasgau’r diwrnod
+5b45e5a0	Special day	Pen-blwydd
+f95bcdce	Today	Heddiw
+c2e4f916	in {0} day|in {0} days	{0} diwrnod|{0} diwrnod|{0} ddiwrnod|{0} diwrnod|{0} diwrnod|{0} diwrnod
+868ea4a8	{0} day ago|{0} days ago	{0} dydd yn ôl|{0} dydd yn ôl|{0} dydd yn ôl|{0} dydd yn ôl|{0} dydd yn ôl|{0} dydd yn ôl
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	Unwaith
+7ab3f15e	Every day	Bob dydd
+c3133494	Mon-Fri	Llun–Gwe
+c6f23d62	Sat, Sun	Sad, Sul
+51c96aab	Snooze	Hepian
+97ba37f1	in {0} min	ymhen {0} mun
+9f729c7a	in {0} h {1} min	ymhen {0} awr {1} mun
+efb7d464	in {0} d {1} h	ymhen {0} d {1} awr
+ffb8927e	with music	gyda cherddoriaeth
+fc9f2121	with the bell	gyda chloch
+d54bf80a	Wake with the bell	Deffro â chloch
+084e08df	Wake with music	Deffro â cherddoriaeth
+923cd81b	HOUR	AWR
+c660918f	MIN	MUN
+fe17feb5	ON	YMLAEN
+1a171ea5	OFF	I FFWRDD
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	DIM OND PAN FO’R AP AR AGOR Y BYDD YN CANU
+7a09c413	Special days	Dyddiau
+94d68eb8	Yearly	Blynyddol
+d859ddea	Delete	Dileu
+8e9fc432	List is full	Rhestr lawn
+6464a35e	New entry	Cofnod newydd
+cd019675	Clear done	Clirio’r gorffenedig
+dba3c44e	Every year	Bob blwyddyn
+57bb9e75	Send as QR	Anfon fel QR
+3612e6ee	Scan a QR code	Darllen QR
+00e6d0d7	Ring the bell	Canu’r gloch
+5716e4e8	Play music	Chwarae cerddoriaeth
+f2b9779b	Once more	Unwaith eto
+d443aa6b	Reset	Ailosod
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	CYLCH / AILOSOD
+c35a0180	START / STOP	DECHRAU / STOPIO
+15799445	Sticky	Gludiog
+c97cdda4	Draw	Lluniad
+068653ea	Flip	Fflicio
+3f62a771	No date	Dim dyddiad
+2dd26d62	Delete for good	Dileu am byth
+ee024a9b	Restore	Adfer
+bdd792a7	Open	Agor
+bce3087e	Song at the time	Cân y pryd hwnnw
+a17fb97b	Weather	Tywydd
+0e59a57e	Stamp	Stamp
+41349dca	Add a photo	Gludo llun
+0f5d41f0	Previous page	Tudalen flaenorol
+999af100	Next page	Tudalen nesaf
+e2d87b2e	Another day	Diwrnod arall
+b9da9427	Sunny	Haul
+3504120d	Cloudy	Cymylau
+2614f826	Rain	Glaw
+4b426d8c	Snow	Eira
+d69ab96c	Wind	Gwynt
+09bae0fe	Fill	Llawn
+8c322f4d	Left	Chwith
+ada46e27	Right	De
+5cf997cc	Very good	Da iawn
+9a7a61bd	Great!	Gwych!
+1975a5bc	Super!	Ardderchog!
+1edc8517	Thank you	Diolch
+b162d1d5	Keep going	Dal ati
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Dyddiadur lluniau
+7f16b5a4	Today’s entry	Cofnod heddiw
+769b0094	Can't open	Methu agor
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Sgwariau llythrennau
+110142b5	Blank	Gwag
+cc1ad87c	Saved as UTF-8	Cadwyd fel UTF-8
+75cee92d	Redo	Ail-wneud
+85f37037	Select all	Dewis popeth
+1c233f60	Remove photo	Datgysylltu’r llun
+c05be597	Attach photo	Atodi llun
+030000c4	Phone	Ffôn
+31a1d58d	Computer	Cyfrifiadur
+de8e9348	Keyboard	Bysellau
+d1f15a88	New sheet	Dalen newydd
+9e87101a	The photo is in the drawer	Mae’r llun yn y drôr
+6f027b4c	The sheet is full	Mae’r ddalen yn llawn
+f4b47139	Text too long to edit	Testun rhy hir i’w olygu
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Glynu ar
+eb63e275	Stick	Glynu
+cc1054d8	Erase the time	Dileu’r amser
+5ff4b134	Erase all times	Dileu pob amser
+aef4c25e	Plays the music on your SD card	Chwarae’r gerddoriaeth ar eich cerdyn SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Methu cychwyn Fliptune. Copïwch yr ap i’r cerdyn SD eto.

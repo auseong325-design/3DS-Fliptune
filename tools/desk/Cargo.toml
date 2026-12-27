@@ -1,0 +1,27 @@
+[package]
+name = "ft-desk"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+description = "The whole player on the PC, in made-up time"
+
+[dependencies]
+ft-base.workspace = true
+ft-codec.workspace = true
+ft-dsp.workspace = true
+ft-media.workspace = true
+ft-engine.workspace = true
+ft-play.workspace = true
+ft-library.workspace = true
+ft-draw.workspace = true
+ft-drawer = { path = "../../crates/drawer" }
+ft-image.workspace = true
+ft-view.workspace = true
+ft-table.workspace = true
+ft-shell.workspace = true
+ft-soft.workspace = true
+ft-chip = { path = "../chip", optional = true }
+
+[features]
+# Every list also goes through the app's own drawing code to a reader of the words for the picture chip (tools/chip)
+chip = ["dep:ft-chip"]

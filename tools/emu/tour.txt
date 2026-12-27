@@ -1,0 +1,76 @@
+# Every screen once, music from the third second on, headphones and lid, and the end. For an app built with checks.
+wait 1500ms
+shot opening
+wait 9s
+shot first
+touch 96 14
+wait 1s
+press A
+wait 3s
+expect playing
+shot shelf
+press X
+wait 600ms
+shot kinds
+press B
+wait 400ms
+press DOWN
+wait 300ms
+pad 1 0 for 700ms
+wait 1500ms
+shot records
+touch 32 14
+wait 1s
+shot play
+touch 280 218
+wait 700ms
+shot menu
+press B
+wait 400ms
+touch 160 14
+wait 700ms
+shot queue
+touch 224 14
+wait 1500ms
+shot drawer
+touch 288 14
+wait 700ms
+shot settings-1
+touch 120 46
+wait 500ms
+shot settings-2
+touch 200 46
+wait 500ms
+shot settings-3
+touch 280 46
+wait 500ms
+shot settings-4
+press Y
+wait 700ms
+touch 24 86
+wait 1s
+shot search
+press B
+wait 300ms
+press B
+wait 700ms
+expect gaps 0
+plug in
+wait 2s
+expect playing
+lid close
+wait 3s
+expect playing
+plug out
+wait 1s
+expect stopped
+plug in
+lid open
+wait 1s
+shot opened
+press START
+wait 1s
+press START
+wait 1s
+look
+close

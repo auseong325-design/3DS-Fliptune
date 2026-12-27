@@ -1,0 +1,55 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+film shutter 8 0.75
+to 196 40
+to 168 40 .3
+wait .15
+shot open
+up
+wait .5
+wait .5
+film flip 8 0.5
+hold A
+hold -
+wait 1
+round 160 108 24 0 200 .7
+shot back
+up
+wait 2
+to 76 180
+to 76 189 .2
+up
+wait .4
+shot locked
+hold A
+hold -
+wait 1
+cover 3
+wait 1
+shot kept
+# turned by its edge until it is seen from the side, and by its back
+to 118 150
+film turned 8 1.2
+to 210 170 .6
+up
+wait 1
+shot side
+new
+wait .5
+film insert 8 1.9
+hold X
+hold -
+wait .5
+shot slot
+wait .8
+shot in
+wait .8
+shot reading
+film eject 8 1.6
+to 250 150
+up
+wait .3
+shot out
+wait 1.4
+shot after

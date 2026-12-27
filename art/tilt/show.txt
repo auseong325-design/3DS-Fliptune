@@ -1,0 +1,65 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+film press 8 0.4
+to 236 170
+wait .6
+shot right
+film rub 8 0.9
+to 84 170 .9
+wait .3
+film home 8 1.4
+up
+wait 2.5
+# just where the pictures change
+to 190 170
+wait .6
+shot half
+up
+wait 2.5
+film next 8 1.4
+to 236 170
+wait .5
+hold A
+hold -
+wait .1
+up
+wait 3
+# more of the album that plays: the record
+cover -
+cover -
+cover -
+cover -
+cover -
+cover -
+cover -
+cover -
+cover -
+wait 3
+to 84 100
+wait .6
+shot record
+up
+# no music: what is printed on it
+nothing
+cover -
+wait 3
+shot day
+to 84 100
+wait .6
+shot night
+new
+wait .5
+to 20 60
+to 140 60 .7
+shot round
+wait .2
+up
+wait 1.5
+to 30 200
+up
+wait 1.2
+shot home
+new
+wait 1
+eyes both rest

@@ -1,0 +1,846 @@
+key	English	Vietnamese
+# term: song = Bài hát
+# term: artist = Nghệ sĩ
+# term: album = Album
+# term: cover = Bìa
+# term: playlist = Danh sách
+# term: library = Thư viện
+# term: queue = Hàng đợi
+# term: drawer = Ngăn kéo
+# term: settings = Cài đặt
+# term: favorites = Yêu thích
+# term: shuffle = Trộn bài
+# term: repeat = Lặp lại
+# term: lyrics = Lời
+# term: file = Tệp
+# term: folder = Thư mục
+# term: card = Thẻ
+# term: screen = Màn hình
+# term: memory = Bộ nhớ
+# term: save = Lưu
+# term: saved = Đã lưu
+# term: add = Thêm
+# term: remove = Bỏ
+# term: bin = Thùng rác
+# term: delete = Xóa
+# term: tape = Băng
+# term: recording = Bản ghi
+# term: note = Ghi chú
+# term: drawing = Tranh
+# term: photo = Ảnh
+# term: sticker = Nhãn dán
+# term: flipbook = Sổ lật
+b0ac4196	Play	Phát
+dca0f492	Library	Thư viện
+4a7df85b	Queue	Hàng đợi
+d93fcbe7	Drawer	Ngăn kéo
+5762abce	Settings	Cài đặt
+09a505fe	Albums	Album
+40f520f0	Songs	Bài hát
+acf5733c	Artists	Nghệ sĩ
+4e62646f	Genres	Thể loại
+c89b7ad3	Folders	Thư mục
+6e593284	Playlists	Danh sách
+9c925cbd	Favorites	Yêu thích
+dd21a09f	Recent	Gần đây
+f5c00cc1	No genre	Chưa phân loại
+0aa5c914	All	Tất cả
+e9fe8722	Shuffle	Trộn
+d4cf0761	Clear	Xóa hết
+7d4b1c10	Clear?	Xóa hết?
+4d54bf84	Save	Lưu
+5f4c0b45	Saved	Đã lưu
+45121a44	Edit	Sửa
+0545aeff	Add	Thêm
+0649fc0e	Done	Xong
+aa54a45c	New playlist	Danh sách mới
+fc58196b	Next	Kế tiếp
+f851b767	Added	Đã thêm
+bff2131e	Next	Kế tiếp
+78832f38	Remove	Bỏ
+90d8f41a	Throw away	Vứt bỏ
+936b8a09	Throw away?	Vứt bỏ?
+bd2457bd	↑ Up	↑ Lên
+95acfad7	Repeat	Lặp lại
+8b0eef2f	Shuffle	Trộn bài
+61850eba	Lyrics	Lời
+16a632e5	Menu	Menu
+f9c73a65	Off	Tắt
+1e183115	On	Bật
+d268f633	All	Tất cả
+4462ef40	One	Một
+44462428	Go to album	Đến album
+8ccb4efc	Lyrics timing	Căn lời bài hát
+16c64ac2	A-B repeat	Lặp A-B
+4da8fe75	Sleep timer	Hẹn giờ ngủ
+c7ce9679	15 min	15 phút
+b62f6a69	30 min	30 phút
+dc778ddd	60 min	60 phút
+2f010ccd	90 min	90 phút
+493b0d6f	min	phút
+9b18cdb6	After this song	Hết bài này
+e94d12a0	Song info	Thông tin bài
+9103b524	Title	Tên bài
+8fc8b527	Artist	Nghệ sĩ
+e94a18b9	Album	Album
+19a2aac6	Year	Năm
+37e51c67	Track	Số
+414ecb27	Length	Thời lượng
+20a96629	Format	Định dạng
+4a5769b2	Folder	Thư mục
+443cdaf8	File	Tệp
+eb81196c	No music on the card	Thẻ không có nhạc
+a6d6f1ea	No favorites	Chưa có bài yêu thích
+df4e6401	Nothing played yet	Chưa phát bài nào
+1d22518f	No playlists	Chưa có danh sách
+45477f02	Empty queue	Hàng đợi trống
+ce5ef316	Empty playlist	Danh sách trống
+58fa0411	Empty folder	Thư mục trống
+0b7aa466	No matches	Không tìm thấy
+5f44dbeb	Not playing	Không phát
+7e19ca2b	Can't play this file	Không thể phát tệp này
+f8b23184	Loading	Đang đọc
+3a3f5905	Space	Dấu cách
+125792f3	Show	Xem
+ea67eccc	Screen	Màn hình
+16ba6df0	Sound	Âm thanh
+6b12c152	Controls	Điều khiển
+93d78b97	Card	Thẻ
+fb1e7d43	Theme	Chủ đề
+681bb438	Language	Ngôn ngữ
+8e70aaed	Console language	Ngôn ngữ máy
+9ca447ae	Text size	Cỡ chữ
+16cde6ad	Normal	Thường
+8a398253	Large	Lớn
+0b2197ad	3D depth	Độ sâu 3D
+c5bd0f9c	Tilt to shine	Lấp lánh khi nghiêng
+af1f5132	Movement	Chuyển động
+e2adfef1	Screen off	Tắt màn hình
+209990ca	Never	Không
+b367b8c5	30s	30 s
+c1a27a42	1m	1 p
+549d8f7a	3m	3 p
+1ea1d67e	Screen saver	Bảo vệ màn hình
+7271bc38	Clock	Đồng hồ
+f6b3cdf4	Song	Bài hát
+789e4c45	Analog	Đồng hồ kim
+75c1529d	Record	Đĩa than
+6138ac02	Night sky	Trời đêm
+3762f45c	Cassette	Băng cát-sét
+b482ae2c	Water clock	Đồng hồ nước
+0b1d47ea	X  Turn off saver	X  Tắt bảo vệ màn hình
+c22d431f	Screen saver off	Đã tắt bảo vệ màn hình
+497cbe71	Startup	Khởi động
+8c339a12	Sticky notes	Giấy nhớ
+a32d955c	Open	Mở
+3db43b04	Folded	Gấp
+ad8e9c6d	Add a note	Thêm ghi chú
+56bd87e0	Picture	Hình ảnh
+6c74bf83	With sound	Có âm thanh
+8c29ad46	Clicks	Tiếng phím
+8ea54697	Paused	Tạm dừng
+dbbfd32c	Soft	Nhẹ
+4bf7bdd3	Equalizer	Bộ chỉnh âm
+5f8118ac	Upper screen	Màn hình trên
+ce27a3e0	Wheel	Vòng xoay
+96764664	List view	Danh sách
+98188795	Scene	Cảnh
+2d744d74	Cover	Bìa
+340bd0fa	Spectrum	Phổ âm
+cf44c376	Bass	Trầm
+11a8c3ba	Treble	Cao
+295ca464	Vocal	Giọng
+f2de9e5b	Late night	Đêm khuya
+4ef7dcf6	Headphones	Tai nghe
+bdc12df2	Speakers	Loa
+bd129cdf	Custom	Tùy chỉnh
+13107d1c	Volume leveling	Cân bằng âm lượng
+336ab123	Song	Bài hát
+136293be	Sound mode	Chế độ âm thanh
+ef886534	Radio	Radio
+c14394c8	Tape	Băng
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Đầu ra
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Tay thuận
+f2cd84e0	Right	Phải
+3c714f08	Left	Trái
+bc7c68c7	L/R when closed	L/R khi gập máy
+79225879	Hold L	Giữ L
+ff3d72a9	Hold R	Giữ R
+cf5af281	Hold ZL	Giữ ZL
+5d5677b1	Hold ZR	Giữ ZR
+cec9b587	Default	Mặc định
+d87eda32	None	Không
+8be861c8	Play/pause	Phát/tạm dừng
+265341c8	Previous	Bài trước
+b0bea80c	Next	Bài sau
+4071e277	Back 5 s	Lùi 5 giây
+feb2028f	Forward 5 s	Tới 5 giây
+516c5a1c	Favorite	Yêu thích
+8075716e	Search	Tìm
+3afc8b1c	Screens off	Tắt màn hình
+ea86cb6b	Play on startup	Phát khi mở máy
+ce22a94c	Music	Nhạc
+dbdf6da9	Rescan card	Quét lại thẻ
+71d9be88	Toy leaflets	Hướng dẫn đồ chơi
+d3295240	Show again	Xem lại
+523b497d	Songs	Bài hát
+5a674186	Skipped files	Tệp bỏ qua
+e6d540cb	Version	Phiên bản
+e5cc1e81	Credits	Ghi công
+f4946cf7	Sun	CN
+ad469255	Mon	Th 2
+852db12c	Tue	Th 3
+e779fe40	Wed	Th 4
+97902b5f	Thu	Th 5
+c9f69ea5	Fri	Th 6
+d846a6d5	Sat	Th 7
+ffc00c04	S	CN
+c478f24c	M	2
+776b0fae	T	3
+58944329	W	4
+5ca59b38	T	5
+39954888	F	6
+179aed30	S	7
+5f504f7e	Sunday	Chủ nhật
+2f4b3608	Monday	Thứ hai
+d4baf722	Tuesday	Thứ ba
+c169060b	Wednesday	Thứ tư
+bda06ed3	Thursday	Thứ năm
+2723f534	Friday	Thứ sáu
+056509cd	Saturday	Thứ bảy
+39e588ca	January	Tháng 1
+3f20382f	February	Tháng 2
+60b2c19d	March	Tháng 3
+5a7ae229	April	Tháng 4
+cd07294d	May	Tháng 5
+9c70e175	June	Tháng 6
+8292bdd0	July	Tháng 7
+68a3d5ba	August	Tháng 8
+54f5854b	September	Tháng 9
+18428864	October	Tháng 10
+71ac0e51	November	Tháng 11
+5eab6985	December	Tháng 12
+44e27259	Jan	Th1
+c752e28e	Feb	Th2
+4883b43e	Mar	Th3
+28b555cc	Apr	Th4
+b87e6be0	May	Th5
+508795b2	Jun	Th6
+c4042c89	Jul	Th7
+6bfc47ba	Aug	Th8
+54b79b54	Sep	Th9
+582f7302	Oct	Th10
+99267dfa	Nov	Th11
+8862411e	Dec	Th12
+2ebf0162	Jan {0}	{0}/1
+77174ca3	Feb {0}	{0}/2
+7bd50f11	Mar {0}	{0}/3
+afb03789	Apr {0}	{0}/4
+5f5bf736	May {0}	{0}/5
+95beb07f	Jun {0}	{0}/6
+342ec836	Jul {0}	{0}/7
+ab78615f	Aug {0}	{0}/8
+ccf37ce3	Sep {0}	{0}/9
+50aeed8d	Oct {0}	{0}/10
+e5dc20e3	Nov {0}	{0}/11
+47fa3649	Dec {0}	{0}/12
+3357807d	The graphics chip has stopped	Chip đồ họa đã dừng
+4e609a2b	Turn the console off and on again	Hãy tắt rồi bật lại máy
+a37dc928	Details are saved on the SD card	Đã lưu chi tiết vào thẻ SD
+7322cb91	Added	Đã thêm
+be0f0b3d	Add all	Thêm hết
+d633b2e9	{0} song|{0} songs	{0} bài
+04862c81	{0} min	{0} phút
+d34cfd72	{0} h {1} min	{0} giờ {1} phút
+57253e7b	{0} h	{0} giờ
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} năm {1}
+6e100074	Loading {0}	Đang đọc {0}
+5cd4ecab	{0} added|{0} added	Đã thêm {0} bài
+a66992af	{0} song|{0} songs	{0} bài
+69b920a5	{0} album|{0} albums	{0} album
+fdf57905	{0} artist|{0} artists	{0} nghệ sĩ
+8ca59c18	Stopped: too many files won't play	Đã dừng vì quá nhiều tệp không phát được
+2ade8a90	Heavy for this 3DS: it may skip	Tệp nặng, máy 3DS này có thể bị giật
+1c2e4bb0	Too much for this 3DS: the sound skips	Tệp quá nặng cho 3DS này, âm thanh bị ngắt
+7205b718	No sound: restart the app	Mất tiếng: mở lại ứng dụng
+65e57abc	Paused: headphones unplugged	Tạm dừng vì đã rút tai nghe
+129b1184	Paused: closed without headphones	Tạm dừng: gập máy khi không có tai nghe
+371743e5	Unpacking · {0}%	Đang giải nén · {0}%
+7aa8ca53	Going to {0} · {1}%	Đang tới {0} · {1}%
+1ea323cb	Card full	Thẻ đầy
+b8a0aca7	Can't write to the card	Không ghi được vào thẻ
+787e25ca	No card	Không có thẻ
+d4a8b5ef	{0} song added|{0} songs added	Thêm {0} bài
+d27df6fc	{0} song gone|{0} songs gone	Mất {0} bài
+aafaec1e	Too many songs: some are left out	Quá nhiều bài, đã bỏ qua một số bài
+106756e5	Not enough memory	Thiếu bộ nhớ
+f9c88859	Not changed	Chưa thay đổi
+544b16f4	Only {0} song saved|Only {0} songs saved	Chỉ lưu được {0} bài
+440f2405	Timer: any button stops it	Hẹn giờ: nhấn phím bất kỳ để dừng
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Báo thức: Y hoãn 5 phút, phím khác để tắt
+a93616bc	File missing	Thiếu tệp
+a7d07506	Password-protected	Có mật khẩu
+c3ba5d58	Split archive	Tệp nén chia phần
+bda2c069	Format not supported	Không hỗ trợ định dạng này
+8a70480d	Damaged file	Tệp hỏng
+d57f2f0a	Can't read the card	Không đọc được thẻ
+5e3d869a	File too big	Tệp quá lớn
+22b45a3f	Too heavy for this 3DS	Quá nặng cho máy 3DS này
+111d6ee9	Stopped	Đã dừng
+23e8202b	No answer from the camera	Máy ảnh không phản hồi
+059b4284	Photo not saved	Không lưu được ảnh
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X lên phim, A chụp ảnh. Chạm ô cửa nhỏ để ngắm qua
+36af5561	Tap its body and the lens looks at you	Chạm thân máy: ống kính quay về phía bạn
+fabe7c84	Tap a print to see it among the photos	Chạm tấm ảnh vừa ra để xem trong mục Ảnh
+2496bf7c	Sorry!	Trượt
+aaa22f56	try again	thử lại
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Quay tay cầm trọn một vòng: quả cầu nhựa rơi ra
+f9ce8184	Tap the slip to play the song on it	Chạm mảnh giấy để phát bài ghi trên đó
+b8bce023	Tap the slip that stands in front to see the last capsule again	Chạm mảnh giấy đặt phía trước để xem lại quả cầu cuối
+65d3616b	Draw circles on a hub to wind the tape	Vẽ vòng tròn quanh lỗ để tua băng
+53775c1b	Drag it to turn it. Press X for side B	Kéo để xoay. Nhấn X để lật sang mặt B
+6863914b	Tap the pencil to take it out, a hub to put it back	Chạm bút chì để rút ra, chạm lỗ để cắm lại
+479a2f58	Drag the case to turn it, tap it to open it	Kéo hộp để xoay, chạm để mở
+39a246e8	Turn the disc to wind. The red light is where it reads	Xoay đĩa để tua. Đèn đỏ chỉ vị trí đang đọc
+f6f46365	Tap the pencil: the disc spins on it	Chạm bút chì để đĩa xoay trên đó
+f974d706	Drag it to turn it. Tap the mat to put it straight	Kéo để xoay. Chạm tấm lót để đặt thẳng
+da06911a	Tap the label: into the drive	Chạm nhãn để đưa vào ổ đĩa
+70544adb	Slide the tab on the back: the label is locked	Gạt chốt sau lưng để khóa nhãn
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y lật ngược. Kéo để xoay theo mọi hướng
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Vặn chìa để lên dây cót. Chạm phần gỗ: giai điệu khác
+e3aabb60	Stickers from the drawer can take the snowman's place	Nhãn dán trong ngăn kéo có thể thay chỗ người tuyết
+de2d6386	Turn the ring: the pieces of glass tumble	Xoay vòng: các mảnh kính lăn đi
+268b17d5	Lean the console: they fall to that side	Nghiêng máy: chúng rơi về phía đó
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Chạm kính: chúng nảy lên. Kéo: hình di chuyển
+d439d81e	Tap a name: another kind of switch goes in	Chạm một tên để lắp loại switch khác
+daea3a55	Press slowly with the circle pad: its force is drawn	Nhấn từ từ bằng Circle Pad: lực nhấn được vẽ ra
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Kéo tấm lót để xoay, chạm để đặt thẳng
+ef80ffe9	Push the screen sideways or press X to rotate it	Đẩy phần đầu sang bên hoặc nhấn X: màn hình nằm ngang
+caa020ff	A connects to TENA, where the paper plane is	A kết nối với TENA, nơi có máy bay giấy
+1c66d44f	Turn the crank, or wind the key on the left and let go	Quay tay cầm, hoặc vặn chìa bên trái rồi thả
+50a7f2cb	Tap the name to choose from all the tunes	Chạm tên để chọn trong tất cả giai điệu
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Chạm ống trụ để trải ra và tự soạn giai điệu
+9573a898	Make a new tune	Tạo giai điệu mới
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Thùng rác đã đầy. Nếu bỏ giai điệu này vào, mục cũ nhất trong đó sẽ mất hẳn
+ef2ffafd	Keep	Giữ
+32a0b1e3	Move to bin	Bỏ vào thùng rác
+cf901911	Tap the star on its strap: it becomes a heart	Chạm ngôi sao trên dây đeo: nó thành trái tim
+c23b08f5	Closed, press the side button twice: it rings	Khi gập máy, nhấn nút bên hai lần: chuông reo
+75f056db	Call 116 for the time. Hold * for silent mode	Gọi 116 để biết giờ. Giữ * để bật chế độ im lặng
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Thổi vào micrô. Dấu bên trái chỉnh độ nhạy
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Chạm hạt để đổi giấy, chạm que bên cạnh để đổi que
+52ddae9d	Drag the empty mat to turn all of it	Kéo tấm lót trống để xoay tất cả
+a4e7f192	Best	Kỷ lục
+6afa2686	The yellow pumps are strongest in the middle	Bơm vàng mạnh nhất ở giữa
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Giữ viền xanh để nghiêng. Chạm mũi tên để lật ngược
+640f8f62	The sign at the left: bubbles that rise to the song	Dấu bên trái: bong bóng nổi lên theo bài hát
+8261e579	Take one end and swing it over to the side	Cầm một đầu rồi vung sang bên
+46899043	Tap the box: to the stairs, then into two hands	Chạm hộp: ra cầu thang, rồi sang hai bàn tay
+309958b4	Tap the cover: the spring takes its colors	Chạm bìa: lò xo nhuộm theo màu bìa
+bc21c7f3	The Red Bus	Xe buýt đỏ
+71b3a318	The Last Bus	Chuyến xe buýt cuối
+024d617c	Hold one side down to see the next song	Giữ một bên để xem bài tiếp theo
+93c4ff65	Press A while you do: that song plays	Trong lúc giữ, nhấn A: bài đó sẽ phát
+a1023cbe	Drag the mat to turn it: there is print on the back	Kéo tấm lót để xoay: mặt sau cũng có chữ
+ded6bd62	Tap a lens to look inside	Chạm thấu kính để nhìn vào trong
+4d8f6087	Pull the disc out at the top: the next one goes in	Rút đĩa ra ở phía trên: đĩa tiếp theo vào chỗ
+85a7ef89	The last disc has the photos from the disposable camera	Đĩa cuối có ảnh chụp từ máy ảnh
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Tìm PC
+05024610	Check PC address	Kiểm tra địa chỉ PC
+bfa0f815	PC address	Địa chỉ PC
+a2755184	Finding a PC	Đang tìm PC
+2c5d3e26	Connecting	Đang kết nối
+9f324b5b	Checking PC	Kiểm tra PC
+9d28b343	Checking pairing	Kiểm tra ghép đôi
+8e58f378	Files	Tệp
+d2b143e9	Connected	Đã kết nối
+25c77634	Sending to PC	Đang gửi tới PC
+a384f813	Receiving from PC	Đang nhận từ PC
+bc036823	Syncing	Đồng bộ
+24236f0f	Checking SD	Kiểm tra SD
+fe83f5bb	Starting Wi-Fi	Đang bật Wi-Fi
+0dafdc1f	Can't read SD	Không đọc được SD
+86a554bb	Damaged pairing	Lỗi ghép đôi
+56ad8f28	Ready	Sẵn sàng
+7a63052a	SD full	SD đầy
+9b779eae	Invalid address	Sai địa chỉ
+c83d08e3	Lid closed	Đã gập máy
+64596711	Disconnected	Đã ngắt
+f5a516fa	Timed out	Hết giờ
+620e1498	Link lost	Mất kết nối
+b2741042	Pairing mismatch	Đã ghép với PC khác
+8111edb9	PC check failed	Không xác minh được PC
+94ba738f	Link error	Lỗi kết nối
+fb9bec77	Wi-Fi setup	Cài Wi-Fi
+e49f9f1d	Open Fliptune on PC	Mở Fliptune trên PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Cùng mạng với PC
+fe0a355a	Enter PC address	Nhập địa chỉ PC
+08a4a8a1	Check paired PC	Kiểm tra PC đã ghép
+eff1bcbd	Then, on the PC	Trên PC sau khi kết nối lại
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Đánh thức PC
+f9fe4959	Restart Fliptune	Mở lại Fliptune
+8a09d020	Restart PC app	Mở lại ứng dụng PC
+82af0255	Power off 3DS	Tắt 3DS
+fed499df	Check SD card	Kiểm tra thẻ SD
+1f7c4704	Free space on SD	Dọn chỗ trên SD
+22d7b86d	Reading pairing	Đọc dữ liệu ghép đôi
+f1132893	Paired PC	PC đã ghép
+d9ee79f0	Same network	Cùng mạng
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Ngăn kéo
+57ad8996	Tap the router	Chạm bộ định tuyến
+8d26e267	Tap Connect	Chạm Kết nối
+4fbe3254	Open PC app	Mở ứng dụng PC
+4799fe2c	Put SD in PC	Cắm SD vào PC
+d98cfe06	SD back in 3DS	Lắp lại SD vào 3DS
+f99456db	Turn 3DS on	Bật 3DS
+f7752939	Done	Xong
+acb6d12a	SD error	Lỗi SD
+05d16a7c	File exists	Tệp đã có
+2c5aca8f	Canceled	Đã hủy
+72b5d522	Retry	Thử lại
+af93bff1	Empty	Trống
+6171b369	Copy failed	Sao chép lỗi
+f4f511fa	Refused	Bị từ chối
+46db8d0f	After pairing	Sau khi ghép đôi
+ec9b5c5c	Canceling	Đang hủy
+a02af55f	PC remote	Điều khiển PC
+18c0283b	Left	Còn
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	So sánh danh sách
+20db550d	Waiting for files	Đang chờ tệp
+53107237	Song missing	Thiếu bài hát
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Đang phát
+e0c1e7b6	Turn on sharing	Bật chia sẻ
+51303b8e	No song	Không có bài
+5eb68023	Saved in Notes	Đã lưu vào ghi chú
+dd73e98b	Note	Ghi chú
+743c9b01	PC on this network	PC trên mạng này
+4bb30627	SD card	Thẻ SD
+617927d4	SD paired	Đã ghép SD
+7e228025	Not connected	Chưa kết nối
+f4f38a86	Same network	Cùng mạng
+af9168c4	Retry link	Kết nối lại
+f3cc32ba	My address	Địa chỉ máy
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Hủy
+68de51cf	B  Disconnect	B  Ngắt kết nối
+a7e04814	A  Check SD	A  Kiểm tra SD
+de2b6c35	A  Check SD	A  Kiểm tra SD
+c8a5d7a9	A  Connect	A  Kết nối
+804b252a	Y  Setup	Y  Thiết lập
+0b0e8adc	Y  Next steps	Y  Bước tiếp
+f8365148	Y  Address	Y  Địa chỉ
+f876949c	X  My PCs	X  PC của tôi
+3d298e92	B  Back	B  Trở về
+da8bedc6	X  Remote	X  Điều khiển
+be3d6aa6	A  Cancel	A  Hủy
+bf3731a7	Y  Resume	Y  Tiếp tục
+1b8c3ba2	Pause	Tạm dừng
+8affd60e	Prev	Trước
+30cc9b21	Mute	Tắt tiếng
+48beea5c	Y  Cover	Y  Bìa
+c1941f68	Y  Lyrics	Y  Lời
+69afaf09	Close	Đóng
+9977bce3	For	Tặng
+6468990c	Date	Ngày
+37842c34	To side A	Sang mặt A
+c20c9dc2	To side B	Sang mặt B
+9b6dc52b	Play from here	Phát từ đây
+f3496563	Up	Lên
+8e84519c	Down	Xuống
+af183bf3	CD 80 min	CD 80 phút
+f4b8d838	Red	Đỏ
+4af8c1a1	Blue	Xanh lam
+e3b67b9a	Pink	Hồng
+ace358f8	Wine	Đỏ đô
+43b67182	Undo	Hoàn tác
+5229ea91	Add this song	Thêm bài này
+ddfb61cd	Add the whole queue	Thêm cả hàng đợi
+4d8750c5	Write a title	Viết tiêu đề
+ccc6451b	Color	Màu
+602b80a1	New tape	Băng mới
+7b8a0c0a	Eject	Lấy ra
+a6f45917	Add songs	Thêm bài
+1c548bae	Play	Phát
+e003cafd	More	Khác
+c0bc1fc9	Side A	Mặt A
+ce8d2ff1	Side B	Mặt B
+6b2d61c4	Empty book	Sách trống
+2305ee2c	Auto	Tự động
+0b04acd4	Korean	Tiếng Hàn
+392ce32c	Japanese	Tiếng Nhật
+2ab6bf26	Chinese	Tiếng Trung
+fa02dedb	Western	Tây Âu
+4c14284a	Unfold the corner	Mở góc gấp
+37fd1e33	Fold the corner	Gấp góc trang
+e17e8c98	Contents	Mục lục
+67810239	Find	Tìm
+d083dbe8	Enlarge	Phóng to
+ec803cf1	Wide	Rộng
+f7d70fae	Paper	Giấy
+440837a8	White	Trắng
+58ed7e7a	Cream	Kem
+8af82e7b	Night	Đêm
+880886e9	Hold sideways	Cầm ngang
+5fbf63a1	Upper screen left	Màn trên bên trái
+348b9ded	Upper screen right	Màn trên bên phải
+bcab0dc3	{0} s	{0} giây
+795a0522	Auto page turn	Tự lật trang
+893952b1	Encoding	Bảng mã
+80ce4695	Plain text	Văn bản thô
+454a0e98	Back to my place	Về chỗ đang đọc
+e5b90ec5	Not found	Không tìm thấy
+1c235732	Picture too big	Ảnh quá lớn
+9838525a	Picture not supported	Không hỗ trợ ảnh này
+2df465f7	Damaged picture	Ảnh hỏng
+e89bc7d6	Password-protected	Có mật khẩu
+87969544	View-only HWP	HWP chỉ đọc
+5cccd6d5	Old HWP document	Tài liệu HWP cũ
+85250d0d	Can't open RAR or 7Z	Không mở được RAR và 7Z
+771fbff5	Split ZIP file	ZIP nhiều phần
+89ffe545	Compression not supported	Không hỗ trợ kiểu nén
+3eed62cd	Book too big	Sách quá lớn
+620799a1	Not on the card	Không có trên thẻ
+0b8abddb	No books	Không có sách
+741a9b54	Searching	Đang tìm
+545a48d8	{0} page|{0} pages	{0} trang
+e84361f3	New	Mới
+903f2591	Start	Đầu
+c52f0dea	Page {0}	Trang {0}
+c933c53c	Folded corner	Góc đã gấp
+4352c79b	needs {0}	cần {0}
+aa677505	up to {0} on this 3DS	3DS này tối đa {0}
+38033abe	up to {0} {1}	tối đa {0} {1}
+04de6bbe	Can't read this file	Không đọc được tệp
+f34b1c2b	Film files	Tệp phim
+292ecf86	From the start	Từ đầu
+441965f8	Subtitles	Phụ đề
+4642599d	Subtitle time −0.5	Phụ đề −0,5 giây
+b07ac493	Subtitle time +0.5	Phụ đề +0,5 giây
+245f86fa	Picture	Hình
+a56325c2	3D	3D
+74850a15	Play anyway	Vẫn phát
+944970e0	Rewind	Tua lại
+e9460db4	No films	Không có phim
+ae885513	Fill	Đầy
+fb816f4f	Fit	Vừa
+e5c5feb6	L|R	T|P
+057362be	R|L	P|T
+a8a54994	T|B	T|D
+677ed328	B|T	D|T
+d9927230	Left | Right	Trái | Phải
+18154b3a	Right | Left	Phải | Trái
+4df61210	Top | Bottom	Trên | Dưới
+707a08f2	Bottom | Top	Dưới | Trên
+d7d00187	Subtitle time {0}	Phụ đề {0} giây
+01c38bf1	Quality	Chất lượng
+9ebb08a8	Reload	Tải lại
+b8031bd6	Effects	Hiệu ứng
+67661478	New copy	Bản sao mới
+82e3622c	Rename	Đổi tên
+57d3ee73	Unpin	Bỏ ghim
+182440b5	Pin to song	Ghim vào bài
+3855d14d	Bin	Rác
+414f4b9e	{0} s left	Còn {0} giây
+8c1bdcb6	{0} min left	Còn {0} phút
+0c1459dd	High	Cao
+0334e6af	Standard	Chuẩn
+1ade13e9	Too short	Quá ngắn
+3eea17df	End of tape	Hết băng
+51509468	Stopped	Đã dừng
+7eb47e68	Mic stopped	Mic đã ngắt
+a11d9294	Card too slow	Thẻ chậm
+d695dbac	Bad tape	Băng hỏng
+ce5bb871	Check card	Kiểm tra thẻ
+dfda678b	Copying	Đang chép
+4e181063	Writing	Đang ghi
+1321a1de	Recording	Đang thu
+59228aac	Blank tape	Băng trắng
+997111a1	Microphone	Micrô
+2bb3b499	Recording	Bản ghi
+c1ad667b	Tapes	Băng
+d7ae3c1b	No recordings	Chưa có bản ghi
+1bc57414	Recorder	Máy ghi âm
+d98eefe4	No effect	Không hiệu ứng
+631400ff	Slow	Chậm
+72f0038e	Fast	Nhanh
+21b16825	Reverse	Đảo ngược
+f9b9d7e2	Robot	Rô-bốt
+f0d12c7e	Write	Viết
+f0b27561	Now playing	Đang phát
+c59babfd	To do	Việc
+ec7f4215	Clipboard	Bộ nhớ tạm
+c4395836	Omit password	Bỏ mật khẩu
+36e1d56f	Save password	Lưu mật khẩu
+1312eb12	Scan now	Quét ngay
+e32e9afd	Pick photo	Chọn ảnh
+617041ff	Flip cam	Đổi camera
+b970804a	Make QR	Tạo QR
+00ce08a3	Save note	Lưu ghi chú
+f1bb18d8	Copy	Chép
+ef78eea9	Show QR	Xem QR
+f437705d	Password	Mật khẩu
+4e327072	To-do list	Thêm việc
+761ff238	Back	Trở về
+0faf3886	Previous	Trước
+dbf932d6	Paste	Dán
+6e2c072b	Photo	Ảnh
+2054a828	Loading to-do list	Đang tải việc
+9b4f7466	No QR code found	Không thấy mã QR
+ddaf89bc	Already scanned	Đã quét rồi
+e0a8683c	Camera unavailable	Không mở được máy ảnh
+2d4568ef	Note saved	Đã lưu ghi chú
+c22b95ca	Copied	Đã chép
+28ea6981	Photo missing	Thiếu ảnh
+860015ae	Note not saved	Không lưu được ghi chú
+b77f9aa9	Saving note	Đang lưu ghi chú
+044e91fc	No text	Không có chữ
+cbee6f47	No songs	Không có bài
+3dea8ec2	Slide to scroll	Vuốt để cuộn
+a1667019	Scan complete	Đã quét xong
+86cc7683	Inner · Auto scan	Trong · Tự quét
+a50e2f97	Outer · Auto scan	Ngoài · Tự quét
+e064a999	Making a QR code	Đang tạo mã QR
+ac1d1677	Scanning the photo	Đang quét ảnh
+701149b2	Try another photo	Chọn ảnh khác
+f998a626	Scan a photo	Quét từ ảnh
+32797993	Frame the QR code	Đưa mã QR vào khung
+8199fce0	Text for your QR code	Chữ cho mã QR
+f57d5a9c	To mixtape	Vào băng
+7da157fb	Retry	Thử lại
+22da10f5	Rescan	Quét lại
+1af0ea89	Name	Tên
+c4916c18	Email	Email
+1299d6e8	Phone	Điện thoại
+b1b8061d	Address	Địa chỉ
+74d1ddba	Start	Bắt đầu
+2569ce06	End	Kết thúc
+16aa0ee0	Place	Nơi
+f025aa15	Text	Văn bản
+41e422a1	To	Đến
+1cb27f6e	Other	Khác
+f63858e5	Text	Văn bản
+9ddca59f	Playlist	Danh sách
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Liên hệ
+c5ec0806	Phone	Điện thoại
+ba0b03c4	Message	Tin nhắn
+56ca7fa2	Location	Vị trí
+5a3bea3e	Event	Sự kiện
+b4b5c31a	Every song	Theo bài
+d58450bc	Put in	Chèn
+480466a8	Slide show	Trình chiếu
+2084c79e	Cut a sticker	Cắt nhãn dán
+981e84a5	Adjust 3D	Chỉnh 3D
+b2444ffb	Back of the photo	Mặt sau
+48bb3d88	Stop	Dừng
+8a7e3f91	No photos	Không có ảnh
+6252fc8b	Can't open this photo	Không mở được ảnh
+0add3143	Again	Lại
+1f58c968	Camera	Máy ảnh
+c74f8f88	Photos	Ảnh
+6cdbbab4	Prints	Số ảnh
+631f5514	From	Từ
+7e14af82	Not saved	Chưa lưu được
+4e511f37	Outer	Ngoài
+86f57894	Inner	Trong
+df0f0a18	Curtain	Rèm
+90bad9df	Decorate	Trang trí
+e95bd15d	Four	Bốn ảnh
+b6657035	Single	Một ảnh
+b21535b4	Original	Gốc
+265350c2	Shoot	Chụp
+c6a7ac91	Cancel	Hủy
+e9faa5d9	Place	Đặt
+b5ee6fb9	Too long	Quá dài
+31bcee53	Stickers	Nhãn dán
+141cccd2	Pen	Bút
+bd35afd1	Glitter	Kim tuyến
+3c81867f	Text	Chữ
+732419fc	Frames	Khung
+fe70cb27	Film	Phim
+a63987bd	Redo	Làm lại
+b6856689	Hand	Viết tay
+e448aca9	Print	Chữ in
+6f6c02d5	Bold	Đậm
+2623e702	Slow	Chậm
+25880ef8	Song length	Độ dài bài hát
+2e55afd2	Pause	Tạm dừng
+9048cf0a	Replay	Xem lại
+42d3b358	Continue	Tiếp tục
+3a899fa7	White	Trắng
+66723047	Lines	Kẻ dòng
+7352800e	Squares	Ô vuông
+f4199c1a	Kraft	Nâu
+9cb4060a	Black	Đen
+adfc06c3	Chalkboard	Bảng đen
+e500e222	Long	Dài
+1319c8ef	Dots	Chấm
+669c0145	Cover of the song	Bìa bài hát
+491cdb63	Cover of the album	Bìa album
+487d55c7	Back	Sau
+5c6b59d3	Front	Trước
+9f19cc53	Layers	Lớp
+711da82a	Mirror drawing	Vẽ đối xứng
+7cdaec2e	Show grid	Hiện lưới
+810975fa	Use as cover	Dùng làm bìa
+700f79c1	Replay drawing	Xem lại nét vẽ
+823cec8b	New drawing	Tranh mới
+aea79921	Hide other layer	Ẩn lớp kia
+3fc18a38	Swap layers	Đổi chỗ hai lớp
+a211854b	Merge layers	Gộp lớp
+b655a9e0	Clear this layer	Xóa nội dung lớp
+a77e7269	Flip horizontally	Lật ngang
+0f55eacd	Flip vertically	Lật dọc
+8b5b9cec	Layer depth	Độ sâu lớp
+edffea33	Trace over it	Đồ theo ảnh
+2a27c7d3	Paste into drawing	Dán vào tranh
+ba5c4e93	Remove photo below	Bỏ ảnh lót
+1395c316	This song	Bài này
+978573c0	This album	Album này
+f5c976a3	Not a cover	Không làm bìa
+90f4c870	Flip	Lật
+30ea3f06	Duplicate	Nhân đôi
+8f0d2382	Save as stamp	Lưu thành con dấu
+9a585c92	Line	Đường
+24f744bf	Box	Chữ nhật
+3bf6801e	Circle	Tròn
+f4d40170	Filled box	Chữ nhật đặc
+88328d5b	Filled circle	Tròn đặc
+c3871605	Throw away stamp	Bỏ con dấu
+54a024a8	Can't open this drawing	Không mở được tranh
+1132e0a4	Turn	Xoay
+bdc8e391	None yet	Chưa có
+cb44c124	My own	Của tôi
+fca26103	CRAYONS	SÁP MÀU
+ec176ae7	New page	Trang mới
+153ba88d	Speed	Tốc độ
+bd361a66	See-through pages	Trang nhìn xuyên
+bb32cc88	New flipbook	Sổ lật mới
+ec813518	Follow the song	Theo nhịp bài hát
+139f8e73	Songs of {0}	Nhạc: {0}
+dbf945e9	Count plays	Đếm lượt nghe
+dd60cb70	{0} day|{0} days	{0} ngày
+4532a09e	{0} time|{0} times	{0} lần
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Xé
+769bb516	Clear memory	Xóa bộ nhớ
+89c14991	Can't divide by 0	Không thể chia cho 0
+4007bf08	Over 12 digits	Quá 12 chữ số
+048f8f49	No date	Không ngày
+8e14c0ca	This day	Ngày này
+d2b8e5af	Sticky note	Giấy nhớ
+b02e2cb4	Drawing	Tranh
+0f34aa8c	Diary	Nhật ký
+8533633f	Flipbook	Sổ lật
+9573ac14	Voice	Giọng
+ac272c44	Today	Hôm nay
+98e618fa	Previous month	Tháng trước
+284fe4ae	Next month	Tháng sau
+e03b9a43	To-do for this day	Việc ngày này
+5b45e5a0	Special day	Ngày kỷ niệm
+f95bcdce	Today	Hôm nay
+c2e4f916	in {0} day|in {0} days	{0} ngày nữa
+868ea4a8	{0} day ago|{0} days ago	{0} ngày trước
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	Một lần
+7ab3f15e	Every day	Mỗi ngày
+c3133494	Mon-Fri	T2–T6
+c6f23d62	Sat, Sun	T7, CN
+51c96aab	Snooze	Báo lại
+97ba37f1	in {0} min	Sau {0} phút
+9f729c7a	in {0} h {1} min	Sau {0} giờ {1} phút
+efb7d464	in {0} d {1} h	Sau {0} ngày {1} giờ
+ffb8927e	with music	bằng nhạc
+fc9f2121	with the bell	bằng chuông
+d54bf80a	Wake with the bell	Báo bằng chuông
+084e08df	Wake with music	Báo bằng nhạc
+923cd81b	HOUR	GIỜ
+c660918f	MIN	PHÚT
+fe17feb5	ON	BẬT
+1a171ea5	OFF	TẮT
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	CHỈ KÊU KHI ĐANG MỞ ỨNG DỤNG
+7a09c413	Special days	Kỷ niệm
+94d68eb8	Yearly	Hằng năm
+d859ddea	Delete	Xóa
+8e9fc432	List is full	Danh sách đầy
+6464a35e	New entry	Mục mới
+cd019675	Clear done	Xóa việc đã xong
+dba3c44e	Every year	Hằng năm
+57bb9e75	Send as QR	Gửi bằng QR
+3612e6ee	Scan a QR code	Đọc mã QR
+00e6d0d7	Ring the bell	Rung chuông
+5716e4e8	Play music	Phát nhạc
+f2b9779b	Once more	Lần nữa
+d443aa6b	Reset	Đặt lại
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	VÒNG / ĐẶT LẠI
+c35a0180	START / STOP	CHẠY / DỪNG
+15799445	Sticky	Giấy nhớ
+c97cdda4	Draw	Tranh
+068653ea	Flip	Sổ lật
+3f62a771	No date	Không ngày
+2dd26d62	Delete for good	Xóa vĩnh viễn
+ee024a9b	Restore	Khôi phục
+bdd792a7	Open	Mở
+bce3087e	Song at the time	Bài hát khi ấy
+a17fb97b	Weather	Thời tiết
+0e59a57e	Stamp	Con dấu
+41349dca	Add a photo	Dán ảnh
+0f5d41f0	Previous page	Trang trước
+999af100	Next page	Trang sau
+e2d87b2e	Another day	Ngày khác
+b9da9427	Sunny	Nắng
+3504120d	Cloudy	Nhiều mây
+2614f826	Rain	Mưa
+4b426d8c	Snow	Tuyết
+d69ab96c	Wind	Gió
+09bae0fe	Fill	Đầy
+8c322f4d	Left	Bên trái
+ada46e27	Right	Bên phải
+5cf997cc	Very good	Giỏi lắm
+9a7a61bd	Great!	Tuyệt vời!
+1975a5bc	Super!	Xuất sắc!
+1edc8517	Thank you	Cảm ơn
+b162d1d5	Keep going	Cố lên
+a0a16c46	{1}, {0}	{1}/{0}
+592b558e	Picture diary	Nhật ký tranh
+7f16b5a4	Today’s entry	Nhật ký hôm nay
+769b0094	Can't open	Không mở được
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Ô chữ
+110142b5	Blank	Trơn
+cc1ad87c	Saved as UTF-8	Đã lưu dạng UTF-8
+75cee92d	Redo	Làm lại
+85f37037	Select all	Chọn tất cả
+1c233f60	Remove photo	Gỡ ảnh
+c05be597	Attach photo	Đính kèm ảnh
+030000c4	Phone	Điện thoại
+31a1d58d	Computer	Máy tính
+de8e9348	Keyboard	Bàn phím
+d1f15a88	New sheet	Tờ mới
+9e87101a	The photo is in the drawer	Ảnh nằm trong ngăn kéo
+6f027b4c	The sheet is full	Tờ giấy đã đầy
+f4b47139	Text too long to edit	Văn bản quá dài để sửa
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Dán vào
+eb63e275	Stick	Dán
+cc1054d8	Erase the time	Xóa mốc thời gian
+5ff4b134	Erase all times	Xóa mọi mốc thời gian
+aef4c25e	Plays the music on your SD card	Phát nhạc trên thẻ SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Không thể mở Fliptune. Hãy chép lại ứng dụng vào thẻ SD.

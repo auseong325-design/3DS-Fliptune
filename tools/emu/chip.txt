@@ -1,0 +1,26 @@
+# The picture chip does not come back from a frame: once, and the player goes on; for good, and it says so in words that are painted
+# without it, again after HOME. The music plays through all of it. If the chip comes back after all, so does the player.
+wait 9s
+touch 96 14
+wait 1s
+press A
+wait 3s
+expect playing
+chip late
+press B
+wait 3s
+shot late
+chip stops
+press X
+wait 4s
+shot stopped
+expect playing
+away home
+wait 6s
+shot home
+expect playing
+chip comes
+wait 3s
+shot back
+expect playing
+expect gaps 0

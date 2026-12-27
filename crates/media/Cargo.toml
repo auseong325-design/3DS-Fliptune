@@ -1,0 +1,14 @@
+[package]
+build = "../../codec/choice.rs"
+name = "ft-media"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "Tags and packets out of music files"
+
+[dependencies]
+ft-base.workspace = true
+ft-image.workspace = true
+ft-pack.workspace = true
+ft-text.workspace = true
+libm.workspace = true

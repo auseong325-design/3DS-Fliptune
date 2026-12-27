@@ -1,0 +1,53 @@
+# Every page in every theme, twice the first one: before there is a library, and with music
+wait 700ms
+shot 0-start
+wait 40s
+shot 0-empty
+play songs
+wait 4s
+set Theme 0
+wait 2s
+shot 1-play
+touch 96 14
+wait 1s
+shot 1-list
+press X
+wait 500ms
+shot 1-kinds
+press B
+press Y
+wait 1s
+touch 60 120
+wait 1s
+shot 1-find
+press B
+press B
+touch 160 14
+wait 1s
+shot 1-queue
+touch 224 14
+wait 1500ms
+shot 1-drawer
+touch 288 14
+wait 1s
+shot 1-settings
+touch 32 14
+set Theme 1
+wait 2s
+shot 2-play
+touch 96 14
+wait 1s
+shot 2-list
+touch 160 14
+wait 1s
+shot 2-queue
+touch 32 14
+set Theme 2
+wait 2s
+shot 3-play
+touch 96 14
+wait 1s
+shot 3-list
+touch 160 14
+wait 1s
+shot 3-queue

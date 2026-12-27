@@ -1,0 +1,846 @@
+key	English	Uzbek
+# term: song = Qoʻshiq
+# term: artist = Ijrochi
+# term: album = Albom
+# term: cover = Muqova
+# term: playlist = Roʻyxat
+# term: library = Musiqa
+# term: queue = Navbat
+# term: drawer = Tortma
+# term: settings = Sozlamalar
+# term: favorites = Sevimli
+# term: shuffle = Aralash
+# term: repeat = Takror
+# term: lyrics = Matn
+# term: file = Fayl
+# term: folder = Jild
+# term: card = Karta
+# term: screen = Ekran
+# term: memory = Xotira
+# term: save = Saqla
+# term: saved = Saqlandi
+# term: add = Qoʻsh
+# term: remove = Chiqar
+# term: bin = Savat
+# term: delete = Oʻchir
+# term: tape = Kasseta
+# term: recording = Ovoz yozuvi
+# term: note = Qayd
+# term: drawing = Rasm
+# term: photo = Surat
+# term: sticker = Stikerlar
+# term: flipbook = Flipbuk
+b0ac4196	Play	Ijro
+dca0f492	Library	Musiqa
+4a7df85b	Queue	Navbat
+d93fcbe7	Drawer	Tortma
+5762abce	Settings	Sozlamalar
+09a505fe	Albums	Albomlar
+40f520f0	Songs	Qoʻshiqlar
+acf5733c	Artists	Ijrochilar
+4e62646f	Genres	Janrlar
+c89b7ad3	Folders	Jildlar
+6e593284	Playlists	Roʻyxatlar
+9c925cbd	Favorites	Sevimli
+dd21a09f	Recent	Soʻnggi
+f5c00cc1	No genre	Janrsiz
+0aa5c914	All	Bari
+e9fe8722	Shuffle	Aralash
+d4cf0761	Clear	Tozala
+7d4b1c10	Clear?	Tozalansinmi?
+4d54bf84	Save	Saqla
+5f4c0b45	Saved	Saqlandi
+45121a44	Edit	Tahrir
+0545aeff	Add	Qoʻsh
+0649fc0e	Done	Tayyor
+aa54a45c	New playlist	Yangi roʻyxat
+fc58196b	Next	Keyingi
+f851b767	Added	Qoʻshildi
+bff2131e	Next	Keyingi
+78832f38	Remove	Chiqar
+90d8f41a	Throw away	Savatga
+936b8a09	Throw away?	Savatgami?
+bd2457bd	↑ Up	↑ Tepaga
+95acfad7	Repeat	Takror
+8b0eef2f	Shuffle	Aralash
+61850eba	Lyrics	Matn
+16a632e5	Menu	Menyu
+f9c73a65	Off	Oʻchiq
+1e183115	On	Yoniq
+d268f633	All	Bari
+4462ef40	One	Bitta
+44462428	Go to album	Albomga oʻt
+8ccb4efc	Lyrics timing	Matn vaqtini sozlash
+16c64ac2	A-B repeat	A-B takrori
+4da8fe75	Sleep timer	Uyqu taymeri
+c7ce9679	15 min	15 daq
+b62f6a69	30 min	30 daq
+dc778ddd	60 min	60 daq
+2f010ccd	90 min	90 daq
+493b0d6f	min	daq
+9b18cdb6	After this song	Shu qoʻshiqdan soʻng
+e94d12a0	Song info	Qoʻshiq haqida
+9103b524	Title	Nomi
+8fc8b527	Artist	Ijrochi
+e94a18b9	Album	Albom
+19a2aac6	Year	Yil
+37e51c67	Track	Raqam
+414ecb27	Length	Davomiylik
+20a96629	Format	Format
+4a5769b2	Folder	Jild
+443cdaf8	File	Fayl
+eb81196c	No music on the card	Kartada musiqa yoʻq
+a6d6f1ea	No favorites	Sevimlilar yoʻq
+df4e6401	Nothing played yet	Hali hech nima chalinmadi
+1d22518f	No playlists	Roʻyxat yoʻq
+45477f02	Empty queue	Navbat boʻsh
+ce5ef316	Empty playlist	Boʻsh roʻyxat
+58fa0411	Empty folder	Boʻsh jild
+0b7aa466	No matches	Topilmadi
+5f44dbeb	Not playing	Ijro yoʻq
+7e19ca2b	Can't play this file	Faylni ijro etib boʻlmaydi
+f8b23184	Loading	Oʻqilmoqda
+3a3f5905	Space	Boʻshliq
+125792f3	Show	Koʻrsat
+ea67eccc	Screen	Ekran
+16ba6df0	Sound	Ovoz
+6b12c152	Controls	Boshqaruv
+93d78b97	Card	Karta
+fb1e7d43	Theme	Mavzu
+681bb438	Language	Til
+8e70aaed	Console language	Konsol tili
+9ca447ae	Text size	Matn oʻlchami
+16cde6ad	Normal	Oddiy
+8a398253	Large	Katta
+0b2197ad	3D depth	3D chuqurligi
+c5bd0f9c	Tilt to shine	Egsa yaltiraydi
+af1f5132	Movement	Harakat
+e2adfef1	Screen off	Ekran oʻchishi
+209990ca	Never	Hech qachon
+b367b8c5	30s	30 s
+c1a27a42	1m	1 daq
+549d8f7a	3m	3 daq
+1ea1d67e	Screen saver	Ekran saqlagich
+7271bc38	Clock	Soat
+f6b3cdf4	Song	Qoʻshiq
+789e4c45	Analog	Milli
+75c1529d	Record	Plastinka
+6138ac02	Night sky	Yulduzli tun
+3762f45c	Cassette	Kasseta
+b482ae2c	Water clock	Suv soati
+0b1d47ea	X  Turn off saver	X  Saqlagichni oʻchir
+c22d431f	Screen saver off	Saqlagich oʻchiq
+497cbe71	Startup	Ishga tushish
+8c339a12	Sticky notes	Yopishqoq qaydlar
+a32d955c	Open	Ochiq
+3db43b04	Folded	Buklangan
+ad8e9c6d	Add a note	Qayd qoʻsh
+56bd87e0	Picture	Rasm
+6c74bf83	With sound	Ovoz bilan
+8c29ad46	Clicks	Tugma ovozi
+8ea54697	Paused	Pauzada
+dbbfd32c	Soft	Past
+4bf7bdd3	Equalizer	Ekvalayzer
+5f8118ac	Upper screen	Yuqori ekran
+ce27a3e0	Wheel	Gʻildirak
+96764664	List view	Roʻyxat
+98188795	Scene	Sahna
+2d744d74	Cover	Muqova
+340bd0fa	Spectrum	Spektr
+cf44c376	Bass	Bas
+11a8c3ba	Treble	Yuqori
+295ca464	Vocal	Vokal
+f2de9e5b	Late night	Tungi
+4ef7dcf6	Headphones	Quloqchin
+bdc12df2	Speakers	Karnay
+bd129cdf	Custom	Shaxsiy
+13107d1c	Volume leveling	Ovozni tenglash
+336ab123	Song	Qoʻshiq
+136293be	Sound mode	Ovoz rejimi
+ef886534	Radio	Radio
+c14394c8	Tape	Kasseta
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Chiqish
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Asosiy qoʻl
+f2cd84e0	Right	Oʻng
+3c714f08	Left	Chap
+bc7c68c7	L/R when closed	Yopilganda L/R
+79225879	Hold L	L uzoq
+ff3d72a9	Hold R	R uzoq
+cf5af281	Hold ZL	ZL uzoq
+5d5677b1	Hold ZR	ZR uzoq
+cec9b587	Default	Asl holat
+d87eda32	None	Yoʻq
+8be861c8	Play/pause	Ijro/pauza
+265341c8	Previous	Oldingi
+b0bea80c	Next	Keyingi
+4071e277	Back 5 s	5 s orqaga
+feb2028f	Forward 5 s	5 s oldinga
+516c5a1c	Favorite	Sevimli
+8075716e	Search	Izlash
+3afc8b1c	Screens off	Ekranlarni oʻchir
+ea86cb6b	Play on startup	Ochilganda ijro et
+ce22a94c	Music	Musiqa
+dbdf6da9	Rescan card	Kartani qayta oʻqi
+71d9be88	Toy leaflets	Yoʻriqnomalar
+d3295240	Show again	Yana koʻrsat
+523b497d	Songs	Qoʻshiqlar
+5a674186	Skipped files	Oʻtkazilgan fayllar
+e6d540cb	Version	Versiya
+e5cc1e81	Credits	Mualliflar
+f4946cf7	Sun	Yak
+ad469255	Mon	Dush
+852db12c	Tue	Sesh
+e779fe40	Wed	Chor
+97902b5f	Thu	Pay
+c9f69ea5	Fri	Jum
+d846a6d5	Sat	Shan
+ffc00c04	S	Y
+c478f24c	M	D
+776b0fae	T	S
+58944329	W	Ch
+5ca59b38	T	P
+39954888	F	J
+179aed30	S	Sh
+5f504f7e	Sunday	Yakshanba
+2f4b3608	Monday	Dushanba
+d4baf722	Tuesday	Seshanba
+c169060b	Wednesday	Chorshanba
+bda06ed3	Thursday	Payshanba
+2723f534	Friday	Juma
+056509cd	Saturday	Shanba
+39e588ca	January	Yanvar
+3f20382f	February	Fevral
+60b2c19d	March	Mart
+5a7ae229	April	Aprel
+cd07294d	May	May
+9c70e175	June	Iyun
+8292bdd0	July	Iyul
+68a3d5ba	August	Avgust
+54f5854b	September	Sentabr
+18428864	October	Oktabr
+71ac0e51	November	Noyabr
+5eab6985	December	Dekabr
+44e27259	Jan	yan
+c752e28e	Feb	fev
+4883b43e	Mar	mar
+28b555cc	Apr	apr
+b87e6be0	May	may
+508795b2	Jun	iyun
+c4042c89	Jul	iyul
+6bfc47ba	Aug	avg
+54b79b54	Sep	sen
+582f7302	Oct	okt
+99267dfa	Nov	noy
+8862411e	Dec	dek
+2ebf0162	Jan {0}	{0} yan
+77174ca3	Feb {0}	{0} fev
+7bd50f11	Mar {0}	{0} mar
+afb03789	Apr {0}	{0} apr
+5f5bf736	May {0}	{0} may
+95beb07f	Jun {0}	{0} iyun
+342ec836	Jul {0}	{0} iyul
+ab78615f	Aug {0}	{0} avg
+ccf37ce3	Sep {0}	{0} sen
+50aeed8d	Oct {0}	{0} okt
+e5dc20e3	Nov {0}	{0} noy
+47fa3649	Dec {0}	{0} dek
+3357807d	The graphics chip has stopped	Grafik chip toʻxtadi
+4e609a2b	Turn the console off and on again	Konsolni oʻchirib yoqing
+a37dc928	Details are saved on the SD card	Tafsilotlar SD kartaga yozildi
+7322cb91	Added	Qoʻshildi
+be0f0b3d	Add all	Barini qoʻsh
+d633b2e9	{0} song|{0} songs	{0} ta qoʻshiq|{0} ta qoʻshiq
+04862c81	{0} min	{0} daq
+d34cfd72	{0} h {1} min	{0} soat {1} daq
+57253e7b	{0} h	{0} soat
+66b36522	{0}, {1}	{1}, {0}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Oʻqilmoqda: {0}
+5cd4ecab	{0} added|{0} added	{0} ta qoʻshildi|{0} ta qoʻshildi
+a66992af	{0} song|{0} songs	{0} ta qoʻshiq|{0} ta qoʻshiq
+69b920a5	{0} album|{0} albums	{0} ta albom|{0} ta albom
+fdf57905	{0} artist|{0} artists	{0} ta ijrochi|{0} ta ijrochi
+8ca59c18	Stopped: too many files won't play	Ijro toʻxtadi: xato fayllar koʻp
+2ade8a90	Heavy for this 3DS: it may skip	Bu 3DSda ovoz uzilishi mumkin
+1c2e4bb0	Too much for this 3DS: the sound skips	Bu 3DS zoʻriqib, ovoz uzilyapti
+7205b718	No sound: restart the app	Ovoz yoʻq: ilovani qayta oching
+65e57abc	Paused: headphones unplugged	Pauza: quloqchin uzildi
+129b1184	Paused: closed without headphones	Pauza: quloqchinsiz yopildi
+371743e5	Unpacking · {0}%	Arxiv ochilmoqda · {0}%
+7aa8ca53	Going to {0} · {1}%	Oʻtish: {0} · {1}%
+1ea323cb	Card full	Karta toʻla
+b8a0aca7	Can't write to the card	Kartaga yozib boʻlmaydi
+787e25ca	No card	Karta yoʻq
+d4a8b5ef	{0} song added|{0} songs added	{0} ta yangi qoʻshiq|{0} ta yangi qoʻshiq
+d27df6fc	{0} song gone|{0} songs gone	{0} ta qoʻshiq yoʻqoldi|{0} ta qoʻshiq yoʻqoldi
+aafaec1e	Too many songs: some are left out	Qoʻshiq koʻp, ayrimlari tushib qoldi
+106756e5	Not enough memory	Xotira kam
+f9c88859	Not changed	Oʻzgarmadi
+544b16f4	Only {0} song saved|Only {0} songs saved	Faqat {0} ta qoʻshiq saqlandi|Faqat {0} ta qoʻshiq saqlandi
+440f2405	Timer: any button stops it	Taymerni istalgan tugma toʻxtatadi
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Budilnik: Y 5 daqiqaga suradi, qolganlari oʻchiradi
+a93616bc	File missing	Fayl yoʻq
+a7d07506	Password-protected	Parol bilan himoyalangan
+c3ba5d58	Split archive	Boʻlingan arxiv
+bda2c069	Format not supported	Format mos emas
+8a70480d	Damaged file	Buzuq fayl
+d57f2f0a	Can't read the card	Karta oʻqilmaydi
+5e3d869a	File too big	Fayl juda katta
+22b45a3f	Too heavy for this 3DS	Bu 3DS uchun juda ogʻir
+111d6ee9	Stopped	Toʻxtadi
+23e8202b	No answer from the camera	Kamera javob bermayapti
+059b4284	Photo not saved	Surat saqlanmadi
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X lentani oʻraydi, A suratga oladi. Qarash uchun darchaga teging
+36af5561	Tap its body and the lens looks at you	Korpusga teging: obyektiv sizga qaraydi
+fabe7c84	Tap a print to see it among the photos	Chiqqan suratga tegsangiz, u suratlar orasida ochiladi
+2496bf7c	Sorry!	Boʻsh
+aaa22f56	try again	yana sinang
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Dastani toʻliq bir marta aylantiring: kapsula chiqadi
+f9ce8184	Tap the slip to play the song on it	Yozilgan qoʻshiqni ijro etish uchun qogʻozga teging
+b8bce023	Tap the slip that stands in front to see the last capsule again	Oxirgi kapsulani yana koʻrish uchun oldindagi qogʻozga teging
+65d3616b	Draw circles on a hub to wind the tape	Lentani oʻrash uchun teshikda aylana chizing
+53775c1b	Drag it to turn it. Press X for side B	Sudrab aylantiring. B tomoni uchun X ni bosing
+6863914b	Tap the pencil to take it out, a hub to put it back	Chiqarish uchun qalamga, tiqish uchun teshikka teging
+479a2f58	Drag the case to turn it, tap it to open it	Gʻilofni sudrab aylantiring, tegib oching
+39a246e8	Turn the disc to wind. The red light is where it reads	Diskni burab oʻrang. Qizil chiroq oʻqish joyini koʻrsatadi
+f6f46365	Tap the pencil: the disc spins on it	Qalamga tegsangiz disk uning ustida aylanadi
+f974d706	Drag it to turn it. Tap the mat to put it straight	Sudrab aylantiring. Taglikka tegsangiz toʻgʻrilanadi
+da06911a	Tap the label: into the drive	Yorliqqa tegsangiz disk yurituvchiga kiradi
+70544adb	Slide the tab on the back: the label is locked	Orqadagi tilchani sursangiz yorliq qulflanadi
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y teskari qoʻyadi. Istalgan tomonga aylantirish uchun sudrang
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Kalitni burab qurasiz. Yogʻochga teging: boshqa kuy
+e3aabb60	Stickers from the drawer can take the snowman's place	Tortmadagi stikerlar qor odam oʻrnini egallashi mumkin
+de2d6386	Turn the ring: the pieces of glass tumble	Halqani aylantiring: shisha parchalari yumalaydi
+268b17d5	Lean the console: they fall to that side	Konsolni egang: ular oʻsha tomonga tushadi
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Shishaga teging: sakraydi. Sudrang: rasm siljiydi
+d439d81e	Tap a name: another kind of switch goes in	Nomga tegsangiz boshqa turdagi kalit qoʻyiladi
+daea3a55	Press slowly with the circle pad: its force is drawn	Circle Pad bilan sekin bosing: kuchi chiziladi
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Taglikni sudrab aylantiring, tegsangiz toʻgʻrilanadi
+ef80ffe9	Push the screen sideways or press X to rotate it	Boshini yonga suring yoki X bosing: ekran yotadi
+caa020ff	A connects to TENA, where the paper plane is	A qogʻoz samolyot turgan TENA ga ulaydi
+1c66d44f	Turn the crank, or wind the key on the left and let go	Dastani aylantiring yoki chapdagi kalitni burab qoʻyib yuboring
+50a7f2cb	Tap the name to choose from all the tunes	Barcha kuylardan tanlash uchun nomga teging
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Silindrga tegsangiz yoyiladi, oʻz kuyingizni tuzasiz
+9573a898	Make a new tune	Yangi kuy
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Savat toʻlgan. Bu kuy tashlansa, undagi eng eski narsa butunlay oʻchadi
+ef2ffafd	Keep	Qolsin
+32a0b1e3	Move to bin	Savatga
+cf901911	Tap the star on its strap: it becomes a heart	Bogʻichdagi yulduzga teging: u yurakka aylanadi
+c23b08f5	Closed, press the side button twice: it rings	Yopiq holda yon tugmani ikki marta bosing: jiringlaydi
+75f056db	Call 116 for the time. Hold * for silent mode	Vaqtni bilish uchun 116 ga qoʻngʻiroq qiling. Ovozsiz: * ni bosib turing
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Mikrofonga puflang. Chapdagi belgi sezgirlikni sozlaydi
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Munchoqqa teging: boshqa qogʻoz. Yonidagi choʻpga: boshqa choʻp
+52ddae9d	Drag the empty mat to turn all of it	Hammasini aylantirish uchun boʻsh taglikni sudrang
+a4e7f192	Best	Rekord
+6afa2686	The yellow pumps are strongest in the middle	Sariq nasoslar oʻrtasida eng kuchli
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Egish uchun koʻk chetini ushlang. Oʻqlar toʻntaradi
+640f8f62	The sign at the left: bubbles that rise to the song	Chapdagi belgi: qoʻshiq bilan koʻtariladigan pufakchalar
+8261e579	Take one end and swing it over to the side	Bir uchidan ushlab, yon tomonga oshiring
+46899043	Tap the box: to the stairs, then into two hands	Qutiga teging: zinaga, keyin ikki qoʻlga
+309958b4	Tap the cover: the spring takes its colors	Muqovaga tegsangiz, prujina uning ranglarini oladi
+bc21c7f3	The Red Bus	Qizil avtobus
+71b3a318	The Last Bus	Oxirgi avtobus
+024d617c	Hold one side down to see the next song	Keyingi qoʻshiqni koʻrish uchun bir tomonini bosib turing
+93c4ff65	Press A while you do: that song plays	Shu paytda A bosing: oʻsha qoʻshiq ijro etiladi
+a1023cbe	Drag the mat to turn it: there is print on the back	Aylantirish uchun taglikni sudrang: orqasida ham yozuv bor
+ded6bd62	Tap a lens to look inside	Ichiga qarash uchun linzaga teging
+4d8f6087	Pull the disc out at the top: the next one goes in	Diskni yuqoridan sugʻuring: keyingisi kiradi
+85a7ef89	The last disc has the photos from the disposable camera	Oxirgi diskda kamera suratlari bor
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	PC izla
+05024610	Check PC address	PC manzilini tekshir
+bfa0f815	PC address	PC manzili
+a2755184	Finding a PC	PC izlanmoqda
+2c5d3e26	Connecting	Ulanmoqda
+9f324b5b	Checking PC	PC tekshiruvi
+9d28b343	Checking pairing	Juftlik tekshiruvi
+8e58f378	Files	Fayllar
+d2b143e9	Connected	Ulandi
+25c77634	Sending to PC	PCga yuborilmoqda
+a384f813	Receiving from PC	PCdan olinmoqda
+bc036823	Syncing	Sinxronlash
+24236f0f	Checking SD	SD tekshiruvi
+fe83f5bb	Starting Wi-Fi	Wi-Fi yoqilmoqda
+0dafdc1f	Can't read SD	SD oʻqilmadi
+86a554bb	Damaged pairing	Juftlik buzilgan
+56ad8f28	Ready	Tayyor
+7a63052a	SD full	SD toʻla
+9b779eae	Invalid address	Xato manzil
+c83d08e3	Lid closed	Qopqoq yopiq
+64596711	Disconnected	Uzildi
+f5a516fa	Timed out	Vaqt tugadi
+620e1498	Link lost	Aloqa uzildi
+b2741042	Pairing mismatch	Boshqa PC bilan juft
+8111edb9	PC check failed	PC tasdiqlanmadi
+94ba738f	Link error	Aloqa xatosi
+fb9bec77	Wi-Fi setup	Wi-Fi sozlash
+e49f9f1d	Open Fliptune on PC	PCda Fliptuneni oching
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	PC bilan bir tarmoqda
+fe0a355a	Enter PC address	PC manzilini kiriting
+08a4a8a1	Check paired PC	Juft PCni tekshiring
+eff1bcbd	Then, on the PC	Qayta ulangach PCda
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	PCni uygʻoting
+f9fe4959	Restart Fliptune	Fliptuneni qayta oching
+8a09d020	Restart PC app	PCda qayta oching
+82af0255	Power off 3DS	3DSni oʻchiring
+fed499df	Check SD card	SD kartani tekshiring
+1f7c4704	Free space on SD	SDda joy oching
+22d7b86d	Reading pairing	Juftlik oʻqilmoqda
+f1132893	Paired PC	Juft PC
+d9ee79f0	Same network	Bir tarmoqda
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Tortma
+57ad8996	Tap the router	Routerga teging
+8d26e267	Tap Connect	«Ulan»ni bosing
+4fbe3254	Open PC app	PC ilovasini oching
+4799fe2c	Put SD in PC	SDni PCga taqing
+d98cfe06	SD back in 3DS	SDni 3DSga qaytaring
+f99456db	Turn 3DS on	3DSni yoqing
+f7752939	Done	Tayyor
+acb6d12a	SD error	SD xatosi
+05d16a7c	File exists	Fayl mavjud
+2c5aca8f	Canceled	Bekor qilindi
+72b5d522	Retry	Qayta
+af93bff1	Empty	Boʻsh
+6171b369	Copy failed	Nusxa olinmadi
+f4f511fa	Refused	Rad etildi
+46db8d0f	After pairing	Juftlangach
+ec9b5c5c	Canceling	Bekor qilinmoqda
+a02af55f	PC remote	PC pulti
+18c0283b	Left	Qoldi
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Roʻyxatlar solishtirilmoqda
+20db550d	Waiting for files	Fayllar kutilmoqda
+53107237	Song missing	Qoʻshiq topilmadi
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Hozir ijroda
+e0c1e7b6	Turn on sharing	Ulashishni yoqing
+51303b8e	No song	Qoʻshiq yoʻq
+5eb68023	Saved in Notes	Qaydlarga saqlandi
+dd73e98b	Note	Qayd
+743c9b01	PC on this network	Shu tarmoqdagi PC
+4bb30627	SD card	SD karta
+617927d4	SD paired	SD juftlandi
+7e228025	Not connected	Ulanmagan
+f4f38a86	Same network	Bir tarmoqda
+af9168c4	Retry link	Qayta ulan
+f3cc32ba	My address	Manzilim
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Bekor
+68de51cf	B  Disconnect	B  Uzish
+a7e04814	A  Check SD	A  SDni tekshir
+de2b6c35	A  Check SD	A  SDni tekshir
+c8a5d7a9	A  Connect	A  Ulan
+804b252a	Y  Setup	Y  Sozlash
+0b0e8adc	Y  Next steps	Y  Keyingi qadam
+f8365148	Y  Address	Y  Manzil
+f876949c	X  My PCs	X  PClarim
+3d298e92	B  Back	B  Orqaga
+da8bedc6	X  Remote	X  Pult
+be3d6aa6	A  Cancel	A  Bekor
+bf3731a7	Y  Resume	Y  Davom
+1b8c3ba2	Pause	Pauza
+8affd60e	Prev	Oldin
+30cc9b21	Mute	Ovozsiz
+48beea5c	Y  Cover	Y  Muqova
+c1941f68	Y  Lyrics	Y  Matn
+69afaf09	Close	Yop
+9977bce3	For	Kimga
+6468990c	Date	Sana
+37842c34	To side A	A tomonga
+c20c9dc2	To side B	B tomonga
+9b6dc52b	Play from here	Shu yerdan ijro et
+f3496563	Up	Tepaga
+8e84519c	Down	Pastga
+af183bf3	CD 80 min	CD 80 daq
+f4b8d838	Red	Qizil
+4af8c1a1	Blue	Koʻk
+e3b67b9a	Pink	Pushti
+ace358f8	Wine	Bordo
+43b67182	Undo	Qaytar
+5229ea91	Add this song	Shu qoʻshiqni qoʻsh
+ddfb61cd	Add the whole queue	Navbatni qoʻsh
+4d8750c5	Write a title	Nom yoz
+ccc6451b	Color	Rang
+602b80a1	New tape	Yangi kasseta
+7b8a0c0a	Eject	Chiqar
+a6f45917	Add songs	Qoʻshiq qoʻsh
+1c548bae	Play	Ijro
+e003cafd	More	Yana
+c0bc1fc9	Side A	A tomon
+ce8d2ff1	Side B	B tomon
+6b2d61c4	Empty book	Boʻsh kitob
+2305ee2c	Auto	Avto
+0b04acd4	Korean	Koreyscha
+392ce32c	Japanese	Yaponcha
+2ab6bf26	Chinese	Xitoycha
+fa02dedb	Western	Gʻarbiy
+4c14284a	Unfold the corner	Burchakni och
+37fd1e33	Fold the corner	Burchakni bukla
+e17e8c98	Contents	Mundarija
+67810239	Find	Izla
+d083dbe8	Enlarge	Kattalashtir
+ec803cf1	Wide	Keng
+f7d70fae	Paper	Qogʻoz
+440837a8	White	Oq
+58ed7e7a	Cream	Krem
+8af82e7b	Night	Tun
+880886e9	Hold sideways	Yon tutish
+5fbf63a1	Upper screen left	Yuqori ekran chapda
+348b9ded	Upper screen right	Yuqori ekran oʻngda
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Avtomatik varaqlash
+893952b1	Encoding	Kodlash
+80ce4695	Plain text	Oddiy matn
+454a0e98	Back to my place	Qolgan joyga qayt
+e5b90ec5	Not found	Topilmadi
+1c235732	Picture too big	Rasm juda katta
+9838525a	Picture not supported	Rasm mos emas
+2df465f7	Damaged picture	Buzuq rasm
+e89bc7d6	Password-protected	Parol bilan yopilgan
+87969544	View-only HWP	HWP faqat oʻqish uchun
+5cccd6d5	Old HWP document	Eski HWP hujjati
+85250d0d	Can't open RAR or 7Z	RAR va 7Z ochilmaydi
+771fbff5	Split ZIP file	Boʻlingan ZIP
+89ffe545	Compression not supported	Siqish usuli mos emas
+3eed62cd	Book too big	Kitob juda katta
+620799a1	Not on the card	Kartada yoʻq
+0b8abddb	No books	Kitob yoʻq
+741a9b54	Searching	Izlanmoqda
+545a48d8	{0} page|{0} pages	{0} bet|{0} bet
+e84361f3	New	Yangi
+903f2591	Start	Boshi
+c52f0dea	Page {0}	{0}-bet
+c933c53c	Folded corner	Buklangan burchak
+4352c79b	needs {0}	{0} kerak
+aa677505	up to {0} on this 3DS	bu 3DSda koʻpi {0}
+38033abe	up to {0} {1}	koʻpi {0} {1}
+04de6bbe	Can't read this file	Fayl oʻqilmaydi
+f34b1c2b	Film files	Video fayllar
+292ecf86	From the start	Boshidan
+441965f8	Subtitles	Subtitr
+4642599d	Subtitle time −0.5	Subtitr −0,5 s
+b07ac493	Subtitle time +0.5	Subtitr +0,5 s
+245f86fa	Picture	Tasvir
+a56325c2	3D	3D
+74850a15	Play anyway	Baribir ijro et
+944970e0	Rewind	Orqaga oʻra
+e9460db4	No films	Film yoʻq
+ae885513	Fill	Toʻldir
+fb816f4f	Fit	Sigʻdir
+e5c5feb6	L|R	L|R
+057362be	R|L	R|L
+a8a54994	T|B	T|P
+677ed328	B|T	P|T
+d9927230	Left | Right	Chap | Oʻng
+18154b3a	Right | Left	Oʻng | Chap
+4df61210	Top | Bottom	Tepa | Past
+707a08f2	Bottom | Top	Past | Tepa
+d7d00187	Subtitle time {0}	Subtitr {0} s
+01c38bf1	Quality	Sifat
+9ebb08a8	Reload	Yangila
+b8031bd6	Effects	Effektlar
+67661478	New copy	Yangi nusxa
+82e3622c	Rename	Nom ber
+57d3ee73	Unpin	Ajrat
+182440b5	Pin to song	Qoʻshiqqa bogʻla
+3855d14d	Bin	Savat
+414f4b9e	{0} s left	{0} s qoldi
+8c1bdcb6	{0} min left	{0} daq qoldi
+0c1459dd	High	Yuqori
+0334e6af	Standard	Oddiy
+1ade13e9	Too short	Juda qisqa
+3eea17df	End of tape	Lenta tugadi
+51509468	Stopped	Toʻxtadi
+7eb47e68	Mic stopped	Mikrofon uzildi
+a11d9294	Card too slow	Karta sekin
+d695dbac	Bad tape	Buzuq kasseta
+ce5bb871	Check card	Kartani tekshir
+dfda678b	Copying	Nusxa olinmoqda
+4e181063	Writing	Yozilmoqda
+1321a1de	Recording	Yozilmoqda
+59228aac	Blank tape	Boʻsh kasseta
+997111a1	Microphone	Mikrofon
+2bb3b499	Recording	Ovoz yozuvi
+c1ad667b	Tapes	Kasseta
+d7ae3c1b	No recordings	Yozuv yoʻq
+1bc57414	Recorder	Diktofon
+d98eefe4	No effect	Effektsiz
+631400ff	Slow	Sekin
+72f0038e	Fast	Tez
+21b16825	Reverse	Teskari
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Yoz
+f0b27561	Now playing	Hozir ijroda
+c59babfd	To do	Ishlar
+ec7f4215	Clipboard	Bufer
+c4395836	Omit password	Parolsiz saqla
+36e1d56f	Save password	Parolni saqla
+1312eb12	Scan now	Hozir oʻqi
+e32e9afd	Pick photo	Surat tanla
+617041ff	Flip cam	Almashtir
+b970804a	Make QR	QR yarat
+00ce08a3	Save note	Qaydni saqla
+f1bb18d8	Copy	Nusxa ol
+ef78eea9	Show QR	QR koʻrsat
+f437705d	Password	Parol
+4e327072	To-do list	Ishlarga
+761ff238	Back	Orqaga
+0faf3886	Previous	Oldingi
+dbf932d6	Paste	Joyla
+6e2c072b	Photo	Surat
+2054a828	Loading to-do list	Ishlar yuklanmoqda
+9b4f7466	No QR code found	QR kod topilmadi
+ddaf89bc	Already scanned	Avval oʻqilgan
+e0a8683c	Camera unavailable	Kamera ochilmadi
+2d4568ef	Note saved	Qayd saqlandi
+c22b95ca	Copied	Nusxa olindi
+28ea6981	Photo missing	Surat yoʻq
+860015ae	Note not saved	Qayd saqlanmadi
+b77f9aa9	Saving note	Qayd saqlanmoqda
+044e91fc	No text	Matn yoʻq
+cbee6f47	No songs	Qoʻshiq yoʻq
+3dea8ec2	Slide to scroll	Surib varaqlang
+a1667019	Scan complete	Oʻqildi
+86cc7683	Inner · Auto scan	Ichki · Avtomatik
+a50e2f97	Outer · Auto scan	Tashqi · Avtomatik
+e064a999	Making a QR code	QR kod yaratilmoqda
+ac1d1677	Scanning the photo	Suratda QR izlanmoqda
+701149b2	Try another photo	Boshqa surat tanlang
+f998a626	Scan a photo	Suratni skanerlash
+32797993	Frame the QR code	QR kodni ramkaga oling
+8199fce0	Text for your QR code	QR kod uchun matn
+f57d5a9c	To mixtape	Kassetaga
+7da157fb	Retry	Qayta
+22da10f5	Rescan	Qayta oʻqi
+1af0ea89	Name	Nom
+c4916c18	Email	E-pochta
+1299d6e8	Phone	Telefon
+b1b8061d	Address	Manzil
+74d1ddba	Start	Boshi
+2569ce06	End	Oxiri
+16aa0ee0	Place	Joy
+f025aa15	Text	Matn
+41e422a1	To	Kimga
+1cb27f6e	Other	Boshqa
+f63858e5	Text	Matn
+9ddca59f	Playlist	Roʻyxat
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontakt
+c5ec0806	Phone	Telefon
+ba0b03c4	Message	Xabar
+56ca7fa2	Location	Joylashuv
+5a3bea3e	Event	Tadbir
+b4b5c31a	Every song	Har qoʻshiqda
+d58450bc	Put in	Qoʻsh
+480466a8	Slide show	Slaydlar
+2084c79e	Cut a sticker	Stiker kes
+981e84a5	Adjust 3D	3Dni sozla
+b2444ffb	Back of the photo	Orqasi
+48bb3d88	Stop	Toʻxtat
+8a7e3f91	No photos	Surat yoʻq
+6252fc8b	Can't open this photo	Surat ochilmaydi
+0add3143	Again	Yana
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Suratlar
+6cdbbab4	Prints	Soni
+631f5514	From	Jild
+7e14af82	Not saved	Saqlanmadi
+4e511f37	Outer	Tashqi
+86f57894	Inner	Ichki
+df0f0a18	Curtain	Parda
+90bad9df	Decorate	Beza
+e95bd15d	Four	Toʻrtta
+b6657035	Single	Bitta
+b21535b4	Original	Asl
+265350c2	Shoot	Ol
+c6a7ac91	Cancel	Bekor
+e9faa5d9	Place	Joyla
+b5ee6fb9	Too long	Juda uzun
+31bcee53	Stickers	Stikerlar
+141cccd2	Pen	Ruchka
+bd35afd1	Glitter	Yaltiroq
+3c81867f	Text	Matn
+732419fc	Frames	Ramkalar
+fe70cb27	Film	Plyonka
+a63987bd	Redo	Takrorla
+b6856689	Hand	Dastxat
+e448aca9	Print	Bosma
+6f6c02d5	Bold	Qalin
+2623e702	Slow	Sekin
+25880ef8	Song length	Qoʻshiq
+2e55afd2	Pause	Pauza
+9048cf0a	Replay	Qayta koʻr
+42d3b358	Continue	Davom
+3a899fa7	White	Oq
+66723047	Lines	Chiziqli
+7352800e	Squares	Katak
+f4199c1a	Kraft	Jigarrang
+9cb4060a	Black	Qora
+adfc06c3	Chalkboard	Doska
+e500e222	Long	Uzun
+1319c8ef	Dots	Nuqta
+669c0145	Cover of the song	Qoʻshiq muqovasi
+491cdb63	Cover of the album	Albom muqovasi
+487d55c7	Back	Orqa
+5c6b59d3	Front	Old
+9f19cc53	Layers	Qatlamlar
+711da82a	Mirror drawing	Simmetrik chiz
+7cdaec2e	Show grid	Toʻrni koʻrsat
+810975fa	Use as cover	Muqova qil
+700f79c1	Replay drawing	Chizilishini koʻr
+823cec8b	New drawing	Yangi rasm
+aea79921	Hide other layer	Boshqa qatlamni yashir
+3fc18a38	Swap layers	Joyini almashtir
+a211854b	Merge layers	Qatlamlarni birlashtir
+b655a9e0	Clear this layer	Qatlamni tozala
+a77e7269	Flip horizontally	Gorizontal oʻgir
+0f55eacd	Flip vertically	Vertikal oʻgir
+8b5b9cec	Layer depth	Qatlam chuqurligi
+edffea33	Trace over it	Ustidan chiz
+2a27c7d3	Paste into drawing	Rasmga joyla
+ba5c4e93	Remove photo below	Tagdagi suratni ajrat
+1395c316	This song	Shu qoʻshiq
+978573c0	This album	Shu albom
+f5c976a3	Not a cover	Muqova emas
+90f4c870	Flip	Oʻgir
+30ea3f06	Duplicate	Koʻpaytir
+8f0d2382	Save as stamp	Muhr qilib saqla
+9a585c92	Line	Chiziq
+24f744bf	Box	Toʻrtburchak
+3bf6801e	Circle	Doira
+f4d40170	Filled box	Toʻla toʻrtburchak
+88328d5b	Filled circle	Toʻla doira
+c3871605	Throw away stamp	Muhrni tashla
+54a024a8	Can't open this drawing	Rasm ochilmaydi
+1132e0a4	Turn	Bur
+bdc8e391	None yet	Hali yoʻq
+cb44c124	My own	Oʻzimniki
+fca26103	CRAYONS	MUM QALAMLAR
+ec176ae7	New page	Yangi bet
+153ba88d	Speed	Tezlik
+bd361a66	See-through pages	Shaffof betlar
+bb32cc88	New flipbook	Yangi flipbuk
+ec813518	Follow the song	Qoʻshiqqa mos
+139f8e73	Songs of {0}	Qoʻshiqlar: {0}
+dbf945e9	Count plays	Ijrolarni sana
+dd60cb70	{0} day|{0} days	{0} kun|{0} kun
+4532a09e	{0} time|{0} times	{0} marta|{0} marta
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Yirtib ol
+769bb516	Clear memory	Xotirani tozala
+89c14991	Can't divide by 0	0 ga boʻlib boʻlmaydi
+4007bf08	Over 12 digits	12 raqamdan ortiq
+048f8f49	No date	Sanasiz
+8e14c0ca	This day	Shu kunga
+d2b8e5af	Sticky note	Yopishqoq qayd
+b02e2cb4	Drawing	Rasm
+0f34aa8c	Diary	Kundalik
+8533633f	Flipbook	Flipbuk
+9573ac14	Voice	Ovoz
+ac272c44	Today	Bugun
+98e618fa	Previous month	Oldingi oy
+284fe4ae	Next month	Keyingi oy
+e03b9a43	To-do for this day	Kun ishlari
+5b45e5a0	Special day	Yillik sana
+f95bcdce	Today	Bugun
+c2e4f916	in {0} day|in {0} days	{0} kundan keyin|{0} kundan keyin
+868ea4a8	{0} day ago|{0} days ago	{0} kun oldin|{0} kun oldin
+6a570f90	{0}/{1}	{1}.{0}
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Bir bor
+7ab3f15e	Every day	Har kuni
+c3133494	Mon-Fri	Dush–Jum
+c6f23d62	Sat, Sun	Shan, Yak
+51c96aab	Snooze	Kechiktir
+97ba37f1	in {0} min	{0} daq soʻng
+9f729c7a	in {0} h {1} min	{0} soat {1} daq soʻng
+efb7d464	in {0} d {1} h	{0} kun {1} soat
+ffb8927e	with music	musiqa bilan
+fc9f2121	with the bell	qoʻngʻiroq bilan
+d54bf80a	Wake with the bell	Qoʻngʻiroq bilan uygʻot
+084e08df	Wake with music	Musiqa bilan uygʻot
+923cd81b	HOUR	SOAT
+c660918f	MIN	DAQ
+fe17feb5	ON	YONIQ
+1a171ea5	OFF	OʻCHIQ
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	FAQAT ILOVA OCHIQ BOʻLSA JIRINGLAYDI
+7a09c413	Special days	Sanalar
+94d68eb8	Yearly	Har yili
+d859ddea	Delete	Oʻchir
+8e9fc432	List is full	Roʻyxat toʻla
+6464a35e	New entry	Yangi yozuv
+cd019675	Clear done	Bitganlarni oʻchir
+dba3c44e	Every year	Har yili
+57bb9e75	Send as QR	QR qilib yubor
+3612e6ee	Scan a QR code	QR oʻqi
+00e6d0d7	Ring the bell	Qoʻngʻiroq chal
+5716e4e8	Play music	Musiqa chal
+f2b9779b	Once more	Yana
+d443aa6b	Reset	Nolla
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	DAVRA / NOL
+c35a0180	START / STOP	BOSHLA / TOʻXTA
+15799445	Sticky	Yopishqoq
+c97cdda4	Draw	Rasm
+068653ea	Flip	Flip
+3f62a771	No date	Sanasiz
+2dd26d62	Delete for good	Butunlay oʻchir
+ee024a9b	Restore	Tikla
+bdd792a7	Open	Och
+bce3087e	Song at the time	Oʻsha paytdagi qoʻshiq
+a17fb97b	Weather	Ob-havo
+0e59a57e	Stamp	Muhr
+41349dca	Add a photo	Surat yopishtir
+0f5d41f0	Previous page	Oldingi bet
+999af100	Next page	Keyingi bet
+e2d87b2e	Another day	Boshqa kun
+b9da9427	Sunny	Quyoshli
+3504120d	Cloudy	Bulutli
+2614f826	Rain	Yomgʻir
+4b426d8c	Snow	Qor
+d69ab96c	Wind	Shamol
+09bae0fe	Fill	Toʻliq
+8c322f4d	Left	Chapda
+ada46e27	Right	Oʻngda
+5cf997cc	Very good	Barakalla
+9a7a61bd	Great!	Ajoyib!
+1975a5bc	Super!	Zoʻr!
+1edc8517	Thank you	Rahmat
+b162d1d5	Keep going	Davom et
+a0a16c46	{1}, {0}	{0}-yil {1}
+592b558e	Picture diary	Rasmli kundalik
+7f16b5a4	Today’s entry	Bugungi yozuv
+769b0094	Can't open	Ochilmaydi
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Harf kataklari
+110142b5	Blank	Boʻsh
+cc1ad87c	Saved as UTF-8	UTF-8 qilib saqlandi
+75cee92d	Redo	Takrorla
+85f37037	Select all	Hammasini tanla
+1c233f60	Remove photo	Suratni ajrat
+c05be597	Attach photo	Surat biriktir
+030000c4	Phone	Telefon
+31a1d58d	Computer	Kompyuter
+de8e9348	Keyboard	Tugmalar
+d1f15a88	New sheet	Yangi varaq
+9e87101a	The photo is in the drawer	Surat tortmada
+6f027b4c	The sheet is full	Varaq toʻla
+f4b47139	Text too long to edit	Matn tahrirlash uchun juda uzun
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	Qayerga
+eb63e275	Stick	Yopishtirish
+cc1054d8	Erase the time	Vaqtni oʻchir
+5ff4b134	Erase all times	Barcha vaqtni oʻchir
+aef4c25e	Plays the music on your SD card	SD kartadagi musiqani ijro etadi
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune ochilmadi. Ilovani SD kartaga qayta nusxalang.

@@ -1,0 +1,7 @@
+wait 2s
+shot start
+touch 160 134 for 60ms
+press A
+pad 0.8 0 for 1s
+wait 1s
+shot after

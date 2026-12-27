@@ -1,0 +1,72 @@
+# Test-only LCD service. A normal unarmed run exercises the real service adapter separately.
+wait 9s
+lcd model
+touch 96 14
+wait 1s
+press A
+wait 3s
+touch 32 14
+wait 1s
+# This short test queue ends near the first lid close. Keep playing through the entire trial.
+touch 36 216
+wait 500ms
+expect playing
+expect lcd 7
+shot before
+# Default 60-second idle timeout; the OS still reports the panel itself powered.
+wait 64s
+expect lcd 4
+lcd miss
+touch 288 14
+wait 1s
+expect lcd 7
+expect lost_wakes 1
+expect full_wakes 0
+expect page 0
+expect playing
+shot awake
+# Manual dim, then three ineffective acknowledgments. HOME must restore both before returning control.
+press START
+wait 1s
+expect lcd 4
+lcd stuck
+away home
+wait 1s
+expect lcd 7
+expect lost_wakes 4
+expect full_wakes 1
+wait 3s
+expect playing
+expect lcd 7
+shot home
+# Lid and APT sleep are separate notifications.
+plug in
+wait 2s
+lid close
+wait 1s
+expect lcd 4
+expect playing
+lid open
+wait 2s
+expect lcd 7
+expect playing
+# With sound paused the application allows the real console to enter sleep.
+press A
+wait 1s
+expect stopped
+lid close
+wait 3s
+expect lcd 4
+away asleep
+wait 3s
+lid open
+wait 2s
+expect lcd 7
+expect stopped
+press A
+wait 2s
+expect playing
+expect gaps 0
+shot opened
+look
+close

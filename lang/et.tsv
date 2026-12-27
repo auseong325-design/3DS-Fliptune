@@ -1,0 +1,852 @@
+key	English	Estonian
+# term: song = lugu
+# term: artist = esitaja
+# term: album = album
+# term: cover = kaanepilt
+# term: playlist = esitusloend
+# term: library = kogu
+# term: queue = järjekord
+# term: drawer = sahtel
+# term: settings = seaded
+# term: favorites = lemmikud
+# term: shuffle, mix = sega
+# term: repeat = korda
+# term: lyrics = sõnad
+# term: sound effect = heliefekt
+# term: file = fail
+# term: folder = kaust
+# term: card = kaart
+# term: console = konsool
+# term: screen = ekraan
+# term: screen saver = ekraanisäästja
+# term: memory = mälu
+# term: PC = arvuti
+# term: Wi-Fi = Wi-Fi
+# term: connect, connection = ühenda, ühendus
+# term: pairing = sidumine
+# term: save, saved = salvesta, salvestatud
+# term: add, added = lisa, lisatud
+# term: remove = eemalda
+# term: throw away, bin = viska ära, prügikast
+# term: delete = kustuta
+# term: tape = kassett
+# term: recording = salvestis
+# term: note, slip, sticky notes = märge, sedel, märkmepaberid
+# term: to do = tööd
+# term: drawing, picture, photo = joonistus, pilt, foto
+# term: sticker, stamp = kleebis, tempel
+# term: flip book = animatsioon
+b0ac4196	Play	Mängib
+dca0f492	Library	Kogu
+4a7df85b	Queue	Järjekord
+d93fcbe7	Drawer	Sahtel
+5762abce	Settings	Seaded
+09a505fe	Albums	Albumid
+40f520f0	Songs	Lood
+acf5733c	Artists	Esitajad
+4e62646f	Genres	Žanrid
+c89b7ad3	Folders	Kaustad
+6e593284	Playlists	Loendid
+9c925cbd	Favorites	Lemmikud
+dd21a09f	Recent	Hiljuti
+f5c00cc1	No genre	Žanrita
+0aa5c914	All	Kõik
+e9fe8722	Shuffle	Sega
+d4cf0761	Clear	Tühjaks
+7d4b1c10	Clear?	Tühjaks?
+4d54bf84	Save	Salvesta
+5f4c0b45	Saved	Valmis
+45121a44	Edit	Muuda
+0545aeff	Add	+
+0649fc0e	Done	Valmis
+aa54a45c	New playlist	Uus esitusloend
+fc58196b	Next	Järgm.
+f851b767	Added	Valmis
+bff2131e	Next	Järgm.
+78832f38	Remove	Eemalda
+90d8f41a	Throw away	Viska ära
+936b8a09	Throw away?	Viska ära?
+bd2457bd	↑ Up	↑ Üles
+95acfad7	Repeat	Korda
+8b0eef2f	Shuffle	Sega
+61850eba	Lyrics	Sõnad
+16a632e5	Menu	Menüü
+f9c73a65	Off	Väljas
+1e183115	On	Sees
+d268f633	All	Kõik
+4462ef40	One	Üks
+44462428	Go to album	Ava album
+8ccb4efc	Lyrics timing	Sõnade ajastus
+16c64ac2	A-B repeat	Korda A-B
+4da8fe75	Sleep timer	Unetaimer
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Pärast seda lugu
+e94d12a0	Song info	Loo info
+9103b524	Title	Pealkiri
+8fc8b527	Artist	Esitaja
+e94a18b9	Album	Album
+19a2aac6	Year	Aasta
+37e51c67	Track	Rada
+414ecb27	Length	Kestus
+20a96629	Format	Vorming
+4a5769b2	Folder	Kaust
+443cdaf8	File	Fail
+eb81196c	No music on the card	Kaardil pole muusikat
+a6d6f1ea	No favorites	Lemmikuid pole
+df4e6401	Nothing played yet	Midagi pole veel mängitud
+1d22518f	No playlists	Esitusloendeid pole
+45477f02	Empty queue	Järjekord on tühi
+ce5ef316	Empty playlist	Tühi loend
+58fa0411	Empty folder	Tühi kaust
+0b7aa466	No matches	Vasteid pole
+5f44dbeb	Not playing	Midagi ei mängi
+7e19ca2b	Can't play this file	Faili ei saa esitada
+f8b23184	Loading	Lugemine…
+3a3f5905	Space	Tühik
+125792f3	Show	Näita
+ea67eccc	Screen	Ekraan
+16ba6df0	Sound	Heli
+6b12c152	Controls	Juhtimine
+93d78b97	Card	Kaart
+fb1e7d43	Theme	Teema
+681bb438	Language	Keel
+8e70aaed	Console language	Konsooli keel
+9ca447ae	Text size	Teksti suurus
+16cde6ad	Normal	Tavaline
+8a398253	Large	Suur
+0b2197ad	3D depth	3D-sügavus
+c5bd0f9c	Tilt to shine	Läige kallutamisel
+af1f5132	Movement	Liikumine
+e2adfef1	Screen off	Ekraan välja
+209990ca	Never	Ei lülitu
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Ekraanisäästja
+7271bc38	Clock	Kell
+f6b3cdf4	Song	Lugu
+789e4c45	Analog	Osutid
+75c1529d	Record	Plaat
+6138ac02	Night sky	Öötaevas
+3762f45c	Cassette	Kassett
+b482ae2c	Water clock	Veekell
+0b1d47ea	X  Turn off saver	X  Lülita säästja välja
+c22d431f	Screen saver off	Ekraanisäästja väljas
+497cbe71	Startup	Käivitus
+8c339a12	Sticky notes	Märkmesedelid
+a32d955c	Open	Avatud
+3db43b04	Folded	Volditud
+ad8e9c6d	Add a note	Lisa sedel
+56bd87e0	Picture	Pilt
+6c74bf83	With sound	Heliga
+8c29ad46	Clicks	Klõpsud
+8ea54697	Paused	Pausil
+dbbfd32c	Soft	Vaikne
+4bf7bdd3	Equalizer	Ekvalaiser
+5f8118ac	Upper screen	Ülaekraan
+ce27a3e0	Wheel	Ratas
+96764664	List view	Loend
+98188795	Scene	Stseen
+2d744d74	Cover	Kaanepilt
+340bd0fa	Spectrum	Spekter
+cf44c376	Bass	Bass
+11a8c3ba	Treble	Kõrged
+295ca464	Vocal	Laul
+f2de9e5b	Late night	Öörežiim
+4ef7dcf6	Headphones	Kõrvaklapid
+bdc12df2	Speakers	Kõlarid
+bd129cdf	Custom	Kohandatud
+13107d1c	Volume leveling	Helitugevuse ühtlustus
+336ab123	Song	Lugu
+136293be	Sound mode	Heliefekt
+ef886534	Radio	Raadio
+c14394c8	Tape	Lint
+ec06de2f	8-bit	8-bitine
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Väljund
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Kirjutuskäsi
+f2cd84e0	Right	Parem
+3c714f08	Left	Vasak
+bc7c68c7	L/R when closed	L/R suletud kaanega
+79225879	Hold L	Hoia L
+ff3d72a9	Hold R	Hoia R
+cf5af281	Hold ZL	Hoia ZL
+5d5677b1	Hold ZR	Hoia ZR
+cec9b587	Default	Vaikimisi
+d87eda32	None	Puudub
+8be861c8	Play/pause	Esita/paus
+265341c8	Previous	Eelmine
+b0bea80c	Next	Järgmine
+4071e277	Back 5 s	5 s tagasi
+feb2028f	Forward 5 s	5 s edasi
+516c5a1c	Favorite	Lemmik
+8075716e	Search	Otsi
+3afc8b1c	Screens off	Ekraanid välja
+ea86cb6b	Play on startup	Esita käivitamisel
+ce22a94c	Music	Muusika
+dbdf6da9	Rescan card	Loe kaart uuesti
+71d9be88	Toy leaflets	Juhendid
+d3295240	Show again	Näita uuesti
+523b497d	Songs	Lood
+5a674186	Skipped files	Vahele jäetud
+e6d540cb	Version	Versioon
+e5cc1e81	Credits	Litsentsid
+f4946cf7	Sun	P
+ad469255	Mon	E
+852db12c	Tue	T
+e779fe40	Wed	K
+97902b5f	Thu	N
+c9f69ea5	Fri	R
+d846a6d5	Sat	L
+ffc00c04	S	P
+c478f24c	M	E
+776b0fae	T	T
+58944329	W	K
+5ca59b38	T	N
+39954888	F	R
+179aed30	S	L
+5f504f7e	Sunday	pühapäev
+2f4b3608	Monday	esmaspäev
+d4baf722	Tuesday	teisipäev
+c169060b	Wednesday	kolmapäev
+bda06ed3	Thursday	neljapäev
+2723f534	Friday	reede
+056509cd	Saturday	laupäev
+39e588ca	January	jaanuar
+3f20382f	February	veebruar
+60b2c19d	March	märts
+5a7ae229	April	aprill
+cd07294d	May	mai
+9c70e175	June	juuni
+8292bdd0	July	juuli
+68a3d5ba	August	august
+54f5854b	September	september
+18428864	October	oktoober
+71ac0e51	November	november
+5eab6985	December	detsember
+44e27259	Jan	jaan
+c752e28e	Feb	veebr
+4883b43e	Mar	märts
+28b555cc	Apr	apr
+b87e6be0	May	mai
+508795b2	Jun	juuni
+c4042c89	Jul	juuli
+6bfc47ba	Aug	aug
+54b79b54	Sep	sept
+582f7302	Oct	okt
+99267dfa	Nov	nov
+8862411e	Dec	dets
+2ebf0162	Jan {0}	{0}. jaan
+77174ca3	Feb {0}	{0}. veebr
+7bd50f11	Mar {0}	{0}. märts
+afb03789	Apr {0}	{0}. apr
+5f5bf736	May {0}	{0}. mai
+95beb07f	Jun {0}	{0}. juuni
+342ec836	Jul {0}	{0}. juuli
+ab78615f	Aug {0}	{0}. aug
+ccf37ce3	Sep {0}	{0}. sept
+50aeed8d	Oct {0}	{0}. okt
+e5dc20e3	Nov {0}	{0}. nov
+47fa3649	Dec {0}	{0}. dets
+3357807d	The graphics chip has stopped	Graafikakiip ei vasta
+4e609a2b	Turn the console off and on again	Lülita konsool välja ja uuesti sisse
+a37dc928	Details are saved on the SD card	Üksikasjad on SD-kaardil
+7322cb91	Added	Lisatud
+be0f0b3d	Add all	+ Kõik
+d633b2e9	{0} song|{0} songs	{0} lugu|{0} lugu
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} t {1} min
+57253e7b	{0} h	{0} t
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Lugemine: {0}
+5cd4ecab	{0} added|{0} added	Lisatud {0}|Lisatud {0}
+a66992af	{0} song|{0} songs	{0} lugu|{0} lugu
+69b920a5	{0} album|{0} albums	{0} album|{0} albumit
+fdf57905	{0} artist|{0} artists	{0} esitaja|{0} esitajat
+8ca59c18	Stopped: too many files won't play	Peatatud: liiga palju esitusvigu
+2ade8a90	Heavy for this 3DS: it may skip	Sellel 3DS-il võib heli hakkida
+1c2e4bb0	Too much for this 3DS: the sound skips	Heli hakib: 3DS on ülekoormatud
+7205b718	No sound: restart the app	Heli pole: taaskäivita rakendus
+65e57abc	Paused: headphones unplugged	Paus: kõrvaklapid eemaldatud
+129b1184	Paused: closed without headphones	Paus: kaas suleti ilma kõrvaklappideta
+371743e5	Unpacking · {0}%	Lahtipakkimine · {0}%
+7aa8ca53	Going to {0} · {1}%	Liikumine: {0} · {1}%
+1ea323cb	Card full	Kaart täis
+b8a0aca7	Can't write to the card	Kaardile ei saa kirjutada
+787e25ca	No card	Kaarti pole
+d4a8b5ef	{0} song added|{0} songs added	{0} uus lugu|{0} uut lugu
+d27df6fc	{0} song gone|{0} songs gone	{0} lugu puudu|{0} lugu puudu
+aafaec1e	Too many songs: some are left out	Liiga palju lugusid: osa jäi välja
+106756e5	Not enough memory	Mälu ei jätku
+f9c88859	Not changed	Muutmata
+544b16f4	Only {0} song saved|Only {0} songs saved	Salvestati vaid {0} lugu|Salvestati vaid {0} lugu
+440f2405	Timer: any button stops it	Taimeri peatab iga nupp
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Äratus: Y lükkab 5 min edasi, teised peatavad
+a93616bc	File missing	Fail puudub
+a7d07506	Password-protected	Parooliga kaitstud
+c3ba5d58	Split archive	Tükeldatud arhiiv
+bda2c069	Format not supported	Vormingut ei toetata
+8a70480d	Damaged file	Vigane fail
+d57f2f0a	Can't read the card	Kaarti ei saa lugeda
+5e3d869a	File too big	Liiga suur fail
+22b45a3f	Too heavy for this 3DS	Sellele 3DS-ile liiga raske
+111d6ee9	Stopped	Peatatud
+23e8202b	No answer from the camera	Kaamera ei vasta
+059b4284	Photo not saved	Fotot ei salvestatud
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X kerib filmi, A pildistab. Läbi vaatamiseks puuduta väikest akent
+36af5561	Tap its body and the lens looks at you	Puuduta kaamerat: objektiiv pöördub sinu poole
+fabe7c84	Tap a print to see it among the photos	Puuduta pilti, et näha seda fotode seas
+2496bf7c	Sorry!	Tühi
+aaa22f56	try again	proovi uuesti
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Keera vänta terve ring ja kapsel tuleb välja
+f9ce8184	Tap the slip to play the song on it	Sedelil oleva loo esitamiseks puuduta sedelit
+b8bce023	Tap the slip that stands in front to see the last capsule again	Viimase kapsli uuesti nägemiseks puuduta ees seisvat sedelit
+65d3616b	Draw circles on a hub to wind the tape	Lindi kerimiseks joonista augu sees ringe
+53775c1b	Drag it to turn it. Press X for side B	Pööramiseks lohista. B-poole jaoks vajuta X
+6863914b	Tap the pencil to take it out, a hub to put it back	Pliiatsi eemaldamiseks puuduta seda, tagasi panemiseks auku
+479a2f58	Drag the case to turn it, tap it to open it	Pööramiseks lohista karpi, avamiseks puuduta seda
+39a246e8	Turn the disc to wind. The red light is where it reads	Kerimiseks pööra plaati. Punane tuli näitab lugemiskohta
+f6f46365	Tap the pencil: the disc spins on it	Puuduta pliiatsit ja plaat hakkab sellel pöörlema
+f974d706	Drag it to turn it. Tap the mat to put it straight	Pööramiseks lohista. Otseks seadmiseks puuduta alust
+da06911a	Tap the label: into the drive	Puuduta silti, et ketas lugejasse panna
+70544adb	Slide the tab on the back: the label is locked	Sildi lukustamiseks lükka tagakülje liugurit
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y pöörab selle pea peale. Igas suunas pööramiseks lohista
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Üles keeramiseks pööra võtit. Teise viisi jaoks puuduta puitu
+e3aabb60	Stickers from the drawer can take the snowman's place	Sahtli kleebised võivad võtta lumememme koha
+de2d6386	Turn the ring: the pieces of glass tumble	Keera rõngast: klaasitükid veerevad
+268b17d5	Lean the console: they fall to that side	Kalluta konsooli: need kukuvad sinnapoole
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Puuduta klaasi: need hüppavad. Lohista: pilt liigub
+d439d81e	Tap a name: another kind of switch goes in	Lüliti vahetamiseks puuduta nime
+daea3a55	Press slowly with the circle pad: its force is drawn	Vajuta ringpadjaga aeglaselt: jõud joonistub välja
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Pööramiseks lohista alust. Otseks seadmiseks puuduta alust
+ef80ffe9	Push the screen sideways or press X to rotate it	Lükka pea küljele või vajuta X: ekraan läheb pikali
+caa020ff	A connects to TENA, where the paper plane is	A loob ühenduse TENAga, kus on paberlennuk
+1c66d44f	Turn the crank, or wind the key on the left and let go	Keera vänta või keera vasakul olevast võtmest vedru üles
+50a7f2cb	Tap the name to choose from all the tunes	Kõigi viiside seast valimiseks puuduta nime
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Puuduta silindrit: see rullub lahti ja saad ise viisi teha
+9573a898	Make a new tune	Uus viis
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Prügikast on täis. Kui see viis sinna läheb, kaob vanim asi seal jäädavalt
+ef2ffafd	Keep	Hoia
+32a0b1e3	Move to bin	Prügikasti
+cf901911	Tap the star on its strap: it becomes a heart	Puuduta paela otsas tähte: sellest saab süda
+c23b08f5	Closed, press the side button twice: it rings	Suletuna vajuta külgnuppu kaks korda: see heliseb
+75f056db	Call 116 for the time. Hold * for silent mode	Kellaaja jaoks helista 116. Hääletu režiim: hoia * all
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Puhu mikrofoni. Vasakul olev märk seab tundlikkuse
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Puuduta helmest: teine paber. Puuduta pulka selle kõrval: teine pulk
+52ddae9d	Drag the empty mat to turn all of it	Kõige pööramiseks lohista tühja alust
+a4e7f192	Best	Rekord
+6afa2686	The yellow pumps are strongest in the middle	Kollased pumbad on keskelt kõige tugevamad
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Kallutamiseks hoia sinist serva. Ümberpööramiseks puuduta nooli
+640f8f62	The sign at the left: bubbles that rise to the song	Märk vasakul: mullid, mis tõusevad loo järgi
+8261e579	Take one end and swing it over to the side	Võta ühest otsast ja viska see kõrvale
+46899043	Tap the box: to the stairs, then into two hands	Puuduta karpi: trepile, siis kahte kätte
+309958b4	Tap the cover: the spring takes its colors	Puuduta kaanepilti: vedru võtab selle värvid
+bc21c7f3	The Red Bus	Punane buss
+71b3a318	The Last Bus	Viimane buss
+024d617c	Hold one side down to see the next song	Järgmise loo nägemiseks hoia ühte külge all
+93c4ff65	Press A while you do: that song plays	Vajuta samal ajal A: see lugu mängib
+a1023cbe	Drag the mat to turn it: there is print on the back	Pööramiseks lohista alust: ka tagaküljel on tekst
+ded6bd62	Tap a lens to look inside	Sisse vaatamiseks puuduta läätse
+4d8f6087	Pull the disc out at the top: the next one goes in	Tõmba ketas ülevalt välja: järgmine läheb sisse
+85a7ef89	The last disc has the photos from the disposable camera	Viimasel kettal on kaameraga tehtud fotod
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Leia arvuti
+05024610	Check PC address	Kontrolli aadressi
+bfa0f815	PC address	Arvuti aadress
+a2755184	Finding a PC	Otsin arvutit…
+2c5d3e26	Connecting	Ühendan…
+9f324b5b	Checking PC	Kontrollin arvutit…
+9d28b343	Checking pairing	Kontrollin sidumist…
+8e58f378	Files	Failid
+d2b143e9	Connected	Ühendatud
+25c77634	Sending to PC	Saadan arvutisse…
+a384f813	Receiving from PC	Võtan arvutist vastu…
+bc036823	Syncing	Sünkroonin
+24236f0f	Checking SD	Kontrollin SD-d…
+fe83f5bb	Starting Wi-Fi	Käivitan Wi-Fi…
+0dafdc1f	Can't read SD	SD lugemisviga
+86a554bb	Damaged pairing	Sidumisviga
+56ad8f28	Ready	Valmis
+7a63052a	SD full	SD täis
+9b779eae	Invalid address	Vigane aadress
+c83d08e3	Lid closed	Kaas kinni
+64596711	Disconnected	Ühendus suletud
+f5a516fa	Timed out	Aeg läbi
+620e1498	Link lost	Side katkes
+b2741042	Pairing mismatch	Seotud teise arvutiga
+8111edb9	PC check failed	Arvuti kontroll nurjus
+94ba738f	Link error	Sideviga
+fb9bec77	Wi-Fi setup	Wi-Fi seaded
+e49f9f1d	Open Fliptune on PC	Ava arvutis Fliptune
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Arvutiga samas võrgus
+fe0a355a	Enter PC address	Sisesta arvuti aadress
+08a4a8a1	Check paired PC	Kontrolli seotud arvutit
+eff1bcbd	Then, on the PC	Arvutis pärast taasühendust
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Ärata arvuti
+f9fe4959	Restart Fliptune	Taaskäivita Fliptune
+8a09d020	Restart PC app	Taaskäivita arvutiäpp
+82af0255	Power off 3DS	Lülita 3DS välja
+fed499df	Check SD card	Kontrolli SD-kaarti
+1f7c4704	Free space on SD	Vabasta SD-l ruumi
+22d7b86d	Reading pairing	Loen seost…
+f1132893	Paired PC	Seotud arvuti
+d9ee79f0	Same network	Sama võrk
+9725d225	PC · Connect	Arvuti · Connect
+551dfce9	3DS · Drawer	3DS · Sahtel
+57ad8996	Tap the router	Puuduta ruuterit
+8d26e267	Tap Connect	Puuduta „Ühenda“
+4fbe3254	Open PC app	Ava arvutiäpp
+4799fe2c	Put SD in PC	Pane SD arvutisse
+d98cfe06	SD back in 3DS	SD tagasi 3DS-i
+f99456db	Turn 3DS on	Lülita 3DS sisse
+f7752939	Done	Valmis
+acb6d12a	SD error	SD viga
+05d16a7c	File exists	Fail on olemas
+2c5aca8f	Canceled	Tühistatud
+72b5d522	Retry	Uuesti
+af93bff1	Empty	Tühi
+6171b369	Copy failed	Kopeerimisviga
+f4f511fa	Refused	Keeldutud
+46db8d0f	After pairing	Pärast sidumist
+ec9b5c5c	Canceling	Tühistan…
+a02af55f	PC remote	Arvuti pult
+18c0283b	Left	Jäänud
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Võrdlen loendeid…
+20db550d	Waiting for files	Ootan faile…
+53107237	Song missing	Lugu puudub
+1d2ead66	PC app · Connect	Arvutiäpp · Connect
+dfc1a913	Now playing	Praegu mängib
+e0c1e7b6	Turn on sharing	Luba jagamine
+51303b8e	No song	Lugu pole
+5eb68023	Saved in Notes	Märge salvestatud
+dd73e98b	Note	Märge
+743c9b01	PC on this network	Arvuti selles võrgus
+4bb30627	SD card	SD-kaart
+617927d4	SD paired	SD seotud
+7e228025	Not connected	Ühenduseta
+f4f38a86	Same network	Sama võrk
+af9168c4	Retry link	Ühenda taas
+f3cc32ba	My address	Minu aadress
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Loobu
+68de51cf	B  Disconnect	B  Katkesta
+a7e04814	A  Check SD	A  Kontrolli SD-d
+de2b6c35	A  Check SD	A  Kontrolli SD-d
+c8a5d7a9	A  Connect	A  Ühenda
+804b252a	Y  Setup	Y  Seadista
+0b0e8adc	Y  Next steps	Y  Edasi
+f8365148	Y  Address	Y  Aadress
+f876949c	X  My PCs	X  Mu arvutid
+3d298e92	B  Back	B  Tagasi
+da8bedc6	X  Remote	X  Pult
+be3d6aa6	A  Cancel	A  Loobu
+bf3731a7	Y  Resume	Y  Jätka
+1b8c3ba2	Pause	Paus
+8affd60e	Prev	Eelm.
+30cc9b21	Mute	Vaigista
+48beea5c	Y  Cover	Y  Kaas
+c1941f68	Y  Lyrics	Y  Sõnad
+69afaf09	Close	Sulge
+9977bce3	For	Kellele
+6468990c	Date	Kuup.
+37842c34	To side A	A-poolele
+c20c9dc2	To side B	B-poolele
+9b6dc52b	Play from here	Esita siit
+f3496563	Up	Üles
+8e84519c	Down	Alla
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Punane
+4af8c1a1	Blue	Sinine
+e3b67b9a	Pink	Roosa
+ace358f8	Wine	Vein
+43b67182	Undo	Võta tagasi
+5229ea91	Add this song	Lisa see lugu
+ddfb61cd	Add the whole queue	Lisa kogu järjekord
+4d8750c5	Write a title	Sisesta pealkiri
+ccc6451b	Color	Värv
+602b80a1	New tape	Uus kassett
+7b8a0c0a	Eject	Väljuta
+a6f45917	Add songs	Lisa lugusid
+1c548bae	Play	Esita
+e003cafd	More	Veel
+c0bc1fc9	Side A	A-pool
+ce8d2ff1	Side B	B-pool
+6b2d61c4	Empty book	Tühi raamat
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Korea
+392ce32c	Japanese	Jaapani
+2ab6bf26	Chinese	Hiina
+fa02dedb	Western	Lääne
+4c14284a	Unfold the corner	Siluta nurk
+37fd1e33	Fold the corner	Murra nurk
+e17e8c98	Contents	Sisukord
+67810239	Find	Otsi
+d083dbe8	Enlarge	Suurenda
+ec803cf1	Wide	Suur
+f7d70fae	Paper	Paber
+440837a8	White	Valge
+58ed7e7a	Cream	Kreem
+8af82e7b	Night	Öö
+880886e9	Hold sideways	Hoia külili
+5fbf63a1	Upper screen left	Ülaekraan vasakul
+348b9ded	Upper screen right	Ülaekraan paremal
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Automaatne lehevahetus
+893952b1	Encoding	Kodeering
+80ce4695	Plain text	Lihttekst
+454a0e98	Back to my place	Tagasi lugemiskohta
+e5b90ec5	Not found	Ei leitud
+1c235732	Picture too big	Pilt liiga suur
+9838525a	Picture not supported	Pildivormingut ei toetata
+2df465f7	Damaged picture	Vigane pilt
+e89bc7d6	Password-protected	Parooliga kaitstud
+87969544	View-only HWP	Kirjutuskaitstud HWP
+5cccd6d5	Old HWP document	Vana HWP-dokument
+85250d0d	Can't open RAR or 7Z	RAR-i ega 7Z-d ei saa avada
+771fbff5	Split ZIP file	Osadeks jagatud ZIP
+89ffe545	Compression not supported	Tihendust ei toetata
+3eed62cd	Book too big	Raamat liiga suur
+620799a1	Not on the card	Pole kaardil
+0b8abddb	No books	Raamatuid pole
+741a9b54	Searching	Otsin…
+545a48d8	{0} page|{0} pages	{0} lk|{0} lk
+e84361f3	New	Uus
+903f2591	Start	Algus
+c52f0dea	Page {0}	Lk {0}
+c933c53c	Folded corner	Murtud nurk
+4352c79b	needs {0}	vajab {0}
+aa677505	up to {0} on this 3DS	sellel 3DS-il kuni {0}
+38033abe	up to {0} {1}	kuni {0} {1}
+04de6bbe	Can't read this file	Faili ei saa lugeda
+f34b1c2b	Film files	Videofailid
+292ecf86	From the start	Algusest
+441965f8	Subtitles	Subtiitrid
+4642599d	Subtitle time −0.5	Subtiitrid −0,5 s
+b07ac493	Subtitle time +0.5	Subtiitrid +0,5 s
+245f86fa	Picture	Pilt
+a56325c2	3D	3D
+74850a15	Play anyway	Esita ikkagi
+944970e0	Rewind	Keri tagasi
+e9460db4	No films	Videoid pole
+ae885513	Fill	Täida
+fb816f4f	Fit	Kogu
+e5c5feb6	L|R	V|P
+057362be	R|L	P|V
+a8a54994	T|B	Ü|A
+677ed328	B|T	A|Ü
+d9927230	Left | Right	Vasak | Parem
+18154b3a	Right | Left	Parem | Vasak
+4df61210	Top | Bottom	Ülal | All
+707a08f2	Bottom | Top	All | Ülal
+d7d00187	Subtitle time {0}	Subtiitrid {0} s
+01c38bf1	Quality	Kvaliteet
+9ebb08a8	Reload	Laadi taas
+b8031bd6	Effects	Efektid
+67661478	New copy	Uus koopia
+82e3622c	Rename	Muuda nime
+57d3ee73	Unpin	Vabasta
+182440b5	Pin to song	Seo looga
+3855d14d	Bin	Viska
+414f4b9e	{0} s left	Veel {0} s
+8c1bdcb6	{0} min left	Veel {0} min
+0c1459dd	High	Kõrge
+0334e6af	Standard	Tavaline
+1ade13e9	Too short	Liiga lühike
+3eea17df	End of tape	Lindi lõpp
+51509468	Stopped	Katkestatud
+7eb47e68	Mic stopped	Mikrofoni viga
+a11d9294	Card too slow	Kaart aeglane
+d695dbac	Bad tape	Vigane lint
+ce5bb871	Check card	Kontrolli kaarti
+dfda678b	Copying	Kopeerin…
+4e181063	Writing	Kirjutan…
+1321a1de	Recording	Salvestan…
+59228aac	Blank tape	Tühi lint
+997111a1	Microphone	Mikrofon
+2bb3b499	Recording	Salvestis
+c1ad667b	Tapes	Kassetid
+d7ae3c1b	No recordings	Salvestisi pole
+1bc57414	Recorder	Diktofon
+d98eefe4	No effect	Efektita
+631400ff	Slow	Aeglane
+72f0038e	Fast	Kiire
+21b16825	Reverse	Tagurpidi
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Kirjuta
+f0b27561	Now playing	Praegu mängib
+c59babfd	To do	Tööd
+ec7f4215	Clipboard	Lõikelaud
+c4395836	Omit password	Paroolita
+36e1d56f	Save password	Salvesta parool
+1312eb12	Scan now	Loe kohe
+e32e9afd	Pick photo	Vali foto
+617041ff	Flip cam	Vaheta
+b970804a	Make QR	Loo QR
+00ce08a3	Save note	Märkmikku
+f1bb18d8	Copy	Kopeeri
+ef78eea9	Show QR	Näita QR-i
+f437705d	Password	Parool
+4e327072	To-do list	Töödesse
+761ff238	Back	Tagasi
+0faf3886	Previous	Eelmine
+dbf932d6	Paste	Kleebi
+6e2c072b	Photo	Foto
+2054a828	Loading to-do list	Laadin töid…
+9b4f7466	No QR code found	QR-koodi ei leitud
+ddaf89bc	Already scanned	Juba loetud
+e0a8683c	Camera unavailable	Kaamera pole saadaval
+2d4568ef	Note saved	Märge salvestatud
+c22b95ca	Copied	Kopeeritud
+28ea6981	Photo missing	Foto puudub
+860015ae	Note not saved	Märget ei salvestatud
+b77f9aa9	Saving note	Salvestan märget…
+044e91fc	No text	Pole teksti
+cbee6f47	No songs	Lugusid pole
+3dea8ec2	Slide to scroll	Libista üles või alla
+a1667019	Scan complete	Kood loetud
+86cc7683	Inner · Auto scan	Sisemine · Automaatne
+a50e2f97	Outer · Auto scan	Välimine · Automaatne
+e064a999	Making a QR code	Loon QR-koodi…
+ac1d1677	Scanning the photo	Otsin fotolt koodi…
+701149b2	Try another photo	Proovi teist fotot
+f998a626	Scan a photo	Skanni foto
+32797993	Frame the QR code	Paiguta QR-kood raami
+8199fce0	Text for your QR code	QR-koodi tekst
+f57d5a9c	To mixtape	Kogumikule
+7da157fb	Retry	Uuesti
+22da10f5	Rescan	Loe taas
+1af0ea89	Name	Nimi
+c4916c18	Email	E-post
+1299d6e8	Phone	Telefon
+b1b8061d	Address	Aadress
+74d1ddba	Start	Algus
+2569ce06	End	Lõpp
+16aa0ee0	Place	Koht
+f025aa15	Text	Sisu
+41e422a1	To	Saaja
+1cb27f6e	Other	Muu
+f63858e5	Text	Tekst
+9ddca59f	Playlist	Esitusloend
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontakt
+c5ec0806	Phone	Telefon
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Asukoht
+5a3bea3e	Event	Sündmus
+b4b5c31a	Every song	Loo kaupa
+d58450bc	Put in	Lisa
+480466a8	Slide show	Slaidiseanss
+2084c79e	Cut a sticker	Lõika kleebis
+981e84a5	Adjust 3D	Sea 3D
+b2444ffb	Back of the photo	Tagakülg
+48bb3d88	Stop	Stopp
+8a7e3f91	No photos	Fotosid pole
+6252fc8b	Can't open this photo	Fotot ei saa avada
+0add3143	Again	Taas
+1f58c968	Camera	Kaamera
+c74f8f88	Photos	Fotod
+6cdbbab4	Prints	Koopiad
+631f5514	From	Kaust
+7e14af82	Not saved	Ei salvestatud
+4e511f37	Outer	Välimine
+86f57894	Inner	Sisemine
+df0f0a18	Curtain	Kardin
+90bad9df	Decorate	Kaunista
+e95bd15d	Four	Neli
+b6657035	Single	Üks
+b21535b4	Original	Originaal
+265350c2	Shoot	Pildista
+c6a7ac91	Cancel	Loobu
+e9faa5d9	Place	Aseta
+b5ee6fb9	Too long	Liiga pikk
+31bcee53	Stickers	Kleebised
+141cccd2	Pen	Pliiats
+bd35afd1	Glitter	Sära
+3c81867f	Text	Tekst
+732419fc	Frames	Raamid
+fe70cb27	Film	Film
+a63987bd	Redo	Uuesti
+b6856689	Hand	Käsitsi
+e448aca9	Print	Trükk
+6f6c02d5	Bold	Paks
+2623e702	Slow	Aeglane
+25880ef8	Song length	Loo kestus
+2e55afd2	Pause	Paus
+9048cf0a	Replay	Korda
+42d3b358	Continue	Jätka
+3a899fa7	White	Valge
+66723047	Lines	Jooned
+7352800e	Squares	Ruudud
+f4199c1a	Kraft	Pruun
+9cb4060a	Black	Must
+adfc06c3	Chalkboard	Tahvel
+e500e222	Long	Püstine
+1319c8ef	Dots	Täpid
+669c0145	Cover of the song	Loo kaanepilt
+491cdb63	Cover of the album	Albumi kaanepilt
+487d55c7	Back	Taga
+5c6b59d3	Front	Ees
+9f19cc53	Layers	Kihid
+711da82a	Mirror drawing	Joonista peegelpildis
+7cdaec2e	Show grid	Näita võrku
+810975fa	Use as cover	Kasuta kaanepildina
+700f79c1	Replay drawing	Esita joonistus
+823cec8b	New drawing	Uus joonistus
+aea79921	Hide other layer	Peida teine kiht
+3fc18a38	Swap layers	Vaheta kihid
+a211854b	Merge layers	Ühenda kihid
+b655a9e0	Clear this layer	Tühjenda kiht
+a77e7269	Flip horizontally	Peegelda rõhtsalt
+0f55eacd	Flip vertically	Peegelda püstiselt
+8b5b9cec	Layer depth	Kihtide sügavus
+edffea33	Trace over it	Joonista üle
+2a27c7d3	Paste into drawing	Kleebi joonistusele
+ba5c4e93	Remove photo below	Eemalda alusfoto
+1395c316	This song	See lugu
+978573c0	This album	See album
+f5c976a3	Not a cover	Pole kaanepilt
+90f4c870	Flip	Pööra
+30ea3f06	Duplicate	Tee koopia
+8f0d2382	Save as stamp	Salvesta templina
+9a585c92	Line	Joon
+24f744bf	Box	Kast
+3bf6801e	Circle	Ring
+f4d40170	Filled box	Täidetud kast
+88328d5b	Filled circle	Täidetud ring
+c3871605	Throw away stamp	Viska tempel ära
+54a024a8	Can't open this drawing	Joonistust ei saa avada
+1132e0a4	Turn	Pööra
+bdc8e391	None yet	Veel pole
+cb44c124	My own	Minu omad
+fca26103	CRAYONS	KRIIDID
+ec176ae7	New page	Uus leht
+153ba88d	Speed	Kiirus
+bd361a66	See-through pages	Läbikumavad lehed
+bb32cc88	New flipbook	Uus animatsioon
+ec813518	Follow the song	Laulu rütmis
+139f8e73	Songs of {0}	Lood: {0}
+dbf945e9	Count plays	Loenda esitusi
+dd60cb70	{0} day|{0} days	{0} päev|{0} päeva
+4532a09e	{0} time|{0} times	{0} kord|{0} korda
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Rebi ära
+769bb516	Clear memory	Tühjenda mälu
+89c14991	Can't divide by 0	Nulliga ei saa jagada
+4007bf08	Over 12 digits	Üle 12 numbri
+048f8f49	No date	Kuupäevata
+8e14c0ca	This day	See päev
+d2b8e5af	Sticky note	Märkmesedel
+b02e2cb4	Drawing	Joonistus
+0f34aa8c	Diary	Päevik
+8533633f	Flipbook	Animatsioon
+9573ac14	Voice	Hääl
+ac272c44	Today	Täna
+98e618fa	Previous month	Eelmine kuu
+284fe4ae	Next month	Järgmine kuu
+e03b9a43	To-do for this day	Päeva tööd
+5b45e5a0	Special day	Tähtpäev
+f95bcdce	Today	Täna
+c2e4f916	in {0} day|in {0} days	{0} päeva pärast|{0} päeva pärast
+868ea4a8	{0} day ago|{0} days ago	{0} päev tagasi|{0} päeva tagasi
+6a570f90	{0}/{1}	{1}.{0}
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Kord
+7ab3f15e	Every day	Iga päev
+c3133494	Mon-Fri	E–R
+c6f23d62	Sat, Sun	L, P
+51c96aab	Snooze	Lükka edasi
+97ba37f1	in {0} min	{0} min pärast
+9f729c7a	in {0} h {1} min	{0} t {1} min pärast
+efb7d464	in {0} d {1} h	{0} p {1} t pärast
+ffb8927e	with music	muusikaga
+fc9f2121	with the bell	kellaga
+d54bf80a	Wake with the bell	Ärata kellaga
+084e08df	Wake with music	Ärata muusikaga
+923cd81b	HOUR	TUND
+c660918f	MIN	MIN
+fe17feb5	ON	SEES
+1a171ea5	OFF	VÄLJAS
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	HELISEB AINULT SIIS, KUI ÄPP ON AVATUD
+7a09c413	Special days	Päevad
+94d68eb8	Yearly	Iga aasta
+d859ddea	Delete	Kustuta
+8e9fc432	List is full	Loend täis
+6464a35e	New entry	Uus kirje
+cd019675	Clear done	Eemalda tehtud
+dba3c44e	Every year	Igal aastal
+57bb9e75	Send as QR	Saada QR-ina
+3612e6ee	Scan a QR code	Loe QR
+00e6d0d7	Ring the bell	Helista kella
+5716e4e8	Play music	Esita muusikat
+f2b9779b	Once more	Veel kord
+d443aa6b	Reset	Nulli
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	RING / NULL
+c35a0180	START / STOP	START / STOPP
+15799445	Sticky	Sedel
+c97cdda4	Draw	Pilt
+068653ea	Flip	Film
+3f62a771	No date	Kuupäevata
+2dd26d62	Delete for good	Kustuta jäädavalt
+ee024a9b	Restore	Taasta
+bdd792a7	Open	Ava
+bce3087e	Song at the time	Toona mänginud lugu
+a17fb97b	Weather	Ilm
+0e59a57e	Stamp	Tempel
+41349dca	Add a photo	Kleebi foto
+0f5d41f0	Previous page	Eelmine leht
+999af100	Next page	Järgmine leht
+e2d87b2e	Another day	Teine päev
+b9da9427	Sunny	Päike
+3504120d	Cloudy	Pilves
+2614f826	Rain	Vihm
+4b426d8c	Snow	Lumi
+d69ab96c	Wind	Tuul
+09bae0fe	Fill	Terve
+8c322f4d	Left	Vasakul
+ada46e27	Right	Paremal
+5cf997cc	Very good	Väga tubli
+9a7a61bd	Great!	Tore!
+1975a5bc	Super!	Suurepärane!
+1edc8517	Thank you	Aitäh
+b162d1d5	Keep going	Jätka nii
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Pildipäevik
+7f16b5a4	Today’s entry	Tänane sissekanne
+769b0094	Can't open	Ei saa avada
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Täheruudud
+110142b5	Blank	Tühi
+cc1ad87c	Saved as UTF-8	Salvestatud UTF-8-na
+75cee92d	Redo	Tee uuesti
+85f37037	Select all	Vali kõik
+1c233f60	Remove photo	Eemalda foto
+c05be597	Attach photo	Kinnita foto
+030000c4	Phone	Telefon
+31a1d58d	Computer	Arvuti
+de8e9348	Keyboard	Klahvid
+d1f15a88	New sheet	Uus leht
+9e87101a	The photo is in the drawer	Foto on sahtlis
+6f027b4c	The sheet is full	Leht on täis
+f4b47139	Text too long to edit	Tekst on muutmiseks liiga pikk
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	Kuhu
+eb63e275	Stick	Kleebi
+cc1054d8	Erase the time	Kustuta aeg
+5ff4b134	Erase all times	Kustuta kõik ajad
+aef4c25e	Plays the music on your SD card	Esitab SD-kaardil olevat muusikat
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune ei käivitu. Kopeeri rakendus uuesti SD-kaardile.

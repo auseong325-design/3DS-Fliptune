@@ -1,0 +1,13 @@
+[package]
+name = "ft-library"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "Songs, albums, artists, folders, lists: found once, kept, searched"
+
+[dependencies]
+ft-base.workspace = true
+ft-text.workspace = true
+ft-media.workspace = true
+ft-image.workspace = true
+ft-photo = { path = "../photo" }

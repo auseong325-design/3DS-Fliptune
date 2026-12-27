@@ -1,0 +1,10 @@
+[package]
+name = "ft-photo"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+
+[dependencies]
+ft-base.workspace = true
+ft-image.workspace = true
+ft-drawer = { path = "../drawer" }

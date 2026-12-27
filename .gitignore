@@ -1,0 +1,10 @@
+/target
+/dist
+/shots
+__pycache__
+/probe/assets/out
+/probe/assets/gfx
+# pictures of a run that somebody began in the wrong folder
+/*.png
+# what the helper test `write_an_index` leaves behind
+/crates/library/index.ftl

@@ -1,0 +1,14 @@
+[package]
+name = "ft-play"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "Queue, repeat, shuffle, play next, timers, lid rules"
+
+[dependencies]
+ft-base.workspace = true
+
+[dev-dependencies]
+ft-dsp.workspace = true
+ft-engine.workspace = true
+ft-media.workspace = true

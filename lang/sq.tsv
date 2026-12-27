@@ -1,0 +1,847 @@
+key	English	Albanian
+# term: Song = Kënga
+# term: Artist = Artisti
+# term: Album = Albumi
+# term: Cover = Kopertina
+# term: Playlist = Listë
+# term: Library = Muzikë
+# term: Queue = Radha
+# term: Drawer = Sirtari
+# term: Settings = Cilësime
+# term: Favorites = Të preferuara
+# term: Shuffle = Përziej
+# term: Repeat = Përsërit
+# term: Lyrics = Teksti
+# term: File = Skedari
+# term: Folder = Dosja
+# term: Card = Karta
+# term: Screen = Ekrani
+# term: Screen saver = Mbrojtësi i ekranit
+# term: Save = Ruaj
+# term: Saved = U ruajt
+# term: Add = Shto
+# term: Remove = Hiq
+# term: Bin = Kosh
+# term: Delete = Fshi
+# term: Tape = Kasetë
+# term: Recording = Regjistrim
+# term: Note = Shënim
+# term: To do = Detyra
+# term: Drawing = Vizatim
+# term: Photo = Foto
+# term: Stickers = Ngjitëse
+# term: Flipbook = Animacion
+b0ac4196	Play	Luaj
+dca0f492	Library	Muzikë
+4a7df85b	Queue	Radha
+d93fcbe7	Drawer	Sirtari
+5762abce	Settings	Cilësime
+09a505fe	Albums	Albume
+40f520f0	Songs	Këngë
+acf5733c	Artists	Artistë
+4e62646f	Genres	Zhanre
+c89b7ad3	Folders	Dosje
+6e593284	Playlists	Lista
+9c925cbd	Favorites	Të preferuara
+dd21a09f	Recent	Të fundit
+f5c00cc1	No genre	Pa zhanër
+0aa5c914	All	Krejt
+e9fe8722	Shuffle	Miks
+d4cf0761	Clear	Zbraz
+7d4b1c10	Clear?	Të zbrazet?
+4d54bf84	Save	Ruaj
+5f4c0b45	Saved	U ruajt
+45121a44	Edit	Ndrysho
+0545aeff	Add	Shto
+0649fc0e	Done	Gati
+aa54a45c	New playlist	Listë e re
+fc58196b	Next	Pastaj
+f851b767	Added	U shtua
+bff2131e	Next	Vijon
+78832f38	Remove	Hiq
+90d8f41a	Throw away	Në kosh
+936b8a09	Throw away?	Në kosh?
+bd2457bd	↑ Up	↑ Lart
+95acfad7	Repeat	Përsërit
+8b0eef2f	Shuffle	Përziej
+61850eba	Lyrics	Teksti
+16a632e5	Menu	Menyja
+f9c73a65	Off	Jo
+1e183115	On	Po
+d268f633	All	Krejt
+4462ef40	One	Një
+44462428	Go to album	Tek albumi
+8ccb4efc	Lyrics timing	Koha e vargjeve
+16c64ac2	A-B repeat	Përsërit A-B
+4da8fe75	Sleep timer	Kohëmatësi
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Pas kësaj kënge
+e94d12a0	Song info	Për këngën
+9103b524	Title	Titulli
+8fc8b527	Artist	Artisti
+e94a18b9	Album	Albumi
+19a2aac6	Year	Viti
+37e51c67	Track	Nr.
+414ecb27	Length	Gjatësia
+20a96629	Format	Formati
+4a5769b2	Folder	Dosja
+443cdaf8	File	Skedari
+eb81196c	No music on the card	Nuk ka muzikë në kartë
+a6d6f1ea	No favorites	Pa të preferuara
+df4e6401	Nothing played yet	S’ka luajtur ende asgjë
+1d22518f	No playlists	Nuk ka lista
+45477f02	Empty queue	Radha bosh
+ce5ef316	Empty playlist	Listë bosh
+58fa0411	Empty folder	Dosje bosh
+0b7aa466	No matches	Pa rezultate
+5f44dbeb	Not playing	Nuk po luan
+7e19ca2b	Can't play this file	Skedari nuk luhet
+f8b23184	Loading	Po lexohet
+3a3f5905	Space	Hapësirë
+125792f3	Show	Shfaq
+ea67eccc	Screen	Ekrani
+16ba6df0	Sound	Zëri
+6b12c152	Controls	Komandat
+93d78b97	Card	Karta
+fb1e7d43	Theme	Tema
+681bb438	Language	Gjuha
+8e70aaed	Console language	Gjuha e konsolës
+9ca447ae	Text size	Madhësi teksti
+16cde6ad	Normal	Normale
+8a398253	Large	E madhe
+0b2197ad	3D depth	Thellësia 3D
+c5bd0f9c	Tilt to shine	Shkëlqim në pjerrësi
+af1f5132	Movement	Lëvizja
+e2adfef1	Screen off	Fik ekranin
+209990ca	Never	Kurrë
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Mbrojtësi i ekranit
+7271bc38	Clock	Ora
+f6b3cdf4	Song	Kënga
+789e4c45	Analog	Me akrepa
+75c1529d	Record	Pllakë
+6138ac02	Night sky	Qiell me yje
+3762f45c	Cassette	Kasetë
+b482ae2c	Water clock	Pika uji
+0b1d47ea	X  Turn off saver	X  Fik mbrojtësin
+c22d431f	Screen saver off	Mbrojtësi u fik
+497cbe71	Startup	Në nisje
+8c339a12	Sticky notes	Letra ngjitëse
+a32d955c	Open	Hapur
+3db43b04	Folded	Palosur
+ad8e9c6d	Add a note	Shto shënim
+56bd87e0	Picture	Figura
+6c74bf83	With sound	Me zë
+8c29ad46	Clicks	Klikime
+8ea54697	Paused	Në pauzë
+dbbfd32c	Soft	Lehtë
+4bf7bdd3	Equalizer	Barazuesi
+5f8118ac	Upper screen	Ekrani sipër
+ce27a3e0	Wheel	Rrota
+96764664	List view	Si listë
+98188795	Scene	Skena
+2d744d74	Cover	Kopertina
+340bd0fa	Spectrum	Spektri
+cf44c376	Bass	Bas
+11a8c3ba	Treble	Të larta
+295ca464	Vocal	Vokal
+f2de9e5b	Late night	Natën
+4ef7dcf6	Headphones	Kufje
+bdc12df2	Speakers	Altoparlantë
+bd129cdf	Custom	Personal
+13107d1c	Volume leveling	Barazim volumi
+336ab123	Song	Kënga
+136293be	Sound mode	Efekti
+ef886534	Radio	Radio
+c14394c8	Tape	Kasetë
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Dalja
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Dora kryesore
+f2cd84e0	Right	E djathta
+3c714f08	Left	E majta
+bc7c68c7	L/R when closed	L/R kur mbyllet
+79225879	Hold L	Mbaj L
+ff3d72a9	Hold R	Mbaj R
+cf5af281	Hold ZL	Mbaj ZL
+5d5677b1	Hold ZR	Mbaj ZR
+cec9b587	Default	Fillestare
+d87eda32	None	Asgjë
+8be861c8	Play/pause	Luaj/pauzë
+265341c8	Previous	E mëparshme
+b0bea80c	Next	Tjetra
+4071e277	Back 5 s	5 s prapa
+feb2028f	Forward 5 s	5 s përpara
+516c5a1c	Favorite	E preferuar
+8075716e	Search	Kërko
+3afc8b1c	Screens off	Fik ekranet
+ea86cb6b	Play on startup	Luaj në nisje
+ce22a94c	Music	Muzikë
+dbdf6da9	Rescan card	Rilexo kartën
+71d9be88	Toy leaflets	Për lodrat
+d3295240	Show again	Shfaq sërish
+523b497d	Songs	Këngë
+5a674186	Skipped files	Të kapërcyer
+e6d540cb	Version	Versioni
+e5cc1e81	Credits	Falënderime
+f4946cf7	Sun	Die
+ad469255	Mon	Hën
+852db12c	Tue	Mar
+e779fe40	Wed	Mër
+97902b5f	Thu	Enj
+c9f69ea5	Fri	Pre
+d846a6d5	Sat	Sht
+ffc00c04	S	D
+c478f24c	M	H
+776b0fae	T	M
+58944329	W	M
+5ca59b38	T	E
+39954888	F	P
+179aed30	S	S
+5f504f7e	Sunday	E diel
+2f4b3608	Monday	E hënë
+d4baf722	Tuesday	E martë
+c169060b	Wednesday	E mërkurë
+bda06ed3	Thursday	E enjte
+2723f534	Friday	E premte
+056509cd	Saturday	E shtunë
+39e588ca	January	Janar
+3f20382f	February	Shkurt
+60b2c19d	March	Mars
+5a7ae229	April	Prill
+cd07294d	May	Maj
+9c70e175	June	Qershor
+8292bdd0	July	Korrik
+68a3d5ba	August	Gusht
+54f5854b	September	Shtator
+18428864	October	Tetor
+71ac0e51	November	Nëntor
+5eab6985	December	Dhjetor
+44e27259	Jan	Jan
+c752e28e	Feb	Shk
+4883b43e	Mar	Mar
+28b555cc	Apr	Pri
+b87e6be0	May	Maj
+508795b2	Jun	Qer
+c4042c89	Jul	Kor
+6bfc47ba	Aug	Gus
+54b79b54	Sep	Sht
+582f7302	Oct	Tet
+99267dfa	Nov	Nën
+8862411e	Dec	Dhj
+2ebf0162	Jan {0}	{0} jan
+77174ca3	Feb {0}	{0} shk
+7bd50f11	Mar {0}	{0} mar
+afb03789	Apr {0}	{0} pri
+5f5bf736	May {0}	{0} maj
+95beb07f	Jun {0}	{0} qer
+342ec836	Jul {0}	{0} kor
+ab78615f	Aug {0}	{0} gus
+ccf37ce3	Sep {0}	{0} sht
+50aeed8d	Oct {0}	{0} tet
+e5dc20e3	Nov {0}	{0} nën
+47fa3649	Dec {0}	{0} dhj
+3357807d	The graphics chip has stopped	Çipi grafik nuk përgjigjet
+4e609a2b	Turn the console off and on again	Fikeni dhe rindizeni konsolën
+a37dc928	Details are saved on the SD card	Hollësitë u ruajtën në kartën SD
+7322cb91	Added	U shtua
+be0f0b3d	Add all	Shto krejt
+d633b2e9	{0} song|{0} songs	{0} këngë|{0} këngë
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} orë {1} min
+57253e7b	{0} h	{0} orë
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Po lexohet {0}
+5cd4ecab	{0} added|{0} added	U shtua {0}|U shtuan {0}
+a66992af	{0} song|{0} songs	{0} këngë|{0} këngë
+69b920a5	{0} album|{0} albums	{0} album|{0} albume
+fdf57905	{0} artist|{0} artists	{0} artist|{0} artistë
+8ca59c18	Stopped: too many files won't play	U ndal: shumë gabime radhazi
+2ade8a90	Heavy for this 3DS: it may skip	Në këtë 3DS zëri mund të ndërpritet
+1c2e4bb0	Too much for this 3DS: the sound skips	Skedar i rëndë për 3DS: zëri ndërpritet
+7205b718	No sound: restart the app	Pa zë: rinisni aplikacionin
+65e57abc	Paused: headphones unplugged	Pauzë: u hoqën kufjet
+129b1184	Paused: closed without headphones	Pauzë: konsola u mbyll pa kufje
+371743e5	Unpacking · {0}%	Po shpaketohet · {0}%
+7aa8ca53	Going to {0} · {1}%	Po shkon te {0} · {1}%
+1ea323cb	Card full	Karta plot
+b8a0aca7	Can't write to the card	Nuk shkruhet në kartë
+787e25ca	No card	Pa kartë
+d4a8b5ef	{0} song added|{0} songs added	{0} këngë e re|{0} këngë të reja
+d27df6fc	{0} song gone|{0} songs gone	Mungon {0} këngë|Mungojnë {0} këngë
+aafaec1e	Too many songs: some are left out	Shumë këngë: disa u lanë jashtë
+106756e5	Not enough memory	Pak kujtesë
+f9c88859	Not changed	Pa ndryshim
+544b16f4	Only {0} song saved|Only {0} songs saved	U ruajt vetëm {0} këngë|U ruajtën vetëm {0} këngë
+440f2405	Timer: any button stops it	Kohëmatësi: çdo buton e ndal
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Alarmi: Y +5 min, të tjerët e ndalin
+a93616bc	File missing	Skedari mungon
+a7d07506	Password-protected	Me fjalëkalim
+c3ba5d58	Split archive	Arkiv i ndarë
+bda2c069	Format not supported	Format i pambështetur
+8a70480d	Damaged file	Skedar i dëmtuar
+d57f2f0a	Can't read the card	Karta nuk lexohet
+5e3d869a	File too big	Skedar tepër i madh
+22b45a3f	Too heavy for this 3DS	Shumë i rëndë për këtë 3DS
+111d6ee9	Stopped	U ndal
+23e8202b	No answer from the camera	Kamera nuk përgjigjet
+059b4284	Photo not saved	Fotoja nuk u ruajt
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X kthen filmin, A bën foto. Prekni dritaren e vogël dhe shikoni
+36af5561	Tap its body and the lens looks at you	Prekni trupin: objektivi kthehet nga ju
+fabe7c84	Tap a print to see it among the photos	Prekni një foto të dalë për ta parë mes fotove
+2496bf7c	Sorry!	Asgjë
+aaa22f56	try again	Provoni sërish
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Rrotulloni dorezën një xhiro të plotë: del një kapsulë
+f9ce8184	Tap the slip to play the song on it	Prekni fletëzën për të luajtur këngën e shkruar aty
+b8bce023	Tap the slip that stands in front to see the last capsule again	Prekni fletëzën përpara për të parë sërish kapsulën e fundit
+65d3616b	Draw circles on a hub to wind the tape	Bëni rrathë mbi bosht për të mbledhur shiritin
+53775c1b	Drag it to turn it. Press X for side B	Tërhiqeni për ta rrotulluar. X për anën B
+6863914b	Tap the pencil to take it out, a hub to put it back	Prekni lapsin për ta nxjerrë, vrimën për ta futur
+479a2f58	Drag the case to turn it, tap it to open it	Tërhiqni kutinë për ta rrotulluar, prekeni për ta hapur
+39a246e8	Turn the disc to wind. The red light is where it reads	Rrotulloni diskun për të kaluar përpara. Drita e kuqe tregon ku lexon
+f6f46365	Tap the pencil: the disc spins on it	Prekni lapsin dhe disku rrotullohet mbi të
+f974d706	Drag it to turn it. Tap the mat to put it straight	Tërhiqeni për ta rrotulluar. Prekni shtrojën për ta drejtuar
+da06911a	Tap the label: into the drive	Prekni etiketën për ta futur në lexues
+70544adb	Slide the tab on the back: the label is locked	Rrëshqitni gjuhëzën pas për të kyçur etiketën
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y e kthen përmbys. Tërhiqeni për ta rrotulluar në çdo drejtim
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Rrotulloni çelësin për ta kurdisur. Prekni drurin: melodi tjetër
+e3aabb60	Stickers from the drawer can take the snowman's place	Ngjitëset nga sirtari mund të zënë vendin e burrit të borës
+de2d6386	Turn the ring: the pieces of glass tumble	Rrotulloni unazën: copat e qelqit rrokullisen
+268b17d5	Lean the console: they fall to that side	Anoni konsolën: bien në atë anë
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Prekni xhamin: ato kërcejnë. Tërhiqeni: figura lëviz
+d439d81e	Tap a name: another kind of switch goes in	Prekni një emër: futet një çelës tjetër
+daea3a55	Press slowly with the circle pad: its force is drawn	Shtypni ngadalë me levën rrethore: forca vizatohet në letër
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Tërhiqni shtrojën për ta rrotulluar. Prekeni për ta drejtuar
+ef80ffe9	Push the screen sideways or press X to rotate it	Shtyni kokën anash ose shtypni X: ekrani shtrihet
+caa020ff	A connects to TENA, where the paper plane is	A lidhet me TENA, ku është avioni prej letre
+1c66d44f	Turn the crank, or wind the key on the left and let go	Rrotulloni dorezën, ose kurdisni çelësin majtas dhe lëshojeni
+50a7f2cb	Tap the name to choose from all the tunes	Prekni emrin për të zgjedhur nga të gjitha meloditë
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Prekni cilindrin: ai hapet dhe mund të krijoni një melodi
+9573a898	Make a new tune	Melodi e re
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Koshi është plot. Nëse futet kjo melodi, gjëja më e vjetër në të zhduket përgjithmonë
+ef2ffafd	Keep	Mbaj
+32a0b1e3	Move to bin	Në kosh
+cf901911	Tap the star on its strap: it becomes a heart	Prekni yllin te rripi: bëhet zemër
+c23b08f5	Closed, press the side button twice: it rings	Kur telefoni është i mbyllur, shtypni dy herë butonin anësor që të bjerë zilja
+75f056db	Call 116 for the time. Hold * for silent mode	Telefononi 116 për orën. Mbani shtypur * për heshtje
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Fryni në mikrofon. Shenja majtas cakton ndjeshmërinë
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Prekni rruazën: letër tjetër. Shkopin pranë: shkop tjetër
+52ddae9d	Drag the empty mat to turn all of it	Tërhiqni shtrojën bosh për të rrotulluar gjithçka
+a4e7f192	Best	Rekord
+6afa2686	The yellow pumps are strongest in the middle	Pompat e verdha janë më të forta në mes
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Mbani buzën blu për ta anuar. Prekni shigjetat për ta përmbysur
+640f8f62	The sign at the left: bubbles that rise to the song	Shenja majtas: flluska që ngjiten me këngën
+8261e579	Take one end and swing it over to the side	Kapni një skaj dhe hidheni anash
+46899043	Tap the box: to the stairs, then into two hands	Prekni kutinë: te shkallët, pastaj në dy duar
+309958b4	Tap the cover: the spring takes its colors	Prekni kopertinën: susta merr ngjyrat e saj
+bc21c7f3	The Red Bus	Autobusi i kuq
+71b3a318	The Last Bus	Autobusi i fundit
+024d617c	Hold one side down to see the next song	Mbani shtypur njërën anë për të parë këngën tjetër
+93c4ff65	Press A while you do: that song plays	Ndërkohë shtypni A: luhet ajo këngë
+a1023cbe	Drag the mat to turn it: there is print on the back	Tërhiqni shtrojën për ta rrotulluar: ka tekst edhe prapa
+ded6bd62	Tap a lens to look inside	Prekni një lente për të parë brenda
+4d8f6087	Pull the disc out at the top: the next one goes in	Nxirreni diskun nga sipër: futet tjetri
+85a7ef89	The last disc has the photos from the disposable camera	Disku i fundit ka fotot nga kamera
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Gjej PC
+05024610	Check PC address	Kontrollo adresën
+bfa0f815	PC address	Adresa e PC-së
+a2755184	Finding a PC	Po kërkohet PC
+2c5d3e26	Connecting	Po lidhet
+9f324b5b	Checking PC	Po verifikohet PC
+9d28b343	Checking pairing	Po verifikohet çiftimi
+8e58f378	Files	Skedarë
+d2b143e9	Connected	U lidh
+25c77634	Sending to PC	Dërgim në PC
+a384f813	Receiving from PC	Marrje nga PC
+bc036823	Syncing	Sinkr.
+24236f0f	Checking SD	Kontroll i SD
+fe83f5bb	Starting Wi-Fi	Nisja e Wi-Fi
+0dafdc1f	Can't read SD	SD nuk lexohet
+86a554bb	Damaged pairing	Çiftim i dëmtuar
+56ad8f28	Ready	Gati
+7a63052a	SD full	SD plot
+9b779eae	Invalid address	Adresë e gabuar
+c83d08e3	Lid closed	Kapaku mbyllur
+64596711	Disconnected	U shkëput
+f5a516fa	Timed out	Koha mbaroi
+620e1498	Link lost	Humbi lidhja
+b2741042	Pairing mismatch	Çiftuar me PC tjetër
+8111edb9	PC check failed	PC i paverifikuar
+94ba738f	Link error	Gabim lidhjeje
+fb9bec77	Wi-Fi setup	Cilësime Wi-Fi
+e49f9f1d	Open Fliptune on PC	Hap Fliptune në PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	I njëjti rrjet me PC
+fe0a355a	Enter PC address	Shkruaj adresën e PC-së
+08a4a8a1	Check paired PC	Verifiko PC-në e çiftuar
+eff1bcbd	Then, on the PC	Në PC pas rilidhjes
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Zgjo PC-në
+f9fe4959	Restart Fliptune	Rinis Fliptune
+8a09d020	Restart PC app	Rinis aplikacionin në PC
+82af0255	Power off 3DS	Fik 3DS
+fed499df	Check SD card	Kontrollo SD
+1f7c4704	Free space on SD	Liro vend në SD
+22d7b86d	Reading pairing	Lexim i çiftimit
+f1132893	Paired PC	PC i çiftuar
+d9ee79f0	Same network	I njëjti rrjet
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Sirtari
+57ad8996	Tap the router	Prek ruterin
+8d26e267	Tap Connect	Prek «Lidhu»
+4fbe3254	Open PC app	Hap programin në PC
+4799fe2c	Put SD in PC	Fut SD në PC
+d98cfe06	SD back in 3DS	Kthe SD në 3DS
+f99456db	Turn 3DS on	Ndiz 3DS
+f7752939	Done	Gati
+acb6d12a	SD error	Gabim SD
+05d16a7c	File exists	Skedari ekziston
+2c5aca8f	Canceled	U anulua
+72b5d522	Retry	Riprovo
+af93bff1	Empty	Bosh
+6171b369	Copy failed	Kopjimi dështoi
+f4f511fa	Refused	U refuzua
+46db8d0f	After pairing	Pas çiftimit
+ec9b5c5c	Canceling	Po anulohet
+a02af55f	PC remote	Pult PC
+18c0283b	Left	Edhe
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Krahasim listash
+20db550d	Waiting for files	Në pritje të skedarëve
+53107237	Song missing	Kënga mungon
+1d2ead66	PC app · Connect	Në PC · Connect
+dfc1a913	Now playing	Po luan
+e0c1e7b6	Turn on sharing	Aktivizo ndarjen
+51303b8e	No song	Pa këngë
+5eb68023	Saved in Notes	U ruajt te shënimet
+dd73e98b	Note	Shënim
+743c9b01	PC on this network	PC në këtë rrjet
+4bb30627	SD card	Kartë SD
+617927d4	SD paired	SD u çiftua
+7e228025	Not connected	Pa lidhje
+f4f38a86	Same network	I njëjti rrjet
+af9168c4	Retry link	Rilidhu
+f3cc32ba	My address	Adresa ime
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Anulo
+68de51cf	B  Disconnect	B  Shkëputu
+a7e04814	A  Check SD	A  Kontrollo SD
+de2b6c35	A  Check SD	A  Kontrollo SD
+c8a5d7a9	A  Connect	A  Lidhu
+804b252a	Y  Setup	Y  Cilëso
+0b0e8adc	Y  Next steps	Y  Më tej
+f8365148	Y  Address	Y  Adresa
+f876949c	X  My PCs	X  PC-të e mia
+3d298e92	B  Back	B  Prapa
+da8bedc6	X  Remote	X  Pult
+be3d6aa6	A  Cancel	A  Anulo
+bf3731a7	Y  Resume	Y  Vazhdo
+1b8c3ba2	Pause	Pauzë
+8affd60e	Prev	Prapa
+30cc9b21	Mute	Pa zë
+48beea5c	Y  Cover	Y  Kopertina
+c1941f68	Y  Lyrics	Y  Teksti
+69afaf09	Close	Mbyll
+9977bce3	For	Për
+6468990c	Date	Data
+37842c34	To side A	Në anën A
+c20c9dc2	To side B	Në anën B
+9b6dc52b	Play from here	Luaj nga këtu
+f3496563	Up	Lart
+8e84519c	Down	Poshtë
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	E kuqe
+4af8c1a1	Blue	Blu
+e3b67b9a	Pink	Rozë
+ace358f8	Wine	Bordo
+43b67182	Undo	Zhbëj
+5229ea91	Add this song	Shto këtë këngë
+ddfb61cd	Add the whole queue	Shto gjithë radhën
+4d8750c5	Write a title	Shkruaj titullin
+ccc6451b	Color	Ngjyra
+602b80a1	New tape	Kasetë e re
+7b8a0c0a	Eject	Nxirr
+a6f45917	Add songs	Shto këngë
+1c548bae	Play	Luaj
+e003cafd	More	Edhe
+c0bc1fc9	Side A	Ana A
+ce8d2ff1	Side B	Ana B
+6b2d61c4	Empty book	Libër bosh
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Koreane
+392ce32c	Japanese	Japoneze
+2ab6bf26	Chinese	Kineze
+fa02dedb	Western	Perëndimore
+4c14284a	Unfold the corner	Shpalos cepin
+37fd1e33	Fold the corner	Palos cepin
+e17e8c98	Contents	Përmbajtja
+67810239	Find	Gjej
+d083dbe8	Enlarge	Zmadho
+ec803cf1	Wide	I gjerë
+f7d70fae	Paper	Letra
+440837a8	White	E bardhë
+58ed7e7a	Cream	Krem
+8af82e7b	Night	Natë
+880886e9	Hold sideways	Mbaj anash
+5fbf63a1	Upper screen left	Ekrani i sipërm majtas
+348b9ded	Upper screen right	Ekrani i sipërm djathtas
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Shfletim automatik
+893952b1	Encoding	Kodimi
+80ce4695	Plain text	Tekst bazë
+454a0e98	Back to my place	Kthehu te leximi
+e5b90ec5	Not found	Nuk u gjet
+1c235732	Picture too big	Figurë tepër e madhe
+9838525a	Picture not supported	Figurë e pambështetur
+2df465f7	Damaged picture	Figurë e dëmtuar
+e89bc7d6	Password-protected	Me fjalëkalim
+87969544	View-only HWP	HWP vetëm për lexim
+5cccd6d5	Old HWP document	Dokument i vjetër HWP
+85250d0d	Can't open RAR or 7Z	Nuk hapet RAR apo 7Z
+771fbff5	Split ZIP file	ZIP i ndarë
+89ffe545	Compression not supported	Ngjeshje e pambështetur
+3eed62cd	Book too big	Libër tepër i madh
+620799a1	Not on the card	Nuk është në kartë
+0b8abddb	No books	Nuk ka libra
+741a9b54	Searching	Po kërkohet
+545a48d8	{0} page|{0} pages	{0} faqe|{0} faqe
+e84361f3	New	I ri
+903f2591	Start	Fillimi
+c52f0dea	Page {0}	Faqja {0}
+c933c53c	Folded corner	Cep i palosur
+4352c79b	needs {0}	duhet {0}
+aa677505	up to {0} on this 3DS	deri në {0} në këtë 3DS
+38033abe	up to {0} {1}	deri në {0} {1}
+04de6bbe	Can't read this file	Skedari nuk lexohet
+f34b1c2b	Film files	Filma
+292ecf86	From the start	Nga fillimi
+441965f8	Subtitles	Titra
+4642599d	Subtitle time −0.5	Titrat −0,5 s
+b07ac493	Subtitle time +0.5	Titrat +0,5 s
+245f86fa	Picture	Pamja
+a56325c2	3D	3D
+74850a15	Play anyway	Luaj gjithsesi
+944970e0	Rewind	Kthe prapa
+e9460db4	No films	Pa filma
+ae885513	Fill	Mbush
+fb816f4f	Fit	E tërë
+e5c5feb6	L|R	M|D
+057362be	R|L	D|M
+a8a54994	T|B	S|P
+677ed328	B|T	P|S
+d9927230	Left | Right	Majtas | Djathtas
+18154b3a	Right | Left	Djathtas | Majtas
+4df61210	Top | Bottom	Sipër | Poshtë
+707a08f2	Bottom | Top	Poshtë | Sipër
+d7d00187	Subtitle time {0}	Titrat {0} s
+01c38bf1	Quality	Cilësia
+9ebb08a8	Reload	Ringarko
+b8031bd6	Effects	Efekte
+67661478	New copy	Kopje e re
+82e3622c	Rename	Riemërto
+57d3ee73	Unpin	Shkëput
+182440b5	Pin to song	Lidh me këngën
+3855d14d	Bin	Kosh
+414f4b9e	{0} s left	Edhe {0} s
+8c1bdcb6	{0} min left	Edhe {0} min
+0c1459dd	High	E lartë
+0334e6af	Standard	Standarde
+1ade13e9	Too short	Shumë shkurt
+3eea17df	End of tape	Fundi i shiritit
+51509468	Stopped	U ndal
+7eb47e68	Mic stopped	Mikrofoni u ndal
+a11d9294	Card too slow	Kartë e ngadaltë
+d695dbac	Bad tape	Kasetë e dëmtuar
+ce5bb871	Check card	Kontrollo kartën
+dfda678b	Copying	Po kopjohet
+4e181063	Writing	Shkrim
+1321a1de	Recording	Po regjistrohet
+59228aac	Blank tape	Kasetë bosh
+997111a1	Microphone	Mikrofoni
+2bb3b499	Recording	Regjistrim
+c1ad667b	Tapes	Kaseta
+d7ae3c1b	No recordings	Pa regjistrime
+1bc57414	Recorder	Regjistrues
+d98eefe4	No effect	Pa efekt
+631400ff	Slow	Ngadalë
+72f0038e	Fast	Shpejt
+21b16825	Reverse	Mbrapsht
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Shkruaj
+f0b27561	Now playing	Po luan
+c59babfd	To do	Detyra
+ec7f4215	Clipboard	Tekst i kopjuar
+c4395836	Omit password	Pa fjalëkalim
+36e1d56f	Save password	Me fjalëkalim
+1312eb12	Scan now	Lexo tani
+e32e9afd	Pick photo	Zgjidh foto
+617041ff	Flip cam	Kamera tjetër
+b970804a	Make QR	Krijo QR
+00ce08a3	Save note	Te shënimet
+f1bb18d8	Copy	Kopjo
+ef78eea9	Show QR	Shfaq QR
+f437705d	Password	Fjalëkalim
+4e327072	To-do list	Te detyrat
+761ff238	Back	Prapa
+0faf3886	Previous	I mëparshëm
+dbf932d6	Paste	Ngjit
+6e2c072b	Photo	Foto
+2054a828	Loading to-do list	Ngarkim detyrash
+9b4f7466	No QR code found	Nuk u gjet kod QR
+ddaf89bc	Already scanned	U lexua më parë
+e0a8683c	Camera unavailable	Kamera s’punon
+2d4568ef	Note saved	Shënimi u ruajt
+c22b95ca	Copied	U kopjua
+28ea6981	Photo missing	Mungon fotoja
+860015ae	Note not saved	Shënimi nuk u ruajt
+b77f9aa9	Saving note	Ruajtje shënimi
+044e91fc	No text	Pa tekst
+cbee6f47	No songs	Pa këngë
+3dea8ec2	Slide to scroll	Rrëshqitni për të lëvizur
+a1667019	Scan complete	Leximi mbaroi
+86cc7683	Inner · Auto scan	Brenda · auto
+a50e2f97	Outer · Auto scan	Jashtë · auto
+e064a999	Making a QR code	Krijim kodi QR
+ac1d1677	Scanning the photo	Kërkim QR në foto
+701149b2	Try another photo	Provo foto tjetër
+f998a626	Scan a photo	Skano një foto
+32797993	Frame the QR code	Futni kodin QR në kornizë
+8199fce0	Text for your QR code	Teksti për kodin QR
+f57d5a9c	To mixtape	Në kasetë
+7da157fb	Retry	Riprovo
+22da10f5	Rescan	Rilexo
+1af0ea89	Name	Emri
+c4916c18	Email	Email
+1299d6e8	Phone	Telefon
+b1b8061d	Address	Adresë
+74d1ddba	Start	Fillimi
+2569ce06	End	Fundi
+16aa0ee0	Place	Vendi
+f025aa15	Text	Tekst
+41e422a1	To	Për
+1cb27f6e	Other	Tjetër
+f63858e5	Text	Tekst
+9ddca59f	Playlist	Listë
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontakt
+c5ec0806	Phone	Telefon
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Vendndodhja
+5a3bea3e	Event	Ngjarje
+b4b5c31a	Every song	Për këngë
+d58450bc	Put in	Fut
+480466a8	Slide show	Paraqitje
+2084c79e	Cut a sticker	Prit një ngjitëse
+981e84a5	Adjust 3D	Rregullo 3D
+b2444ffb	Back of the photo	Ana e pasme
+48bb3d88	Stop	Ndal
+8a7e3f91	No photos	Pa foto
+6252fc8b	Can't open this photo	Fotoja nuk hapet
+0add3143	Again	Sërish
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Foto
+6cdbbab4	Prints	Kopje
+631f5514	From	Nga
+7e14af82	Not saved	Nuk u ruajt
+4e511f37	Outer	E jashtme
+86f57894	Inner	E brendshme
+df0f0a18	Curtain	Perde
+90bad9df	Decorate	Zbukuro
+e95bd15d	Four	Katër
+b6657035	Single	Një
+b21535b4	Original	Origjinale
+265350c2	Shoot	Shkrep
+c6a7ac91	Cancel	Anulo
+e9faa5d9	Place	Vendos
+b5ee6fb9	Too long	Tepër i gjatë
+31bcee53	Stickers	Ngjitëse
+141cccd2	Pen	Stilolaps
+bd35afd1	Glitter	Shkëlqim
+3c81867f	Text	Tekst
+732419fc	Frames	Korniza
+fe70cb27	Film	Film
+a63987bd	Redo	Ribëj
+b6856689	Hand	Me dorë
+e448aca9	Print	Shtypi
+6f6c02d5	Bold	Trashë
+2623e702	Slow	Ngadalë
+25880ef8	Song length	Sa kënga
+2e55afd2	Pause	Pauzë
+9048cf0a	Replay	Riluaj
+42d3b358	Continue	Vazhdo
+3a899fa7	White	E bardhë
+66723047	Lines	Vija
+7352800e	Squares	Katrorë
+f4199c1a	Kraft	Kafe
+9cb4060a	Black	E zezë
+adfc06c3	Chalkboard	Dërrasë
+e500e222	Long	I gjatë
+1319c8ef	Dots	Pika
+669c0145	Cover of the song	Kopertina e këngës
+491cdb63	Cover of the album	Kopertina e albumit
+487d55c7	Back	Pas
+5c6b59d3	Front	Para
+9f19cc53	Layers	Shtresa
+711da82a	Mirror drawing	Vizatim simetrik
+7cdaec2e	Show grid	Shfaq rrjetën
+810975fa	Use as cover	Si kopertinë
+700f79c1	Replay drawing	Riluaj vizatimin
+823cec8b	New drawing	Vizatim i ri
+aea79921	Hide other layer	Fshih shtresën tjetër
+3fc18a38	Swap layers	Ndërro shtresat
+a211854b	Merge layers	Bashko shtresat
+b655a9e0	Clear this layer	Pastro shtresën
+a77e7269	Flip horizontally	Pasqyro horizontalisht
+0f55eacd	Flip vertically	Pasqyro vertikalisht
+8b5b9cec	Layer depth	Thellësia
+edffea33	Trace over it	Kopjo konturet
+2a27c7d3	Paste into drawing	Ngjit në vizatim
+ba5c4e93	Remove photo below	Hiq foton poshtë
+1395c316	This song	Kjo këngë
+978573c0	This album	Ky album
+f5c976a3	Not a cover	Pa kopertinë
+90f4c870	Flip	Pasqyro
+30ea3f06	Duplicate	Dyfisho
+8f0d2382	Save as stamp	Ruaj si vulë
+9a585c92	Line	Vijë
+24f744bf	Box	Kornizë
+3bf6801e	Circle	Rreth
+f4d40170	Filled box	Drejtkëndësh
+88328d5b	Filled circle	Disk
+c3871605	Throw away stamp	Hidh vulën
+54a024a8	Can't open this drawing	Vizatimi nuk hapet
+1132e0a4	Turn	Rrotullo
+bdc8e391	None yet	Ende asgjë
+cb44c124	My own	Të miat
+fca26103	CRAYONS	LAPSA DYLLI
+ec176ae7	New page	Faqe e re
+153ba88d	Speed	Shpejtësia
+bd361a66	See-through pages	Faqe të tejdukshme
+bb32cc88	New flipbook	Animacion i ri
+ec813518	Follow the song	Sipas këngës
+139f8e73	Songs of {0}	Këngët: {0}
+dbf945e9	Count plays	Numëro dëgjimet
+dd60cb70	{0} day|{0} days	{0} ditë|{0} ditë
+4532a09e	{0} time|{0} times	{0} herë|{0} herë
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Shkëput
+769bb516	Clear memory	Pastro kujtesën
+89c14991	Can't divide by 0	Nuk pjesëtohet me 0
+4007bf08	Over 12 digits	Mbi 12 shifra
+048f8f49	No date	Pa datë
+8e14c0ca	This day	Në këtë ditë
+d2b8e5af	Sticky note	Letër ngjitëse
+b02e2cb4	Drawing	Vizatim
+0f34aa8c	Diary	Ditar
+8533633f	Flipbook	Animacion
+9573ac14	Voice	Zë
+ac272c44	Today	Sot
+98e618fa	Previous month	Muaji i mëparshëm
+284fe4ae	Next month	Muaji tjetër
+e03b9a43	To-do for this day	Detyrat e ditës
+5b45e5a0	Special day	Përvjetor
+f95bcdce	Today	Sot
+c2e4f916	in {0} day|in {0} days	pas {0} dite|pas {0} ditësh
+868ea4a8	{0} day ago|{0} days ago	para {0} dite|para {0} ditësh
+6a570f90	{0}/{1}	{1}.{0}
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Një herë
+7ab3f15e	Every day	Çdo ditë
+c3133494	Mon-Fri	Hën–Pre
+c6f23d62	Sat, Sun	Sht, Die
+51c96aab	Snooze	Shtyje
+97ba37f1	in {0} min	pas {0} min
+9f729c7a	in {0} h {1} min	pas {0} orë {1} min
+efb7d464	in {0} d {1} h	pas {0} ditë {1} orë
+ffb8927e	with music	me muzikë
+fc9f2121	with the bell	me zile
+d54bf80a	Wake with the bell	Zgjim me zile
+084e08df	Wake with music	Zgjim me muzikë
+923cd81b	HOUR	ORA
+c660918f	MIN	MIN
+fe17feb5	ON	PO
+1a171ea5	OFF	JO
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	BIE VETËM KUR APLIKACIONI ËSHTË HAPUR
+7a09c413	Special days	Data
+94d68eb8	Yearly	Çdo vit
+d859ddea	Delete	Fshi
+8e9fc432	List is full	Lista plot
+6464a35e	New entry	Shënim i ri
+cd019675	Clear done	Hiq të kryerat
+dba3c44e	Every year	Çdo vit
+57bb9e75	Send as QR	Dërgo si QR
+3612e6ee	Scan a QR code	Lexo QR
+00e6d0d7	Ring the bell	Zile
+5716e4e8	Play music	Muzikë
+f2b9779b	Once more	Edhe një herë
+d443aa6b	Reset	Zero
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	XHIRO / ZERO
+c35a0180	START / STOP	NIS / NDAL
+15799445	Sticky	Fletëz
+c97cdda4	Draw	Viz.
+068653ea	Flip	Anim.
+3f62a771	No date	Pa datë
+2dd26d62	Delete for good	Fshi përgjithmonë
+ee024a9b	Restore	Rikthe
+bdd792a7	Open	Hap
+bce3087e	Song at the time	Çfarë luante
+a17fb97b	Weather	Moti
+0e59a57e	Stamp	Vula
+41349dca	Add a photo	Ngjit një foto
+0f5d41f0	Previous page	Faqja e mëparshme
+999af100	Next page	Faqja tjetër
+e2d87b2e	Another day	Ditë tjetër
+b9da9427	Sunny	Diell
+3504120d	Cloudy	Vranët
+2614f826	Rain	Shi
+4b426d8c	Snow	Borë
+d69ab96c	Wind	Erë
+09bae0fe	Fill	E plotë
+8c322f4d	Left	Majtas
+ada46e27	Right	Djathtas
+5cf997cc	Very good	Shumë mirë
+9a7a61bd	Great!	Bravo!
+1975a5bc	Super!	Shkëlqyeshëm!
+1edc8517	Thank you	Faleminderit
+b162d1d5	Keep going	Vazhdo kështu
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Ditar me figura
+7f16b5a4	Today’s entry	Faqja e sotme
+769b0094	Can't open	Nuk hapet
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Kuti shkronjash
+110142b5	Blank	E bardhë
+cc1ad87c	Saved as UTF-8	U ruajt si UTF-8
+75cee92d	Redo	Ribëj
+85f37037	Select all	Zgjidh gjithçka
+1c233f60	Remove photo	Hiq foton
+c05be597	Attach photo	Bashkëngjit foto
+030000c4	Phone	Telefon
+31a1d58d	Computer	Kompjuter
+de8e9348	Keyboard	Tastet
+d1f15a88	New sheet	Fletë e re
+9e87101a	The photo is in the drawer	Fotoja është në sirtar
+6f027b4c	The sheet is full	Fleta është plot
+f4b47139	Text too long to edit	Tekst shumë i gjatë për ndryshim
+a1e1bff3	{1}/{0}	{1}.{0}
+30490998	Stick to	Ngjit te
+eb63e275	Stick	Ngjit
+cc1054d8	Erase the time	Fshi kohën
+5ff4b134	Erase all times	Fshi të gjitha kohët
+aef4c25e	Plays the music on your SD card	Luan muzikën nga karta SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune nuk hapet. Kopjojeni sërish aplikacionin në kartën SD.

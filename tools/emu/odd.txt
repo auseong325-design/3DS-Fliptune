@@ -1,0 +1,85 @@
+# The card of tools/clips/odd.sh: broken files are passed over with a word, long and foreign names fit, three hours can be sought.
+battery 1
+volume 0
+wait 9s
+touch 96 14
+wait 1200ms
+press X
+wait 600ms
+press DOWN
+wait 200ms
+press A
+wait 1s
+press DOWN
+wait 200ms
+press A
+wait 1500ms
+touch 32 14
+wait 1200ms
+look
+shot 01-radio
+touch 200 63
+wait 2500ms
+look
+shot 02-radio-seek
+touch 280 218
+wait 800ms
+shot 02b-menu
+press B
+wait 400ms
+volume 20
+press R
+wait 1800ms
+look
+shot 03-next
+press R
+wait 1800ms
+look
+shot 04-next
+press R
+wait 1800ms
+look
+shot 05-next
+press R
+wait 1800ms
+look
+shot 06-next
+press R
+wait 1800ms
+look
+shot 07-next
+press R
+wait 1800ms
+look
+shot 08-next
+press R
+wait 1800ms
+look
+shot 09-next
+press R
+wait 1800ms
+look
+shot 10-next
+press R
+wait 1800ms
+look
+shot 11-next
+press R
+wait 1800ms
+look
+shot 12-next
+press R
+wait 1800ms
+look
+shot 13-next
+touch 160 14
+wait 1s
+shot 15-queue
+volume 0
+wait 500ms
+shot 16-volume
+battery 0
+wait 11s
+shot 17-battery
+look
+close

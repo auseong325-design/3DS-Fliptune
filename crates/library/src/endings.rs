@@ -1,0 +1,117 @@
+// SPDX-License-Identifier: MIT
+//! Every kind of file the player knows comes into the library, looked at by the real reader and not by a made-up one.
+use crate::fake::{finish, Card};
+use crate::table::UNREAD;
+use crate::{Library, Scan};
+use ft_media::Codec;
+use std::sync::Arc;
+
+/// All endings of `ft_media::playable` but THP, which is a film with sound
+const ALL: &str = "tta wv ape mac mpc mp+ mpp tak ac3 eac3 ec3 amr awb spx dsf dff wma asf wmv caf w64 au snd voc \
+    dts dtshd thd truehd mlp oma aa3 at3 at9 aea hca xma xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss \
+    aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr aud adp \
+    lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast \
+    mp3 mp2 mp1 mpa m2a m1a aac adts alac m4a m4b m4r mp4 mov flac ogg oga opus wav wave aif aiff aifc mka mkv webm weba \
+    mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx \
+    mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf";
+
+fn scan(card: &Card, old: &Arc<Library>) -> Arc<Library> {
+    finish(Scan::new(old.clone()), card).unwrap()
+}
+fn le(words: &[(u32, usize)]) -> Vec<u8> {
+    words.iter().flat_map(|&(x, n)| x.to_le_bytes().into_iter().take(n)).collect()
+}
+
+#[test]
+fn spectrum_and_transport_streams() {
+    let card = Card::default();
+    let mut data = vec![0; 240];
+    data[..13].copy_from_slice(b"ProTracker 3.");
+    data[30] = 0x80;
+    card.mem.put("/Music/dual.TS", data);
+    card.mem.put("/Music/video.ts", vec![0x47; 188 * 4]);
+    let lib = scan(&card, &Arc::new(Library::empty()));
+    assert!(lib.by_path("/Music/dual.TS").is_some());
+    assert_eq!(lib.film(0), Some(("/Music/video.ts", 752)));
+    assert_eq!(lib.songs.len(), 1);
+}
+
+#[test]
+fn films_with_the_endings_of_songs() {
+    let card = Card::default();
+    card.mem.put("/Music/a.wmv", include_bytes!("../../video/tests/old/wmv2.wmv").to_vec());
+    card.mem.put("/Music/b.asf", include_bytes!("../../video/tests/old/wmv2.wmv").to_vec());
+    card.mem.put("/Music/c.rm", include_bytes!("../../video/tests/old/rv20.rm").to_vec());
+    let lib = scan(&card, &Arc::new(Library::empty()));
+    assert_eq!((lib.songs.len(), lib.films.len()), (0, 3));
+}
+
+#[test]
+fn every_ending_comes_in() {
+    let card = Card::default();
+    let mut count = 0;
+    for ext in ALL.split_ascii_whitespace() {
+        card.mem.put(&format!("/Music/{ext}/a song.{ext}"), vec![0x55; 700]);
+        card.mem.put(&format!("/Music/{ext}/LOUD.{}", ext.to_uppercase()), vec![]);
+        count += 2;
+    }
+    for other in ["txt", "jpg", "lrc", "wvc", "exe", "mp33"] {
+        card.mem.put(&format!("/Music/other/a.{other}"), vec![0x55; 700]);
+    }
+    let lib = scan(&card, &Arc::new(Library::empty()));
+    for ext in ALL.split_ascii_whitespace() {
+        assert!(lib.by_path(&format!("/Music/{ext}/a song.{ext}")).is_some(), "{ext}");
+    }
+    assert_eq!(lib.songs.len(), count);
+    // rubbish has been looked at once, keeps its place, and is not opened at the next start
+    assert!(lib.songs.iter().all(|s| s.flags & UNREAD == 0));
+    card.opened();
+    assert_eq!(scan(&card, &lib).songs.len(), count);
+    assert_eq!(card.opened(), 0);
+}
+
+#[test]
+fn whole_files_are_read() {
+    let card = Card::default();
+    let mut tta = b"TTA1".to_vec();
+    tta.extend(le(&[(1, 2), (2, 2), (16, 2), (44_100, 4), (44_100, 4)]));
+    tta.extend(ft_base::crc32(0, &tta).to_le_bytes());
+    tta.extend(le(&[(16, 4)]));
+    tta.extend(ft_base::crc32(0, &tta[22..]).to_le_bytes());
+    tta.extend([0; 16]);
+    let mut au = b".snd".to_vec();
+    au.extend([24, 88_200, 3, 44_100, 1].iter().flat_map(|x: &u32| x.to_be_bytes()));
+    au.resize(24 + 88_200, 0);
+    card.mem.put("/Music/one.tta", tta);
+    card.mem.put("/Music/two.au", au);
+    let lib = scan(&card, &Arc::new(Library::empty()));
+    for (path, codec) in [("/Music/one.tta", Codec::Tta), ("/Music/two.au", Codec::Pcm)] {
+        let s = lib.song(lib.by_path(path).unwrap());
+        assert_eq!((s.codec, s.rate, s.broken), (Some(codec), 44_100, false), "{path}");
+        assert!((900..=1100).contains(&s.ms), "{path}: {}", s.ms);
+    }
+}
+
+/// The files `tools/formats2.py` lets FFmpeg make, as a card
+#[test]
+#[ignore]
+fn files_of_others() {
+    let dir = std::path::PathBuf::from(std::env::var_os("CARGO_TARGET_DIR").unwrap()).join("formats2");
+    let card = Card::default();
+    let mut all = vec![];
+    for f in std::fs::read_dir(dir).unwrap().map(|f| f.unwrap().path()) {
+        let name = f.file_name().unwrap().to_str().unwrap();
+        if !name.ends_with(".packets") && !name.ends_with(".pcm") {
+            card.mem.put(&format!("/Music/{name}"), std::fs::read(&f).unwrap());
+            all.push(format!("/Music/{name}"));
+        }
+    }
+    assert!(!all.is_empty());
+    let lib = scan(&card, &Arc::new(Library::empty()));
+    for path in &all {
+        let s = lib.song(lib.by_path(path).unwrap());
+        println!("{path}: {:?}, {} Hz, {} ms, {:?}", s.codec, s.rate, s.ms, s.title);
+        // `z-`: hand-made ones of a few packets, shorter than a millisecond or without a true length
+        assert!(!s.broken && s.codec.is_some() && (s.ms > 0 || path.contains("/z-")), "{path}");
+    }
+}

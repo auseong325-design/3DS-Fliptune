@@ -1,0 +1,847 @@
+key	English	Greek
+# term: Song = Τραγούδι
+# term: Artist = Καλλιτέχνης
+# term: Album = Άλμπουμ
+# term: Cover = Εξώφυλλο
+# term: Playlist = Λίστα
+# term: Library = Μουσική
+# term: Queue = Ουρά
+# term: Drawer = Συρτάρι
+# term: Settings = Ρυθμίσεις
+# term: Favorites = Αγαπημένα
+# term: Shuffle = Τυχαία
+# term: Repeat = Επανάληψη
+# term: Lyrics = Στίχοι
+# term: File = Αρχείο
+# term: Folder = Φάκελος
+# term: Card = Κάρτα
+# term: Screen = Οθόνη
+# term: Screen saver = Προφύλαξη οθόνης
+# term: Save = Αποθήκευση
+# term: Saved = Σώθηκε
+# term: Add = Προσθήκη
+# term: Remove = Αφαίρεση
+# term: Bin = Κάδος
+# term: Delete = Διαγραφή
+# term: Tape = Κασέτα
+# term: Recording = Ηχογράφηση
+# term: Note = Σημείωση
+# term: To do = Εργασίες
+# term: Drawing = Σχέδιο
+# term: Photo = Φωτό
+# term: Stickers = Αυτοκόλλητα
+# term: Flipbook = Κίνηση
+b0ac4196	Play	Έναρξη
+dca0f492	Library	Μουσική
+4a7df85b	Queue	Ουρά
+d93fcbe7	Drawer	Συρτάρι
+5762abce	Settings	Ρυθμίσεις
+09a505fe	Albums	Άλμπουμ
+40f520f0	Songs	Τραγούδια
+acf5733c	Artists	Καλλιτέχνες
+4e62646f	Genres	Είδη
+c89b7ad3	Folders	Φάκελοι
+6e593284	Playlists	Λίστες
+9c925cbd	Favorites	Αγαπημένα
+dd21a09f	Recent	Πρόσφατα
+f5c00cc1	No genre	Χωρίς είδος
+0aa5c914	All	Όλα
+e9fe8722	Shuffle	Μίξη
+d4cf0761	Clear	Άδειασμα
+7d4b1c10	Clear?	Να αδειάσει;
+4d54bf84	Save	Αποθήκευση
+5f4c0b45	Saved	Σώθηκε
+45121a44	Edit	Αλλαγή
+0545aeff	Add	Προσθήκη
+0649fc0e	Done	Τέλος
+aa54a45c	New playlist	Νέα λίστα
+fc58196b	Next	Μετά
+f851b767	Added	Μπήκε
+bff2131e	Next	Μετά
+78832f38	Remove	Αφαίρεση
+90d8f41a	Throw away	Στον κάδο
+936b8a09	Throw away?	Στον κάδο;
+bd2457bd	↑ Up	↑ Πάνω
+95acfad7	Repeat	Επανάλ.
+8b0eef2f	Shuffle	Τυχαία
+61850eba	Lyrics	Στίχοι
+16a632e5	Menu	Μενού
+f9c73a65	Off	Όχι
+1e183115	On	Ναι
+d268f633	All	Όλα
+4462ef40	One	Ένα
+44462428	Go to album	Στο άλμπουμ
+8ccb4efc	Lyrics timing	Χρόνοι στίχων
+16c64ac2	A-B repeat	Επανάληψη A-B
+4da8fe75	Sleep timer	Χρονοδιακόπτης
+c7ce9679	15 min	15 λ.
+b62f6a69	30 min	30 λ.
+dc778ddd	60 min	60 λ.
+2f010ccd	90 min	90 λ.
+493b0d6f	min	λ.
+9b18cdb6	After this song	Μετά το τραγούδι
+e94d12a0	Song info	Στοιχεία
+9103b524	Title	Τίτλος
+8fc8b527	Artist	Καλλιτέχνης
+e94a18b9	Album	Άλμπουμ
+19a2aac6	Year	Έτος
+37e51c67	Track	Αρ.
+414ecb27	Length	Διάρκεια
+20a96629	Format	Μορφή
+4a5769b2	Folder	Φάκελος
+443cdaf8	File	Αρχείο
+eb81196c	No music on the card	Δεν υπάρχει μουσική στην κάρτα
+a6d6f1ea	No favorites	Χωρίς αγαπημένα
+df4e6401	Nothing played yet	Δεν έχει παίξει τίποτα
+1d22518f	No playlists	Χωρίς λίστες
+45477f02	Empty queue	Άδεια ουρά
+ce5ef316	Empty playlist	Άδεια λίστα
+58fa0411	Empty folder	Άδειος φάκελος
+0b7aa466	No matches	Κανένα εύρημα
+5f44dbeb	Not playing	Δεν παίζει κάτι
+7e19ca2b	Can't play this file	Το αρχείο δεν παίζει
+f8b23184	Loading	Ανάγνωση
+3a3f5905	Space	Κενό
+125792f3	Show	Προβολή
+ea67eccc	Screen	Οθόνη
+16ba6df0	Sound	Ήχος
+6b12c152	Controls	Χειρισμός
+93d78b97	Card	Κάρτα
+fb1e7d43	Theme	Θέμα
+681bb438	Language	Γλώσσα
+8e70aaed	Console language	Της κονσόλας
+9ca447ae	Text size	Μέγεθος κειμένου
+16cde6ad	Normal	Μεσαίο
+8a398253	Large	Μεγάλο
+0b2197ad	3D depth	Βάθος 3D
+c5bd0f9c	Tilt to shine	Λάμψη με κλίση
+af1f5132	Movement	Κίνηση
+e2adfef1	Screen off	Σβήσιμο οθόνης
+209990ca	Never	Ποτέ
+b367b8c5	30s	30 δ.
+c1a27a42	1m	1 λ.
+549d8f7a	3m	3 λ.
+1ea1d67e	Screen saver	Προφύλαξη οθόνης
+7271bc38	Clock	Ρολόι
+f6b3cdf4	Song	Τραγούδι
+789e4c45	Analog	Με δείκτες
+75c1529d	Record	Βινύλιο
+6138ac02	Night sky	Αστέρια
+3762f45c	Cassette	Κασέτα
+b482ae2c	Water clock	Σταγόνες
+0b1d47ea	X  Turn off saver	X  Κλείσιμο προφύλαξης
+c22d431f	Screen saver off	Προφύλαξη ανενεργή
+497cbe71	Startup	Εκκίνηση
+8c339a12	Sticky notes	Χαρτάκια
+a32d955c	Open	Ανοιχτό
+3db43b04	Folded	Διπλωμένο
+ad8e9c6d	Add a note	Νέα σημείωση
+56bd87e0	Picture	Εικόνα
+6c74bf83	With sound	Με ήχο
+8c29ad46	Clicks	Κλικ
+8ea54697	Paused	Σε παύση
+dbbfd32c	Soft	Σιγά
+4bf7bdd3	Equalizer	Ισοσταθμιστής
+5f8118ac	Upper screen	Πάνω οθόνη
+ce27a3e0	Wheel	Τροχός
+96764664	List view	Λίστα
+98188795	Scene	Σκηνή
+2d744d74	Cover	Εξώφυλλο
+340bd0fa	Spectrum	Φάσμα
+cf44c376	Bass	Μπάσα
+11a8c3ba	Treble	Πρίμα
+295ca464	Vocal	Φωνή
+f2de9e5b	Late night	Νύχτα
+4ef7dcf6	Headphones	Ακουστικά
+bdc12df2	Speakers	Ηχεία
+bd129cdf	Custom	Δικό μου
+13107d1c	Volume leveling	Εξίσωση έντασης
+336ab123	Song	Τραγούδι
+136293be	Sound mode	Εφέ
+ef886534	Radio	Ράδιο
+c14394c8	Tape	Κασέτα
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Καραόκε
+a0869d10	Output	Έξοδος
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Κύριο χέρι
+f2cd84e0	Right	Δεξί
+3c714f08	Left	Αριστερό
+bc7c68c7	L/R when closed	L/R με κλειστό καπάκι
+79225879	Hold L	Κράτημα L
+ff3d72a9	Hold R	Κράτημα R
+cf5af281	Hold ZL	Κράτημα ZL
+5d5677b1	Hold ZR	Κράτημα ZR
+cec9b587	Default	Προεπιλογή
+d87eda32	None	Καμία
+8be861c8	Play/pause	Έναρξη/παύση
+265341c8	Previous	Προηγούμενο
+b0bea80c	Next	Επόμενο
+4071e277	Back 5 s	Πίσω 5 δ.
+feb2028f	Forward 5 s	Μπροστά 5 δ.
+516c5a1c	Favorite	Αγαπημένο
+8075716e	Search	Αναζήτηση
+3afc8b1c	Screens off	Σβήσιμο οθονών
+ea86cb6b	Play on startup	Μουσική στην εκκίνηση
+ce22a94c	Music	Μουσική
+dbdf6da9	Rescan card	Νέα σάρωση
+71d9be88	Toy leaflets	Οδηγίες παιχνιδιών
+d3295240	Show again	Νέα προβολή
+523b497d	Songs	Τραγούδια
+5a674186	Skipped files	Παραλείψεις
+e6d540cb	Version	Έκδοση
+e5cc1e81	Credits	Ευχαριστίες
+f4946cf7	Sun	Κυρ
+ad469255	Mon	Δευ
+852db12c	Tue	Τρί
+e779fe40	Wed	Τετ
+97902b5f	Thu	Πέμ
+c9f69ea5	Fri	Παρ
+d846a6d5	Sat	Σάβ
+ffc00c04	S	Κ
+c478f24c	M	Δ
+776b0fae	T	Τ
+58944329	W	Τ
+5ca59b38	T	Π
+39954888	F	Π
+179aed30	S	Σ
+5f504f7e	Sunday	Κυριακή
+2f4b3608	Monday	Δευτέρα
+d4baf722	Tuesday	Τρίτη
+c169060b	Wednesday	Τετάρτη
+bda06ed3	Thursday	Πέμπτη
+2723f534	Friday	Παρασκευή
+056509cd	Saturday	Σάββατο
+39e588ca	January	Ιανουάριος
+3f20382f	February	Φεβρουάριος
+60b2c19d	March	Μάρτιος
+5a7ae229	April	Απρίλιος
+cd07294d	May	Μάιος
+9c70e175	June	Ιούνιος
+8292bdd0	July	Ιούλιος
+68a3d5ba	August	Αύγουστος
+54f5854b	September	Σεπτέμβριος
+18428864	October	Οκτώβριος
+71ac0e51	November	Νοέμβριος
+5eab6985	December	Δεκέμβριος
+44e27259	Jan	Ιαν
+c752e28e	Feb	Φεβ
+4883b43e	Mar	Μαρ
+28b555cc	Apr	Απρ
+b87e6be0	May	Μάι
+508795b2	Jun	Ιουν
+c4042c89	Jul	Ιουλ
+6bfc47ba	Aug	Αυγ
+54b79b54	Sep	Σεπ
+582f7302	Oct	Οκτ
+99267dfa	Nov	Νοε
+8862411e	Dec	Δεκ
+2ebf0162	Jan {0}	{0} Ιαν
+77174ca3	Feb {0}	{0} Φεβ
+7bd50f11	Mar {0}	{0} Μαρ
+afb03789	Apr {0}	{0} Απρ
+5f5bf736	May {0}	{0} Μαΐ
+95beb07f	Jun {0}	{0} Ιουν
+342ec836	Jul {0}	{0} Ιουλ
+ab78615f	Aug {0}	{0} Αυγ
+ccf37ce3	Sep {0}	{0} Σεπ
+50aeed8d	Oct {0}	{0} Οκτ
+e5dc20e3	Nov {0}	{0} Νοε
+47fa3649	Dec {0}	{0} Δεκ
+3357807d	The graphics chip has stopped	Το τσιπ γραφικών δεν αποκρίνεται
+4e609a2b	Turn the console off and on again	Σβήστε και ανάψτε ξανά την κονσόλα
+a37dc928	Details are saved on the SD card	Λεπτομέρειες στην κάρτα SD
+7322cb91	Added	Μπήκε
+be0f0b3d	Add all	Προσθήκη όλων
+d633b2e9	{0} song|{0} songs	{0} τραγούδι|{0} τραγούδια
+04862c81	{0} min	{0} λ.
+d34cfd72	{0} h {1} min	{0} ώ. {1} λ.
+57253e7b	{0} h	{0} ώ.
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Ανάγνωση {0}
+5cd4ecab	{0} added|{0} added	Προστέθηκε {0}|Προστέθηκαν {0}
+a66992af	{0} song|{0} songs	{0} τραγούδι|{0} τραγούδια
+69b920a5	{0} album|{0} albums	{0} άλμπουμ|{0} άλμπουμ
+fdf57905	{0} artist|{0} artists	{0} καλλιτέχνης|{0} καλλιτέχνες
+8ca59c18	Stopped: too many files won't play	Διακοπή: πολλά συνεχόμενα σφάλματα
+2ade8a90	Heavy for this 3DS: it may skip	Πιθανές διακοπές ήχου σε αυτό το 3DS
+1c2e4bb0	Too much for this 3DS: the sound skips	Βαρύ αρχείο για το 3DS: ο ήχος κόβεται
+7205b718	No sound: restart the app	Χωρίς ήχο: ανοίξτε ξανά την εφαρμογή
+65e57abc	Paused: headphones unplugged	Παύση: αποσυνδέθηκαν τα ακουστικά
+129b1184	Paused: closed without headphones	Παύση: κλειστό καπάκι χωρίς ακουστικά
+371743e5	Unpacking · {0}%	Αποσυμπίεση · {0}%
+7aa8ca53	Going to {0} · {1}%	Μετάβαση στο {0} · {1}%
+1ea323cb	Card full	Κάρτα γεμάτη
+b8a0aca7	Can't write to the card	Δεν γράφτηκε στην κάρτα
+787e25ca	No card	Χωρίς κάρτα
+d4a8b5ef	{0} song added|{0} songs added	{0} νέο τραγούδι|{0} νέα τραγούδια
+d27df6fc	{0} song gone|{0} songs gone	Λείπει {0} τραγούδι|Λείπουν {0} τραγούδια
+aafaec1e	Too many songs: some are left out	Πάρα πολλά τραγούδια: λείπουν μερικά
+106756e5	Not enough memory	Λίγη μνήμη
+f9c88859	Not changed	Χωρίς αλλαγή
+544b16f4	Only {0} song saved|Only {0} songs saved	Σώθηκε μόνο {0} τραγούδι|Σώθηκαν μόνο {0} τραγούδια
+440f2405	Timer: any button stops it	Χρονοδιακόπτης: διακοπή με κάθε κουμπί
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Ξυπνητήρι: Y +5 λ., τα άλλα το σταματούν
+a93616bc	File missing	Λείπει το αρχείο
+a7d07506	Password-protected	Με κωδικό πρόσβασης
+c3ba5d58	Split archive	Τμήμα συμπιεσμένου αρχείου
+bda2c069	Format not supported	Μη συμβατή μορφή
+8a70480d	Damaged file	Χαλασμένο αρχείο
+d57f2f0a	Can't read the card	Η κάρτα δεν διαβάζεται
+5e3d869a	File too big	Πολύ μεγάλο αρχείο
+22b45a3f	Too heavy for this 3DS	Πολύ βαρύ για αυτό το 3DS
+111d6ee9	Stopped	Διακοπή
+23e8202b	No answer from the camera	Η κάμερα δεν αποκρίνεται
+059b4284	Photo not saved	Η φωτό δεν σώθηκε
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X γυρίζει το φιλμ, A τραβά φωτό. Αγγίξτε το παραθυράκι για να δείτε
+36af5561	Tap its body and the lens looks at you	Αγγίξτε το σώμα: ο φακός γυρίζει προς εσάς
+fabe7c84	Tap a print to see it among the photos	Αγγίξτε μια εκτύπωση για να τη δείτε στις φωτό
+2496bf7c	Sorry!	Κρίμα
+aaa22f56	try again	Άλλη μια φορά
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Γυρίστε τη μανιβέλα έναν πλήρη κύκλο: βγαίνει μια κάψουλα
+f9ce8184	Tap the slip to play the song on it	Αγγίξτε το χαρτάκι για να παίξει το τραγούδι που γράφει
+b8bce023	Tap the slip that stands in front to see the last capsule again	Αγγίξτε το χαρτάκι μπροστά για να ξαναδείτε την τελευταία κάψουλα
+65d3616b	Draw circles on a hub to wind the tape	Κάντε κύκλους στον άξονα για να τυλιχτεί η ταινία
+53775c1b	Drag it to turn it. Press X for side B	Σύρετε για περιστροφή. X για την όψη B
+6863914b	Tap the pencil to take it out, a hub to put it back	Αγγίξτε το μολύβι για να βγει ή την οπή για να μπει
+479a2f58	Drag the case to turn it, tap it to open it	Σύρετε τη θήκη για περιστροφή, αγγίξτε την για άνοιγμα
+39a246e8	Turn the disc to wind. The red light is where it reads	Γυρίστε τον δίσκο για προώθηση. Το κόκκινο φως διαβάζει
+f6f46365	Tap the pencil: the disc spins on it	Αγγίξτε το μολύβι και ο δίσκος θα γυρίσει πάνω του
+f974d706	Drag it to turn it. Tap the mat to put it straight	Σύρετε για περιστροφή. Αγγίξτε τη βάση για ίσιωμα
+da06911a	Tap the label: into the drive	Αγγίξτε την ετικέτα για εισαγωγή στη μονάδα
+70544adb	Slide the tab on the back: the label is locked	Σύρετε το πίσω γλωσσίδι για κλείδωμα της ετικέτας
+b7c70632	Y stands it on its head. Drag it to turn it any way	Το Y τη γυρίζει ανάποδα. Σύρετε για περιστροφή προς κάθε πλευρά
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Γυρίστε το κλειδί για κούρδισμα. Αγγίξτε το ξύλο: άλλη μελωδία
+e3aabb60	Stickers from the drawer can take the snowman's place	Τα αυτοκόλλητα του συρταριού αντικαθιστούν τον χιονάνθρωπο
+de2d6386	Turn the ring: the pieces of glass tumble	Γυρίστε τον δακτύλιο: τα γυαλάκια κυλούν
+268b17d5	Lean the console: they fall to that side	Γείρετε την κονσόλα: πέφτουν προς εκείνη την πλευρά
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Αγγίξτε το γυαλί: πηδούν. Σύρετε: η εικόνα κινείται
+d439d81e	Tap a name: another kind of switch goes in	Αγγίξτε ένα όνομα: μπαίνει άλλος διακόπτης
+daea3a55	Press slowly with the circle pad: its force is drawn	Πιέστε αργά με τον κυκλικό μοχλό: η δύναμη σχεδιάζεται στο χαρτί
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Σύρετε τη βάση για περιστροφή. Αγγίξτε την για ίσιωμα
+ef80ffe9	Push the screen sideways or press X to rotate it	Σπρώξτε το κεφάλι στο πλάι ή πατήστε X: η οθόνη ξαπλώνει
+caa020ff	A connects to TENA, where the paper plane is	Το A συνδέεται στο TENA, όπου είναι το χάρτινο αεροπλάνο
+1c66d44f	Turn the crank, or wind the key on the left and let go	Γυρίστε τη μανιβέλα ή κουρδίστε το κλειδί αριστερά και αφήστε το
+50a7f2cb	Tap the name to choose from all the tunes	Αγγίξτε το όνομα για επιλογή από όλες τις μελωδίες
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Αγγίξτε τον κύλινδρο: ξετυλίγεται και φτιάχνετε μελωδία
+9573a898	Make a new tune	Νέα μελωδία
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Ο κάδος είναι γεμάτος. Αν μπει αυτή η μελωδία, το παλαιότερο αντικείμενο χάνεται για πάντα
+ef2ffafd	Keep	Διατήρηση
+32a0b1e3	Move to bin	Στον κάδο
+cf901911	Tap the star on its strap: it becomes a heart	Αγγίξτε το αστέρι στο λουράκι: γίνεται καρδιά
+c23b08f5	Closed, press the side button twice: it rings	Κλειστό, πατήστε δύο φορές το πλαϊνό κουμπί: χτυπάει
+75f056db	Call 116 for the time. Hold * for silent mode	Καλέστε 116 για την ώρα. Κρατήστε * για αθόρυβη λειτουργία
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Φυσήξτε στο μικρόφωνο. Το σήμα αριστερά ορίζει την ευαισθησία
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Αγγίξτε τη χάντρα: άλλο χαρτί. Το ξυλάκι δίπλα: άλλο ξυλάκι
+52ddae9d	Drag the empty mat to turn all of it	Σύρετε την άδεια βάση για να γυρίσουν όλα
+a4e7f192	Best	Ρεκόρ
+6afa2686	The yellow pumps are strongest in the middle	Οι κίτρινες αντλίες είναι πιο δυνατές στη μέση
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Κρατήστε το μπλε χείλος για κλίση. Αγγίξτε τα βέλη για αναστροφή
+640f8f62	The sign at the left: bubbles that rise to the song	Το σήμα αριστερά: φυσαλίδες που ανεβαίνουν με το τραγούδι
+8261e579	Take one end and swing it over to the side	Πιάστε τη μία άκρη και ρίξτε τη στο πλάι
+46899043	Tap the box: to the stairs, then into two hands	Αγγίξτε το κουτί: στα σκαλιά, μετά σε δύο χέρια
+309958b4	Tap the cover: the spring takes its colors	Αγγίξτε το εξώφυλλο: το ελατήριο παίρνει τα χρώματά του
+bc21c7f3	The Red Bus	Κόκκινο λεωφορείο
+71b3a318	The Last Bus	Το τελευταίο λεωφορείο
+024d617c	Hold one side down to see the next song	Κρατήστε πατημένη μια πλευρά για να δείτε το επόμενο τραγούδι
+93c4ff65	Press A while you do: that song plays	Ταυτόχρονα πατήστε A: παίζει εκείνο το τραγούδι
+a1023cbe	Drag the mat to turn it: there is print on the back	Σύρετε τη βάση για περιστροφή: υπάρχει κείμενο και πίσω
+ded6bd62	Tap a lens to look inside	Αγγίξτε έναν φακό για να δείτε μέσα
+4d8f6087	Pull the disc out at the top: the next one goes in	Βγάλτε τον δίσκο από πάνω: μπαίνει ο επόμενος
+85a7ef89	The last disc has the photos from the disposable camera	Ο τελευταίος δίσκος έχει τις φωτό της κάμερας
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Εύρεση PC
+05024610	Check PC address	Έλεγχος διεύθυνσης
+bfa0f815	PC address	Διεύθυνση PC
+a2755184	Finding a PC	Αναζήτηση PC
+2c5d3e26	Connecting	Σύνδεση
+9f324b5b	Checking PC	Έλεγχος PC
+9d28b343	Checking pairing	Έλεγχος ζεύξης
+8e58f378	Files	Αρχεία
+d2b143e9	Connected	Συνδέθηκε
+25c77634	Sending to PC	Αποστολή σε PC
+a384f813	Receiving from PC	Λήψη από PC
+bc036823	Syncing	Συγχρ.
+24236f0f	Checking SD	Έλεγχος SD
+fe83f5bb	Starting Wi-Fi	Έναρξη Wi-Fi
+0dafdc1f	Can't read SD	Η SD δεν διαβάζεται
+86a554bb	Damaged pairing	Βλάβη ζεύξης
+56ad8f28	Ready	Έτοιμο
+7a63052a	SD full	SD γεμάτη
+9b779eae	Invalid address	Λάθος διεύθυνση
+c83d08e3	Lid closed	Κλειστό καπάκι
+64596711	Disconnected	Αποσυνδέθηκε
+f5a516fa	Timed out	Λήξη χρόνου
+620e1498	Link lost	Χάθηκε η σύνδεση
+b2741042	Pairing mismatch	Ζεύξη με άλλο PC
+8111edb9	PC check failed	Αποτυχία ελέγχου PC
+94ba738f	Link error	Σφάλμα σύνδεσης
+fb9bec77	Wi-Fi setup	Ρύθμιση Wi-Fi
+e49f9f1d	Open Fliptune on PC	Άνοιγμα Fliptune στο PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Ίδιο δίκτυο με το PC
+fe0a355a	Enter PC address	Εισαγωγή διεύθυνσης PC
+08a4a8a1	Check paired PC	Έλεγχος ζευγμένου PC
+eff1bcbd	Then, on the PC	Στο PC μετά τη σύνδεση
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Αφύπνιση PC
+f9fe4959	Restart Fliptune	Επανεκκίνηση Fliptune
+8a09d020	Restart PC app	Νέα εκκίνηση στο PC
+82af0255	Power off 3DS	Σβήσιμο 3DS
+fed499df	Check SD card	Έλεγχος SD
+1f7c4704	Free space on SD	Ελευθερώστε χώρο στην SD
+22d7b86d	Reading pairing	Ανάγνωση ζεύξης
+f1132893	Paired PC	Ζευγμένο PC
+d9ee79f0	Same network	Ίδιο δίκτυο
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Συρτάρι
+57ad8996	Tap the router	Αγγίξτε το ρούτερ
+8d26e267	Tap Connect	Πατήστε «Σύνδεση»
+4fbe3254	Open PC app	Εφαρμογή PC
+4799fe2c	Put SD in PC	Βάλτε την SD στο PC
+d98cfe06	SD back in 3DS	SD πίσω στο 3DS
+f99456db	Turn 3DS on	Ανάψτε το 3DS
+f7752939	Done	Τέλος
+acb6d12a	SD error	Σφάλμα SD
+05d16a7c	File exists	Υπάρχει ήδη
+2c5aca8f	Canceled	Ακυρώθηκε
+72b5d522	Retry	Ξανά
+af93bff1	Empty	Κενό
+6171b369	Copy failed	Σφάλμα κόπιας
+f4f511fa	Refused	Απόρριψη
+46db8d0f	After pairing	Μετά τη ζεύξη
+ec9b5c5c	Canceling	Ακύρωση
+a02af55f	PC remote	Χειριστήριο PC
+18c0283b	Left	Άλλα
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Σύγκριση λιστών
+20db550d	Waiting for files	Αναμονή αρχείων
+53107237	Song missing	Λείπει το τραγούδι
+1d2ead66	PC app · Connect	Στο PC · Connect
+dfc1a913	Now playing	Τώρα παίζει
+e0c1e7b6	Turn on sharing	Κοινή χρήση
+51303b8e	No song	Χωρίς τραγούδι
+5eb68023	Saved in Notes	Στις σημειώσεις
+dd73e98b	Note	Σημ.
+743c9b01	PC on this network	PC στο ίδιο δίκτυο
+4bb30627	SD card	Κάρτα SD
+617927d4	SD paired	Έγινε ζεύξη SD
+7e228025	Not connected	Χωρίς σύνδεση
+f4f38a86	Same network	Ίδιο δίκτυο
+af9168c4	Retry link	Νέα σύνδεση
+f3cc32ba	My address	Η διεύθυνσή μου
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Ακύρωση
+68de51cf	B  Disconnect	B  Αποσύνδεση
+a7e04814	A  Check SD	A  Έλεγχος SD
+de2b6c35	A  Check SD	A  Έλεγχος SD
+c8a5d7a9	A  Connect	A  Σύνδεση
+804b252a	Y  Setup	Y  Ρύθμιση
+0b0e8adc	Y  Next steps	Y  Συνέχεια
+f8365148	Y  Address	Y  Διεύθυνση
+f876949c	X  My PCs	X  Τα PC μου
+3d298e92	B  Back	B  Πίσω
+da8bedc6	X  Remote	X  Χειριστήριο
+be3d6aa6	A  Cancel	A  Ακύρωση
+bf3731a7	Y  Resume	Y  Συνέχεια
+1b8c3ba2	Pause	Παύση
+8affd60e	Prev	Προηγ.
+30cc9b21	Mute	Σίγαση
+48beea5c	Y  Cover	Y  Εξώφυλλο
+c1941f68	Y  Lyrics	Y  Στίχοι
+69afaf09	Close	Κλείσιμο
+9977bce3	For	Για
+6468990c	Date	Ημ/νία
+37842c34	To side A	Στην όψη A
+c20c9dc2	To side B	Στην όψη B
+9b6dc52b	Play from here	Από εδώ
+f3496563	Up	Πάνω
+8e84519c	Down	Κάτω
+af183bf3	CD 80 min	CD 80 λ.
+f4b8d838	Red	Κόκκινο
+4af8c1a1	Blue	Μπλε
+e3b67b9a	Pink	Ροζ
+ace358f8	Wine	Μπορντό
+43b67182	Undo	Αναίρεση
+5229ea91	Add this song	Προσθήκη τραγουδιού
+ddfb61cd	Add the whole queue	Προσθήκη όλης της ουράς
+4d8750c5	Write a title	Γράψτε τίτλο
+ccc6451b	Color	Χρώμα
+602b80a1	New tape	Νέα κασέτα
+7b8a0c0a	Eject	Εξαγωγή
+a6f45917	Add songs	+ Τραγούδια
+1c548bae	Play	Έναρξη
+e003cafd	More	Άλλα
+c0bc1fc9	Side A	Όψη A
+ce8d2ff1	Side B	Όψη B
+6b2d61c4	Empty book	Άδειο βιβλίο
+2305ee2c	Auto	Αυτόμ.
+0b04acd4	Korean	Κορεατικά
+392ce32c	Japanese	Ιαπωνικά
+2ab6bf26	Chinese	Κινεζικά
+fa02dedb	Western	Δυτική
+4c14284a	Unfold the corner	Ίσιωμα γωνίας
+37fd1e33	Fold the corner	Δίπλωμα γωνίας
+e17e8c98	Contents	Περιεχόμενα
+67810239	Find	Εύρεση
+d083dbe8	Enlarge	Μεγέθυνση
+ec803cf1	Wide	Ευρύ
+f7d70fae	Paper	Χαρτί
+440837a8	White	Λευκό
+58ed7e7a	Cream	Κρεμ
+8af82e7b	Night	Νύχτα
+880886e9	Hold sideways	Στο πλάι
+5fbf63a1	Upper screen left	Πάνω οθόνη αριστερά
+348b9ded	Upper screen right	Πάνω οθόνη δεξιά
+bcab0dc3	{0} s	{0} δ.
+795a0522	Auto page turn	Αυτόματο ξεφύλλισμα
+893952b1	Encoding	Κωδικοποίηση
+80ce4695	Plain text	Απλό κείμενο
+454a0e98	Back to my place	Πίσω στην ανάγνωση
+e5b90ec5	Not found	Δεν βρέθηκε
+1c235732	Picture too big	Πολύ μεγάλη εικόνα
+9838525a	Picture not supported	Μη συμβατή εικόνα
+2df465f7	Damaged picture	Χαλασμένη εικόνα
+e89bc7d6	Password-protected	Με κωδικό
+87969544	View-only HWP	HWP μόνο για ανάγνωση
+5cccd6d5	Old HWP document	Παλιό έγγραφο HWP
+85250d0d	Can't open RAR or 7Z	Δεν ανοίγουν RAR ή 7Z
+771fbff5	Split ZIP file	ZIP σε μέρη
+89ffe545	Compression not supported	Μη συμβατή συμπίεση
+3eed62cd	Book too big	Πολύ μεγάλο βιβλίο
+620799a1	Not on the card	Δεν είναι στην κάρτα
+0b8abddb	No books	Χωρίς βιβλία
+741a9b54	Searching	Αναζήτηση
+545a48d8	{0} page|{0} pages	{0} σελίδα|{0} σελίδες
+e84361f3	New	Νέο
+903f2591	Start	Αρχή
+c52f0dea	Page {0}	Σελίδα {0}
+c933c53c	Folded corner	Διπλωμένη γωνία
+4352c79b	needs {0}	θέλει {0}
+aa677505	up to {0} on this 3DS	έως {0} σε αυτό το 3DS
+38033abe	up to {0} {1}	έως {0} {1}
+04de6bbe	Can't read this file	Το αρχείο δεν διαβάζεται
+f34b1c2b	Film files	Βίντεο
+292ecf86	From the start	Από την αρχή
+441965f8	Subtitles	Υπότιτλοι
+4642599d	Subtitle time −0.5	Υπότιτλοι −0,5 δ.
+b07ac493	Subtitle time +0.5	Υπότιτλοι +0,5 δ.
+245f86fa	Picture	Εικόνα
+a56325c2	3D	3D
+74850a15	Play anyway	Παίξτε το
+944970e0	Rewind	Επανατύλιξη
+e9460db4	No films	Χωρίς βίντεο
+ae885513	Fill	Ζουμ
+fb816f4f	Fit	Όλο
+e5c5feb6	L|R	Α|Δ
+057362be	R|L	Δ|Α
+a8a54994	T|B	Π|Κ
+677ed328	B|T	Κ|Π
+d9927230	Left | Right	Αριστερά | Δεξιά
+18154b3a	Right | Left	Δεξιά | Αριστερά
+4df61210	Top | Bottom	Πάνω | Κάτω
+707a08f2	Bottom | Top	Κάτω | Πάνω
+d7d00187	Subtitle time {0}	Υπότιτλοι {0} δ.
+01c38bf1	Quality	Ποιότητα
+9ebb08a8	Reload	Ανανέωση
+b8031bd6	Effects	Εφέ
+67661478	New copy	Νέο αντίγραφο
+82e3622c	Rename	Νέο όνομα
+57d3ee73	Unpin	Αποσύνδεση
+182440b5	Pin to song	Στο τραγούδι
+3855d14d	Bin	Κάδος
+414f4b9e	{0} s left	Άλλα {0} δ.
+8c1bdcb6	{0} min left	Άλλα {0} λ.
+0c1459dd	High	Υψηλή
+0334e6af	Standard	Κανονική
+1ade13e9	Too short	Πολύ μικρή
+3eea17df	End of tape	Τέλος ταινίας
+51509468	Stopped	Διακοπή
+7eb47e68	Mic stopped	Βλάβη μικροφώνου
+a11d9294	Card too slow	Αργή κάρτα
+d695dbac	Bad tape	Κακή εγγραφή
+ce5bb871	Check card	Έλεγχος κάρτας
+dfda678b	Copying	Αντιγραφή
+4e181063	Writing	Εγγραφή
+1321a1de	Recording	Ηχογράφηση
+59228aac	Blank tape	Άδεια κασέτα
+997111a1	Microphone	Μικρόφωνο
+2bb3b499	Recording	Ηχογράφηση
+c1ad667b	Tapes	Κασέτες
+d7ae3c1b	No recordings	Χωρίς εγγραφές
+1bc57414	Recorder	Εγγραφέας
+d98eefe4	No effect	Χωρίς εφέ
+631400ff	Slow	Αργά
+72f0038e	Fast	Γρήγορα
+21b16825	Reverse	Ανάποδα
+f9b9d7e2	Robot	Ρομπότ
+f0d12c7e	Write	Γραφή
+f0b27561	Now playing	Τώρα παίζει
+c59babfd	To do	Εργασίες
+ec7f4215	Clipboard	Πρόχειρο
+c4395836	Omit password	Χωρίς κωδικό
+36e1d56f	Save password	Με κωδικό
+1312eb12	Scan now	Σάρωση
+e32e9afd	Pick photo	Επιλογή φωτό
+617041ff	Flip cam	Άλλη κάμερα
+b970804a	Make QR	Νέο QR
+00ce08a3	Save note	Αποθήκευση
+f1bb18d8	Copy	Αντιγραφή
+ef78eea9	Show QR	Προβολή QR
+f437705d	Password	Κωδικός
+4e327072	To-do list	Στις εργασίες
+761ff238	Back	Πίσω
+0faf3886	Previous	Προηγούμενο
+dbf932d6	Paste	Επικόλληση
+6e2c072b	Photo	Φωτό
+2054a828	Loading to-do list	Φόρτωση εργασιών
+9b4f7466	No QR code found	Δεν βρέθηκε QR
+ddaf89bc	Already scanned	Έχει σαρωθεί
+e0a8683c	Camera unavailable	Κάμερα μη διαθέσιμη
+2d4568ef	Note saved	Η σημείωση σώθηκε
+c22b95ca	Copied	Αντιγράφηκε
+28ea6981	Photo missing	Λείπει η φωτό
+860015ae	Note not saved	Η σημείωση δεν σώθηκε
+b77f9aa9	Saving note	Αποθήκευση σημείωσης
+044e91fc	No text	Χωρίς κείμενο
+cbee6f47	No songs	Χωρίς τραγούδια
+3dea8ec2	Slide to scroll	Σύρετε για κύλιση
+a1667019	Scan complete	Τέλος σάρωσης
+86cc7683	Inner · Auto scan	Μέσα · αυτόματα
+a50e2f97	Outer · Auto scan	Έξω · αυτόματα
+e064a999	Making a QR code	Δημιουργία QR
+ac1d1677	Scanning the photo	Σάρωση φωτό
+701149b2	Try another photo	Άλλη φωτό
+f998a626	Scan a photo	Σάρωση φωτογραφίας
+32797993	Frame the QR code	Βάλτε το QR στο πλαίσιο
+8199fce0	Text for your QR code	Κείμενο για QR
+f57d5a9c	To mixtape	Σε κασέτα
+7da157fb	Retry	Ξανά
+22da10f5	Rescan	Νέα σάρωση
+1af0ea89	Name	Όνομα
+c4916c18	Email	Email
+1299d6e8	Phone	Τηλ.
+b1b8061d	Address	Διεύθυνση
+74d1ddba	Start	Αρχή
+2569ce06	End	Τέλος
+16aa0ee0	Place	Τόπος
+f025aa15	Text	Κείμενο
+41e422a1	To	Προς
+1cb27f6e	Other	Άλλο
+f63858e5	Text	Κείμενο
+9ddca59f	Playlist	Λίστα
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Επαφή
+c5ec0806	Phone	Τηλ.
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Τοποθεσία
+5a3bea3e	Event	Συμβάν
+b4b5c31a	Every song	Ανά τραγούδι
+d58450bc	Put in	Ένθεση
+480466a8	Slide show	Παρουσίαση
+2084c79e	Cut a sticker	Κοπή αυτοκόλλητου
+981e84a5	Adjust 3D	Ρύθμιση 3D
+b2444ffb	Back of the photo	Πίσω όψη
+48bb3d88	Stop	Στοπ
+8a7e3f91	No photos	Χωρίς φωτό
+6252fc8b	Can't open this photo	Η φωτό δεν ανοίγει
+0add3143	Again	Ξανά
+1f58c968	Camera	Κάμερα
+c74f8f88	Photos	Φωτό
+6cdbbab4	Prints	Αντίτυπα
+631f5514	From	Από
+7e14af82	Not saved	Δεν σώθηκε
+4e511f37	Outer	Έξω
+86f57894	Inner	Μέσα
+df0f0a18	Curtain	Κουρτίνα
+90bad9df	Decorate	Στόλισμα
+e95bd15d	Four	Τέσσερις
+b6657035	Single	Μία
+b21535b4	Original	Αρχικό
+265350c2	Shoot	Λήψη
+c6a7ac91	Cancel	Ακύρωση
+e9faa5d9	Place	Προσθήκη
+b5ee6fb9	Too long	Πολύ μεγάλο
+31bcee53	Stickers	Αυτοκόλλητα
+141cccd2	Pen	Στιλό
+bd35afd1	Glitter	Γκλίτερ
+3c81867f	Text	Κείμενο
+732419fc	Frames	Κορνίζες
+fe70cb27	Film	Φιλμ
+a63987bd	Redo	Ξανά
+b6856689	Hand	Στο χέρι
+e448aca9	Print	Τύπου
+6f6c02d5	Bold	Έντονα
+2623e702	Slow	Αργά
+25880ef8	Song length	Τραγούδι
+2e55afd2	Pause	Παύση
+9048cf0a	Replay	Ξανά
+42d3b358	Continue	Συνέχεια
+3a899fa7	White	Λευκό
+66723047	Lines	Γραμμές
+7352800e	Squares	Καρέ
+f4199c1a	Kraft	Κραφτ
+9cb4060a	Black	Μαύρο
+adfc06c3	Chalkboard	Πίνακας
+e500e222	Long	Μακρύ
+1319c8ef	Dots	Τελείες
+669c0145	Cover of the song	Εξώφυλλο τραγουδιού
+491cdb63	Cover of the album	Εξώφυλλο άλμπουμ
+487d55c7	Back	Πίσω
+5c6b59d3	Front	Εμπρός
+9f19cc53	Layers	Στρώσεις
+711da82a	Mirror drawing	Συμμετρικό σχέδιο
+7cdaec2e	Show grid	Πλέγμα
+810975fa	Use as cover	Ως εξώφυλλο
+700f79c1	Replay drawing	Προβολή σχεδίασης
+823cec8b	New drawing	Νέο σχέδιο
+aea79921	Hide other layer	Απόκρυψη άλλης στρώσης
+3fc18a38	Swap layers	Αλλαγή σειράς
+a211854b	Merge layers	Ένωση στρώσεων
+b655a9e0	Clear this layer	Καθαρισμός στρώσης
+a77e7269	Flip horizontally	Οριζόντια αναστροφή
+0f55eacd	Flip vertically	Κατακόρυφη αναστροφή
+8b5b9cec	Layer depth	Βάθος στρώσεων
+edffea33	Trace over it	Ξεπατίκωμα
+2a27c7d3	Paste into drawing	Επικόλληση στο σχέδιο
+ba5c4e93	Remove photo below	Αφαίρεση κάτω φωτό
+1395c316	This song	Το τραγούδι
+978573c0	This album	Αυτό το άλμπουμ
+f5c976a3	Not a cover	Χωρίς εξώφυλλο
+90f4c870	Flip	Καθρέφτης
+30ea3f06	Duplicate	Αντίγραφο
+8f0d2382	Save as stamp	Ως σφραγίδα
+9a585c92	Line	Γραμμή
+24f744bf	Box	Πλαίσιο
+3bf6801e	Circle	Κύκλος
+f4d40170	Filled box	Ορθογώνιο
+88328d5b	Filled circle	Δίσκος
+c3871605	Throw away stamp	Στον κάδο η σφραγίδα
+54a024a8	Can't open this drawing	Το σχέδιο δεν ανοίγει
+1132e0a4	Turn	Στροφή
+bdc8e391	None yet	Κανένα ακόμα
+cb44c124	My own	Δικά μου
+fca26103	CRAYONS	ΚΗΡΟΜΠΟΓΙΕΣ
+ec176ae7	New page	Νέα σελίδα
+153ba88d	Speed	Ταχύτητα
+bd361a66	See-through pages	Διαφανείς σελίδες
+bb32cc88	New flipbook	Νέα κίνηση
+ec813518	Follow the song	Στον ρυθμό του τραγουδιού
+139f8e73	Songs of {0}	Τραγούδια: {0}
+dbf945e9	Count plays	Ακροάσεις
+dd60cb70	{0} day|{0} days	{0} μέρα|{0} μέρες
+4532a09e	{0} time|{0} times	{0} φορά|{0} φορές
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Κόψιμο
+769bb516	Clear memory	Άδειασμα μνήμης
+89c14991	Can't divide by 0	Δεν γίνεται διαίρεση με 0
+4007bf08	Over 12 digits	Πάνω από 12 ψηφία
+048f8f49	No date	Χωρίς ημ/νία
+8e14c0ca	This day	Αυτή τη μέρα
+d2b8e5af	Sticky note	Χαρτάκι
+b02e2cb4	Drawing	Σχέδιο
+0f34aa8c	Diary	Ημερολόγιο
+8533633f	Flipbook	Κίνηση
+9573ac14	Voice	Φωνή
+ac272c44	Today	Σήμερα
+98e618fa	Previous month	Προηγούμενος μήνας
+284fe4ae	Next month	Επόμενος μήνας
+e03b9a43	To-do for this day	Εργασίες ημέρας
+5b45e5a0	Special day	Επέτειος
+f95bcdce	Today	Σήμερα
+c2e4f916	in {0} day|in {0} days	σε {0} ημέρα|σε {0} ημέρες
+868ea4a8	{0} day ago|{0} days ago	πριν {0} ημέρα|πριν {0} ημέρες
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	Μία φορά
+7ab3f15e	Every day	Κάθε μέρα
+c3133494	Mon-Fri	Δευ–Παρ
+c6f23d62	Sat, Sun	Σάβ, Κυρ
+51c96aab	Snooze	Αναβολή
+97ba37f1	in {0} min	σε {0} λ.
+9f729c7a	in {0} h {1} min	σε {0} ώ. {1} λ.
+efb7d464	in {0} d {1} h	σε {0} ημ. {1} ώ.
+ffb8927e	with music	με μουσική
+fc9f2121	with the bell	με κουδούνι
+d54bf80a	Wake with the bell	Ξύπνημα με κουδούνι
+084e08df	Wake with music	Ξύπνημα με μουσική
+923cd81b	HOUR	ΩΡΑ
+c660918f	MIN	ΛΕΠ
+fe17feb5	ON	ΝΑΙ
+1a171ea5	OFF	ΟΧΙ
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	ΧΤΥΠΑ ΜΟΝΟ ΜΕ ΑΝΟΙΧΤΗ ΤΗΝ ΕΦΑΡΜΟΓΗ
+7a09c413	Special days	Μέρες
+94d68eb8	Yearly	Ετήσια
+d859ddea	Delete	Σβήσιμο
+8e9fc432	List is full	Γεμάτη λίστα
+6464a35e	New entry	Νέα εγγραφή
+cd019675	Clear done	Σβήσιμο έτοιμων
+dba3c44e	Every year	Κάθε χρόνο
+57bb9e75	Send as QR	Αποστολή ως QR
+3612e6ee	Scan a QR code	Σάρωση QR
+00e6d0d7	Ring the bell	Κουδούνι
+5716e4e8	Play music	Μουσική
+f2b9779b	Once more	Άλλη μία φορά
+d443aa6b	Reset	Μηδέν
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	ΓΥΡΟΣ / ΜΗΔΕΝ
+c35a0180	START / STOP	ΑΡΧΗ / ΣΤΟΠ
+15799445	Sticky	Χαρτάκι
+c97cdda4	Draw	Σχέδιο
+068653ea	Flip	Κίνηση
+3f62a771	No date	Χωρίς ημ/νία
+2dd26d62	Delete for good	Οριστική διαγραφή
+ee024a9b	Restore	Επαναφορά
+bdd792a7	Open	Άνοιγμα
+bce3087e	Song at the time	Τι έπαιζε τότε
+a17fb97b	Weather	Καιρός
+0e59a57e	Stamp	Σφραγίδα
+41349dca	Add a photo	Κόλλημα φωτό
+0f5d41f0	Previous page	Προηγούμενη σελίδα
+999af100	Next page	Επόμενη σελίδα
+e2d87b2e	Another day	Άλλη μέρα
+b9da9427	Sunny	Ήλιος
+3504120d	Cloudy	Σύννεφα
+2614f826	Rain	Βροχή
+4b426d8c	Snow	Χιόνι
+d69ab96c	Wind	Άνεμος
+09bae0fe	Fill	Ολόκληρη
+8c322f4d	Left	Αριστερά
+ada46e27	Right	Δεξιά
+5cf997cc	Very good	Πολύ καλά
+9a7a61bd	Great!	Μπράβο!
+1975a5bc	Super!	Άριστα!
+1edc8517	Thank you	Ευχαριστώ
+b162d1d5	Keep going	Συνέχισε έτσι
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Ημερολόγιο εικόνων
+7f16b5a4	Today’s entry	Η σημερινή σελίδα
+769b0094	Can't open	Δεν ανοίγει
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Κουτάκια
+110142b5	Blank	Λευκό
+cc1ad87c	Saved as UTF-8	Σώθηκε ως UTF-8
+75cee92d	Redo	Επανάληψη
+85f37037	Select all	Επιλογή όλων
+1c233f60	Remove photo	Αφαίρεση φωτό
+c05be597	Attach photo	Επισύναψη φωτό
+030000c4	Phone	Κινητό
+31a1d58d	Computer	Υπολογιστής
+de8e9348	Keyboard	Πλήκτρα
+d1f15a88	New sheet	Νέο φύλλο
+9e87101a	The photo is in the drawer	Η φωτό είναι στο συρτάρι
+6f027b4c	The sheet is full	Το φύλλο γέμισε
+f4b47139	Text too long to edit	Πολύ μεγάλο κείμενο για επεξεργασία
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Κόλλημα σε
+eb63e275	Stick	Κόλλημα
+cc1054d8	Erase the time	Σβήσιμο χρόνου
+5ff4b134	Erase all times	Σβήσιμο όλων των χρόνων
+aef4c25e	Plays the music on your SD card	Παίζει μουσική από την κάρτα SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Το Fliptune δεν ξεκινά. Αντιγράψτε ξανά την εφαρμογή στην κάρτα SD.

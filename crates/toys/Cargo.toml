@@ -1,0 +1,8 @@
+[package]
+name = "ft-toys"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+
+[dependencies]
+libm.workspace = true

@@ -1,0 +1,11 @@
+[package]
+name = "ft-engine"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "From the card to the ear: reading ahead, decoding, gapless joints, output"
+
+[dependencies]
+ft-base.workspace = true
+ft-media.workspace = true
+ft-dsp.workspace = true

@@ -1,0 +1,852 @@
+key	English	Czech
+# term: song = skladba
+# term: artist = interpret
+# term: album = album
+# term: cover = obal
+# term: playlist = playlist
+# term: library = hudba
+# term: queue = fronta
+# term: drawer = zásuvka
+# term: settings = nastavení
+# term: favorites = oblíbené
+# term: shuffle, mix = náhodně
+# term: repeat = opakovat
+# term: lyrics = text
+# term: sound effect = zvukový efekt
+# term: file = soubor
+# term: folder = složka
+# term: card = karta
+# term: console = konzole
+# term: screen = displej
+# term: screen saver = spořič
+# term: memory = paměť
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connect, connection = připojit, připojení
+# term: pairing = párování
+# term: save, saved = uložit, uloženo
+# term: add, added = přidat, přidáno
+# term: remove = odebrat
+# term: throw away, bin = vyhodit, koš
+# term: delete = smazat
+# term: tape = kazeta
+# term: recording = nahrávka
+# term: note, slip, sticky notes = poznámka, lístek, lístečky
+# term: to do = úkoly
+# term: drawing, picture, photo = kresba, obrázek, fotka
+# term: sticker, stamp = nálepka, razítko
+# term: flip book = animace
+b0ac4196	Play	Hraje
+dca0f492	Library	Hudba
+4a7df85b	Queue	Fronta
+d93fcbe7	Drawer	Zásuvka
+5762abce	Settings	Nastavení
+09a505fe	Albums	Alba
+40f520f0	Songs	Skladby
+acf5733c	Artists	Interpreti
+4e62646f	Genres	Žánry
+c89b7ad3	Folders	Složky
+6e593284	Playlists	Playlisty
+9c925cbd	Favorites	Oblíbené
+dd21a09f	Recent	Nedávné
+f5c00cc1	No genre	Bez žánru
+0aa5c914	All	Vše
+e9fe8722	Shuffle	Mix
+d4cf0761	Clear	Vyčistit
+7d4b1c10	Clear?	Vyčistit?
+4d54bf84	Save	Uložit
+5f4c0b45	Saved	Uloženo
+45121a44	Edit	Upravit
+0545aeff	Add	+
+0649fc0e	Done	Hotovo
+aa54a45c	New playlist	Nový playlist
+fc58196b	Next	Další
+f851b767	Added	Hotovo
+bff2131e	Next	Další
+78832f38	Remove	Odebrat
+90d8f41a	Throw away	Vyhodit
+936b8a09	Throw away?	Vyhodit?
+bd2457bd	↑ Up	↑ Výš
+95acfad7	Repeat	Opakovat
+8b0eef2f	Shuffle	Náhodně
+61850eba	Lyrics	Text
+16a632e5	Menu	Menu
+f9c73a65	Off	Vyp.
+1e183115	On	Zap.
+d268f633	All	Vše
+4462ef40	One	Jedna
+44462428	Go to album	Na album
+8ccb4efc	Lyrics timing	Časování textu
+16c64ac2	A-B repeat	Opakovat A-B
+4da8fe75	Sleep timer	Časovač vypnutí
+c7ce9679	15 min	15 min
+b62f6a69	30 min	30 min
+dc778ddd	60 min	60 min
+2f010ccd	90 min	90 min
+493b0d6f	min	min
+9b18cdb6	After this song	Po této skladbě
+e94d12a0	Song info	O skladbě
+9103b524	Title	Název
+8fc8b527	Artist	Interpret
+e94a18b9	Album	Album
+19a2aac6	Year	Rok
+37e51c67	Track	Číslo
+414ecb27	Length	Délka
+20a96629	Format	Formát
+4a5769b2	Folder	Složka
+443cdaf8	File	Soubor
+eb81196c	No music on the card	Na kartě není hudba
+a6d6f1ea	No favorites	Žádné oblíbené
+df4e6401	Nothing played yet	Zatím nic nehrálo
+1d22518f	No playlists	Žádné playlisty
+45477f02	Empty queue	Fronta je prázdná
+ce5ef316	Empty playlist	Prázdný playlist
+58fa0411	Empty folder	Prázdná složka
+0b7aa466	No matches	Nic nenalezeno
+5f44dbeb	Not playing	Nic nehraje
+7e19ca2b	Can't play this file	Soubor nelze přehrát
+f8b23184	Loading	Čtení…
+3a3f5905	Space	Mezera
+125792f3	Show	Ukázat
+ea67eccc	Screen	Displej
+16ba6df0	Sound	Zvuk
+6b12c152	Controls	Ovládání
+93d78b97	Card	Karta
+fb1e7d43	Theme	Motiv
+681bb438	Language	Jazyk
+8e70aaed	Console language	Jazyk konzole
+9ca447ae	Text size	Velikost textu
+16cde6ad	Normal	Normální
+8a398253	Large	Velký
+0b2197ad	3D depth	Hloubka 3D
+c5bd0f9c	Tilt to shine	Lesk při náklonu
+af1f5132	Movement	Pohyb
+e2adfef1	Screen off	Vypnout displej
+209990ca	Never	Nikdy
+b367b8c5	30s	30 s
+c1a27a42	1m	1 min
+549d8f7a	3m	3 min
+1ea1d67e	Screen saver	Spořič
+7271bc38	Clock	Hodiny
+f6b3cdf4	Song	Skladba
+789e4c45	Analog	Ručičky
+75c1529d	Record	Deska
+6138ac02	Night sky	Noční nebe
+3762f45c	Cassette	Kazeta
+b482ae2c	Water clock	Vodní hodiny
+0b1d47ea	X  Turn off saver	X  Vypnout spořič
+c22d431f	Screen saver off	Spořič vypnut
+497cbe71	Startup	Spuštění
+8c339a12	Sticky notes	Lístečky
+a32d955c	Open	Otevřený
+3db43b04	Folded	Složený
+ad8e9c6d	Add a note	Přidat lístek
+56bd87e0	Picture	Obrázek
+6c74bf83	With sound	Se zvukem
+8c29ad46	Clicks	Klikání
+8ea54697	Paused	Pauza
+dbbfd32c	Soft	Tiše
+4bf7bdd3	Equalizer	Ekvalizér
+5f8118ac	Upper screen	Horní displej
+ce27a3e0	Wheel	Kolo
+96764664	List view	Seznam
+98188795	Scene	Scéna
+2d744d74	Cover	Obal
+340bd0fa	Spectrum	Spektrum
+cf44c376	Bass	Basy
+11a8c3ba	Treble	Výšky
+295ca464	Vocal	Zpěv
+f2de9e5b	Late night	Noc
+4ef7dcf6	Headphones	Sluchátka
+bdc12df2	Speakers	Reproduktory
+bd129cdf	Custom	Vlastní
+13107d1c	Volume leveling	Vyrovnání hlasitosti
+336ab123	Song	Skladba
+136293be	Sound mode	Zvukový efekt
+ef886534	Radio	Rádio
+c14394c8	Tape	Páska
+ec06de2f	8-bit	8 bitů
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Výstup
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Hlavní ruka
+f2cd84e0	Right	Pravá
+3c714f08	Left	Levá
+bc7c68c7	L/R when closed	L/R po zavření
+79225879	Hold L	Držet L
+ff3d72a9	Hold R	Držet R
+cf5af281	Hold ZL	Držet ZL
+5d5677b1	Hold ZR	Držet ZR
+cec9b587	Default	Výchozí
+d87eda32	None	Nic
+8be861c8	Play/pause	Hrát/pauza
+265341c8	Previous	Předchozí
+b0bea80c	Next	Další
+4071e277	Back 5 s	Zpět o 5 s
+feb2028f	Forward 5 s	Vpřed o 5 s
+516c5a1c	Favorite	Oblíbené
+8075716e	Search	Hledat
+3afc8b1c	Screens off	Vypnout displeje
+ea86cb6b	Play on startup	Hrát při spuštění
+ce22a94c	Music	Hudba
+dbdf6da9	Rescan card	Znovu načíst kartu
+71d9be88	Toy leaflets	Návody k hračkám
+d3295240	Show again	Ukázat znovu
+523b497d	Songs	Skladby
+5a674186	Skipped files	Přeskočené soubory
+e6d540cb	Version	Verze
+e5cc1e81	Credits	Licence
+f4946cf7	Sun	ne
+ad469255	Mon	po
+852db12c	Tue	út
+e779fe40	Wed	st
+97902b5f	Thu	čt
+c9f69ea5	Fri	pá
+d846a6d5	Sat	so
+ffc00c04	S	N
+c478f24c	M	P
+776b0fae	T	Ú
+58944329	W	S
+5ca59b38	T	Č
+39954888	F	P
+179aed30	S	S
+5f504f7e	Sunday	neděle
+2f4b3608	Monday	pondělí
+d4baf722	Tuesday	úterý
+c169060b	Wednesday	středa
+bda06ed3	Thursday	čtvrtek
+2723f534	Friday	pátek
+056509cd	Saturday	sobota
+39e588ca	January	leden
+3f20382f	February	únor
+60b2c19d	March	březen
+5a7ae229	April	duben
+cd07294d	May	květen
+9c70e175	June	červen
+8292bdd0	July	červenec
+68a3d5ba	August	srpen
+54f5854b	September	září
+18428864	October	říjen
+71ac0e51	November	listopad
+5eab6985	December	prosinec
+44e27259	Jan	led
+c752e28e	Feb	úno
+4883b43e	Mar	bře
+28b555cc	Apr	dub
+b87e6be0	May	kvě
+508795b2	Jun	čvn
+c4042c89	Jul	čvc
+6bfc47ba	Aug	srp
+54b79b54	Sep	zář
+582f7302	Oct	říj
+99267dfa	Nov	lis
+8862411e	Dec	pro
+2ebf0162	Jan {0}	{0}. 1.
+77174ca3	Feb {0}	{0}. 2.
+7bd50f11	Mar {0}	{0}. 3.
+afb03789	Apr {0}	{0}. 4.
+5f5bf736	May {0}	{0}. 5.
+95beb07f	Jun {0}	{0}. 6.
+342ec836	Jul {0}	{0}. 7.
+ab78615f	Aug {0}	{0}. 8.
+ccf37ce3	Sep {0}	{0}. 9.
+50aeed8d	Oct {0}	{0}. 10.
+e5dc20e3	Nov {0}	{0}. 11.
+47fa3649	Dec {0}	{0}. 12.
+3357807d	The graphics chip has stopped	Grafický čip přestal reagovat
+4e609a2b	Turn the console off and on again	Vypněte a znovu zapněte konzoli
+a37dc928	Details are saved on the SD card	Podrobnosti jsou na SD kartě
+7322cb91	Added	Přidáno
+be0f0b3d	Add all	+ Vše
+d633b2e9	{0} song|{0} songs	{0} skladba|{0} skladby|{0} skladeb
+04862c81	{0} min	{0} min
+d34cfd72	{0} h {1} min	{0} h {1} min
+57253e7b	{0} h	{0} h
+66b36522	{0}, {1}	{0} {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Čtení {0}
+5cd4ecab	{0} added|{0} added	Přidáno: {0}|Přidáno: {0}|Přidáno: {0}
+a66992af	{0} song|{0} songs	{0} skladba|{0} skladby|{0} skladeb
+69b920a5	{0} album|{0} albums	{0} album|{0} alba|{0} alb
+fdf57905	{0} artist|{0} artists	{0} interpret|{0} interpreti|{0} interpretů
+8ca59c18	Stopped: too many files won't play	Zastaveno: příliš mnoho chyb přehrávání
+2ade8a90	Heavy for this 3DS: it may skip	Na tomto 3DS může zvuk vynechávat
+1c2e4bb0	Too much for this 3DS: the sound skips	Zvuk vynechává: 3DS nestíhá
+7205b718	No sound: restart the app	Bez zvuku: restartujte aplikaci
+65e57abc	Paused: headphones unplugged	Pauza: odpojena sluchátka
+129b1184	Paused: closed without headphones	Pauza: zavřeno bez sluchátek
+371743e5	Unpacking · {0}%	Rozbalování · {0} %
+7aa8ca53	Going to {0} · {1}%	Přechod na {0} · {1} %
+1ea323cb	Card full	Plná karta
+b8a0aca7	Can't write to the card	Na kartu nelze zapisovat
+787e25ca	No card	Bez karty
+d4a8b5ef	{0} song added|{0} songs added	{0} nová skladba|{0} nové skladby|{0} nových skladeb
+d27df6fc	{0} song gone|{0} songs gone	Chybí {0} skladba|Chybí {0} skladby|Chybí {0} skladeb
+aafaec1e	Too many songs: some are left out	Příliš mnoho skladeb: část vynechána
+106756e5	Not enough memory	Málo paměti
+f9c88859	Not changed	Beze změny
+544b16f4	Only {0} song saved|Only {0} songs saved	Uložena jen {0} skladba|Uloženy jen {0} skladby|Uloženo jen {0} skladeb
+440f2405	Timer: any button stops it	Časovač: vypne libovolné tlačítko
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Budík: Y odloží o 5 min, ostatní vypnou
+a93616bc	File missing	Soubor chybí
+a7d07506	Password-protected	Chráněno heslem
+c3ba5d58	Split archive	Rozdělený archiv
+bda2c069	Format not supported	Nepodporovaný formát
+8a70480d	Damaged file	Poškozený soubor
+d57f2f0a	Can't read the card	Kartu nelze číst
+5e3d869a	File too big	Příliš velký soubor
+22b45a3f	Too heavy for this 3DS	Pro toto 3DS příliš náročné
+111d6ee9	Stopped	Zastaveno
+23e8202b	No answer from the camera	Fotoaparát nereaguje
+059b4284	Photo not saved	Fotka neuložena
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X přetáčí film, A fotí. Klepnutím na okénko se podíváte skrz
+36af5561	Tap its body and the lens looks at you	Klepněte na tělo: objektiv se otočí k vám
+fabe7c84	Tap a print to see it among the photos	Klepnutím na snímek ho otevřete mezi fotkami
+2496bf7c	Sorry!	Nic
+aaa22f56	try again	zkusit znovu
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Otočte klikou o celou otáčku a vypadne kapsle
+f9ce8184	Tap the slip to play the song on it	Klepnutím na lístek přehrajete skladbu na něm
+b8bce023	Tap the slip that stands in front to see the last capsule again	Klepnutím na lístek vpředu znovu uvidíte poslední kapsli
+65d3616b	Draw circles on a hub to wind the tape	Kroužením v otvoru převíjíte pásku
+53775c1b	Drag it to turn it. Press X for side B	Tažením otáčejte. Stisknutím X zvolíte stranu B
+6863914b	Tap the pencil to take it out, a hub to put it back	Klepnutím na tužku ji vyjmete, klepnutím na otvor ji vrátíte
+479a2f58	Drag the case to turn it, tap it to open it	Tažením pouzdro otočíte, klepnutím otevřete
+39a246e8	Turn the disc to wind. The red light is where it reads	Otáčením disku převíjíte. Červené světlo ukazuje místo čtení
+f6f46365	Tap the pencil: the disc spins on it	Klepněte na tužku a disk se na ní roztočí
+f974d706	Drag it to turn it. Tap the mat to put it straight	Tažením otáčejte. Klepnutím na podložku srovnáte
+da06911a	Tap the label: into the drive	Klepnutím na štítek vložíte disketu
+70544adb	Slide the tab on the back: the label is locked	Posunutím západky vzadu zamknete štítek
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y ho postaví na hlavu. Tažením otáčejte všemi směry
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Otáčením klíčku natáhnete. Klepněte na dřevo: jiná melodie
+e3aabb60	Stickers from the drawer can take the snowman's place	Nálepky ze zásuvky mohou nahradit sněhuláka
+de2d6386	Turn the ring: the pieces of glass tumble	Otáčejte kroužkem: sklíčka se přesýpají
+268b17d5	Lean the console: they fall to that side	Nakloňte konzoli: spadnou na tu stranu
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Klepněte na sklo: poskočí. Táhněte: obraz se posune
+d439d81e	Tap a name: another kind of switch goes in	Klepnutím na název vyměníte spínač
+daea3a55	Press slowly with the circle pad: its force is drawn	Pomalu stiskněte analogovou páčkou: síla se vykreslí
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Tažením podložky otáčejte. Klepnutím na podložku srovnáte
+ef80ffe9	Push the screen sideways or press X to rotate it	Zatlačte hlavu do strany nebo stiskněte X: obrazovka se položí
+caa020ff	A connects to TENA, where the paper plane is	A připojí k TENA, kde je papírová vlaštovka
+1c66d44f	Turn the crank, or wind the key on the left and let go	Točte klikou, nebo natáhněte klíčkem vlevo
+50a7f2cb	Tap the name to choose from all the tunes	Klepnutím na název vyberete ze všech melodií
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Klepněte na váleček: rozvine se a složíte vlastní melodii
+9573a898	Make a new tune	Nová melodie
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Koš je plný. Pokud do něj přijde tato melodie, nejstarší věc v něm navždy zmizí
+ef2ffafd	Keep	Nechat
+32a0b1e3	Move to bin	Do koše
+cf901911	Tap the star on its strap: it becomes a heart	Klepněte na hvězdu na poutku: změní se v srdce
+c23b08f5	Closed, press the side button twice: it rings	Po zavření stiskněte dvakrát boční tlačítko: zazvoní
+75f056db	Call 116 for the time. Hold * for silent mode	Zavolejte 116 pro přesný čas. Podržte *: tichý režim
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Foukejte do mikrofonu. Značka vlevo nastavuje citlivost
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Klepněte na korálek: jiný papír. Na tyčku vedle: jiná tyčka
+52ddae9d	Drag the empty mat to turn all of it	Tažením prázdné podložky otočíte vším
+a4e7f192	Best	Rekord
+6afa2686	The yellow pumps are strongest in the middle	Žlutá čerpadla jsou nejsilnější uprostřed
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Držením modrého okraje nakloníte. Klepnutím na šipky převrátíte
+640f8f62	The sign at the left: bubbles that rise to the song	Značka vlevo: bubliny stoupající podle skladby
+8261e579	Take one end and swing it over to the side	Chyťte jeden konec a přehoďte ho na stranu
+46899043	Tap the box: to the stairs, then into two hands	Klepněte na krabičku: na schody, pak do obou rukou
+309958b4	Tap the cover: the spring takes its colors	Klepněte na obal: pružina převezme jeho barvy
+bc21c7f3	The Red Bus	Červený autobus
+71b3a318	The Last Bus	Poslední autobus
+024d617c	Hold one side down to see the next song	Podržte jednu stranu a uvidíte další skladbu
+93c4ff65	Press A while you do: that song plays	Stiskněte přitom A: ta skladba se přehraje
+a1023cbe	Drag the mat to turn it: there is print on the back	Otáčejte tažením podložky: i na zadní straně je text
+ded6bd62	Tap a lens to look inside	Klepnutím na čočku nahlédnete dovnitř
+4d8f6087	Pull the disc out at the top: the next one goes in	Vytáhněte kotouč nahoře: vloží se další
+85a7ef89	The last disc has the photos from the disposable camera	Na posledním kotouči jsou fotky z fotoaparátu
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Najít PC
+05024610	Check PC address	Ověřit adresu PC
+bfa0f815	PC address	Adresa PC
+a2755184	Finding a PC	Hledání PC…
+2c5d3e26	Connecting	Připojování…
+9f324b5b	Checking PC	Kontrola PC…
+9d28b343	Checking pairing	Kontrola párování…
+8e58f378	Files	Soubory
+d2b143e9	Connected	Připojeno
+25c77634	Sending to PC	Odesílání do PC…
+a384f813	Receiving from PC	Příjem z PC…
+bc036823	Syncing	Synchr.
+24236f0f	Checking SD	Kontrola SD…
+fe83f5bb	Starting Wi-Fi	Spouštění Wi-Fi…
+0dafdc1f	Can't read SD	SD nelze číst
+86a554bb	Damaged pairing	Chyba párování
+56ad8f28	Ready	Připraveno
+7a63052a	SD full	SD plná
+9b779eae	Invalid address	Neplatná adresa
+c83d08e3	Lid closed	Víko zavřeno
+64596711	Disconnected	Odpojeno
+f5a516fa	Timed out	Čas vypršel
+620e1498	Link lost	Výpadek
+b2741042	Pairing mismatch	Spárováno s jiným PC
+8111edb9	PC check failed	Kontrola PC selhala
+94ba738f	Link error	Chyba spojení
+fb9bec77	Wi-Fi setup	Nastavit Wi-Fi
+e49f9f1d	Open Fliptune on PC	Otevřít Fliptune na PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Stejná síť jako PC
+fe0a355a	Enter PC address	Zadat adresu PC
+08a4a8a1	Check paired PC	Ověřit spárované PC
+eff1bcbd	Then, on the PC	Na PC po opětovném spojení
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Probudit PC
+f9fe4959	Restart Fliptune	Restartovat Fliptune
+8a09d020	Restart PC app	Restartovat aplikaci PC
+82af0255	Power off 3DS	Vypnout 3DS
+fed499df	Check SD card	Ověřit SD kartu
+1f7c4704	Free space on SD	Uvolnit místo na SD
+22d7b86d	Reading pairing	Čtení párování…
+f1132893	Paired PC	Spárované PC
+d9ee79f0	Same network	Stejná síť
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Zásuvka
+57ad8996	Tap the router	Klepnout na router
+8d26e267	Tap Connect	Klepnout na Připojit
+4fbe3254	Open PC app	Otevřít aplikaci PC
+4799fe2c	Put SD in PC	Vložit SD do PC
+d98cfe06	SD back in 3DS	SD zpět do 3DS
+f99456db	Turn 3DS on	Zapnout 3DS
+f7752939	Done	Hotovo
+acb6d12a	SD error	Chyba SD
+05d16a7c	File exists	Soubor existuje
+2c5aca8f	Canceled	Zrušeno
+72b5d522	Retry	Znovu
+af93bff1	Empty	Prázdné
+6171b369	Copy failed	Chyba kopírování
+f4f511fa	Refused	Odmítnuto
+46db8d0f	After pairing	Po spárování
+ec9b5c5c	Canceling	Rušení…
+a02af55f	PC remote	Ovládání PC
+18c0283b	Left	Zbývá
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Porovnání seznamů…
+20db550d	Waiting for files	Čekání na soubory…
+53107237	Song missing	Skladba chybí
+1d2ead66	PC app · Connect	Aplikace PC · Connect
+dfc1a913	Now playing	Právě hraje
+e0c1e7b6	Turn on sharing	Zapnout sdílení
+51303b8e	No song	Bez skladby
+5eb68023	Saved in Notes	Poznámka uložena
+dd73e98b	Note	Pozn.
+743c9b01	PC on this network	PC v této síti
+4bb30627	SD card	SD karta
+617927d4	SD paired	SD spárována
+7e228025	Not connected	Nepřipojeno
+f4f38a86	Same network	Stejná síť
+af9168c4	Retry link	Znovu připojit
+f3cc32ba	My address	Moje adresa
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Zrušit
+68de51cf	B  Disconnect	B  Odpojit
+a7e04814	A  Check SD	A  Ověřit SD
+de2b6c35	A  Check SD	A  Ověřit SD
+c8a5d7a9	A  Connect	A  Připojit
+804b252a	Y  Setup	Y  Nastavit
+0b0e8adc	Y  Next steps	Y  Další kroky
+f8365148	Y  Address	Y  Adresa
+f876949c	X  My PCs	X  Moje PC
+3d298e92	B  Back	B  Zpět
+da8bedc6	X  Remote	X  Ovládat
+be3d6aa6	A  Cancel	A  Zrušit
+bf3731a7	Y  Resume	Y  Pokračovat
+1b8c3ba2	Pause	Pauza
+8affd60e	Prev	Před.
+30cc9b21	Mute	Ztlumit
+48beea5c	Y  Cover	Y  Obal
+c1941f68	Y  Lyrics	Y  Text
+69afaf09	Close	Zavřít
+9977bce3	For	Pro
+6468990c	Date	Datum
+37842c34	To side A	Na stranu A
+c20c9dc2	To side B	Na stranu B
+9b6dc52b	Play from here	Hrát odsud
+f3496563	Up	Výš
+8e84519c	Down	Níž
+af183bf3	CD 80 min	CD 80 min
+f4b8d838	Red	Červená
+4af8c1a1	Blue	Modrá
+e3b67b9a	Pink	Růžová
+ace358f8	Wine	Vínová
+43b67182	Undo	Vrátit
+5229ea91	Add this song	Přidat skladbu
+ddfb61cd	Add the whole queue	Přidat celou frontu
+4d8750c5	Write a title	Zadat název
+ccc6451b	Color	Barva
+602b80a1	New tape	Nová kazeta
+7b8a0c0a	Eject	Vysunout
+a6f45917	Add songs	+ Skladby
+1c548bae	Play	Hrát
+e003cafd	More	Více
+c0bc1fc9	Side A	Strana A
+ce8d2ff1	Side B	Strana B
+6b2d61c4	Empty book	Prázdná kniha
+2305ee2c	Auto	Auto
+0b04acd4	Korean	Korejské
+392ce32c	Japanese	Japonské
+2ab6bf26	Chinese	Čínské
+fa02dedb	Western	Západní
+4c14284a	Unfold the corner	Narovnat roh
+37fd1e33	Fold the corner	Ohnout roh
+e17e8c98	Contents	Obsah
+67810239	Find	Najít
+d083dbe8	Enlarge	Zvětšit
+ec803cf1	Wide	Široké
+f7d70fae	Paper	Papír
+440837a8	White	Bílý
+58ed7e7a	Cream	Krémový
+8af82e7b	Night	Noc
+880886e9	Hold sideways	Držet na boku
+5fbf63a1	Upper screen left	Horní displej vlevo
+348b9ded	Upper screen right	Horní displej vpravo
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Automatické listování
+893952b1	Encoding	Kódování
+80ce4695	Plain text	Prostý text
+454a0e98	Back to my place	Zpět ke čtení
+e5b90ec5	Not found	Nenalezeno
+1c235732	Picture too big	Obrázek je příliš velký
+9838525a	Picture not supported	Nepodporovaný obrázek
+2df465f7	Damaged picture	Poškozený obrázek
+e89bc7d6	Password-protected	Chráněno heslem
+87969544	View-only HWP	HWP jen ke čtení
+5cccd6d5	Old HWP document	Starý dokument HWP
+85250d0d	Can't open RAR or 7Z	RAR ani 7Z nelze otevřít
+771fbff5	Split ZIP file	Rozdělený ZIP
+89ffe545	Compression not supported	Nepodporovaná komprese
+3eed62cd	Book too big	Kniha je příliš velká
+620799a1	Not on the card	Není na kartě
+0b8abddb	No books	Žádné knihy
+741a9b54	Searching	Hledání…
+545a48d8	{0} page|{0} pages	{0} strana|{0} strany|{0} stran
+e84361f3	New	Nová
+903f2591	Start	Úvod
+c52f0dea	Page {0}	Strana {0}
+c933c53c	Folded corner	Ohnutý roh
+4352c79b	needs {0}	vyžaduje {0}
+aa677505	up to {0} on this 3DS	na tomto 3DS až {0}
+38033abe	up to {0} {1}	až {0} {1}
+04de6bbe	Can't read this file	Soubor nelze číst
+f34b1c2b	Film files	Videosoubory
+292ecf86	From the start	Od začátku
+441965f8	Subtitles	Titulky
+4642599d	Subtitle time −0.5	Titulky −0,5 s
+b07ac493	Subtitle time +0.5	Titulky +0,5 s
+245f86fa	Picture	Obraz
+a56325c2	3D	3D
+74850a15	Play anyway	Přesto přehrát
+944970e0	Rewind	Přetočit
+e9460db4	No films	Žádné filmy
+ae885513	Fill	Vyplnit
+fb816f4f	Fit	Celý
+e5c5feb6	L|R	L|P
+057362be	R|L	P|L
+a8a54994	T|B	N|D
+677ed328	B|T	D|N
+d9927230	Left | Right	Levá | Pravá
+18154b3a	Right | Left	Pravá | Levá
+4df61210	Top | Bottom	Nahoře | Dole
+707a08f2	Bottom | Top	Dole | Nahoře
+d7d00187	Subtitle time {0}	Titulky {0} s
+01c38bf1	Quality	Kvalita
+9ebb08a8	Reload	Obnovit
+b8031bd6	Effects	Efekty
+67661478	New copy	Nová kopie
+82e3622c	Rename	Přejmenovat
+57d3ee73	Unpin	Odepnout
+182440b5	Pin to song	Ke skladbě
+3855d14d	Bin	Koš
+414f4b9e	{0} s left	Zb. {0} s
+8c1bdcb6	{0} min left	Zb. {0} min
+0c1459dd	High	Vysoká
+0334e6af	Standard	Běžná
+1ade13e9	Too short	Příliš krátké
+3eea17df	End of tape	Konec pásky
+51509468	Stopped	Přerušeno
+7eb47e68	Mic stopped	Chyba mikrofonu
+a11d9294	Card too slow	Pomalá karta
+d695dbac	Bad tape	Chyba pásky
+ce5bb871	Check card	Ověřit kartu
+dfda678b	Copying	Kopírování…
+4e181063	Writing	Zápis…
+1321a1de	Recording	Nahrávání…
+59228aac	Blank tape	Prázdná kazeta
+997111a1	Microphone	Mikrofon
+2bb3b499	Recording	Nahrávka
+c1ad667b	Tapes	Kazety
+d7ae3c1b	No recordings	Žádné nahrávky
+1bc57414	Recorder	Diktafon
+d98eefe4	No effect	Bez efektu
+631400ff	Slow	Pomalu
+72f0038e	Fast	Rychle
+21b16825	Reverse	Pozpátku
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Napsat
+f0b27561	Now playing	Právě hraje
+c59babfd	To do	Úkoly
+ec7f4215	Clipboard	Schránka
+c4395836	Omit password	Bez hesla
+36e1d56f	Save password	Uložit heslo
+1312eb12	Scan now	Načíst
+e32e9afd	Pick photo	Vybrat fotku
+617041ff	Flip cam	Přepnout
+b970804a	Make QR	Vytvořit QR
+00ce08a3	Save note	Do poznámek
+f1bb18d8	Copy	Kopírovat
+ef78eea9	Show QR	Ukázat QR
+f437705d	Password	Heslo
+4e327072	To-do list	Do úkolů
+761ff238	Back	Zpět
+0faf3886	Previous	Předchozí
+dbf932d6	Paste	Vložit
+6e2c072b	Photo	Fotka
+2054a828	Loading to-do list	Načítání úkolů…
+9b4f7466	No QR code found	QR kód nenalezen
+ddaf89bc	Already scanned	Již načteno
+e0a8683c	Camera unavailable	Fotoaparát nedostupný
+2d4568ef	Note saved	Poznámka uložena
+c22b95ca	Copied	Zkopírováno
+28ea6981	Photo missing	Fotka chybí
+860015ae	Note not saved	Poznámka neuložena
+b77f9aa9	Saving note	Ukládání…
+044e91fc	No text	Bez textu
+cbee6f47	No songs	Žádné skladby
+3dea8ec2	Slide to scroll	Posuňte tahem
+a1667019	Scan complete	Načteno
+86cc7683	Inner · Auto scan	Vnitřní · Auto
+a50e2f97	Outer · Auto scan	Vnější · Auto
+e064a999	Making a QR code	Vytváření QR kódu…
+ac1d1677	Scanning the photo	Skenování fotky…
+701149b2	Try another photo	Zkusit jinou fotku
+f998a626	Scan a photo	Skenovat fotku
+32797993	Frame the QR code	Umístěte QR kód do rámečku
+8199fce0	Text for your QR code	Text pro QR kód
+f57d5a9c	To mixtape	Na kazetu
+7da157fb	Retry	Znovu
+22da10f5	Rescan	Načíst
+1af0ea89	Name	Název
+c4916c18	Email	E-mail
+1299d6e8	Phone	Telefon
+b1b8061d	Address	Adresa
+74d1ddba	Start	Od
+2569ce06	End	Do
+16aa0ee0	Place	Místo
+f025aa15	Text	Obsah
+41e422a1	To	Komu
+1cb27f6e	Other	Jiné
+f63858e5	Text	Text
+9ddca59f	Playlist	Playlist
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kontakt
+c5ec0806	Phone	Telefon
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Poloha
+5a3bea3e	Event	Událost
+b4b5c31a	Every song	Dle skladby
+d58450bc	Put in	Vložit
+480466a8	Slide show	Prezentace
+2084c79e	Cut a sticker	Vystřihnout nálepku
+981e84a5	Adjust 3D	Sladit 3D
+b2444ffb	Back of the photo	Rub
+48bb3d88	Stop	Stop
+8a7e3f91	No photos	Žádné fotky
+6252fc8b	Can't open this photo	Fotku nelze otevřít
+0add3143	Again	Znovu
+1f58c968	Camera	Fotoaparát
+c74f8f88	Photos	Fotky
+6cdbbab4	Prints	Snímky
+631f5514	From	Odkud
+7e14af82	Not saved	Neuloženo
+4e511f37	Outer	Vnější
+86f57894	Inner	Vnitřní
+df0f0a18	Curtain	Závěs
+90bad9df	Decorate	Ozdobit
+e95bd15d	Four	Čtyři
+b6657035	Single	Jedna
+b21535b4	Original	Originál
+265350c2	Shoot	Vyfotit
+c6a7ac91	Cancel	Zrušit
+e9faa5d9	Place	Umístit
+b5ee6fb9	Too long	Moc dlouhé
+31bcee53	Stickers	Nálepky
+141cccd2	Pen	Pero
+bd35afd1	Glitter	Třpytky
+3c81867f	Text	Text
+732419fc	Frames	Rámečky
+fe70cb27	Film	Film
+a63987bd	Redo	Znovu
+b6856689	Hand	Rukou
+e448aca9	Print	Tisk
+6f6c02d5	Bold	Tučné
+2623e702	Slow	Pomalu
+25880ef8	Song length	Délka skladby
+2e55afd2	Pause	Pauza
+9048cf0a	Replay	Znovu
+42d3b358	Continue	Pokračovat
+3a899fa7	White	Bílý
+66723047	Lines	Linky
+7352800e	Squares	Čtverečky
+f4199c1a	Kraft	Hnědý
+9cb4060a	Black	Černý
+adfc06c3	Chalkboard	Tabule
+e500e222	Long	Na výšku
+1319c8ef	Dots	Body
+669c0145	Cover of the song	Obal skladby
+491cdb63	Cover of the album	Obal alba
+487d55c7	Back	Zadní
+5c6b59d3	Front	Přední
+9f19cc53	Layers	Vrstvy
+711da82a	Mirror drawing	Kreslit zrcadlově
+7cdaec2e	Show grid	Ukázat mřížku
+810975fa	Use as cover	Použít jako obal
+700f79c1	Replay drawing	Přehrát kreslení
+823cec8b	New drawing	Nová kresba
+aea79921	Hide other layer	Skrýt druhou vrstvu
+3fc18a38	Swap layers	Prohodit vrstvy
+a211854b	Merge layers	Sloučit vrstvy
+b655a9e0	Clear this layer	Vyčistit vrstvu
+a77e7269	Flip horizontally	Překlopit vodorovně
+0f55eacd	Flip vertically	Překlopit svisle
+8b5b9cec	Layer depth	Hloubka vrstev
+edffea33	Trace over it	Obkreslit
+2a27c7d3	Paste into drawing	Vložit do kresby
+ba5c4e93	Remove photo below	Odebrat předlohu
+1395c316	This song	Tato skladba
+978573c0	This album	Toto album
+f5c976a3	Not a cover	Není obal
+90f4c870	Flip	Obrátit
+30ea3f06	Duplicate	Duplikovat
+8f0d2382	Save as stamp	Uložit jako razítko
+9a585c92	Line	Čára
+24f744bf	Box	Rám
+3bf6801e	Circle	Kruh
+f4d40170	Filled box	Plný rám
+88328d5b	Filled circle	Plný kruh
+c3871605	Throw away stamp	Vyhodit razítko
+54a024a8	Can't open this drawing	Kresbu nelze otevřít
+1132e0a4	Turn	Otočit
+bdc8e391	None yet	Zatím nic
+cb44c124	My own	Moje
+fca26103	CRAYONS	VOSKOVKY
+ec176ae7	New page	Nová strana
+153ba88d	Speed	Rychlost
+bd361a66	See-through pages	Prosvítající strany
+bb32cc88	New flipbook	Nová animace
+ec813518	Follow the song	Podle skladby
+139f8e73	Songs of {0}	Skladby: {0}
+dbf945e9	Count plays	Počítat přehrání
+dd60cb70	{0} day|{0} days	{0} den|{0} dny|{0} dní
+4532a09e	{0} time|{0} times	{0}krát|{0}krát|{0}krát
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Odtrhnout
+769bb516	Clear memory	Vymazat paměť
+89c14991	Can't divide by 0	Nelze dělit nulou
+4007bf08	Over 12 digits	Více než 12 číslic
+048f8f49	No date	Bez data
+8e14c0ca	This day	Na ten den
+d2b8e5af	Sticky note	Lístek
+b02e2cb4	Drawing	Kresba
+0f34aa8c	Diary	Deník
+8533633f	Flipbook	Animace
+9573ac14	Voice	Hlas
+ac272c44	Today	Dnes
+98e618fa	Previous month	Minulý měsíc
+284fe4ae	Next month	Další měsíc
+e03b9a43	To-do for this day	Úkoly na tento den
+5b45e5a0	Special day	Výročí
+f95bcdce	Today	Dnes
+c2e4f916	in {0} day|in {0} days	za {0} den|za {0} dny|za {0} dní
+868ea4a8	{0} day ago|{0} days ago	před {0} dnem|před {0} dny|před {0} dny
+6a570f90	{0}/{1}	{1}. {0}.
+b0909ef4	{0}/{1}/{2}	{1}. {0}. {2}
+3d5e98e2	Once	Jednou
+7ab3f15e	Every day	Denně
+c3133494	Mon-Fri	po–pá
+c6f23d62	Sat, Sun	so, ne
+51c96aab	Snooze	Odložit
+97ba37f1	in {0} min	za {0} min
+9f729c7a	in {0} h {1} min	za {0} h {1} min
+efb7d464	in {0} d {1} h	za {0} d {1} h
+ffb8927e	with music	s hudbou
+fc9f2121	with the bell	se zvonkem
+d54bf80a	Wake with the bell	Budit zvonkem
+084e08df	Wake with music	Budit hudbou
+923cd81b	HOUR	HOD
+c660918f	MIN	MIN
+fe17feb5	ON	ZAP
+1a171ea5	OFF	VYP
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	ZVONÍ JEN PŘI SPUŠTĚNÉ APLIKACI
+7a09c413	Special days	Výročí
+94d68eb8	Yearly	Ročně
+d859ddea	Delete	Smazat
+8e9fc432	List is full	Seznam je plný
+6464a35e	New entry	Nový záznam
+cd019675	Clear done	Odebrat hotové
+dba3c44e	Every year	Každý rok
+57bb9e75	Send as QR	Poslat jako QR
+3612e6ee	Scan a QR code	Načíst QR
+00e6d0d7	Ring the bell	Zazvonit
+5716e4e8	Play music	Pustit hudbu
+f2b9779b	Once more	Ještě jednou
+d443aa6b	Reset	Nulovat
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	KOLO / NULA
+c35a0180	START / STOP	START / STOP
+15799445	Sticky	Lístek
+c97cdda4	Draw	Obr.
+068653ea	Flip	Film
+3f62a771	No date	Bez data
+2dd26d62	Delete for good	Trvale smazat
+ee024a9b	Restore	Obnovit
+bdd792a7	Open	Otevřít
+bce3087e	Song at the time	Co tehdy hrálo
+a17fb97b	Weather	Počasí
+0e59a57e	Stamp	Razítko
+41349dca	Add a photo	Vlepit fotku
+0f5d41f0	Previous page	Předchozí strana
+999af100	Next page	Další strana
+e2d87b2e	Another day	Jiný den
+b9da9427	Sunny	Slunečno
+3504120d	Cloudy	Oblačno
+2614f826	Rain	Déšť
+4b426d8c	Snow	Sníh
+d69ab96c	Wind	Vítr
+09bae0fe	Fill	Celá
+8c322f4d	Left	Vlevo
+ada46e27	Right	Vpravo
+5cf997cc	Very good	Výborně
+9a7a61bd	Great!	Paráda!
+1975a5bc	Super!	Super!
+1edc8517	Thank you	Děkuji
+b162d1d5	Keep going	Jen tak dál
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Obrázkový deník
+7f16b5a4	Today’s entry	Dnešní zápis
+769b0094	Can't open	Nelze otevřít
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Okénka na písmena
+110142b5	Blank	Čistý
+cc1ad87c	Saved as UTF-8	Uloženo jako UTF-8
+75cee92d	Redo	Znovu
+85f37037	Select all	Vybrat vše
+1c233f60	Remove photo	Odebrat fotku
+c05be597	Attach photo	Připojit fotku
+030000c4	Phone	Telefon
+31a1d58d	Computer	Počítač
+de8e9348	Keyboard	Klávesy
+d1f15a88	New sheet	Nový list
+9e87101a	The photo is in the drawer	Fotka je v zásuvce
+6f027b4c	The sheet is full	List je plný
+f4b47139	Text too long to edit	Text je na úpravy moc dlouhý
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Kam přilepit
+eb63e275	Stick	Přilepit
+cc1054d8	Erase the time	Smazat čas
+5ff4b134	Erase all times	Smazat všechny časy
+aef4c25e	Plays the music on your SD card	Přehrává hudbu z SD karty
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune nelze spustit. Zkopírujte aplikaci znovu na SD kartu.

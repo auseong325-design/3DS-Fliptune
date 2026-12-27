@@ -1,0 +1,10 @@
+[package]
+name = "ft-pack"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+description = "Unpacks what images of discs and archives are packed with"
+
+[dependencies]
+ft-base.workspace = true
+ft-image.workspace = true

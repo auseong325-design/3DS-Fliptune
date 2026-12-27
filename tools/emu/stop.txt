@@ -1,0 +1,12 @@
+# The picture chip stops for good and the console is switched off. plain.txt stays on the card for the start after it (again.txt).
+wait 9s
+touch 96 14
+wait 1s
+press A
+wait 3s
+expect playing
+chip stops
+press X
+wait 5s
+shot stopped
+expect playing

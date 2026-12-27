@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: MIT
+//! Written by `tools/pack.py`: what is in `assets/phone.ftg`.
+#![cfg_attr(rustfmt, rustfmt::skip)]
+use ft_draw::{Sprite, Tex};
+
+pub const SHADE: Sprite = Sprite { tex: Tex(0x2100), x: 0, y: 0, w: 40, h: 62, scale: 1 };
+pub const SPOT: Sprite = Sprite { tex: Tex(0x2100), x: 44, y: 0, w: 18, h: 18, scale: 1 };
+pub const ATLAS: Tex = Tex(0x2101);
+pub const DAY: Tex = Tex(0x2102);
+pub const LIT: Tex = Tex(0x2103);
+pub const BLANK: Tex = Tex(0x2104);
+pub const PANE: Tex = Tex(0x2105);
+pub const LOW: Tex = Tex(0x2106);
+pub const SIDE: Tex = Tex(0x2107);
+pub const LID: Tex = Tex(0x2108);
+pub const ROW1: Tex = Tex(0x2109);
+pub const ROW2: Tex = Tex(0x210A);
+pub const ROW3: Tex = Tex(0x210B);
+pub const ROW4: Tex = Tex(0x210C);
+pub const CALLS: Tex = Tex(0x210D);
+pub const SOFT: Tex = Tex(0x210E);
+pub const KEY0: Tex = Tex(0x210F);
+pub const KEY1: Tex = Tex(0x2110);
+pub const KEY2: Tex = Tex(0x2111);
+pub const KEY3: Tex = Tex(0x2112);
+pub const KEY4: Tex = Tex(0x2113);
+pub const KEY5: Tex = Tex(0x2114);
+pub const KEY6: Tex = Tex(0x2115);
+pub const KEY7: Tex = Tex(0x2116);
+pub const KEY8: Tex = Tex(0x2117);
+pub const KEY9: Tex = Tex(0x2118);
+pub const KEY10: Tex = Tex(0x2119);
+pub const KEY11: Tex = Tex(0x211A);
+pub const KEY12: Tex = Tex(0x211B);
+pub const KEY13: Tex = Tex(0x211C);
+pub const KEY14: Tex = Tex(0x211D);
+pub const KEY15: Tex = Tex(0x211E);
+pub const KEY16: Tex = Tex(0x211F);
+pub const KEY17: Tex = Tex(0x2120);
+pub const KEY18: Tex = Tex(0x2121);
+pub const RING: Tex = Tex(0x2122);
+pub const OK: Tex = Tex(0x2123);
+pub const LCD: Tex = Tex(0x2124);
+pub const LCD_OUT: Tex = Tex(0x2125);
+pub const ART: Tex = Tex(0x2126);
+pub const AERIAL: Tex = Tex(0x2127);
+pub const BEAD0: Tex = Tex(0x2128);
+pub const BEAD1: Tex = Tex(0x2129);
+pub const BEAD2: Tex = Tex(0x212A);
+pub const BEAD3: Tex = Tex(0x212B);
+pub const BEAD4: Tex = Tex(0x212C);
+pub const CORD: Tex = Tex(0x212D);
+pub const STAR: Tex = Tex(0x212E);
+pub const HEART: Tex = Tex(0x212F);
+pub const GLASS: Tex = Tex(0x2130);

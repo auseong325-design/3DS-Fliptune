@@ -1,0 +1,72 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+film crank 6 1.3
+round 230 84 40 10 -365 1.2
+up
+film falls 8 0.6
+wait .8
+shot tray
+film rolls 8 0.6
+to 95 140
+up
+wait .9
+shot front
+film lift 8 0.55
+to 100 180
+up
+wait .8
+shot hand
+film shaken 6 0.4
+hold X
+hold -
+wait .5
+film twist 4 0.36
+to 130 110
+to 200 110 .4
+film opens 8 0.72
+up
+wait .8
+shot open
+film hop 8 0.9
+hold X
+hold -
+wait 1.4
+film nod 5 0.35
+to 90 90
+up
+wait .5
+film back 8 1.1
+hold B
+hold -
+wait 2.4
+# its slip stands before the machine: touched, the capsule comes once more, through the lid
+shot slip
+film again 8 1.05
+to 185 186
+up
+wait 1.6
+hold A .5
+hold -
+wait 1.2
+hold B
+hold -
+wait 1.8
+film knock 6 0.4
+hold X
+hold -
+wait .5
+# for whom does not read Korean: another print on the front, another blank
+english
+wait .5
+shot english
+hold A 1.5
+hold -
+wait 1.6
+hold A
+hold -
+wait 1.4
+hold A 1.3
+hold -
+wait 1.8
+shot won

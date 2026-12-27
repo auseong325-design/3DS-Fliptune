@@ -1,0 +1,76 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+play
+wait 1
+shot rest
+# across the row, one after the other
+to 70 152
+film row 8 .9
+to 250 150 .8
+up
+wait .3
+# four quick presses of a button, then two together
+film quick 8 .45
+hold Y .05
+hold - .06
+hold Y .05
+hold - .06
+hold X+A .12
+hold - .3
+# off the middle: it leans
+to 52 170
+wait .05
+shot corner
+up
+wait .3
+# the slide switch: keys of a player
+film slide 6 .3
+hold RIGHT .1
+hold - .3
+to 230 140
+wait .2
+shot star
+up
+wait .3
+shot player
+# the ring with its key
+to 180 32
+film ring 8 .9
+to 190 70 .25
+wait .1
+shot left
+to 190 8 .3
+up
+wait .5
+to 62 98
+to 40 98 .2
+up
+wait .7
+shot dark
+# the circle pad presses slowly
+film pad 8 1
+pad 0 -1 .8
+wait .2
+pad 0 0 .2
+wait .3
+nothing
+wait .4
+shot silent
+# another kind of switch goes in: a tap on its name, and all of one kind
+to 75 200
+film change 8 .5
+up
+wait .8
+hold UP .05
+hold - .5
+shot one-kind
+hold DOWN .05
+hold - .8
+# a slow press draws its force
+pad 0 -.6 .8
+wait .2
+pad 0 -1 .8
+wait .3
+shot paper
+pad 0 0 1
+wait .4
+shot drawn

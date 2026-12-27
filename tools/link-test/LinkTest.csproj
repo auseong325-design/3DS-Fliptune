@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Companion Condition="'$(Companion)' == ''">../../../../../release-054/src/tools</Companion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(Companion)/wifi/Wire.cs;$(Companion)/wifi/IDeviceLink.cs;$(Companion)/wifi/DeviceLink.cs;$(Companion)/wifi/Pairing.cs;$(Companion)/desktop/usb/NowPlayingWire.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,846 @@
+key	English	Turkish
+# term: song = Şarkı
+# term: artist = Sanatçı
+# term: album = Albüm
+# term: cover = Kapak
+# term: playlist = Liste
+# term: library = Arşiv
+# term: queue = Sıra
+# term: drawer = Çekmece
+# term: settings = Ayarlar
+# term: favorites = Favoriler
+# term: shuffle = Karıştır
+# term: repeat = Tekrar
+# term: lyrics = Sözler
+# term: file = Dosya
+# term: folder = Klasör
+# term: card = Kart
+# term: screen = Ekran
+# term: memory = Bellek
+# term: save = Kaydet
+# term: saved = Kayıtlı
+# term: add = Ekle
+# term: remove = Çıkar
+# term: bin = Çöp
+# term: delete = Sil
+# term: tape = Kaset
+# term: recording = Kayıt
+# term: note = Not
+# term: drawing = Çizim
+# term: photo = Fotoğraf
+# term: sticker = Çıkartmalar
+# term: flipbook = Çevirmeli defter
+b0ac4196	Play	Çal
+dca0f492	Library	Arşiv
+4a7df85b	Queue	Sıra
+d93fcbe7	Drawer	Çekmece
+5762abce	Settings	Ayarlar
+09a505fe	Albums	Albümler
+40f520f0	Songs	Şarkılar
+acf5733c	Artists	Sanatçılar
+4e62646f	Genres	Türler
+c89b7ad3	Folders	Klasörler
+6e593284	Playlists	Listeler
+9c925cbd	Favorites	Favoriler
+dd21a09f	Recent	Geçmiş
+f5c00cc1	No genre	Tür yok
+0aa5c914	All	Tümü
+e9fe8722	Shuffle	Karıştır
+d4cf0761	Clear	Boşalt
+7d4b1c10	Clear?	Boşalt?
+4d54bf84	Save	Kaydet
+5f4c0b45	Saved	Kayıtlı
+45121a44	Edit	Düzenle
+0545aeff	Add	Ekle
+0649fc0e	Done	Bitti
+aa54a45c	New playlist	Yeni liste
+fc58196b	Next	Sırada
+f851b767	Added	Eklendi
+bff2131e	Next	Sırada
+78832f38	Remove	Çıkar
+90d8f41a	Throw away	Çöpe at
+936b8a09	Throw away?	Atılsın mı?
+bd2457bd	↑ Up	↑ Üst
+95acfad7	Repeat	Tekrar
+8b0eef2f	Shuffle	Karıştır
+61850eba	Lyrics	Sözler
+16a632e5	Menu	Menü
+f9c73a65	Off	Kapalı
+1e183115	On	Açık
+d268f633	All	Tümü
+4462ef40	One	Tek
+44462428	Go to album	Albüme git
+8ccb4efc	Lyrics timing	Söz zamanlaması
+16c64ac2	A-B repeat	A-B tekrarı
+4da8fe75	Sleep timer	Uyku sayacı
+c7ce9679	15 min	15 dk
+b62f6a69	30 min	30 dk
+dc778ddd	60 min	60 dk
+2f010ccd	90 min	90 dk
+493b0d6f	min	dk
+9b18cdb6	After this song	Bu şarkı bitince
+e94d12a0	Song info	Şarkı bilgisi
+9103b524	Title	Başlık
+8fc8b527	Artist	Sanatçı
+e94a18b9	Album	Albüm
+19a2aac6	Year	Yıl
+37e51c67	Track	Parça
+414ecb27	Length	Süre
+20a96629	Format	Biçim
+4a5769b2	Folder	Klasör
+443cdaf8	File	Dosya
+eb81196c	No music on the card	Kartta müzik yok
+a6d6f1ea	No favorites	Favori yok
+df4e6401	Nothing played yet	Henüz çalınmadı
+1d22518f	No playlists	Liste yok
+45477f02	Empty queue	Sıra boş
+ce5ef316	Empty playlist	Boş liste
+58fa0411	Empty folder	Boş klasör
+0b7aa466	No matches	Sonuç yok
+5f44dbeb	Not playing	Çalmıyor
+7e19ca2b	Can't play this file	Dosya çalınamıyor
+f8b23184	Loading	Okunuyor
+3a3f5905	Space	Boşluk
+125792f3	Show	Göster
+ea67eccc	Screen	Ekran
+16ba6df0	Sound	Ses
+6b12c152	Controls	Kontroller
+93d78b97	Card	Kart
+fb1e7d43	Theme	Tema
+681bb438	Language	Dil
+8e70aaed	Console language	Konsol dili
+9ca447ae	Text size	Yazı boyutu
+16cde6ad	Normal	Normal
+8a398253	Large	Büyük
+0b2197ad	3D depth	3D derinliği
+c5bd0f9c	Tilt to shine	Eğince parla
+af1f5132	Movement	Hareket
+e2adfef1	Screen off	Ekran kapanması
+209990ca	Never	Asla
+b367b8c5	30s	30 sn
+c1a27a42	1m	1 dk
+549d8f7a	3m	3 dk
+1ea1d67e	Screen saver	Ekran koruyucu
+7271bc38	Clock	Saat
+f6b3cdf4	Song	Şarkı
+789e4c45	Analog	Analog
+75c1529d	Record	Plak
+6138ac02	Night sky	Gece göğü
+3762f45c	Cassette	Kaset
+b482ae2c	Water clock	Su saati
+0b1d47ea	X  Turn off saver	X  Koruyucuyu kapat
+c22d431f	Screen saver off	Ekran koruyucu kapalı
+497cbe71	Startup	Açılış
+8c339a12	Sticky notes	Yapışkan notlar
+a32d955c	Open	Açık
+3db43b04	Folded	Katlı
+ad8e9c6d	Add a note	Not ekle
+56bd87e0	Picture	Resim
+6c74bf83	With sound	Sesli
+8c29ad46	Clicks	Tuş sesi
+8ea54697	Paused	Durunca
+dbbfd32c	Soft	Hafif
+4bf7bdd3	Equalizer	Ekolayzır
+5f8118ac	Upper screen	Üst ekran
+ce27a3e0	Wheel	Çark
+96764664	List view	Liste
+98188795	Scene	Sahne
+2d744d74	Cover	Kapak
+340bd0fa	Spectrum	Spektrum
+cf44c376	Bass	Bas
+11a8c3ba	Treble	Tiz
+295ca464	Vocal	Vokal
+f2de9e5b	Late night	Gece
+4ef7dcf6	Headphones	Kulaklık
+bdc12df2	Speakers	Hoparlör
+bd129cdf	Custom	Özel
+13107d1c	Volume leveling	Ses düzeyini eşitle
+336ab123	Song	Şarkı
+136293be	Sound mode	Ses modu
+ef886534	Radio	Radyo
+c14394c8	Tape	Kaset
+ec06de2f	8-bit	8 bit
+c6d0c365	Karaoke	Karaoke
+a0869d10	Output	Çıkış
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Baskın el
+f2cd84e0	Right	Sağ
+3c714f08	Left	Sol
+bc7c68c7	L/R when closed	Kapalıyken L/R
+79225879	Hold L	L basılı
+ff3d72a9	Hold R	R basılı
+cf5af281	Hold ZL	ZL basılı
+5d5677b1	Hold ZR	ZR basılı
+cec9b587	Default	Varsayılan
+d87eda32	None	Yok
+8be861c8	Play/pause	Çal/duraklat
+265341c8	Previous	Önceki
+b0bea80c	Next	Sonraki
+4071e277	Back 5 s	5 sn geri
+feb2028f	Forward 5 s	5 sn ileri
+516c5a1c	Favorite	Favori
+8075716e	Search	Ara
+3afc8b1c	Screens off	Ekranları kapat
+ea86cb6b	Play on startup	Açılışta çal
+ce22a94c	Music	Müzik
+dbdf6da9	Rescan card	Kartı tara
+71d9be88	Toy leaflets	Oyuncak kılavuzları
+d3295240	Show again	Yine göster
+523b497d	Songs	Şarkılar
+5a674186	Skipped files	Atlanan dosyalar
+e6d540cb	Version	Sürüm
+e5cc1e81	Credits	Künye
+f4946cf7	Sun	Paz
+ad469255	Mon	Pzt
+852db12c	Tue	Sal
+e779fe40	Wed	Çar
+97902b5f	Thu	Per
+c9f69ea5	Fri	Cum
+d846a6d5	Sat	Cmt
+ffc00c04	S	P
+c478f24c	M	P
+776b0fae	T	S
+58944329	W	Ç
+5ca59b38	T	P
+39954888	F	C
+179aed30	S	C
+5f504f7e	Sunday	Pazar
+2f4b3608	Monday	Pazartesi
+d4baf722	Tuesday	Salı
+c169060b	Wednesday	Çarşamba
+bda06ed3	Thursday	Perşembe
+2723f534	Friday	Cuma
+056509cd	Saturday	Cumartesi
+39e588ca	January	Ocak
+3f20382f	February	Şubat
+60b2c19d	March	Mart
+5a7ae229	April	Nisan
+cd07294d	May	Mayıs
+9c70e175	June	Haziran
+8292bdd0	July	Temmuz
+68a3d5ba	August	Ağustos
+54f5854b	September	Eylül
+18428864	October	Ekim
+71ac0e51	November	Kasım
+5eab6985	December	Aralık
+44e27259	Jan	Oca
+c752e28e	Feb	Şub
+4883b43e	Mar	Mar
+28b555cc	Apr	Nis
+b87e6be0	May	May
+508795b2	Jun	Haz
+c4042c89	Jul	Tem
+6bfc47ba	Aug	Ağu
+54b79b54	Sep	Eyl
+582f7302	Oct	Eki
+99267dfa	Nov	Kas
+8862411e	Dec	Ara
+2ebf0162	Jan {0}	{0} Oca
+77174ca3	Feb {0}	{0} Şub
+7bd50f11	Mar {0}	{0} Mar
+afb03789	Apr {0}	{0} Nis
+5f5bf736	May {0}	{0} May
+95beb07f	Jun {0}	{0} Haz
+342ec836	Jul {0}	{0} Tem
+ab78615f	Aug {0}	{0} Ağu
+ccf37ce3	Sep {0}	{0} Eyl
+50aeed8d	Oct {0}	{0} Eki
+e5dc20e3	Nov {0}	{0} Kas
+47fa3649	Dec {0}	{0} Ara
+3357807d	The graphics chip has stopped	Grafik çipi durdu
+4e609a2b	Turn the console off and on again	Konsolu kapatıp yeniden açın
+a37dc928	Details are saved on the SD card	Ayrıntılar SD karta kaydedildi
+7322cb91	Added	Eklendi
+be0f0b3d	Add all	Tümünü ekle
+d633b2e9	{0} song|{0} songs	{0} şarkı|{0} şarkı
+04862c81	{0} min	{0} dk
+d34cfd72	{0} h {1} min	{0} sa {1} dk
+57253e7b	{0} h	{0} sa
+66b36522	{0}, {1}	{1} {0}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Okunuyor: {0}
+5cd4ecab	{0} added|{0} added	{0} eklendi|{0} eklendi
+a66992af	{0} song|{0} songs	{0} şarkı|{0} şarkı
+69b920a5	{0} album|{0} albums	{0} albüm|{0} albüm
+fdf57905	{0} artist|{0} artists	{0} sanatçı|{0} sanatçı
+8ca59c18	Stopped: too many files won't play	Durdu: çok fazla dosya çalınamadı
+2ade8a90	Heavy for this 3DS: it may skip	Bu 3DS zorlanabilir, ses kesilebilir
+1c2e4bb0	Too much for this 3DS: the sound skips	Bu 3DS zorlanıyor, ses kesiliyor
+7205b718	No sound: restart the app	Ses yok: uygulamayı yeniden açın
+65e57abc	Paused: headphones unplugged	Duraklatıldı: kulaklık çıkarıldı
+129b1184	Paused: closed without headphones	Kulaklıksız kapatılınca duraklatıldı
+371743e5	Unpacking · {0}%	Arşiv açılıyor · %{0}
+7aa8ca53	Going to {0} · {1}%	{0} konumuna gidiliyor · %{1}
+1ea323cb	Card full	Kart dolu
+b8a0aca7	Can't write to the card	Karta yazılamıyor
+787e25ca	No card	Kart yok
+d4a8b5ef	{0} song added|{0} songs added	{0} yeni şarkı|{0} yeni şarkı
+d27df6fc	{0} song gone|{0} songs gone	{0} şarkı eksik|{0} şarkı eksik
+aafaec1e	Too many songs: some are left out	Çok fazla şarkı var, bazıları atlandı
+106756e5	Not enough memory	Bellek yetersiz
+f9c88859	Not changed	Değişmedi
+544b16f4	Only {0} song saved|Only {0} songs saved	Yalnızca {0} şarkı kaydedildi|Yalnızca {0} şarkı kaydedildi
+440f2405	Timer: any button stops it	Sayaç: herhangi bir tuş durdurur
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Alarm: Y 5 dk erteler, diğerleri durdurur
+a93616bc	File missing	Dosya yok
+a7d07506	Password-protected	Parola korumalı
+c3ba5d58	Split archive	Bölünmüş arşiv
+bda2c069	Format not supported	Biçim desteklenmiyor
+8a70480d	Damaged file	Bozuk dosya
+d57f2f0a	Can't read the card	Kart okunamıyor
+5e3d869a	File too big	Dosya çok büyük
+22b45a3f	Too heavy for this 3DS	Bu 3DS için çok ağır
+111d6ee9	Stopped	Durdu
+23e8202b	No answer from the camera	Kamera yanıt vermiyor
+059b4284	Photo not saved	Fotoğraf kaydedilemedi
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X filmi sarar, A fotoğraf çeker. İçinden bakmak için küçük cama dokunun
+36af5561	Tap its body and the lens looks at you	Gövdeye dokunun: objektif size döner
+fabe7c84	Tap a print to see it among the photos	Fotoğraflar arasında görmek için çıkan baskıya dokunun
+2496bf7c	Sorry!	Boş
+aaa22f56	try again	tekrar dene
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Kolu tam bir tur çevirin: bir kapsül çıkar
+f9ce8184	Tap the slip to play the song on it	Üzerindeki şarkıyı çalmak için kâğıda dokunun
+b8bce023	Tap the slip that stands in front to see the last capsule again	Son kapsülü yeniden görmek için öndeki kâğıda dokunun
+65d3616b	Draw circles on a hub to wind the tape	Bandı sarmak için göbekte daire çizin
+53775c1b	Drag it to turn it. Press X for side B	Sürükleyerek döndürün. B yüzü için X’e basın
+6863914b	Tap the pencil to take it out, a hub to put it back	Çıkarmak için kaleme, takmak için göbeğe dokunun
+479a2f58	Drag the case to turn it, tap it to open it	Kutuyu sürükleyerek döndürün, dokunarak açın
+39a246e8	Turn the disc to wind. The red light is where it reads	Diski çevirerek sarın. Kırmızı ışık okuma yerini gösterir
+f6f46365	Tap the pencil: the disc spins on it	Kaleme dokununca disk üzerinde döner
+f974d706	Drag it to turn it. Tap the mat to put it straight	Sürükleyerek döndürün. Düzeltmek için zemine dokunun
+da06911a	Tap the label: into the drive	Etikete dokununca sürücüye girer
+70544adb	Slide the tab on the back: the label is locked	Arkadaki tırnağı kaydırınca etiket kilitlenir
+b7c70632	Y stands it on its head. Drag it to turn it any way	Y baş aşağı çevirir. Her yöne döndürmek için sürükleyin
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Kurmak için anahtarı çevirin. Tahtaya dokunun: başka ezgi
+e3aabb60	Stickers from the drawer can take the snowman's place	Çekmecedeki çıkartmalar kardan adamın yerini alabilir
+de2d6386	Turn the ring: the pieces of glass tumble	Halkayı çevirin: cam parçaları yuvarlanır
+268b17d5	Lean the console: they fall to that side	Konsolu eğin: o tarafa düşerler
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Cama dokunun: zıplarlar. Sürükleyin: resim kayar
+d439d81e	Tap a name: another kind of switch goes in	Bir ada dokununca başka tür bir anahtar takılır
+daea3a55	Press slowly with the circle pad: its force is drawn	Circle Pad ile yavaşça basın: kuvveti çizilir
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Zemini sürükleyerek döndürün. Düzeltmek için dokunun
+ef80ffe9	Push the screen sideways or press X to rotate it	Başı yana itin ya da X’e basın: ekran yan yatar
+caa020ff	A connects to TENA, where the paper plane is	A, kâğıt uçağın bulunduğu TENA’ya bağlanır
+1c66d44f	Turn the crank, or wind the key on the left and let go	Kolu çevirin ya da soldaki anahtarı kurup bırakın
+50a7f2cb	Tap the name to choose from all the tunes	Tüm ezgiler arasından seçmek için ada dokunun
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Silindire dokununca açılır, kendi ezginizi yaparsınız
+9573a898	Make a new tune	Yeni ezgi
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Çöp dolu. Bu ezgi atılırsa içindeki en eski öğe kalıcı olarak silinir
+ef2ffafd	Keep	Kalsın
+32a0b1e3	Move to bin	Çöpe at
+cf901911	Tap the star on its strap: it becomes a heart	Askıdaki yıldıza dokunun: kalbe dönüşür
+c23b08f5	Closed, press the side button twice: it rings	Kapalıyken yan düğmeye iki kez basın: çalar
+75f056db	Call 116 for the time. Hold * for silent mode	Saat için 116’yı arayın. Sessiz mod için * tuşunu basılı tutun
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Mikrofona üfleyin. Soldaki işaret duyarlılığı ayarlar
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Boncuğa dokunun: başka kâğıt. Yanındaki çubuğa: başka çubuk
+52ddae9d	Drag the empty mat to turn all of it	Her şeyi döndürmek için boş zemini sürükleyin
+a4e7f192	Best	Rekor
+6afa2686	The yellow pumps are strongest in the middle	Sarı pompalar ortada en güçlüdür
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Eğmek için mavi kenarı tutun. Çevirmek için oklara dokunun
+640f8f62	The sign at the left: bubbles that rise to the song	Soldaki işaret: şarkıyla yükselen kabarcıklar
+8261e579	Take one end and swing it over to the side	Bir ucundan tutup yana doğru savurun
+46899043	Tap the box: to the stairs, then into two hands	Kutuya dokunun: merdivene, sonra iki ele
+309958b4	Tap the cover: the spring takes its colors	Kapağa dokununca yay onun renklerini alır
+bc21c7f3	The Red Bus	Kırmızı Otobüs
+71b3a318	The Last Bus	Son Otobüs
+024d617c	Hold one side down to see the next song	Sonraki şarkıyı görmek için bir yanını basılı tutun
+93c4ff65	Press A while you do: that song plays	Tutarken A’ya basın: o şarkı çalar
+a1023cbe	Drag the mat to turn it: there is print on the back	Döndürmek için zemini sürükleyin: arkasında da yazı var
+ded6bd62	Tap a lens to look inside	İçine bakmak için bir merceğe dokunun
+4d8f6087	Pull the disc out at the top: the next one goes in	Diski üstten çekin: sıradaki takılır
+85a7ef89	The last disc has the photos from the disposable camera	Son diskte kameranın fotoğrafları var
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	PC bul
+05024610	Check PC address	PC adresini doğrula
+bfa0f815	PC address	PC adresi
+a2755184	Finding a PC	PC aranıyor
+2c5d3e26	Connecting	Bağlanıyor
+9f324b5b	Checking PC	PC denetleniyor
+9d28b343	Checking pairing	Eşleşme denetleniyor
+8e58f378	Files	Dosyalar
+d2b143e9	Connected	Bağlı
+25c77634	Sending to PC	PC’ye gönderiliyor
+a384f813	Receiving from PC	PC’den alınıyor
+bc036823	Syncing	Eşitleme
+24236f0f	Checking SD	SD denetleniyor
+fe83f5bb	Starting Wi-Fi	Wi-Fi açılıyor
+0dafdc1f	Can't read SD	SD okunamıyor
+86a554bb	Damaged pairing	Eşleşme bozuk
+56ad8f28	Ready	Hazır
+7a63052a	SD full	SD dolu
+9b779eae	Invalid address	Geçersiz adres
+c83d08e3	Lid closed	Kapak kapalı
+64596711	Disconnected	Bağlantı kapalı
+f5a516fa	Timed out	Süre doldu
+620e1498	Link lost	Hat koptu
+b2741042	Pairing mismatch	Başka PC ile eşli
+8111edb9	PC check failed	PC doğrulanamadı
+94ba738f	Link error	Bağlantı hatası
+fb9bec77	Wi-Fi setup	Wi-Fi ayarı
+e49f9f1d	Open Fliptune on PC	PC’de Fliptune’u açın
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	PC ile aynı ağ
+fe0a355a	Enter PC address	PC adresini girin
+08a4a8a1	Check paired PC	Eşli PC’yi doğrulayın
+eff1bcbd	Then, on the PC	Yeniden bağlanınca PC’de
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	PC’yi uyandırın
+f9fe4959	Restart Fliptune	Fliptune’u yeniden açın
+8a09d020	Restart PC app	PC’de yeniden açın
+82af0255	Power off 3DS	3DS’i kapatın
+fed499df	Check SD card	SD kartı denetleyin
+1f7c4704	Free space on SD	SD’de yer açın
+22d7b86d	Reading pairing	Eşleşme okunuyor
+f1132893	Paired PC	Eşli PC
+d9ee79f0	Same network	Aynı ağ
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Çekmece
+57ad8996	Tap the router	Yönlendiriciye dokunun
+8d26e267	Tap Connect	Bağlan’a dokunun
+4fbe3254	Open PC app	PC uygulamasını açın
+4799fe2c	Put SD in PC	SD’yi PC’ye takın
+d98cfe06	SD back in 3DS	SD’yi 3DS’e takın
+f99456db	Turn 3DS on	3DS’i açın
+f7752939	Done	Bitti
+acb6d12a	SD error	SD hatası
+05d16a7c	File exists	Dosya var
+2c5aca8f	Canceled	İptal edildi
+72b5d522	Retry	Yine dene
+af93bff1	Empty	Boş
+6171b369	Copy failed	Kopyalanamadı
+f4f511fa	Refused	Reddedildi
+46db8d0f	After pairing	Eşleştirmeden sonra
+ec9b5c5c	Canceling	İptal ediliyor
+a02af55f	PC remote	PC kumandası
+18c0283b	Left	Kalan
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Listeler kıyaslanıyor
+20db550d	Waiting for files	Dosya bekleniyor
+53107237	Song missing	Şarkı eksik
+1d2ead66	PC app · Connect	PC · Connect
+dfc1a913	Now playing	Şimdi çalan
+e0c1e7b6	Turn on sharing	Paylaşımı açın
+51303b8e	No song	Şarkı yok
+5eb68023	Saved in Notes	Notlara kaydedildi
+dd73e98b	Note	Not
+743c9b01	PC on this network	Bu ağdaki PC
+4bb30627	SD card	SD kart
+617927d4	SD paired	SD eşleşti
+7e228025	Not connected	Bağlı değil
+f4f38a86	Same network	Aynı ağ
+af9168c4	Retry link	Tekrar bağlan
+f3cc32ba	My address	Adresim
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  İptal
+68de51cf	B  Disconnect	B  Bağlantıyı kes
+a7e04814	A  Check SD	A  SD’yi denetle
+de2b6c35	A  Check SD	A  SD’yi denetle
+c8a5d7a9	A  Connect	A  Bağlan
+804b252a	Y  Setup	Y  Kurulum
+0b0e8adc	Y  Next steps	Y  Sonraki adımlar
+f8365148	Y  Address	Y  Adres
+f876949c	X  My PCs	X  PC’lerim
+3d298e92	B  Back	B  Geri
+da8bedc6	X  Remote	X  Kumanda
+be3d6aa6	A  Cancel	A  İptal
+bf3731a7	Y  Resume	Y  Sürdür
+1b8c3ba2	Pause	Duraklat
+8affd60e	Prev	Önceki
+30cc9b21	Mute	Sessiz
+48beea5c	Y  Cover	Y  Kapak
+c1941f68	Y  Lyrics	Y  Sözler
+69afaf09	Close	Kapat
+9977bce3	For	Kime
+6468990c	Date	Tarih
+37842c34	To side A	A yüzüne
+c20c9dc2	To side B	B yüzüne
+9b6dc52b	Play from here	Buradan çal
+f3496563	Up	Yukarı
+8e84519c	Down	Aşağı
+af183bf3	CD 80 min	CD 80 dk
+f4b8d838	Red	Kırmızı
+4af8c1a1	Blue	Mavi
+e3b67b9a	Pink	Pembe
+ace358f8	Wine	Bordo
+43b67182	Undo	Geri al
+5229ea91	Add this song	Bu şarkıyı ekle
+ddfb61cd	Add the whole queue	Tüm sırayı ekle
+4d8750c5	Write a title	Başlık yaz
+ccc6451b	Color	Renk
+602b80a1	New tape	Yeni kaset
+7b8a0c0a	Eject	Çıkar
+a6f45917	Add songs	Şarkı ekle
+1c548bae	Play	Çal
+e003cafd	More	Daha
+c0bc1fc9	Side A	A yüzü
+ce8d2ff1	Side B	B yüzü
+6b2d61c4	Empty book	Boş kitap
+2305ee2c	Auto	Otomatik
+0b04acd4	Korean	Korece
+392ce32c	Japanese	Japonca
+2ab6bf26	Chinese	Çince
+fa02dedb	Western	Batı Avrupa
+4c14284a	Unfold the corner	Köşeyi aç
+37fd1e33	Fold the corner	Köşeyi katla
+e17e8c98	Contents	İçindekiler
+67810239	Find	Bul
+d083dbe8	Enlarge	Büyüt
+ec803cf1	Wide	Geniş
+f7d70fae	Paper	Kâğıt
+440837a8	White	Beyaz
+58ed7e7a	Cream	Krem
+8af82e7b	Night	Gece
+880886e9	Hold sideways	Yan tut
+5fbf63a1	Upper screen left	Üst ekran solda
+348b9ded	Upper screen right	Üst ekran sağda
+bcab0dc3	{0} s	{0} sn
+795a0522	Auto page turn	Otomatik sayfa çevirme
+893952b1	Encoding	Kodlama
+80ce4695	Plain text	Düz metin
+454a0e98	Back to my place	Kaldığım yere dön
+e5b90ec5	Not found	Bulunamadı
+1c235732	Picture too big	Resim çok büyük
+9838525a	Picture not supported	Resim desteklenmiyor
+2df465f7	Damaged picture	Bozuk resim
+e89bc7d6	Password-protected	Parola korumalı
+87969544	View-only HWP	Salt okunur HWP
+5cccd6d5	Old HWP document	Eski HWP belgesi
+85250d0d	Can't open RAR or 7Z	RAR ve 7Z açılamıyor
+771fbff5	Split ZIP file	Bölünmüş ZIP
+89ffe545	Compression not supported	Sıkıştırma desteklenmiyor
+3eed62cd	Book too big	Kitap çok büyük
+620799a1	Not on the card	Kartta yok
+0b8abddb	No books	Kitap yok
+741a9b54	Searching	Aranıyor
+545a48d8	{0} page|{0} pages	{0} sayfa|{0} sayfa
+e84361f3	New	Yeni
+903f2591	Start	Baş
+c52f0dea	Page {0}	Sayfa {0}
+c933c53c	Folded corner	Katlı köşe
+4352c79b	needs {0}	{0} gerekli
+aa677505	up to {0} on this 3DS	bu 3DS’te en çok {0}
+38033abe	up to {0} {1}	en çok {0} {1}
+04de6bbe	Can't read this file	Dosya okunamıyor
+f34b1c2b	Film files	Film dosyaları
+292ecf86	From the start	Baştan
+441965f8	Subtitles	Altyazı
+4642599d	Subtitle time −0.5	Altyazı −0,5 sn
+b07ac493	Subtitle time +0.5	Altyazı +0,5 sn
+245f86fa	Picture	Görüntü
+a56325c2	3D	3D
+74850a15	Play anyway	Yine de oynat
+944970e0	Rewind	Geri sar
+e9460db4	No films	Film yok
+ae885513	Fill	Doldur
+fb816f4f	Fit	Sığdır
+e5c5feb6	L|R	L|R
+057362be	R|L	R|L
+a8a54994	T|B	Ü|A
+677ed328	B|T	A|Ü
+d9927230	Left | Right	Sol | Sağ
+18154b3a	Right | Left	Sağ | Sol
+4df61210	Top | Bottom	Üst | Alt
+707a08f2	Bottom | Top	Alt | Üst
+d7d00187	Subtitle time {0}	Altyazı {0} sn
+01c38bf1	Quality	Kalite
+9ebb08a8	Reload	Yenile
+b8031bd6	Effects	Efektler
+67661478	New copy	Yeni kopya
+82e3622c	Rename	Ad değiştir
+57d3ee73	Unpin	Ayır
+182440b5	Pin to song	Şarkıya bağla
+3855d14d	Bin	Çöp
+414f4b9e	{0} s left	{0} sn kaldı
+8c1bdcb6	{0} min left	{0} dk kaldı
+0c1459dd	High	Yüksek
+0334e6af	Standard	Standart
+1ade13e9	Too short	Çok kısa
+3eea17df	End of tape	Bant sonu
+51509468	Stopped	Kesildi
+7eb47e68	Mic stopped	Mikrofon durdu
+a11d9294	Card too slow	Kart yavaş
+d695dbac	Bad tape	Bozuk kaset
+ce5bb871	Check card	Kartı denetle
+dfda678b	Copying	Kopyalanıyor
+4e181063	Writing	Yazılıyor
+1321a1de	Recording	Kaydediliyor
+59228aac	Blank tape	Boş kaset
+997111a1	Microphone	Mikrofon
+2bb3b499	Recording	Kayıt
+c1ad667b	Tapes	Kasetler
+d7ae3c1b	No recordings	Kayıt yok
+1bc57414	Recorder	Kaydedici
+d98eefe4	No effect	Efekt yok
+631400ff	Slow	Yavaş
+72f0038e	Fast	Hızlı
+21b16825	Reverse	Tersten
+f9b9d7e2	Robot	Robot
+f0d12c7e	Write	Yaz
+f0b27561	Now playing	Şimdi çalan
+c59babfd	To do	Görevler
+ec7f4215	Clipboard	Pano
+c4395836	Omit password	Parolasız kaydet
+36e1d56f	Save password	Parolayı kaydet
+1312eb12	Scan now	Şimdi oku
+e32e9afd	Pick photo	Fotoğraf seç
+617041ff	Flip cam	Değiştir
+b970804a	Make QR	QR oluştur
+00ce08a3	Save note	Notu kaydet
+f1bb18d8	Copy	Kopyala
+ef78eea9	Show QR	QR göster
+f437705d	Password	Parola
+4e327072	To-do list	Görevlere
+761ff238	Back	Geri
+0faf3886	Previous	Önceki
+dbf932d6	Paste	Yapıştır
+6e2c072b	Photo	Fotoğraf
+2054a828	Loading to-do list	Görevler yükleniyor
+9b4f7466	No QR code found	QR kodu yok
+ddaf89bc	Already scanned	Zaten tarandı
+e0a8683c	Camera unavailable	Kamera kullanılamıyor
+2d4568ef	Note saved	Not kaydedildi
+c22b95ca	Copied	Kopyalandı
+28ea6981	Photo missing	Fotoğraf yok
+860015ae	Note not saved	Not kaydedilemedi
+b77f9aa9	Saving note	Not kaydediliyor
+044e91fc	No text	Metin yok
+cbee6f47	No songs	Şarkı yok
+3dea8ec2	Slide to scroll	Kaydırarak ilerle
+a1667019	Scan complete	Tarama bitti
+86cc7683	Inner · Auto scan	İç · Otomatik tarama
+a50e2f97	Outer · Auto scan	Dış · Otomatik tarama
+e064a999	Making a QR code	QR kodu oluşturuluyor
+ac1d1677	Scanning the photo	Fotoğraf taranıyor
+701149b2	Try another photo	Başka fotoğraf seç
+f998a626	Scan a photo	Fotoğraf tara
+32797993	Frame the QR code	QR kodunu kareye alın
+8199fce0	Text for your QR code	QR kodu metni
+f57d5a9c	To mixtape	Kasete
+7da157fb	Retry	Yine dene
+22da10f5	Rescan	Yeniden tara
+1af0ea89	Name	Ad
+c4916c18	Email	E-posta
+1299d6e8	Phone	Telefon
+b1b8061d	Address	Adres
+74d1ddba	Start	Başla
+2569ce06	End	Bitiş
+16aa0ee0	Place	Yer
+f025aa15	Text	Metin
+41e422a1	To	Kime
+1cb27f6e	Other	Diğer
+f63858e5	Text	Metin
+9ddca59f	Playlist	Liste
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Kişi
+c5ec0806	Phone	Telefon
+ba0b03c4	Message	Mesaj
+56ca7fa2	Location	Konum
+5a3bea3e	Event	Etkinlik
+b4b5c31a	Every song	Şarkıya göre
+d58450bc	Put in	Ekle
+480466a8	Slide show	Slayt gösterisi
+2084c79e	Cut a sticker	Çıkartma kes
+981e84a5	Adjust 3D	3D ayarla
+b2444ffb	Back of the photo	Arka yüz
+48bb3d88	Stop	Durdur
+8a7e3f91	No photos	Fotoğraf yok
+6252fc8b	Can't open this photo	Fotoğraf açılamıyor
+0add3143	Again	Tekrar
+1f58c968	Camera	Kamera
+c74f8f88	Photos	Fotoğraflar
+6cdbbab4	Prints	Adet
+631f5514	From	Klasör
+7e14af82	Not saved	Kaydedilmedi
+4e511f37	Outer	Dış
+86f57894	Inner	İç
+df0f0a18	Curtain	Perde
+90bad9df	Decorate	Süsle
+e95bd15d	Four	Dört
+b6657035	Single	Tek
+b21535b4	Original	Orijinal
+265350c2	Shoot	Çek
+c6a7ac91	Cancel	İptal
+e9faa5d9	Place	Koy
+b5ee6fb9	Too long	Çok uzun
+31bcee53	Stickers	Çıkartmalar
+141cccd2	Pen	Kalem
+bd35afd1	Glitter	Simli
+3c81867f	Text	Yazı
+732419fc	Frames	Çerçeve
+fe70cb27	Film	Film
+a63987bd	Redo	Yinele
+b6856689	Hand	El yazısı
+e448aca9	Print	Baskı
+6f6c02d5	Bold	Kalın
+2623e702	Slow	Yavaş
+25880ef8	Song length	Şarkı süresi
+2e55afd2	Pause	Duraklat
+9048cf0a	Replay	Tekrar oynat
+42d3b358	Continue	Sürdür
+3a899fa7	White	Beyaz
+66723047	Lines	Çizgili
+7352800e	Squares	Kareli
+f4199c1a	Kraft	Kraft
+9cb4060a	Black	Siyah
+adfc06c3	Chalkboard	Tahta
+e500e222	Long	Uzun
+1319c8ef	Dots	Nokta
+669c0145	Cover of the song	Şarkı kapağı
+491cdb63	Cover of the album	Albüm kapağı
+487d55c7	Back	Arka
+5c6b59d3	Front	Ön
+9f19cc53	Layers	Katmanlar
+711da82a	Mirror drawing	Simetrik çiz
+7cdaec2e	Show grid	Izgarayı göster
+810975fa	Use as cover	Kapak yap
+700f79c1	Replay drawing	Çizimi oynat
+823cec8b	New drawing	Yeni çizim
+aea79921	Hide other layer	Diğer katmanı gizle
+3fc18a38	Swap layers	Katmanları değiştir
+a211854b	Merge layers	Katmanları birleştir
+b655a9e0	Clear this layer	Katmanı temizle
+a77e7269	Flip horizontally	Yatay çevir
+0f55eacd	Flip vertically	Dikey çevir
+8b5b9cec	Layer depth	Katman derinliği
+edffea33	Trace over it	Üzerinden çiz
+2a27c7d3	Paste into drawing	Çizime yapıştır
+ba5c4e93	Remove photo below	Alttaki fotoğrafı kaldır
+1395c316	This song	Bu şarkı
+978573c0	This album	Bu albüm
+f5c976a3	Not a cover	Kapak değil
+90f4c870	Flip	Çevir
+30ea3f06	Duplicate	Çoğalt
+8f0d2382	Save as stamp	Damga olarak kaydet
+9a585c92	Line	Çizgi
+24f744bf	Box	Kutu
+3bf6801e	Circle	Daire
+f4d40170	Filled box	Dolu kutu
+88328d5b	Filled circle	Dolu daire
+c3871605	Throw away stamp	Damgayı at
+54a024a8	Can't open this drawing	Çizim açılamıyor
+1132e0a4	Turn	Döndür
+bdc8e391	None yet	Henüz yok
+cb44c124	My own	Benimkiler
+fca26103	CRAYONS	PASTEL BOYA
+ec176ae7	New page	Yeni sayfa
+153ba88d	Speed	Hız
+bd361a66	See-through pages	Saydam sayfalar
+bb32cc88	New flipbook	Yeni çevirmeli defter
+ec813518	Follow the song	Şarkıya uy
+139f8e73	Songs of {0}	Şarkılar: {0}
+dbf945e9	Count plays	Çalma sayısı
+dd60cb70	{0} day|{0} days	{0} gün|{0} gün
+4532a09e	{0} time|{0} times	{0} kez|{0} kez
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Kopar
+769bb516	Clear memory	Belleği temizle
+89c14991	Can't divide by 0	0’a bölünemez
+4007bf08	Over 12 digits	12 basamak aşıldı
+048f8f49	No date	Tarihsiz
+8e14c0ca	This day	Bu güne
+d2b8e5af	Sticky note	Yapışkan not
+b02e2cb4	Drawing	Çizim
+0f34aa8c	Diary	Günlük
+8533633f	Flipbook	Çevirmeli defter
+9573ac14	Voice	Ses
+ac272c44	Today	Bugün
+98e618fa	Previous month	Önceki ay
+284fe4ae	Next month	Sonraki ay
+e03b9a43	To-do for this day	Günün görevleri
+5b45e5a0	Special day	Yıl dönümü
+f95bcdce	Today	Bugün
+c2e4f916	in {0} day|in {0} days	{0} gün sonra|{0} gün sonra
+868ea4a8	{0} day ago|{0} days ago	{0} gün önce|{0} gün önce
+6a570f90	{0}/{1}	{1}.{0}
+b0909ef4	{0}/{1}/{2}	{1}.{0}.{2}
+3d5e98e2	Once	Bir kez
+7ab3f15e	Every day	Her gün
+c3133494	Mon-Fri	Pzt–Cum
+c6f23d62	Sat, Sun	Cmt, Paz
+51c96aab	Snooze	Ertele
+97ba37f1	in {0} min	{0} dk sonra
+9f729c7a	in {0} h {1} min	{0} sa {1} dk sonra
+efb7d464	in {0} d {1} h	{0} g {1} sa sonra
+ffb8927e	with music	müzikle
+fc9f2121	with the bell	zille
+d54bf80a	Wake with the bell	Zille uyandır
+084e08df	Wake with music	Müzikle uyandır
+923cd81b	HOUR	SAAT
+c660918f	MIN	DK
+fe17feb5	ON	AÇIK
+1a171ea5	OFF	KAPALI
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	YALNIZ UYGULAMA AÇIKKEN ÇALAR
+7a09c413	Special days	Günler
+94d68eb8	Yearly	Her yıl
+d859ddea	Delete	Sil
+8e9fc432	List is full	Liste dolu
+6464a35e	New entry	Yeni kayıt
+cd019675	Clear done	Bitenleri sil
+dba3c44e	Every year	Her yıl
+57bb9e75	Send as QR	QR ile gönder
+3612e6ee	Scan a QR code	QR oku
+00e6d0d7	Ring the bell	Zili çal
+5716e4e8	Play music	Müzik çal
+f2b9779b	Once more	Tekrar
+d443aa6b	Reset	Sıfırla
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	TUR / SIFIRLA
+c35a0180	START / STOP	BAŞLA / DUR
+15799445	Sticky	Yapışkan
+c97cdda4	Draw	Çizim
+068653ea	Flip	Defter
+3f62a771	No date	Tarihsiz
+2dd26d62	Delete for good	Kalıcı sil
+ee024a9b	Restore	Geri yükle
+bdd792a7	Open	Aç
+bce3087e	Song at the time	O an çalan şarkı
+a17fb97b	Weather	Hava
+0e59a57e	Stamp	Damga
+41349dca	Add a photo	Fotoğraf yapıştır
+0f5d41f0	Previous page	Önceki sayfa
+999af100	Next page	Sonraki sayfa
+e2d87b2e	Another day	Başka gün
+b9da9427	Sunny	Güneşli
+3504120d	Cloudy	Bulutlu
+2614f826	Rain	Yağmur
+4b426d8c	Snow	Kar
+d69ab96c	Wind	Rüzgâr
+09bae0fe	Fill	Tam
+8c322f4d	Left	Solda
+ada46e27	Right	Sağda
+5cf997cc	Very good	Aferin
+9a7a61bd	Great!	Harika!
+1975a5bc	Super!	Süper!
+1edc8517	Thank you	Teşekkürler
+b162d1d5	Keep going	Böyle devam
+a0a16c46	{1}, {0}	{0} · {1}
+592b558e	Picture diary	Resimli günlük
+7f16b5a4	Today’s entry	Bugünün günlüğü
+769b0094	Can't open	Açılamıyor
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Harf kutuları
+110142b5	Blank	Boş
+cc1ad87c	Saved as UTF-8	UTF-8 olarak kaydedildi
+75cee92d	Redo	Yinele
+85f37037	Select all	Tümünü seç
+1c233f60	Remove photo	Fotoğrafı çıkar
+c05be597	Attach photo	Fotoğraf ekle
+030000c4	Phone	Telefon
+31a1d58d	Computer	Bilgisayar
+de8e9348	Keyboard	Klavye
+d1f15a88	New sheet	Yeni kâğıt
+9e87101a	The photo is in the drawer	Fotoğraf çekmecede
+6f027b4c	The sheet is full	Kâğıt doldu
+f4b47139	Text too long to edit	Metin düzenlenemeyecek kadar uzun
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Yer
+eb63e275	Stick	Yapıştır
+cc1054d8	Erase the time	Zamanı sil
+5ff4b134	Erase all times	Tüm zamanları sil
+aef4c25e	Plays the music on your SD card	SD karttaki müziği çalar
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Fliptune başlatılamıyor. Uygulamayı SD karta yeniden kopyalayın.

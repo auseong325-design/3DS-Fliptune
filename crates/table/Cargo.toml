@@ -1,0 +1,29 @@
+[package]
+name = "ft-table"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+description = "The drawer and its pages: stationery, pictures, books, films, the link to the PC"
+
+[dependencies]
+ft-base.workspace = true
+ft-text.workspace = true
+ft-draw.workspace = true
+ft-view.workspace = true
+ft-image.workspace = true
+ft-media.workspace = true
+ft-drawer = { path = "../drawer" }
+ft-photo = { path = "../photo" }
+ft-books = { path = "../books" }
+ft-video = { path = "../video" }
+ft-link = { path = "../link" }
+ft-qr = { path = "../qr" }
+libm.workspace = true
+
+[features]
+# See crates/text/src/marks.rs
+marks = ["ft-view/marks"]
+pc-test = ["ft-link/native"]
+
+[dev-dependencies]
+ft-soft.workspace = true

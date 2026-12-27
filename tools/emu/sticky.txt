@@ -1,0 +1,74 @@
+# A note is written while a song plays, sticks to it, comes to the player and folds itself up; a second one waits for its moment.
+# Wants a card with a few songs of two minutes. For the memory: look before and after.
+wait 9s
+touch 96 14
+wait 1s
+press A
+wait 3s
+expect playing
+touch 32 14
+wait 2s
+look
+press X
+wait 600ms
+press UP
+wait 200ms
+press UP
+wait 200ms
+shot 0-menu
+press A
+wait 3s
+stroke 90 60 130 40 180 60 200 90 120 95 for 700ms
+stroke 110 120 210 120 for 300ms
+wait 500ms
+shot 1-drawn
+press A
+wait 3s
+shot 2-stuck
+# the second one, typed, for this moment
+press X
+wait 800ms
+stroke 100 130 100 131 for 60ms
+wait 400ms
+stroke 220 160 220 161 for 60ms
+wait 800ms
+press B
+wait 500ms
+press Y
+wait 600ms
+press A
+wait 400ms
+press DOWN
+wait 400ms
+shot 3-where
+press A
+wait 700ms
+press A
+wait 3s
+shot 4-both
+look
+press B
+wait 3s
+shot 5-player
+wait 9s
+shot 6-folded
+touch 304 42 for 80ms
+wait 1500ms
+shot 7-by-hand
+expect gaps 0
+# from the beginning: the moment comes again
+press LEFT
+wait 3s
+shot 8-again
+wait 13s
+shot 8-before
+wait 4s
+shot 9-moment
+wait 9s
+shot 10-folded
+press RIGHT
+wait 4s
+shot 11-next
+expect gaps 0
+look
+close

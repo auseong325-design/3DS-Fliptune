@@ -1,0 +1,17 @@
+[package]
+name = "fliptune-probe"
+version = "0.2.1"
+edition = "2021"
+license = "GPL-3.0-only"
+
+[lib]
+crate-type = ["staticlib"]
+
+[features]
+# stands in for the parts an emulator lacks: the microphone, the headphone switch, the lid and HOME
+sim = []
+
+[dependencies]
+fliptune-core = { path = "../core" }
+qrcodegen-no-heap = "1.8"
+libm = "0.2"

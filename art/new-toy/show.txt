@@ -1,0 +1,8 @@
+# what a hand does to it: see crates/view/examples/toy.rs
+wait 1
+shot rest
+film first 8 0.8
+to 160 105
+to 200 105 .4
+up
+wait .4

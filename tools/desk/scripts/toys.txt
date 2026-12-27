@@ -1,0 +1,460 @@
+# Toys out of the drawer in the moments in which nobody thinks of them: desk play tools/desk/scripts/toys.txt
+wait 12s
+touch 96 14
+wait 1s
+press A
+wait 3s
+expect playing
+touch 224 14
+wait 1500ms
+# the lid while the music box plays: silence, and it goes on when it is opened
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+drag 60 185 to 260 185 for 700ms
+wait 1500ms
+touch 200 125
+wait 2500ms
+touch 160 190
+wait 600ms
+touch 298 222
+wait 1s
+expect paused
+press UP for 3s
+expect sound within 1s
+lid close
+wait 1s
+expect silence within 1s
+wait 2s
+lid open
+expect sound within 2s
+shot 1-lid
+touch 298 222
+expect playing within 1s
+# HOME with the key in the hand, which lets go meanwhile
+drag 37 80 to 60 112 for 300ms held
+drag 60 112 to 37 140 for 300ms held
+home
+wait 500ms
+let go
+wait 1s
+back
+wait 1500ms
+shot 2-key-gone
+expect playing within 1s
+# HOME with the key in the hand, which goes on holding it
+drag 37 80 to 60 112 for 300ms held
+drag 60 112 to 37 140 for 300ms held
+home
+wait 500ms
+wait 1s
+back
+wait 500ms
+let go
+wait 1500ms
+shot 2-key-held
+expect playing within 1s
+touch 30 222
+wait 2500ms
+# the lid while a photograph is taken
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+drag 60 185 to 260 185 for 700ms
+wait 1500ms
+touch 180 70
+wait 2500ms
+touch 160 190
+wait 600ms
+press X for 1200ms
+press A for 60ms
+wait 0ms
+lid close
+wait 2s
+lid open
+wait 3s
+expect playing within 1s
+press X for 1200ms
+press A for 60ms
+wait 60ms
+lid close
+wait 2s
+lid open
+wait 3s
+expect playing within 1s
+press X for 1200ms
+press A for 60ms
+wait 200ms
+lid close
+wait 2s
+lid open
+wait 3s
+expect playing within 1s
+press X for 1200ms
+press A for 60ms
+wait 500ms
+lid close
+wait 2s
+lid open
+wait 3s
+expect playing within 1s
+press X for 1200ms
+press A for 60ms
+wait 1500ms
+lid close
+wait 2s
+lid open
+wait 3s
+expect playing within 1s
+shot 3-camera
+touch 30 222
+wait 2500ms
+# the ring
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+touch 240 145
+wait 2500ms
+touch 160 190
+wait 600ms
+# HOME with the ring in the hand, which lets go meanwhile
+drag 60 110 to 80 50 for 300ms held
+drag 80 50 to 130 20 for 300ms held
+home
+wait 500ms
+let go
+wait 1s
+back
+wait 1500ms
+shot 2-ring-gone
+expect playing within 1s
+# HOME with the ring in the hand, which goes on holding it
+drag 60 110 to 80 50 for 300ms held
+drag 80 50 to 130 20 for 300ms held
+home
+wait 500ms
+wait 1s
+back
+wait 500ms
+let go
+wait 1500ms
+shot 2-ring-held
+expect playing within 1s
+touch 30 222
+wait 2500ms
+# the crank
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+drag 60 185 to 260 185 for 700ms
+wait 1500ms
+touch 115 130
+wait 2500ms
+touch 160 190
+wait 600ms
+# HOME with the crank in the hand, which lets go meanwhile
+drag 227 50 to 262 88 for 300ms held
+drag 262 88 to 227 125 for 300ms held
+home
+wait 500ms
+let go
+wait 1s
+back
+wait 1500ms
+shot 2-crank-gone
+expect playing within 1s
+# HOME with the crank in the hand, which goes on holding it
+drag 227 50 to 262 88 for 300ms held
+drag 262 88 to 227 125 for 300ms held
+home
+wait 500ms
+wait 1s
+back
+wait 500ms
+let go
+wait 1500ms
+shot 2-crank-held
+expect playing within 1s
+touch 30 222
+wait 2500ms
+# spring: put away while it flies, and taken out again
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+touch 262 108
+wait 2500ms
+touch 160 190
+wait 600ms
+drag 160 125 to 240 40 for 120ms
+wait 40ms
+touch 30 222
+wait 300ms
+wait 1500ms
+touch 262 108
+wait 2500ms
+shot 4-spring-0
+drag 160 125 to 240 40 for 120ms
+wait 250ms
+touch 30 222
+wait 1500ms
+wait 1500ms
+touch 262 108
+wait 2500ms
+shot 4-spring-1
+touch 30 222
+wait 2500ms
+# cd: put away while it flies, and taken out again
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+touch 70 160
+wait 2500ms
+touch 160 190
+wait 600ms
+drag 160 110 to 230 30 for 120ms
+wait 40ms
+touch 30 222
+wait 300ms
+wait 1500ms
+touch 70 160
+wait 2500ms
+shot 4-cd-0
+drag 160 110 to 230 30 for 120ms
+wait 250ms
+touch 30 222
+wait 1500ms
+wait 1500ms
+touch 70 160
+wait 2500ms
+shot 4-cd-1
+touch 30 222
+wait 2500ms
+# globe: put away while it flies, and taken out again
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+drag 60 185 to 260 185 for 700ms
+wait 1500ms
+touch 20 60
+wait 2500ms
+touch 160 190
+wait 600ms
+shake 1 for 500ms
+wait 40ms
+touch 30 222
+wait 300ms
+wait 1500ms
+touch 20 60
+wait 2500ms
+shot 4-globe-0
+shake 1 for 500ms
+wait 250ms
+touch 30 222
+wait 1500ms
+wait 1500ms
+touch 20 60
+wait 2500ms
+shot 4-globe-1
+touch 30 222
+wait 2500ms
+# rings: put away while it flies, and taken out again
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+touch 153 150
+wait 2500ms
+touch 160 190
+wait 600ms
+press A for 200ms
+shake 0.9 for 300ms
+wait 40ms
+touch 30 222
+wait 300ms
+wait 1500ms
+touch 153 150
+wait 2500ms
+shot 4-rings-0
+press A for 200ms
+shake 0.9 for 300ms
+wait 250ms
+touch 30 222
+wait 1500ms
+wait 1500ms
+touch 153 150
+wait 2500ms
+shot 4-rings-1
+touch 30 222
+wait 2500ms
+# floppy: put away while it flies, and taken out again
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+drag 290 185 to 20 185 for 200ms
+wait 700ms
+wait 500ms
+drag 60 185 to 260 185 for 700ms
+wait 1500ms
+touch 260 80
+wait 2500ms
+touch 160 190
+wait 600ms
+drag 160 60 to 160 180 for 120ms
+wait 40ms
+touch 30 222
+wait 300ms
+wait 1500ms
+touch 260 80
+wait 2500ms
+shot 4-floppy-0
+drag 160 60 to 160 180 for 120ms
+wait 250ms
+touch 30 222
+wait 1500ms
+wait 1500ms
+touch 260 80
+wait 2500ms
+shot 4-floppy-1
+touch 30 222
+wait 2500ms
+expect playing within 1s

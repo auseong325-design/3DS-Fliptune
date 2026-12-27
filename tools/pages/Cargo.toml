@@ -1,0 +1,22 @@
+[package]
+name = "ft-pages"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+description = "Shows the same lists on the console (or its emulator) and in ft-soft, and compares the pictures"
+
+[lib]
+crate-type = ["rlib", "staticlib"]
+
+[dependencies]
+ft-base.workspace = true
+ft-draw.workspace = true
+
+# app/src/gfx.rs
+[target.'cfg(target_os = "horizon")'.dependencies]
+ft-view.workspace = true
+libm.workspace = true
+
+[target.'cfg(not(target_os = "horizon"))'.dependencies]
+ft-soft.workspace = true
+ft-image.workspace = true

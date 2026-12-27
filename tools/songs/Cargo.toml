@@ -1,0 +1,13 @@
+[package]
+name = "ft-songs"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+description = "Real files through the readers, the decoders and the engine, held against the sound of FFmpeg"
+
+[dependencies]
+ft-base.workspace = true
+ft-codec.workspace = true
+ft-dsp.workspace = true
+ft-engine.workspace = true
+ft-media.workspace = true

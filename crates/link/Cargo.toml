@@ -1,0 +1,15 @@
+[package]
+name = "ft-link"
+version.workspace = true
+edition.workspace = true
+license = "MIT"
+
+[features]
+native = []
+
+[dependencies]
+ft-base.workspace = true
+ft-media.workspace = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(ft_schannel)'] }

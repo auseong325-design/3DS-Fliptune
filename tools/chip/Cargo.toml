@@ -1,0 +1,21 @@
+[package]
+name = "ft-chip"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+description = "The app's own drawing code on the PC, and a reader of the words it writes for the picture chip"
+
+# app/src/gfx.rs brings a stand-in for the C side in its tests; here the C side is the real one. Tests are in tests/.
+[lib]
+test = false
+
+[dependencies]
+ft-base.workspace = true
+ft-draw.workspace = true
+ft-view.workspace = true
+libm.workspace = true
+
+[dev-dependencies]
+ft-image.workspace = true
+ft-pages = { path = "../pages" }
+ft-table = { path = "../../crates/table" }

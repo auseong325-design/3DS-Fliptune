@@ -1,0 +1,201 @@
+# Reviewed native archive members. Rust units use Cargo.lock and change names at every build.
+# Names can repeat across the audio and film copies of FFmpeg. See NOTICES.md.
+
+libfliptune_app.a
+atari.c.o getea68.c.o inst68.c.o lines68.c.o
+log.c.o mdx.c.o ym.c.o spectrum.c.o opl.c.o rad.cpp.o lds.cpp.o admod.cpp.o rol.c.o d00.cpp.o rix.cpp.o xad.c.o cmf.c.o dos.c.o tfmx.c.o hippel.c.o hively.c.o compressed.c.o symmod_load.c.o j2b_load.c.o dosmod_load.c.o mo3_load.c.o ims_load.c.o digi_load.c.o dt_load.c.o
+# OpenJPEG, the allocation bridge, J40 and the AVIF wrapper. crates/image/build.rs names objects by bit depth.
+photo_bio_0.o photo_cio_0.o photo_dwt_0.o photo_event_0.o photo_function_list_0.o
+photo_ht_dec_0.o photo_image_0.o photo_invert_0.o photo_j2k_0.o photo_jp2_0.o
+photo_mct_0.o photo_mqc_0.o photo_openjpeg_0.o photo_pi_0.o photo_sparse_array_0.o
+photo_t1_0.o photo_t2_0.o photo_tcd_0.o photo_tgt_0.o photo_thread_0.o
+photo_still_0.o photo_room_0.o photo_jxl_0.o photo_avif_0.o
+# Portable dav1d and optional high bit depth templates.
+photo_cdf_8.o photo_ctx_8.o photo_data_8.o photo_decode_8.o photo_dequant_tables_8.o
+photo_getbits_8.o photo_intra_edge_8.o photo_itx_1d_8.o photo_lf_mask_8.o photo_lib_8.o
+photo_mem_8.o photo_msac_8.o photo_obu_8.o photo_pal_8.o photo_picture_8.o
+photo_qm_8.o photo_ref_8.o photo_scan_8.o photo_tables_8.o photo_cdef_apply_tmpl_8.o
+photo_cdef_tmpl_8.o photo_ipred_prepare_tmpl_8.o photo_ipred_tmpl_8.o photo_itx_tmpl_8.o photo_lf_apply_tmpl_8.o
+photo_loopfilter_tmpl_8.o photo_looprestoration_tmpl_8.o photo_lr_apply_tmpl_8.o photo_mc_tmpl_8.o photo_recon_tmpl_8.o
+photo_cdef_apply_tmpl_16.o photo_cdef_tmpl_16.o photo_ipred_prepare_tmpl_16.o photo_ipred_tmpl_16.o photo_itx_tmpl_16.o
+photo_lf_apply_tmpl_16.o photo_loopfilter_tmpl_16.o photo_looprestoration_tmpl_16.o photo_lr_apply_tmpl_16.o photo_mc_tmpl_16.o
+photo_recon_tmpl_16.o
+photo_bio.o photo_cio.o photo_dwt.o photo_event.o photo_function_list.o photo_ht_dec.o photo_image.o photo_invert.o photo_j2k.o photo_jp2.o photo_mct.o photo_mqc.o photo_openjpeg.o photo_pi.o photo_sparse_array.o photo_t1.o photo_t2.o photo_tcd.o photo_tgt.o photo_thread.o photo_still.o
+669_load.c.o CNG.o Gb_Cpu.cpp.o Hes_Cpu.cpp.o Hes_Cpu_arm.s.o Kss_Cpu.cpp.o LPC_analysis_filter.o
+LPC_fit.o LPC_inv_pred_gain.o NLSF2A.o NLSF_decode.o NLSF_stabilize.o NLSF_unpack.o Nes_Cpu.cpp.o
+Nes_Cpu_arm.s.o PLC.o Spc_Cpu.cpp.o aac_ac3_parser.o aacdec.o aacdec_ac.o aacdec_fixed.o aacdec_float.o
+aacdec_lpd.o aacdec_tab.o aacdec_usac.o aacdec_usac_mps212.o aacps_common.o aacps_fixed.o aacps_float.o
+aacpsdsp_fixed.o aacpsdsp_float.o aacpsdsp_init_arm.o aacsbr.o aacsbr_fixed.o aactab.o ac3.o
+ac3_channel_layout_tab.o ac3_parser.o ac3dec_data.o ac3dec_float.o ac3dsp.o ac3dsp_arm.o ac3dsp_armv6.o
+ac3dsp_init_arm.o ac3tab.o acelp_filters.o acelp_pitch_delay.o acelp_vectors.o adpcm.o adpcm_data.o
+adts_header.o adx.o adxdec.o alac.o alac_data.o alacdsp.o allcodecs.o alsdec.o amf_load.c.o amrnbdec.o
+amrwbdec.o apedec.o aptx.o aptxdec.o apu.c.o archive.c.o arm7.c.o asylum_load.c.o atrac.o atrac1.o
+atrac3.o atrac3plus.o atrac3plusdec.o atrac3plusdsp.o atrac9dec.o audio_fifo.o audiodsp.o
+audiodsp_init_arm.o avcodec.o avsscanf.o avstring.o ay.cpp.o bands.o bank.c.o bgmc.o bios.c.o
+bitstream.o bitstream_filters.o bitstreamfilter.o bonk.o bprint.o bridge.o bsf.o bsfgraph.o bswapdsp.o
+buffer.o bwexpander.o bwexpander_32.o c64.c.o cbrt_data.o cbrt_data_fixed.o cbrt_tablegen_common.o
+celp_filters.o celp_math.o celt.o celt_decoder.o celt_lpc.o celt_pitch_xcorr_arm-gnu.o channel_layout.o
+chip.c.o chip_arm.s.o chip_load.c.o code_signs.o codec_desc.o codec_par.o common.c.o container.c.o
+container_fifo.o cook.o cpu.c.o cpu.o crc.o cwrs.o dbm_load.c.o dca.o dca_core.o dca_exss.o
+dca_sample_rate_tab.o dcadata.o dcadct.o dcadec.o dcadsp.o dcahuff.o dct32_fixed.o dct32_float.o dec.o
+dec_API.o decode.o decode_core.o decode_frame.o decode_indices.o decode_parameters.o decode_pitch.o
+decode_pulses.o decoder_set_fs.o dfpwmdec.o dict.o display.o downmix_info.o driver.c.o dsm_load.c.o
+dss_sp.o eac3_data.o effects.c.o emod_load.c.o encode.o entcode.o entdec.o entenc.o error.o eval.o
+evrcdec.o exif.o extensions.o extras.c.o far_extras.c.o far_load.c.o fifo.o file_open.o filter.c.o
+fixed_dsp.o flac.o flacdata.o flacdec.o flacdsp.o flacdsp_arm.o flacdsp_init_arm.o float_dsp.o
+float_dsp_init_arm.o float_dsp_init_vfp.o float_dsp_vfp.o float_scalarproduct.o flow.c.o flt_load.c.o
+fm.c.o fm_arm.s.o fm_tables.c.o fold.o format.c.o frame.o fx.c.o g722.o g722dec.o g722dsp.o
+g722dsp_init_arm.o g723_1.o g723_1dec.o g726.o g728dec.o g729dec.o g729postfilter.o gain_quant.o
+gauss.c.o gba.c.o gbs.cpp.o gdm_load.c.o get_buffer.o gme.c.o golomb.o gsf.c.o gsmdec.o gsmdec_data.o
+hcadec.o hes.cpp.o hio.c.o hw.c.o hwcontext.o ice_load.c.o iff.c.o ilbcdec.o imf_load.c.o imgutils.o
+init_decoder.o interplayacm.o it_load.c.o itsex.c.o kbdwin.o kernel.c.o kernels.c.o kernels.o
+kernels.s.o kiss_fft.o kss.cpp.o laplace.o lcd.o lengths.c.o lfg.o lfo.c.o lin2log.o liq_load.c.o
+load.c.o load_helpers.c.o log.o log2_tab.o log2lin.o lossless_audiodsp.o lossless_audiodsp_init_arm.o
+lsp.o mace.o masi16_load.c.o masi_load.c.o mastering_display_metadata.o mathematics.o mathops.o
+mathtables.o md5.o mdct.o mdl_load.c.o med2_load.c.o med3_load.c.o med4_load.c.o med_extras.c.o mem.o
+midi.c.o mix.s.o mix_arm.s.o mixer.c.o mixer_arm.s.o mlp.o mlp_parse.o mlp_parser.o mlpdec.o mlpdsp.o
+mlpdsp_armv5te.o mlpdsp_armv6.o mlpdsp_init_arm.o mlz.o mmd1_load.c.o mmd3_load.c.o mmd_common.c.o
+mod_load.c.o modes.o mp2k.c.o mpc.o mpc7.o mpc8.o mpeg4audio.o mpeg4audio_sample_rates.o mpegaudio.o
+mpegaudiodata.o mpegaudiodec_common.o mpegaudiodec_fixed.o mpegaudiodecheader.o mpegaudiodsp.o
+mpegaudiodsp_data.o mpegaudiodsp_fixed.o mpegaudiodsp_fixed_armv6.o mpegaudiodsp_float.o
+mpegaudiodsp_init_arm.o mpegaudiotabs.o msgsmdec.o mt2_load.c.o mtm_load.c.o nellymoser.o
+nellymoserdec.o no_load.c.o nsf.cpp.o okt_load.c.o opt.o options.o opus.o opus_decoder.o
+opus_multistream.o opus_multistream_decoder.o osq.o packet.o parser.o parsers.o parseutils.o parts.c.o
+period.c.o phone_strap.o phone_text.o pitch.o pitch_est_tables.o pixdesc.o plane.o player.c.o pocket.o
+profiles.o psf.c.o psg.c.o ptm_load.c.o qcelpdec.o qdm2.o qdmc.o qmf.o qoadec.o quant_bands.o ra144.o
+ra144dec.o ra288.o rack.c.o ralf.o random_seed.o rare.o rate.o rational.o rcp.c.o read.o read_event.c.o
+refstruct.o render.c.o resampler.o resampler_private_AR2.o resampler_private_IIR_FIR.o
+resampler_private_down_FIR.o resampler_private_up2_HQ.o resampler_rom.o reverse.o rka.o rng.c.o
+rtm_load.c.o s3m_load.c.o sample.c.o samplefmt.o sap.cpp.o sbc.o sbcdec.o sbrdsp.o sbrdsp_fixed.o
+sbrdsp_init_arm.o scan.c.o sdat.c.o seq.c.o sf2.c.o sfx_load.c.o sha.o shell_coder.o shorten.o sid.c.o
+side_data.o sinewin.o sink.o sipr.o sipr16k.o siren.o sjis.c.o small.o smf.c.o sort.o sound.c.o source.o
+spc.cpp.o spc_dsp.c.o spc_mix.s.o speexdec.o spu.c.o spu_mix.s.o st_load.c.o step.c.o step_arm.s.o
+step_table.c.o stereo_MS_to_LR.o stereo_decode_pred.o stm_load.c.o stx_load.c.o sum_sqr_shift.o
+synth.c.o synth_filter.o synth_filter_init_arm.o synth_filter_vfp.o table_LSF_cos.o tables.c.o
+tables_LTP.o tables_NLSF_CB_NB_MB.o tables_NLSF_CB_WB.o tables_gain.o tables_other.o tables_pitch_lag.o
+tables_pulses_per_block.o tags.c.o tak.o takdec.o takdsp.o taps.o threadprogress.o tiff_common.o time.o
+timecode_internal.o tracks.c.o truespeech.o tta.o ttadata.o ttadsp.o twinvq.o twinvqdec.o tx.o
+tx_double.o tx_float.o tx_int32.o typing.o ult_load.c.o umx_load.c.o uni_load.c.o unpack.c.o utils.o
+vgm.c.o vima.o virtual.c.o vlc.o vorbis.o vorbis_data.o vorbisdec.o vorbisdsp.o vorbisdsp_init_arm.o
+vq.o wavarc.o wavpack.o wavpackdata.o wma.o wma_common.o wma_freqs.o wmadec.o wmalosslessdec.o
+wmaprodec.o wmavoice.o xiph.o xm_load.c.o xmp.c.o yamaha.c.o
+binkaudio.o dpcm.o fastaudio.o smacker.o
+
+libftvideo.a
+allcodecs.o ambient_viewing_environment.o aom_film_grain.o atsc_a53.o avcodec.o avsscanf.o avstring.o
+bitstream.o bitstream_filters.o bitstreamfilter.o blockdsp.o blockdsp_init_arm.o bprint.o bsf.o
+bsfgraph.o buffer.o cabac.o channel_layout.o codec_desc.o codec_par.o container_fifo.o
+cpu.o crc.o decode.o dict.o display.o dovi_meta.o dovi_rpu.o
+dovi_rpudec.o dynamic_hdr_vivid.o encode.o error.o error_resilience.o eval.o exif.o
+faanidct.o fifo.o file_open.o film_grain_params.o flvdec.o frame.o gain_map.o
+get_buffer.o golomb.o h263.o h263data.o h263dec.o h263dsp.o h2645_parse.o
+h2645_sei.o h2645_vui.o h2645data.o h264_cabac.o h264_cavlc.o h264_direct.o h264_loopfilter.o
+h264_mb.o h264_parse.o h264_picture.o h264_ps.o h264_refs.o h264_sei.o h264_slice.o small.o
+h264chroma.o h264chroma_init_arm.o h264data.o h264dec.o h264dsp.o h264dsp_init_arm.o h264idct.o
+h264pred.o h264pred_init_arm.o h264qpel.o h264qpel_init_arm.o h274.o hdr_dynamic_metadata.o hdr_dynamic_vivid_metadata.o
+hpeldsp.o hpeldsp_arm.o hpeldsp_armv6.o hpeldsp_init_arm.o hpeldsp_init_armv6.o hwcontext.o idctdsp.o
+idctdsp_arm.o idctdsp_armv6.o idctdsp_init_arm.o idctdsp_init_armv5te.o idctdsp_init_armv6.o imgutils.o ituh263dec.o
+itut35.o jpegtables.o jrevdct.o jrevdct_arm.o log.o mastering_display_metadata.o mathematics.o
+mathtables.o md5.o me_cmp.o me_cmp_armv6.o me_cmp_init_arm.o mem.o mjpegdec.o
+mjpegdec_common.o mpeg12.o mpeg12data.o mpeg12dec.o mpeg12framerate.o mpeg4video.o mpeg4videodec.o
+mpeg4videodsp.o mpeg_er.o mpegpicture.o mpegutils.o mpegvideo.o mpegvideo_arm.o mpegvideo_armv5te.o
+mpegvideo_armv5te_s.o mpegvideo_dec.o mpegvideo_motion.o mpegvideo_unquantize.o mpegvideodata.o msmpeg4.o msmpeg4_vc1_data.o
+msmpeg4data.o msmpeg4dec.o mvd.o mvdstd.o opt.o options.o packet.o parseutils.o
+pixdesc.o profiles.o qpeldsp.o random_seed.o rational.o refstruct.o reverse.o
+rl.o samplefmt.o sha.o side_data.o simple_idct.o simple_idct_arm.o simple_idct_armv5te.o
+simple_idct_armv6.o sink.o source.o startcode.o startcode_armv6.o stereo3d.o threadprogress.o
+tiff_common.o time.o timecode.o timecode_internal.o to_upper4.o utils.o video.o
+video_enc_params.o videodsp.o videodsp_armv5te.o videodsp_init_arm.o videodsp_init_armv5te.o vlc.o vp8.o
+vp8_armv6.o vp8data.o vp8dsp.o vp8dsp_armv6.o vp8dsp_init_arm.o vp8dsp_init_armv6.o vpx_rac.o
+xvididct.o y2r.o
+8bps.o bink.o binkdsp.o bswapdsp.o cdxl.o cinepak.o dv.o
+dv_profile.o dvdata.o dvdec.o flicvideo.o h261.o h261data.o h261dec.o
+huffman.o huffyuv.o huffyuvdec.o huffyuvdsp.o idcinvideo.o indeo2.o indeo3.o
+indeo4.o indeo5.o intrax8.o intrax8dsp.o ivi.o ivi_dsp.o jpegquanttables.o
+lossless_videodsp.o mjpegbdec.o mobiclip.o msrle.o msrledec.o msvideo1.o plain.o
+qtrle.o roqvideo.o roqvideodec.o rpza.o rv10.o rv30.o rv30dsp.o
+rv34.o rv34dsp.o rv34dsp_init_arm.o rv40.o rv40dsp.o rv40dsp_init_arm.o smacker.o
+smc.o sp5xdec.o svq1.o svq1dec.o svq3.o tpeldsp.o vc1.o
+vc1_block.o vc1_loopfilter.o vc1_mc.o vc1_pred.o vc1data.o vc1dec.o vc1dsp.o
+vc1dsp_init_arm.o vp3.o vp3dsp.o vp3dsp_init_arm.o vp5.o vp56.o vp56data.o
+vp5dsp.o vp6.o vp6dsp.o wmv2data.o wmv2dec.o wmv2dsp.o xiph.o
+
+libcitro3d.a
+attribs.o base.o buffers.o effect.o framebuffer.o immediate.o renderqueue.o
+texenv.o texture.o uniforms.o
+
+libftlink.a
+ctr.o tls.o aes.o asn1parse.o asn1write.o bignum.o bignum_core.o cipher.o cipher_wrap.o constant_time.o
+ecdh.o ecdsa.o ecp.o ecp_curves.o gcm.o hmac_drbg.o md.o oid.o pk.o pk_ecc.o pk_wrap.o pkparse.o
+platform_util.o sha256.o ssl_ciphersuites.o ssl_client.o ssl_msg.o ssl_tls.o ssl_tls12_client.o x509.o x509_crt.o
+libctru.a
+ac.o sslc.o soc_addglobalsocket.o soc_bind.o soc_closesocket.o soc_getipinfo.o soc_getnetworkopt.o
+soc_getsockopt.o soc_inet_pton.o soc_init.o soc_poll.o soc_recv.o soc_recvfrom.o soc_send.o soc_sendto.o
+3dslink.o allocateHeaps.o appExit.o appInit.o apt.o archive_dev.o cam.o
+cfgu.o csnd.o ctru_exit.o ctru_init.o decode_utf16.o decode_utf8.o dsp.o
+encode_utf16.o encode_utf8.o env.o error.o fs.o gfx.o gpu.o
+gspgpu.o gsplcd.o gx.o gxqueue.o hid.o initArgv.o irrst.o
+linear.o mappable.o mem_pool.o mic.o mvd.o ndsp-channel.o os.o
+path_buf.o ptmsysm.o ptmu.o rbtree_find.o rbtree_init.o rbtree_insert.o rbtree_iterator.o
+rbtree_remove.o rbtree_rotate.o readtp.o romfs_dev.o shaderProgram.o shbin.o soc_common.o
+soc_connect.o soc_fcntl.o soc_socket.o srv.o srvpm.o stack_adjust.o svc.o
+synchronization.o syscalls.o thread.o utf16_to_utf8.o utf8_to_utf16.o vram.o y2r.o
+
+libg.a
+# Newlib setjmp for bounded C allocations in the photo decoders.
+libc_a-setjmp.o
+libc_a-atoi.o libc_a-fopen.o libc_a-fseek.o libc_a-fseeko.o libc_a-ftell.o libc_a-ftello.o libc_a-fwrite.o libc_a-qsort.o
+libc_a-mallinfor.o libc_a-malloptr.o libc_a-mallstatsr.o libc_a-mstats.o
+libc_a-abort.o libc_a-abs.o libc_a-assert.o libc_a-bsearch.o libc_a-calloc.o libc_a-callocr.o libc_a-categories.o
+libc_a-chk_fail.o libc_a-clock.o libc_a-ctype_.o libc_a-difftime.o libc_a-div.o libc_a-dtoa.o libc_a-environ.o
+libc_a-envlock.o libc_a-errno.o libc_a-exit.o libc_a-fclose.o libc_a-fdopen.o libc_a-fflush.o libc_a-findfp.o
+libc_a-fini.o libc_a-fiprintf.o libc_a-flags.o libc_a-fprintf.o libc_a-fputs.o libc_a-fread.o libc_a-freer.o
+libc_a-fvwrite.o libc_a-fwalk.o libc_a-gdtoa-gethex.o libc_a-gdtoa-hexnan.o libc_a-getenv.o libc_a-getenv_r.o libc_a-gettzinfo.o
+libc_a-gmtime_r.o libc_a-impure.o libc_a-init.o libc_a-iswspace.o libc_a-iswspace_l.o libc_a-labs.o libc_a-lcltime_r.o
+libc_a-locale.o libc_a-localeconv.o libc_a-makebuf.o libc_a-malign.o libc_a-malignr.o libc_a-malloc.o libc_a-mallocr.o
+libc_a-mbrtowc.o libc_a-mbtowc_r.o libc_a-memchr-stub.o libc_a-memcmp.o libc_a-memcpy-stub.o libc_a-memcpy_chk.o libc_a-memmove.o
+libc_a-memset.o libc_a-memset_chk.o libc_a-mktemp.o libc_a-mktime.o libc_a-month_lengths.o libc_a-mprec.o libc_a-realloc.o
+libc_a-reallocr.o libc_a-refill.o libc_a-sccl.o libc_a-setvbuf.o libc_a-signal.o libc_a-siscanf.o libc_a-sniprintf.o
+libc_a-snprintf.o libc_a-sprint_r.o libc_a-sprintf.o libc_a-sscanf.o libc_a-ssprint_r.o libc_a-ssputs_r.o libc_a-stdio.o
+libc_a-stpncpy.o libc_a-strcasecmp.o libc_a-strcat.o libc_a-strchr.o libc_a-strcmp.o libc_a-strcpy.o libc_a-strcspn.o
+libc_a-strerror.o libc_a-strftime.o libc_a-strlcpy.o libc_a-strlen.o libc_a-strncasecmp.o libc_a-strncat.o libc_a-strncmp.o
+libc_a-strncpy.o libc_a-strnlen.o libc_a-strpbrk.o libc_a-strrchr.o libc_a-strspn.o libc_a-strstr.o libc_a-strtod.o
+libc_a-strtol.o libc_a-strtoll.o libc_a-strtoul.o libc_a-strtoull.o libc_a-svfiprintf.o libc_a-svfiscanf.o libc_a-svfprintf.o
+libc_a-svfscanf.o libc_a-sysclose.o libc_a-sysconf.o libc_a-sysfstat.o libc_a-sysgettod.o libc_a-sysisatty.o libc_a-syslseek.o
+libc_a-sysopen.o libc_a-sysread.o libc_a-syssbrk.o libc_a-syswrite.o libc_a-time.o libc_a-timelocal.o libc_a-tzcalc_limits.o
+libc_a-tzlock.o libc_a-tzset.o libc_a-tzset_r.o libc_a-tzvars.o libc_a-u_strerr.o libc_a-ungetc.o libc_a-vfiprintf.o
+libc_a-vfprintf.o libc_a-vsnprintf.o libc_a-wcrtomb.o libc_a-wcsnrtombs.o libc_a-wcsrtombs.o libc_a-wctomb_r.o libc_a-wsetup.o
+libc_a-xpg_strerror_r.o libm_a-s_nan.o
+
+libgcc.a
+# ARM unwind support pulled in by newlib setjmp.
+unwind-arm.o libunwind.o pr-support.o
+_paritysi2.o _popcountsi2.o _sync_dmb.o
+
+libm.a
+libm_a-e_log10.o libm_a-w_log10.o
+# Newlib single precision hypotf used in J40.
+libm_a-wf_hypot.o libm_a-ef_hypot.o
+libm_a-cosf.o libm_a-e_acos.o libm_a-e_asin.o libm_a-e_atan2.o libm_a-e_cosh.o libm_a-e_hypot.o libm_a-e_rem_pio2.o
+libm_a-e_sinh.o libm_a-e_sqrt.o libm_a-ef_acos.o libm_a-ef_atan2.o libm_a-ef_log10.o libm_a-ef_rem_pio2.o libm_a-ef_sqrt.o
+libm_a-exp.o libm_a-exp2.o libm_a-exp_data.o libm_a-k_cos.o libm_a-k_rem_pio2.o libm_a-k_sin.o libm_a-k_tan.o
+libm_a-kf_rem_pio2.o libm_a-kf_tan.o libm_a-log.o libm_a-log_data.o libm_a-math_err.o libm_a-math_errf.o libm_a-pow.o
+libm_a-pow_log_data.o libm_a-s_atan.o libm_a-s_cos.o libm_a-s_expm1.o libm_a-s_finite.o libm_a-s_frexp.o libm_a-s_llrint.o
+libm_a-s_lrint.o libm_a-s_nan.o libm_a-s_sin.o libm_a-s_tan.o libm_a-s_tanh.o libm_a-sf_atan.o libm_a-sf_exp.o
+libm_a-sf_exp2.o libm_a-sf_exp2_data.o libm_a-sf_finite.o libm_a-sf_ldexp.o libm_a-sf_llrint.o libm_a-sf_log.o libm_a-sf_log2.o
+libm_a-sf_log2_data.o libm_a-sf_log_data.o libm_a-sf_lrint.o libm_a-sf_nan.o libm_a-sf_pow.o libm_a-sf_pow_log2_data.o libm_a-sf_tan.o
+libm_a-sincosf_data.o libm_a-sinf.o libm_a-w_acos.o libm_a-w_asin.o libm_a-w_atan2.o libm_a-w_cosh.o libm_a-w_hypot.o
+libm_a-w_sinh.o libm_a-wf_acos.o libm_a-wf_atan2.o libm_a-wf_log10.o
+
+libopendsp.a
+aac_dsp.o codec_banks_backend.o codec_events.o effects.o embedded.o firmware.o mailbox.o
+opendsp.o
+
+libsysbase.a
+libsysbase_libsysbase_a-_exit.o libsysbase_libsysbase_a-chdir.o libsysbase_libsysbase_a-clocks.o libsysbase_libsysbase_a-concatenate.o libsysbase_libsysbase_a-fstat.o libsysbase_libsysbase_a-getpid.o libsysbase_libsysbase_a-getreent.o
+libsysbase_libsysbase_a-gettod.o libsysbase_libsysbase_a-handle_manager.o libsysbase_libsysbase_a-iosupport.o libsysbase_libsysbase_a-isatty.o libsysbase_libsysbase_a-kill.o libsysbase_libsysbase_a-lseek.o libsysbase_libsysbase_a-malloc_vars.o
+libsysbase_libsysbase_a-nanosleep.o libsysbase_libsysbase_a-open.o libsysbase_libsysbase_a-read.o libsysbase_libsysbase_a-sbrk.o libsysbase_libsysbase_a-stat.o libsysbase_libsysbase_a-syscall_support.o libsysbase_libsysbase_a-times.o
+libsysbase_libsysbase_a-write.o
+
+libz.a
+adler32.o crc32.o inffast.o inflate.o inftrees.o zutil.o

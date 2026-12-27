@@ -1,0 +1,854 @@
+key	English	Irish
+# term: song = Amhrán
+# term: artist = Ealaíontóir
+# term: album = Albam
+# term: cover = Clúdach
+# term: playlist = Seinnliosta
+# term: library = Leabharlann
+# term: queue = Scuaine
+# term: drawer = Tarraiceán
+# term: settings = Socruithe
+# term: favorites = Ceanáin
+# term: shuffle = Suaith
+# term: repeat = Athsheinn
+# term: lyrics = Liricí
+# term: sound effect = Maisíocht fuaime
+# term: file = Comhad
+# term: folder = Fillteán
+# term: card = Cárta
+# term: screen = Scáileán
+# term: screen saver = Spárálaí scáileáin
+# term: memory = Cuimhne
+# term: PC = PC
+# term: Wi-Fi = Wi-Fi
+# term: connection = Ceangail
+# term: pairing = Péireáil
+# term: save = Sábháil
+# term: add = Cuir
+# term: remove = Bain
+# term: throw away = Caith amach
+# term: bin = Bruscar
+# term: delete = Scrios
+# term: tape = Téip
+# term: recording = Taifeadadh
+# term: note = Nóta
+# term: to do = Tascanna
+# term: drawing = Líníocht
+# term: picture = Pictiúr
+# term: photo = Grianghraf
+# term: sticker = Greamáin
+# term: flipbook = Leabhar smeach
+b0ac4196	Play	Seinn
+dca0f492	Library	Ceol
+4a7df85b	Queue	Scuaine
+d93fcbe7	Drawer	Tarraiceán
+5762abce	Settings	Socruithe
+09a505fe	Albums	Albaim
+40f520f0	Songs	Amhráin
+acf5733c	Artists	Ealaíontóirí
+4e62646f	Genres	Seánraí
+c89b7ad3	Folders	Fillteáin
+6e593284	Playlists	Liostaí
+9c925cbd	Favorites	Ceanáin
+dd21a09f	Recent	Le déanaí
+f5c00cc1	No genre	Gan seánra
+0aa5c914	All	Uile
+e9fe8722	Shuffle	Measc
+d4cf0761	Clear	Glan
+7d4b1c10	Clear?	Glan?
+4d54bf84	Save	Sábháil
+5f4c0b45	Saved	Sábháilte
+45121a44	Edit	Eagar
+0545aeff	Add	Cuir
+0649fc0e	Done	Déanta
+aa54a45c	New playlist	Seinnliosta nua
+fc58196b	Next	Ansin
+f851b767	Added	Curtha
+bff2131e	Next	Ansin
+78832f38	Remove	Bain
+90d8f41a	Throw away	Caith amach
+936b8a09	Throw away?	Caith amach?
+bd2457bd	↑ Up	↑ Suas
+95acfad7	Repeat	Athsheinn
+8b0eef2f	Shuffle	Suaith
+61850eba	Lyrics	Liricí
+16a632e5	Menu	Roghchlár
+f9c73a65	Off	As
+1e183115	On	Air
+d268f633	All	Uile
+4462ef40	One	Ceann amháin
+44462428	Go to album	Chuig an albam
+8ccb4efc	Lyrics timing	Uainiú liricí
+16c64ac2	A-B repeat	Athsheinn A-B
+4da8fe75	Sleep timer	Amadóir codlata
+c7ce9679	15 min	15 nóim
+b62f6a69	30 min	30 nóim
+dc778ddd	60 min	60 nóim
+2f010ccd	90 min	90 nóim
+493b0d6f	min	nóim
+9b18cdb6	After this song	Tar éis an amhráin seo
+e94d12a0	Song info	Sonraí amhráin
+9103b524	Title	Teideal
+8fc8b527	Artist	Ealaíontóir
+e94a18b9	Album	Albam
+19a2aac6	Year	Bliain
+37e51c67	Track	Rian
+414ecb27	Length	Fad
+20a96629	Format	Formáid
+4a5769b2	Folder	Fillteán
+443cdaf8	File	Comhad
+eb81196c	No music on the card	Gan cheol ar an gcárta
+a6d6f1ea	No favorites	Gan cheanáin
+df4e6401	Nothing played yet	Níor seinneadh aon rud fós
+1d22518f	No playlists	Gan seinnliostaí
+45477f02	Empty queue	Scuaine fholamh
+ce5ef316	Empty playlist	Seinnliosta folamh
+58fa0411	Empty folder	Fillteán folamh
+0b7aa466	No matches	Gan toradh
+5f44dbeb	Not playing	Níl aon rud á sheinm
+7e19ca2b	Can't play this file	Ní féidir an comhad a sheinm
+f8b23184	Loading	Á léamh…
+3a3f5905	Space	Spás
+125792f3	Show	Féach
+ea67eccc	Screen	Scáileán
+16ba6df0	Sound	Fuaim
+6b12c152	Controls	Rialtáin
+93d78b97	Card	Cárta
+fb1e7d43	Theme	Téama
+681bb438	Language	Teanga
+8e70aaed	Console language	Teanga an chórais
+9ca447ae	Text size	Méid an téacs
+16cde6ad	Normal	Gnáth
+8a398253	Large	Mór
+0b2197ad	3D depth	Doimhne 3D
+c5bd0f9c	Tilt to shine	Claon le lonrú
+af1f5132	Movement	Gluaiseacht
+e2adfef1	Screen off	Scáileán as
+209990ca	Never	Ná múch
+b367b8c5	30s	30 s
+c1a27a42	1m	1 nóim
+549d8f7a	3m	3 nóim
+1ea1d67e	Screen saver	Spárálaí scáileáin
+7271bc38	Clock	Clog
+f6b3cdf4	Song	Amhrán
+789e4c45	Analog	Analógach
+75c1529d	Record	Ceirnín
+6138ac02	Night sky	Spéir na hoíche
+3762f45c	Cassette	Caiséad
+b482ae2c	Water clock	Clog uisce
+0b1d47ea	X  Turn off saver	X  Spárálaí as
+c22d431f	Screen saver off	Spárálaí scáileáin as
+497cbe71	Startup	Ag tosú
+8c339a12	Sticky notes	Nótaí greamacha
+a32d955c	Open	Oscailte
+3db43b04	Folded	Fillte
+ad8e9c6d	Add a note	Cuir nóta leis
+56bd87e0	Picture	Pictiúr
+6c74bf83	With sound	Le fuaim
+8c29ad46	Clicks	Cliceanna
+8ea54697	Paused	Ar sos
+dbbfd32c	Soft	Íseal
+4bf7bdd3	Equalizer	Cothromóir
+5f8118ac	Upper screen	Scáileán uachtair
+ce27a3e0	Wheel	Roth
+96764664	List view	Liosta
+98188795	Scene	Radharc
+2d744d74	Cover	Clúdach
+340bd0fa	Spectrum	Speictream
+cf44c376	Bass	Dord
+11a8c3ba	Treble	Tribil
+295ca464	Vocal	Guth
+f2de9e5b	Late night	San oíche
+4ef7dcf6	Headphones	Cluasáin
+bdc12df2	Speakers	Callairí
+bd129cdf	Custom	Saincheaptha
+13107d1c	Volume leveling	Cothromú airde fuaime
+336ab123	Song	Amhrán
+136293be	Sound mode	Maisíocht fuaime
+ef886534	Radio	Raidió
+c14394c8	Tape	Caiséad
+ec06de2f	8-bit	8 ngiotán
+c6d0c365	Karaoke	Cáraóice
+a0869d10	Output	Aschur
+6a68c902	32 kHz	32 kHz
+efc4ec9e	47 kHz	47 kHz
+9e4a97a0	Main hand	Lámh scríofa
+f2cd84e0	Right	Deas
+3c714f08	Left	Clé
+bc7c68c7	L/R when closed	L/R agus é dúnta
+79225879	Hold L	Coinnigh L
+ff3d72a9	Hold R	Coinnigh R
+cf5af281	Hold ZL	Coinnigh ZL
+5d5677b1	Hold ZR	Coinnigh ZR
+cec9b587	Default	Réamhshocrú
+d87eda32	None	Dada
+8be861c8	Play/pause	Seinn/sos
+265341c8	Previous	Roimhe
+b0bea80c	Next	Ar aghaidh
+4071e277	Back 5 s	Siar 5 s
+feb2028f	Forward 5 s	Ar aghaidh 5 s
+516c5a1c	Favorite	Ceanán
+8075716e	Search	Cuardaigh
+3afc8b1c	Screens off	Scáileáin as
+ea86cb6b	Play on startup	Seinn ag tosú
+ce22a94c	Music	Ceol
+dbdf6da9	Rescan card	Athscan an cárta
+71d9be88	Toy leaflets	Treoracha bréagán
+d3295240	Show again	Taispeáin arís
+523b497d	Songs	Amhráin
+5a674186	Skipped files	Comhaid scipeáilte
+e6d540cb	Version	Leagan
+e5cc1e81	Credits	Buíochas
+f4946cf7	Sun	Dom
+ad469255	Mon	Lua
+852db12c	Tue	Mái
+e779fe40	Wed	Céa
+97902b5f	Thu	Déa
+c9f69ea5	Fri	Aoi
+d846a6d5	Sat	Sat
+ffc00c04	S	D
+c478f24c	M	L
+776b0fae	T	M
+58944329	W	C
+5ca59b38	T	D
+39954888	F	A
+179aed30	S	S
+5f504f7e	Sunday	Dé Domhnaigh
+2f4b3608	Monday	Dé Luain
+d4baf722	Tuesday	Dé Máirt
+c169060b	Wednesday	Dé Céadaoin
+bda06ed3	Thursday	Déardaoin
+2723f534	Friday	Dé hAoine
+056509cd	Saturday	Dé Sathairn
+39e588ca	January	Eanáir
+3f20382f	February	Feabhra
+60b2c19d	March	Márta
+5a7ae229	April	Aibreán
+cd07294d	May	Bealtaine
+9c70e175	June	Meitheamh
+8292bdd0	July	Iúil
+68a3d5ba	August	Lúnasa
+54f5854b	September	Meán Fómhair
+18428864	October	Deireadh Fómhair
+71ac0e51	November	Samhain
+5eab6985	December	Nollaig
+44e27259	Jan	Ean
+c752e28e	Feb	Feabh
+4883b43e	Mar	Márta
+28b555cc	Apr	Aib
+b87e6be0	May	Beal
+508795b2	Jun	Meith
+c4042c89	Jul	Iúil
+6bfc47ba	Aug	Lún
+54b79b54	Sep	MFóm
+582f7302	Oct	DFóm
+99267dfa	Nov	Samh
+8862411e	Dec	Noll
+2ebf0162	Jan {0}	{0} Ean
+77174ca3	Feb {0}	{0} Feabh
+7bd50f11	Mar {0}	{0} Márta
+afb03789	Apr {0}	{0} Aib
+5f5bf736	May {0}	{0} Beal
+95beb07f	Jun {0}	{0} Meith
+342ec836	Jul {0}	{0} Iúil
+ab78615f	Aug {0}	{0} Lún
+ccf37ce3	Sep {0}	{0} MFóm
+50aeed8d	Oct {0}	{0} DFóm
+e5dc20e3	Nov {0}	{0} Samh
+47fa3649	Dec {0}	{0} Noll
+3357807d	The graphics chip has stopped	Tá an tslis ghrafaice stoptha
+4e609a2b	Turn the console off and on again	Múch an consól agus cuir ar siúl arís é
+a37dc928	Details are saved on the SD card	Sábháladh na sonraí ar an gcárta SD
+7322cb91	Added	Curtha
+be0f0b3d	Add all	Cuir uile leis
+d633b2e9	{0} song|{0} songs	{0} amhrán|{0} amhrán|{0} amhrán|{0} n-amhrán|{0} amhrán
+04862c81	{0} min	{0} nóim
+d34cfd72	{0} h {1} min	{0} u {1} nóim
+57253e7b	{0} h	{0} u
+66b36522	{0}, {1}	{0}, {1}
+4ca147f4	{0} {1}	{0} {1}
+6e100074	Loading {0}	Á léamh… {0}
+5cd4ecab	{0} added|{0} added	{0} curtha leis|{0} curtha leis|{0} curtha leis|{0} curtha leis|{0} curtha leis
+a66992af	{0} song|{0} songs	{0} amhrán|{0} amhrán|{0} amhrán|{0} n-amhrán|{0} amhrán
+69b920a5	{0} album|{0} albums	{0} albam|{0} albam|{0} albam|{0} n-albam|{0} albam
+fdf57905	{0} artist|{0} artists	{0} ealaíontóir|{0} ealaíontóir|{0} ealaíontóir|{0} n-ealaíontóir|{0} ealaíontóir
+8ca59c18	Stopped: too many files won't play	Stoptha: an iomarca comhad nach féidir a sheinm
+2ade8a90	Heavy for this 3DS: it may skip	Seans go mbrisfidh an fhuaim ar an 3DS seo
+1c2e4bb0	Too much for this 3DS: the sound skips	Róthrom don 3DS seo: briseann an fhuaim
+7205b718	No sound: restart the app	Gan fhuaim. Atosaigh an aip
+65e57abc	Paused: headphones unplugged	Sos · cluasáin dícheangailte
+129b1184	Paused: closed without headphones	Sos · dúnta gan chluasáin
+371743e5	Unpacking · {0}%	Á dhíphacáil · {0}%
+7aa8ca53	Going to {0} · {1}%	Ag dul go {0} · {1}%
+1ea323cb	Card full	Cárta lán
+b8a0aca7	Can't write to the card	Ní féidir scríobh ar an gcárta
+787e25ca	No card	Gan chárta
+d4a8b5ef	{0} song added|{0} songs added	{0} amhrán nua|{0} amhrán nua|{0} amhrán nua|{0} n-amhrán nua|{0} amhrán nua
+d27df6fc	{0} song gone|{0} songs gone	{0} imithe|{0} imithe|{0} imithe|{0} imithe|{0} imithe
+aafaec1e	Too many songs: some are left out	An iomarca amhrán. Fágadh roinnt ar lár
+106756e5	Not enough memory	Easpa cuimhne
+f9c88859	Not changed	Gan athrú
+544b16f4	Only {0} song saved|Only {0} songs saved	Níor sábháladh ach {0} amhrán|Níor sábháladh ach {0} amhrán|Níor sábháladh ach {0} amhrán|Níor sábháladh ach {0} n-amhrán|Níor sábháladh ach {0} amhrán
+440f2405	Timer: any button stops it	Amadóir · brúigh cnaipe ar bith lena stopadh
+9a48c29f	Alarm: Y snoozes 5 min, others stop it	Aláram · Y do shuan 5 nóim, an chuid eile le stopadh
+a93616bc	File missing	Comhad ar iarraidh
+a7d07506	Password-protected	Cosanta le pasfhocal
+c3ba5d58	Split archive	Cartlann roinnte
+bda2c069	Format not supported	Formáid gan tacaíocht
+8a70480d	Damaged file	Comhad lochtach
+d57f2f0a	Can't read the card	Ní féidir an cárta a léamh
+5e3d869a	File too big	Comhad rómhór
+22b45a3f	Too heavy for this 3DS	Róthrom don 3DS seo
+111d6ee9	Stopped	Stoptha
+23e8202b	No answer from the camera	Ní fhreagraíonn an ceamara
+059b4284	Photo not saved	Níor sábháladh an grianghraf
+0967d630	Hold X to wind. A takes a photo. Tap the window to look through it	X: an scannán, A: pictiúr. Tapáil an fhuinneog bheag chun féachaint tríthi
+36af5561	Tap its body and the lens looks at you	Tapáil an corp agus féachann an lionsa ort
+fabe7c84	Tap a print to see it among the photos	Tapáil prionta chun é a fheiceáil sna grianghraif
+2496bf7c	Sorry!	Dada
+aaa22f56	try again	Triail eile
+3bbf47d5	Turn the crank all the way round: a capsule comes out	Cas an hanla timpeall go hiomlán: tagann capsúl amach
+f9ce8184	Tap the slip to play the song on it	Tapáil an duillín chun an t-amhrán atá air a sheinm
+b8bce023	Tap the slip that stands in front to see the last capsule again	Tapáil an duillín atá ina sheasamh chun an capsúl deireanach a fheiceáil arís
+65d3616b	Draw circles on a hub to wind the tape	Tarraing ciorcail timpeall an phoill leis an téip a chasadh
+53775c1b	Drag it to turn it. Press X for side B	Tarraing lena chasadh. Brúigh X do thaobh B
+6863914b	Tap the pencil to take it out, a hub to put it back	Tapáil an peann luaidhe lena bhaint agus an poll lena chur ar ais
+479a2f58	Drag the case to turn it, tap it to open it	Tarraing an cás lena chasadh agus tapáil lena oscailt
+39a246e8	Turn the disc to wind. The red light is where it reads	Cas an diosca le dul ar aghaidh. Léiríonn an solas dearg áit na léitheoireachta
+f6f46365	Tap the pencil: the disc spins on it	Tapáil an peann luaidhe agus casfaidh an diosca air
+f974d706	Drag it to turn it. Tap the mat to put it straight	Tarraing lena chasadh. Tapáil an mata lena dhíriú
+da06911a	Tap the label: into the drive	Tapáil an lipéad lena chur sa tiomántán
+70544adb	Slide the tab on the back: the label is locked	Sleamhnaigh an cluaisín ar chúl leis an lipéad a ghlasáil
+b7c70632	Y stands it on its head. Drag it to turn it any way	Cuireann Y bunoscionn é. Tarraing lena chasadh i dtreo ar bith
+7bdc988a	Turn the key to wind it. Tap the wood for another tune	Cas an eochair lena thochras. Tapáil an t-adhmad le haghaidh foinn eile
+e3aabb60	Stickers from the drawer can take the snowman's place	Is féidir le greamáin ón tarraiceán áit an fhir sneachta a ghlacadh
+de2d6386	Turn the ring: the pieces of glass tumble	Cas an fáinne: rollann na píosaí gloine
+268b17d5	Lean the console: they fall to that side	Claon an consól: titeann siad i dtreo an taoibh sin
+49138f94	Tap the glass: they jump. Drag it: the picture moves	Tapáil an ghloine: léimeann siad. Tarraing: bogann an pictiúr
+d439d81e	Tap a name: another kind of switch goes in	Tapáil ainm chun lasc eile a chur isteach
+daea3a55	Press slowly with the circle pad: its force is drawn	Brúigh go mall leis an gceap ciorcalach chun an fórsa a fheiceáil
+7bec99df	Drag the mat to turn it. Tap the mat to put it straight	Tarraing an mata lena chasadh. Tapáil an mata lena dhíriú
+ef80ffe9	Push the screen sideways or press X to rotate it	Brúigh an ceann i leataobh nó brúigh X: luíonn an scáileán
+caa020ff	A connects to TENA, where the paper plane is	Nascann A le TENA, áit a bhfuil an t-eitleán páipéir
+1c66d44f	Turn the crank, or wind the key on the left and let go	Cas an hanla, nó tochrais an eochair ar chlé agus scaoil í
+50a7f2cb	Tap the name to choose from all the tunes	Tapáil an t-ainm chun rogha a dhéanamh as na foinn go léir
+3d821c45	Tap the cylinder: it unrolls, and you make a tune	Tapáil an sorcóir: osclaíonn sé amach chun fonn a chumadh
+9573a898	Make a new tune	Fonn nua
+b2b0cbe4	The bin is full. If this tune goes in, the oldest thing in it is gone for good	Tá an bruscar lán. Má théann an fonn seo isteach, imeoidh an rud is sine ann go deo
+ef2ffafd	Keep	Coinnigh
+32a0b1e3	Move to bin	Sa bhruscar
+cf901911	Tap the star on its strap: it becomes a heart	Tapáil an réalta ar an strapa: déantar croí di
+c23b08f5	Closed, press the side button twice: it rings	Agus é dúnta, brúigh an cnaipe taoibh faoi dhó: buaileann sé
+75f056db	Call 116 for the time. Hold * for silent mode	Glaoigh ar 116 don am. Coinnigh * don mhód ciúin
+43491a05	Blow at the microphone. The sign at the left sets how well it hears	Séid ar an micreafón. Socraíonn an comhartha ar chlé an íogaireacht
+eb4a9adf	Tap the bead for another paper, the stick beside it to change sticks	Tapáil an choirnín do pháipéar eile, an maide taobh leis do mhaide eile
+52ddae9d	Drag the empty mat to turn all of it	Tarraing an mata folamh chun gach rud a chasadh
+a4e7f192	Best	Is fearr
+6afa2686	The yellow pumps are strongest in the middle	Is láidre na caidéil bhuí sa lár
+929e3ff4	Hold the blue rim to lean it. Tap the arrows to turn it over	Coinnigh an chiumhais ghorm lena claonadh. Tapáil na saigheada: iompú
+640f8f62	The sign at the left: bubbles that rise to the song	An comhartha ar chlé: boilgeoga a éiríonn leis an amhrán
+8261e579	Take one end and swing it over to the side	Beir ar cheann amháin agus luasc i leataobh é
+46899043	Tap the box: to the stairs, then into two hands	Tapáil an bosca: chuig an staighre, ansin idir dhá lámh
+309958b4	Tap the cover: the spring takes its colors	Tapáil an clúdach: glacann an sprionga a dhathanna
+bc21c7f3	The Red Bus	An Bus Dearg
+71b3a318	The Last Bus	An Bus Deireanach
+024d617c	Hold one side down to see the next song	Coinnigh taobh amháin síos chun an chéad amhrán eile a fheiceáil
+93c4ff65	Press A while you do: that song plays	Brúigh A lena linn sin: seinntear an t-amhrán sin
+a1023cbe	Drag the mat to turn it: there is print on the back	Tarraing an mata lena chasadh: tá cló ar an gcúl freisin
+ded6bd62	Tap a lens to look inside	Tapáil lionsa chun féachaint isteach
+4d8f6087	Pull the disc out at the top: the next one goes in	Tarraing an diosca amach ag an mbarr: téann an chéad cheann eile isteach
+85a7ef89	The last disc has the photos from the disposable camera	Tá na grianghraif ón gceamara ar an diosca deireanach
+6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
+b50fffad	Find PC	Aimsigh PC
+05024610	Check PC address	Seiceáil seoladh PC
+bfa0f815	PC address	Seoladh PC
+a2755184	Finding a PC	PC á lorg…
+2c5d3e26	Connecting	Ag ceangal…
+9f324b5b	Checking PC	PC á sheiceáil…
+9d28b343	Checking pairing	Péireáil á seiceáil…
+8e58f378	Files	Comhaid
+d2b143e9	Connected	Ceangailte
+25c77634	Sending to PC	Á sheoladh chuig PC…
+a384f813	Receiving from PC	Á fháil ó PC…
+bc036823	Syncing	Sioncronú
+24236f0f	Checking SD	SD á sheiceáil…
+fe83f5bb	Starting Wi-Fi	Wi-Fi á thosú…
+0dafdc1f	Can't read SD	SD doléite
+86a554bb	Damaged pairing	Péireáil lochtach
+56ad8f28	Ready	Réidh
+7a63052a	SD full	SD lán
+9b779eae	Invalid address	Seoladh mícheart
+c83d08e3	Lid closed	Clúdach dúnta
+64596711	Disconnected	Dícheangailte
+f5a516fa	Timed out	Am istigh
+620e1498	Link lost	Nasc caillte
+b2741042	Pairing mismatch	Péireáilte le PC eile
+8111edb9	PC check failed	Theip ar sheiceáil PC
+94ba738f	Link error	Earráid naisc
+fb9bec77	Wi-Fi setup	Socraigh Wi-Fi
+e49f9f1d	Open Fliptune on PC	Oscail Fliptune ar PC
+f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
+6a11ab65	Start listener	Start listener
+b1a93df6	Pair / check SD	Pair / check SD
+6889b037	Same network as PC	Líonra céanna leis an PC
+fe0a355a	Enter PC address	Iontráil seoladh PC
+08a4a8a1	Check paired PC	Seiceáil PC péireáilte
+eff1bcbd	Then, on the PC	Ar an PC tar éis athnaisc
+91293938	Copy · Send again	Copy · Send again
+8efdb227	Sync · Resume	Sync · Resume
+4bc1c654	Wake PC	Dúisigh PC
+f9fe4959	Restart Fliptune	Atosaigh Fliptune
+8a09d020	Restart PC app	Atosaigh aip an PC
+82af0255	Power off 3DS	Múch an 3DS
+fed499df	Check SD card	Seiceáil cárta SD
+1f7c4704	Free space on SD	Déan spás ar SD
+22d7b86d	Reading pairing	Péireáil á léamh…
+f1132893	Paired PC	PC péireáilte
+d9ee79f0	Same network	An líonra céanna
+9725d225	PC · Connect	PC · Connect
+551dfce9	3DS · Drawer	3DS · Tarraiceán
+57ad8996	Tap the router	Tapáil an ródaire
+8d26e267	Tap Connect	Tapáil Ceangail
+4fbe3254	Open PC app	Oscail aip an PC
+4799fe2c	Put SD in PC	Cuir SD sa PC
+d98cfe06	SD back in 3DS	SD ar ais sa 3DS
+f99456db	Turn 3DS on	Cuir an 3DS ar siúl
+f7752939	Done	Déanta
+acb6d12a	SD error	Earráid SD
+05d16a7c	File exists	Ann cheana
+2c5aca8f	Canceled	Cealaithe
+72b5d522	Retry	Arís
+af93bff1	Empty	Folamh
+6171b369	Copy failed	Theip ar an gcóip
+f4f511fa	Refused	Diúltaithe
+46db8d0f	After pairing	Tar éis péireála
+ec9b5c5c	Canceling	Á chealú…
+a02af55f	PC remote	Cianrialtán PC
+18c0283b	Left	Fágtha
+a87d70f0	{0}/s	{0}/s
+a981dd11	Comparing lists	Liostaí á gcomparáid…
+20db550d	Waiting for files	Ag fanacht le comhaid…
+53107237	Song missing	Amhrán ar iarraidh
+1d2ead66	PC app · Connect	Aip PC · Connect
+dfc1a913	Now playing	Á sheinm
+e0c1e7b6	Turn on sharing	Cumasaigh comhroinnt
+51303b8e	No song	Gan amhrán
+5eb68023	Saved in Notes	Sábháilte i Nótaí
+dd73e98b	Note	Nóta
+743c9b01	PC on this network	PC ar an líonra seo
+4bb30627	SD card	Cárta SD
+617927d4	SD paired	SD péireáilte
+7e228025	Not connected	Gan nasc
+f4f38a86	Same network	An líonra céanna
+af9168c4	Retry link	Athcheangail
+f3cc32ba	My address	Mo sheoladh
+6f562cda	Wi-Fi	Wi-Fi
+e8f93e99	B  Cancel	B  Cealaigh
+68de51cf	B  Disconnect	B  Dícheangail
+a7e04814	A  Check SD	A  Seiceáil SD
+de2b6c35	A  Check SD	A  Seiceáil SD
+c8a5d7a9	A  Connect	A  Ceangail
+804b252a	Y  Setup	Y  Socraigh
+0b0e8adc	Y  Next steps	Y  Céimeanna eile
+f8365148	Y  Address	Y  Seoladh
+f876949c	X  My PCs	X  Mo ríomhairí
+3d298e92	B  Back	B  Ar ais
+da8bedc6	X  Remote	X  Cianrialtán
+be3d6aa6	A  Cancel	A  Cealaigh
+bf3731a7	Y  Resume	Y  Lean ar aghaidh
+1b8c3ba2	Pause	Sos
+8affd60e	Prev	Siar
+30cc9b21	Mute	Balbhaigh
+48beea5c	Y  Cover	Y  Clúdach
+c1941f68	Y  Lyrics	Y  Liricí
+69afaf09	Close	Dún
+9977bce3	For	Do
+6468990c	Date	Dáta
+37842c34	To side A	Go taobh A
+c20c9dc2	To side B	Go taobh B
+9b6dc52b	Play from here	Seinn as seo
+f3496563	Up	Suas
+8e84519c	Down	Síos
+af183bf3	CD 80 min	CD 80 nóim
+f4b8d838	Red	Dearg
+4af8c1a1	Blue	Gorm
+e3b67b9a	Pink	Bándearg
+ace358f8	Wine	Fíondhearg
+43b67182	Undo	Cealaigh
+5229ea91	Add this song	Cuir an t-amhrán seo leis
+ddfb61cd	Add the whole queue	Cuir an scuaine ar fad leis
+4d8750c5	Write a title	Scríobh teideal
+ccc6451b	Color	Dath
+602b80a1	New tape	Téip nua
+7b8a0c0a	Eject	Díchuir
+a6f45917	Add songs	Cuir amhráin
+1c548bae	Play	Seinn
+e003cafd	More	Eile
+c0bc1fc9	Side A	Taobh A
+ce8d2ff1	Side B	Taobh B
+6b2d61c4	Empty book	Leabhar folamh
+2305ee2c	Auto	Uathoibr.
+0b04acd4	Korean	Cóiréis
+392ce32c	Japanese	Seapáinis
+2ab6bf26	Chinese	Sínis
+fa02dedb	Western	Iartharach
+4c14284a	Unfold the corner	Dífhill an cúinne
+37fd1e33	Fold the corner	Fill an cúinne
+e17e8c98	Contents	Clár ábhair
+67810239	Find	Lorg
+d083dbe8	Enlarge	Méadaigh
+ec803cf1	Wide	Leathan
+f7d70fae	Paper	Páipéar
+440837a8	White	Bán
+58ed7e7a	Cream	Bánbhuí
+8af82e7b	Night	Oíche
+880886e9	Hold sideways	Coinnigh ar a thaobh
+5fbf63a1	Upper screen left	Scáileán uachtair ar chlé
+348b9ded	Upper screen right	Scáileán uachtair ar dheis
+bcab0dc3	{0} s	{0} s
+795a0522	Auto page turn	Uathchasadh
+893952b1	Encoding	Ionchódú
+80ce4695	Plain text	Gnáth-théacs
+454a0e98	Back to my place	Ar ais go dtí m’áit
+e5b90ec5	Not found	Gan toradh
+1c235732	Picture too big	Pictiúr rómhór
+9838525a	Picture not supported	Pictiúr gan tacaíocht
+2df465f7	Damaged picture	Pictiúr lochtach
+e89bc7d6	Password-protected	Faoi ghlas le pasfhocal
+87969544	View-only HWP	HWP inléite amháin
+5cccd6d5	Old HWP document	Seancháipéis HWP
+85250d0d	Can't open RAR or 7Z	Ní osclaítear RAR ná 7Z
+771fbff5	Split ZIP file	Comhad ZIP roinnte
+89ffe545	Compression not supported	Comhbhrú gan tacaíocht
+3eed62cd	Book too big	Leabhar rómhór
+620799a1	Not on the card	Níl ar an gcárta
+0b8abddb	No books	Gan leabhair
+741a9b54	Searching	Á lorg…
+545a48d8	{0} page|{0} pages	{0} leathanach|{0} leathanach|{0} leathanach|{0} leathanach|{0} leathanach
+e84361f3	New	Nua
+903f2591	Start	Tús
+c52f0dea	Page {0}	Leathanach {0}
+c933c53c	Folded corner	Cúinne fillte
+4352c79b	needs {0}	{0} de dhíth
+aa677505	up to {0} on this 3DS	suas le {0} ar an 3DS seo
+38033abe	up to {0} {1}	suas le {0} {1}
+04de6bbe	Can't read this file	Ní féidir an comhad a léamh
+f34b1c2b	Film files	Físchomhaid
+292ecf86	From the start	Ón tús
+441965f8	Subtitles	Fotheidil
+4642599d	Subtitle time −0.5	Fotheidil −0.5 s
+b07ac493	Subtitle time +0.5	Fotheidil +0.5 s
+245f86fa	Picture	Pictiúr
+a56325c2	3D	3D
+74850a15	Play anyway	Seinn mar sin féin
+944970e0	Rewind	Atochrais
+e9460db4	No films	Gan scannáin
+ae885513	Fill	Líon
+fb816f4f	Fit	Iomlán
+e5c5feb6	L|R	C|D
+057362be	R|L	D|C
+a8a54994	T|B	U|Í
+677ed328	B|T	Í|U
+d9927230	Left | Right	Clé | Deas
+18154b3a	Right | Left	Deas | Clé
+4df61210	Top | Bottom	Uachtar | Íochtar
+707a08f2	Bottom | Top	Íochtar | Uachtar
+d7d00187	Subtitle time {0}	Fotheidil {0} s
+01c38bf1	Quality	Cáilíocht
+9ebb08a8	Reload	Athlódáil
+b8031bd6	Effects	Maisíochtaí
+67661478	New copy	Cóip nua
+82e3622c	Rename	Athainmnigh
+57d3ee73	Unpin	Bain
+182440b5	Pin to song	Nasc le hamhrán
+3855d14d	Bin	Bruscar
+414f4b9e	{0} s left	−{0} s
+8c1bdcb6	{0} min left	−{0} nóim
+0c1459dd	High	Ard
+0334e6af	Standard	Gnáth
+1ade13e9	Too short	Róghearr
+3eea17df	End of tape	Deireadh na téipe
+51509468	Stopped	Stoptha
+7eb47e68	Mic stopped	Micreafón stoptha
+a11d9294	Card too slow	Cárta rómhall
+d695dbac	Bad tape	Téip lochtach
+ce5bb871	Check card	Seiceáil cárta
+dfda678b	Copying	Á chóipeáil…
+4e181063	Writing	Á scríobh…
+1321a1de	Recording	Á thaifeadadh…
+59228aac	Blank tape	Téip bhán
+997111a1	Microphone	Micreafón
+2bb3b499	Recording	Taifeadadh
+c1ad667b	Tapes	Téipeanna
+d7ae3c1b	No recordings	Gan taifeadtaí
+1bc57414	Recorder	Taifeadán
+d98eefe4	No effect	Gan mhaisíocht
+631400ff	Slow	Mall
+72f0038e	Fast	Tapa
+21b16825	Reverse	Ar gcúl
+f9b9d7e2	Robot	Róbat
+f0d12c7e	Write	Scríobh
+f0b27561	Now playing	Á sheinm
+c59babfd	To do	Tascanna
+ec7f4215	Clipboard	Gearrthaisce
+c4395836	Omit password	Gan pasfhocal
+36e1d56f	Save password	Sábháil pasfhocal
+1312eb12	Scan now	Scan anois
+e32e9afd	Pick photo	Roghnaigh
+617041ff	Flip cam	Malartaigh
+b970804a	Make QR	Déan QR
+00ce08a3	Save note	Sábháil nóta
+f1bb18d8	Copy	Cóipeáil
+ef78eea9	Show QR	Taispeáin QR
+f437705d	Password	Pasfhocal
+4e327072	To-do list	Go tascanna
+761ff238	Back	Ar ais
+0faf3886	Previous	Roimhe
+dbf932d6	Paste	Greamaigh
+6e2c072b	Photo	Grianghraf
+2054a828	Loading to-do list	Tascanna á lódáil…
+9b4f7466	No QR code found	Gan cód QR
+ddaf89bc	Already scanned	Scanta cheana
+e0a8683c	Camera unavailable	Ceamara gan fáil
+2d4568ef	Note saved	Nóta sábháilte
+c22b95ca	Copied	Cóipeáilte
+28ea6981	Photo missing	Grianghraf ar iarraidh
+860015ae	Note not saved	Níor sábháladh an nóta
+b77f9aa9	Saving note	Nóta á shábháil…
+044e91fc	No text	Gan téacs
+cbee6f47	No songs	Gan amhráin
+3dea8ec2	Slide to scroll	Sleamhnaigh suas nó síos
+a1667019	Scan complete	Scanadh déanta
+86cc7683	Inner · Auto scan	Istigh · Uathscanadh
+a50e2f97	Outer · Auto scan	Amuigh · Uathscanadh
+e064a999	Making a QR code	Cód QR á dhéanamh…
+ac1d1677	Scanning the photo	Grianghraf á scanadh…
+701149b2	Try another photo	Bain triail as grianghraf eile
+f998a626	Scan a photo	Scan grianghraf
+32797993	Frame the QR code	Cuir an cód QR sa fhráma
+8199fce0	Text for your QR code	Téacs don chód QR
+f57d5a9c	To mixtape	Go téip
+7da157fb	Retry	Arís
+22da10f5	Rescan	Athscan
+1af0ea89	Name	Ainm
+c4916c18	Email	Ríomhphost
+1299d6e8	Phone	Fón
+b1b8061d	Address	Seoladh
+74d1ddba	Start	Tús
+2569ce06	End	Críoch
+16aa0ee0	Place	Áit
+f025aa15	Text	Ábhar
+41e422a1	To	Chuig
+1cb27f6e	Other	Eile
+f63858e5	Text	Téacs
+9ddca59f	Playlist	Seinnliosta
+c1ea2b76	Wi-Fi	Wi-Fi
+97fe5980	Contact	Teagmhálaí
+c5ec0806	Phone	Fón
+ba0b03c4	Message	SMS
+56ca7fa2	Location	Suíomh
+5a3bea3e	Event	Imeacht
+b4b5c31a	Every song	De réir amhráin
+d58450bc	Put in	Cuir ann
+480466a8	Slide show	Taispeántas sleamhnán
+2084c79e	Cut a sticker	Gearr greamán
+981e84a5	Adjust 3D	Coigeartaigh 3D
+b2444ffb	Back of the photo	Cúl
+48bb3d88	Stop	Stop
+8a7e3f91	No photos	Gan ghrianghraif
+6252fc8b	Can't open this photo	Ní féidir an grianghraf a oscailt
+0add3143	Again	Arís
+1f58c968	Camera	Ceamara
+c74f8f88	Photos	Grianghraif
+6cdbbab4	Prints	Priontaí
+631f5514	From	Ó
+7e14af82	Not saved	Níor sábháladh
+4e511f37	Outer	Amuigh
+86f57894	Inner	Istigh
+df0f0a18	Curtain	Cuirtín
+90bad9df	Decorate	Maisigh
+e95bd15d	Four	Ceithre
+b6657035	Single	Ceann
+b21535b4	Original	Bunleagan
+265350c2	Shoot	Glac
+c6a7ac91	Cancel	Cealaigh
+e9faa5d9	Place	Leag
+b5ee6fb9	Too long	Rófhada
+31bcee53	Stickers	Greamáin
+141cccd2	Pen	Peann
+bd35afd1	Glitter	Glioscarnach
+3c81867f	Text	Téacs
+732419fc	Frames	Frámaí
+fe70cb27	Film	Scannán
+a63987bd	Redo	Athdhéan
+b6856689	Hand	Lámh
+e448aca9	Print	Cló
+6f6c02d5	Bold	Trom
+2623e702	Slow	Mall
+25880ef8	Song length	Fad amhráin
+2e55afd2	Pause	Sos
+9048cf0a	Replay	Athsheinn
+42d3b358	Continue	Lean ort
+3a899fa7	White	Bán
+66723047	Lines	Línte
+7352800e	Squares	Cearnóga
+f4199c1a	Kraft	Donn
+9cb4060a	Black	Dubh
+adfc06c3	Chalkboard	Clár dubh
+e500e222	Long	Fada
+1319c8ef	Dots	Poncanna
+669c0145	Cover of the song	Clúdach an amhráin
+491cdb63	Cover of the album	Clúdach an albaim
+487d55c7	Back	Cúl
+5c6b59d3	Front	Tosach
+9f19cc53	Layers	Sraitheanna
+711da82a	Mirror drawing	Líníocht scátháin
+7cdaec2e	Show grid	Taispeáin greille
+810975fa	Use as cover	Úsáid mar chlúdach
+700f79c1	Replay drawing	Athsheinn an líníocht
+823cec8b	New drawing	Líníocht nua
+aea79921	Hide other layer	Folaigh an tsraith eile
+3fc18a38	Swap layers	Malartaigh iad
+a211854b	Merge layers	Cumaisc sraitheanna
+b655a9e0	Clear this layer	Glan an tsraith seo
+a77e7269	Flip horizontally	Smeach go cothrománach
+0f55eacd	Flip vertically	Smeach go hingearach
+8b5b9cec	Layer depth	Doimhne sraithe
+edffea33	Trace over it	Rianaigh
+2a27c7d3	Paste into drawing	Greamaigh sa líníocht
+ba5c4e93	Remove photo below	Bain an grianghraf thíos
+1395c316	This song	An t-amhrán
+978573c0	This album	An t-albam seo
+f5c976a3	Not a cover	Ní clúdach é
+90f4c870	Flip	Smeach
+30ea3f06	Duplicate	Dúbláil
+8f0d2382	Save as stamp	Sábháil mar stampa
+9a585c92	Line	Líne
+24f744bf	Box	Bosca
+3bf6801e	Circle	Ciorcal
+f4d40170	Filled box	Bosca líonta
+88328d5b	Filled circle	Ciorcal líonta
+c3871605	Throw away stamp	Caith an stampa amach
+54a024a8	Can't open this drawing	Ní féidir an líníocht a oscailt
+1132e0a4	Turn	Cas
+bdc8e391	None yet	Faic fós
+cb44c124	My own	Mo chuid
+fca26103	CRAYONS	CRIÁIN
+ec176ae7	New page	Leathanach nua
+153ba88d	Speed	Luas
+bd361a66	See-through pages	Leathanaigh thrédhearcacha
+bb32cc88	New flipbook	Leabhar smeach nua
+ec813518	Follow the song	Lean an t-amhrán
+139f8e73	Songs of {0}	Amhráin · {0}
+dbf945e9	Count plays	Líon seinnteanna
+dd60cb70	{0} day|{0} days	{0} lá|{0} lá|{0} lá|{0} lá|{0} lá
+4532a09e	{0} time|{0} times	uair amháin|dhá uair|{0} huaire|{0} n-uaire|{0} uair
+8a0520ce	{0}, {1}	{0}, {1}
+268b940d	Tear off	Stróic de
+769bb516	Clear memory	Glan an chuimhne
+89c14991	Can't divide by 0	Ní féidir roinnt ar 0
+4007bf08	Over 12 digits	Níos mó ná 12 dhigit
+048f8f49	No date	Gan dáta
+8e14c0ca	This day	An lá seo
+d2b8e5af	Sticky note	Nóta greamach
+b02e2cb4	Drawing	Líníocht
+0f34aa8c	Diary	Dialann
+8533633f	Flipbook	Leabhar smeach
+9573ac14	Voice	Guth
+ac272c44	Today	Inniu
+98e618fa	Previous month	An mhí roimhe
+284fe4ae	Next month	An chéad mhí eile
+e03b9a43	To-do for this day	Tascanna an lae seo
+5b45e5a0	Special day	Comóradh
+f95bcdce	Today	Inniu
+c2e4f916	in {0} day|in {0} days	i gceann {0} lá|i gceann {0} lá|i gceann {0} lá|i gceann {0} lá|i gceann {0} lá
+868ea4a8	{0} day ago|{0} days ago	{0} lá ó shin|{0} lá ó shin|{0} lá ó shin|{0} lá ó shin|{0} lá ó shin
+6a570f90	{0}/{1}	{1}/{0}
+b0909ef4	{0}/{1}/{2}	{1}/{0}/{2}
+3d5e98e2	Once	Uair amháin
+7ab3f15e	Every day	Gach lá
+c3133494	Mon-Fri	Lua–Aoi
+c6f23d62	Sat, Sun	Sat, Dom
+51c96aab	Snooze	Suan
+97ba37f1	in {0} min	i gceann {0} nóim
+9f729c7a	in {0} h {1} min	i gceann {0} u {1} nóim
+efb7d464	in {0} d {1} h	i gceann {0} l {1} u
+ffb8927e	with music	le ceol
+fc9f2121	with the bell	le clog
+d54bf80a	Wake with the bell	Dúisigh le clog
+084e08df	Wake with music	Dúisigh le ceol
+923cd81b	HOUR	UAIR
+c660918f	MIN	NÓIM
+fe17feb5	ON	AIR
+1a171ea5	OFF	AS
+f622de3b	RINGS ONLY WHILE THIS IS OPEN	NÍ BHUAILFIDH SÉ ACH NUAIR ATÁ AN AIP OSCAILTE
+7a09c413	Special days	Dátaí
+94d68eb8	Yearly	Bliantúil
+d859ddea	Delete	Scrios
+8e9fc432	List is full	Liosta lán
+6464a35e	New entry	Iontráil nua
+cd019675	Clear done	Bain cinn déanta
+dba3c44e	Every year	Gach bliain
+57bb9e75	Send as QR	Seol mar QR
+3612e6ee	Scan a QR code	Léigh QR
+00e6d0d7	Ring the bell	Buail an clog
+5716e4e8	Play music	Seinn ceol
+f2b9779b	Once more	Arís
+d443aa6b	Reset	Go nialas
+9334f94d	{0}:00	{0}:00
+54c49381	LAP / RESET	BABHTA / NIALAS
+c35a0180	START / STOP	TOSAIGH / STOP
+15799445	Sticky	Greamán
+c97cdda4	Draw	Líníocht
+068653ea	Flip	Smeach
+3f62a771	No date	Gan dáta
+2dd26d62	Delete for good	Scrios go buan
+ee024a9b	Restore	Aischuir
+bdd792a7	Open	Oscail
+bce3087e	Song at the time	Amhrán an ama sin
+a17fb97b	Weather	Aimsir
+0e59a57e	Stamp	Stampa
+41349dca	Add a photo	Greamaigh grianghraf
+0f5d41f0	Previous page	Leathanach roimhe
+999af100	Next page	Leathanach eile
+e2d87b2e	Another day	Lá eile
+b9da9427	Sunny	Grian
+3504120d	Cloudy	Scamaill
+2614f826	Rain	Báisteach
+4b426d8c	Snow	Sneachta
+d69ab96c	Wind	Gaoth
+09bae0fe	Fill	Iomlán
+8c322f4d	Left	Ar chlé
+ada46e27	Right	Ar dheis
+5cf997cc	Very good	An-mhaith
+9a7a61bd	Great!	Go hiontach!
+1975a5bc	Super!	Ar fheabhas!
+1edc8517	Thank you	Go raibh maith agat
+b162d1d5	Keep going	Lean ort
+a0a16c46	{1}, {0}	{1} {0}
+592b558e	Picture diary	Dialann pictiúr
+7f16b5a4	Today’s entry	Dialann an lae inniu
+769b0094	Can't open	Ní osclaíonn
+333baef8	{0} KB	{0} KB
+c3b2d078	{0} MB	{0} MB
+e4b22c85	Letter squares	Boscaí litreacha
+110142b5	Blank	Bán
+cc1ad87c	Saved as UTF-8	Sábháilte mar UTF-8
+75cee92d	Redo	Athdhéan
+85f37037	Select all	Roghnaigh uile
+1c233f60	Remove photo	Bain an grianghraf
+c05be597	Attach photo	Ceangail grianghraf
+030000c4	Phone	Fón
+31a1d58d	Computer	Ríomhaire
+de8e9348	Keyboard	Eochracha
+d1f15a88	New sheet	Leathán nua
+9e87101a	The photo is in the drawer	Tá an grianghraf sa tarraiceán
+6f027b4c	The sheet is full	Tá an leathán lán
+f4b47139	Text too long to edit	Téacs rófhada le cur in eagar
+a1e1bff3	{1}/{0}	{1}/{0}
+30490998	Stick to	Greamaigh de
+eb63e275	Stick	Greamaigh
+cc1054d8	Erase the time	Scrios an t-am
+5ff4b134	Erase all times	Scrios gach am
+aef4c25e	Plays the music on your SD card	Seinneann sé ceol ón gcárta SD
+34c2ae41	Fliptune cannot start. Please copy the app to the SD card again.	Ní féidir Fliptune a thosú. Cóipeáil an aip chuig an gcárta SD arís.

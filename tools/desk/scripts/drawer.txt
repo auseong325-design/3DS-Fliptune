@@ -1,0 +1,49 @@
+# The drawer in the whole app: desk play tools/desk/scripts/drawer.txt
+wait 12s
+set Theme 0
+play songs
+wait 3s
+touch 224 14
+wait 400ms
+shot 1-opens
+wait 2s
+# it opens where most things lie: to its left end
+drag 90 185 to 280 185 for 300ms
+wait 800ms
+drag 90 185 to 280 185 for 300ms
+wait 800ms
+drag 90 185 to 280 185 for 300ms
+wait 800ms
+drag 90 185 to 280 185 for 300ms
+wait 800ms
+wait 700ms
+# a page that comes up out of the drawer, and back
+touch 66 150 for 60ms
+wait 200ms
+shot 2-on-its-way
+wait 900ms
+shot 3-notes
+press B
+wait 120ms
+shot 4-going-back
+wait 900ms
+drag 280 185 to 90 185 for 300ms
+wait 1200ms
+drag 280 185 to 150 185 for 300ms
+wait 1500ms
+shot 5-made
+# the box with everything
+press LEFT
+wait 300ms
+press LEFT
+wait 300ms
+shot 6-chosen
+press Y
+wait 1500ms
+shot 7-search
+press B
+wait 1s
+shot 8-back
+set Theme 3
+wait 2s
+shot 9-other

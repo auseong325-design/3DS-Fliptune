@@ -1,0 +1,11 @@
+[package]
+name = "ft-codec"
+version.workspace = true
+edition.workspace = true
+license = "GPL-3.0-only"
+
+[dependencies]
+ft-base.workspace = true
+ft-engine.workspace = true
+ft-media.workspace = true
+ft-pack.workspace = true
