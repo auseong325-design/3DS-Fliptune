@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 //! Covers that somebody has drawn for a song or for an album (`ft_table::paint`). They go before every other picture of it. And the
 //! sticky notes, for the player: which ones stick to the song that plays is known without asking the card again.
+use crate::jackets::{Choices, Work};
 use crate::trade::News;
 use crate::worker::{Did, Job, Patience, Turn};
 use alloc::{string::String, sync::Arc, vec::Vec};
@@ -37,6 +38,7 @@ impl Own {
 /// All of them, as both threads know them
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Drawn {
+    pub choices: Arc<Choices>,
     covers: Vec<Own>,
     pub notes: Vec<Arc<Note>>,
     /// Every month has been read once.
@@ -50,12 +52,19 @@ struct Month {
 }
 impl Drawn {
     /// The cover of a song: its own, or that of its album. Its path and its stamp
-    pub fn song(&self, lib: &Library, song: &store::Song, album: Option<u32>) -> Option<(String, u64)> {
+    pub fn song(&self, lib: &Library, song: &store::Song, id: u64, album: Option<u32>) -> Option<(String, u64)> {
+        let photo = self.choices.get(false, id).or_else(|| self.choices.get(true, lib.album(album?).mark));
+        if let Some(found) = photo {
+            return Some(found.clone());
+        }
         let own = store::cover_of_song(&self.covers, song).or_else(|| self.of(lib, album?))?;
         Some((own.note.path(), own.stamp))
     }
     pub fn album(&self, lib: &Library, album: u32) -> Option<String> {
-        self.of(lib, album).map(|o| o.note.path())
+        self.choices
+            .get(true, lib.album(album).mark)
+            .map(|p| p.0.clone())
+            .or_else(|| self.of(lib, album).map(|o| o.note.path()))
     }
     fn of(&self, lib: &Library, album: u32) -> Option<&Own> {
         if self.covers.is_empty() {
@@ -67,7 +76,9 @@ impl Drawn {
         })
     }
     fn stamp(&self, lib: &Library, album: u32) -> u64 {
-        self.of(lib, album).map_or(0, |o| o.stamp)
+        self.choices
+            .get(true, lib.album(album).mark)
+            .map_or_else(|| self.of(lib, album).map_or(0, |o| o.stamp), |p| p.1)
     }
     /// The number under which the picture of an album is kept (`ft_library::covers::key`), another one with another drawing
     pub fn key(&self, lib: &Library, album: u32) -> u64 {
@@ -80,6 +91,8 @@ impl Drawn {
 #[derive(Default)]
 pub struct Drawings {
     pub now: Arc<Drawn>,
+    choices: Arc<Choices>,
+    pub jackets: Work,
     months: Vec<(String, Month)>,
     begun: bool,
     /// `store::drawings` when the months were read last
@@ -97,12 +110,59 @@ impl Job for Drawings {
             if !t.may_read() {
                 return Did::HELD;
             }
-            self.begun = true;
+            if let Some(ms) = self.patience.left(t.now) {
+                return Did::Later(ms);
+            }
             let files = t.os.card();
+            match Choices::load(files) {
+                Ok(choices) => self.choices = Arc::new(choices),
+                Err(e) => {
+                    t.trouble("cover choices", e);
+                    self.patience.failed(t.now);
+                    if self.patience.fails < TRIES {
+                        return Did::Something;
+                    }
+                }
+            }
+            self.patience = Patience::default();
+            self.begun = true;
             let known =
                 store::known(files).into_iter().filter_map(|(m, notes)| Some((m, month_of(files, notes).ok()?)));
             self.months = known.collect();
             self.tell(t);
+            return Did::Something;
+        }
+        if self.jackets.pending() {
+            use ft_view::model::Note as Notice;
+            if !t.may_read() {
+                return Did::HELD;
+            }
+            let result = match self.jackets.check(t.os.card(), &t.lib, t.os.console().new) {
+                Err(e) => Err(e),
+                Ok(false) => return Did::Something,
+                Ok(true) => match t.guarded(|fs| self.jackets.save(fs)) {
+                    Some(result) => result,
+                    None => return Did::HELD,
+                },
+            };
+            self.jackets.done();
+            let notice = match result {
+                Ok(entries) => {
+                    self.choices = Arc::new(entries);
+                    self.tell(t);
+                    Notice::Saved
+                }
+                Err(e) => {
+                    t.trouble("set cover", e);
+                    match e {
+                        Error::Full => Notice::CardFull,
+                        Error::Io(_) => Notice::CardLocked,
+                        Error::NoMemory => Notice::NoRoom,
+                        _ => Notice::NotDone,
+                    }
+                }
+            };
+            t.out.tell(News::Say(notice));
             return Did::Something;
         }
         if self.seen.is_some_and(|n| n != store::drawings()) {
@@ -185,6 +245,7 @@ impl Drawings {
         // of two for the same song the newest counts
         all.sort_by_key(|o| core::cmp::Reverse(o.note.date.seconds()));
         let new = Arc::new(Drawn {
+            choices: self.choices.clone(),
             covers: all,
             notes: self.months.iter().flat_map(|m| m.1.notes.iter().cloned()).collect(),
             known: self.seen.is_some(),

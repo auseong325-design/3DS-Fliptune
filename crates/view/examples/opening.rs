@@ -54,10 +54,14 @@ fn main() {
     let mut letters = Type::new();
     letters.add(Font::Small, std::fs::read(root.join("assets/fonts/small.ftf")).unwrap()).unwrap();
     let (mut top, mut bottom) = (List::default(), List::default());
-    let (mut opening, mut time) = (Opening::new("1.0.0", true), 0.0);
+    let (mut opening, mut time) = (Opening::new("", true), 0.0);
     (0..2).for_each(|_| _ = opening.step(0.0, false));
     // the middle, the left and the right eye
     let mut both = |to: f32| {
+        while to - time > 0.08 {
+            opening.step(0.08, false);
+            time += 0.08;
+        }
         opening.step(to - time, false);
         time = to;
         letters.begin();
@@ -74,14 +78,14 @@ fn main() {
     let rows: Vec<Image> = eye(0).chunks(5).map(|e| Image::beside(e, 8)).collect();
     save("sheet.png", Image::below(&rows, 8));
     save("complete.png", first[13][0].clone());
-    let ends: Vec<Image> = [1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7].iter().map(|&t| both(t)[0].clone()).collect();
+    let ends: Vec<Image> = [1.2, 2.6, 2.7, 2.8, 2.95, 3.1, 3.23].iter().map(|&t| both(t)[0].clone()).collect();
     save("end.png", Image::beside(&ends, 8));
-    let at = [1100, 1400, 1600, 1700, 1750, 1800, 1850, 1900, 2000, 2150];
+    let at = [1100, 2600, 2800, 3000, 3200, 3250, 3300, 3400, 3500, 3650];
     save("over.png", Image::below(&[0, 1, 2, 18].map(|theme| player(&root, theme, u64::MAX, &at)), 8));
     let at = [280, 300, 317, 333, 350, 367, 383, 400, 420, 600];
     save("touched.png", Image::below(&[0, 1, 2, 18].map(|theme| player(&root, theme, 300, &at)), 8));
     // the box alone and four times as large, for `art/face/icon.py`
-    let mut opening = Opening::new("1.0.0", false);
+    let mut opening = Opening::new("", false);
     (0..11).for_each(|_| _ = opening.step(0.1, false));
     letters.begin();
     opening.draw(1.0, &mut top, &mut bottom, &mut letters);

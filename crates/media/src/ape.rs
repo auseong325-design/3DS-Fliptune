@@ -8,8 +8,8 @@ pub(super) fn parse(s: File, i: Option<&mut Info>) -> Res<Track> {
     let h = read::<32>(s, 0)?;
     let mut r = Rd::new(&h[4..]);
     let version = r.u16le()?;
-    if version < 3950 {
-        return Err(Error::Unsupported("APE before 3.95"));
+    if version < 3930 {
+        return Err(Error::Unsupported("APE before 3.93"));
     }
     let probe = i.is_some();
     let size = s.len();
@@ -64,7 +64,7 @@ pub(super) fn parse(s: File, i: Option<&mut Info>) -> Res<Track> {
         (
             level,
             flags,
-            294912,
+            if version >= 3950 { 294_912 } else { 73_728 },
             last,
             count,
             if flags & 1 != 0 {
@@ -187,4 +187,28 @@ fn overlap() {
     let mut b = [0; 16];
     d.next(&mut &b"123456789012"[..], &t, &mut b).unwrap();
     assert_eq!(&b, b"\x01\0\0\0\x01\0\0\0\x356789012")
+}
+
+#[test]
+fn legacy_ape_blocks_and_seek() {
+    for (version, frames) in [(3930u16, 73_728u32), (3940, 73_728), (3950, 294_912)] {
+        let mut b = b"MAC ".to_vec();
+        // Peak, explicit seek count and an embedded WAVE header precede the table.
+        b.extend([version, 2000, 4 | 16, 2].iter().flat_map(|n| n.to_le_bytes()));
+        b.extend([44100u32, 4, 0, 2, 73, 0, 2, 0, 52, 65].iter().flat_map(|n| n.to_le_bytes()));
+        b.resize(80, 7);
+        let mut d = crate::open(Box::new(alloc::sync::Arc::new(b.clone())), "old.ape").unwrap();
+        assert_eq!(d.stream().frames, Some(u64::from(frames) + 73));
+        assert_eq!(&d.stream().extra[..2], &version.to_le_bytes());
+        let mut out = [0; 64];
+        d.next(&mut out).unwrap().unwrap();
+        assert_eq!(&out[..4], &frames.to_le_bytes());
+        d.seek(u64::from(frames) + 1).unwrap();
+        let last = d.next(&mut out).unwrap().unwrap();
+        assert_eq!(last.at, u64::from(frames));
+        assert_eq!(&out[..8], &[73, 0, 0, 0, 1, 0, 0, 0]);
+        assert!(d.next(&mut out).unwrap().is_none());
+        b[4..6].copy_from_slice(&3920u16.to_le_bytes());
+        assert_eq!(crate::probe(&mut &b[..], "old.ape").err(), Some(Error::Unsupported("APE before 3.93")));
+    }
 }

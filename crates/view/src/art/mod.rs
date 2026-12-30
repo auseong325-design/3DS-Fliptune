@@ -23,6 +23,8 @@ pub mod crates;
 pub mod crystal;
 pub mod crystal_snd;
 pub mod demo;
+pub mod encore;
+pub mod encore_snd;
 pub mod face;
 pub mod face_snd;
 pub mod floppy;
@@ -65,6 +67,7 @@ pub mod prism;
 pub mod prism_snd;
 pub mod pulse;
 pub mod pulse_snd;
+pub mod records;
 pub mod rings;
 pub mod rings_snd;
 pub mod savers;
@@ -94,6 +97,10 @@ pub mod viewer;
 pub mod viewer_snd;
 pub mod wheel;
 pub mod wheel_snd;
+pub mod year2027;
+pub mod year2027_snd;
+pub mod year2027n;
+pub mod year2027n_snd;
 
 /// Groups by number: `assets/<name>.ftg`
 #[rustfmt::skip]
@@ -108,7 +115,10 @@ pub const GROUPS: &[&str] = &[
     // things in the drawer
     "globe", "phone", "lying", "keys", "capsule", "camera", "musicbox", "pinwheel", "floppy", "cd", "rings", "spring", "viewer", "kaleido", "tilt",
     // themes that the DSi edition does not have
-    "tube", "clear",
+    "tube", "clear", "encore",
+    "year2027", "year2027n",
+    // Companion textures for themes already at the per-pack upload limit. See records::bundle.
+    "rack_shop", "rack_book", "rack_lagoon", "rack_year2027", "rack_year2027n",
 ];
 pub const UI: u16 = 0;
 pub const SHOP: u16 = 1;
@@ -160,3 +170,7 @@ pub const KALEIDO: u16 = 44;
 pub const TILT: u16 = 45;
 pub const TUBE: u16 = 46;
 pub const CLEAR: u16 = 47;
+/// Credits Room. Unlike opening art it is loaded only when requested.
+pub const ENCORE: u16 = 48;
+pub const YEAR2027: u16 = 49;
+pub const YEAR2027N: u16 = 50;

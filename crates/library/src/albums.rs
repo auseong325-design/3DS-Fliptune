@@ -230,6 +230,49 @@ fn packed_files_of_a_new_card() {
     assert_eq!((songs(&new), &new.songs, new.unread()), (songs(&want), &want.songs, 0));
     still(&c, &new);
 }
+/// Move an unchanged card between models. Keep the old song's ordinal and
+/// discover USF-only ZIP files that had been cached as containing no tracks.
+#[test]
+fn usf_packed_cache_moves_between_consoles() {
+    fn stored(names: &[&str]) -> Vec<u8> {
+        let mut out = Vec::new();
+        let mut rows = Vec::new();
+        for name in names {
+            let data = b"PSF!\0\0\0\0\0\0\0\0\0\0\0\0[TAG]length=5\n";
+            let at = (out.len() as u32).to_le_bytes();
+            let size = (data.len() as u32).to_le_bytes();
+            let fields = [&[0; 16][..], &size, &size, &(name.len() as u16).to_le_bytes(), &[0; 2]].concat();
+            out.extend([b"PK\x03\x04", &fields[2..], name.as_bytes(), data].concat());
+            rows.extend([b"PK\x01\x02", &fields[..], &[0; 10], &at, name.as_bytes()].concat());
+        }
+        let at = (out.len() as u32).to_le_bytes();
+        let len = (rows.len() as u32).to_le_bytes();
+        let n = (names.len() as u16).to_le_bytes();
+        out.extend(rows);
+        out.extend([b"PK\x05\x06", &[0; 4][..], &n, &n, &len, &at, &[0; 2]].concat());
+        out
+    }
+    let c = Card::default();
+    c.mem.put("/m/only.zip", stored(&["One.USF"]));
+    c.mem.put("/m/mixed.zip", stored(&["A.miniusf", "B.usflib", "Z.mp3"]));
+    let mut lib = empty();
+    for new in [false, false, true, true, false, true] {
+        lib = finish(Scan::for_console(lib, new), &c).unwrap();
+        let m = Mem::new();
+        store(&m, &lib).unwrap();
+        lib = Arc::new(load(&m).unwrap());
+        assert!(lib.fits_console(new));
+        assert_eq!(lib.fits_console(false), !new);
+        assert_eq!(lib.len(), if new { 3 } else { 1 });
+        let id = lib.by_path("/m/mixed.zip*1").unwrap();
+        assert_eq!(lib.song(id).title, "Z");
+        if new {
+            assert!(lib.by_path("/m/mixed.zip*2").is_some());
+            assert!(lib.by_path("/m/only.zip*1").is_some());
+        }
+    }
+}
+
 /// What an older program has found in packed files, or not, is looked at once more by this one.
 #[test]
 fn packed_files_in_an_older_index() {
@@ -246,6 +289,8 @@ fn packed_files_in_an_older_index() {
     let mut b = vec![0; f.len() as usize];
     f.read_full(0, &mut b).unwrap();
     let end = b.len() - crate::index::END;
+    // Version 8 predates the extra console-capabilities word before the checksum.
+    b.truncate(b.len() - 4);
     let sum = b.len() - 4;
     b[end + 4..end + 8].copy_from_slice(&8u32.to_le_bytes());
     let crc = ft_base::crc32(0, &b[end..sum]);

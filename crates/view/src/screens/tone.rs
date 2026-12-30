@@ -169,6 +169,7 @@ impl Screens {
 
 /// The picture of the sound: what the engine hears, as the themes want it, with peaks that stay for a moment
 pub struct Meter {
+    pub history: crate::instrument::History,
     pub wave: [[u8; WAVE]; 2],
     pub bands: [u8; 24],
     pub peaks: [u8; 24],
@@ -181,7 +182,14 @@ const STAY: f32 = 0.6;
 const FALL: f32 = 1.1;
 impl Default for Meter {
     fn default() -> Meter {
-        Meter { wave: [[128; WAVE]; 2], bands: [0; 24], peaks: [0; 24], levels: [0; 2], held: [(0.0, 0.0); 24] }
+        Meter {
+            history: crate::instrument::History::default(),
+            wave: [[128; WAVE]; 2],
+            bands: [0; 24],
+            peaks: [0; 24],
+            levels: [0; 2],
+            held: [(0.0, 0.0); 24],
+        }
     }
 }
 impl Meter {
@@ -201,6 +209,7 @@ impl Meter {
         let wave = m.wave();
         let new = (bands, levels, peaks) != (self.bands, self.levels, self.peaks) || wave != self.wave;
         (self.bands, self.levels, self.peaks, self.wave) = (bands, levels, peaks, wave);
-        new
+        let scroll = m.setting(Setting::Upper) == 3 && self.history.step(m.now(), bands);
+        new || scroll
     }
 }

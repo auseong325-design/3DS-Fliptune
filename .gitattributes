@@ -18,6 +18,7 @@
 
 *.bin binary
 *.png binary
+*.gif binary
 *.jpg binary
 *.wav binary
 *.MPO binary
@@ -42,3 +43,5 @@
 /crates/view/src/art/*.rs linguist-generated
 /crates/table/src/art/*.rs linguist-generated
 /lang/words.tsv linguist-generated
+# Unified-diff context includes a mandatory space on empty source lines.
+codec/render/usf/core/port.patch whitespace=-blank-at-eol,-space-before-tab

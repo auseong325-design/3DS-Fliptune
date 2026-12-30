@@ -402,7 +402,7 @@ impl Books {
                 Ok(None) => {}
                 Ok(Some(lib)) => {
                     self.opening = Opening::Over;
-                    if !lib.is_empty() {
+                    if !lib.is_empty() && lib.fits_console(t.os.console().new) {
                         self.scan_at = Some(t.now + SCAN_AFTER);
                         self.package(Arc::new(lib), true, true);
                     }
@@ -443,7 +443,7 @@ impl Books {
         let order = self.ordered(t.os.rom());
         let scan = self.scan.get_or_insert_with(|| {
             self.before = self.lib.clone();
-            let mut scan = Scan::new(self.lib.clone()).with_link();
+            let mut scan = Scan::for_console(self.lib.clone(), t.os.console().new).with_link();
             if self.anew || self.lib.is_empty() {
                 scan = scan.in_parts();
             }

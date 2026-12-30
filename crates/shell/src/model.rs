@@ -38,6 +38,7 @@ pub struct Shown {
     /// The rules, and with them the queue
     pub player: Player,
     pub settings: Settings,
+    pub(crate) encore: crate::encore::Encore,
     pub lib: Arc<Library>,
     /// `lib` is the one of the card
     pub loaded: bool,
@@ -83,6 +84,7 @@ pub struct Shown {
     pub other: OnceCell<(Id, String)>,
     /// The large cover on the picture chip is the one of the present song
     pub cover: Option<Tiles>,
+    pub lifted: Option<Id>,
     pub words: Option<Vec<Line>>,
     pub graphics: Option<alloc::boxed::Box<ft_view::cdg::Graphics>>,
     /// Groups of assets that the renderer has, and their bytes
@@ -126,6 +128,7 @@ impl Shown {
     }
     pub fn new(player: Player, settings: Settings, last: Last, sleeves: Sleeves) -> Shown {
         Shown {
+            encore: crate::encore::Encore::new(&settings),
             ear: Default::default(),
             sight: Default::default(),
             cinema: Default::default(),
@@ -165,6 +168,7 @@ impl Shown {
             format: String::new(),
             other: OnceCell::new(),
             cover: None,
+            lifted: None,
             words: None,
             graphics: None,
             groups: Vec::new(),
@@ -415,6 +419,25 @@ pub fn together(songs: impl Iterator<Item = Option<u32>>) -> u32 {
     }
 }
 impl Model for Shown {
+    fn track_jacket(&self, id: u32) -> Option<ft_draw::Tex> {
+        (self.lifted == Some(id)).then_some(ft_draw::Tex::TRACK)
+    }
+    fn jacket(&self, album: bool) -> Option<(u64, bool)> {
+        let n = self.now();
+        let mark = if album {
+            self.lib.album(n.album?).mark
+        } else if n.id == LAST {
+            self.last.mark
+        } else if (n.id as usize) < self.lib.len() && n.state != Playing::Nothing {
+            self.lib.mark(n.id)
+        } else {
+            return None;
+        };
+        Some((mark, self.drawn.choices.get(album, mark).is_some()))
+    }
+    fn credits(&self) -> ft_view::model::Credits {
+        self.encore.menu
+    }
     fn languages(&self) -> &[u8] {
         &self.tongues
     }
@@ -743,7 +766,12 @@ impl Model for Shown {
         }
     }
     fn ready(&self, group: u16) -> bool {
-        self.groups.iter().any(|g| g.0 == group) && if group == art::FACE { self.music } else { self.letters }
+        self.groups.iter().any(|g| g.0 == group)
+            && match group {
+                art::FACE => self.music,
+                art::ENCORE => self.letters && (self.encore.sounds_ready || self.setting(Setting::Clicks) == 0),
+                _ => self.letters,
+            }
     }
     fn left_out(&self) -> &[(String, u32)] {
         &self.left_out

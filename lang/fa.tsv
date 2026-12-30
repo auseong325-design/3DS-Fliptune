@@ -155,6 +155,7 @@ ce27a3e0	Wheel	چرخ
 98188795	Scene	صحنه
 2d744d74	Cover	جلد
 340bd0fa	Spectrum	طیف
+918559b0	Spectrogram	طیف‌نگاشت
 cf44c376	Bass	بم
 11a8c3ba	Treble	زیر
 295ca464	Vocal	آواز
@@ -191,6 +192,8 @@ feb2028f	Forward 5 s	5 ث جلو
 8075716e	Search	جستجو
 3afc8b1c	Screens off	خاموشی نمایشگرها
 ea86cb6b	Play on startup	پخش هنگام راه‌اندازی
+6d399eb8	Pause on unplug	مکث با جدا شدن هدفون
+e8568dca	Headset remote	دکمه‌های هدفون
 ce22a94c	Music	موسیقی
 dbdf6da9	Rescan card	بررسی دوبارهٔ کارت
 71d9be88	Toy leaflets	راهنمای اسباب‌بازی‌ها
@@ -277,6 +280,8 @@ fdf57905	{0} artist|{0} artists	{0} هنرمند|{0} هنرمند
 1c2e4bb0	Too much for this 3DS: the sound skips	صدا به دلیل فشار روی این 3DS قطع و وصل می‌شود
 7205b718	No sound: restart the app	صدا نیست. برنامه را از نو باز کنید
 65e57abc	Paused: headphones unplugged	مکث به دلیل جدا شدن هدفون
+ee30a704	Mic for buttons · No recording	میکروفون برای دکمه‌ها · بدون ضبط
+12a132e1	Headset remote unavailable.	دکمه‌های هدفون در دسترس نیستند.
 129b1184	Paused: closed without headphones	مکث به دلیل بستن دستگاه بدون هدفون
 371743e5	Unpacking · {0}%	در حال باز کردن فشرده‌سازی · {0}%
 7aa8ca53	Going to {0} · {1}%	رفتن به {0} · {1}%
@@ -360,6 +365,14 @@ ded6bd62	Tap a lens to look inside	برای دیدن درون روی یک عدس
 85a7ef89	The last disc has the photos from the disposable camera	عکس‌های دوربین در آخرین دیسک است
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	جستجوی رایانه
+0832f58e	Pair PC	جفت‌سازی رایانه
+216e86d7	Choose a PC	انتخاب رایانه
+4333ef88	Compare the codes.	کدها را مقایسه کنید.
+ace2db44	Approve on the PC.	در رایانه تأیید کنید.
+4b5e8700	Saving pairing	ذخیره جفت‌سازی…
+c50f5a23	A  Retry	A  تلاش مجدد
+b7f05159	A  Match	A  یکسان‌اند
+312da348	Not a PC link QR code.	این QR ویژه اتصال رایانه نیست.
 05024610	Check PC address	بررسی نشانی رایانه
 bfa0f815	PC address	نشانی رایانه
 a2755184	Finding a PC	جستجوی رایانه…
@@ -386,16 +399,14 @@ b2741042	Pairing mismatch	جفت با رایانه‌ای دیگر
 8111edb9	PC check failed	خطای بررسی رایانه
 94ba738f	Link error	خطای ارتباط
 fb9bec77	Wi-Fi setup	تنظیم Wi-Fi
-e49f9f1d	Open Fliptune on PC	Fliptune را در رایانه باز کنید
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · اتصال
+1c67847a	Listen	انتظار برای 3DS
+f2476479	Pair SD	جفت کردن SD
 6889b037	Same network as PC	روی شبکهٔ رایانه
 fe0a355a	Enter PC address	ورود نشانی رایانه
 08a4a8a1	Check paired PC	بررسی رایانهٔ جفت‌شده
 eff1bcbd	Then, on the PC	در رایانه پس از اتصال مجدد
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	همگام‌سازی فایل‌ها
 4bc1c654	Wake PC	بیدار کردن رایانه
 f9fe4959	Restart Fliptune	اجرای مجدد Fliptune
 8a09d020	Restart PC app	بازگشایی برنامهٔ رایانه
@@ -405,11 +416,9 @@ fed499df	Check SD card	بررسی کارت SD
 22d7b86d	Reading pairing	خواندن جفت‌سازی…
 f1132893	Paired PC	رایانهٔ جفت‌شده
 d9ee79f0	Same network	شبکهٔ مشترک
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · کشو
 57ad8996	Tap the router	روی روتر بزنید
 8d26e267	Tap Connect	روی «اتصال» بزنید
-4fbe3254	Open PC app	باز کردن برنامهٔ رایانه
 4799fe2c	Put SD in PC	SD را در رایانه بگذارید
 d98cfe06	SD back in 3DS	SD را به 3DS برگردانید
 f99456db	Turn 3DS on	3DS را روشن کنید
@@ -429,7 +438,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	مقایسهٔ فهرست‌ها…
 20db550d	Waiting for files	در انتظار فایل‌ها…
 53107237	Song missing	آهنگ پیدا نشد
-1d2ead66	PC app · Connect	برنامهٔ رایانه · Connect
 dfc1a913	Now playing	در حال پخش
 e0c1e7b6	Turn on sharing	فعال کردن اشتراک‌گذاری
 51303b8e	No song	بدون آهنگ
@@ -855,3 +863,23 @@ aef4c25e	Plays the music on your SD card	پخش موسیقی از کارت SD
 e0a01031	Typeface	قلم
 c687d808	Dots	نقطه‌ای
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	صفحه جدید · تنظیمات / صدا
+fa98ae58	Stop	توقف
+c456e66d	Random	تصادفی
+37502d68	Credits Room	اتاق سازندگان
+449dec83	E  All together	E  هم‌نوازی
+b1efa2bc	A  Electric piano	A  پیانوی برقی
+3d046676	B  Guitar & cello	B  گیتار و ویولنسل
+458a93f5	C  Clarinet	C  کلارینت
+3466cce6	D  Synth & chip	D  سینت و تراشه
+3f6b8706	F  Music box solo	F  جعبه موسیقی
+cb0c3dee	Thank you for listening.	ممنون که گوش دادید.
+0f5fd2d6	Keep listening :)	باز هم گوش بدهید :)
+60d13910	Created by	سازنده
+eaacb5da	Title	عنوان
+a09d829a	A Light Left On	چراغی که روشن ماند
+521acec4	System	سیستم
+bb2e7917	Video	ویدئو
+2388c6fc	Fonts	قلم‌ها
+681e6913	Select	انتخاب
+cfd9f316	{0} selected	انتخاب‌شده ({0})

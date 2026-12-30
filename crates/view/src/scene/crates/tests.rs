@@ -320,7 +320,7 @@ fn one_record_for_the_other_lists() {
         let m = Moment { model: &b.demo, dt: FRAME, time: b.time, tilt: (0.0, 0.0), depth: 1.0 };
         let mut l = List::default();
         t.begin();
-        let again = b.crates.draw_one(&m, &DRESS, album, name, "", &mut l, &mut t);
+        let again = b.crates.draw_one(&m, &DRESS, album, None, name, "", &mut l, &mut t);
         (again, b.crates.one.up)
     };
     assert!(!show(&mut b, Some(3), "a").0, "it is there at once");
@@ -473,7 +473,7 @@ fn a_new_record_always_comes_up() {
         let m = Moment { model: &b.demo, dt: FRAME, time: b.time, tilt: (0.0, 0.0), depth: 1.0 };
         let mut l = List::default();
         t.begin();
-        b.crates.draw_one(&m, &DRESS, None, name, "", &mut l, &mut t)
+        b.crates.draw_one(&m, &DRESS, None, None, name, "", &mut l, &mut t)
     };
     assert!(!show(&mut b, "somebody"));
     b.time += 20.0;

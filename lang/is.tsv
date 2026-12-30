@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Hjól
 98188795	Scene	Svið
 2d744d74	Cover	Umslag
 340bd0fa	Spectrum	Tíðniróf
+918559b0	Spectrogram	Litróf
 cf44c376	Bass	Bassi
 11a8c3ba	Treble	Diskantur
 295ca464	Vocal	Söngur
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	Áfram 5 s
 8075716e	Search	Leita
 3afc8b1c	Screens off	Slökkva á skjám
 ea86cb6b	Play on startup	Spila við ræsingu
+6d399eb8	Pause on unplug	Hlé við aftengingu
+e8568dca	Headset remote	Hnappar heyrnartóla
 ce22a94c	Music	Tónlist
 dbdf6da9	Rescan card	Lesa kort aftur
 71d9be88	Toy leaflets	Leiðbeiningar
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} flytjandi|{0} flytjendur
 1c2e4bb0	Too much for this 3DS: the sound skips	Hljóð höktir: of mikið álag á 3DS
 7205b718	No sound: restart the app	Ekkert hljóð: endurræstu forritið
 65e57abc	Paused: headphones unplugged	Hlé: heyrnartól tekin úr sambandi
+ee30a704	Mic for buttons · No recording	Hljóðnemi fyrir hnappa · Engin upptaka
+12a132e1	Headset remote unavailable.	Hnappar heyrnartóla ekki tiltækir.
 129b1184	Paused: closed without headphones	Hlé: tölvu lokað án heyrnartóla
 371743e5	Unpacking · {0}%	Afþjappar · {0}%
 7aa8ca53	Going to {0} · {1}%	Fer á {0} · {1}%
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Snertu linsu til að horfa inn
 85a7ef89	The last disc has the photos from the disposable camera	Á síðustu skífunni eru myndirnar úr myndavélinni
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Finna PC
+0832f58e	Pair PC	Para PC
+216e86d7	Choose a PC	Velja PC
+4333ef88	Compare the codes.	Berðu saman kóðana.
+ace2db44	Approve on the PC.	Samþykktu á PC.
+4b5e8700	Saving pairing	Vista pörun
+c50f5a23	A  Retry	A  Aftur
+b7f05159	A  Match	A  Eins
+312da348	Not a PC link QR code.	Ekki QR fyrir PC-tengingu.
 05024610	Check PC address	Athuga vistfang PC
 bfa0f815	PC address	Vistfang PC
 a2755184	Finding a PC	Leita að PC…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Parað við aðra PC
 8111edb9	PC check failed	Athugun PC mistókst
 94ba738f	Link error	Tengivilla
 fb9bec77	Wi-Fi setup	Stilla Wi-Fi
-e49f9f1d	Open Fliptune on PC	Opna Fliptune á PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Tengja
+1c67847a	Listen	Bíða eftir 3DS
+f2476479	Pair SD	Para SD-kort
 6889b037	Same network as PC	Sama net og PC
 fe0a355a	Enter PC address	Slá inn vistfang PC
 08a4a8a1	Check paired PC	Athuga paraða PC
 eff1bcbd	Then, on the PC	Á PC eftir endurtengingu
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Samstilla skrár
 4bc1c654	Wake PC	Vekja PC
 f9fe4959	Restart Fliptune	Endurræsa Fliptune
 8a09d020	Restart PC app	Endurræsa PC-forrit
@@ -403,11 +414,9 @@ fed499df	Check SD card	Athuga SD-kort
 22d7b86d	Reading pairing	Les pörun…
 f1132893	Paired PC	Pöruð PC
 d9ee79f0	Same network	Sama net
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Skúffa
 57ad8996	Tap the router	Snerta beini
 8d26e267	Tap Connect	Snerta Tengja
-4fbe3254	Open PC app	Opna PC-forrit
 4799fe2c	Put SD in PC	Setja SD í PC
 d98cfe06	SD back in 3DS	SD aftur í 3DS
 f99456db	Turn 3DS on	Kveikja á 3DS
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Ber saman lista…
 20db550d	Waiting for files	Bíð eftir skrám…
 53107237	Song missing	Lag vantar
-1d2ead66	PC app · Connect	PC-forrit · Connect
 dfc1a913	Now playing	Í spilun
 e0c1e7b6	Turn on sharing	Virkja deilingu
 51303b8e	No song	Ekkert lag
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Spilar tónlist af SD-kortinu
 e0a01031	Typeface	Letur
 c687d808	Dots	Punktar
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Ný plata · Stillingar / Hljóð
+fa98ae58	Stop	Stöðva
+c456e66d	Random	Af handahófi
+37502d68	Credits Room	Salur höfunda
+449dec83	E  All together	E  Öll saman
+b1efa2bc	A  Electric piano	A  Rafpíanó
+3d046676	B  Guitar & cello	B  Gítar og selló
+458a93f5	C  Clarinet	C  Klarínett
+3466cce6	D  Synth & chip	D  Hljóðgervill og flaga
+3f6b8706	F  Music box solo	F  Spiladós
+cb0c3dee	Thank you for listening.	Takk fyrir að hlusta.
+0f5fd2d6	Keep listening :)	Haltu áfram að hlusta :)
+60d13910	Created by	Höfundur
+eaacb5da	Title	Titill
+a09d829a	A Light Left On	Ljós logar enn
+521acec4	System	Kerfi
+bb2e7917	Video	Vídeó
+2388c6fc	Fonts	Letur
+681e6913	Select	Velja
+cfd9f316	{0} selected	Valið ({0})

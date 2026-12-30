@@ -423,8 +423,8 @@ mod tests {
             let file = std::fs::read(dir.join(name)).unwrap();
             let mut demux = ft_media::open(Box::new(Arc::new(file)), name).unwrap();
             let mut decoder = Libs.make(demux.stream()).unwrap();
-            let rate = if ft_media::ALL_CODECS { 44100 } else { 22050 };
-            let frames = if ft_media::ALL_CODECS { 132680 } else { 66340 };
+            let rate = if ft_media::EXTENDED_AUDIO { 44100 } else { 22050 };
+            let frames = if ft_media::EXTENDED_AUDIO { 132680 } else { 66340 };
             let mut packet = vec![0; 8192];
             let mut out = vec![[0; 2]; 4096];
             let mut n = 0;
@@ -432,7 +432,7 @@ mod tests {
             while let Some(p) = demux.next(&mut packet).unwrap() {
                 let got = decoder.decode(&packet[..p.len], &mut out).unwrap();
                 assert_eq!(decoder.rate(), rate, "{name}");
-                assert_eq!(got, if ft_media::ALL_CODECS { 2048 } else { 1024 });
+                assert_eq!(got, if ft_media::EXTENDED_AUDIO { 2048 } else { 1024 });
                 signal |= out[..got].iter().any(|f| f[0] != 0);
                 n += got;
             }
@@ -454,7 +454,7 @@ mod tests {
             (include_bytes!("../../clips/tone-pro.wma"), "pro.wma", 9000),
             (include_bytes!("../../clips/tone.mpc"), "a.mpc", 9000),
         ] {
-            if !ft_media::ALL_CODECS && name == "pro.wma" {
+            if !ft_media::EXTENDED_AUDIO && name == "pro.wma" {
                 let result = ft_media::open(Box::new(Arc::new(file.to_vec())), name);
                 assert!(matches!(result, Err(Error::Unsupported(_))));
                 continue;
@@ -634,6 +634,72 @@ mod tests {
     }
     fn made(b: &[u8], name: &str, beside: Option<Arc<dyn ft_media::render::Beside>>) -> Res<Box<dyn Decoder>> {
         Libs.make(ft_media::open_with(Box::new(Arc::new(b.to_vec())), name, beside)?.stream())
+    }
+    /// A short MIPS-generated stereo ramp and one miniUSF overlay from tools/usf/fixtures.py.
+    /// The companion files only live through open. Cancellation still works after a seek.
+    #[test]
+    #[cfg(ft_render)]
+    fn usf_card_overlay_and_cancellation() {
+        use core::sync::atomic::{AtomicBool, Ordering};
+        struct Card {
+            new: bool,
+            mini: Vec<u8>,
+            base: Option<Vec<u8>>,
+            stop: AtomicBool,
+        }
+        impl ft_media::render::Beside for Card {
+            fn open(&self, name: &str) -> Res<Box<dyn ft_base::Source>> {
+                assert!(self.new);
+                let bytes = match name {
+                    ft_media::render::SELF => &self.mini,
+                    "shared.usflib" => self.base.as_ref().ok_or(Error::Missing)?,
+                    _ => return Err(Error::Missing),
+                };
+                Ok(Box::new(Arc::new(bytes.clone())))
+            }
+            fn new_console(&self) -> bool {
+                self.new
+            }
+            fn cancelled(&self) -> bool {
+                self.stop.load(Ordering::Acquire)
+            }
+        }
+        let le = |words: &[u32]| words.iter().flat_map(|n| n.to_le_bytes()).collect::<Vec<u8>>();
+        let mut mini = le(&[
+            0x21465350, 0x00000018, 0x00000000, 0x00000000, 0x00000000, 0x34365253, 0x00000004, 0x00001778, 0x254a0259,
+            0x00000000,
+        ]);
+        mini.extend_from_slice(b"[TAG]_lib=shared.usflib\nlength=6\nfade=0\n");
+        let library = le(&[
+            0x21465350, 0x00000098, 0x00000000, 0x00000000, 0x00000000, 0x34365253, 0x00000008, 0x00000000, 0x23d8a6c8,
+            0x00400000, 0x00000008, 0x00000048, 0x000f4240, 0x80001000, 0x00000064, 0x0000175c, 0x3c08a450, 0x240905f0,
+            0xad090010, 0x240a0000, 0x3c0b8000, 0x356b4000, 0x240c0200, 0x254a0185, 0x000a6c00, 0x000d6d03, 0x000d6c00,
+            0x000a8440, 0x00108503, 0x320effff, 0x01ae6825, 0xad6d0000, 0x258cffff, 0x1580fff5, 0x256b0004, 0x240f4000,
+            0xad0f0000, 0x240f0800, 0xad0f0004, 0x1000ffec, 0x00000000, 0x00000000,
+        ]);
+        let card = |new, base| Arc::new(Card { new, mini: mini.clone(), base, stop: AtomicBool::new(false) });
+        let open = |c: Arc<Card>| made(&mini, "Bravo.miniusf", Some(c));
+        assert!(matches!(open(card(false, None)), Err(Error::TooHeavy)));
+        assert!(matches!(open(card(true, None)), Err(Error::Missing)));
+        let live = card(true, Some(library));
+        let mut d = open(live.clone()).unwrap();
+        assert_eq!(d.frames(), Some(6 * 32_728));
+        let packet = |at: u64| [&at.to_le_bytes()[..], &1024u32.to_le_bytes()].concat();
+        let mut first = [[0; 2]; 1024];
+        assert_eq!(d.decode(&packet(0), &mut first), Ok(1024));
+        assert!(first.iter().any(|f| f[0] != 0 && f[0] != f[1]));
+        assert_eq!(d.ready(&packet(4 * 32_728)), Ok(false));
+        let mut more = [[0; 2]; 1024];
+        assert_eq!(d.decode(&packet(0), &mut more), Ok(1024));
+        assert_eq!(more, first);
+        live.stop.store(true, Ordering::Release);
+        assert!(d.ready(&packet(5 * 32_728)).is_err());
+        drop(d);
+        assert!(matches!(open(live.clone()), Err(Error::Stopped)));
+        live.stop.store(false, Ordering::Release);
+        let mut d = open(live).unwrap();
+        assert_eq!(d.decode(&packet(0), &mut more), Ok(1024));
+        assert_eq!(more, first);
     }
     #[test]
     fn logs_of_sound_chips() {

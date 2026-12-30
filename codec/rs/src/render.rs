@@ -41,6 +41,8 @@ mod linked {
         resize: Option<unsafe extern "C" fn(*mut c_void, *mut c_void, usize, usize) -> *mut c_void>,
         budget: usize,
         why: *mut c_int,
+        cancelled: Option<unsafe extern "C" fn(*mut c_void) -> c_int>,
+        cancel_user: *mut c_void,
     }
     extern "C" {
         fn rnd_open_with(kind: c_int, p: *const u8, len: usize, song: u32, rate: u32, o: *const Options)
@@ -74,6 +76,11 @@ mod linked {
         open: Vec<Box<dyn Source>>,
         /// The card said no, which is not the fault of the song
         failed: Option<Error>,
+    }
+    unsafe extern "C" fn cancelled(user: *mut c_void) -> c_int {
+        // The immutable Arc allocation stays alive through rnd_close, including failed seeks.
+        let whole = &*user.cast::<Whole>();
+        whole.beside.as_deref().is_some_and(Beside::cancelled) as c_int
     }
     // Both get the `Files` of the call of `rnd_open_with` that is going on, and names and places of the library.
     unsafe extern "C" fn open(user: *mut c_void, name: *const c_char, size: *mut u32) -> c_int {
@@ -147,6 +154,10 @@ mod linked {
     impl Render {
         pub fn open(s: &Stream) -> Res<Self> {
             let whole = s.whole.clone().ok_or(Error::Bad("computed music"))?;
+            let usf = whole.kind == ft_media::render::USF;
+            if usf && !whole.beside.as_deref().is_some_and(Beside::new_console) {
+                return Err(Error::TooHeavy);
+            }
             room::ask(SMALL)?;
             let mut name = Vec::new();
             name.try_reserve_exact(whole.name.len() + 1).map_err(|_| Error::NoMemory)?;
@@ -162,14 +173,19 @@ mod linked {
                 resize: Some(resize),
                 budget: 0,
                 why: &mut why,
+                cancelled: if usf { Some(cancelled) } else { None },
+                cancel_user: Arc::as_ptr(&whole).cast_mut().cast(),
             };
             let bytes = if whole.bytes.is_empty() { core::ptr::null() } else { whole.bytes.as_ptr() };
-            // `whole` lives as long as the song. The name, the files and `why` are only used during this call.
+            // `whole` lives as long as the song. The name, the file handles and `why` are only used during this call.
             let song = serial(|| unsafe {
                 rnd_open_with(whole.kind.into(), bytes, whole.bytes.len(), whole.song.into(), s.rate, &options)
             });
             let Some(song) = NonNull::new(song) else {
-                return Err(files.failed.unwrap_or(match why {
+                if usf && files.beside.as_deref().is_some_and(Beside::cancelled) {
+                    return Err(Error::Stopped);
+                }
+                return Err(files.failed.take().unwrap_or(match why {
                     1 => Error::NoMemory,
                     2 => Error::Missing,
                     3 => Error::Unsupported("computed music"),

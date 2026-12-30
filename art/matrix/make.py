@@ -12,7 +12,7 @@ import pack
 from parts import crate_mesh, spot
 from signs import Big, points, starter, star, tint
 
-INK, RUBBER, LCD, LIT, RED = '#132f26', '#253337', '#c8df92', '#e1ffa7', '#ff6926'
+INK, RUBBER, LCD, LIT, RED = '#132f26', '#253337', '#c4d993', '#d6efa1', '#ff6926'
 rng = np.random.default_rng(64)
 
 
@@ -31,7 +31,7 @@ def steel(w, h, base=(209, 214, 219), grain=1):
     z = x / 18
     brush = coarse[y, x // 18] * (1 - z % 1) + coarse[y, x // 18 + 1] * (z % 1)
     sheen = 13 * np.cos(4 * x / w + .7 * y / h - 1) + 6 * np.cos(10 * x / w) - 12 * y / h
-    return rgb(base + (sheen + grain * (brush * 6 + rng.normal(0, 2.3, x.shape)))[..., None])
+    return rgb(base + (sheen + grain * (brush * 4.6 + rng.normal(0, 1.5, x.shape)))[..., None])
 
 
 def panel(im, box, radius, colour, rim=None, width=1):
@@ -58,7 +58,11 @@ def display(im, box):
     # The inactive electrodes are only just visible.
     a = np.array(im)
     if r-x > 28:
-        a[y+3:b:3, x+3:r:3, :3] -= 8
+        # Front polariser and a fine shadow beneath the bevel.
+        a[y+3:b:3, x+3:r:3, :3] -= 5
+        for i in range(min(4,(b-y)//3)):
+            a[y+2+i,x+3:r-1,:3] -= (12-i*3)
+            a[y+3:b-1,x+2+i,:3] -= (8-i*2)
     im.paste(Image.fromarray(a))
 
 
@@ -201,8 +205,8 @@ def phones():
     a.box(16, 18, 18, 26).box(17, 18, 21, 20).oval(12, 24, 18, 28)
     m = (a.done() > .44).repeat(3, 0).repeat(3, 1)
     y, x = np.mgrid[:96, :96]
-    level = m * np.where((x%3 == 0) | (y%3 == 0), .7, 1.)
-    return rgb([194, 215, 134] - level[..., None] * [181, 179, 103])
+    level = np.where((x%3 == 0) | (y%3 == 0), .47*m, .055+.945*m)
+    return rgb([197, 217, 148] - level[..., None] * [166, 167, 110])
 
 
 def controls(g):
@@ -394,10 +398,10 @@ def disc():
     # Concentric tracks, a pressed hub and four diffraction fans of unequal width.
     y, x = np.mgrid[:128, :128] - 63.5
     r, a = np.hypot(x, y), np.arctan2(y, x)
-    stripe = np.sin(3*a + .17) ** 12
+    stripe = np.sin(3*a + .17 + r*.002) ** 16
     light = 35 * np.cos(2*a) + 4 * np.sin(5*r) + 9 * np.cos(8*a)
     colour = np.stack([np.sin(11*a + k) for k in (0, 2, 4)], 2)
-    im = rgb([161, 184, 196] + light[..., None] + stripe[..., None]*(45 + 65*colour))
+    im = rgb([161, 184, 196] + light[..., None] + stripe[..., None]*(38 + 48*colour))
     d = ImageDraw.Draw(im)
     for radius, c, width in [(63, '#263e48', 2), (60, '#edf8f5', 1), (55, '#7b9297', 1),
                              (28, '#6a798b', 1), (26, '#f9fafa', 1), (23, '#31464d', 5),
@@ -451,8 +455,13 @@ def cartridge():
     im.paste(steel(16, 158), (172, 6))
     for x in (174, 178, 182):
         line(im, [(x, 10), (x, 160)], '#707d81')
+    # Film rail, moulded catches and writing tab below the sleeve.
     for x in (12, 105):
         screw(im, x, 158)
+    for x in (24, 92):
+        panel(im, (x, 156, x+5, 162), 2, '#154041', '#62918b')
+    line(im, [(34,157),(83,157)], '#386b66')
+    line(im, [(34,158),(83,158)], '#477e72')
     panel(im, (10, 12, 115, 147), 3, '#1a3a3b')
     panel(im, (12, 14, 113, 145), 2, '#f9f3d9')
     line(im, [(15, 118), (109, 118)], '#403d3a')

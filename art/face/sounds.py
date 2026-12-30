@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: MIT
-"""The music of the opening: assets/face.fts, and app/banner.wav for the HOME menu.
+"""The music of the opening: assets/face.fts. Keep the R1 selection sound in app/banner.wav independent.
 
-The same music as in DSi and DS Fliptune. A warm A major chord for all the lines: it seeps in with the first of them, never
+The app uses the wider B mix of the same parts in brand/opening.wav. A warm A major chord for all the lines: it seeps in with the first of them, never
 breaks off and opens up slowly, fullest while the colours come. When the picture is complete two bells of the same chord ring,
 and all of it dies away. The notes and both instruments were made for this program.
 """
-import sys, wave
+import sys
 from pathlib import Path
 import numpy as np
 
@@ -87,14 +87,7 @@ def music():
 
 
 if __name__ == '__main__':
-    x = music()
     pack = sounds.Pack('face')
-    pack.add('MUSIC', x, RATE)
+    import intro
+    intro.music(pack, RATE)
     pack.save()
-    with wave.open(str(ROOT / 'app/banner.wav'), 'wb') as out:
-        # Two channels, as every banner has that is known to work. Both speakers together are 3 dB louder than one, which is taken
-        # back here: -19 LUFS, between the banners of other tools (-16 to -23). Whole lines of 32 bytes a channel: bannertool lays
-        # the channels one behind the other without a gap, and the console reads them in such lines.
-        x = np.append(x, np.zeros(-len(x) % 16))
-        out.setparams((2, 2, RATE, 0, 'NONE', ''))
-        out.writeframes(np.repeat(np.round(x * 32767 * 10 ** (-3 / 20)).astype('<i2'), 2).tobytes())

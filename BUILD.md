@@ -25,6 +25,17 @@ make -C ~/ctr/opendsp/library -j2
 bash codec/fetch.sh
 ```
 
+## Pinned USF input
+
+The New 3DS audio backend needs lazyusf2 revision `421f00bcaa1988b8e1825e91780129f24fbd1aa0`. Extract the matching `fliptune-3ds-1.1.27-source.zip` from the [release](https://github.com/auseong325-design/3DS-Fliptune/releases) to `$HOME/fliptune-source`. This is the offline source ZIP with `inputs/` at the top level. GitHub's automatic code archive only contains the checkout.
+
+```sh
+export USF_ARCHIVE="$HOME/fliptune-source/inputs/lazyusf2-421f00bcaa1988b8e1825e91780129f24fbd1aa0.tar.gz"
+echo "05bcfdcb28b6d63ff77773253849bdae40f38a5c9b998f9edf2a2696918526b4  $USF_ARCHIVE" | sha256sum -c -
+```
+
+If you prefer to build entirely from the offline ZIP, follow its top-level `BUILD.md`. It includes the pinned input archives used by `tools/rebuild.sh`.
+
 ## Test and build
 
 The default is `FT_CODECS=free`. See [formats](docs/FORMATS.md#public-and-full-builds) for the differences. For the full set of decoders, run `export FT_CODECS=all` before testing and building.
@@ -47,3 +58,11 @@ Cargo uses [Cargo.lock](Cargo.lock). The scripts verify the archives for FFmpeg 
 See [Installing](README.en.md#installing) for `dist/fliptune.3dsx` and `dist/fliptune.cia`. Keep the matching `dist/fliptune.elf` to interpret addresses in error reports. The fonts, pictures and sounds in `assets/` are ready to build. The release source ZIP also contains the original inputs for regenerating them and instructions for building offline.
 
 For extra tests that write scratch files, set `export CARGO_TARGET_DIR="$PWD/target"` first. The optional DSi compatibility tests need a separate DSi source checkout. Some artwork and measurement scripts use local Windows and WSL helpers that are omitted from the clone. The tests and builds above run without those helpers. [Test data](licenses/Tests.md) lists the generated inputs and where they came from.
+
+## The README opening
+
+From the project root run `bash tools/opening-gif.sh` with FFmpeg on your PATH. An optional first argument selects a different output file. The Rust example uses the same opening scene as the player and draws the box and lettering on one canvas. The 78 frames run once, in silence. The default output is `docs/images/opening.gif`.
+
+## Application and installation versions
+
+The application reports **1.1.27**. The CIA version field has only four bits for the last component. `tools/cia/title_version.py` maps this release to **1088 (1.4.0)**, above the previously installed 1.3.7 preview (1079). Test the mapping with `python3 -m unittest discover -s tools/cia`.

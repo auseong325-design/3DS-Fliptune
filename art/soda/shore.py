@@ -5,7 +5,7 @@ from paint import Art, screw, sparkle, chrome, ink, white, rand, rng
 
 
 def sea(a):
-    a.box(0,0,416,91,['0065b2','027cce','45bdee','81e8ff','d4fff9'])
+    a.box(0,0,416,91,['236797','287fbc','60b9dd','96dded','e1f8ed'])
     for x,y,w,h in [(193,71,42,11),(395,65,80,27),(330,76,49,6),(96,66,77,29)]:
         for j,c in enumerate(['82c8ec','d1effb','fffef0']):
             for i in range(25):
@@ -16,17 +16,17 @@ def sea(a):
             a.oval(x+rand(-w,w),y+rand(-3,3),rand(3,18),rand(.3,1.5),'e1f6fe')
     a.poly('4191b4',0,92,0,76,76,66,143,74,154,78,169,79,178,84,189,82,221,90,230,91)
     a.poly('216d96',0,91,0,78,160,83,177,87,193,86,210,91)
-    a.box(0,90,416,97,['005491','088cbc','07b5c4','53dfca','d5ffe8'])
+    a.box(0,90,416,97,['155579','147fa0','23a6ad','6ad7c2','c6f1d9'])
     a.box(0,89,416,.75,white)
     for i in range(530):
         y=rand(91,160)
-        a.oval(rand(0,416),y,rand(.35,8),rand(.1,.56),rng.choice(['9af9eb','d7fffb','0e9fc1','1794b9']))
+        a.oval(rand(0,416),y,rand(.4,6.2),rand(.1,.46),rng.choice(['9af9eb','d7fffb','0e9fc1','1794b9']))
     for j in (108,125,147):
         for x in range(0,416,2):
             y=j+2.5*math.sin(x*.051+j)+math.sin(x*.2+j)
             a.oval(x,y+1.5,2.3,1,'2ca7b0')
             a.oval(x,y,rand(1,5),rand(.3,1.6),'e5fff7')
-    a.box(0,162,416,78,['fffcd2','ffdf92','ffedb6','fbc277'])
+    a.box(0,162,416,78,['fff1c9','f4d593','ffe6b2','e8b67a'])
     for _ in range(1550):
         a.oval(rand(0,416),rand(162,240),rand(.25,1.15),rand(.12,.55),rng.choice(['e9a25f','fffbe2','de945f','ffdd8d']))
 
@@ -74,19 +74,19 @@ def wall():
 
 
 def radio(a):
-    a.oval(279,226,201,13,'bb7544')
-    a.oval(281,225,194,11,'734539')
-    for x,w in [(205,30),(363,24),(390,14)]:
+    a.oval(242,226,160,10,'ba8051')
+    a.oval(244,225,150,8,'7d503e')
+    for x,w in [(205,30),(354,21),(379,11)]:
         a.box(x,125,w,12,chrome,3)
         for i in range(x+2,x+w-1,2):
             a.line('183e55',.65,i,126,i,130)
     # Squared ends of a pocket receiver in an orange rubber jacket.
-    a.box(90,131,355,99,'754028',17)
-    a.box(88,128,353,100,['ffe985','ffaf27','ff9313','ff8913','de420b'],16)
-    a.box(89,129,352,96,['fffad8','ffce4c','ffa11c','ff6f10','c34213'],16)
-    a.box(91,131,349,92,['ffb527','ffc642','ff9a13','ff8512','fe6110'],15)
-    a.line('fffdd8',1,102,131,415,131)
-    for x in (100,):
+    a.box(90,131,313,99,'754028',17)
+    a.box(88,128,314,100,['ffe985','ffaf27','ff9313','ff8913','de420b'],16)
+    a.box(89,129,312,96,['fffad8','ffce4c','ffa11c','ff6f10','c34213'],16)
+    a.box(91,131,308,92,['f8b73d','fcc755','faa032','f38226','d85c21'],15)
+    a.line('fffdd8',1,102,131,385,131)
+    for x in (100,390):
         for y in (141,216):
             screw(a,x,y,2.35)
     # The speaker sits behind a separate punched plate.
@@ -95,14 +95,21 @@ def radio(a):
     a.oval(141,176,38.5,38.5,'015069')
     a.oval(141,176,37,37,'96e3d2')
     a.oval(141,176,36,36,'052d3d')
-    a.box(183,137,227,82,'ffde64',9)
-    a.box(183,136,227,81,'9c3e0f',9)
-    a.box(185,138,225,78,chrome,8)
-    a.box(187,140,222,74,'00394a',6)
-    a.box(189,142,220,70,['6bc4c2','dffff1','f3fff6','cff9e9','93e1d5'],4)
-    a.box(191,197,217,13,'074d61',2)
-    for x in range(195,408,4):
+    a.box(183,137,202,82,'ffde64',9)
+    a.box(183,136,202,81,'9c3e0f',9)
+    a.box(185,138,198,78,chrome,8)
+    a.box(187,140,194,74,'00394a',6)
+    a.box(189,142,190,70,['6bc4c2','dffff1','f3fff6','cff9e9','93e1d5'],4)
+    a.box(191,197,186,13,'074d61',2)
+    for x in range(195,376,4):
         a.box(x,199,.85,7 if (x-195)%20==0 else 3,'f8ffe9')
+    # Rubber corner guard and grip slots on the tuning side.
+    a.line('b75620',1.5,397,149,397,207)
+    for j in range(8):
+        y=156+6*j
+        a.box(388,y,7,1,'be591e')
+        a.box(388,y+1,7,1,'ffca69')
+    a.line('fffad6',.7,193,145,368,145)
     # A narrow bank of wet sand buries the lower edge.
     bank=[]
     for x in range(73,420,2):
@@ -126,7 +133,8 @@ def ice(a,x,y,k):
     a.poly('effff4',*points(-10,-4,1,-9,10,-4,-2,0))
     a.poly('b3eff3',*points(-6,-4,1,-7,7,-4,0,-2))
     a.line('ffffff',1,*points(-9,-3,-8,5,-2,8,-2,1,8,-3,7,4))
-    a.line('a6faff',1,*points(0,5,5,-1,3,5,7,2))
+    a.line('a6e8e3',.75,*points(0,5,4,1,6,3))
+    a.oval(x+2*k,y+6*k,1.05*k,.55*k,'e5fef4')
 
 
 def bottle(a):
@@ -157,19 +165,21 @@ def bottle(a):
     for i in range(8):
         u=math.pi*i/4
         a.line(white,1,36,174,36+9*math.cos(u),174+9*math.sin(u))
-    for i in range(45):
+    for i in range(28):
         u,y=rand(18,53),rand(144,214)
-        r=rand(.45,1.65)
+        r=rand(.4,1.3)
         a.oval(u,y,r,r*1.16,'007589' if not 158<y<189 else 'b2430e')
         a.oval(u-.2,y-.4,r*.75,r*.72,'a4ffff' if not 158<y<189 else 'ffcf63')
         a.oval(u-.39,y-.8,.44,.46,white)
     a.line('ffffff',1,19,158,19,183)
+    a.line('f9c576',1,57,161,57,184)
+    a.oval(x,174,1.5,1.5,'fffbe2')
     sparkle(a,27,97,4)
     sparkle(a,21,147,4.3)
     ice(a,64,212,1.14)
     ice(a,79,223,.97)
     ice(a,53,227,.71)
-    # A lost aluminium pull ring on the sand.
+    # A weathered pull tab catches the sun.
     a.oval(108,232,15,4,'aa6037')
     a.line('354454',9,98,232,114,228)
     a.line('fffbed',7.5,98,231,114,227)

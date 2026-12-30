@@ -155,6 +155,7 @@ ce27a3e0	Wheel	Olwyn
 98188795	Scene	Golygfa
 2d744d74	Cover	Clawr
 340bd0fa	Spectrum	Sbectrwm
+918559b0	Spectrogram	Sbectrogram
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Trebl
 295ca464	Vocal	Llais
@@ -191,6 +192,8 @@ feb2028f	Forward 5 s	Ymlaen 5 e
 8075716e	Search	Chwilio
 3afc8b1c	Screens off	Diffodd sgriniau
 ea86cb6b	Play on startup	Chwarae wrth gychwyn
+6d399eb8	Pause on unplug	Saib wrth ddatgysylltu
+e8568dca	Headset remote	Botymau clustffonau
 ce22a94c	Music	Cerddoriaeth
 dbdf6da9	Rescan card	Ailsganio’r cerdyn
 71d9be88	Toy leaflets	Taflenni teganau
@@ -277,6 +280,8 @@ fdf57905	{0} artist|{0} artists	{0} artist|{0} artist|{0} artist|{0} artist|{0} 
 1c2e4bb0	Too much for this 3DS: the sound skips	Gormod i’r 3DS hwn. Mae’r sain yn torri
 7205b718	No sound: restart the app	Dim sain. Ailgychwynnwch yr ap
 65e57abc	Paused: headphones unplugged	Saib · clustffonau wedi’u datgysylltu
+ee30a704	Mic for buttons · No recording	Meic ar gyfer botymau · Heb recordio
+12a132e1	Headset remote unavailable.	Botymau clustffonau ddim ar gael.
 129b1184	Paused: closed without headphones	Saib · caewyd heb glustffonau
 371743e5	Unpacking · {0}%	Yn dadbacio · {0}%
 7aa8ca53	Going to {0} · {1}%	Yn mynd i {0} · {1}%
@@ -360,6 +365,14 @@ ded6bd62	Tap a lens to look inside	Tapiwch lens i edrych i mewn
 85a7ef89	The last disc has the photos from the disposable camera	Ar y ddisg olaf mae’r lluniau o’r camera
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Canfod PC
+0832f58e	Pair PC	Paru PC
+216e86d7	Choose a PC	Dewis PC
+4333ef88	Compare the codes.	Cymharwch y codau.
+ace2db44	Approve on the PC.	Cymeradwywch ar y PC.
+4b5e8700	Saving pairing	Cadw’r paru
+c50f5a23	A  Retry	A  Ailgynnig
+b7f05159	A  Match	A  Cyd-fynd
+312da348	Not a PC link QR code.	Nid cod QR cysylltu PC.
 05024610	Check PC address	Gwirio cyfeiriad PC
 bfa0f815	PC address	Cyfeiriad PC
 a2755184	Finding a PC	Yn chwilio am PC…
@@ -386,16 +399,14 @@ b2741042	Pairing mismatch	Wedi paru â PC arall
 8111edb9	PC check failed	Methu gwirio PC
 94ba738f	Link error	Gwall cysylltu
 fb9bec77	Wi-Fi setup	Gosod Wi-Fi
-e49f9f1d	Open Fliptune on PC	Agor Fliptune ar PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Cyswllt
+1c67847a	Listen	Aros am 3DS
+f2476479	Pair SD	Paru SD
 6889b037	Same network as PC	Yr un rhwydwaith â’r PC
 fe0a355a	Enter PC address	Rhoi cyfeiriad PC
 08a4a8a1	Check paired PC	Gwirio’r PC wedi’i baru
 eff1bcbd	Then, on the PC	Ar y PC ar ôl ailgysylltu
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Cysoni ffeiliau
 4bc1c654	Wake PC	Deffro PC
 f9fe4959	Restart Fliptune	Ailgychwyn Fliptune
 8a09d020	Restart PC app	Ailgychwyn ap y PC
@@ -405,11 +416,9 @@ fed499df	Check SD card	Gwirio cerdyn SD
 22d7b86d	Reading pairing	Yn darllen y paru…
 f1132893	Paired PC	PC wedi’i baru
 d9ee79f0	Same network	Yr un rhwydwaith
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Drôr
 57ad8996	Tap the router	Tapio’r llwybrydd
 8d26e267	Tap Connect	Tapio Cysylltu
-4fbe3254	Open PC app	Agor ap y PC
 4799fe2c	Put SD in PC	Rhoi SD yn y PC
 d98cfe06	SD back in 3DS	SD yn ôl yn y 3DS
 f99456db	Turn 3DS on	Troi’r 3DS ymlaen
@@ -429,7 +438,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Yn cymharu rhestrau…
 20db550d	Waiting for files	Yn aros am ffeiliau…
 53107237	Song missing	Cân ar goll
-1d2ead66	PC app · Connect	Ap PC · Connect
 dfc1a913	Now playing	Yn chwarae
 e0c1e7b6	Turn on sharing	Galluogi rhannu
 51303b8e	No song	Dim cân
@@ -855,3 +863,23 @@ aef4c25e	Plays the music on your SD card	Chwarae’r gerddoriaeth ar eich cerdyn
 e0a01031	Typeface	Ffont
 c687d808	Dots	Dotiau
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Record newydd · Gosodiadau / Sain
+fa98ae58	Stop	Stopio
+c456e66d	Random	Ar hap
+37502d68	Credits Room	Ystafell gredydau
+449dec83	E  All together	E  Pawb ynghyd
+b1efa2bc	A  Electric piano	A  Piano trydan
+3d046676	B  Guitar & cello	B  Gitâr a sielo
+458a93f5	C  Clarinet	C  Clarinét
+3466cce6	D  Synth & chip	D  Synth a sglodyn
+3f6b8706	F  Music box solo	F  Blwch cerddoriaeth
+cb0c3dee	Thank you for listening.	Diolch am wrando.
+0f5fd2d6	Keep listening :)	Daliwch ati i wrando :)
+60d13910	Created by	Crëwyd gan
+eaacb5da	Title	Teitl
+a09d829a	A Light Left On	Golau yn Dal i Losgi
+521acec4	System	Cysawd
+bb2e7917	Video	Fideo
+2388c6fc	Fonts	Ffontiau
+681e6913	Select	Dewis
+cfd9f316	{0} selected	Wedi dewis {0}

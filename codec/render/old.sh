@@ -13,4 +13,4 @@ for n in "$@"; do
   ASAN_OPTIONS=quarantine_size_mb=16 DAMAGE=2500 timeout 180 "$r/asan/test" < "$r/fixtures/$n"
 done
 python3 codec/render/cost.py "$@"
-arm-none-eabi-size "$r"/arm/{emu68/*.o,vgm/atari.c.o,vgm/rad.cpp.o,vgm/lds.cpp.o,vgm/admod.cpp.o,vgm/d00.cpp.o,vgm/rix.cpp.o,vgm/{log,mdx,ym,spectrum,opl,rol,xad,cmf}.c.o,midi/dos.c.o,hively.c.o,hippel.c.o,tfmx.c.o,gme/sap.cpp.o,xmp/libxmp/loaders/{digi,ims,dt,mo3,dosmod,j2b,symmod}_load.c.o}
+arm-none-eabi-size "$r"/arm/{emu68/*.o,vgm/atari.c.o,vgm/rad.cpp.o,vgm/lds.cpp.o,vgm/admod.cpp.o,vgm/d00.cpp.o,vgm/rix.cpp.o,vgm/{log,mdx,ym,spectrum,opl,rol,xad,cmf}.c.o,midi/{dos,xmi}.c.o,hively.c.o,hively/{replay,waves}.c.o,hippel.c.o,tfmx.c.o,gme/sap.cpp.o,xmp/libxmp/loaders/{digi,ims,dt,mo3,dosmod,j2b,symmod}_load.c.o}

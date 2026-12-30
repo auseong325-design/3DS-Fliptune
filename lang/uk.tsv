@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Колесо
 98188795	Scene	Сцена
 2d744d74	Cover	Обкладинка
 340bd0fa	Spectrum	Спектр
+918559b0	Spectrogram	Спектрограма
 cf44c376	Bass	Баси
 11a8c3ba	Treble	Високі
 295ca464	Vocal	Вокал
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	Вперед на 5 с
 8075716e	Search	Пошук
 3afc8b1c	Screens off	Вимкнути екрани
 ea86cb6b	Play on startup	Грати при запуску
+6d399eb8	Pause on unplug	Пауза при від’єднанні
+e8568dca	Headset remote	Кнопки гарнітури
 ce22a94c	Music	Музика
 dbdf6da9	Rescan card	Перечитати карту
 71d9be88	Toy leaflets	Про іграшки
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	{0} виконавець|{0} виконавці|
 1c2e4bb0	Too much for this 3DS: the sound skips	3DS не встигає: звук переривається
 7205b718	No sound: restart the app	Немає звуку: перезапустіть програму
 65e57abc	Paused: headphones unplugged	Пауза: навушники від’єднано
+ee30a704	Mic for buttons · No recording	Мікрофон для кнопок · Без запису
+12a132e1	Headset remote unavailable.	Кнопки гарнітури недоступні.
 129b1184	Paused: closed without headphones	Пауза: консоль закрито без навушників
 371743e5	Unpacking · {0}%	Розпакування · {0}%
 7aa8ca53	Going to {0} · {1}%	Перехід до {0} · {1}%
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Торкніться лінзи, щоб за�
 85a7ef89	The last disc has the photos from the disposable camera	На останньому диску фото з камери
 6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
 b50fffad	Find PC	Знайти ПК
+0832f58e	Pair PC	З’єднати з ПК
+216e86d7	Choose a PC	Вибрати ПК
+4333ef88	Compare the codes.	Порівняйте коди.
+ace2db44	Approve on the PC.	Підтвердьте на ПК.
+4b5e8700	Saving pairing	Збереження пари
+c50f5a23	A  Retry	A  Ще раз
+b7f05159	A  Match	A  Збігаються
+312da348	Not a PC link QR code.	Не QR-код для зв’язку з ПК.
 05024610	Check PC address	Звірити адресу ПК
 bfa0f815	PC address	Адреса ПК
 a2755184	Finding a PC	Пошук ПК
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	У парі з іншим ПК
 8111edb9	PC check failed	Збій перевірки ПК
 94ba738f	Link error	Збій зв’язку
 fb9bec77	Wi-Fi setup	Параметри Wi-Fi
-e49f9f1d	Open Fliptune on PC	Відкрити Fliptune на ПК
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Під’єднати
+1c67847a	Listen	Чекати на 3DS
+f2476479	Pair SD	Прив’язати SD
 6889b037	Same network as PC	Та сама мережа, що й на ПК
 fe0a355a	Enter PC address	Ввести адресу ПК
 08a4a8a1	Check paired PC	Звірити ПК у парі
 eff1bcbd	Then, on the PC	На ПК після з’єднання
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Синхронізація файлів
 4bc1c654	Wake PC	Пробудити ПК
 f9fe4959	Restart Fliptune	Перезапустити Fliptune
 8a09d020	Restart PC app	Перезапуск на ПК
@@ -398,11 +409,9 @@ fed499df	Check SD card	Перевірити SD
 22d7b86d	Reading pairing	Читання даних пари
 f1132893	Paired PC	ПК у парі
 d9ee79f0	Same network	Та сама мережа
-9725d225	PC · Connect	ПК · Connect
 551dfce9	3DS · Drawer	3DS · Шухляда
 57ad8996	Tap the router	Торкніться роутера
 8d26e267	Tap Connect	Дотик: «Підключити»
-4fbe3254	Open PC app	Fliptune на ПК
 4799fe2c	Put SD in PC	Вставити SD у ПК
 d98cfe06	SD back in 3DS	SD назад у 3DS
 f99456db	Turn 3DS on	Увімкнути 3DS
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/с
 a981dd11	Comparing lists	Звірка списків
 20db550d	Waiting for files	Очікування файлів
 53107237	Song missing	Пісня відсутня
-1d2ead66	PC app · Connect	На ПК · Connect
 dfc1a913	Now playing	Зараз грає
 e0c1e7b6	Turn on sharing	Увімкнути передачу
 51303b8e	No song	Немає пісні
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	Відтворює музику з ка
 e0a01031	Typeface	Шрифт
 c687d808	Dots	Пікселі
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Нова платівка · Параметри / Звук
+fa98ae58	Stop	Стоп
+c456e66d	Random	Випадково
+37502d68	Credits Room	Зала титрів
+449dec83	E  All together	E  Усі разом
+b1efa2bc	A  Electric piano	A  Електропіаніно
+3d046676	B  Guitar & cello	B  Гітара й віолончель
+458a93f5	C  Clarinet	C  Кларнет
+3466cce6	D  Synth & chip	D  Синт і чип
+3f6b8706	F  Music box solo	F  Музична скринька
+cb0c3dee	Thank you for listening.	Дякуємо, що слухали.
+0f5fd2d6	Keep listening :)	Слухайте й надалі :)
+60d13910	Created by	Автор
+eaacb5da	Title	Назва
+a09d829a	A Light Left On	Вогник у темряві
+521acec4	System	Система
+bb2e7917	Video	Відео
+2388c6fc	Fonts	Шрифти
+681e6913	Select	Вибрати
+cfd9f316	{0} selected	Вибрано {0}

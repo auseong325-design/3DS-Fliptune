@@ -3,10 +3,16 @@
 # Names can repeat across the audio and film copies of FFmpeg. See NOTICES.md.
 
 libfliptune_app.a
+# New 3DS USF wrapper, lazyusf2 portable interpreter and RSP. See licenses/lazyusf2.txt.
+usf.c.o usf.o ai_controller.o alist.o alist_audio.o alist_naudio.o alist_nead.o audio.o barray.o cached_interp.o
+callbacks.o cart_rom.o cic.o cicx105.o cp0.o cp1.o exception.o game_controller.o hle.o hvqm.o interupt.o jpeg.o
+main.o memory.o mi_controller.o mp3.o musyx.o n64_cic_nus_6105.o pi_controller.o pif.o plugin.o pure_interp.o
+r4300.o r4300_core.o rdp_core.o rdram.o rdram_detection_hack.o re2.o recomp.o reset.o ri_controller.o rom.o
+rsp.o rsp_core.o savestates.o si_controller.o tlb.o util.o vi_controller.o
 vmdaudio.o dsicinaudio.o
 imc.o
 atari.c.o getea68.c.o inst68.c.o lines68.c.o
-log.c.o mdx.c.o ym.c.o spectrum.c.o opl.c.o rad.cpp.o lds.cpp.o admod.cpp.o rol.c.o d00.cpp.o rix.cpp.o xad.c.o cmf.c.o dos.c.o tfmx.c.o hippel.c.o hively.c.o compressed.c.o symmod_load.c.o j2b_load.c.o dosmod_load.c.o mo3_load.c.o ims_load.c.o digi_load.c.o dt_load.c.o
+log.c.o mdx.c.o ym.c.o spectrum.c.o opl.c.o rad.cpp.o lds.cpp.o admod.cpp.o rol.c.o d00.cpp.o rix.cpp.o xad.c.o cmf.c.o dos.c.o xmi.c.o tfmx.c.o hippel.c.o hively.c.o replay.c.o waves.c.o compressed.c.o symmod_load.c.o j2b_load.c.o dosmod_load.c.o mo3_load.c.o ims_load.c.o digi_load.c.o dt_load.c.o
 # OpenJPEG, the allocation bridge, J40 and the AVIF wrapper. crates/image/build.rs names objects by bit depth.
 photo_bio_0.o photo_cio_0.o photo_dwt_0.o photo_event_0.o photo_function_list_0.o
 photo_ht_dec_0.o photo_image_0.o photo_invert_0.o photo_j2k_0.o photo_jp2_0.o
@@ -136,8 +142,8 @@ ecdh.o ecdsa.o ecp.o ecp_curves.o gcm.o hmac_drbg.o md.o oid.o pk.o pk_ecc.o pk_
 platform_util.o sha256.o ssl_ciphersuites.o ssl_client.o ssl_msg.o ssl_tls.o ssl_tls12_client.o x509.o x509_crt.o
 libctru.a
 ac.o sslc.o soc_addglobalsocket.o soc_bind.o soc_closesocket.o soc_getipinfo.o soc_getnetworkopt.o
-soc_getsockopt.o soc_inet_pton.o soc_init.o soc_poll.o soc_recv.o soc_recvfrom.o soc_send.o soc_sendto.o
-3dslink.o allocateHeaps.o appExit.o appInit.o apt.o archive_dev.o cam.o
+soc_getpeername.o soc_getsockopt.o soc_inet_pton.o soc_init.o soc_poll.o soc_recv.o soc_recvfrom.o soc_send.o soc_sendto.o
+3dslink.o allocateHeaps.o appExit.o appInit.o apt.o archive_dev.o cam.o cdcchk.o
 cfgu.o csnd.o ctru_exit.o ctru_init.o decode_utf16.o decode_utf8.o dsp.o
 encode_utf16.o encode_utf8.o env.o error.o fs.o gfx.o gpu.o
 gspgpu.o gsplcd.o gx.o gxqueue.o hid.o initArgv.o irrst.o
@@ -179,6 +185,8 @@ unwind-arm.o libunwind.o pr-support.o
 _paritysi2.o _popcountsi2.o _sync_dmb.o
 
 libm.a
+# Newlib floating-point environment for R4300 conversions.
+libm_a-fesetround.o
 libm_a-e_log10.o libm_a-w_log10.o
 # Newlib single precision hypotf used in J40.
 libm_a-wf_hypot.o libm_a-ef_hypot.o

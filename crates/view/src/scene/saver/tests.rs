@@ -259,6 +259,10 @@ fn nothing_changed_nothing_drawn() {
     };
     for kind in Kind::ALL {
         for (i, state) in [Playing::Yes, Playing::Paused].into_iter().enumerate() {
+            // Exercise both water modes under the same draw and wake budgets.
+            if kind == Kind::Water {
+                d.demo.status.sleep = (i == 0).then_some(37);
+            }
             (d.demo.state, d.demo.ms) = (state, 10_000);
             let mut s = d.fresh(kind);
             let (mut drawn, mut ms) = (0, 0);

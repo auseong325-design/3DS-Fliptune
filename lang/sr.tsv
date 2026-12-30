@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Точак
 98188795	Scene	Сцена
 2d744d74	Cover	Омот
 340bd0fa	Spectrum	Спектар
+918559b0	Spectrogram	Спектрограм
 cf44c376	Bass	Бас
 11a8c3ba	Treble	Високи
 295ca464	Vocal	Вокал
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	Напред 5 с
 8075716e	Search	Тражи
 3afc8b1c	Screens off	Угаси екране
 ea86cb6b	Play on startup	Пусти при покретању
+6d399eb8	Pause on unplug	Пауза при ископчавању
+e8568dca	Headset remote	Тастери слушалица
 ce22a94c	Music	Музика
 dbdf6da9	Rescan card	Освежи картицу
 71d9be88	Toy leaflets	Упутства
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} извођач|{0} извођача|{0} из
 1c2e4bb0	Too much for this 3DS: the sound skips	Звук прескаче: 3DS је преоптерећен
 7205b718	No sound: restart the app	Нема звука: поново покрените апликацију
 65e57abc	Paused: headphones unplugged	Пауза: слушалице су ископчане
+ee30a704	Mic for buttons · No recording	Микрофон за тастере · Без снимања
+12a132e1	Headset remote unavailable.	Тастери слушалица нису доступни.
 129b1184	Paused: closed without headphones	Пауза: конзола затворена без слушалица
 371743e5	Unpacking · {0}%	Распакивање · {0}%
 7aa8ca53	Going to {0} · {1}%	Прелазак на {0} · {1}%
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Додирните сочиво за погл
 85a7ef89	The last disc has the photos from the disposable camera	На последњем колуту су слике из фотоапарата
 6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
 b50fffad	Find PC	Нађи PC
+0832f58e	Pair PC	Упари PC
+216e86d7	Choose a PC	Изабери PC
+4333ef88	Compare the codes.	Упореди кодове.
+ace2db44	Approve on the PC.	Потврди на PC-ју.
+4b5e8700	Saving pairing	Чување упаривања
+c50f5a23	A  Retry	A  Понови
+b7f05159	A  Match	A  Исти су
+312da348	Not a PC link QR code.	Није QR за везу са PC-јем.
 05024610	Check PC address	Провери адресу PC-ја
 bfa0f815	PC address	Адреса PC-ја
 a2755184	Finding a PC	Тражим PC…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Упарен други PC
 8111edb9	PC check failed	Грешка провере PC-ја
 94ba738f	Link error	Грешка везе
 fb9bec77	Wi-Fi setup	Подеси Wi-Fi
-e49f9f1d	Open Fliptune on PC	Отвори Fliptune на PC-ју
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Повежи
+1c67847a	Listen	Чекај 3DS
+f2476479	Pair SD	Упари SD
 6889b037	Same network as PC	Иста мрежа као PC
 fe0a355a	Enter PC address	Унеси адресу PC-ја
 08a4a8a1	Check paired PC	Провери упарени PC
 eff1bcbd	Then, on the PC	На PC-ју по повезивању
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Усклађивање фајлова
 4bc1c654	Wake PC	Пробуди PC
 f9fe4959	Restart Fliptune	Поново покрени Fliptune
 8a09d020	Restart PC app	Поново отвори на PC-ју
@@ -403,11 +414,9 @@ fed499df	Check SD card	Провери SD картицу
 22d7b86d	Reading pairing	Читам упаривање…
 f1132893	Paired PC	Упарени PC
 d9ee79f0	Same network	Иста мрежа
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Фиока
 57ad8996	Tap the router	Додирни рутер
 8d26e267	Tap Connect	Додирни Повежи
-4fbe3254	Open PC app	Отвори PC програм
 4799fe2c	Put SD in PC	Убаци SD у PC
 d98cfe06	SD back in 3DS	SD назад у 3DS
 f99456db	Turn 3DS on	Укључи 3DS
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/с
 a981dd11	Comparing lists	Поредим спискове…
 20db550d	Waiting for files	Чекам фајлове…
 53107237	Song missing	Нема песме
-1d2ead66	PC app · Connect	Програм на PC-ју · Connect
 dfc1a913	Now playing	Сада свира
 e0c1e7b6	Turn on sharing	Укључи дељење
 51303b8e	No song	Без песме
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Пушта музику са SD кар�
 e0a01031	Typeface	Фонт
 c687d808	Dots	Тачке
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Нова плоча · Поставке / Звук
+fa98ae58	Stop	Заустави
+c456e66d	Random	Насумично
+37502d68	Credits Room	Сала аутора
+449dec83	E  All together	E  Сви заједно
+b1efa2bc	A  Electric piano	A  Електрични клавир
+3d046676	B  Guitar & cello	B  Гитара и виолончело
+458a93f5	C  Clarinet	C  Кларинет
+3466cce6	D  Synth & chip	D  Синт и чип
+3f6b8706	F  Music box solo	F  Музичка кутија
+cb0c3dee	Thank you for listening.	Хвала на слушању.
+0f5fd2d6	Keep listening :)	Слушајте и даље :)
+60d13910	Created by	Аутор
+eaacb5da	Title	Наслов
+a09d829a	A Light Left On	Светло још гори
+521acec4	System	Систем
+bb2e7917	Video	Видео
+2388c6fc	Fonts	Фонтови
+681e6913	Select	Изабери
+cfd9f316	{0} selected	Изабрано ({0})

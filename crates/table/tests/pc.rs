@@ -35,6 +35,7 @@ fn real_adapter() {
         .arg(std::env::var("LINK_TEST").unwrap())
         .arg("page")
         .arg(std::fs::read_to_string("/proc/sys/kernel/random/uuid").unwrap().trim())
+        .arg("controls")
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()
@@ -77,13 +78,35 @@ fn real_adapter() {
     let mut player = Device::open(w, &disk, true, clock, |_| 1234).unwrap();
     let mut link = Link::new(tls, &disk, &mut player, &pair, Ipv4Addr::LOCALHOST, Ipv4Addr::LOCALHOST, 0).unwrap();
     let (mut changed, mut played, mut cover, mut words, mut note) = (false, false, false, false, false);
+    let mut controls = 0;
     let start = Instant::now();
     while link.view().end.is_none() && start.elapsed().as_secs() < 60 {
         while let Some(n) = desk.news.take() {
             match n {
                 News::Changed => changed = true,
                 News::Track(path, true) => played = path == "/3ds/Fliptune/music/page.flac",
-                News::Hello(_) => assert!(desk.keys.put(Key::Seek(8765)).is_ok()),
+                News::Play(state, can, _, _, length, output) if controls < 8 => {
+                    let key = match (controls, state, can, length, output) {
+                        (0, 0, 0, 0, 31) => Key::Volume(1),
+                        (1, 0, 0, 0, 34) => Key::Mute,
+                        (2, 0, 0, 0, 162) => Key::Volume(-1),
+                        (3, 3, 14, 0, 31) => Key::Play,
+                        (4, 1, 15, 122000, 31) => Key::Pause,
+                        (5, 2, 15, 122000, 31) => Key::Seek(8000),
+                        (6, 2, 15, 120000, 31) => Key::Next,
+                        (7, 1, 15, 121000, 31) => Key::Previous,
+                        other => panic!("unexpected PC response: {other:?}"),
+                    };
+                    assert!(desk.keys.put(key).is_ok());
+                    controls += 1;
+                }
+                News::Song(_, _, _, _) | News::Lyrics(_) | News::Cover(_) if controls < 8 => {
+                    panic!("received unrequested PC metadata")
+                }
+                News::Song(_, title, _, _) => {
+                    assert_eq!(title,"노래");
+                    assert!(desk.keys.put(Key::Seek(8765)).is_ok());
+                }
                 News::Cover(b) => cover = b.len() == 96 * 96 * 2,
                 News::Lyrics(lines) => words = lines.len() == 2,
                 News::Note(_, saved) => note = saved,
@@ -102,6 +125,7 @@ fn real_adapter() {
     tx.join().unwrap();
     rx.join().unwrap();
     assert!(pc.wait().unwrap().success());
+    assert_eq!(controls, 8);
     assert!(changed && played && cover && words && note, "{changed} {played} {cover} {words} {note}");
     assert_eq!(Book::load(&card, clock()).unwrap().resume.unwrap().at, 6789);
 }

@@ -26,12 +26,18 @@ use ft_view::{
 mod camera;
 mod print;
 mod ticket;
+pub(crate) use camera::scan_screen;
 use camera::From;
+pub(crate) use print::preview;
 use ticket::{Parts, Ticket};
 #[cfg(test)]
 mod tests;
 pub fn new() -> Box<dyn Toy> {
     Box::<Till>::default()
+}
+fn for_router(text: &str) -> bool {
+    let s = text.trim_start_matches(|c: char| c.is_whitespace() || c == '\u{feff}');
+    s.get(..ft_link::INVITE_FAMILY.len()).is_some_and(|v| v.eq_ignore_ascii_case(ft_link::INVITE_FAMILY))
 }
 fn save_note(fs: &dyn ft_base::Files, date: ft_base::Date, text: &str) -> Res<()> {
     let mut note = store::create(fs, date, "txt")?;
@@ -57,6 +63,7 @@ enum Mode {
     Live,
     Photo,
     Paper,
+    Router,
     Code,
     Edit,
 }
@@ -180,6 +187,7 @@ impl Till {
         use Key::*;
         match self.mode {
             Mode::Live => &[Read, Swap, Photo, Make],
+            Mode::Router => &[Done],
             Mode::Photo if self.status == Status::Looking => &[Done],
             Mode::Photo => &[Photo, Done],
             Mode::Edit => &[Undo, Paste, Code],
@@ -198,6 +206,7 @@ impl Till {
     fn places(&self) -> &'static [Rect] {
         match self.mode {
             Mode::Edit => &EDIT,
+            Mode::Router => &THREE[2..],
             Mode::Code if self.status == Status::Empty => &THREE[2..],
             Mode::Code if self.codes.len() > 1 => &BACK,
             Mode::Code => &BACK[1..2],
@@ -258,7 +267,7 @@ impl Till {
                 self.saved = false;
                 self.change(Mode::Live)
             }
-            Mode::Code => {
+            Mode::Code | Mode::Router => {
                 self.clean_code();
                 let to = self.return_to.take();
                 if to == Some(Mode::Paper) {
@@ -285,7 +294,22 @@ impl Till {
             self.resume_at = now.saturating_add(1500);
         }
     }
+    // A PC invitation carries a one-use credential. Never print it, put it
+    // on the clipboard, or return it to the page that asked for a scan.
+    fn router(&mut self, to: Option<Mode>, out: &mut Vec<Intent>) {
+        self.close_eye(out);
+        self.clean_code();
+        self.ticket = None;
+        self.codes.clear();
+        self.return_to = to;
+        self.change(Mode::Router);
+    }
     fn print(&mut self, r: Read, m: &Moment, i: &Input, out: &mut Vec<Intent>) {
+        if for_router(&r.text) {
+            self.router(Some(Mode::Live), out);
+            self.hand.ignore(i.now);
+            return;
+        }
         let ticket = Ticket::new(r, m.model.words());
         if self.mode == Mode::Live {
             self.absent_since = None;
@@ -379,6 +403,10 @@ impl Till {
         }
         let mut r = Read::default();
         r.text = s;
+        if for_router(&r.text) {
+            self.router((self.mode == Mode::Edit).then_some(Mode::Edit), out);
+            return;
+        }
         self.ticket = Some(Ticket::new(r, &ft_view::words::ENGLISH));
         self.display(out)
     }

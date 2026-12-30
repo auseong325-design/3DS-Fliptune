@@ -151,6 +151,7 @@ ce27a3e0	Wheel	ホイール
 98188795	Scene	シーン
 2d744d74	Cover	ジャケット
 340bd0fa	Spectrum	スペアナ
+918559b0	Spectrogram	スペクトログラム
 cf44c376	Bass	低音
 11a8c3ba	Treble	高音
 295ca464	Vocal	ボーカル
@@ -187,6 +188,8 @@ feb2028f	Forward 5 s	5秒進む
 8075716e	Search	検索
 3afc8b1c	Screens off	画面オフ
 ea86cb6b	Play on startup	起動時に再生
+6d399eb8	Pause on unplug	イヤホンを抜くと停止
+e8568dca	Headset remote	イヤホンリモコン
 ce22a94c	Music	音楽
 dbdf6da9	Rescan card	再スキャン
 71d9be88	Toy leaflets	おもちゃの説明書
@@ -273,6 +276,8 @@ fdf57905	{0} artist|{0} artists	歌手{0}組
 1c2e4bb0	Too much for this 3DS: the sound skips	本体の負荷が高く音が途切れます
 7205b718	No sound: restart the app	音が出ません · アプリを再起動
 65e57abc	Paused: headphones unplugged	イヤホンが抜けたため一時停止
+ee30a704	Mic for buttons · No recording	ボタン検出にマイクを使用 · 録音なし
+12a132e1	Headset remote unavailable.	イヤホンリモコンが使えません。
 129b1184	Paused: closed without headphones	イヤホンなしで本体を閉じたため一時停止
 371743e5	Unpacking · {0}%	展開中 · {0}%
 7aa8ca53	Going to {0} · {1}%	{0}へ移動中 · {1}%
@@ -356,6 +361,14 @@ ded6bd62	Tap a lens to look inside	レンズをタッチすると、中をのぞ
 85a7ef89	The last disc has the photos from the disposable camera	最後のディスクにはカメラの写真がある
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	PCを探す
+0832f58e	Pair PC	PCを登録
+216e86d7	Choose a PC	PCを選ぶ
+4333ef88	Compare the codes.	番号を確認してください。
+ace2db44	Approve on the PC.	PCで接続を認めてください。
+4b5e8700	Saving pairing	登録を保存中
+c50f5a23	A  Retry	A  再試行
+b7f05159	A  Match	A  番号が一致
+312da348	Not a PC link QR code.	PC接続用のQRコードではありません。
 05024610	Check PC address	アドレス確認
 bfa0f815	PC address	PCのアドレス
 a2755184	Finding a PC	PCを検索中
@@ -382,16 +395,14 @@ b2741042	Pairing mismatch	別のPCに登録済み
 8111edb9	PC check failed	PCの確認に失敗
 94ba738f	Link error	通信エラー
 fb9bec77	Wi-Fi setup	初回Wi-Fi接続
-e49f9f1d	Open Fliptune on PC	PCでFliptuneを起動
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · 接続
+1c67847a	Listen	待ち受け開始
+f2476479	Pair SD	SDを登録
 6889b037	Same network as PC	PCと同じネットワーク
 fe0a355a	Enter PC address	PCのアドレスを入力
 08a4a8a1	Check paired PC	登録したPCを確認
 eff1bcbd	Then, on the PC	再接続後にPCで操作
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	ファイル同期
 4bc1c654	Wake PC	PCのスリープを解除
 f9fe4959	Restart Fliptune	Fliptuneを再起動
 8a09d020	Restart PC app	PCアプリを再起動
@@ -401,11 +412,9 @@ fed499df	Check SD card	SDカードを確認
 22d7b86d	Reading pairing	登録情報を読み込み中
 f1132893	Paired PC	登録したPC
 d9ee79f0	Same network	同じネットワーク
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · 引き出し
 57ad8996	Tap the router	ルーターをタッチ
 8d26e267	Tap Connect	「接続」をタッチ
-4fbe3254	Open PC app	PCアプリを起動
 4799fe2c	Put SD in PC	SDをPCに挿す
 d98cfe06	SD back in 3DS	SDを本体に戻す
 f99456db	Turn 3DS on	本体の電源を入れる
@@ -425,7 +434,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	リストを照合中
 20db550d	Waiting for files	ファイル待ち
 53107237	Song missing	曲がありません
-1d2ead66	PC app · Connect	PCアプリ · Connect
 dfc1a913	Now playing	再生中の曲
 e0c1e7b6	Turn on sharing	本体への送信をオン
 51303b8e	No song	曲なし
@@ -851,3 +859,23 @@ aef4c25e	Plays the music on your SD card	SDカードの音楽を再生
 e0a01031	Typeface	書体
 c687d808	Dots	ドット
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	新しいレコード · 設定 / サウンド
+fa98ae58	Stop	停止
+c456e66d	Random	ランダム
+37502d68	Credits Room	クレジットルーム
+449dec83	E  All together	E  みんなで合奏
+b1efa2bc	A  Electric piano	A  電子ピアノ
+3d046676	B  Guitar & cello	B  ギターとチェロ
+458a93f5	C  Clarinet	C  クラリネット
+3466cce6	D  Synth & chip	D  シンセとチップ
+3f6b8706	F  Music box solo	F  オルゴール独奏
+cb0c3dee	Thank you for listening.	聴いてくれてありがとう。
+0f5fd2d6	Keep listening :)	これからも聴いてね :)
+60d13910	Created by	制作
+eaacb5da	Title	タイトル
+a09d829a	A Light Left On	消えない灯り
+521acec4	System	システム
+bb2e7917	Video	ビデオ
+2388c6fc	Fonts	フォント
+681e6913	Select	選択
+cfd9f316	{0} selected	{0}曲選択中

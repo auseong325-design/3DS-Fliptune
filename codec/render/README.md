@@ -5,7 +5,7 @@
 
 |번호|폴더|파일|무엇|
 |---:|---|---|---|
-|1|`xmp/`|mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0–3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm|트래커|
+|1|`xmp/`, `hively/`|mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0–3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm|트래커|
 |2|`midi/`|mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp|MIDI, Recomposer|
 |3|`gme/`|nsf nsfe gbs spc hes ay sap kss|패미컴, 게임보이, 슈퍼패미컴, PC 엔진, 스펙트럼, 아타리, MSX|
 |4|`vgm/`|vgm vgz gym s98 mdx ym vtx dro cmf|사운드 칩에 쓴 값의 기록|
@@ -13,6 +13,24 @@
 |7|`sdat/`|sdat sseq ncsf minincsf 2sf mini2sf|닌텐도 DS|
 |8|`gsf/`|gsf minigsf|게임보이 어드밴스|
 |9|`psf/`|psf minipsf|플레이스테이션 1|
+
+## DS·DSi판과 공유하는 시험
+
+아래 두 명령은 3DS 저장소 루트에서 실행한다. 첫 명령은 원본 회귀 시험의 목록만 읽고 두 번째는 콘솔 음원 파일과 기대값만 만든다. 컴파일이나 디코더 실행은 없다. 별도 체크아웃에서는 첫 번째 경로를 DS·DSi의 `player/tests/formats` 폴더로 바꾼다.
+
+```sh
+ds=../../release-054/src/player/tests/formats
+python3 -B codec/render/suite.py "$ds" --list mdx sap_more s98 xmi hvl
+python3 -B tools/test_console_streams.py --ds-formats "$ds" --fixtures-only
+```
+
+실행 검증 시 `FT_DS_TESTS`에 위 폴더의 절대 경로를 지정하고 `bash codec/render/suite.sh mdx sap_more s98 xmi hvl`로 호스트와 ASan 시험을 실행한다. 기본 시험은 DS·DSi 기준 표본과 비교하고, `HERE=1`을 더하면 3DS의 32,728 Hz를 사용한다. 콘솔 녹음은 두 번째 명령의 `--fixtures-only`를 `--record /path/to/examples/record`로 바꿔 3DS 판독기의 출력과 비교한다.
+
+- MDX의 9·16파트 악보는 PDX의 ADPCM 두 음을 동시에 낼 수 있다. 소프트웨어 LFO와 페이드는 근삿값이다.
+- S98은 비압축 v1·v3와 v2 기기 표를 읽는다. 같은 칩을 두 개까지 쓰며 클록과 채널 마스크를 분리한다.
+- SAP는 구형 M, COVOX D600과 R의 두 가지 헤더 끝을 읽는다. AHX와 HVL은 [합성기 설명](hively/README.md)의 기준값으로 대조한다.
+- XMIDI는 XDIR가 있는 곡 목록과 바로 시작하는 FORM·CAT XMID를 읽는다. 중첩 유한 반복은 8단, 무한 반복은 한 구간까지다.
+
 
 6은 비어 있다. SDAT 안의 스트림은 `crates/media/src/sdat.rs`가 STRM 디코더로 넘긴다. 확장자 목록은
 `crates/media/src/render.rs`의 `TYPES`, 라이브러리가 읽는 제목과 가수는 `chips.rs`에 있다.
@@ -44,7 +62,7 @@
 |NSF, HES, KSS 등|`곡.m3u`: 제목과 길이|
 |SID|`Songlengths.md5`: 길이. 앱은 곡의 폴더부터 위로 올라가며 폴더와 그 안의 `DOCUMENTS`를 본다|
 |SSEQ|`곡.sbnk`와 `곡.swar`, 아니면 `곡.sdat`, 아니면 이 악보가 든 폴더의 SDAT(`*0.sdat`–`*3.sdat`: 앞의 네 개)|
-|2SF, NCSF, GSF, PSF|`_lib`, `_lib2` …에 적힌 이름|
+|2SF, NCSF, GSF, PSF, USF|`_lib`, `_lib2` …에 적힌 이름|
 
 ### 길이
 
@@ -86,7 +104,7 @@ New 모델은 클록이 세 배이고 앱이 끊김을 보면 빠른 클록으�
 
 ### 빠진 것
 
-- PSF2, S98 v2, HES 외부 CD-DA 트랙, AY의 ZXAYEMUL이 아닌 파일
+- PSF2, 압축된 S98과 일부 v2 변형, HES 외부 CD-DA 트랙, AY의 ZXAYEMUL이 아닌 파일
 - 14 MB가 넘는 GSF
 - SID의 BASIC 곡, 6581 필터의 일그러짐
 - VGM의 YM2608 리듬 음은 저작물이라 우리가 만든 소리로 대신한다
@@ -198,7 +216,7 @@ New 기종의 별도 비용 시험에는 [Highly Theoretical](https://github.com
 44.1 kHz에서 직접 만든 반복 파형을 16개와 32개 채널에 서로 다른 속도로 걸고, 첫 128프레임 이후 1024프레임을
 계산했다. DSF용 AICA와 제자리 분기 중인 ARM 코어가 초당 194.8, 340.5백만 명령(60.6%, 105.9%)을 썼다.
 SSF용 SCSP만으로 141.8, 296.7백만(44.1%, 92.3%)이었다. 이 값에는 68000이 빠졌다. 두 시험 모두 실제 곡이나
-PSF 파일을 읽은 결과가 아니다. New 전용 확장자도 등록하지 않았다.
+PSF 파일을 읽은 결과가 아니다. SSF와 DSF용 확장자는 등록하지 않았다.
 
 `old_compare.py`의 두 번째 인자는 선택 사항이다. NOTICES.md의 ayumi 경로를 주면 S98·YM·YM3·VTX 시험에
 사용한 발진기 설정과 같은 첫 음을 ayumi에 직접 지정해 주파수를 비교한다. 독립 파일 파싱 시험과 구분한다.
@@ -206,3 +224,16 @@ MPTM은 IT 호환 부분만 읽으며, CMF의 기본 악기 대신 자체 FM 음
 소리가 처음부터 들었을 때와 다를 수 있다. YM 이름은 Atari ST, VTX 이름은 CP866으로 읽고 유효한 UTF-8을 우선한다.
 
 `bash codec/render/packed_samples.sh`는 ffmpeg로 펄스를 압축해 앱과 같은 libdec를 붙여 검사한다. libopenmpt와 첫 음을 대조했다. MO3의 MP3는 164.5/164.5 Hz, Vorbis는 164.75/164.75 Hz다.
+
+## New 3DS와 New 2DS XL의 USF
+
+PSF 0x21의 음악 프로그램을 본체에서 실행한다. miniUSF 파일이 가리키는 공용 파일과 하위 폴더를 원래대로 유지한다.
+곡 이름과 길이는 외부 파일을 열지 않고 읽는다. 재생할 때는 공용 파일부터 읽은 다음 곡마다 달라지는 부분을 덮어 쓴다.
+실행에 필요한 저장 상태와 ROM의 사용 중인 페이지만 남기고 SD 파일은 닫는다.
+폴더 이동이나 곡 전환으로 요청이 바뀌면 읽기와 연산을 중단할 수 있다. 뒤로 탐색할 때는 초기 상태부터 다시 계산한다.
+
+곡마다 계산량과 필요한 메모리가 다르다. USF 렌더러의 할당 상한은 48 MiB이며 실행할 수 없는 프로그램은 건너뛴다.
+실제 재생에 필요한 시간은 최초 초기화, 오디오 명령의 종류와 호출 빈도, 출력 주파수에 따라 다르다.
+[재현 시험](../../tools/usf/README.md)은 직접 만든 신호로 ARM과 호스트의 재생, 탐색, 취소와 오류 복구를 검사한다.
+개발용 호스트 라이브러리는 `bash codec/render/build.sh share`로 만든다. 콜백 구조가 달라져
+`~/ctr/codec/host/render-usf-v1/`에 설치한다. 개인 빌드의 `FT_RENDER_LIB`에는 같은 소스에서 만든 라이브러리를 지정한다.

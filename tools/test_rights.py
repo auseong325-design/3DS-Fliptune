@@ -16,6 +16,14 @@ class Rights(unittest.TestCase):
         self.root = Path(temp.name)
         self.notices = rights.read(rights.ROOT / "NOTICES.md")
 
+    def test_codec_credits_match_the_settings(self):
+        prefix = "credit missing in notices or settings for "
+        def missing(notices):
+            return [s[len(prefix):] for s in rights.inventory(rights.ROOT, notices) if s.startswith(prefix)]
+        self.assertEqual(missing(self.notices), [])
+        for key in ("HVL", "MDX", "vgmstream"):
+            self.assertIn(key, missing(self.notices.replace(key, "")))
+
     def test_new_link_inputs(self):
         path = self.root / "link.map"
         path.write_text("LOAD libother.a\n0x00100000 ff_other_decoder\nlibfliptune_app.a(another.o)\n",
@@ -28,11 +36,12 @@ class Rights(unittest.TestCase):
     def test_decoder_inventory_matches_the_edition(self):
         path = self.root / "link.map"
         path.write_text("0x00100000 ff_wmapro_decoder\n0x00100004 ftv_ff_h264_decoder\n", encoding="utf-8")
-        for choice in ["free", "all"]:
+        for choice in ["free", "audio", "all"]:
             with patch.dict("os.environ", FT_CODECS=choice):
                 issues = set(rights.link(rights.ROOT, self.notices, path))
-            for symbol in ["ff_wmapro_decoder", "ftv_ff_h264_decoder"]:
-                self.assertEqual("check decoder " + symbol in issues, choice == "free")
+            self.assertEqual("check decoder ff_wmapro_decoder" in issues, choice == "free")
+            self.assertEqual("check decoder ff_wmalossless_decoder" in issues, choice != "free")
+            self.assertEqual("check decoder ftv_ff_h264_decoder" in issues, choice != "all")
             for symbol in ["ff_eac3_decoder", "ftv_ff_vc1_decoder"]:
                 self.assertEqual("check decoder " + symbol in issues, choice == "all")
             self.assertIn("check decoder ff_aac_decoder", issues)
@@ -60,6 +69,9 @@ class Rights(unittest.TestCase):
         for root, fonts in ((self.root, "assets/fonts"), (romfs, "fonts")):
             (root / "assets").mkdir(parents=True)
             (root / fonts).mkdir()
+            (root / "assets/credits").mkdir()
+            for letter in "ABCDEF":
+                (root / "assets/credits" / f"{letter}.mp3").touch()
             for font in rights.FONTS:
                 (root / fonts / f"{font}.ftf").touch()
             for name in ("midi.bank", "han.bin", "kana.bin", "strokes.bin", "wheel.ftg", "wheel.fts"):
@@ -67,11 +79,13 @@ class Rights(unittest.TestCase):
         self.assertEqual(list(rights.assets(self.root, notices, romfs)), [])
         (self.root / "assets/wheel.fts").unlink()
         (romfs / "assets/wheel.ftg").unlink()
+        (romfs / "assets/credits/F.mp3").unlink()
         (romfs / "assets/other.ftg").touch()
         (romfs / "assets/stamp-001.png").touch()
         self.assertCountEqual(rights.assets(self.root, notices, romfs), [
             "check asset assets/wheel.fts",
             "check packaged RomFS file assets/wheel.ftg",
+            "check packaged RomFS file assets/credits/F.mp3",
             "check packaged RomFS file assets/other.ftg",
             "check packaged RomFS file assets/stamp-001.png",
         ])

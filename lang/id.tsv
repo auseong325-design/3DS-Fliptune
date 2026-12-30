@@ -147,6 +147,7 @@ ce27a3e0	Wheel	Roda
 98188795	Scene	Adegan
 2d744d74	Cover	Sampul
 340bd0fa	Spectrum	Spektrum
+918559b0	Spectrogram	Spektrogram
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Trebel
 295ca464	Vocal	Vokal
@@ -183,6 +184,8 @@ feb2028f	Forward 5 s	Maju 5 dtk
 8075716e	Search	Cari
 3afc8b1c	Screens off	Matikan layar
 ea86cb6b	Play on startup	Putar saat mulai
+6d399eb8	Pause on unplug	Jeda saat dicabut
+e8568dca	Headset remote	Tombol headset
 ce22a94c	Music	Musik
 dbdf6da9	Rescan card	Pindai ulang kartu
 71d9be88	Toy leaflets	Petunjuk mainan
@@ -269,6 +272,8 @@ fdf57905	{0} artist|{0} artists	{0} artis
 1c2e4bb0	Too much for this 3DS: the sound skips	3DS ini kewalahan, suara tersendat
 7205b718	No sound: restart the app	Tak ada suara: buka ulang aplikasi
 65e57abc	Paused: headphones unplugged	Jeda: earphone dicabut
+ee30a704	Mic for buttons · No recording	Mikrofon tombol · Tidak merekam
+12a132e1	Headset remote unavailable.	Tombol headset tidak tersedia.
 129b1184	Paused: closed without headphones	Jeda: ditutup tanpa earphone
 371743e5	Unpacking · {0}%	Mengekstrak · {0}%
 7aa8ca53	Going to {0} · {1}%	Menuju {0} · {1}%
@@ -352,6 +357,14 @@ ded6bd62	Tap a lens to look inside	Ketuk lensa untuk melihat ke dalam
 85a7ef89	The last disc has the photos from the disposable camera	Cakram terakhir berisi foto dari kamera
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Cari PC
+0832f58e	Pair PC	Pasangkan PC
+216e86d7	Choose a PC	Pilih PC
+4333ef88	Compare the codes.	Bandingkan kodenya.
+ace2db44	Approve on the PC.	Setujui di PC.
+4b5e8700	Saving pairing	Menyimpan pasangan
+c50f5a23	A  Retry	A  Ulang
+b7f05159	A  Match	A  Cocok
+312da348	Not a PC link QR code.	Bukan QR untuk tautan PC.
 05024610	Check PC address	Cek alamat PC
 bfa0f815	PC address	Alamat PC
 a2755184	Finding a PC	Mencari PC
@@ -378,16 +391,14 @@ b2741042	Pairing mismatch	Dipasangkan ke PC lain
 8111edb9	PC check failed	PC gagal diverifikasi
 94ba738f	Link error	Galat koneksi
 fb9bec77	Wi-Fi setup	Atur Wi-Fi
-e49f9f1d	Open Fliptune on PC	Buka Fliptune di PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Koneksi
+1c67847a	Listen	Tunggu 3DS
+f2476479	Pair SD	Pasangkan SD
 6889b037	Same network as PC	Satu jaringan dengan PC
 fe0a355a	Enter PC address	Isi alamat PC
 08a4a8a1	Check paired PC	Cek PC pasangan
 eff1bcbd	Then, on the PC	Di PC setelah tersambung lagi
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Sinkronisasi berkas
 4bc1c654	Wake PC	Bangunkan PC
 f9fe4959	Restart Fliptune	Mulai ulang Fliptune
 8a09d020	Restart PC app	Buka ulang di PC
@@ -397,11 +408,9 @@ fed499df	Check SD card	Cek kartu SD
 22d7b86d	Reading pairing	Membaca pasangan
 f1132893	Paired PC	PC pasangan
 d9ee79f0	Same network	Satu jaringan
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Laci
 57ad8996	Tap the router	Ketuk router
 8d26e267	Tap Connect	Ketuk Hubungkan
-4fbe3254	Open PC app	Buka aplikasi PC
 4799fe2c	Put SD in PC	Masukkan SD ke PC
 d98cfe06	SD back in 3DS	Kembalikan SD ke 3DS
 f99456db	Turn 3DS on	Nyalakan 3DS
@@ -421,7 +430,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Mencocokkan daftar
 20db550d	Waiting for files	Menunggu berkas
 53107237	Song missing	Lagu hilang
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Sedang diputar
 e0c1e7b6	Turn on sharing	Aktifkan berbagi
 51303b8e	No song	Tak ada lagu
@@ -847,3 +855,23 @@ aef4c25e	Plays the music on your SD card	Memutar musik di kartu SD
 e0a01031	Typeface	Huruf
 c687d808	Dots	Piksel
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Piringan baru · Setelan / Suara
+fa98ae58	Stop	Berhenti
+c456e66d	Random	Acak
+37502d68	Credits Room	Ruang kreator
+449dec83	E  All together	E  Semua bersama
+b1efa2bc	A  Electric piano	A  Piano elektrik
+3d046676	B  Guitar & cello	B  Gitar dan selo
+458a93f5	C  Clarinet	C  Klarinet
+3466cce6	D  Synth & chip	D  Synth dan cip
+3f6b8706	F  Music box solo	F  Kotak musik
+cb0c3dee	Thank you for listening.	Terima kasih menyimak.
+0f5fd2d6	Keep listening :)	Terus dengarkan, ya :)
+60d13910	Created by	Dibuat oleh
+eaacb5da	Title	Judul
+a09d829a	A Light Left On	Cahaya yang Tersisa
+521acec4	System	Sistem
+bb2e7917	Video	Video
+2388c6fc	Fonts	Fon
+681e6913	Select	Pilih
+cfd9f316	{0} selected	{0} dipilih

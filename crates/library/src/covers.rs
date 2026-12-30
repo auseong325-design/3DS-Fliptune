@@ -7,7 +7,7 @@
 //!
 //! One rule keeps old and new apart: a place is written over only after a table has been saved that no longer names it.
 //! Heads older than the table are leftovers.
-pub use crate::picture::{bare, key, small, sources, Look, Origin, Seen};
+pub use crate::picture::{bare, inside_key, key, small, sources, Look, Origin, Seen};
 use crate::{HOME, MAX_SONGS};
 use alloc::{boxed::Box, collections::VecDeque, format, string::String, vec::Vec};
 use core::cmp::Reverse;

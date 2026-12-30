@@ -50,8 +50,8 @@ pub(crate) struct Tags {
     pub loop_start: Option<u32>,
     pub loop_end: Option<u32>,
     pub loop_length: Option<u32>,
-    /// The cover found so far is the front one.
-    front: bool,
+    /// Rank, not just presence: tiny file icons should never win over album artwork.
+    cover_rank: u8,
     /// Names as they are written. Which letters they mean shows only when all of them are there.
     names: Vec<(Name, Vec<u8>)>,
     pub chapters: Chapters,
@@ -72,9 +72,17 @@ enum Name {
 impl Tags {
     /// Takes a picture unless a better one is there. `kind` as FLAC and ID3 count them: 3 is the front cover.
     pub fn picture(&mut self, place: Place, kind: u32) {
-        if place.len > 0 && (self.info.cover.len == 0 || kind == 3 && !self.front) {
+        let rank = match kind {
+            3 => 6,
+            0 => 5,
+            4 => 4,
+            5 | 6 => 3,
+            1 | 2 => 1,
+            _ => 2,
+        };
+        if place.len > 0 && (self.info.cover.len == 0 || rank > self.cover_rank) {
             self.info.cover = place;
-            self.front = kind == 3;
+            self.cover_rank = rank;
         }
     }
     pub fn add(&mut self, key: &str, value: Vec<u8>) {
@@ -193,17 +201,11 @@ pub(crate) fn read<F: Feed>(f: &mut F, tags: &mut Tags) -> Res<()> {
         f.read(&mut value)?;
         f.skip(left - value.len() as u32)?;
         match &key[..] {
-            "METADATA_BLOCK_PICTURE" => {
-                // The kind of the picture is the first number inside: 32 bits, the whole of it in 6 letters.
-                let mut head = value.get(..8).map_or([0; 8], |v| v.try_into().unwrap_or([0; 8]));
-                let kind = if decode(&mut head).is_ok() {
-                    u32::from_be_bytes([head[0], head[1], head[2], head[3]])
-                } else {
-                    0
-                };
-                tags.picture(Place { at, len: left, kind: Wrapping::OggBase64 }, kind);
+            "METADATA_BLOCK_PICTURE" | "COVERART" => {
+                if let Some(kind) = encoded_kind(&mut value, left, key == "COVERART") {
+                    tags.picture(Place { at, len: left, kind: Wrapping::OggBase64 }, kind);
+                }
             }
-            "COVERART" => tags.picture(Place { at, len: left, kind: Wrapping::OggBase64 }, 0),
             "CUESHEET" => tags.info.sheet = chapters::text(&value).or(tags.info.sheet.take()),
             "LYRICS" | "UNSYNCEDLYRICS" => tags.info.lyrics = Place { at, len: left, kind: F::KIND },
             _ => {
@@ -236,14 +238,98 @@ pub(crate) fn picture_block(at: u64, mut copy: impl FnMut(u64, &mut [u8]) -> Res
     Ok((kind, data + 4, number(data)?))
 }
 
+/// Only inspect a small header while indexing. A bad front or a URL must not hide a real back cover.
+fn looks_like_art(b: &[u8]) -> bool {
+    [
+        b"\xff\xd8\xff" as &[u8],
+        b"\x89PNG",
+        b"GIF8",
+        b"BM",
+        b"RIFF",
+        b"II*\0",
+        b"MM\0*",
+        b"qoif",
+        b"\0\0\x01\0",
+        b"8BPS",
+        b"DDS ",
+    ]
+    .iter()
+    .any(|m| b.starts_with(m))
+        || b.get(4..8) == Some(b"ftyp")
+}
+pub(crate) fn checked_block(
+    at: u64,
+    end: u64,
+    mut copy: impl FnMut(u64, &mut [u8]) -> Res<()>,
+) -> Res<(u32, u64, u32)> {
+    let mut take = |offset: u64, b: &mut [u8]| {
+        if offset.checked_add(b.len() as u64).is_some_and(|n| n <= end) {
+            copy(offset, b)
+        } else {
+            Err(Error::Short)
+        }
+    };
+    let (kind, data, len) = picture_block(at, &mut take)?;
+    if len < 8 || data + len as u64 > end {
+        return Err(Error::Bad("picture length"));
+    }
+    let mut head = [0; 8];
+    take(at + 8, &mut head[..3])?;
+    if &head[..3] == b"-->" {
+        return Err(Error::Bad("linked picture"));
+    }
+    take(data, &mut head)?;
+    looks_like_art(&head).then_some((kind, data, len)).ok_or(Error::Bad("picture signature"))
+}
+fn encoded_kind(value: &mut Vec<u8>, total: u32, bare: bool) -> Option<u32> {
+    let complete = total as usize == value.len();
+    value.retain(|b| !b.is_ascii_whitespace());
+    let mut n = value.len();
+    if complete {
+        let rem = n % 4;
+        if rem == 1 {
+            return None;
+        }
+        let pad = (4 - rem) % 4;
+        value.try_reserve(pad).ok()?;
+        value.resize(n + pad, b'=');
+        n = value.len();
+    }
+    n &= !3;
+    if n < 12 {
+        return None;
+    }
+    let pad = value[n - 2..n].iter().filter(|&&b| b == b'=').count();
+    let bytes = n / 4 * 3 - pad;
+    decode(&mut value[..n]).ok()?;
+    let head = &value[..bytes];
+    if bare {
+        return looks_like_art(head).then_some(0);
+    }
+    if head.get(8..11) == Some(b"-->") {
+        return None;
+    }
+    let end = if complete { bytes as u64 } else { total as u64 * 3 / 4 };
+    match checked_block(0, end, |at, out| {
+        let part = head.get(at as usize..).and_then(|p| p.get(..out.len())).ok_or(Error::Short)?;
+        out.copy_from_slice(part);
+        Ok(())
+    }) {
+        Ok((kind, _, _)) => Some(kind),
+        // Long descriptions can carry the signature beyond this preview. Check again on demand.
+        Err(Error::Short) if !complete => Some(u32::from_be_bytes(head[..4].try_into().ok()?)),
+        _ => None,
+    }
+}
+
 /// The picture at a place of kind `OggBase64`: a FLAC picture block, or as old files have it, the bare picture.
 pub fn picture(src: Box<dyn Source>, place: Place) -> Res<Box<dyn Source>> {
-    let mut s = Base64::new(ogg::unpaged(src, place)?)?;
-    let mut head = [0; 2];
+    let mut s = Base64::new(Letters::new(ogg::unpaged(src, place)?)?)?;
+    let mut head = [0; 8];
     s.read_full(0, &mut head)?;
     let (mut at, mut len) = (0, s.len());
-    if !matches!(&head, b"\xFF\xD8" | b"\x89P") {
-        let (_, data, n) = picture_block(0, |at, b| s.read_full(at, b))?;
+    if !looks_like_art(&head) {
+        let (_, data, n) = checked_block(0, s.len(), |at, b| s.read_full(at, b))?;
         (at, len) = (data, n as u64);
         if at + len > s.len() {
             return Err(Error::Short);
@@ -272,6 +358,94 @@ fn decode(text: &mut [u8]) -> Res<()> {
     }
     Ok(())
 }
+/// Some taggers wrap the field every 76 characters. Record one offset per 16 KiB of
+/// non-space input only on that path. Never hold the encoded field or decoded image in RAM.
+struct Letters<S> {
+    src: S,
+    start: Vec<u32>,
+    len: u64,
+}
+const STRIDE: u64 = 16384;
+impl<S: Source> Letters<S> {
+    fn new(mut src: S) -> Res<Self> {
+        let mut len = src.len();
+        let mut start = Vec::new();
+        if len > 64 << 20 {
+            return Err(Error::TooBig);
+        }
+        let mut sample = [0u8; 256];
+        let mut wrapped = len % 4 == 1;
+        for pos in [0, len.saturating_sub(256)] {
+            let n = (len - pos).min(256) as usize;
+            src.read_full(pos, &mut sample[..n])?;
+            wrapped |= sample[..n].iter().any(u8::is_ascii_whitespace);
+            if wrapped || len <= 256 {
+                break;
+            }
+        }
+        if wrapped {
+            let mut text = room::zeros(len.min(STRIDE) as usize)?;
+            start.try_reserve_exact(len.div_ceil(STRIDE) as usize).map_err(|_| Error::NoMemory)?;
+            let (mut logical, mut pos) = (0u64, 0u64);
+            while pos < len {
+                let n = (len - pos).min(STRIDE) as usize;
+                src.read_full(pos, &mut text[..n])?;
+                for (i, b) in text[..n].iter().enumerate() {
+                    if b.is_ascii_whitespace() {
+                        continue;
+                    }
+                    if logical % STRIDE == 0 {
+                        start.push((pos + i as u64) as u32);
+                    }
+                    logical += 1;
+                }
+                pos += n as u64;
+            }
+            len = logical;
+        }
+        Ok(Self { src, start, len })
+    }
+}
+impl<S: Source> Source for Letters<S> {
+    fn len(&self) -> u64 {
+        self.len
+    }
+    fn read_at(&mut self, at: u64, out: &mut [u8]) -> Res<usize> {
+        if at >= self.len || out.is_empty() {
+            return Ok(0);
+        }
+        if self.start.is_empty() {
+            return self.src.read_at(at, out);
+        }
+        let mut pos = self.start[(at / STRIDE) as usize] as u64;
+        let mut skip = at % STRIDE;
+        let mut done = 0;
+        let mut block = [0; 1024];
+        while pos < self.src.len() && done < out.len() {
+            let n = self.src.read_at(pos, &mut block)?;
+            if n == 0 {
+                return Err(Error::Short);
+            }
+            pos += n as u64;
+            for &b in &block[..n] {
+                if b.is_ascii_whitespace() {
+                    continue;
+                }
+                if skip > 0 {
+                    skip -= 1;
+                    continue;
+                }
+                out[done] = b;
+                done += 1;
+                if done == out.len() {
+                    break;
+                }
+            }
+        }
+        Ok(done)
+    }
+}
+
 /// The bytes behind base64 text, readable from any place.
 struct Base64<S: Source> {
     src: S,
@@ -284,13 +458,15 @@ struct Base64<S: Source> {
 const PIECE: u64 = 12 << 10;
 impl<S: Source> Base64<S> {
     fn new(mut src: S) -> Res<Self> {
-        let blocks = src.len() / 4;
-        let mut end = [0; 2];
-        if blocks > 0 {
-            src.read_full(blocks * 4 - 2, &mut end)?;
+        let n = src.len();
+        if n < 2 || n % 4 == 1 {
+            return Err(Error::Short);
         }
-        let pad = end.iter().filter(|&&c| c == b'=').count() as u64;
-        Ok(Base64 { src, len: blocks * 3 - pad.min(blocks * 3), buf: Vec::new(), at: 0 })
+        let mut end = [0; 2];
+        src.read_full(n - 2, &mut end)?;
+        let pad = end.iter().rev().take_while(|&&c| c == b'=').count() as u64;
+        let len = (n - pad) * 3 / 4;
+        Ok(Base64 { src, len, buf: Vec::new(), at: 0 })
     }
 }
 impl<S: Source> Source for Base64<S> {
@@ -306,8 +482,10 @@ impl<S: Source> Source for Base64<S> {
                 let n = (self.len - self.at).min(PIECE) as usize;
                 self.buf.clear();
                 self.buf.try_reserve(PIECE as usize / 3 * 4).map_err(|_| Error::NoMemory)?;
-                self.buf.resize(n.div_ceil(3) * 4, 0);
-                let ok = self.src.read_full(self.at / 3 * 4, &mut self.buf).and_then(|_| decode(&mut self.buf));
+                self.buf.resize(n.div_ceil(3) * 4, b'=');
+                let start = self.at / 3 * 4;
+                let used = (self.src.len() - start).min(self.buf.len() as u64) as usize;
+                let ok = self.src.read_full(start, &mut self.buf[..used]).and_then(|_| decode(&mut self.buf));
                 self.buf.truncate(if ok.is_ok() { n } else { 0 });
                 ok?;
             }
@@ -317,5 +495,76 @@ impl<S: Source> Source for Base64<S> {
             done += n;
         }
         Ok(done)
+    }
+}
+
+#[cfg(test)]
+mod picture_tests {
+    use super::*;
+
+    fn fake_front() -> Vec<u8> {
+        let mut b = Vec::new();
+        b.extend(3u32.to_be_bytes());
+        b.extend(9u32.to_be_bytes());
+        b.extend(b"image/png");
+        b.extend(2u32.to_be_bytes());
+        b.extend(b"()");
+        b.extend([0; 16]);
+        b.extend(8u32.to_be_bytes());
+        b.extend(b"\x89PNG\r\n\x1a\n");
+        b
+    }
+    #[test]
+    fn bounded_picture_cannot_read_the_next_metadata_block_or_accept_a_link() {
+        let mut b = fake_front();
+        let size = b.len() as u64;
+        let test = |b: &[u8], end| {
+            checked_block(0, end, |at, dst| {
+                assert!(at + dst.len() as u64 <= end);
+                let mut file = b;
+                file.read_full(at, dst)
+            })
+        };
+        assert_eq!(test(&b, size).unwrap(), (3, size - 8, 8));
+        assert!(test(&b, size - 1).is_err());
+        b[8..11].copy_from_slice(b"-->");
+        assert!(test(&b, size).is_err());
+        b[4..8].copy_from_slice(&u32::MAX.to_be_bytes());
+        assert!(test(&b, size).is_err());
+    }
+    #[test]
+    fn old_style_picture_with_line_breaks_and_no_padding() {
+        let mut field = Vec::from(&b" iVBO\r\nRw0KGgo\t"[..]);
+        let len = field.len() as u32;
+        assert_eq!(encoded_kind(&mut field, len, true), Some(0));
+        let mut bad = Vec::from(&b"AAAAAAA=!#*?"[..]);
+        assert_eq!(encoded_kind(&mut bad, 12, true), None);
+        let field = Vec::from(&b"iVBO\nRw0KGgo"[..]);
+        let mut picture = Base64::new(Letters::new(field.as_slice()).unwrap()).unwrap();
+        let mut b = [0u8; 8];
+        assert_eq!(picture.len(), 8);
+        picture.read_full(0, &mut b).unwrap();
+        assert_eq!(b, *b"\x89PNG\r\n\x1a\n");
+    }
+    #[test]
+    fn long_wrapped_fields_seek_both_ways_across_the_sparse_index() {
+        let mut text = Vec::new();
+        for n in 0..12500 {
+            if n % 19 == 0 {
+                text.extend(b"\r\n");
+            }
+            text.extend(b"QUJD");
+        }
+        let mut file = Base64::new(Letters::new(text.as_slice()).unwrap()).unwrap();
+        assert_eq!(file.len(), 37500);
+        for at in [12286, 24572, 31511, 8, 37000, 16380, 0] {
+            let mut b = [0; 42];
+            file.read_full(at, &mut b).unwrap();
+            for (i, v) in b.into_iter().enumerate() {
+                assert_eq!(v, b"ABC"[(i + at as usize) % 3]);
+            }
+        }
+        let short = &b"ABCDA"[..];
+        assert!(Base64::new(Letters::new(short).unwrap()).is_err());
     }
 }

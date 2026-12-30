@@ -11,7 +11,7 @@ from parts import crate_mesh, spot
 from signs import starter, tint
 
 N, K, B, C, W, Y, O = '102454', '071435', '1365c9', '65e5ff', 'f4ffff', 'ffe345', 'f58117'
-ICE = [N, '245bb4', '5396e3', '91cdff', 'cff7ff', W]
+ICE = [N, '225094', '5388bf', '94c0de', 'd8f1f1', W]
 SUN = ['541e3e', 'bf430e', O, 'ffbe12', Y, 'fff99f']
 SEA = [K, '0c2874', '1043aa', '1356c6', '1764d7', '599afa']
 
@@ -74,6 +74,11 @@ def cap(w, h, pal, down=False, large=False, low=False):
     if large:
         rect(im, x+3*u, y+3*u, w-6*u, h-depth-6*u, d, k-u)
         rect(im, x+3*u, y+3*u, w-6*u, (h-depth)//2-3*u, e, k-u)
+        for i in range(3):
+            rect(im, x+w//2-13, y+h-depth-8+i*2, 26, 1, c if i==1 else e)
+        if not down:
+            for side in (-1,1):
+                rect(im, x+w//2+side*(w//2-11), y+h-depth, 2, depth-1, a)
         rect(im, x+4*u, y+4*u, 4*u, 2*u, W, 1)
         rect(im, x+5*u, y+4*u-1, 5*u, 2, W)
         rect(im, x+w-6*u, y+h-depth-6*u, 2*u, 2*u, e, 1)
@@ -99,9 +104,9 @@ def deck(which):
         for y in range(2, 114, 2):
             for x in range(0, 320, 2):
                 v = (x+y//2-2*(y//12))%66
-                col = ('1152ae','176ace','2483ec','3894f0','57bdfb')[min(4, v//15)]
+                col = ('204993','255ca9','2765b0','3573bd','4688cf')[min(4, v//15)]
                 rect(im, x, 78+y, 2, 2, col)
-        for x, y, n in ((10,142,5),(92,108,3),(104,158,6),(217,123,5),(303,96,4),(236,178,3),(35,90,2)):
+        for x, y, n in ((92,108,3),(104,158,4),(217,123,4),(303,96,3)):
             shine(im, x, y, n)
         for x,w in ((56,66),(160,92),(264,66)):
             for i,c in enumerate(('6cdcff','203776',K,'2b59a7')):
@@ -142,18 +147,41 @@ def robot(sleep=False):
 
 
 def portrait():
-    im = page(48,48,'1355df')
-    for y,c in ((18,'269aff'),(26,C),(32,W),(38,'87dfff'),(41,B)):
+    # Pixel postcard from the far end of the pier, after the last ferry.
+    im = page(48,48,'242861')
+    for y,c in ((9,'364383'), (15,'6f5b9c'), (20,'c27790'), (25,'ffac6a'), (30,'ffe69e'), (33,'235496')):
         rect(im,0,y,48,48-y,c)
-    for x,y in ((-3,18),(35,11),(37,26)):
-        rect(im,x,y,17,4,W,1)
-        rect(im,x+3,y-3,9,5,W,2)
-    for y in range(41,48,3):
-        for x in range(0,48,8):
-            rect(im,x+y%2*4,y,4,3,'3897ed')
-    for x,y in ((6,7),(30,4),(41,33)):
-        shine(im,x,y,2)
-    im.alpha_composite(robot().resize((44,33),Image.Resampling.NEAREST),(2,9))
+    for x,y,w in ((-2,15,15),(18,20,7),(40,22,10)):
+        rect(im,x,y,w,1,'ffca99')
+        rect(im,x+2,y-1,w-5,1,'e79793')
+    for x,y in ((8,5),(20,9),(40,6)):
+        shine(im,x,y,1)
+    for x,y in ((12,11),(33,8),(47,13),(15,7),(2,8),(27,4)):
+        rect(im,x,y,1,1,W)
+    rect(im,9,22,13,12,'ffeda5',5)
+    for y in (27,29,31):
+        rect(im,9,y,13,1,'ffb064')
+    for x,y,w in ((0,30,3),(4,28,6),(9,31,8),(20,29,6),(23,28,6),(40,30,8)):
+        rect(im,x,y,w,33-y,'685587')
+    for i in range(45):
+        rect(im,i*23%48,34+i*5%14,1+i%4,1,('4687c1','548fcb','3075b6')[i%3])
+    for y in range(34,48,2):
+        rect(im,10+(y%3),y,8-(y-34)//3,1,'ffb671')
+    for i in range(6):
+        rect(im,16+i*5,38-i,32,12,N)
+    rect(im,32,13,8,21,'fff7da')
+    rect(im,37,13,3,21,'b8a4c5')
+    for y in (17,25):
+        rect(im,32,y,8,4,'e25545')
+        rect(im,37,y,3,4,'b13d61')
+    rect(im,30,13,12,2,K)
+    rect(im,32,8,8,5,K)
+    rect(im,33,9,6,4,Y)
+    rect(im,31,6,10,3,'f7594c',1)
+    rect(im,35,4,2,3,W)
+    for x in range(24,48,5):
+        rect(im,x,35,1,6,K)
+    rect(im,24,36,24,1,'fa9664')
     return im
 
 
@@ -250,7 +278,7 @@ def harbour():
     # One art pixel is two display points. Keep the status strip clear.
     im=page(208,120,N)
     for y,c in ((0,'24498f'),(2,'173578'),(11,B),(12,K),(13,'771e44'),(19,K),(20,'245ed9'),
-                (44,'248bf3'),(58,'48bbff'),(67,'74e0ff'),(78,'ffefba'),(86,'26baff'),(97,N)):
+                (44,'337cca'),(58,'549fdb'),(67,'8cd4ec'),(78,'ffefc2'),(86,'389ad8'),(97,N)):
         rect(im,0,y,208,120-y,c)
     for x,y,w in ((10,42,14),(92,48,21),(149,65,29),(172,32,24),(25,62,34),(65,57,25),(114,29,21)):
         rect(im,x,y,w,3,'adffff',1)

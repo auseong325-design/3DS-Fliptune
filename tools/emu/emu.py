@@ -63,6 +63,7 @@ def way(words):
 POKES = {("lid", "open"): (0, 1), ("lid", "close"): (0, 2), ("plug", "out"): (1, 1), ("plug", "in"): (1, 2)}
 POKES |= {("battery", str(n)): (2, n + 1) for n in range(6)} | {("charging", str(n)): (2, n + 9) for n in range(6)}
 POKES |= {("volume", str(n)): (3, n + 1) for n in range(64)} | {("slider", str(n)): (4, n + 1) for n in range(101)}
+POKES |= {("remote", event): (5, n) for n, event in enumerate(("real", "up", "down", "missing"))}
 # Simulator in app/csrc/sys.c, opt-in and absent from the normal build.
 POKES |= {("lcd", cmd): (0, i) for cmd, i in (("model", 1), ("miss", 2), ("stuck", 4))}
 STATE_FIELDS = {"away": "ft_away:u32", "exposures": "ft_exposures:u32",
@@ -73,6 +74,7 @@ WISHES |= {("photograph", "grey"): 5, ("photograph", "picture"): 6, ("microphone
 WISHES |= {("chip", "late"): 9, ("chip", "stops"): 10, ("chip", "comes"): 19}
 WISHES |= {("hang", w): n for w, n in (("decoder", 11), ("reader", 12), ("screens", 13), ("sound", 16), ("worker", 17), ("card", 18))}
 WISHES |= {("card", "full"): 20, ("card", "out"): 21, ("card", "in"): 22, ("camera", "refuses"): 23, ("camera", "obeys"): 24}
+WISHES |= {("headset", "off"): 25, ("headset", "on"): 26, ("autopause", "off"): 27, ("autopause", "on"): 28}
 WISHES |= {("sound", "late", str(n)): 100 + n for n in range(1, 301)}  # ms by which its thread comes too late, once
 WISHES |= {("slower", w, str(n)): at + n for w, at in (("pictures", 500), ("decoder", 600)) for n in range(100)}  # ms
 WISHES |= {("away", "home"): 14, ("away", "asleep"): 15}  # two seconds each; "close" within them is "close" in the HOME menu
@@ -92,6 +94,8 @@ def poke(rpc, syms, words):
         value = WISHES[words]
     else:
         place, value = POKES[words]
+        if 4 * (place + 1) > syms[name][1]:
+            raise ValueError(f"{name} in this ELF predates {words[0]}")
         addr += 4 * place
     rpc.write_memory(addr, value.to_bytes(4, "little"))
 

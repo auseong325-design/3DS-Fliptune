@@ -62,6 +62,7 @@ pub fn live(mut system: System) {
         input: Input::default(),
         lid: false,
         plug: Plug::default(),
+        remote: crate::remote::Remote::default(),
         lit: true,
         wishes: Wishes { lights: true, lower: true, ..Default::default() },
         owed: Fresh::default(),
@@ -85,6 +86,7 @@ pub fn live(mut system: System) {
     };
     spent::begin(sys::works);
     while life.turn(&mut system) {}
+    life.remote.close();
     life.sound();
     // Restore the displays before the final report and before waiting for card writes.
     if system.home_ready() == lights::Outcome::Failed {
@@ -192,6 +194,7 @@ struct Life {
     /// Closed
     lid: bool,
     plug: Plug,
+    remote: crate::remote::Remote,
     lit: bool,
     wishes: Wishes,
     /// Changed, but not drawn yet, because it was dark or because the renderer spreads its work
@@ -254,7 +257,7 @@ impl Life {
         if !self.news && !self.again && now < self.rest_until {
             self.obey(system, now);
             // a button is felt within one picture; in the dark two are soon enough
-            self.news = sys::wait(Who::Main, if self.lit { 16 } else { 30 });
+            self.news = sys::wait(Who::Main, if self.lit || self.remote.listening() { 16 } else { 30 });
             self.gauge.starts();
             return true;
         }
@@ -282,6 +285,7 @@ impl Life {
     /// HOME or sleep, told from inside the system's own work: no files here, and no waiting for other threads but the output.
     fn told(&mut self, system: &mut System, what: Told) {
         at(At::Told);
+        self.remote.close();
         match what {
             Told::Away => {
                 #[cfg(feature = "wireless")]
@@ -356,6 +360,8 @@ impl Life {
             }
         }
         self.look_at_plug(now);
+        let enabled = self.wishes.headset_remote && self.plug.sure(now);
+        self.news |= self.remote.poll(now, enabled, self.lid, &mut self.ui);
         if self.volume_look.and_every(if self.lit { 100 } else { 1000 }, now) {
             if let Some(v) = system.volume() {
                 self.news |= self.here.set_volume(self.slider.read(v));
@@ -398,7 +404,13 @@ impl Life {
         at(At::Console);
         let w = &self.wishes;
         // The DSP falls asleep before anybody is told, so the console may sleep only when the output is closed.
-        let nap = self.lid && w.may_sleep;
+        if self.remote.listening() && (!w.headset_remote || self.ui.headset_target().is_none()) {
+            self.remote.close();
+        }
+        let nap = self.lid && w.may_sleep && !self.remote.waiting(now);
+        if nap && self.remote.listening() {
+            self.remote.close();
+        }
         if nap {
             out::close()
         }
@@ -412,7 +424,7 @@ impl Life {
             out::open()
         }
         out::calm(self.lid || !w.lights || eye::changes());
-        out::guard(self.plug.sure(now));
+        out::guard(w.pause_on_unplug && self.plug.sure(now));
         system.fast(w.fast);
         let sensors = w.sensors & 3;
         if self.sensor_retry.is_none_or(|(wanted, at)| wanted != sensors || now >= at) {

@@ -147,6 +147,7 @@ ce27a3e0	Wheel	Gurudumu
 98188795	Scene	Mandhari
 2d744d74	Cover	Jalada
 340bd0fa	Spectrum	Wigo
+918559b0	Spectrogram	Spektrogramu
 cf44c376	Bass	Besi
 11a8c3ba	Treble	Sauti kali
 295ca464	Vocal	Uimbaji
@@ -183,6 +184,8 @@ feb2028f	Forward 5 s	Songa sek 5
 8075716e	Search	Tafuta
 3afc8b1c	Screens off	Zima skrini
 ea86cb6b	Play on startup	Cheza ikifunguliwa
+6d399eb8	Pause on unplug	Sitisha ukitoa visikizi
+e8568dca	Headset remote	Vitufe vya visikizi
 ce22a94c	Music	Muziki
 dbdf6da9	Rescan card	Soma kadi upya
 71d9be88	Toy leaflets	Miongozo ya midoli
@@ -269,6 +272,8 @@ fdf57905	{0} artist|{0} artists	Msanii {0}|Wasanii {0}
 1c2e4bb0	Too much for this 3DS: the sound skips	Faili nzito kwa 3DS hii, sauti inakatika
 7205b718	No sound: restart the app	Hakuna sauti: fungua programu upya
 65e57abc	Paused: headphones unplugged	Imesitishwa: visikizi vimetolewa
+ee30a704	Mic for buttons · No recording	Maikrofoni ya vitufe · Hairekodi
+12a132e1	Headset remote unavailable.	Vitufe vya visikizi havipatikani.
 129b1184	Paused: closed without headphones	Imesitishwa: kifaa kimefungwa bila visikizi
 371743e5	Unpacking · {0}%	Inafungua · {0}%
 7aa8ca53	Going to {0} · {1}%	Inaenda {0} · {1}%
@@ -352,6 +357,14 @@ ded6bd62	Tap a lens to look inside	Gusa lenzi kutazama ndani
 85a7ef89	The last disc has the photos from the disposable camera	Diski ya mwisho ina picha kutoka kwa kamera
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Tafuta PC
+0832f58e	Pair PC	Oanisha PC
+216e86d7	Choose a PC	Chagua PC
+4333ef88	Compare the codes.	Linganisha misimbo.
+ace2db44	Approve on the PC.	Idhinisha kwenye PC.
+4b5e8700	Saving pairing	Inahifadhi uoanishaji
+c50f5a23	A  Retry	A  Jaribu tena
+b7f05159	A  Match	A  Inafanana
+312da348	Not a PC link QR code.	Si QR ya kuunganisha PC.
 05024610	Check PC address	Kagua anwani ya PC
 bfa0f815	PC address	Anwani ya PC
 a2755184	Finding a PC	Inatafuta PC
@@ -378,16 +391,14 @@ b2741042	Pairing mismatch	PC tofauti
 8111edb9	PC check failed	PC haijathibitishwa
 94ba738f	Link error	Hitilafu ya mtandao
 fb9bec77	Wi-Fi setup	Sanidi Wi-Fi
-e49f9f1d	Open Fliptune on PC	Fungua Fliptune kwenye PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Unganisha
+1c67847a	Listen	Subiri 3DS
+f2476479	Pair SD	Oanisha SD
 6889b037	Same network as PC	Mtandao mmoja na PC
 fe0a355a	Enter PC address	Andika anwani ya PC
 08a4a8a1	Check paired PC	Kagua PC iliyooanishwa
 eff1bcbd	Then, on the PC	Kwenye PC ikiunganishwa tena
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Sawazisha faili
 4bc1c654	Wake PC	Amsha PC
 f9fe4959	Restart Fliptune	Anzisha Fliptune upya
 8a09d020	Restart PC app	Fungua tena kwenye PC
@@ -397,11 +408,9 @@ fed499df	Check SD card	Kagua kadi ya SD
 22d7b86d	Reading pairing	Inasoma uoanishaji
 f1132893	Paired PC	PC iliyooanishwa
 d9ee79f0	Same network	Mtandao mmoja
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Droo
 57ad8996	Tap the router	Gusa kipanga njia
 8d26e267	Tap Connect	Gusa Unganisha
-4fbe3254	Open PC app	Fungua programu ya PC
 4799fe2c	Put SD in PC	Ingiza SD kwenye PC
 d98cfe06	SD back in 3DS	Rudisha SD kwenye 3DS
 f99456db	Turn 3DS on	Washa 3DS
@@ -421,7 +430,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Inalinganisha orodha
 20db550d	Waiting for files	Inasubiri faili
 53107237	Song missing	Wimbo haupo
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Unaochezwa
 e0c1e7b6	Turn on sharing	Washa ushiriki
 51303b8e	No song	Hakuna wimbo
@@ -847,3 +855,23 @@ aef4c25e	Plays the music on your SD card	Hucheza muziki kwenye kadi ya SD
 e0a01031	Typeface	Fonti
 c687d808	Dots	Nukta
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Rekodi mpya · Mipangilio / Sauti
+fa98ae58	Stop	Simamisha
+c456e66d	Random	Nasibu
+37502d68	Credits Room	Ukumbi wa watayarishi
+449dec83	E  All together	E  Wote pamoja
+b1efa2bc	A  Electric piano	A  Piano ya umeme
+3d046676	B  Guitar & cello	B  Gitaa na selo
+458a93f5	C  Clarinet	C  Klarineti
+3466cce6	D  Synth & chip	D  Sinti na chipu
+3f6b8706	F  Music box solo	F  Kisanduku cha muziki
+cb0c3dee	Thank you for listening.	Asante kwa kusikiliza.
+0f5fd2d6	Keep listening :)	Endelea kusikiliza :)
+60d13910	Created by	Imeundwa na
+eaacb5da	Title	Kichwa
+a09d829a	A Light Left On	Mwanga Uliobaki
+521acec4	System	Mfumo
+bb2e7917	Video	Video
+2388c6fc	Fonts	Fonti
+681e6913	Select	Chagua
+cfd9f316	{0} selected	Chaguo ({0})

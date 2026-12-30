@@ -6,20 +6,63 @@ use crate::{Library, Scan};
 use ft_media::Codec;
 use std::sync::Arc;
 
-/// All endings of `ft_media::playable` but THP, which is a film with sound
+/// All endings of `ft_media::playable` except THP and TS, which have separate film tests
 const ALL: &str = "tta wv ape mac mpc mp+ mpp tak ac3 eac3 ec3 amr awb spx dsf dff wma asf wmv caf w64 au snd voc \
     dts dtshd thd truehd mlp oma aa3 at3 at9 aea hca xma xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss \
     aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr hcom aud adp \
-    lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast \
+    lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast \
     mp3 mp2 mp1 mpa m2a m1a aac adts alac m4a m4b m4r mp4 mov flac ogg oga opus wav wave aif aiff aifc mka mkv webm weba \
     mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx \
-    mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf";
+    mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf usf miniusf";
 
 fn scan(card: &Card, old: &Arc<Library>) -> Arc<Library> {
     finish(Scan::new(old.clone()), card).unwrap()
 }
 fn le(words: &[(u32, usize)]) -> Vec<u8> {
     words.iter().flat_map(|&(x, n)| x.to_le_bytes().into_iter().take(n)).collect()
+}
+
+#[test]
+fn short_usf_cues_do_not_hide_a_music_folder() {
+    let card = Card::default();
+    for (name, ext, len) in [("Alpha", "usf", "1.1"), ("Bravo", "miniusf", "0.7"), ("Charlie", "USF", "6")] {
+        let mut bytes = b"PSF!\0\0\0\0\0\0\0\0\0\0\0\0[TAG]".to_vec();
+        bytes.extend_from_slice(format!("title={name}\nlength={len}\n").as_bytes());
+        card.mem.put(&format!("/Music/{name}.{ext}"), bytes);
+    }
+    let lib = scan(&card, &Arc::new(Library::empty()));
+    assert_eq!(lib.songs().len(), 3);
+    assert_eq!(lib.songs().iter().map(|&i| lib.song(i).ms).collect::<Vec<_>>(), [1100, 700, 6000]);
+}
+
+/// One SD can travel between generations. A cached entry cannot grant USF support.
+#[test]
+fn usf_follows_the_console_and_libraries_stay_hidden() {
+    let card = Card::default();
+    for (name, tags) in
+        [("one.USF", "length=0:01.2\nfade=0.05"), ("two.miniUSF", "_lib=bank.usflib\nfade=0"), ("bank.usflib", "")]
+    {
+        let mut bytes = b"PSF!\0\0\0\0\0\0\0\0\0\0\0\0[TAG]title=Signal\nartist=Tester\ntrack=2\n".to_vec();
+        bytes.extend_from_slice(tags.as_bytes());
+        card.mem.put(&format!("/Music/{name}"), bytes);
+    }
+    card.mem.put("/Music/keep.mp3", vec![0x55; 700]);
+    let mut lib = Arc::new(Library::empty());
+    for new in [true, true, false, false, true] {
+        lib = finish(Scan::for_console(lib, new), &card).unwrap();
+        assert!(lib.by_path("/Music/keep.mp3").is_some());
+        assert!(lib.by_path("/Music/bank.usflib").is_none());
+        assert_eq!(lib.songs.len(), if new { 3 } else { 1 });
+        for (name, ms) in [("one.USF", 1250), ("two.miniUSF", 150_000)] {
+            let found = lib.by_path(&format!("/Music/{name}"));
+            assert_eq!(found.is_some(), new);
+            if let Some(id) = found {
+                let song = lib.song(id);
+                assert_eq!((song.title, song.artist, song.track, song.ms), ("Signal", "Tester", 2, ms));
+                assert_eq!(song.codec, Some(Codec::Render));
+            }
+        }
+    }
 }
 
 #[test]

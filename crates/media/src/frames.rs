@@ -182,7 +182,7 @@ fn find(src: &mut dyn Source, mut tags: Option<&mut id3::Tags>) -> Res<Input> {
     let (mut count, mut sbr, mut steady) = (0, 0, true);
     while count < 32 && at - first < 8192 {
         let Some(h) = self::head(w.peek(at, HEAD)?).filter(|h| h.same == head.same) else { break };
-        if crate::ALL_CODECS && h.kbps == 0 && count < 8 {
+        if crate::EXTENDED_AUDIO && h.kbps == 0 && count < 8 {
             let b = w.peek(at, h.len as usize)?;
             sbr += b.get(adts::start(b)..).and_then(adts::sbr).is_some() as u32;
         }
@@ -668,7 +668,7 @@ impl Frames {
     fn needs(&mut self, m: Mark, len: u32) -> Res<(u32, u32)> {
         let b = self.w.peek(m.off as u64, len as usize)?;
         Ok(match self.stream.codec {
-            Codec::Aac if crate::ALL_CODECS && self.each == 2048 => {
+            Codec::Aac if crate::EXTENDED_AUDIO && self.each == 2048 => {
                 ((b.get(adts::start(b)..).and_then(adts::sbr) == Some(true)) as u32, 0)
             }
             Codec::Aac => (0, 0),

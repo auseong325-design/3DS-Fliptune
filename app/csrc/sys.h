@@ -185,6 +185,9 @@ void     csnd_close(void);
 enum { EAR_ROOM = 0xFFFE, EAR_BUSY = -1, EAR_NO_MEMORY = -2, EAR_BROKEN = -3 };
 int32_t  ear_start(int gain);
 void     ear_stop(void);
+/* Inline remote, main thread only. An active recorder has priority. */
+int32_t  ear_button(void);
+void     ear_buttons_stop(void);
 /* Where the next sample goes */
 int32_t  ear_at(void);
 bool     ear_copy(uint32_t at, int16_t *to, uint32_t n);

@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Gurpila
 98188795	Scene	Eszena
 2d744d74	Cover	Azala
 340bd0fa	Spectrum	Espektroa
+918559b0	Spectrogram	Espektrograma
 cf44c376	Bass	Baxuak
 11a8c3ba	Treble	Altuak
 295ca464	Vocal	Ahotsa
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	5 s aurrera
 8075716e	Search	Bilatu
 3afc8b1c	Screens off	Itzali pantailak
 ea86cb6b	Play on startup	Jo abiatzean
+6d399eb8	Pause on unplug	Pausa deskonektatzean
+e8568dca	Headset remote	Entzungailuen botoiak
 ce22a94c	Music	Musika
 dbdf6da9	Rescan card	Irakurri berriz
 71d9be88	Toy leaflets	Jostailuen gidak
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	Artista bat|{0} artista
 1c2e4bb0	Too much for this 3DS: the sound skips	Gehiegi 3DS honentzat: soinua eten egiten da
 7205b718	No sound: restart the app	Soinurik ez: berrabiarazi aplikazioa
 65e57abc	Paused: headphones unplugged	Pausa: entzungailuak deskonektatuta
+ee30a704	Mic for buttons · No recording	Mikroa botoietarako · Ez da grabatzen
+12a132e1	Headset remote unavailable.	Entzungailuen botoiak ez dabiltza.
 129b1184	Paused: closed without headphones	Pausa: entzungailurik gabe itxita
 371743e5	Unpacking · {0}%	Deskonprimatzen · {0}%
 7aa8ca53	Going to {0} · {1}%	{0} unera joaten · {1}%
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Ukitu leiar bat barrura begiratzeko
 85a7ef89	The last disc has the photos from the disposable camera	Azken diskoan kamerako argazkiak daude
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Bilatu PCa
+0832f58e	Pair PC	Lotu PCa
+216e86d7	Choose a PC	Aukeratu PCa
+4333ef88	Compare the codes.	Konparatu kodeak.
+ace2db44	Approve on the PC.	Onartu PCan.
+4b5e8700	Saving pairing	Lotura gordetzen
+c50f5a23	A  Retry	A  Berriz
+b7f05159	A  Match	A  Berdinak
+312da348	Not a PC link QR code.	Ez da PCa lotzeko QR bat.
 05024610	Check PC address	Egiaztatu PCaren helbidea
 bfa0f815	PC address	PCaren helbidea
 a2755184	Finding a PC	PCa bilatzen
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	Beste PC bati lotuta
 8111edb9	PC check failed	PCa egiaztatu gabe
 94ba738f	Link error	Konexio-errorea
 fb9bec77	Wi-Fi setup	Wi-Fi ezarpenak
-e49f9f1d	Open Fliptune on PC	Ireki Fliptune PCan
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Konexioa
+1c67847a	Listen	Itxaron 3DSari
+f2476479	Pair SD	Parekatu SDa
 6889b037	Same network as PC	PCaren sare bera
 fe0a355a	Enter PC address	Idatzi PCaren helbidea
 08a4a8a1	Check paired PC	Egiaztatu lotutako PCa
 eff1bcbd	Then, on the PC	PCan berriz konektatzean
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Sinkronizatu fitxategiak
 4bc1c654	Wake PC	Esnatu PCa
 f9fe4959	Restart Fliptune	Berrabiarazi Fliptune
 8a09d020	Restart PC app	Berrabiarazi PCko appa
@@ -398,11 +409,9 @@ fed499df	Check SD card	Egiaztatu SDa
 22d7b86d	Reading pairing	Lotura irakurtzen
 f1132893	Paired PC	Lotutako PCa
 d9ee79f0	Same network	Sare bera
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Tiradera
 57ad8996	Tap the router	Ukitu bideratzailea
 8d26e267	Tap Connect	Ukitu «Konektatu»
-4fbe3254	Open PC app	Ireki PCko appa
 4799fe2c	Put SD in PC	Sartu SDa PCan
 d98cfe06	SD back in 3DS	SDa berriz 3DSra
 f99456db	Turn 3DS on	Piztu 3DSa
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Zerrendak alderatzen
 20db550d	Waiting for files	Fitxategien zain
 53107237	Song missing	Abestia falta da
-1d2ead66	PC app · Connect	PCan · Connect
 dfc1a913	Now playing	Orain jotzen
 e0c1e7b6	Turn on sharing	Gaitu partekatzea
 51303b8e	No song	Abestirik ez
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	SD txarteleko musika jotzen du
 e0a01031	Typeface	Letra-tipoa
 c687d808	Dots	Pixelak
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Disko berria · Ezarpenak / Soinua
+fa98ae58	Stop	Gelditu
+c456e66d	Random	Ausaz
+37502d68	Credits Room	Kredituen aretoa
+449dec83	E  All together	E  Denak batera
+b1efa2bc	A  Electric piano	A  Piano elektrikoa
+3d046676	B  Guitar & cello	B  Gitarra eta txeloa
+458a93f5	C  Clarinet	C  Klarinetea
+3466cce6	D  Synth & chip	D  Sintetizadorea eta txipa
+3f6b8706	F  Music box solo	F  Musika kutxa
+cb0c3dee	Thank you for listening.	Mila esker entzuteagatik.
+0f5fd2d6	Keep listening :)	Jarraitu entzuten :)
+60d13910	Created by	Egilea
+eaacb5da	Title	Izenburua
+a09d829a	A Light Left On	Argi bat piztuta
+521acec4	System	Sistema
+bb2e7917	Video	Bideoa
+2388c6fc	Fonts	Letra-tipoak
+681e6913	Select	Hautatu
+cfd9f316	{0} selected	{0} hautatuta

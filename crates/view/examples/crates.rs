@@ -126,7 +126,7 @@ impl Desk {
         let m = Moment { model: &self.demo, dt: 1.0 / 60.0, time: self.time, tilt: (0.0, 0.0), depth: 1.0 };
         self.letters.begin();
         self.list.clear(Rgba::BLACK);
-        self.crates.draw_one(&m, &self.dress, album, name, note, &mut self.list, &mut self.letters);
+        self.crates.draw_one(&m, &self.dress, album, None, name, note, &mut self.list, &mut self.letters);
         self.sent();
         self.chip.draw(&self.list, 400, 240, 0.0)
     }

@@ -514,8 +514,9 @@ fn pairing_corruption() {
     }
     assert!(Pairing::parse(vec![0; 1605]).is_err());
     let c = card();
+    const PAIR: &str = "/_dsimusic/wifi/pairing.dat";
     c.put(PAIR, raw.clone());
-    assert!(Pairing::read(&c).is_ok());
+    assert!(matches!(Pairing::read(&c), Err(ft_base::Error::Missing)));
     c.put(CTR_PAIR, vec![0; 69]);
     assert!(Pairing::read(&c).is_err());
     let mut newer = raw[..raw.len() - 32].to_vec();

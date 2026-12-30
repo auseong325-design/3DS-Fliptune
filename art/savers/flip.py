@@ -143,4 +143,10 @@ def add(g):
     g.sprite('BEARING', bearing(), fmt='la8')
     g.sprite('DAY', day().done(), fmt='la8')
     for c in '0123456789':
-        g.sprite('BIG_' + c, figures.figure(c, 50, 84, 12), fmt='a4')
+        # The ivory print belongs to the leaves. Shade the two bevels in its alpha mask,
+        # so the hinge continues through each numeral while the halves rotate apart.
+        ink = figures.figure(c, 50, 84).copy()
+        ink[:41] *= np.linspace(.94, 1., 41)[:, None]
+        ink[41] *= .44
+        ink[42] *= .80
+        g.sprite('BIG_' + c, ink, fmt='a4')

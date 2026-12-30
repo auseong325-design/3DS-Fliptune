@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Ritenis
 98188795	Scene	Aina
 2d744d74	Cover	Vāciņš
 340bd0fa	Spectrum	Spektrs
+918559b0	Spectrogram	Spektrogramma
 cf44c376	Bass	Basi
 11a8c3ba	Treble	Augšas
 295ca464	Vocal	Balss
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	5 s uz priekšu
 8075716e	Search	Meklēt
 3afc8b1c	Screens off	Izslēgt ekrānus
 ea86cb6b	Play on startup	Spēlēt atverot
+6d399eb8	Pause on unplug	Pauze atvienojot
+e8568dca	Headset remote	Austiņu pogas
 ce22a94c	Music	Mūzika
 dbdf6da9	Rescan card	Pārlasīt karti
 71d9be88	Toy leaflets	Par rotaļlietām
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	{0} izpildītāju|{0} izpildītājs|{0} izpildī
 1c2e4bb0	Too much for this 3DS: the sound skips	3DS netiek galā: skaņa raustās
 7205b718	No sound: restart the app	Nav skaņas: pārstartējiet lietotni
 65e57abc	Paused: headphones unplugged	Pauze: atvienotas austiņas
+ee30a704	Mic for buttons · No recording	Mikrofons pogām · Bez ieraksta
+12a132e1	Headset remote unavailable.	Austiņu pogas nav pieejamas.
 129b1184	Paused: closed without headphones	Pauze: konsole aizvērta bez austiņām
 371743e5	Unpacking · {0}%	Atpako · {0}%
 7aa8ca53	Going to {0} · {1}%	Pāriet uz {0} · {1}%
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Pieskarieties lēcai, lai ielūkotos iekšā
 85a7ef89	The last disc has the photos from the disposable camera	Pēdējā diskā ir kameras fotoattēli
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Meklēt PC
+0832f58e	Pair PC	Piesaistīt PC
+216e86d7	Choose a PC	Izvēlēties PC
+4333ef88	Compare the codes.	Salīdziniet kodus.
+ace2db44	Approve on the PC.	Apstipriniet PC.
+4b5e8700	Saving pairing	Saglabā pāri
+c50f5a23	A  Retry	A  Vēlreiz
+b7f05159	A  Match	A  Sakrīt
+312da348	Not a PC link QR code.	Nav PC saites QR kods.
 05024610	Check PC address	Pārbaudīt PC adresi
 bfa0f815	PC address	PC adrese
 a2755184	Finding a PC	Meklē PC
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	Pārī ar citu PC
 8111edb9	PC check failed	PC nav apstiprināts
 94ba738f	Link error	Sakaru kļūda
 fb9bec77	Wi-Fi setup	Wi-Fi iestatīšana
-e49f9f1d	Open Fliptune on PC	Atvērt Fliptune datorā
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Savienojums
+1c67847a	Listen	Gaidīt 3DS
+f2476479	Pair SD	Savienot SD
 6889b037	Same network as PC	Tas pats tīkls kā PC
 fe0a355a	Enter PC address	Ievadīt PC adresi
 08a4a8a1	Check paired PC	Pārbaudīt pāra PC
 eff1bcbd	Then, on the PC	Pēc savienošanas datorā
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Failu sinhronizācija
 4bc1c654	Wake PC	Pamodināt PC
 f9fe4959	Restart Fliptune	Pārstartēt Fliptune
 8a09d020	Restart PC app	Pārstartēt PC lietotni
@@ -398,11 +409,9 @@ fed499df	Check SD card	Pārbaudīt SD
 22d7b86d	Reading pairing	Lasa pāra datus
 f1132893	Paired PC	Sapārotais PC
 d9ee79f0	Same network	Tas pats tīkls
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Atvilktne
 57ad8996	Tap the router	Pieskarties rūterim
 8d26e267	Tap Connect	Spiest „Savienot“
-4fbe3254	Open PC app	Atvērt PC lietotni
 4799fe2c	Put SD in PC	Ielikt SD datorā
 d98cfe06	SD back in 3DS	SD atpakaļ 3DS
 f99456db	Turn 3DS on	Ieslēgt 3DS
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Salīdzina sarakstus
 20db550d	Waiting for files	Gaida failus
 53107237	Song missing	Trūkst dziesmas
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Tagad skan
 e0c1e7b6	Turn on sharing	Ieslēgt kopīgošanu
 51303b8e	No song	Nav dziesmas
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	Atskaņo mūziku no SD kartes
 e0a01031	Typeface	Fonts
 c687d808	Dots	Punkti
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Jauna plate · Iestatījumi / Skaņa
+fa98ae58	Stop	Apturēt
+c456e66d	Random	Nejauši
+37502d68	Credits Room	Autoru zāle
+449dec83	E  All together	E  Visi kopā
+b1efa2bc	A  Electric piano	A  Elektriskās klavieres
+3d046676	B  Guitar & cello	B  Ģitāra un čells
+458a93f5	C  Clarinet	C  Klarnete
+3466cce6	D  Synth & chip	D  Sintezators un čips
+3f6b8706	F  Music box solo	F  Mūzikas lādīte
+cb0c3dee	Thank you for listening.	Paldies, ka klausījāties.
+0f5fd2d6	Keep listening :)	Klausieties arī turpmāk :)
+60d13910	Created by	Autors
+eaacb5da	Title	Nosaukums
+a09d829a	A Light Left On	Gaisma vēl deg
+521acec4	System	Sistēma
+bb2e7917	Video	Video
+2388c6fc	Fonts	Fonti
+681e6913	Select	Atlasīt
+cfd9f316	{0} selected	Atlasīts ({0})

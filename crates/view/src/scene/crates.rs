@@ -91,8 +91,9 @@ const PLACES: [[f32; 3]; (FRONT + BACK + 1) as usize] = [
 ];
 /// The eye: how far it looks down, how far away it is, the height it looks at
 const DOWN: f32 = 0.48;
-const AWAY: f32 = 5.55;
-const HEIGHT: f32 = 0.55;
+// Leave a clear sight line between the status bar and the top edge of the lifted sleeve.
+const AWAY: f32 = 5.76;
+const HEIGHT: f32 = 0.745;
 const FOV: f32 = 0.3578;
 /// Light from the front, a little from the left above, so that a cover looks like its picture. Paper does not shine.
 const PAPER: Look = Look {
@@ -596,6 +597,7 @@ impl Crates {
         m: &Moment,
         d: &Dress,
         album: Option<u32>,
+        track: Option<Tex>,
         name: &str,
         note: &str,
         l: &mut List,
@@ -626,6 +628,7 @@ impl Crates {
         one.there = true;
         let cover = m.model.album(one.up.album).map_or(Cover::None { seed: one.up.seed }, |a| a.cover);
         let (cover, paper) = dressed(cover);
+        let cover = if one.up == wanted { track.or(cover) } else { cover };
         if cover.is_some() {
             one.shown = (one.shown + dt / 0.15).min(1.0);
         } else {
@@ -739,7 +742,7 @@ fn letter(model: &dyn Model, album: i32) -> &'static str {
 /// Where the eye is, as the picture chip and as flat drawing need it
 fn camera() -> Camera {
     let view = Mat::moved(0.0, 0.0, -AWAY) * Mat::turn_x(DOWN) * Mat::moved(0.0, -HEIGHT, 0.0);
-    Camera { view, fov: FOV, near: 2.0, far: 12.0, glass: 5.0, eyes: 0.27 }
+    Camera { view, fov: FOV, near: 2.0, far: 12.0, glass: 5.21, eyes: 0.27 }
 }
 /// A place in the room on the screen: x, y, and how far behind the glass
 fn project(c: &Camera, p: [f32; 3]) -> (f32, f32, f32) {
@@ -913,7 +916,7 @@ fn records(c: &Camera, model: &dyn Model, all: &[Seen], name: &str, d: &Dress, l
                 l.mesh(art::MIDDLE, 1, art::LABEL, &at, grey(middle, near));
             }
             // letters know no depth: not on a record that the front of the box hides
-            if shows > 0.10 && high > -0.2 && near > 0.0 {
+            if shows >= 0.14 && high > -0.2 && near > 0.0 {
                 let name = model.album(s.album).map_or(name, |a| a.name);
                 let on = |x, down| project(c, at.point([x, 1.0 - down, 0.016]));
                 written(&on, 116.0, pencil(paper).fade(near), name, if shows > 0.3 { 2 } else { 1 }, l, t);

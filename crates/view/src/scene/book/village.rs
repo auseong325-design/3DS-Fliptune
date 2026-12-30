@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
-//! The village that stands up from the open book: sheets of paper one behind the other, and a bus that is where the song is.
-//! A new song turns the page: the sheets lie down one after the other, the page goes over, others stand up. The weather
-//! belongs to the album, the place of the houses to the song. Nothing moves but the bus, and it only as far as the song goes.
+//! A paper bus line. Only a change of song turns the page. The landscape
+//! follows the playback clock. The dots at the bottom follow the duration.
 use crate::{
     art::{self, book::*},
     build::even,
@@ -70,7 +69,7 @@ struct Print {
 const DAY: usize = 0;
 const RAIN: usize = 2;
 const SNOW: usize = 3;
-static PRINTS: [Print; 4] = [
+static PRINTS: [Print; 8] = [
     Print {
         sky: &SKY_DAY,
         hills: [&FAR_DAY, &MID_DAY, &NEAR_DAY],
@@ -150,6 +149,73 @@ static PRINTS: [Print; 4] = [
         ],
         tint: Rgba::WHITE,
     },
+    Print {
+        sky: &SKY_SPRING,
+        hills: [&FAR_DAY, &MID_DAY, &NEAR_DAY],
+        road: &ROAD_DAY,
+        grass: &GRASS_DAY,
+        things: [&CHURCH_DAY, &HUT_DAY, &COTTAGE_DAY, &SHOP_DAY, &PINE_DAY, &FIR_DAY, &LEAFY_SPRING],
+        hung: &[
+            Hung(&CLOUD_PINK, &CLOUD_PINK_CAST, 295.0, 18.0, 20.0, 9.0),
+            Hung(&BLOSSOM, &BLOSSOM_CAST, 230.0, 35.0, 11.0, 11.0),
+            Hung(&BLOSSOM, &BLOSSOM_CAST, 265.0, 12.0, 11.0, 10.0),
+            Hung(&BLOSSOM, &BLOSSOM_CAST, 355.0, 47.0, 11.0, 9.0),
+            Hung(&BLOSSOM, &BLOSSOM_CAST, 62.0, 96.0, 11.0, 11.0),
+        ],
+        tint: Rgba::hex(0xfff4ef),
+    },
+    Print {
+        sky: &SKY_BREEZE,
+        hills: [&FAR_DAY, &MID_DAY, &NEAR_DAY],
+        road: &ROAD_DAY,
+        grass: &GRASS_DAY,
+        things: [&CHURCH_DAY, &HUT_DAY, &COTTAGE_DAY, &SHOP_DAY, &PINE_DAY, &FIR_DAY, &LEAFY_DAY],
+        hung: &[
+            Hung(&CLOUD, &CLOUD_CAST, 231.0, 37.0, 22.0, 9.0),
+            Hung(&CLOUD, &CLOUD_CAST, 339.0, 62.0, 21.0, 9.0),
+            Hung(&KITE, &KITE_CAST, 288.0, 9.0, 30.0, 10.0),
+        ],
+        tint: Rgba::hex(0xd6faff),
+    },
+    Print {
+        sky: &SKY_HARVEST,
+        hills: [&FAR_DAY, &MID_DAY, &NEAR_DAY],
+        road: &ROAD_DAY,
+        grass: &GRASS_DAY,
+        things: [&CHURCH_EVENING, &HUT_EVENING, &COTTAGE_DAY, &SHOP_DAY, &PINE_DAY, &FIR_DAY, &LEAFY_HARVEST],
+        hung: &[
+            Hung(&CLOUD_PINK, &CLOUD_PINK_CAST, 229.0, 36.0, 20.0, 9.0),
+            Hung(&MAPLE, &MAPLE_CAST, 281.0, 17.0, 13.0, 10.0),
+            Hung(&MAPLE, &MAPLE_CAST, 325.0, 36.0, 13.0, 9.0),
+            Hung(&MAPLE, &MAPLE_CAST, 359.0, 14.0, 13.0, 11.0),
+            Hung(&MAPLE, &MAPLE_CAST, 115.0, 93.0, 13.0, 9.0),
+        ],
+        tint: Rgba::hex(0xffbc80),
+    },
+    Print {
+        sky: &SKY_ORBIT,
+        hills: [&FAR_EVENING, &MID_EVENING, &NEAR_EVENING],
+        road: &ROAD_EVENING,
+        grass: &GRASS_EVENING,
+        things: [
+            &CHURCH_EVENING,
+            &HUT_EVENING,
+            &COTTAGE_EVENING,
+            &SHOP_EVENING,
+            &PINE_EVENING,
+            &FIR_EVENING,
+            &LEAFY_EVENING,
+        ],
+        hung: &[
+            Hung(&STAR, &STAR_CAST, 240.0, 42.0, 8.0, 10.0),
+            Hung(&STAR_SMALL, &STAR_SMALL_CAST, 272.0, 14.0, 7.0, 11.0),
+            Hung(&SATURN, &SATURN_CAST, 299.0, 19.0, 25.0, 10.0),
+            Hung(&STAR_SMALL, &STAR_SMALL_CAST, 361.0, 51.0, 7.0, 10.0),
+            Hung(&STAR, &STAR_CAST, 26.0, 96.0, 8.0, 11.0),
+            Hung(&STAR_SMALL, &STAR_SMALL_CAST, 158.0, 102.0, 7.0, 10.0),
+        ],
+        tint: Rgba::hex(0xabc5ff),
+    },
 ];
 
 /// How a page is set up: left top corners of what stands behind the hill in the middle and on it, and the board
@@ -159,7 +225,7 @@ struct Plan {
     board: f32,
     snowman: (f32, f32),
 }
-static PLANS: [Plan; 3] = [
+static PLANS: [Plan; 6] = [
     Plan {
         behind: &[(Church, 172.0, 109.0), (Hut, 202.0, 126.0)],
         front: &[
@@ -198,6 +264,45 @@ static PLANS: [Plan; 3] = [
         ],
         board: 240.0,
         snowman: (178.0, 150.0),
+    },
+    Plan {
+        behind: &[(Hut, 89.0, 130.0), (Church, 241.0, 111.0), (Hut, 272.0, 128.0)],
+        front: &[
+            (Leafy, 7.0, 141.0),
+            (Leafy, 57.0, 144.0),
+            (Fir, 170.0, 138.0),
+            (Cottage, 204.0, 140.0),
+            (Pine, 304.0, 125.0),
+            (Shop, 358.0, 144.0),
+        ],
+        board: 258.0,
+        snowman: (114.0, 150.0),
+    },
+    Plan {
+        behind: &[(Hut, 39.0, 129.0), (Church, 287.0, 108.0)],
+        front: &[
+            (Shop, 77.0, 142.0),
+            (Fir, 128.0, 142.0),
+            (Cottage, 165.0, 139.0),
+            (Leafy, 269.0, 143.0),
+            (Pine, 323.0, 123.0),
+            (Fir, 361.0, 140.0),
+        ],
+        board: 249.0,
+        snowman: (228.0, 150.0),
+    },
+    Plan {
+        behind: &[(Church, 116.0, 106.0), (Hut, 149.0, 125.0), (Hut, 176.0, 130.0)],
+        front: &[
+            (Pine, 8.0, 125.0),
+            (Fir, 42.0, 141.0),
+            (Leafy, 110.0, 140.0),
+            (Leafy, 183.0, 143.0),
+            (Shop, 258.0, 142.0),
+            (Cottage, 350.0, 139.0),
+        ],
+        board: 243.0,
+        snowman: (312.0, 150.0),
     },
 ];
 
@@ -314,8 +419,8 @@ struct Page {
 struct Seen {
     sec: u32,
     len_ms: u32,
-    /// Quarters of a point
-    bus: i32,
+    progress: i32,
+    drive_ms: u32,
     /// 12 when the console is tilted as far as counts
     tilt: i32,
     words: &'static Words,
@@ -326,8 +431,8 @@ pub struct Village {
     before: usize,
     /// 0 to 1 while the page turns, 1 at rest
     turn: f32,
-    /// Middle of the bus
-    bus: f32,
+    /// Smoothed position of the progress dots.
+    dots: f32,
     tilt: f32,
     poster: Option<Poster>,
     /// What the poster is pasted over, and how far
@@ -344,7 +449,7 @@ impl Default for Village {
             page: Page::default(),
             before: DAY,
             turn: 1.0,
-            bus: FROM,
+            dots: FROM,
             tilt: 0.0,
             poster: None,
             under: None,
@@ -355,7 +460,7 @@ impl Default for Village {
         }
     }
 }
-/// The way of the bus, which is that of the dots below it
+/// The progress row remains independent of the moving scenery.
 const FROM: f32 = 48.0;
 const WAY: f32 = 300.0;
 /// The middle of the wheels: height, and places from the middle of the bus
@@ -401,14 +506,89 @@ fn poster(m: &Moment) -> Poster {
     }
 }
 
+/// Each strip is one seamless sheet. Draw only its visible pieces, even
+/// while turning the page. Adjacent pieces use the very same fold and depth.
+impl Stage<'_> {
+    fn band(&mut self, paper: &Sprite, offset: u16, y: f32, f: Fold, tint: Rgba, z: f32) {
+        debug_assert!(paper.w > 0 && WIDTH % paper.w == 0 && paper.scale == 1);
+        let mut start = 0;
+        let mut u = offset % paper.w;
+        while start < WIDTH {
+            let width = (paper.w - u).min(WIDTH - start);
+            let part = Sprite { x: paper.x + u, w: width, ..*paper };
+            self.stand(&part, start as f32 - BEYOND, y, y + paper.h as f32, f, tint, z);
+            start += width;
+            u = 0;
+        }
+    }
+}
+
+const WIDTH: u16 = 416;
+/// Six stretches of road, each one page wide. All layers meet at the end
+/// of the route, including the slowest one. Compute from bounded whole
+/// milliseconds so a long track never loses pixels to float precision.
+const CIRCUIT: u32 = WIDTH as u32 * 6;
+const PERIOD: u32 = CIRCUIT * 1000 / 8;
+
+fn along(ms: u32, speed: u32) -> u16 {
+    (((ms % PERIOD) * speed + 500) / 1000 % CIRCUIT) as u16
+}
+
+impl Village {
+    /// Only the sections straddling the screen edges can be visible. Include
+    /// the preceding section until the last roof and its shadow have gone.
+    fn streets(&self, s: &mut Stage, offset: u16, front: bool, f: Fold, z: f32) {
+        let first = self.page.plan + (offset / WIDTH) as usize;
+        let shift = (offset % WIDTH) as f32;
+        let print = &PRINTS[self.page.weather];
+        for delta in -1..=1 {
+            let dx = WIDTH as f32 * delta as f32 - shift;
+            if dx < -483.0 || dx > 422.0 {
+                continue;
+            }
+            let plan = &PLANS[((first + PLANS.len()) as isize + delta) as usize % PLANS.len()];
+            let all = if front { plan.front } else { plan.behind };
+            for shadow in [true, false] {
+                for &(item, left, top) in all {
+                    let x = left + dx;
+                    let p = print.things[item as usize];
+                    if x + (p.w as f32) < -16.0 || x > 416.0 {
+                        continue;
+                    }
+                    if shadow {
+                        s.cast(CASTS[item as usize], x + 2.0, top + 2.0, f, 0.34, z + 1.0);
+                    } else {
+                        let color = if matches!(item, Pine | Fir | Leafy) { print.tint } else { Rgba::WHITE };
+                        s.stand(p, x, top, top + p.h as f32 - 5.0, f, color, z);
+                    }
+                }
+            }
+            if front && self.page.weather == SNOW {
+                let (left, y) = plan.snowman;
+                let x = left + dx;
+                if (-40.0..416.0).contains(&x) {
+                    s.cast(&SNOWMAN_CAST, x + 1.0, y + 2.0, f, 0.3, 5.0);
+                    s.stand(&SNOWMAN, x, y, y + 33.0, f, Rgba::WHITE, 4.0);
+                }
+            }
+        }
+    }
+}
+
 impl Village {
     /// Everything the new page shows
-    fn open(&mut self, m: &Moment, song: Option<u32>, bus: f32) {
+    fn open(&mut self, m: &Moment, song: Option<u32>, dots: f32) {
         let now = m.model.now();
         let mix = |v: u32| v.wrapping_mul(0x9E37_79B1) >> 24;
         self.before = self.page.weather;
         self.page.song = song;
-        self.page.weather = if song.is_some() { mix(now.album.unwrap_or(now.id)) as usize % PRINTS.len() } else { DAY };
+        // Two related sheets per album. Consecutive tracks alternate without
+        // consulting the clock, and going back restores the same page.
+        self.page.weather = if song.is_some() {
+            mix(now.album.unwrap_or(now.id)) as usize % 4 + (now.id as usize & 1) * 4
+        } else {
+            DAY
+        };
         self.page.plan = mix(now.id) as usize % PLANS.len();
         self.page.fits = Fits::New;
         self.page.title.clear();
@@ -418,7 +598,7 @@ impl Village {
         self.page.album.clear();
         self.page.album.push_str(now.album_name);
         self.page.name.begin();
-        self.bus = bus;
+        self.dots = dots;
         self.poster = Some(poster(m));
         self.pasted = 1.0;
     }
@@ -463,13 +643,12 @@ impl Village {
         match (hidden, note) {
             // The sign hangs over the left page. Stop drawing the sky behind the note on the right, too.
             (Some(r), Some(n)) if n.w > 20.0 && n.x >= r.x + r.w => {
-                let s = *now.sky;
-                let cut = ((n.x - x) as u16).min(s.w);
-                around(l, &Sprite { w: cut, ..s }, x, r, 12.0);
-                around(l, &Sprite { x: s.x + cut, w: s.w - cut, ..s }, x + cut as f32, n, 12.0);
+                let cut = ((n.x - x) as u16).min(WIDTH);
+                around(l, now.sky, x, r, 0, cut);
+                around(l, now.sky, x, n, cut, WIDTH);
             }
-            (Some(r), _) => around(l, now.sky, x, r, 12.0),
-            (None, _) => l.sprite(now.sky, x, 0.0, Rgba::WHITE, 12.0),
+            (Some(r), _) => around(l, now.sky, x, r, 0, WIDTH),
+            (None, _) => l.stretch(now.sky, Rect::new(x, 0.0, WIDTH as f32, HINGE), Rgba::WHITE, 12.0),
         }
         if flat {
             for right in [false, true] {
@@ -514,21 +693,17 @@ impl Village {
             s.stand(h.0, h.2, low(h), 0.0, Fold::STANDS, Rgba::WHITE, h.5);
         }
     }
-    fn things(&self, s: &mut Stage, all: &[(Is, f32, f32)], f: Fold, z: f32) {
-        let print = &PRINTS[self.page.weather];
-        for &(is, x, y) in all {
-            s.cast(CASTS[is as usize], x + 2.0, y + 2.0, f, 0.34, z + 1.0);
-        }
-        for &(is, x, y) in all {
-            let p = print.things[is as usize];
-            let own = !matches!(is, Pine | Fir | Leafy);
-            s.stand(p, x, y, y + p.h as f32 - 5.0, f, if own { Rgba::WHITE } else { print.tint }, z);
-        }
-    }
     fn board(&self, s: &mut Stage, f: Fold) {
         const Y: f32 = 79.0;
         const SIDE: f32 = 64.0;
-        let (x, foot, z) = (PLANS[self.page.plan].board, Y + 107.0, 4.0);
+        let (x, foot, z) = (PLANS[self.page.plan].board, Y + 82.0, 4.0);
+        if f.up > 0.5 {
+            let alpha = (2.0 * f.up - 1.0).min(1.0);
+            for left in [x + 14.0, x + 70.0] {
+                let (end, low, depth) = f.at(left + s.shift(z), Y + 6.0, foot, z);
+                s.l.rect(Rect::new(end, 0.0, 1.0, low), STRING.fade(alpha), depth);
+            }
+        }
         s.stand(&BOARD, x, Y, foot, f, Rgba::WHITE, z);
         let (x, y) = (x + 10.0 + s.shift(z), Y + 10.0);
         let square = |y0: f32, y1: f32| [(x, y0), (x + SIDE, y0), (x, y1), (x + SIDE, y1)];
@@ -552,11 +727,14 @@ impl Village {
         }
     }
     fn bus(&self, s: &mut Stage, f: Fold) {
-        let x = self.seen.bus as f32 / 4.0;
+        let ms = self.seen.drive_ms;
+        let drift = core::f32::consts::TAU * (ms % 13000) as f32 / 13000.0;
+        let x = 144.0 + libm::roundf(33.0 * libm::sinf(drift)) * 0.25;
         s.cast(&BUS_CAST, x - 51.0, AXLE - 49.0, f, 0.36, 1.0);
         s.stand(&BUS, x - 53.0, AXLE - 52.0, AXLE + 9.0, f, Rgba::WHITE, 0.0);
-        // As far round as it has come along
-        let (sin, cos) = libm::sincosf(x / RADIUS);
+        // One circumference of a 10 px wheel at 48 px per second.
+        let angle = core::f32::consts::TAU * (ms % 1309) as f32 / 1309.0;
+        let (sin, cos) = libm::sincosf(angle + x / RADIUS);
         let half = WHEEL.w as f32 / 4.0;
         for w in WHEELS {
             let p = [(-1.0, -1.0), (1.0, -1.0), (-1.0, 1.0), (1.0, 1.0)]
@@ -572,7 +750,7 @@ impl Village {
         if self.page.song.is_none() {
             return;
         }
-        let x = self.seen.bus as f32 / 4.0;
+        let x = self.seen.progress as f32 / 4.0;
         for i in 0..41 {
             let at = FROM + WAY / 40.0 * i as f32;
             l.sprite(if at <= x + 0.5 { &DOT_PAST } else { &DOT }, libm::roundf(at) - 3.0, 226.0, Rgba::WHITE, 0.0);
@@ -669,17 +847,28 @@ impl Village {
     }
 }
 /// A sheet of the background without the part that the sign `r` in front of it hides from both eyes
-fn around(l: &mut List, s: &Sprite, x: f32, r: Rect, z: f32) {
+fn around(l: &mut List, s: &Sprite, x: f32, r: Rect, left: u16, right: u16) {
+    let z = 12.0;
     // Each eye sees the sheet moved by half its depth, and the picture may lie at half points then
     let (dx, dy) = (z / 2.0 + 4.0, 6.0);
-    let (w, h) = (s.w, s.h);
+    let (w, h) = (WIDTH, s.h);
     let clamp = |v: f32, most: u16| (libm::roundf(v).max(0.0) as u16).min(most);
     let (x0, x1) = (clamp(r.x + dx - x, w), clamp(r.x + r.w - dx - x, w));
     let (y0, y1) = (clamp(r.y + dy, h), clamp(r.y + r.h - dy, h));
     for (a, b, c, d) in [(0, 0, w, y0), (0, y0, x0, y1), (x1, y0, w, y1), (0, y1, w, h)] {
+        let (a, c) = (a.max(left), c.min(right));
         if c > a && d > b {
-            let part = Sprite { x: s.x + a, y: s.y + b, w: c - a, h: d - b, ..*s };
-            l.sprite(&part, x + a as f32, b as f32, Rgba::WHITE, z);
+            let u = |v: u16| s.x as f32 + v as f32 * (s.w as f32 / w as f32);
+            let v = |y: u16| (s.y + y) as f32;
+            let p = |i: u16, j: u16| (x + i as f32, j as f32);
+            l.quad(
+                s.tex,
+                Blend::Solid,
+                [p(a, b), p(c, b), p(a, d), p(c, d)],
+                [(u(a), v(b)), (u(c), v(b)), (u(a), v(d)), (u(c), v(d))],
+                [Rgba::WHITE; 4],
+                [z; 4],
+            );
         }
     }
 }
@@ -738,7 +927,7 @@ impl Scene for Village {
     fn step(&mut self, m: &Moment) -> bool {
         let now = m.model.now();
         let song = (now.state != Playing::Nothing).then_some(now.id);
-        // a bus that stands still goes on together with the clock below it
+        // Position dots still follow a seek when animations are disabled.
         let ms = if m.still() { now.ms / 1000 * 1000 } else { now.ms };
         let place = if now.len_ms > 0 { (ms as f32 / now.len_ms as f32).min(1.0) } else { 0.0 };
         let goal = FROM + WAY * place;
@@ -761,9 +950,9 @@ impl Scene for Village {
         }
         let here = song == self.page.song;
         if here {
-            let (way, most) = (goal - self.bus, 480.0 * m.dt);
-            self.bus =
-                if way.abs() < 1.0 || m.still() { goal } else { self.bus + (way * 7.0 * m.dt).clamp(-most, most) };
+            let (way, most) = (goal - self.dots, 480.0 * m.dt);
+            self.dots =
+                if way.abs() < 1.0 || m.still() { goal } else { self.dots + (way * 7.0 * m.dt).clamp(-most, most) };
             let p = Some(poster(m));
             if p != self.poster {
                 self.under = self.poster;
@@ -788,7 +977,14 @@ impl Scene for Village {
             // The old page keeps its times until it has gone over
             sec: if here { now.ms / 1000 } else { self.seen.sec },
             len_ms: if here { now.len_ms } else { self.seen.len_ms },
-            bus: libm::roundf(self.bus * 4.0) as i32,
+            progress: libm::roundf(self.dots * 4.0) as i32,
+            drive_ms: if !here {
+                self.seen.drive_ms
+            } else if m.still() {
+                0
+            } else {
+                now.ms
+            },
             tilt,
             words: m.model.words(),
         };
@@ -818,37 +1014,43 @@ impl Scene for Village {
                 // The words would hide all of it
                 self.hung(&mut s);
             }
-            let hill = |s: &mut Stage, i: usize, layer: usize, y: f32, z: f32| {
-                let p = print.hills[i];
-                s.stand(p, -BEYOND, y, y + p.h as f32, self.fold(layer), print.tint, z);
-            };
-            hill(&mut s, 0, FAR, 117.0, 7.0);
-            self.things(&mut s, plan.behind, self.fold(BEHIND), 6.0);
-            hill(&mut s, 1, MIDDLE, 147.0, 5.0);
+            let tick = self.seen.drive_ms;
+            // The camera rides the bus. Distant houses drift slowly, the posts,
+            // road paint and rain pass the wheels, the verge passes fastest.
+            let ridge = along(tick, 8);
+            let hamlet = along(tick, 16);
+            let lane = along(tick, 24);
+            let bank = along(tick, 32);
+            let road = along(tick, 48);
+            s.band(print.hills[0], ridge, 117.0, self.fold(FAR), print.tint, 7.0);
+            self.streets(&mut s, hamlet, false, self.fold(BEHIND), 6.0);
+            s.band(print.hills[1], hamlet, 147.0, self.fold(MIDDLE), print.tint, 5.0);
             let front = self.fold(FRONT);
+            self.streets(&mut s, lane, true, front, 4.0);
             s.cast(&BOARD_CAST, plan.board + 2.0, 82.0, front, 0.34, 6.0);
-            self.things(&mut s, plan.front, front, 4.0);
-            if self.page.weather == SNOW {
-                let (x, y) = plan.snowman;
-                s.cast(&SNOWMAN_CAST, x + 1.0, y + 2.0, front, 0.3, 5.0);
-                s.stand(&SNOWMAN, x, y, y + 33.0, front, Rgba::WHITE, 4.0);
-            }
             self.board(&mut s, front);
-            hill(&mut s, 2, NEAR, 176.0, 3.0);
             let near = self.fold(NEAR);
-            s.cast(&STOP_CAST, 374.0, 138.0, near, 0.34, 4.0);
-            s.stand(&STOP, 372.0, 136.0, 207.0, near, Rgba::WHITE, 2.0);
-            s.stand(print.road, -BEYOND, 193.0, 222.0, near, print.tint, 1.0);
+            s.band(print.hills[2], bank, 176.0, near, print.tint, 3.0);
+            let pos = (road % (WIDTH * 2)) as f32;
+            let stop = if pos > 480.0 { 372.0 + 2.0 * WIDTH as f32 - pos } else { 372.0 - pos };
+            if (-42.0..420.0).contains(&stop) {
+                s.cast(&STOP_CAST, stop + 2.0, 138.0, near, 0.34, 4.0);
+                s.stand(&STOP, stop, 136.0, 207.0, near, Rgba::WHITE, 2.0);
+            }
+            s.band(print.road, road, 193.0, near, print.tint, 1.0);
             if self.page.weather == RAIN {
-                s.stand(&PUDDLE, 22.0, 201.0, 222.0, near, Rgba::WHITE, 1.0);
-                s.stand(&PUDDLE_SMALL, 158.0, 200.0, 222.0, near, Rgba::WHITE, 1.0);
-                s.stand(&PUDDLE, 262.0, 201.0, 222.0, near, Rgba::WHITE, 1.0);
+                for (start, puddle) in [(22.0, &PUDDLE), (158.0, &PUDDLE_SMALL), (262.0, &PUDDLE)] {
+                    let x = start - (road % WIDTH) as f32;
+                    for at in [x, x + WIDTH as f32] {
+                        if at > -(puddle.w as f32 + BEYOND) && at < 400.0 + BEYOND {
+                            s.stand(puddle, at, 201.0, 222.0, near, Rgba::WHITE, 1.0);
+                        }
+                    }
+                }
             }
             let f = self.fold(TRAFFIC);
             self.bus(&mut s, f);
-            for x in [-BEYOND, SPINE] {
-                s.stand(print.grass, x, 206.0, 224.0, f, print.tint, -2.0);
-            }
+            s.band(print.grass, along(tick, 64), 206.0, f, print.tint, -2.0);
         }
         self.edge(l, t);
         if self.words[1] {

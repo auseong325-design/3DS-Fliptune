@@ -281,6 +281,7 @@ pub(crate) fn playable(ext: &str) -> bool {
             | "ktss"
             | "kns"
             | "rwsd"
+            | "brwsd"
             | "thp"
             | "brstm"
             | "bcstm"

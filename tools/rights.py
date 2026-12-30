@@ -20,7 +20,7 @@ libfliptune_app.a libftlink.a libftvideo.a libdec.a libavcodec.a libavutil.a lib
 libz.a libopendsp.a libcitro3d.a libctru.a libm.a libgcc.a libg.a libc.a libsysbase.a crtend.o crtn.o
 """.split())
 FONTS = "batang body bold more-body more-pen more-small more-title pen small title".split()
-SILENT = set("chart crates mix photos thumbs sticky note diary".split())
+SILENT = set("chart crates mix photos thumbs sticky note diary records".split())
 # art/pc makes a file for each console besides its own
 POCKETS = "ctr spr n3ds ftr red jan".split()
 INTERNAL = set("demo new new-toy".split())
@@ -32,11 +32,16 @@ SOURCES = ("art/savers/stars.py art/savers/hyg.csv crates/view/src/scene/saver/s
            "crates/media/src/umx.rs crates/media/src/old.rs codec/render/old_compare.py codec/render/compressed.c codec/render/compressed.h codec/render/packed_samples.sh codec/render/sega_trial.sh codec/render/xmp/libxmp/loaders/symmod_load.c codec/render/xmp/libxmp/loaders/j2b_load.c codec/render/xmp/libxmp/loaders/dosmod_load.c codec/render/xmp/libxmp/loaders/mo3_load.c codec/render/xmp/libxmp/loaders/ims_load.c codec/render/xmp/libxmp/loaders/digi_load.c codec/render/xmp/libxmp/loaders/dt_load.c "
            "crates/image/native/openjp2/openjpeg.c crates/image/native/still.c crates/image/build.rs "
            "codec/render/vgm/atari.c codec/render/st_compare.py codec/render/emu68/assert68.h codec/render/emu68/cc68.h codec/render/emu68/emu68.h codec/render/emu68/emu68_api.h codec/render/emu68/emu68_private.h codec/render/emu68/error68.h codec/render/emu68/excep68.h codec/render/emu68/getea68.c codec/render/emu68/inl68_arithmetic.h codec/render/emu68/inl68_bcd.h codec/render/emu68/inl68_bitmanip.h codec/render/emu68/inl68_datamove.h codec/render/emu68/inl68_exception.h codec/render/emu68/inl68_logic.h codec/render/emu68/inl68_progctrl.h codec/render/emu68/inl68_shifting.h codec/render/emu68/inl68_systctrl.h codec/render/emu68/inst68.c codec/render/emu68/inst68.h codec/render/emu68/ioplug68.h codec/render/emu68/lines/line0.inc codec/render/emu68/lines/line1.inc codec/render/emu68/lines/line2.inc codec/render/emu68/lines/line3.inc codec/render/emu68/lines/line4.inc codec/render/emu68/lines/line5.inc codec/render/emu68/lines/line6.inc codec/render/emu68/lines/line7.inc codec/render/emu68/lines/line8.inc codec/render/emu68/lines/line9.inc codec/render/emu68/lines/lineA.inc codec/render/emu68/lines/lineB.inc codec/render/emu68/lines/lineC.inc codec/render/emu68/lines/lineD.inc codec/render/emu68/lines/lineE.inc codec/render/emu68/lines/lineF.inc codec/render/emu68/lines/table.inc codec/render/emu68/lines68.c codec/render/emu68/lines68.h codec/render/emu68/macro68.h codec/render/emu68/mem68.h codec/render/emu68/port.h codec/render/emu68/srdef68.h codec/render/emu68/struct68.h codec/render/emu68/type68.h "
-           "codec/taps.S codec/more.sh codec/rare.h codec/rare.S codec/rare.patch codec/opus-exact.sed codec/render/build.sh codec/render/gme/sap.cpp codec/render/midi/dos.c codec/render/midi/sf2.c codec/render/midi/midi.c codec/render/midi/msynth.h codec/render/tfmx.c codec/render/hippel.c codec/render/smod.h codec/render/hively.c codec/render/gme/parts.c codec/render/vgm/log.c codec/render/vgm/log.h codec/render/vgm/mdx.c codec/render/vgm/ym.c codec/render/vgm/spectrum.c codec/render/vgm/zx_tables.h codec/render/zx_tables.py codec/render/zx_compare.py codec/render/zx_fixtures.py codec/render/vgm/opl.c codec/render/vgm/rad.cpp codec/render/vgm/lds.cpp codec/render/vgm/admod.cpp codec/render/vgm/rol.c codec/render/vgm/rol_pitch.h codec/render/vgm/d00.cpp codec/render/vgm/rix.cpp codec/render/vgm/xad.c codec/render/ad_compare.py codec/render/ad_fixtures.py codec/render/vgm/cmf.c codec/video/build.sh "
+           "codec/taps.S codec/more.sh codec/rare.h codec/rare.S codec/rare.patch codec/opus-exact.sed codec/render/build.sh codec/render/gme/sap.cpp codec/render/midi/dos.c codec/render/midi/xmi.c codec/render/midi/seq.h "
+           "codec/render/midi/xmi_3ds.py codec/render/s98_3ds.py codec/render/mdx_3ds.py codec/render/hively/test_hvl.py "
+           "tools/test_console_streams.py codec/render/midi/sf2.c codec/render/midi/midi.c codec/render/midi/msynth.h codec/render/tfmx.c codec/render/hippel.c codec/render/smod.h codec/render/hively.c "
+           "codec/render/hively/replay.c codec/render/hively/waves.c codec/render/hively/hvl.h codec/render/hively/periods.h "
+           "codec/render/hively/tables.h codec/render/hively/LICENSE codec/render/gme/parts.c codec/render/vgm/log.c codec/render/vgm/log.h codec/render/vgm/mdx.c codec/render/vgm/ym.c codec/render/vgm/spectrum.c codec/render/vgm/zx_tables.h codec/render/zx_tables.py codec/render/zx_compare.py codec/render/zx_fixtures.py codec/render/vgm/opl.c codec/render/vgm/rad.cpp codec/render/vgm/lds.cpp codec/render/vgm/admod.cpp codec/render/vgm/rol.c codec/render/vgm/rol_pitch.h codec/render/vgm/d00.cpp codec/render/vgm/rix.cpp codec/render/vgm/xad.c codec/render/ad_compare.py codec/render/ad_fixtures.py codec/render/vgm/cmf.c codec/video/build.sh "
            "codec/small.sh codec/small.c codec/quiet.h codec/video/small.sh codec/video/room.h "
-           "app/csrc/ndsp-waits.patch app/csrc/csnd-handles.patch tools/cia/get.sh tools/cia/makerom.patch "
-           "crates/toys/c/pocket/LICENSE LICENSE app/icon-24.png app/icon-48.png app/banner.png app/banner.wav")
-TEXTS = """Reading-OFL HYG-CC-BY-SA CC0 HivelyTracker Codec-notices FFmpeg-LGPL-2.1 Fliptune-MIT FusionPixel-OFL GCC-exception Galmuri-OFL MPL-2.0
+           "app/csrc/ndsp-waits.patch app/csrc/csnd-handles.patch app/csrc/first-black.patch tools/cia/get.sh tools/cia/makerom.patch "
+           "crates/toys/c/pocket/LICENSE LICENSE app/icon-24.png app/icon-48.png app/banner.png app/banner.wav app/banner.cgfx "
+           "art/face/brand/pressing.png art/face/brand/smoke90.png")
+TEXTS = """lazyusf2 lazyusf2-GPL-2.0 lazyusf2-CC0-1.0 Reading-OFL HYG-CC-BY-SA CC0 HivelyTracker Codec-notices FFmpeg-LGPL-2.1 Fliptune-MIT FusionPixel-OFL GCC-exception Galmuri-OFL MPL-2.0
 WTFPL WorldFonts-OFL Wuffs bannertool citro3d compiler-builtins libctru libm libogg libxmp makerom newlib opusfile
 MbedTLS Mechvibes MilkyTracker Hayro OpenJPEG J40 jxl-oxide dav1d NanumPen-OFL OpenDSP OpenMPT Opus Rust Tremor Unicode Unifont-OFL
 picasso qrcodegen ymfm zlib""".split()
@@ -67,12 +72,25 @@ def inventory(root, notices):
     for file in SOURCES.split():
         if not (root / file).is_file():
             yield "missing input " + file
+    usf = root / "codec/render/usf/core"
+    for required in ("port.patch", "core.c", "fliptune.h", "limits.h.in", "build.sh", "NOTICE.txt"):
+        if not (usf / required).is_file():
+            yield "missing lazyusf2 source or input " + required
+    if read(usf / "NOTICE.txt") != read(root / "licenses/lazyusf2.txt"):
+        yield "lazyusf2 notice differs from the source"
+    notice = root / "codec/render/hively/LICENSE"
+    copy = root / "licenses/HivelyTracker.txt"
+    if notice.is_file() and copy.is_file() and read(notice) != read(copy):
+        yield "HivelyTracker licence differs from the source notice"
     for name in [f"{s}.txt" for s in TEXTS] + ["Inputs.md", "MuseScore_General.md"]:
         path = root / "licenses" / name
         if name not in notices or not path.is_file() or path.stat().st_size < 300:
             yield "missing licence or reference " + name
-    for key in ("Hai Nguyen", "Mechvibes", "CC BY 4.0", "LGPL-2.1+", "Nintendo", "GPL-3.0-only", "CLDR", "HYG 4.4", "AdPlug", "dav1d", "HivelyTracker", "emu68", "OpenJPEG", "J40"):
-        if key not in notices or key not in read(root / "crates/view/src/sheets.rs"):
+    settings = read(root / "crates/view/src/sheets.rs")
+    for key in ("Hai Nguyen", "Mechvibes", "CC BY 4.0", "LGPL-2.1+", "Nintendo", "GPL-3.0-only", "CLDR", "HYG 4.4", "AdPlug", "dav1d", "HivelyTracker", "emu68", "OpenJPEG", "J40",
+                "FFmpeg", "APE", "Opus", "libxmp", "Game_Music_Emu", "ymfm", "jsSID", "MuseScore_General",
+                "Pete Gordon", "AHX", "HVL", "SAP", "ASAP", "MDX", "S98", "lazyusf2", "Mupen64Plus", "XMI", "KTSS", "IDSP", "vgmstream"):
+        if key not in notices or key not in settings:
             yield "credit missing in notices or settings for " + key
     for lock in (root / "Cargo.lock", root / "tools/clips/Cargo.lock"):
         for pkg in tomllib.loads(read(lock))["package"]:
@@ -128,12 +146,15 @@ def inventory(root, notices):
 
 
 def assets(root, notices, romfs):
-    groups = entries(notices, "art") - INTERNAL
+    # records draws into existing atlases and the separate panels listed below.
+    groups = entries(notices, "art") - INTERNAL - {"records"}
+    panels = entries(notices, "panels")
     # made by crates/text/tables/han.py
     expected = {"assets/midi.bank", "assets/han.bin", "assets/kana.bin", "assets/strokes.bin"} | {f"fonts/{font}.ftf" for font in FONTS}
-    expected |= {f"assets/{s}.ftg" for s in groups}
+    expected |= {f"assets/{s}.ftg" for s in groups | panels}
     expected |= {f"assets/pocket_{s}.ftg" for s in POCKETS if "pc" in groups}
     expected |= {f"assets/{s}.fts" for s in groups - SILENT}
+    expected |= {f"assets/credits/{name}.mp3" for name in "ABCDEF"}
     actual = set()
     for path in (root / "assets").rglob("*"):
         if path.is_file() and not path.name.startswith("demo."):
@@ -157,8 +178,8 @@ def assets(root, notices, romfs):
 def link(root, notices, path):
     data = read(path)
     loads = {Path(x.strip()).name for x in re.findall(r"^LOAD (.+)$", data, re.M)} - {"linker stubs"}
-    # Maps predating the CSND fix use the driver in libctru instead.
-    for name in sorted((loads - {"csnd_handles.o"}) ^ LOADS):
+    # Older maps use the unmodified libctru drivers.
+    for name in sorted((loads - {"csnd_handles.o", "first_black.o"}) ^ LOADS):
         yield "check linker input " + name
     reviewed = set()
     for row in read(root / "tools/rights-objects.txt").splitlines():
@@ -175,7 +196,10 @@ def link(root, notices, path):
     symbols = set(re.findall(r"^\s*0x[\da-fA-F]+\s+(\w+_decoder)\s*$", data, re.M))
     expected = {f"ff_{s}_decoder" for s in entries(notices, "audio")}
     expected |= {f"ftv_ff_{s}_decoder" for s in entries(notices, "video")}
-    if os.environ.get("FT_CODECS", "free") == "all":
+    choice = os.environ.get("FT_CODECS", "free")
+    if choice in ("audio", "all"):
+        expected |= {f"ff_{s}_decoder" for s in entries(notices, "audio-extended")}
+    if choice == "all":
         expected |= {f"ff_{s}_decoder" for s in entries(notices, "audio-all")}
         expected |= {f"ftv_ff_{s}_decoder" for s in entries(notices, "video-all")}
     helpers = {"ftv_ff_init_cabac_decoder", "ftv_ff_vpx_init_range_decoder", "avcodec_find_decoder",

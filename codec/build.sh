@@ -17,7 +17,8 @@ decoders+=,$(printf 'adpcm_%s,' ima_qt g722 g726 g726le yamaha ct swf ima_dk3 im
 # The sound of films from phones, consoles and games
 decoders+=adpcm_ima_amv,binkaudio_dct,binkaudio_rdft,smackaud,roq_dpcm,interplay_dpcm,xan_dpcm,adpcm_4xm,vmdaudio,dsicinaudio,
 decoders=${decoders%,}
-[[ $FT_CODECS != all ]] || decoders+=,wmapro,wmalossless,eac3,atrac9,xma1,xma2,als,fastaudio
+[[ $FT_CODECS == free ]] || decoders+=,wmapro,wmalossless
+[[ $FT_CODECS != all ]] || decoders+=,eac3,atrac9,xma1,xma2,als,fastaudio
 parts=(build.sh choice.sh free.py fetch.sh opus-exact.sed quiet.h small.sh small.c more.sh room.h sound_room.h rare.h rare.S rare.patch wma.sh wma.patch arm.sh qmf.S taps.S dec.c dec.h)
 sum() { sha256sum | cut -c1-12; }
 to=$root/lib/$mode-$FT_CODECS-$(cd "$d" && cat "${parts[@]}" | sum)
@@ -49,8 +50,8 @@ base() {
   mkdir -p "$base"/{ff,op}
   cd "$base/ff"
   local source=$root/ffmpeg-9.1
-  if [[ $FT_CODECS == free ]]; then
-    python3 "$d/free.py" "$source" "$base/core"
+  if [[ $FT_CODECS != all ]]; then
+    python3 "$d/free.py" "$source" "$base/core" "$FT_CODECS"
     source=$base/core
   fi
   "$source/configure" --prefix="$base" "${ff[@]}" --extra-cflags="$flags" --extra-ldflags="$ld" \

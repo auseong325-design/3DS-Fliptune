@@ -11,7 +11,14 @@ pub(super) enum From {
     Camera(Shot),
     Card(String),
 }
+/// The PC link and the receipt printer use the same incremental camera worker.
+pub(crate) fn scan_screen(shot: Shot, out: &mut Vec<Intent>) -> Asked<Res<Read>> {
+    start(From::Camera(shot), out, true)
+}
 pub(super) fn scan(source: From, out: &mut Vec<Intent>) -> Asked<Res<Read>> {
+    start(source, out, false)
+}
+fn start(source: From, out: &mut Vec<Intent>, screen: bool) -> Asked<Res<Read>> {
     let mut reader: Option<Reader> = None;
     let mut loader: Option<Loader> = None;
     let mut image: Option<Picture> = None;
@@ -19,6 +26,7 @@ pub(super) fn scan(source: From, out: &mut Vec<Intent>) -> Asked<Res<Read>> {
     let mut grey = Vec::new();
     let mut pos = 0;
     work::steps(out, move |card| {
+        let read = if screen { Reader::screen } else { Reader::new };
         if let Some(r) = &mut reader {
             return r.step();
         }
@@ -51,7 +59,7 @@ pub(super) fn scan(source: From, out: &mut Vec<Intent>) -> Asked<Res<Read>> {
                 From::Card(path) => {
                     loader = Some(Loader::open(card.open(&path)?, Fit { w: 800, h: 800, fill: false }, 3 << 20)?)
                 }
-                From::Camera(Shot::Grey(v)) => reader = Some(Reader::new(v, 400, 240)?),
+                From::Camera(Shot::Grey(v)) => reader = Some(read(v, 400, 240)?),
                 From::Camera(Shot::Picture { w, h, mut left, .. }) => {
                     let size = w as usize * h as usize;
                     if size != left.len() || size > 640 * 480 {
@@ -68,7 +76,7 @@ pub(super) fn scan(source: From, out: &mut Vec<Intent>) -> Asked<Res<Read>> {
                     }
                     pos = end;
                     if end == size {
-                        reader = Some(Reader::new(core::mem::take(&mut grey), w as usize, h as usize)?)
+                        reader = Some(read(core::mem::take(&mut grey), w as usize, h as usize)?)
                     } else {
                         input = Some(From::Camera(Shot::Picture { w, h, left, right: None }))
                     }

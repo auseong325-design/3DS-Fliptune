@@ -1,15 +1,15 @@
 // SPDX-License-Identifier: MIT
-//! The water clock of the sleep timer. The upper glass holds the minutes that are left, one line of its scale for five of them; a
-//! drop a second falls into the lower one. No water is lost: what is above and what is below are always the ninety minutes that
-//! the glasses hold. The levels come from the timer alone, so they are right however seldom they are drawn.
+//! A drop each second. The upper glass counts from 60 to 1 every minute. During a sleep timer it
+//! holds minutes instead, using the full ninety marks. Levels depend on the RTC or timer, never
+//! on frames drawn. The wider lower glass collects the balance.
 use super::{paint::*, sound, wall::SMALL, Thing, Tick};
 use crate::{
     art::{savers as art, savers_snd as snd},
+    build::short,
     model::{Intents, Model, Playing},
     scene::Moment,
     words,
 };
-use alloc::format;
 use ft_draw::{list::texels, Align, Blend, Font, Rect, Rgba, Sprite};
 
 /// Minutes that fit in
@@ -31,23 +31,30 @@ const FRAME: f32 = 1.0 / 30.0;
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
 enum Left {
     #[default]
+    /// Only while the timer is being edited.
     Off,
+    /// Seconds into the current minute, from the RTC.
+    Clock(u8),
     Minutes(u16),
     /// Milliseconds until the end of the song
     Song(u32),
 }
 impl Left {
-    fn of(m: &dyn Model) -> Left {
-        let (s, n) = (m.status(), m.now());
+    fn of(m: &dyn Model, sec: u8) -> Left {
+        let s = m.status();
         match s.sleep {
             Some(min) => Left::Minutes(min),
-            None if s.after_song => Left::Song(n.len_ms.saturating_sub(n.ms) / 1000 * 1000),
-            None => Left::Off,
+            None if s.after_song => {
+                let n = m.now();
+                Left::Song(n.len_ms.saturating_sub(n.ms) / 1000 * 1000)
+            }
+            None => Left::Clock(sec.min(59)),
         }
     }
     fn minutes(self) -> f32 {
         match self {
             Left::Off => 0.0,
+            Left::Clock(sec) => 60.0 - sec as f32,
             Left::Minutes(m) => (m as f32).min(FULL),
             Left::Song(ms) => (ms as f32 / 60_000.0).min(FULL),
         }
@@ -86,17 +93,20 @@ impl Water {
 }
 impl Thing for Water {
     fn step(&mut self, m: &Moment, now: &Tick, out: &mut Intents) -> bool {
-        let real = Left::of(m.model);
+        let real = Left::of(m.model, now.date.sec);
         let left = self.held.map_or(real, |h| if h == 0 { Left::Off } else { Left::Minutes(h) });
         let was = core::mem::replace(&mut self.left, left);
         let first = !core::mem::replace(&mut self.begun, true);
-        let ended = matches!(was, Left::Minutes(0 | 1) | Left::Song(0..=1500)) && left == Left::Off;
+        let ended = matches!(was, Left::Minutes(0 | 1) | Left::Song(0..=1500)) && matches!(left, Left::Clock(_));
         if !first && ended && self.held.is_none() {
             sound(out, snd::LAST, 0.6, 1.0, now.quiet);
         }
         let grown = |a: Left, b: Left| matches!(b, Left::Minutes(_)) && b.minutes() != a.minutes() - 1.0 && a != b;
         if !first && grown(was, left) {
             self.heard = true;
+        } else if matches!(left, Left::Clock(_) | Left::Off) {
+            // The ordinary clock and the end of a timer cannot queue a setting sound.
+            self.heard = false;
         }
         self.new |= was != left;
         self.new |= core::mem::replace(&mut self.minute, now.date.min) != now.date.min;
@@ -105,7 +115,11 @@ impl Thing for Water {
         let to = left.minutes();
         let before = (self.top(0), self.top(1));
         let by = m.dt * ((to - self.level).abs() * 9.0).max(6.0);
-        self.level = if first { to } else { self.level + (to - self.level).clamp(-by, by) };
+        self.level = if first || (now.past > 1.5 && matches!(left, Left::Clock(_))) {
+            to
+        } else {
+            self.level + (to - self.level).clamp(-by, by)
+        };
         self.new |= before != (self.top(0), self.top(1));
 
         // the drop: one with every second of the clock
@@ -247,19 +261,49 @@ impl Water {
 fn card(p: &mut Pen, left: Left, lamp: Lamp) {
     let w = p.words;
     let r = Rect::new(240.0, 100.0, 146.0, 110.0);
+    // Long translations need their own line. Keep the height stable as the hour changes.
+    let wide = r.w - 24.0;
+    let stacked = !matches!(left, Left::Clock(_)) && p.t.width(Font::Body, w.sleep) as f32 > wide - 44.0;
+    let paper = if stacked { Rect { y: r.y - 16.0, h: r.h + 16.0, ..r } } else { r };
     // away from the lamp, and close and dark where it stands on the table
     p.shadow(Rect::new(r.x - 2.0, r.y + r.h - 13.0, r.w + 40.0, 27.0), 0.6, 0.0);
     p.shadow(Rect::new(r.x - 8.0, r.y + r.h - 6.0, r.w + 16.0, 11.0), 0.95, 0.0);
-    let paper = p.paint.paper.mix(lamp.at(r.x, r.y + 20.0, Rgba::WHITE), 0.34);
-    p.l.nine(&art::CARD, r, paper, 0.0);
+    let stock = p.paint.paper.mix(lamp.at(r.x, r.y + 20.0, Rgba::WHITE), 0.34);
+    p.l.nine(&art::CARD, paper, stock, 0.0);
     let (ink, note) = (p.paint.ink, p.paint.note);
-    let (x, wide) = (r.x + 12.0, r.w - 24.0);
+    let x = r.x + 12.0;
     let head = Rect::new(x, r.y + 7.0, wide, 14.0);
     let d = p.date;
-    p.text(Font::Body, head, Align::Left, note, w.sleep);
-    p.text(Font::Body, head, Align::Right, ink, &format!("{}:{:02}", d.hour, d.min));
+    if !matches!(left, Left::Clock(_)) {
+        let time = words::clock(&d);
+        let caption = Rect { y: paper.y + 7.0, ..head };
+        p.text(Font::Body, caption, Align::Left, note, w.sleep);
+        p.text(Font::Body, head, if stacked { Align::Left } else { Align::Right }, ink, &time);
+    }
     let big = Rect::new(x, r.y + 44.0, wide, 18.0);
     match left {
+        Left::Clock(sec) => {
+            let date = short(format_args!("{:04}.{:02}.{:02}", d.year, d.month, d.day));
+            let day = w.days[d.weekday() as usize % 7];
+            p.text(Font::Body, head, Align::Left, note, &date);
+            let gap = p.t.width(Font::Body, &date) as f32 + 4.0;
+            p.text(Font::Body, Rect { x: x + gap, w: (wide - gap).max(1.0), ..head }, Align::Right, ink, day);
+            // Use exactly the same numerals as the wall clock's calendar.
+            let digits = [d.hour / 10, d.hour % 10, d.min / 10, d.min % 10];
+            for (n, offset) in digits.into_iter().zip([0.0, 28.0, 68.0, 96.0]) {
+                let dest = Rect::new(x + offset, r.y + 27.0, 26.0, 38.0);
+                p.l.stretch(SMALL[n.min(9) as usize], dest, ink, 0.0);
+            }
+            for y in [37.0, 51.0] {
+                p.l.rect(Rect::new(x + 59.0, r.y + y, 4.0, 4.0), ink, 0.0);
+            }
+            let line = Rect::new(x, r.y + 73.0, 120.0, 2.0);
+            p.l.rect(line, p.paint.paper.mix(note, 0.28), 0.0);
+            if sec > 0 {
+                p.l.rect(Rect { w: sec as f32 * 2.0, ..line }, note, 0.0);
+            }
+            p.l.rect(Rect::new(x + sec as f32 * 2.0, r.y + 71.0, 2.0, 6.0), ink, 0.0);
+        }
         Left::Off => p.text(Font::Title, big, Align::Left, ink, w.off),
         Left::Minutes(min) => {
             let min = min.min(999);
@@ -287,6 +331,30 @@ mod tests {
     use ft_base::Date;
 
     #[test]
+    fn a_real_minute_gives_sixty_drops_and_no_timer_sounds() {
+        let mut demo = Demo::new();
+        demo.status.sleep = None;
+        demo.status.after_song = false;
+        let mut w = Water::default();
+        let mut out = alloc::vec![];
+        let m = Moment { model: &demo, dt: 0.1, time: 0.0, tilt: (0.0, 0.0), depth: 1.0 };
+        for sec in (0..60).chain([0, 1, 44, 59, 0]) {
+            let now = Tick { date: Date { sec, ..demo.status.date }, past: 0.1, quiet: false };
+            for _ in 0..10 {
+                w.step(&m, &now, &mut out);
+            }
+            assert_eq!(w.level, 60.0 - sec as f32);
+            assert!(w.drips && !w.moving());
+            assert!(out.is_empty());
+        }
+        // Re-enter after a long sleep, independent of how many animation frames were missed.
+        let later = Tick { date: Date { sec: 37, ..demo.status.date }, past: 157.0, quiet: false };
+        w.step(&m, &later, &mut out);
+        assert_eq!(w.level, 23.0);
+        assert!(out.is_empty());
+    }
+
+    #[test]
     fn the_water_is_right_to_the_minute() {
         let mut demo = Demo::new();
         let mut w = Water::default();
@@ -312,14 +380,19 @@ mod tests {
         // the last drops are heard, once
         demo.status.sleep = None;
         assert_eq!(step(&mut w, &demo, 5), 1);
-        assert_eq!((w.top(0), w.drips), (FLOOR[0], false));
+        assert!(matches!(w.left, Left::Clock(_)) && w.drips);
+        assert_eq!(step(&mut w, &demo, 10), 0);
         // the hand
         w.pour(Some(45));
         step(&mut w, &demo, 40);
         assert_eq!((w.level, w.left), (45.0, Left::Minutes(45)));
         w.pour(None);
         step(&mut w, &demo, 60);
-        assert_eq!(w.level, 0.0);
+        assert_eq!(w.level, 60.0 - demo.status.date.sec as f32);
+        w.pour(Some(0));
+        assert_eq!(step(&mut w, &demo, 60), 0);
+        assert_eq!((w.left, w.level, w.drips), (Left::Off, 0.0, false));
+        w.pour(None);
         // more than fits in
         demo.status.sleep = Some(240);
         step(&mut w, &demo, 60);

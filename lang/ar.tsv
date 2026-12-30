@@ -155,6 +155,7 @@ ce27a3e0	Wheel	عجلة
 98188795	Scene	مشهد
 2d744d74	Cover	الغلاف
 340bd0fa	Spectrum	الطيف
+918559b0	Spectrogram	المخطط الطيفي
 cf44c376	Bass	جهير
 11a8c3ba	Treble	حاد
 295ca464	Vocal	غناء
@@ -191,6 +192,8 @@ feb2028f	Forward 5 s	تقديم 5 ث
 8075716e	Search	بحث
 3afc8b1c	Screens off	إطفاء الشاشتين
 ea86cb6b	Play on startup	تشغيل عند البدء
+6d399eb8	Pause on unplug	توقف عند الفصل
+e8568dca	Headset remote	أزرار السماعة
 ce22a94c	Music	موسيقى
 dbdf6da9	Rescan card	إعادة فحص البطاقة
 71d9be88	Toy leaflets	أدلة الألعاب
@@ -277,6 +280,8 @@ fdf57905	{0} artist|{0} artists	{0} فنان|فنان واحد|فنانان|{0} 
 1c2e4bb0	Too much for this 3DS: the sound skips	يتقطع الصوت بسبب الحمل الزائد على جهاز 3DS
 7205b718	No sound: restart the app	لا صوت. أعد تشغيل التطبيق
 65e57abc	Paused: headphones unplugged	توقف مؤقت لفصل سماعات الأذن
+ee30a704	Mic for buttons · No recording	الميكروفون للأزرار · بلا تسجيل
+12a132e1	Headset remote unavailable.	أزرار السماعة غير متاحة.
 129b1184	Paused: closed without headphones	توقف مؤقت لإغلاق الجهاز دون سماعات
 371743e5	Unpacking · {0}%	جارٍ فك الضغط · {0}%
 7aa8ca53	Going to {0} · {1}%	الانتقال إلى {0} · {1}%
@@ -360,6 +365,14 @@ ded6bd62	Tap a lens to look inside	المس إحدى العدستين للنظر
 85a7ef89	The last disc has the photos from the disposable camera	يحوي القرص الأخير صور الكاميرا
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	بحث عن حاسوب
+0832f58e	Pair PC	إقران حاسوب
+216e86d7	Choose a PC	اختيار حاسوب
+4333ef88	Compare the codes.	قارن الرمزين.
+ace2db44	Approve on the PC.	وافق على الحاسوب.
+4b5e8700	Saving pairing	جارٍ حفظ الاقتران
+c50f5a23	A  Retry	A  إعادة
+b7f05159	A  Match	A  متطابقان
+312da348	Not a PC link QR code.	ليس رمز QR لربط الحاسوب.
 05024610	Check PC address	فحص عنوان الحاسوب
 bfa0f815	PC address	عنوان الحاسوب
 a2755184	Finding a PC	بحث عن حاسوب…
@@ -386,16 +399,14 @@ b2741042	Pairing mismatch	مقترن بحاسوب آخر
 8111edb9	PC check failed	فشل فحص الحاسوب
 94ba738f	Link error	خطأ اتصال
 fb9bec77	Wi-Fi setup	إعداد Wi-Fi
-e49f9f1d	Open Fliptune on PC	افتح Fliptune على الحاسوب
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · اتصال
+1c67847a	Listen	انتظار 3DS
+f2476479	Pair SD	إقران بطاقة SD
 6889b037	Same network as PC	نفس شبكة الحاسوب
 fe0a355a	Enter PC address	أدخل عنوان الحاسوب
 08a4a8a1	Check paired PC	افحص الحاسوب المقترن
 eff1bcbd	Then, on the PC	على الحاسوب بعد إعادة الاتصال
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	مزامنة الملفات
 4bc1c654	Wake PC	أيقظ الحاسوب
 f9fe4959	Restart Fliptune	أعد تشغيل Fliptune
 8a09d020	Restart PC app	أعد فتح تطبيق الحاسوب
@@ -405,11 +416,9 @@ fed499df	Check SD card	افحص بطاقة SD
 22d7b86d	Reading pairing	قراءة الاقتران…
 f1132893	Paired PC	حاسوب مقترن
 d9ee79f0	Same network	نفس الشبكة
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · الدرج
 57ad8996	Tap the router	المس الموجّه
 8d26e267	Tap Connect	المس «اتصال»
-4fbe3254	Open PC app	افتح تطبيق الحاسوب
 4799fe2c	Put SD in PC	أدخل SD في الحاسوب
 d98cfe06	SD back in 3DS	أعد SD إلى 3DS
 f99456db	Turn 3DS on	شغّل جهاز 3DS
@@ -429,7 +438,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	مقارنة القوائم…
 20db550d	Waiting for files	انتظار الملفات…
 53107237	Song missing	الأغنية مفقودة
-1d2ead66	PC app · Connect	تطبيق الحاسوب · Connect
 dfc1a913	Now playing	قيد التشغيل
 e0c1e7b6	Turn on sharing	فعّل المشاركة
 51303b8e	No song	لا أغنية
@@ -855,3 +863,23 @@ aef4c25e	Plays the music on your SD card	يشغّل الموسيقى على بط
 e0a01031	Typeface	الخط
 c687d808	Dots	نقاط
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	أسطوانة جديدة · الإعدادات / الصوت
+fa98ae58	Stop	إيقاف
+c456e66d	Random	عشوائي
+37502d68	Credits Room	قاعة الشكر
+449dec83	E  All together	E  عزف جماعي
+b1efa2bc	A  Electric piano	A  بيانو كهربائي
+3d046676	B  Guitar & cello	B  غيتار وتشيلو
+458a93f5	C  Clarinet	C  كلارينيت
+3466cce6	D  Synth & chip	D  سينث ورقاقة
+3f6b8706	F  Music box solo	F  صندوق الموسيقى
+cb0c3dee	Thank you for listening.	شكرا لاستماعك.
+0f5fd2d6	Keep listening :)	واصلوا الاستماع :)
+60d13910	Created by	من إعداد
+eaacb5da	Title	العنوان
+a09d829a	A Light Left On	ضوء بقي مشتعلا
+521acec4	System	النظام
+bb2e7917	Video	فيديو
+2388c6fc	Fonts	الخطوط
+681e6913	Select	تحديد
+cfd9f316	{0} selected	تم تحديد {0}

@@ -147,6 +147,7 @@ ce27a3e0	Wheel	Gʻildirak
 98188795	Scene	Sahna
 2d744d74	Cover	Muqova
 340bd0fa	Spectrum	Spektr
+918559b0	Spectrogram	Spektrogramma
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Yuqori
 295ca464	Vocal	Vokal
@@ -183,6 +184,8 @@ feb2028f	Forward 5 s	5 s oldinga
 8075716e	Search	Izlash
 3afc8b1c	Screens off	Ekranlarni oʻchir
 ea86cb6b	Play on startup	Ochilganda ijro et
+6d399eb8	Pause on unplug	Uzilganda pauza
+e8568dca	Headset remote	Quloqchin tugmalari
 ce22a94c	Music	Musiqa
 dbdf6da9	Rescan card	Kartani qayta oʻqi
 71d9be88	Toy leaflets	Yoʻriqnomalar
@@ -269,6 +272,8 @@ fdf57905	{0} artist|{0} artists	{0} ta ijrochi|{0} ta ijrochi
 1c2e4bb0	Too much for this 3DS: the sound skips	Bu 3DS zoʻriqib, ovoz uzilyapti
 7205b718	No sound: restart the app	Ovoz yoʻq: ilovani qayta oching
 65e57abc	Paused: headphones unplugged	Pauza: quloqchin uzildi
+ee30a704	Mic for buttons · No recording	Tugmalar uchun mikrofon · Yozilmaydi
+12a132e1	Headset remote unavailable.	Quloqchin tugmalari ishlamaydi.
 129b1184	Paused: closed without headphones	Pauza: quloqchinsiz yopildi
 371743e5	Unpacking · {0}%	Arxiv ochilmoqda · {0}%
 7aa8ca53	Going to {0} · {1}%	Oʻtish: {0} · {1}%
@@ -352,6 +357,14 @@ ded6bd62	Tap a lens to look inside	Ichiga qarash uchun linzaga teging
 85a7ef89	The last disc has the photos from the disposable camera	Oxirgi diskda kamera suratlari bor
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	PC izla
+0832f58e	Pair PC	PC juftlash
+216e86d7	Choose a PC	PC tanlash
+4333ef88	Compare the codes.	Kodlarni solishtiring.
+ace2db44	Approve on the PC.	PC da tasdiqlang.
+4b5e8700	Saving pairing	Juftlik saqlanmoqda
+c50f5a23	A  Retry	A  Qayta
+b7f05159	A  Match	A  Bir xil
+312da348	Not a PC link QR code.	PC ulash uchun QR kod emas.
 05024610	Check PC address	PC manzilini tekshir
 bfa0f815	PC address	PC manzili
 a2755184	Finding a PC	PC izlanmoqda
@@ -378,16 +391,14 @@ b2741042	Pairing mismatch	Boshqa PC bilan juft
 8111edb9	PC check failed	PC tasdiqlanmadi
 94ba738f	Link error	Aloqa xatosi
 fb9bec77	Wi-Fi setup	Wi-Fi sozlash
-e49f9f1d	Open Fliptune on PC	PCda Fliptuneni oching
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Ulanish
+1c67847a	Listen	3DS ni kutish
+f2476479	Pair SD	SD ni ulash
 6889b037	Same network as PC	PC bilan bir tarmoqda
 fe0a355a	Enter PC address	PC manzilini kiriting
 08a4a8a1	Check paired PC	Juft PCni tekshiring
 eff1bcbd	Then, on the PC	Qayta ulangach PCda
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Fayllarni moslash
 4bc1c654	Wake PC	PCni uygʻoting
 f9fe4959	Restart Fliptune	Fliptuneni qayta oching
 8a09d020	Restart PC app	PCda qayta oching
@@ -397,11 +408,9 @@ fed499df	Check SD card	SD kartani tekshiring
 22d7b86d	Reading pairing	Juftlik oʻqilmoqda
 f1132893	Paired PC	Juft PC
 d9ee79f0	Same network	Bir tarmoqda
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Tortma
 57ad8996	Tap the router	Routerga teging
 8d26e267	Tap Connect	«Ulan»ni bosing
-4fbe3254	Open PC app	PC ilovasini oching
 4799fe2c	Put SD in PC	SDni PCga taqing
 d98cfe06	SD back in 3DS	SDni 3DSga qaytaring
 f99456db	Turn 3DS on	3DSni yoqing
@@ -421,7 +430,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Roʻyxatlar solishtirilmoqda
 20db550d	Waiting for files	Fayllar kutilmoqda
 53107237	Song missing	Qoʻshiq topilmadi
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Hozir ijroda
 e0c1e7b6	Turn on sharing	Ulashishni yoqing
 51303b8e	No song	Qoʻshiq yoʻq
@@ -847,3 +855,23 @@ aef4c25e	Plays the music on your SD card	SD kartadagi musiqani ijro etadi
 e0a01031	Typeface	Shrift
 c687d808	Dots	Nuqtalar
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Yangi plastinka · Sozlamalar / Ovoz
+fa98ae58	Stop	To‘xtatish
+c456e66d	Random	Tasodifiy
+37502d68	Credits Room	Mualliflar zali
+449dec83	E  All together	E  Hamma birga
+b1efa2bc	A  Electric piano	A  Elektr pianino
+3d046676	B  Guitar & cello	B  Gitara va violonchel
+458a93f5	C  Clarinet	C  Klarnet
+3466cce6	D  Synth & chip	D  Sintezator va chip
+3f6b8706	F  Music box solo	F  Musiqa qutisi
+cb0c3dee	Thank you for listening.	Tinglaganingizga rahmat.
+0f5fd2d6	Keep listening :)	Tinglashda davom eting :)
+60d13910	Created by	Yaratuvchi
+eaacb5da	Title	Nomi
+a09d829a	A Light Left On	Yoniq qolgan chiroq
+521acec4	System	Система
+bb2e7917	Video	Видео
+2388c6fc	Fonts	Shriftlar
+681e6913	Select	Tanlash
+cfd9f316	{0} selected	Tanlangan ({0})

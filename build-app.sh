@@ -30,6 +30,10 @@ mkdir -p "$B" "$OUT"
 # No names of folders of this computer in the result, so that every computer makes the same bytes.
 SAME="-ffile-prefix-map=$ROOT=. -ffile-prefix-map=$B=. -ffile-prefix-map=$HOME=~"
 export RUSTFLAGS="--remap-path-prefix=$ROOT=. --remap-path-prefix=$HOME=~"
+# A staged build can have its own HOME while using the machine's toolchain.
+# Apply the same prefix mapping as the offline source build, including core/alloc.
+if [[ -n ${RUSTUP_HOME:-} ]]; then RUSTFLAGS+=" --remap-path-prefix=$RUSTUP_HOME=~/.rustup"; fi
+if [[ -n ${CARGO_HOME:-} ]]; then RUSTFLAGS+=" --remap-path-prefix=$CARGO_HOME=~/.cargo"; fi
 ARCH="-march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft"
 CF="$ARCH $SAME -std=gnu11 -O2 -g -Wall -Wextra -Werror -mword-relocations -ffunction-sections -fdata-sections -D__3DS__"
 # A pointer to bytes that becomes one to words lets the compiler join neighbours into one LDM or LDRD: a console stops there if the
@@ -54,8 +58,12 @@ done
 echo "== C"
 python3 art/pc/measure.py > /dev/null                      # no key of the drawn consoles lies over another or over an edge
 python3 tools/waits/check.py                            # nobody waits for what may never come: our own loops
-# No word of the screens loses its end in any language. It draws every page for some minutes, therefore only for a release.
-if [ "${FT_RELEASE:-0}" = 1 ]; then env -u RUSTFLAGS bash tools/fits.sh; fi
+# A missing glyph can fit perfectly as a placeholder. Check the resident
+# fonts first, then draw every page to check the lengths of the translations.
+if [ "${FT_RELEASE:-0}" = 1 ]; then
+  env -u RUSTFLAGS cargo test -q --release -p ft-draw --lib text::tests::words_of_the_screens -- --exact
+  env -u RUSTFLAGS bash tools/fits.sh
+fi
 picasso -o "$B/gfx.shbin" app/shaders/*.v.pica
 python3 app/shaders/check.py "$B/gfx.shbin"             # what would stop a console, and no emulator
 # ... and the same for every word that gfx.c writes for it. Wants the sources of both libraries, not only what is installed.
@@ -65,6 +73,9 @@ else echo "tools/chip: left out, the sources of libctru and citro3d are not here
 for f in sys ear eye card out gfx; do arm-none-eabi-gcc $CF -c app/csrc/$f.c -o "$B/$f.o"; done
 # libctru 2.7.0 keeps one mutex per CSND session. Use its driver with all three handles closed.
 ctru=${CTR_LIBCTRU:-$HOME/ctr/libctru/libctru}
+patch -s -F0 -o "$B/first_black.c" "$ctru/source/gfx.c" app/csrc/first-black.patch
+# libctru 2.7.0 leaves gfxConfigScreen's immediate argument unused.
+arm-none-eabi-gcc $CF -Wno-unused-parameter -c "$B/first_black.c" -o "$B/first_black.o"
 patch -s -F0 -o "$B/csnd_handles.c" "$ctru/source/services/csnd.c" app/csrc/csnd-handles.patch
 arm-none-eabi-gcc $CF -c "$B/csnd_handles.c" -o "$B/csnd_handles.o"
 # Only a hardware check build holds NDM exclusive mode. Keep the ordinary binary and service list untouched.
@@ -110,7 +121,7 @@ WRAP=$WRAP,--wrap=gspWaitForEvent,--wrap=gspSetEventCallback,--wrap=gxCmdQueueWa
 # with checks: is it the memory of the chips that gsp, dsp and csnd are to clean?
 [ "$KIND" = careful ] && WRAP=$WRAP,--wrap=GSPGPU_FlushDataCache,--wrap=DSP_FlushDataCache,--wrap=CSND_FlushDataCache
 arm-none-eabi-gcc -specs=3dsx.specs -g $ARCH -Wl,--gc-sections,-Map,"$B/app.map" $WRAP -o "$B/app.elf" \
-  "$B"/{sys,ear,eye,card,out,gfx,gfx_shbin,csnd_handles,ndsp_waits}.o "${near[@]}" "$CARGO_TARGET_DIR/armv6k-nintendo-3ds/$KIND/libfliptune_app.a" \
+  "$B"/{sys,ear,eye,card,out,gfx,gfx_shbin,first_black,csnd_handles,ndsp_waits}.o "${near[@]}" "$CARGO_TARGET_DIR/armv6k-nintendo-3ds/$KIND/libfliptune_app.a" \
   -L"$CARGO_TARGET_DIR/link-arm" -lftlink -L"$FT_VIDEO_LIB" -lftvideo -L"$FT_CODEC_LIB" -ldec -lavcodec -lavutil -lopus -L"$FT_RENDER_LIB" -lrender -L"$DEVKITPRO/portlibs/3ds/lib" -lz -L"$OPENDSP/lib" -lopendsp -L"$DEVKITPRO/libctru/lib" -lcitro3d -lctru -lm
 python3 tools/build_paths.py "$B/app.elf"
 python3 tools/stamp.py "$B/app.elf"                     # its name in the logs
@@ -126,6 +137,7 @@ check_rights() {
 ICONS="app/icon-48.png app/icon-24.png"; [ -f app/icon-48.png ] || ICONS="probe/assets/icon.png probe/assets/icon.png"
 python3 app/smdh.py $ICONS "$VERSION" "$B/app.smdh"
 3dsxtool "$B/app.elf" "$OUT/$NAME.3dsx" --smdh="$B/app.smdh" --romfs="$B/romfs"
+python3 tools/cia/boot.py "$B/app.elf" "$OUT/$NAME.3dsx" "$B/app.smdh"
 cp "$B/app.elf" "$OUT/$NAME.elf"; cp "$B/app.map" "$OUT/$NAME.map"
 # What the program itself takes of the 64 MB of an old console, for as long as it runs: code, tables, variables. Grown by
 # 1.5 MB since somebody last looked is a mistake nearly always: a second copy of a library, a table for what is never played.
@@ -142,8 +154,16 @@ if [ -z "$CIA" ]; then check_rights; exit 0; fi
 echo "== to install"
 PATH=$CTR_TOOLS/bin:$PATH
 for t in makerom bannertool ctrtool; do command -v $t > /dev/null || { echo "first: tools/cia/get.sh ($t is missing)" >&2; exit 1; }; done
-IFS=. read -r MAJOR MINOR MICRO <<< "$VERSION"
-bannertool makebanner -i app/banner.png -a app/banner.wav -o "$B/app.bnr" > /dev/null
+# The public release label and the 6/6/4-bit HOME title fields have different ranges.
+TITLE_FIELDS=$(python3 tools/cia/title_version.py "$VERSION")
+read -r MAJOR MINOR MICRO <<< "$TITLE_FIELDS"
+# The previous R1 has no installation path. Recovery keeps the verified
+# single plate and uses exactly the same program, title ID and selection cue.
+case "${FT_STATIC_BANNER:-0}" in
+  0) bannertool makebanner -ci app/banner.cgfx -a app/banner.wav -o "$B/app.bnr" > /dev/null ;;
+  1) bannertool makebanner -i app/banner.png -a app/banner.wav -o "$B/app.bnr" > /dev/null ;;
+  *) echo "FT_STATIC_BANNER must be 0 or 1" >&2; exit 2 ;;
+esac
 python3 tools/cia/banner.py "$B/app.bnr"
 python3 tools/cia/rsf.py app/app.rsf "$B/app.elf" "$B/app.rsf"
 # The two numbers that makerom invents for ticket and content follow from the program, so that the same program makes the same file.

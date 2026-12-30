@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Kotač
 98188795	Scene	Prizor
 2d744d74	Cover	Omot
 340bd0fa	Spectrum	Spektar
+918559b0	Spectrogram	Spektrogram
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Visoki
 295ca464	Vocal	Vokal
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	5 s naprijed
 8075716e	Search	Traži
 3afc8b1c	Screens off	Ugasi zaslone
 ea86cb6b	Play on startup	Pusti pri pokretanju
+6d399eb8	Pause on unplug	Pauza pri iskopčavanju
+e8568dca	Headset remote	Tipke slušalica
 ce22a94c	Music	Glazba
 dbdf6da9	Rescan card	Osvježi karticu
 71d9be88	Toy leaflets	Upute za igračke
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} izvođač|{0} izvođača|{0} izvođača
 1c2e4bb0	Too much for this 3DS: the sound skips	Zvuk preskače: 3DS je preopterećen
 7205b718	No sound: restart the app	Nema zvuka: ponovno pokrenite aplikaciju
 65e57abc	Paused: headphones unplugged	Pauza: slušalice iskopčane
+ee30a704	Mic for buttons · No recording	Mikrofon za tipke · Bez snimanja
+12a132e1	Headset remote unavailable.	Tipke slušalica nisu dostupne.
 129b1184	Paused: closed without headphones	Pauza: konzola zatvorena bez slušalica
 371743e5	Unpacking · {0}%	Raspakiravanje · {0} %
 7aa8ca53	Going to {0} · {1}%	Prijelaz na {0} · {1} %
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Dodirnite leću za pogled unutra
 85a7ef89	The last disc has the photos from the disposable camera	Na zadnjem su kolutu slike iz fotoaparata
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Nađi PC
+0832f58e	Pair PC	Upari PC
+216e86d7	Choose a PC	Odaberi PC
+4333ef88	Compare the codes.	Usporedi kodove.
+ace2db44	Approve on the PC.	Potvrdi na PC-ju.
+4b5e8700	Saving pairing	Spremanje uparivanja
+c50f5a23	A  Retry	A  Ponovi
+b7f05159	A  Match	A  Jednaki
+312da348	Not a PC link QR code.	Nije QR kod za vezu s PC-jem.
 05024610	Check PC address	Provjeri adresu PC-ja
 bfa0f815	PC address	Adresa PC-ja
 a2755184	Finding a PC	Tražim PC…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Uparen drugi PC
 8111edb9	PC check failed	Greška provjere PC-ja
 94ba738f	Link error	Greška veze
 fb9bec77	Wi-Fi setup	Postavi Wi-Fi
-e49f9f1d	Open Fliptune on PC	Otvori Fliptune na PC-ju
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Poveži
+1c67847a	Listen	Čekaj 3DS
+f2476479	Pair SD	Upari SD
 6889b037	Same network as PC	Ista mreža kao PC
 fe0a355a	Enter PC address	Unesi adresu PC-ja
 08a4a8a1	Check paired PC	Provjeri upareni PC
 eff1bcbd	Then, on the PC	Na PC-ju nakon spajanja
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Usklađivanje datoteka
 4bc1c654	Wake PC	Probudi PC
 f9fe4959	Restart Fliptune	Ponovno pokreni Fliptune
 8a09d020	Restart PC app	Ponovno otvori na PC-ju
@@ -403,11 +414,9 @@ fed499df	Check SD card	Provjeri SD karticu
 22d7b86d	Reading pairing	Čitam uparivanje…
 f1132893	Paired PC	Upareni PC
 d9ee79f0	Same network	Ista mreža
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Ladica
 57ad8996	Tap the router	Dodirni usmjerivač
 8d26e267	Tap Connect	Dodirni Poveži
-4fbe3254	Open PC app	Otvori PC aplikaciju
 4799fe2c	Put SD in PC	Stavi SD u PC
 d98cfe06	SD back in 3DS	SD natrag u 3DS
 f99456db	Turn 3DS on	Uključi 3DS
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Usporedba popisa…
 20db550d	Waiting for files	Čekam datoteke…
 53107237	Song missing	Nema pjesme
-1d2ead66	PC app · Connect	PC aplikacija · Connect
 dfc1a913	Now playing	Sad svira
 e0c1e7b6	Turn on sharing	Uključi dijeljenje
 51303b8e	No song	Bez pjesme
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Reproducira glazbu sa SD kartice
 e0a01031	Typeface	Font
 c687d808	Dots	Točke
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Nova ploča · Postavke / Zvuk
+fa98ae58	Stop	Zaustavi
+c456e66d	Random	Nasumično
+37502d68	Credits Room	Dvorana autora
+449dec83	E  All together	E  Svi zajedno
+b1efa2bc	A  Electric piano	A  Električni klavir
+3d046676	B  Guitar & cello	B  Gitara i violončelo
+458a93f5	C  Clarinet	C  Klarinet
+3466cce6	D  Synth & chip	D  Sint i čip
+3f6b8706	F  Music box solo	F  Glazbena kutija
+cb0c3dee	Thank you for listening.	Hvala na slušanju.
+0f5fd2d6	Keep listening :)	Slušajte i dalje :)
+60d13910	Created by	Izradio
+eaacb5da	Title	Naslov
+a09d829a	A Light Left On	Svjetlo još gori
+521acec4	System	Sustav
+bb2e7917	Video	Video
+2388c6fc	Fonts	Fontovi
+681e6913	Select	Odaberi
+cfd9f316	{0} selected	Odabrano {0}

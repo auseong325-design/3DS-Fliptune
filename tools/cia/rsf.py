@@ -10,7 +10,7 @@ import sys
 # starts what is missing before the program begins; a service whose module is not there would be waited for without end.
 SERVICES = {
     "APT:U": "", "cfg:u": "", "fs:USER": "", "gsp::Gpu": "", "gsp::Lcd": "", "hid:USER": "", "ptm:u": "", "ptm:sysm": "",
-    "mcu::HWC": "", "csnd:SND": "csnd", "dsp::DSP": "dsp", "mic:u": "mic", "ndm:u": "ndm", "ldr:ro": "ro",
+    "mcu::HWC": "", "csnd:SND": "csnd", "dsp::DSP": "dsp", "mic:u": "mic", "cdc:CHK": "codec", "ndm:u": "ndm", "ldr:ro": "ro",
     "ir:rst": "ir", "ir:u": "ir", "ir:USER": "ir", "cam:u": "camera csnd", "y2r:u": "camera csnd", "qtm:u": "qtm",
     "ac:u": "ac nwm", "nwm::UDS": "nwm", "nwm::EXT": "nwm", "soc:U": "socket ac nwm", "ssl:C": "ssl socket ac nwm",
     "http:C": "http ssl socket ac nwm", "mvd:STD": "mvd", "nfc:u": "nfc", "frd:u": "friends",
@@ -26,7 +26,7 @@ REFUSED = {"APT:S", "APT:A", "hid:SPVR", "cfg:s", "cfg:i", "ac:i", "nfc:m", "frd
 # to use one of these has to say above what is behind it.
 OTHERS = set("""
 fs:LDR fs:REG ps:ps PxiFS0 PxiFS1 PxiFSB PxiFSR PxiPM pxi:am9 pxi:dev pxi:mc pxi:ps9 am:app am:net am:u am:sys am:pipe pm:app pm:dbg
-nim:aoc nim:ndm nim:s nim:u cfg:nor ns:s ns:p ns:c cam:s cam:c cam:q cdc:HID cdc:MIC cdc:CSN cdc:DSP cdc:LGY cdc:CHK dlp:CLNT
+nim:aoc nim:ndm nim:s nim:u cfg:nor ns:s ns:p ns:c cam:s cam:c cam:q cdc:HID cdc:MIC cdc:CSN cdc:DSP cdc:LGY dlp:CLNT
 dlp:FKCL dlp:SRVR boss:U boss:P boss:M cecd:u cecd:s cecd:ndm i2c::MCU i2c::CAM i2c::LCD i2c::DEB i2c::HID i2c::IR i2c::EEP
 i2c::NFC i2c::QTM gpio:CDC gpio:MCU gpio:HID gpio:NWM gpio:IR gpio:NFC gpio:QTM hid:NFC hid:QTM ptm:gets ptm:play ptm:plays ptm:s
 ptm:sets nwm::CEC nwm::INF nwm::SAP nwm::SOC nwm::TST soc:P frd:n news:s news:u pdn:s pdn:d pdn:i pdn:g pdn:c SPI::NOR SPI::CD2

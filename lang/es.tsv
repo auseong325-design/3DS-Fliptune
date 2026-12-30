@@ -150,6 +150,7 @@ ce27a3e0	Wheel	Rueda
 98188795	Scene	Escena
 2d744d74	Cover	Portada
 340bd0fa	Spectrum	Espectro
+918559b0	Spectrogram	Espectrograma
 cf44c376	Bass	Graves
 11a8c3ba	Treble	Agudos
 295ca464	Vocal	Voz
@@ -186,6 +187,8 @@ feb2028f	Forward 5 s	Adelante 5 s
 8075716e	Search	Buscar
 3afc8b1c	Screens off	Pantalla negra
 ea86cb6b	Play on startup	Reproducir al iniciar
+6d399eb8	Pause on unplug	Pausa al desconectar
+e8568dca	Headset remote	Botones de auriculares
 ce22a94c	Music	Música
 dbdf6da9	Rescan card	Releer tarjeta
 71d9be88	Toy leaflets	Guías
@@ -272,6 +275,8 @@ fdf57905	{0} artist|{0} artists	{0} artista|{0} artistas
 1c2e4bb0	Too much for this 3DS: the sound skips	Archivo pesado: el audio se corta
 7205b718	No sound: restart the app	Sin sonido: reinicia la app
 65e57abc	Paused: headphones unplugged	En pausa: auriculares desconectados
+ee30a704	Mic for buttons · No recording	Micrófono para botones · Sin grabar
+12a132e1	Headset remote unavailable.	Botones de auriculares no disponibles.
 129b1184	Paused: closed without headphones	Pausa: consola cerrada sin auriculares
 371743e5	Unpacking · {0}%	Descomprimiendo · {0} %
 7aa8ca53	Going to {0} · {1}%	Buscando {0} · {1} %
@@ -355,6 +360,14 @@ ded6bd62	Tap a lens to look inside	Toca una lente para mirar dentro
 85a7ef89	The last disc has the photos from the disposable camera	El último disco tiene las fotos de la cámara
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Buscar PC
+0832f58e	Pair PC	Registrar PC
+216e86d7	Choose a PC	Elegir PC
+4333ef88	Compare the codes.	Compara los códigos.
+ace2db44	Approve on the PC.	Aprueba en el PC.
+4b5e8700	Saving pairing	Guardando registro
+c50f5a23	A  Retry	A  Reintentar
+b7f05159	A  Match	A  Coinciden
+312da348	Not a PC link QR code.	No es un QR de enlace a PC.
 05024610	Check PC address	Verificar dirección
 bfa0f815	PC address	Dirección del PC
 a2755184	Finding a PC	Buscando PC
@@ -381,16 +394,14 @@ b2741042	Pairing mismatch	Registro de otro PC
 8111edb9	PC check failed	PC no verificado
 94ba738f	Link error	Error de conexión
 fb9bec77	Wi-Fi setup	Configurar Wi-Fi
-e49f9f1d	Open Fliptune on PC	Abrir Fliptune en el PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Conexión
+1c67847a	Listen	Esperar 3DS
+f2476479	Pair SD	Vincular SD
 6889b037	Same network as PC	Misma red que el PC
 fe0a355a	Enter PC address	Escribir dirección PC
 08a4a8a1	Check paired PC	Verificar PC registrado
 eff1bcbd	Then, on the PC	En el PC al reconectar
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Sincronizar archivos
 4bc1c654	Wake PC	Reactivar PC
 f9fe4959	Restart Fliptune	Reiniciar Fliptune
 8a09d020	Restart PC app	Reiniciar la app del PC
@@ -400,11 +411,9 @@ fed499df	Check SD card	Revisar tarjeta SD
 22d7b86d	Reading pairing	Leyendo registro
 f1132893	Paired PC	PC registrado
 d9ee79f0	Same network	Misma red
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Cajón
 57ad8996	Tap the router	Toca el router
 8d26e267	Tap Connect	Toca «Conectar»
-4fbe3254	Open PC app	Abrir app del PC
 4799fe2c	Put SD in PC	SD en el PC
 d98cfe06	SD back in 3DS	SD en la 3DS
 f99456db	Turn 3DS on	Encender la 3DS
@@ -424,7 +433,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Comparando listas
 20db550d	Waiting for files	Esperando archivos
 53107237	Song missing	Falta la canción
-1d2ead66	PC app · Connect	App de PC · Connect
 dfc1a913	Now playing	En reproducción
 e0c1e7b6	Turn on sharing	Activar envío
 51303b8e	No song	Sin canción
@@ -850,3 +858,23 @@ aef4c25e	Plays the music on your SD card	Reproduce la música de la tarjeta SD
 e0a01031	Typeface	Fuente
 c687d808	Dots	Píxeles
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Nuevo disco · Ajustes / Sonido
+fa98ae58	Stop	Parar
+c456e66d	Random	Aleatorio
+37502d68	Credits Room	Sala de créditos
+449dec83	E  All together	E  Todos juntos
+b1efa2bc	A  Electric piano	A  Piano eléctrico
+3d046676	B  Guitar & cello	B  Guitarra y chelo
+458a93f5	C  Clarinet	C  Clarinete
+3466cce6	D  Synth & chip	D  Sinte y chip
+3f6b8706	F  Music box solo	F  Caja de música
+cb0c3dee	Thank you for listening.	Gracias por escuchar.
+0f5fd2d6	Keep listening :)	Sigue escuchando :)
+60d13910	Created by	Creado por
+eaacb5da	Title	Título
+a09d829a	A Light Left On	Queda una luz encendida
+521acec4	System	Sistema
+bb2e7917	Video	Vídeo
+2388c6fc	Fonts	Tipografías
+681e6913	Select	Elegir
+cfd9f316	{0} selected	Selección ({0})

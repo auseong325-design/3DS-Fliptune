@@ -135,7 +135,7 @@ fn head(b: &[u8], alone: bool, i: Option<&mut Info>) -> Res<(Head, usize)> {
             let a = crate::mp4::Aac::read(&setup)?;
             (head.rate, head.ch) = (a.rate, a.channels as u32);
             head.kind =
-                Kind { extra: setup, ..Kind::new(Codec::Aac, 1, a.frame << (a.sbr && crate::ALL_CODECS) as u32) }
+                Kind { extra: setup, ..Kind::new(Codec::Aac, 1, a.frame << (a.sbr && crate::EXTENDED_AUDIO) as u32) }
                     .warm(if a.sbr { 12 } else { 1 });
             head.order = Order::Sizes;
         }

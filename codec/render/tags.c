@@ -86,7 +86,8 @@ static void decoder_parse_tag(track_info_t *info, const char *key, const uint8_t
 {
     char *out = !strcasecmp(key, "TITLE") ? info->tags.title :
                 !strcasecmp(key, "ARTIST") ? info->tags.artist :
-                !strcasecmp(key, "ALBUM") ? info->tags.album : NULL;
+                !strcasecmp(key, "ALBUM") ? info->tags.album :
+                !strcasecmp(key, "GENRE") ? info->tags.genre : NULL;
     if (!out || *out || n < 2) return;
     int enc = *p++;
     n--;

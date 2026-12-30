@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Roată
 98188795	Scene	Scenă
 2d744d74	Cover	Copertă
 340bd0fa	Spectrum	Spectru
+918559b0	Spectrogram	Spectrogramă
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Înalte
 295ca464	Vocal	Voce
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	Înainte 5 s
 8075716e	Search	Caută
 3afc8b1c	Screens off	Stinge ecranele
 ea86cb6b	Play on startup	Redare la pornire
+6d399eb8	Pause on unplug	Pauză la deconectare
+e8568dca	Headset remote	Butoane căști
 ce22a94c	Music	Muzică
 dbdf6da9	Rescan card	Recitește cardul
 71d9be88	Toy leaflets	Despre jucării
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	{0} artist|{0} artiști|{0} de artiști
 1c2e4bb0	Too much for this 3DS: the sound skips	Fișier prea greu pentru 3DS: sunet sacadat
 7205b718	No sound: restart the app	Fără sunet: repornește aplicația
 65e57abc	Paused: headphones unplugged	Pauză: căști deconectate
+ee30a704	Mic for buttons · No recording	Microfon butoane · Nu înregistrează
+12a132e1	Headset remote unavailable.	Butoanele căștilor nu sunt disponibile.
 129b1184	Paused: closed without headphones	Pauză: capac închis fără căști
 371743e5	Unpacking · {0}%	Dezarhivare · {0}%
 7aa8ca53	Going to {0} · {1}%	Salt la {0} · {1}%
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Atinge o lentilă ca să privești înăuntru
 85a7ef89	The last disc has the photos from the disposable camera	Pe ultimul disc sunt pozele de la cameră
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Caută PC
+0832f58e	Pair PC	Asociază PC
+216e86d7	Choose a PC	Alege un PC
+4333ef88	Compare the codes.	Compară codurile.
+ace2db44	Approve on the PC.	Aprobă pe PC.
+4b5e8700	Saving pairing	Se salvează asocierea
+c50f5a23	A  Retry	A  Din nou
+b7f05159	A  Match	A  Coincid
+312da348	Not a PC link QR code.	Nu e QR de legare la PC.
 05024610	Check PC address	Verifică adresa PC
 bfa0f815	PC address	Adresă PC
 a2755184	Finding a PC	Căutare PC
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	Asociat cu alt PC
 8111edb9	PC check failed	PC neverificat
 94ba738f	Link error	Eroare rețea
 fb9bec77	Wi-Fi setup	Setări Wi-Fi
-e49f9f1d	Open Fliptune on PC	Deschide Fliptune pe PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Conectare
+1c67847a	Listen	Așteaptă 3DS
+f2476479	Pair SD	Asociază SD
 6889b037	Same network as PC	Aceeași rețea ca PC-ul
 fe0a355a	Enter PC address	Introdu adresa PC
 08a4a8a1	Check paired PC	Verifică PC-ul asociat
 eff1bcbd	Then, on the PC	Pe PC după reconectare
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Sincronizare fișiere
 4bc1c654	Wake PC	Trezește PC-ul
 f9fe4959	Restart Fliptune	Repornește Fliptune
 8a09d020	Restart PC app	Repornește aplicația PC
@@ -398,11 +409,9 @@ fed499df	Check SD card	Verifică SD
 22d7b86d	Reading pairing	Citire asociere
 f1132893	Paired PC	PC asociat
 d9ee79f0	Same network	Aceeași rețea
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Sertar
 57ad8996	Tap the router	Atinge routerul
 8d26e267	Tap Connect	Atinge „Conectare”
-4fbe3254	Open PC app	Fliptune pe PC
 4799fe2c	Put SD in PC	Pune SD în PC
 d98cfe06	SD back in 3DS	SD înapoi în 3DS
 f99456db	Turn 3DS on	Pornește 3DS
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Comparare liste
 20db550d	Waiting for files	Se așteaptă fișiere
 53107237	Song missing	Piesă lipsă
-1d2ead66	PC app · Connect	Pe PC · Connect
 dfc1a913	Now playing	În redare
 e0c1e7b6	Turn on sharing	Activează partajarea
 51303b8e	No song	Fără piesă
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	Redă muzica de pe cardul SD
 e0a01031	Typeface	Font
 c687d808	Dots	Puncte
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Disc nou · Setări / Sunet
+fa98ae58	Stop	Stop
+c456e66d	Random	Aleatoriu
+37502d68	Credits Room	Sala creatorilor
+449dec83	E  All together	E  Toți împreună
+b1efa2bc	A  Electric piano	A  Pian electric
+3d046676	B  Guitar & cello	B  Chitară și violoncel
+458a93f5	C  Clarinet	C  Clarinet
+3466cce6	D  Synth & chip	D  Sintetizator și cip
+3f6b8706	F  Music box solo	F  Cutie muzicală
+cb0c3dee	Thank you for listening.	Mulțumim pentru audiție.
+0f5fd2d6	Keep listening :)	Continuă să asculți :)
+60d13910	Created by	Creat de
+eaacb5da	Title	Titlu
+a09d829a	A Light Left On	O lumină lăsată aprinsă
+521acec4	System	Sistem
+bb2e7917	Video	Videoclip
+2388c6fc	Fonts	Fonturi
+681e6913	Select	Alege
+cfd9f316	{0} selected	Selecție ({0})

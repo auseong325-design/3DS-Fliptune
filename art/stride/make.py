@@ -12,7 +12,7 @@ from parts import crate_mesh, spot
 from signs import Big, starter, star, tint
 
 N = 4
-INK, SEA, RED, SUN, MILK = '#132a39', '#008879', '#e34123', '#ffc538', '#fff9e6'
+INK, SEA, RED, SUN, MILK = '#172d37', '#137c70', '#ce482a', '#ecbb4a', '#fcf5df'
 STEEL, BLACK = '#94a5a4', '#08161d'
 rng = np.random.default_rng(10)
 
@@ -84,7 +84,7 @@ def deck(page):
         p.lip(7, 30, 306, 45, MILK)
         p.lip(-12, 78, 344, 114, INK)
         # Stripes continue below the three throats of the keys.
-        for x, c, w in [(-85, SUN, 102), (21, SEA, 15), (183, SEA, 116), (302, SUN, 18)]:
+        for x, c, w in [(0, SUN, 21), (24, SEA, 12), (242, '#205853', 74), (319, SUN, 9)]:
             p.poly((x, 80, x+w, 80, x+w-72, 190, x-72, 190), c)
         for x, y, r in [(56, 134, 35), (160, 134, 48), (264, 134, 35)]:
             p.shadow(x-r+2, y-r+4, 2*r, 2*r, 3, 180)
@@ -118,8 +118,10 @@ def press(size, down, c):
     if down:
         p.rect(x+1, y, size-2, 3, mix(c, BLACK, .45))
     elif size > 30:
-        p.line((x+4, y+size-6, x+14, y+size-6), mix(c, MILK, .62))
-        p.line((x+14, y+size-6, x+17, y+size-7), mix(c, MILK, .4), .5)
+        for i in (-1,0,1):
+            t=x+size*.5+i*9
+            p.rect(t-3,y+size-8,6,1,mix(c,BLACK,.27))
+            p.rect(t-3,y+size-7,6,1,mix(c,MILK,.21))
     return p.finish(2, 11)
 
 
@@ -183,18 +185,32 @@ def poster():
     p = Plate(128, 128, MILK)
     for x, c in [(0, SUN), (68, RED), (99, INK), (160, SEA), (220, MILK)]:
         p.poly((x, 0, 133, 0, 133, 132, x-132, 132), c)
-    p.dot(63, 65, 47, INK)
-    p.dot(60, 61, 44, MILK)
-    for r in range(23, 43, 4):
-        p.d.arc(pts((60-r, 61-r, 60+r, 61+r)), 123, 319, fill=SEA if r%8 == 3 else RED, width=3)
-    p.dot(60, 61, 20, RED)
-    p.dot(60, 61, 9, INK)
-    p.dot(60, 61, 3, SUN)
-    p.line((102, 17, 102, 62, 80, 84), INK, 7)
-    p.rect(96, 12, 12, 12, RED)
-    p.poly((80, 77, 89, 86, 81, 94, 72, 85), SUN)
-    for i, c in enumerate([SEA, SUN, RED]):
-        p.rect(7+i*8, 115, 6, 6, c)
+    # A two-colour railway print on cream stock.
+    p.dot(61,61,51,INK)
+    p.dot(61,59,49,MILK)
+    p.dot(78,41,19,SUN)
+    p.poly((19,60,33,40,50,59,59,52,90,67,108,57,103,81,25,81),SEA)
+    p.poly((28,47,33,40,40,48,35,46,32,49),MILK)
+    for x in (19,23,29,83,91,97):
+        p.rect(x,68,2,14,INK)
+        p.poly((x-3,74,x+1,58,x+5,74),INK)
+    # Perspective along the rails.
+    p.poly((20,81,105,81,90,99,72,106,53,107,37,100),INK)
+    for out,inner in ((19,4),(101,5)):
+        p.line((60+inner if out>60 else 60-inner,80,out,113),MILK,2)
+    p.rect(41,39,38,48,INK,8)
+    p.rect(44,42,32,41,RED,6)
+    p.rect(46,51,28,16,MILK,2)
+    p.rect(48,53,24,12,INK,1)
+    p.rect(59,52,2,14,MILK)
+    p.rect(43,73,34,3,MILK)
+    for x in (50,70):
+        p.dot(x,73,4,INK)
+        p.dot(x,73,2.65,SUN)
+    p.rect(54,45,12,3,SUN,1)
+    p.rect(49,82,22,4,BLACK)
+    for i,c in enumerate([SEA,SUN,RED]):
+        p.rect(7+i*8,115,6,6,c)
     return p.finish(2.6, 7)
 
 
@@ -252,14 +268,15 @@ def carriage():
         p.rect(x, 10, 40, 20, INK, 3)
         p.rect(x+2, 11, 36, 16, '#385667', 2)
         p.rect(x+2, 12, 36, 3, '#ffdb83')
-        p.poly((x+18, 11, x+28, 11, x+16, 27, x+6, 27), '#759292')
+        span = 16+(x//46%3)*3
+        p.poly((x+span,11,x+span+7,11,x+span-4,27,x+span-11,27),'#627c80')
         p.rect(x+1, 16, 38, 1, INK)
         p.rect(x+19, 11, 1, 17, INK)
         if x == 95:
             p.rect(x+2, 12, 36, 15, '#dba65e', 1)
             p.rect(x+3, 16, 34, 1, '#ae7956')
             p.rect(x+19, 11, 1, 17, INK)
-        people = {3: [(9, 26), (31, 23)], 49: [(13, 23)], 141: [(22, 25), (31, 23)]}
+        people = {3: [(9, 25), (31, 23)], 49: [(13, 23)], 141: [(22, 25), (31, 23)], 187: [(6,24)]}
         for dx, dy in people.get(x, []):
             p.dot(x+dx, dy, 3, INK)
             p.rect(x+dx-5, dy+3, 10, 3, INK, 1)
@@ -313,7 +330,9 @@ def leaf(n):
     if n == 10:
         for y in (18, 32):
             p.rect(13, y-3, 6, 6, SUN)
-    p.rect(0, 24.5, 32, 1, BLACK)
+    p.rect(2,23.2,28,.85,'#697776')
+    p.rect(2,25.5,28,.7,'#0d212a')
+    p.rect(0,24,32,1.5,BLACK)
     for x in (1, 29):
         p.rect(x, 22, 2, 6, BLACK)
         p.rect(x, 23, 2, 2, STEEL)

@@ -4,9 +4,69 @@ use alloc::vec::Vec;
 use core::net::Ipv4Addr;
 use ft_base::{Error, Files, Res};
 pub const PORT: u16 = 47731;
-pub const PAIR: &str = "/_dsimusic/wifi/pairing.dat";
 pub const CTR_PAIR: &str = "/3ds/Fliptune/link/pairing.dat";
+const NEW_PAIR: &str = "/3ds/Fliptune/link/first.tmp";
 pub struct Pairing(Vec<u8>);
+/// Write once into a reserved work file, read it back, and only then
+/// publish the verified registration. A previous SD pairing always wins.
+pub struct FirstPair {
+    pair: Pairing,
+    at: Save,
+}
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Save {
+    Check,
+    Write,
+    Writing,
+    Verify,
+    Publish,
+    Done,
+}
+impl FirstPair {
+    pub fn new(pair: Pairing) -> Self {
+        Self { pair, at: Save::Check }
+    }
+    /// One card operation per worker turn. The final rename cannot replace a file.
+    pub fn step(&mut self, card: &dyn Files) -> Res<bool> {
+        self.at = match self.at {
+            Save::Check => match card.size(CTR_PAIR) {
+                Err(Error::Missing) => Save::Write,
+                Err(e) => return Err(e),
+                Ok(_) => return Err(Error::Bad("PC already paired")),
+            },
+            Save::Write | Save::Writing => {
+                self.at = Save::Writing;
+                card.write(NEW_PAIR, &self.pair.0)?;
+                Save::Verify
+            }
+            Save::Verify => {
+                let read = Pairing::parse(card.read(NEW_PAIR, 1604)?)?;
+                if self.pair.0 != read.0 {
+                    return Err(Error::Bad("PC pairing write"));
+                }
+                Save::Publish
+            }
+            Save::Publish => {
+                card.rename(NEW_PAIR, CTR_PAIR)?;
+                Save::Done
+            }
+            Save::Done => Save::Done,
+        };
+        Ok(self.at == Save::Done)
+    }
+    pub fn discard(&self, card: &dyn Files) {
+        if matches!(self.at, Save::Writing | Save::Verify | Save::Publish) {
+            let _ = card.remove(NEW_PAIR);
+        }
+    }
+    pub fn finish(self) -> Res<Pairing> {
+        if self.at == Save::Done {
+            Ok(self.pair)
+        } else {
+            Err(Error::Bad("PC not saved"))
+        }
+    }
+}
 impl Drop for Pairing {
     fn drop(&mut self) {
         self.0.fill(0);
@@ -15,11 +75,9 @@ impl Drop for Pairing {
 }
 impl Pairing {
     pub fn read(card: &dyn Files) -> Res<Self> {
-        // A damaged local registration must not silently select a different PC.
-        match card.read(CTR_PAIR, 1604) {
-            Err(Error::Missing) => Self::parse(card.read(PAIR, 1604)?),
-            other => Self::parse(other?),
-        }
+        // A shared card can belong to two different desktop installations.
+        // The DS/DSi registration must never select the 3DS peer.
+        Self::parse(card.read(CTR_PAIR, 1604)?)
     }
     pub fn parse(bytes: Vec<u8>) -> Res<Self> {
         let p = Self(bytes);
@@ -121,4 +179,88 @@ fn discovery() {
             0xc2, 0x00, 0xc9, 0x83, 0x3d, 0xa7, 0x26, 0xe9, 0x37, 0x6c, 0x2e, 0x32, 0xcf, 0xf7
         ]
     );
+}
+
+#[cfg(test)]
+mod first_tests {
+    use super::*;
+    use ft_base::{Mem, Mortal};
+
+    fn card() -> Mem {
+        let c = crate::tests::card();
+        c.make_dir("/3ds/Fliptune/link").unwrap();
+        c
+    }
+    fn make(seed: u8) -> Pairing {
+        let mut data = alloc::vec![seed; 421];
+        data[..4].copy_from_slice(b"DMW1");
+        data.extend_from_slice(&digest(&data));
+        Pairing::parse(data).unwrap()
+    }
+    #[test]
+    fn failure_after_each_byte_and_retry() {
+        for limit in 0..=make(3).0.len() + 3 {
+            let disk = Mortal::new(card(), limit);
+            let mut first = FirstPair::new(make(3));
+            let mut published = false;
+            for _ in 0..4 {
+                match first.step(&disk) {
+                    Ok(false) => {}
+                    Ok(true) => {
+                        published = true;
+                        break;
+                    }
+                    Err(_) => break,
+                }
+            }
+            if !published {
+                assert_eq!(disk.card.size(CTR_PAIR), Err(Error::Missing));
+                // Simulate a reboot, including any partial temp file.
+                let mut retry = FirstPair::new(make(4));
+                while !retry.step(&disk.card).unwrap() {}
+            }
+            assert_eq!(disk.card.size(NEW_PAIR), Err(Error::Missing));
+            assert!(Pairing::read(&disk.card).unwrap().0 == make(if published { 3 } else { 4 }).0);
+        }
+    }
+    #[test]
+    fn registration_never_replaces_an_existing_or_damaged_file() {
+        for old in [make(5).0.clone(), alloc::vec![1, 2, 3]] {
+            for race in 0..4 {
+                let c = card();
+                let mut save = FirstPair::new(make(7));
+                for _ in 0..race {
+                    assert!(!save.step(&c).unwrap());
+                }
+                c.put(CTR_PAIR, old.clone());
+                assert!((0..4).any(|_| save.step(&c).is_err()));
+                save.discard(&c);
+                assert!(save.finish().is_err());
+                assert!(c.read(CTR_PAIR, 1604).unwrap() == old);
+                assert_eq!(c.size(NEW_PAIR), Err(Error::Missing));
+            }
+        }
+    }
+    #[test]
+    fn verify_before_publish_and_discard_on_cancel() {
+        let c = card();
+        let mut save = FirstPair::new(make(3));
+        assert!(!save.step(&c).unwrap());
+        assert!(!save.step(&c).unwrap());
+        c.put(NEW_PAIR, make(4).0.clone());
+        assert!(save.step(&c).is_err());
+        save.discard(&c);
+        assert_eq!(c.size(CTR_PAIR), Err(Error::Missing));
+        assert_eq!(c.size(NEW_PAIR), Err(Error::Missing));
+        for cancel in 0..4 {
+            let mut save = FirstPair::new(make(4));
+            for _ in 0..cancel {
+                assert!(!save.step(&c).unwrap());
+            }
+            save.discard(&c);
+            assert!(save.finish().is_err());
+            assert_eq!(c.size(CTR_PAIR), Err(Error::Missing));
+            assert_eq!(c.size(NEW_PAIR), Err(Error::Missing));
+        }
+    }
 }

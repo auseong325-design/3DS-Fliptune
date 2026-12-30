@@ -87,8 +87,17 @@ fn choose<'a>(pictures: &[&'a str], alone: bool, album: &str) -> Vec<&'a str> {
 /// The number under which the picture of an album is kept: another one when there is another picture in its songs.
 pub fn key(lib: &Library, album: u32) -> u64 {
     let a = lib.album(album);
-    let len = a.songs.iter().map(|&s| lib.song(s).cover.len).find(|&len| len > 0).unwrap_or(0);
-    a.mark ^ (len as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15)
+    let from = a.songs.iter().copied().find(|&s| lib.song(s).cover.len > 0);
+    // Change the namespace too: an old negative result must not hide a newly readable picture.
+    let album_key = a.mark ^ 0x4643_5633_616c_6275;
+    from.map_or(album_key, |s| album_key ^ inside_key(lib.mark(s), lib.song(s).cover))
+}
+/// File identity matters. Equal-length covers in the same folder often belong to different tracks.
+pub fn inside_key(song: u64, place: Place) -> u64 {
+    song.rotate_left(19)
+        ^ place.at.rotate_left(35)
+        ^ (place.kind as u64) << 60
+        ^ (place.len as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15)
 }
 /// What `Covers` keeps of a picture that was read with `SIZE`
 pub fn small(mut p: Picture) -> Res<(Vec<u8>, Colours)> {

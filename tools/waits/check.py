@@ -75,9 +75,10 @@ SERVICES = {
     ("DSP_", "dsp", "CSND", "csnd"): "Voice and the thread of NDSP; the main thread at HOME and sleep",
     ("CAMU", "cam", "Y2RU", "y2r"): "the thread of the cameras, or of the film",
     ("MVDSTD", "mvd"): "the thread of the film, on the New ones",
-    ("MICU", "mic"): "the main thread, while a page listens",
+    ("MICU", "mic"): "Main, while a page listens or a connected remote is explicitly enabled",
+    ("CDCCHK_ReadRegisters2", "CDCCHK_WriteRegisters2"): "Main, one byte at a time for the opted-in inline switch. No wait for a button or service slot",
     ("uds", "NDMU_"): "near.c, worker only, no event waits. Disabled until HOME and NDM release are verified on hardware",
-    ("ACU_", "SOCU_", "soc", "sslc", "SSLC", "fcntl", "poll", "connect", "socket", "bind", "getsockopt", "recvfrom", "sendto"): "PC page on Worker only: status queries, nonblocking sockets and zero-time polls",
+    ("ACU_", "SOCU_", "soc", "sslc", "SSLC", "fcntl", "poll", "connect", "socket", "bind", "getsockopt", "getpeername", "recvfrom", "sendto"): "PC page on Worker only: status queries, nonblocking sockets and zero-time polls",
 }
 # In our own sources, by file and function
 CLOCK, PC = "looks at the clock", "only on the PC"
@@ -142,7 +143,7 @@ def looks(text, rust):
     return found
 
 def ours(root):
-    files = [*root.glob("app/csrc/*.c"), *root.glob("codec/video/*.c"), *root.glob("app/src/*.rs"), *root.glob("crates/*/src/**/*.rs"), *root.glob("link/*.c")]
+    files = [*root.glob("app/csrc/*.c"), *root.glob("codec/video/*.c"), *root.glob("app/src/*.rs"), *root.glob("crates/*/src/**/*.rs"), *root.glob("link/*.c"), root / "link/dial.h"]
     for f in sorted(files):
         name = f.relative_to(root).as_posix()
         if "/tests" not in name and not name.endswith("test.c"):

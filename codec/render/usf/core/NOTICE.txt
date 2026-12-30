@@ -1,0 +1,46 @@
+lazyusf2
+========
+Christopher Snowhill (kode54) and the Mupen64Plus contributors.
+Source revision 421f00bcaa1988b8e1825e91780129f24fbd1aa0
+https://gitlab.com/kode54/lazyusf2/-/tree/421f00bcaa1988b8e1825e91780129f24fbd1aa0
+
+The upstream Mupen64Plus code is licensed under the GNU General Public
+License, version 2 or (at your option) any later version. The maintainer's
+license listing for lazyusf2 is https://cog.losno.co/acknowledgements/.
+See lazyusf2-GPL-2.0.txt and the individual source notices in the archive.
+The RSP interpreter by Iconoclast is covered by the CC0 public domain
+dedication, included as lazyusf2-CC0-1.0.txt.
+
+Fliptune modifications (2026-12-29) include streamed sparse ROM and state
+loading, bounded interpreter work, allocation accounting, cancellation,
+sample buffering and input validation. The corresponding source package
+includes the pinned source archive, patches and build instructions.
+No game or music data is included.
+
+The following notice accompanies the X-Scale source in the archive.
+
+Copyright 2011 X-Scale. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+   1. Redistributions of source code must retain the above copyright notice,
+      this list of conditions and the following disclaimer.
+   2. Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY X-Scale ``AS IS'' AND ANY EXPRESS OR IMPLIED
+WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+EVENT SHALL X-Scale OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
+INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA,
+OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE,
+EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+The views and conclusions contained in the software and documentation are
+those of the authors and should not be interpreted as representing official
+policies, either expressed or implied, of X-Scale.

@@ -1,0 +1,19 @@
+--- gfx.c
++++ gfx.c
+@@ -1,1 +1,2 @@
++#include <string.h>
+ #include <3ds/types.h>
+@@ -151,2 +152,11 @@
+-	gfxCurBuf[0] = gfxCurBuf[1] = 0;
+-	gfxPresentFramebuffer(GFX_TOP, 0, false);
++	gfxCurBuf[0] = gfxCurBuf[1] = 0;
++	/* Fliptune: show black before enabling either LCD, even on reused linear memory.
++	 * Initialise only the visible 2D pair. The normal GPU transfer paints the next pair. */
++	u8 *pair[] = {gfxTopFramebuffers[0], gfxBottomFramebuffers[0]};
++	u32 sizes[] = {GSP_SCREEN_WIDTH * GSP_SCREEN_HEIGHT_TOP * gspGetBytesPerPixel(topFormat), gfxBottomFramebufferMaxSize};
++	for (int i = 0; i < 2; ++i) {
++		if (!pair[i]) continue;
++		memset(pair[i], 0, sizes[i]);
++		GSPGPU_FlushDataCache(pair[i], sizes[i]);
++	}
++	gfxPresentFramebuffer(GFX_TOP, 0, false);

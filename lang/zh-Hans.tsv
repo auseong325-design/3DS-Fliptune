@@ -153,6 +153,7 @@ ce27a3e0	Wheel	转盘
 98188795	Scene	场景
 2d744d74	Cover	封面
 340bd0fa	Spectrum	频谱
+918559b0	Spectrogram	声谱图
 cf44c376	Bass	低音
 11a8c3ba	Treble	高音
 295ca464	Vocal	人声
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	前进5秒
 8075716e	Search	搜索
 3afc8b1c	Screens off	关闭屏幕
 ea86cb6b	Play on startup	启动时播放
+6d399eb8	Pause on unplug	拔出耳机时暂停
+e8568dca	Headset remote	耳机线控
 ce22a94c	Music	音乐
 dbdf6da9	Rescan card	重新扫描
 71d9be88	Toy leaflets	玩具说明书
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0}位歌手
 1c2e4bb0	Too much for this 3DS: the sound skips	本机播放此文件时声音断续
 7205b718	No sound: restart the app	没有声音 · 请重启应用
 65e57abc	Paused: headphones unplugged	耳机已拔出，暂停播放
+ee30a704	Mic for buttons · No recording	使用麦克风感应按键 · 不录音
+12a132e1	Headset remote unavailable.	无法使用耳机线控。
 129b1184	Paused: closed without headphones	合盖时未插耳机，已暂停
 371743e5	Unpacking · {0}%	正在解压 · {0}%
 7aa8ca53	Going to {0} · {1}%	正在跳转到{0} · {1}%
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	点镜片，看看里面
 85a7ef89	The last disc has the photos from the disposable camera	最后一张圆盘里是相机拍的照片
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	查找电脑
+0832f58e	Pair PC	配对电脑
+216e86d7	Choose a PC	选择电脑
+4333ef88	Compare the codes.	请对比两端的号码。
+ace2db44	Approve on the PC.	请在电脑上同意。
+4b5e8700	Saving pairing	正在保存配对
+c50f5a23	A  Retry	A  重试
+b7f05159	A  Match	A  号码相同
+312da348	Not a PC link QR code.	不是连接电脑用的二维码。
 05024610	Check PC address	检查电脑地址
 bfa0f815	PC address	电脑地址
 a2755184	Finding a PC	正在查找电脑
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	已与其他电脑配对
 8111edb9	PC check failed	无法验证电脑
 94ba738f	Link error	通信错误
 fb9bec77	Wi-Fi setup	首次Wi-Fi连接
-e49f9f1d	Open Fliptune on PC	在电脑上打开Fliptune
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · 连接
+1c67847a	Listen	等待连接
+f2476479	Pair SD	配对 SD 卡
 6889b037	Same network as PC	与电脑连接同一网络
 fe0a355a	Enter PC address	输入电脑地址
 08a4a8a1	Check paired PC	检查已配对电脑
 eff1bcbd	Then, on the PC	重连后在电脑上操作
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	同步文件
 4bc1c654	Wake PC	唤醒电脑
 f9fe4959	Restart Fliptune	重启Fliptune
 8a09d020	Restart PC app	重启电脑端程序
@@ -403,11 +414,9 @@ fed499df	Check SD card	检查SD卡
 22d7b86d	Reading pairing	正在读取配对信息
 f1132893	Paired PC	已配对电脑
 d9ee79f0	Same network	同一网络
-9725d225	PC · Connect	电脑 · Connect
 551dfce9	3DS · Drawer	3DS · 抽屉
 57ad8996	Tap the router	点击路由器
 8d26e267	Tap Connect	点击“连接”
-4fbe3254	Open PC app	打开电脑端程序
 4799fe2c	Put SD in PC	将SD卡插入电脑
 d98cfe06	SD back in 3DS	将SD卡插回主机
 f99456db	Turn 3DS on	重新开机
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	正在比对列表
 20db550d	Waiting for files	等待文件
 53107237	Song missing	歌曲不存在
-1d2ead66	PC app · Connect	电脑端 · Connect
 dfc1a913	Now playing	正在播放
 e0c1e7b6	Turn on sharing	开启“发送到主机”
 51303b8e	No song	没有歌曲
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	播放SD卡中的音乐
 e0a01031	Typeface	字体
 c687d808	Dots	像素
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	新唱片 · 设置 / 声音
+fa98ae58	Stop	停止
+c456e66d	Random	随机
+37502d68	Credits Room	制作人员室
+449dec83	E  All together	E  特别合奏
+b1efa2bc	A  Electric piano	A  电钢琴
+3d046676	B  Guitar & cello	B  吉他与大提琴
+458a93f5	C  Clarinet	C  单簧管
+3466cce6	D  Synth & chip	D  合成器与芯片
+3f6b8706	F  Music box solo	F  八音盒独奏
+cb0c3dee	Thank you for listening.	感谢聆听。
+0f5fd2d6	Keep listening :)	今后也请继续听下去哦 :)
+60d13910	Created by	制作
+eaacb5da	Title	标题
+a09d829a	A Light Left On	为你留一盏灯
+521acec4	System	系统
+bb2e7917	Video	影片
+2388c6fc	Fonts	字体
+681e6913	Select	选择
+cfd9f316	{0} selected	已选 {0} 首

@@ -110,6 +110,8 @@ uint8_t *dio_load(decoder_t *d, uint32_t max, uint32_t *size);
 
 // Asked between short pieces of long work. No: stop here, a seek goes on from the place it returns.
 bool decoder_continue(void);
+// Unlike decoder_continue(), this never consumes a unit of the seek budget.
+bool rnd_cancelled(void);
 
 // A file beside the song, or NULL. Given back with rnd_free.
 decoder_t *rnd_side(const char *name);

@@ -1,6 +1,7 @@
 // Player for VGM 1.72 and GYM: logs of register writes to sound chips.
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 #include <stdio.h>
 #include "rack.h"
 #include "fm.h"
@@ -104,6 +105,7 @@ typedef struct {
     uint32_t size, start, end, loop;    // Commands from start to end. loop: 0 for none
     uint32_t ticks, loop_ticks;
     uint32_t step;              // Output frames per tick, 30 fraction bits
+    s98_setup_t s98;
     bool gym, marked;           // marked: the commands end with their mark
     uint64_t frame, base;       // Next output frame of the chips, and that as a time
     synth_clock_t clock;
@@ -854,8 +856,23 @@ static const uint8_t *extra_list(const vgm_t *v, int which, int entry, int *coun
     return v->file + at + 1;
 }
 
+static const s98_device_t *s98_device(const vgm_t *v, unsigned chip, unsigned second)
+{
+    for (unsigned i = 0; i < v->s98.count; i++)
+    {
+        const s98_device_t *dev = v->s98.device + i;
+        if (dev->slot && dev->slot == chips[chip].clock && dev->second == second) return dev;
+    }
+    return NULL;
+}
+
 static uint32_t chip_clock(const vgm_t *v, unsigned chip, unsigned second)
 {
+    if (v->s98.count)
+    {
+        const s98_device_t *dev = s98_device(v, chip, second);
+        return dev ? dev->hz : 0;
+    }
     if (v->gym) return chip == YM2612 ? 7670454 : 3579545;
     uint32_t clock = field(v, chips[chip].clock, 4);
     uint32_t version = le32(v->file + 8);
@@ -872,6 +889,11 @@ static uint32_t chip_clock(const vgm_t *v, unsigned chip, unsigned second)
 // Volume of a chip as the format defines it, 256 is normal. part: 1 for the SSG.
 static uint32_t chip_volume(const vgm_t *v, unsigned chip, unsigned second, unsigned part)
 {
+    if (v->s98.count && !part && (chip == YM2203 || chip == YM2413 || chip == YM3526 || chip == YM3812))
+    {
+        const s98_device_t *dev = s98_device(v, chip, second);
+        if (dev && ((chip == YM2203 ? dev->pan >> 6 : dev->pan) & 3) == 3) return 0;
+    }
     uint32_t volume = chips[chip].volume;
     int n = 0;
     const uint8_t *p = v->gym ? NULL : extra_list(v, 2, 4, &n);
@@ -942,6 +964,16 @@ static void describe(const vgm_t *v, const part_t *part, unsigned second, setup_
         unsigned p = v->prescale[part->chip == YM2608][second] & 3;
         u->clock *= part->type == 0x10 ? 1 << p : p + 1;
     }
+    if (v->s98.count)
+    {
+        const s98_device_t *dev = s98_device(v, part->chip, second);
+        if (dev && dev->ym) u->type = 0x10;
+        if (dev && part->ops == &fm_mono_ops)
+        {
+            unsigned mute = (part->chip == YM2203 ? dev->pan >> 6 : dev->pan) & 3;
+            u->extra = mute == 1 ? 2 : mute == 2 ? 1 : 0;
+        }
+    }
 }
 
 static uint32_t state_size(const part_t *part, const setup_t *u)
@@ -949,10 +981,10 @@ static uint32_t state_size(const part_t *part, const setup_t *u)
     return aligned(part->ops->size + (part->ops->init == fm_ops.init ? fm_size(u->type) : 0));
 }
 
-// Two OPL2 with sides of their own need two channels.
+// Mono FM chips routed to one side also need a stereo stream.
 static uint32_t stream_bytes(const part_t *part, setup_t *u, bool *stereo)
 {
-    *stereo = part->ops->stereo || (part->chip == YM3812 && u->extra);
+    *stereo = part->ops->stereo || (part->ops == &fm_mono_ops && u->extra);
     return part->ops->native ? aligned(stream_size(part->ops->native(u), SYNTH_RATE, *stereo)) : 0;
 }
 
@@ -993,7 +1025,10 @@ static bool add_units(vgm_t *v)
         {
             bool good = v->used[parts[from].chip] >> second & 1 && n + to - from <= MAX_UNITS;
             for (int i = from; i < to && good; i++) describe(v, parts + i, second, &u), good = sane(parts + i, &u);
-            if (!good) continue;
+            if (!good) {
+                if (v->s98.count && (v->used[parts[from].chip] >> second & 1)) return false;
+                continue;
+            }
             v->first[parts[from].chip][second] = n;
             for (int i = from; i < to; i++, n++)
             {
@@ -1092,7 +1127,7 @@ static void lengths(vgm_t *v, track_info_t *info, int loops)
     uint64_t frames = (body * SYNTH_RATE + TICKS - 1) / TICKS;
     synth_length(&v->clock, frames, v->loop_ticks ? SYNTH_FADE * SYNTH_RATE : 0);
     v->micro = v->loop_ticks ? 0 : SYNTH_RATE / 200;
-    snprintf(info->codec, sizeof(info->codec), v->gym ? "GYM" : "VGM");
+    if (!info->codec[0]) strcpy(info->codec, v->gym ? "GYM" : "VGM");
     info->rate = SYNTH_RATE;
     info->channels = 2;
     info->loops = v->loop_ticks != 0;
@@ -1181,7 +1216,7 @@ static bool vgm_open(decoder_t *d, track_info_t *info)
     memset(v->first, NONE, sizeof(v->first));
     v->file = dio_load(d, MAX_FILE, &v->size);
     if (!v->file) return false;
-    if (!transcribe(d, info, &v->file, &v->size)) return false;
+    if (!transcribe(d, info, &v->file, &v->size, &v->s98)) return false;
     bool gym = !memcmp(v->file, "GYMX", 4) || (v->size > 4 && memcmp(v->file, "Vgm ", 4) && v->file[0] <= 3);
     if (gym)
     {
@@ -1268,7 +1303,8 @@ static bool vgm_probe(decoder_t *d, track_info_t *info)
     enum { TAGS = 4096 };
     uint8_t head[256] = {0};
     long got = dio_read(d, head, sizeof(head));
-    if (got >= 0x40 && !memcmp(head, "Vgm ", 4))
+    const char *ext = d->path ? strrchr(d->path, '.') : NULL;
+    if (got >= 0x40 && !memcmp(head, "Vgm ", 4) && (!ext || strcasecmp(ext, ".mdx")))
     {
         vgm_t *v = calloc(1, sizeof(*v));
         if (!v) return false;

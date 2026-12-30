@@ -147,6 +147,7 @@ ce27a3e0	Wheel	วงล้อ
 98188795	Scene	ฉาก
 2d744d74	Cover	ปก
 340bd0fa	Spectrum	สเปกตรัม
+918559b0	Spectrogram	สเปกโตรแกรม
 cf44c376	Bass	ทุ้ม
 11a8c3ba	Treble	แหลม
 295ca464	Vocal	เสียงร้อง
@@ -183,6 +184,8 @@ feb2028f	Forward 5 s	ข้าม 5 วิ
 8075716e	Search	ค้นหา
 3afc8b1c	Screens off	ปิดหน้าจอ
 ea86cb6b	Play on startup	เล่นเมื่อเปิดแอป
+6d399eb8	Pause on unplug	หยุดเมื่อถอดหูฟัง
+e8568dca	Headset remote	ปุ่มบนหูฟัง
 ce22a94c	Music	เพลง
 dbdf6da9	Rescan card	สแกนการ์ดอีกครั้ง
 71d9be88	Toy leaflets	คู่มือของเล่น
@@ -269,6 +272,8 @@ fdf57905	{0} artist|{0} artists	{0} ศิลปิน
 1c2e4bb0	Too much for this 3DS: the sound skips	ไฟล์หนักเกินไปสำหรับ 3DS นี้ เสียงจึงสะดุด
 7205b718	No sound: restart the app	ไม่มีเสียง ให้ปิดแล้วเปิดแอปใหม่
 65e57abc	Paused: headphones unplugged	หยุดพักเพราะถอดหูฟัง
+ee30a704	Mic for buttons · No recording	ใช้ไมค์ตรวจจับปุ่ม · ไม่บันทึกเสียง
+12a132e1	Headset remote unavailable.	ใช้ปุ่มบนหูฟังไม่ได้
 129b1184	Paused: closed without headphones	หยุดพักเพราะพับฝาโดยไม่เสียบหูฟัง
 371743e5	Unpacking · {0}%	กำลังแตกไฟล์ · {0}%
 7aa8ca53	Going to {0} · {1}%	กำลังไปที่ {0} · {1}%
@@ -352,6 +357,14 @@ ded6bd62	Tap a lens to look inside	แตะเลนส์เพื่อมอ
 85a7ef89	The last disc has the photos from the disposable camera	แผ่นสุดท้ายมีรูปจากกล้อง
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	หา PC
+0832f58e	Pair PC	จับคู่ PC
+216e86d7	Choose a PC	เลือก PC
+4333ef88	Compare the codes.	เทียบรหัสทั้งสอง
+ace2db44	Approve on the PC.	อนุมัติบน PC
+4b5e8700	Saving pairing	กำลังบันทึกการจับคู่
+c50f5a23	A  Retry	A  ลองใหม่
+b7f05159	A  Match	A  ตรงกัน
+312da348	Not a PC link QR code.	ไม่ใช่รหัส QR สำหรับเชื่อม PC
 05024610	Check PC address	ตรวจที่อยู่ PC
 bfa0f815	PC address	ที่อยู่ PC
 a2755184	Finding a PC	กำลังหา PC
@@ -378,16 +391,14 @@ b2741042	Pairing mismatch	จับคู่กับ PC อื่นอยู�
 8111edb9	PC check failed	ตรวจ PC ไม่ผ่าน
 94ba738f	Link error	เชื่อมต่อผิดพลาด
 fb9bec77	Wi-Fi setup	ตั้งค่า Wi-Fi
-e49f9f1d	Open Fliptune on PC	เปิด Fliptune บน PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · เชื่อมต่อ
+1c67847a	Listen	รอ 3DS
+f2476479	Pair SD	จับคู่ SD
 6889b037	Same network as PC	เครือข่ายเดียวกับ PC
 fe0a355a	Enter PC address	ใส่ที่อยู่ PC
 08a4a8a1	Check paired PC	ตรวจ PC ที่จับคู่
 eff1bcbd	Then, on the PC	บน PC เมื่อเชื่อมต่อใหม่
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	ซิงค์ไฟล์
 4bc1c654	Wake PC	ปลุก PC
 f9fe4959	Restart Fliptune	เปิด Fliptune ใหม่
 8a09d020	Restart PC app	เปิดแอปบน PC ใหม่
@@ -397,11 +408,9 @@ fed499df	Check SD card	ตรวจการ์ด SD
 22d7b86d	Reading pairing	กำลังอ่านข้อมูลจับคู่
 f1132893	Paired PC	PC ที่จับคู่
 d9ee79f0	Same network	เครือข่ายเดียวกัน
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · ลิ้นชัก
 57ad8996	Tap the router	แตะเราเตอร์
 8d26e267	Tap Connect	แตะ “เชื่อมต่อ”
-4fbe3254	Open PC app	เปิดแอปบน PC
 4799fe2c	Put SD in PC	ใส่ SD ใน PC
 d98cfe06	SD back in 3DS	ใส่ SD กลับใน 3DS
 f99456db	Turn 3DS on	เปิดเครื่อง 3DS
@@ -421,7 +430,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	กำลังเทียบรายการ
 20db550d	Waiting for files	กำลังรอไฟล์
 53107237	Song missing	ไม่พบเพลง
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	กำลังเล่น
 e0c1e7b6	Turn on sharing	เปิดการแชร์
 51303b8e	No song	ไม่มีเพลง
@@ -847,3 +855,23 @@ aef4c25e	Plays the music on your SD card	เล่นเพลงจากกา
 e0a01031	Typeface	แบบอักษร
 c687d808	Dots	จุด
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	แผ่นเสียงใหม่ · ตั้งค่า / เสียง
+fa98ae58	Stop	หยุด
+c456e66d	Random	สุ่ม
+37502d68	Credits Room	ห้องเครดิต
+449dec83	E  All together	E  บรรเลงร่วมกัน
+b1efa2bc	A  Electric piano	A  เปียโนไฟฟ้า
+3d046676	B  Guitar & cello	B  กีตาร์และเชลโล
+458a93f5	C  Clarinet	C  คลาริเน็ต
+3466cce6	D  Synth & chip	D  ซินธ์และชิป
+3f6b8706	F  Music box solo	F  เดี่ยวกล่องดนตรี
+cb0c3dee	Thank you for listening.	ขอบคุณที่รับฟัง
+0f5fd2d6	Keep listening :)	ฟังกันต่อไปนะ :)
+60d13910	Created by	สร้างโดย
+eaacb5da	Title	ชื่อเพลง
+a09d829a	A Light Left On	แสงไฟที่ยังส่องอยู่
+521acec4	System	ระบบ
+bb2e7917	Video	วิดีโอ
+2388c6fc	Fonts	แบบอักษร
+681e6913	Select	เลือก
+cfd9f316	{0} selected	เลือกแล้ว {0}

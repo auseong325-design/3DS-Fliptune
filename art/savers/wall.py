@@ -85,7 +85,7 @@ def face():
     ink = np.zeros((w, w), np.float32)
     for n in range(1, 13):                                   # numerals stand upright, their middles on a circle
         a = n * np.pi / 6
-        m = figures.number(str(n), 11, 17, 2.5, 2)
+        m = figures.number(str(n), 11, 17, 2)
         far = 59 if n in (10, 11) else 62                    # two figures are wide, they would touch the marks
         cx, cy = w / 2 + np.sin(a) * far, w / 2 - np.cos(a) * far + .3
         x, y = round(cx - m.shape[1] / 2), round(cy - m.shape[0] / 2)
@@ -186,4 +186,4 @@ def add(g):
     g.sprite('BOARD', board(), fmt='la8')
     g.sprite('MASK', mask(), fmt='la8')
     for c in '0123456789':
-        g.sprite('DAY_' + c, figures.figure(c, 34, 50, 7.6), fmt='a4')
+        g.sprite('DAY_' + c, figures.figure(c, 34, 50), fmt='a4')

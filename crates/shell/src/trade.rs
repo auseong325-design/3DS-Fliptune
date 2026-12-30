@@ -26,6 +26,7 @@ pub type Tiles = Arc<Vec<u8>>;
 pub enum Order {
     /// What the owner did with a song, by its mark
     Star(u64, bool),
+    Jacket(crate::jackets::Request),
     Heard(u64, Date),
     /// How loud it is, from playing it
     Loud(u64, Loud),
@@ -65,6 +66,7 @@ pub struct Piece {
     pub album: Option<u32>,
     /// A cover that somebody has drawn for it
     pub drawn: Option<String>,
+    pub preview: bool,
 }
 /// The most important first, and only what is not there yet.
 #[derive(Clone, Debug, Default, PartialEq)]
@@ -154,6 +156,7 @@ pub enum News {
     Sounds(Arc<Bank>, Vec<Pack>),
     /// The large cover with this key, 256x256. `None`: there is none
     Pic(u64, Option<Tiles>),
+    Preview(u64, Option<Tiles>),
     Words(u64, Option<Vec<Line>>, Option<alloc::boxed::Box<ft_view::cdg::Graphics>>),
     /// What is known about the cover of an album now, and if it was wanted the cover, 128x128
     Cover(u32, Look, Option<Tiles>),

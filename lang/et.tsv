@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Ratas
 98188795	Scene	Stseen
 2d744d74	Cover	Kaanepilt
 340bd0fa	Spectrum	Spekter
+918559b0	Spectrogram	Spektrogramm
 cf44c376	Bass	Bass
 11a8c3ba	Treble	Kõrged
 295ca464	Vocal	Laul
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	5 s edasi
 8075716e	Search	Otsi
 3afc8b1c	Screens off	Ekraanid välja
 ea86cb6b	Play on startup	Esita käivitamisel
+6d399eb8	Pause on unplug	Paus eemaldamisel
+e8568dca	Headset remote	Klappide nupud
 ce22a94c	Music	Muusika
 dbdf6da9	Rescan card	Loe kaart uuesti
 71d9be88	Toy leaflets	Juhendid
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} esitaja|{0} esitajat
 1c2e4bb0	Too much for this 3DS: the sound skips	Heli hakib: 3DS on ülekoormatud
 7205b718	No sound: restart the app	Heli pole: taaskäivita rakendus
 65e57abc	Paused: headphones unplugged	Paus: kõrvaklapid eemaldatud
+ee30a704	Mic for buttons · No recording	Mikrofon nuppudele · Ei salvestata
+12a132e1	Headset remote unavailable.	Klappide nupud pole saadaval.
 129b1184	Paused: closed without headphones	Paus: kaas suleti ilma kõrvaklappideta
 371743e5	Unpacking · {0}%	Lahtipakkimine · {0}%
 7aa8ca53	Going to {0} · {1}%	Liikumine: {0} · {1}%
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Sisse vaatamiseks puuduta läätse
 85a7ef89	The last disc has the photos from the disposable camera	Viimasel kettal on kaameraga tehtud fotod
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Leia arvuti
+0832f58e	Pair PC	Seo arvuti
+216e86d7	Choose a PC	Vali arvuti
+4333ef88	Compare the codes.	Võrdle koode.
+ace2db44	Approve on the PC.	Kinnita arvutis.
+4b5e8700	Saving pairing	Salvestan sidumist…
+c50f5a23	A  Retry	A  Uuesti
+b7f05159	A  Match	A  Kattuvad
+312da348	Not a PC link QR code.	Pole arvuti sidumise QR.
 05024610	Check PC address	Kontrolli aadressi
 bfa0f815	PC address	Arvuti aadress
 a2755184	Finding a PC	Otsin arvutit…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Seotud teise arvutiga
 8111edb9	PC check failed	Arvuti kontroll nurjus
 94ba738f	Link error	Sideviga
 fb9bec77	Wi-Fi setup	Wi-Fi seaded
-e49f9f1d	Open Fliptune on PC	Ava arvutis Fliptune
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Ühendus
+1c67847a	Listen	Oota 3DS-i
+f2476479	Pair SD	Seo SD-kaart
 6889b037	Same network as PC	Arvutiga samas võrgus
 fe0a355a	Enter PC address	Sisesta arvuti aadress
 08a4a8a1	Check paired PC	Kontrolli seotud arvutit
 eff1bcbd	Then, on the PC	Arvutis pärast taasühendust
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Failide sünkroonimine
 4bc1c654	Wake PC	Ärata arvuti
 f9fe4959	Restart Fliptune	Taaskäivita Fliptune
 8a09d020	Restart PC app	Taaskäivita arvutiäpp
@@ -403,11 +414,9 @@ fed499df	Check SD card	Kontrolli SD-kaarti
 22d7b86d	Reading pairing	Loen seost…
 f1132893	Paired PC	Seotud arvuti
 d9ee79f0	Same network	Sama võrk
-9725d225	PC · Connect	Arvuti · Connect
 551dfce9	3DS · Drawer	3DS · Sahtel
 57ad8996	Tap the router	Puuduta ruuterit
 8d26e267	Tap Connect	Puuduta „Ühenda“
-4fbe3254	Open PC app	Ava arvutiäpp
 4799fe2c	Put SD in PC	Pane SD arvutisse
 d98cfe06	SD back in 3DS	SD tagasi 3DS-i
 f99456db	Turn 3DS on	Lülita 3DS sisse
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Võrdlen loendeid…
 20db550d	Waiting for files	Ootan faile…
 53107237	Song missing	Lugu puudub
-1d2ead66	PC app · Connect	Arvutiäpp · Connect
 dfc1a913	Now playing	Praegu mängib
 e0c1e7b6	Turn on sharing	Luba jagamine
 51303b8e	No song	Lugu pole
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Esitab SD-kaardil olevat muusikat
 e0a01031	Typeface	Kirjatüüp
 c687d808	Dots	Punktid
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Uus plaat · Seaded / Heli
+fa98ae58	Stop	Peata
+c456e66d	Random	Juhuslik
+37502d68	Credits Room	Tiitrite tuba
+449dec83	E  All together	E  Kõik koos
+b1efa2bc	A  Electric piano	A  Elektriklaver
+3d046676	B  Guitar & cello	B  Kitarr ja tšello
+458a93f5	C  Clarinet	C  Klarnet
+3466cce6	D  Synth & chip	D  Sünt ja kiip
+3f6b8706	F  Music box solo	F  Mängutoos
+cb0c3dee	Thank you for listening.	Aitäh kuulamast.
+0f5fd2d6	Keep listening :)	Kuula ka edaspidi :)
+60d13910	Created by	Looja
+eaacb5da	Title	Pealkiri
+a09d829a	A Light Left On	Üks tuli jäi põlema
+521acec4	System	Süsteem
+bb2e7917	Video	Videod
+2388c6fc	Fonts	Kirjatüübid
+681e6913	Select	Vali
+cfd9f316	{0} selected	Valitud {0}

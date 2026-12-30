@@ -8,6 +8,11 @@ touch 288 14
 wait 1s
 touch 197 44
 wait 1s
+# Skip the two headset switches as well as the original three controls.
+press DOWN
+wait 200ms
+press DOWN
+wait 200ms
 press DOWN
 wait 200ms
 press DOWN

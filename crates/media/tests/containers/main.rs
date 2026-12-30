@@ -310,7 +310,7 @@ fn long_clips() {
         let warm = match name.rsplit('.').next().unwrap() {
             "m4a" if name.starts_with("alac") => 0,
             "m4a" if name.starts_with("he") => {
-                if ft_media::ALL_CODECS {
+                if ft_media::EXTENDED_AUDIO {
                     22050
                 } else {
                     11025
@@ -327,7 +327,7 @@ fn long_clips() {
         let last = &all.last().unwrap().0;
         let number = |name| word(name).unwrap().parse::<u64>().unwrap();
         let (start, frames) = (number("start"), number("frames"));
-        let core = !ft_media::ALL_CODECS && matches!(name, "he.m4a" | "hev2.m4a");
+        let core = !ft_media::EXTENDED_AUDIO && matches!(name, "he.m4a" | "hev2.m4a");
         let (start, frames, rate, channels) = if core {
             (start / 2 - 481, frames / 2, number("rate") / 2, if name == "hev2.m4a" { 1 } else { 2 })
         } else {

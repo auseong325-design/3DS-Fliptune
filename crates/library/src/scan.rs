@@ -170,11 +170,20 @@ impl Scan {
         scan.legacy = Some((NONE, None));
         scan
     }
+    /// Keep New-exclusive tracks out of older consoles, including those inside albums.
+    pub fn for_console(old: Arc<Library>, new: bool) -> Scan {
+        let mut scan = Self::new(old);
+        scan.found.with_usf = new;
+        if !new {
+            scan.reader.playable = |e| !ft_media::render::usf_ending(e) && ft_media::song_ending(e);
+        }
+        scan
+    }
     pub fn with(old: Arc<Library>, reader: Reader) -> Scan {
         Scan {
             old,
             order: Arc::default(),
-            found: Found::default(),
+            found: Found { with_usf: true, ..Found::default() },
             stage: Stage::Walk,
             todo: Vec::new(),
             beside: None,
@@ -240,6 +249,8 @@ impl Scan {
     fn of_known(mut self, change: Option<(u32, Option<&str>)>) -> Res<Scan> {
         let s = &mut self;
         let old = s.old.clone();
+        // A rename or sort does not rescan packed albums or change the console that indexed them.
+        s.found.with_usf = old.with_usf;
         s.begin()?;
         s.todo.clear();
         s.change = true;
@@ -454,7 +465,10 @@ impl Scan {
         let sum = |a: u64, (path, size): (&str, u32)| a.wrapping_add(mixed(mark(path) ^ size as u64));
         let films = self.found.films.iter().map(|f| (f.path.of(&self.found.text), f.size())).fold(0, sum);
         let same = new == 0 && p.songs as usize == self.old.len() && films == self.old.looked_at().fold(0, sum);
-        if same && self.found.beside(&self.found.below()?) == self.old.beside {
+        if same
+            && (self.old.with_usf == self.found.with_usf || self.old.is_empty())
+            && self.found.beside(&self.found.below()?) == self.old.beside
+        {
             if self.to_ask() > 0 {
                 self.stage = Stage::Ask(0);
                 return Ok(None);
@@ -648,9 +662,11 @@ impl Scan {
             ext if ft_media::holds(ext) => {
                 let path = files::join(&self.found.path(dir), e.name);
                 let size = e.size as u32;
-                if self.known(dir, more(start, e.name), size).is_some() {
+                // The same archive may have gained members, even if it held no playable files before.
+                let reuse = self.found.with_usf == self.old.with_usf || !ft_media::packed::known(ext);
+                if reuse && self.known(dir, more(start, e.name), size).is_some() {
                     self.song(dir, start, e)
-                } else if !self.retry && self.old.looked_at().any(|f| f == (&path, size)) {
+                } else if reuse && !self.retry && self.old.looked_at().any(|f| f == (&path, size)) {
                     self.film(dir, e.name, size)
                 } else {
                     let name = put(&mut self.found.text, e.name)?;
@@ -838,6 +854,9 @@ impl Scan {
     /// Opens a file and asks what is in it. Discs are read together with what lies beside them.
     fn look(&mut self, files: &dyn Files, folder: &str, name: &str) -> Res<Info> {
         let mut f = files.open(&files::join(folder, name))?;
+        if ft_media::packed::known(&files::ext(name)) {
+            return ft_media::packed::for_console(&mut *f, name, true, self.found.with_usf);
+        }
         ft_media::probe_with(&mut *f, name, &mut None, Some(&Near { files, folder }))
     }
     /// An image of a disc, or a packed file: an album if there is music in it. Otherwise it is noted down, and with its size
@@ -852,7 +871,9 @@ impl Scan {
         // of a new card the names are to be there soon: what the songs say about themselves is read with that of the others
         let soon = self.parts && ft_media::packed::known(&files::ext(name));
         let info = if soon {
-            files.open(&files::join(&folder, name)).and_then(|mut f| ft_media::packed::names(&mut *f, name))
+            files
+                .open(&files::join(&folder, name))
+                .and_then(|mut f| ft_media::packed::for_console(&mut *f, name, false, self.found.with_usf))
         } else {
             self.look(files, &folder, name)
         };
@@ -978,8 +999,16 @@ impl Scan {
         let folder = found.dirs[r.folder as usize];
         let guess = names::guess(name, folder.numbered, folder.tail.of(&found.text));
         let (mut title, mut artist) = (tidy(&info.title), tidy(&info.artist));
-        if info.ms < SHORT && info.ms > 0 && artist.is_empty() && tidy(&info.album).is_empty() {
-            r.flags |= if title.is_empty() || title == name { SOUND } else { 0 };
+        // A USF set often has many short cues with only a title. They are deliberately
+        // packaged tracks and must not turn their whole music folder into a game folder.
+        if info.ms < SHORT
+            && info.ms > 0
+            && artist.is_empty()
+            && tidy(&info.album).is_empty()
+            && (title.is_empty() || title == name)
+            && !ft_media::render::usf_ending(&files::ext(&file))
+        {
+            r.flags |= SOUND;
         }
         // `Someone - Song` is only taken apart when nothing in the file speaks against it
         let split = match (&artist[..], &title[..]) {

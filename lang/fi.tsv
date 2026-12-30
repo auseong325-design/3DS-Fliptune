@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Pyörä
 98188795	Scene	Näkymä
 2d744d74	Cover	Kansi
 340bd0fa	Spectrum	Spektri
+918559b0	Spectrogram	Spektrogrammi
 cf44c376	Bass	Basso
 11a8c3ba	Treble	Diskantti
 295ca464	Vocal	Laulu
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	5 s eteen
 8075716e	Search	Haku
 3afc8b1c	Screens off	Näytöt pois
 ea86cb6b	Play on startup	Soita käynnistettäessä
+6d399eb8	Pause on unplug	Tauko irrotettaessa
+e8568dca	Headset remote	Kuulokepainikkeet
 ce22a94c	Music	Musiikki
 dbdf6da9	Rescan card	Lue kortti taas
 71d9be88	Toy leaflets	Lelujen ohjeet
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} artisti|{0} artistia
 1c2e4bb0	Too much for this 3DS: the sound skips	Ääni pätkii: 3DS:n teho ei riitä
 7205b718	No sound: restart the app	Ei ääntä: käynnistä sovellus uudelleen
 65e57abc	Paused: headphones unplugged	Tauko: kuulokkeet irrotettu
+ee30a704	Mic for buttons · No recording	Mikrofoni painikkeille · Ei tallennusta
+12a132e1	Headset remote unavailable.	Kuulokepainikkeet eivät ole käytössä.
 129b1184	Paused: closed without headphones	Tauko: kansi suljettu ilman kuulokkeita
 371743e5	Unpacking · {0}%	Puretaan · {0} %
 7aa8ca53	Going to {0} · {1}%	Siirrytään kohtaan {0} · {1} %
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Katso sisään napauttamalla linssiä
 85a7ef89	The last disc has the photos from the disposable camera	Viimeisellä levyllä ovat kameran kuvat
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Etsi PC
+0832f58e	Pair PC	Liitä PC
+216e86d7	Choose a PC	Valitse PC
+4333ef88	Compare the codes.	Vertaa koodeja.
+ace2db44	Approve on the PC.	Hyväksy PC:llä.
+4b5e8700	Saving pairing	Tallennetaan laiteparia
+c50f5a23	A  Retry	A  Uudelleen
+b7f05159	A  Match	A  Samat
+312da348	Not a PC link QR code.	Ei PC-yhteyden QR-koodi.
 05024610	Check PC address	Tarkista PC-osoite
 bfa0f815	PC address	PC-osoite
 a2755184	Finding a PC	Etsitään PC:tä…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Parina toinen PC
 8111edb9	PC check failed	PC-tarkistus epäonnistui
 94ba738f	Link error	Yhteysvirhe
 fb9bec77	Wi-Fi setup	Wi-Fi-asetus
-e49f9f1d	Open Fliptune on PC	Avaa Fliptune PC:llä
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Yhdistä
+1c67847a	Listen	Odota 3DS:ää
+f2476479	Pair SD	Liitä SD-kortti
 6889b037	Same network as PC	Sama verkko kuin PC:llä
 fe0a355a	Enter PC address	Anna PC-osoite
 08a4a8a1	Check paired PC	Tarkista PC-pari
 eff1bcbd	Then, on the PC	PC:llä yhteyden palattua
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Tiedostojen synkronointi
 4bc1c654	Wake PC	Herätä PC
 f9fe4959	Restart Fliptune	Avaa Fliptune taas
 8a09d020	Restart PC app	Avaa PC-ohjelma taas
@@ -403,11 +414,9 @@ fed499df	Check SD card	Tarkista SD-kortti
 22d7b86d	Reading pairing	Luetaan paria…
 f1132893	Paired PC	PC-pari
 d9ee79f0	Same network	Sama verkko
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Laatikko
 57ad8996	Tap the router	Napauta reititintä
 8d26e267	Tap Connect	Napauta Yhdistä
-4fbe3254	Open PC app	Avaa PC-ohjelma
 4799fe2c	Put SD in PC	Aseta SD PC:hen
 d98cfe06	SD back in 3DS	SD takaisin 3DS:ään
 f99456db	Turn 3DS on	Käynnistä 3DS
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Verrataan listoja…
 20db550d	Waiting for files	Odotetaan tiedostoja…
 53107237	Song missing	Kappale puuttuu
-1d2ead66	PC app · Connect	PC-ohjelma · Connect
 dfc1a913	Now playing	Nyt soi
 e0c1e7b6	Turn on sharing	Ota jako käyttöön
 51303b8e	No song	Ei kappaletta
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Soittaa musiikkia SD-kortilta
 e0a01031	Typeface	Kirjasin
 c687d808	Dots	Pisteet
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Uusi levy · Asetukset / Ääni
+fa98ae58	Stop	Pysäytä
+c456e66d	Random	Satunnainen
+37502d68	Credits Room	Tekijöiden huone
+449dec83	E  All together	E  Kaikki yhdessä
+b1efa2bc	A  Electric piano	A  Sähköpiano
+3d046676	B  Guitar & cello	B  Kitara ja sello
+458a93f5	C  Clarinet	C  Klarinetti
+3466cce6	D  Synth & chip	D  Syntikka ja siru
+3f6b8706	F  Music box solo	F  Soittorasia
+cb0c3dee	Thank you for listening.	Kiitos kun kuuntelit.
+0f5fd2d6	Keep listening :)	Jatka kuuntelua :)
+60d13910	Created by	Tekijä
+eaacb5da	Title	Nimi
+a09d829a	A Light Left On	Valo jäi palamaan
+521acec4	System	Järjestelmä
+bb2e7917	Video	Videot
+2388c6fc	Fonts	Kirjasimet
+681e6913	Select	Valitse
+cfd9f316	{0} selected	Valittu {0}

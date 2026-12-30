@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-//! A packed file with music in it is an album: its songs in the order of their names. What lies in it as it is plays in its
-//! place, the rest is unpacked while it plays. `a.zip*3` is the third song.
+//! A packed file is an album. Songs are ordered by name, with New-only USF tracks following the others in the same order.
+//! Stored members play in place. The rest are unpacked during playback. `a.zip*3` is the third song.
 //!
 //! Where many songs were packed as one piece, the next one goes on where the last one stopped (`Left`). Whoever begins with
 //! the tenth waits until the nine before it are unpacked, and so does who jumps back: DEFLATE keeps a mark every now and then,
@@ -224,7 +224,7 @@ struct Flow<'a> {
     opening: Option<Arc<AtomicBool>>,
     /// Nothing behind this is unpacked.
     most: u64,
-    rest: Option<Arc<dyn Beside>>,
+    rest: Option<Check>,
     left: Option<Arc<dyn Keep<'a> + 'a>>,
     /// Half of the bytes that were unpacked, or all of them if that takes longer (`LOOKS`)
     spent: Arc<AtomicU32>,
@@ -397,8 +397,10 @@ impl Source for Flow<'_> {
             // 3 to 8 ms of work on the older consoles, estimated
             let turn = if matches!(self.now, Now::Deflate(..)) { KEPT / 4 } else { KEPT / 8 };
             if worked % turn == 0 {
-                if let Some(r) = &self.rest {
-                    r.rest(all - left(self).min(all), all)?;
+                match &self.rest {
+                    Some(Check::Opening(r)) => r.rest(all - left(self).min(all), all)?,
+                    Some(Check::Decoding(r)) if r.cancelled() => return Err(Error::Stopped),
+                    _ => {}
                 }
             }
         }
@@ -426,12 +428,18 @@ struct Set {
     /// A small block as a whole: its members are often opened one after the other.
     block: Option<(u16, Arc<Vec<u8>>)>,
 }
+/// A decoder reading a companion may be on a different turn from the file opener.
+#[derive(Clone)]
+enum Check {
+    Opening(Arc<dyn Beside>),
+    Decoding(Arc<dyn Beside>),
+}
 /// How a member is to be opened
 #[derive(Clone)]
 struct Ways<'a> {
     opening: Option<Arc<AtomicBool>>,
     most: u64,
-    rest: Option<Arc<dyn Beside>>,
+    rest: Option<Check>,
     left: Option<Arc<dyn Keep<'a> + 'a>>,
     spent: Arc<AtomicU32>,
 }
@@ -442,6 +450,9 @@ impl Default for Ways<'_> {
 }
 impl Set {
     fn read(src: &mut dyn Source, name: &str) -> Res<Set> {
+        Self::for_console(src, name, true)
+    }
+    fn for_console(src: &mut dyn Source, name: &str, new: bool) -> Res<Set> {
         let name = render::split(name).map_or(name, |n| n.0);
         let ext = files::ext(name);
         let archive = match Archive::read(src, &ext) {
@@ -473,6 +484,9 @@ impl Set {
                 continue;
             }
             let ext_here = files::ext(name);
+            if !new && render::usf_ending(&ext_here) {
+                continue;
+            }
             let mut name = name.clone();
             match module(&ext) {
                 Some(kind) if archive.members.len() == 1 && !song(&ext_here) => name = format!("{name}.{kind}"),
@@ -495,7 +509,11 @@ impl Set {
         if songs.len() < others || (pictures > 9 && songs.len() * 9 < pictures) {
             return Err(NOTHING);
         }
-        songs.sort_by_cached_key(|s| place(&s.name));
+        // A playlist saved before USF support or on an old model still names the same songs.
+        songs.sort_by_cached_key(|s| {
+            let usf = s.name.rsplit_once('.').is_some_and(|(_, ext)| render::usf_ending(ext));
+            (usf, place(&s.name))
+        });
         songs.truncate(SONGS);
         for s in &mut songs {
             // the sign for a number behind a name
@@ -727,14 +745,15 @@ impl Info {
     }
 }
 pub(crate) fn probe(src: &mut dyn Source, name: &str) -> Res<Info> {
-    look(src, name, true)
+    for_console(src, name, true, true)
 }
 /// Which songs there are, by their names alone: nothing is unpacked, unless only the songs themselves know how many they are.
 pub fn names(src: &mut dyn Source, name: &str) -> Res<Info> {
-    look(src, name, false)
+    for_console(src, name, false, true)
 }
-fn look(src: &mut dyn Source, name: &str, inside: bool) -> Res<Info> {
-    let mut set = Set::read(src, name)?;
+/// The same member numbers on both generations, without listing New-only programs on older models.
+pub fn for_console(src: &mut dyn Source, name: &str, inside: bool, new: bool) -> Res<Info> {
+    let mut set = Set::for_console(src, name, new)?;
     let inside = inside || set.songs.iter().any(|s| several(&files::ext(&s.name)));
     let cover = set.cover(src);
     let src = Shared::new(Box::new(src));
@@ -859,6 +878,12 @@ struct Within {
     set: Try<Option<(Set, Shared<'static>)>>,
 }
 impl Beside for Within {
+    fn new_console(&self) -> bool {
+        self.outer.new_console()
+    }
+    fn cancelled(&self) -> bool {
+        self.outer.cancelled()
+    }
     fn open(&self, name: &str) -> Res<Box<dyn Source>> {
         if name == render::BANK {
             return self.outer.open(name);
@@ -890,7 +915,10 @@ impl Beside for Within {
             }
         };
         match member {
-            Some(i) => set.open(i, src, &Ways::default()),
+            Some(i) => {
+                let ways = Ways { rest: Some(Check::Decoding(self.outer.clone())), ..Ways::default() };
+                set.open(i, src, &ways)
+            }
             None if files::ext(name) == "m3u" || name.starts_with('*') => Err(Error::Missing),
             None => self.outer.open(name),
         }
@@ -904,7 +932,8 @@ pub(crate) fn open(mut src: Box<dyn Source>, name: &str, beside: Option<Arc<dyn 
     let Song { member: i, name: mut inner, part } = set.songs[song].clone();
     let opening = Arc::new(AtomicBool::new(true));
     let left = beside.clone().map(|b| -> Arc<dyn Keep<'static>> { Arc::new(Kept(b)) });
-    let ways = Ways { opening: Some(opening.clone()), rest: beside.clone(), left, ..Ways::default() };
+    let ways =
+        Ways { opening: Some(opening.clone()), rest: beside.clone().map(Check::Opening), left, ..Ways::default() };
     let member = set.open(i, &src, &ways)?;
     if let Some(p) = piece {
         inner = format!("{inner}*{p}");
@@ -1148,6 +1177,70 @@ mod tests {
         let n = pcm.len() as u32;
         let head = b"WAVEfmt \x10\0\0\0\x01\0\x02\0\x44\xac\0\0\x10\xb1\x02\0\x04\0\x10\0data";
         [b"RIFF", &(36 + n).to_le_bytes()[..], head, &n.to_le_bytes(), pcm].concat()
+    }
+    struct New(Arc<Vec<u8>>, AtomicBool);
+    impl Beside for New {
+        fn open(&self, name: &str) -> Res<Box<dyn Source>> {
+            Alone(self.0.clone()).open(name)
+        }
+        fn new_console(&self) -> bool {
+            true
+        }
+        fn cancelled(&self) -> bool {
+            self.1.load(Relaxed)
+        }
+        fn rest(&self, _: u64, _: u64) -> Res<()> {
+            panic!("the file opener and the decoder have different turns")
+        }
+    }
+    #[test]
+    fn packed_usf_keeps_numbers_companions_and_the_fast_clock() {
+        let mini = b"PSF!\0\0\0\0\0\0\0\0\0\0\0\0[TAG]_lib=lib/set.usflib\nlength=0:02\n";
+        let usf = b"PSF!\0\0\0\0\0\0\0\0\0\0\0\0[TAG]length=0:03\n";
+        let z = zip(&[
+            ("A/a2.USF", usf),
+            ("A/a1.miniUSF", mini),
+            ("A/lib/SET.usflib", b"bank"),
+            ("Y.wav", &wav(&[0; 4000])),
+            ("Z.wav", &wav(&[0; 8000])),
+        ]);
+        for inside in [false, true] {
+            let old = for_console(&mut z.clone(), "x.zip", inside, false).unwrap();
+            let new = for_console(&mut z.clone(), "x.zip", inside, true).unwrap();
+            assert_eq!((old.pieces.len(), new.pieces.len()), (2, 4));
+            assert_eq!(new.pieces[..2], old.pieces);
+            if inside {
+                assert_eq!((new.pieces[2].ms, new.pieces[3].ms), (2000, 3000));
+            }
+            let mut only = zip(&[("one.usf", usf), ("two.miniusf", mini), ("set.usflib", b"bank")]);
+            assert!(matches!(for_console(&mut only, "x.zip", inside, false), Err(NOTHING)));
+        }
+        assert_eq!(play(&z, "x.zip*2").unwrap().stream().frames, Some(2000));
+        assert!(matches!(play(&z, "x.zip*3"), Err(Error::TooHeavy)));
+        let outer = Arc::new(New(z.clone(), AtomicBool::new(false)));
+        let d = crate::open_with(Box::new(z), "x.zip*3", Some(outer.clone())).unwrap();
+        assert_eq!(d.stream().work(), Some(100));
+        let whole = d.stream().whole.as_ref().unwrap();
+        assert_eq!((whole.name.as_str(), whole.kind), ("A/a1.miniUSF", render::USF));
+        let beside = whole.beside.as_ref().unwrap();
+        let mut data = [0; 4];
+        beside.open("lib/set.usflib").unwrap().read_full(0, &mut data).unwrap();
+        assert_eq!(&data, b"bank");
+        outer.1.store(true, Relaxed);
+        assert!(beside.cancelled());
+    }
+    #[test]
+    fn decoder_can_cancel_a_far_archive_read() {
+        for name in ["album.zip", "album.7z"] {
+            let outer = Arc::new(New(file(name), AtomicBool::new(false)));
+            let w = Within { outer: outer.clone(), name: name.into(), song: 0, set: Try::new(None) };
+            let mut src = w.open(render::SELF).unwrap();
+            let mut data = [0; 4];
+            src.read_full(0, &mut data).unwrap();
+            outer.1.store(true, Relaxed);
+            let end = src.len() - 4;
+            assert_eq!(src.read_full(end, &mut data), Err(Error::Stopped), "{name}");
+        }
     }
     #[test]
     fn a_missing_decoder_never_renumbers_an_archive() {

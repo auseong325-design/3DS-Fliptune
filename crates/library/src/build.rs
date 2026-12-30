@@ -66,6 +66,7 @@ pub struct Seen {
 /// What is on the card, in the order in which it was found. Folders come before what is in them; the first is the root.
 #[derive(Default)]
 pub struct Found {
+    pub with_usf: bool,
     pub text: String,
     pub dirs: Vec<Seen>,
     /// For each song of the old library its folder in `dirs`, or `NONE` if it is gone or has changed
@@ -554,6 +555,7 @@ impl Build {
         }
         self.spare = MAX_TEXT.saturating_sub(found.must + lib.text.len());
         lib.beside = found.beside(&below);
+        lib.with_usf = found.with_usf;
         for f in &found.films {
             let path = put(&mut lib.text, f.path.of(&found.text))?;
             push(&mut lib.films, Film::new(path, f.size()))?;
@@ -733,7 +735,11 @@ impl Build {
     /// Is it a sound of a game, among others of its kind?
     fn is_sound(&self, r: &Rec) -> bool {
         let n = self.sounds[r.folder as usize];
-        n == NONE || r.flags & SOUND != 0 && 2 * n > self.lib.dirs[r.folder as usize].here
+        if n == NONE {
+            let name = r.file.of(&self.lib.text);
+            return !name.rsplit_once('.').is_some_and(|(_, ext)| ft_media::render::usf_ending(ext));
+        }
+        r.flags & SOUND != 0 && 2 * n > self.lib.dirs[r.folder as usize].here
     }
     /// Does this name say `Various Artists`?
     fn is_nobody(&self, name: u16) -> bool {

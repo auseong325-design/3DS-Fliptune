@@ -158,6 +158,7 @@ struct Photo {
     h: usize,
     bytes: Vec<u8>,
     ranges: Vec<(u8, u8)>,
+    flat: u8,
 }
 impl Drop for Photo {
     fn drop(&mut self) {
@@ -168,6 +169,10 @@ const TILE: usize = 16;
 impl Photo {
     fn band(&mut self, y: usize, threshold: bool) {
         let cols = self.w.div_ceil(TILE);
+        if threshold && y == 0 && self.flat != 0 {
+            let (lo, hi) = self.ranges.iter().fold((255u8, 0u8), |(lo, hi), &(a, b)| (lo.min(a), hi.max(b)));
+            self.flat = self.flat.min((hi - lo) / 5);
+        }
         for x in 0..cols {
             let (mut min, mut max) = (255u8, 0u8);
             if threshold {
@@ -183,7 +188,9 @@ impl Photo {
             for row in y * TILE..self.h.min((y + 1) * TILE) {
                 let start = row * self.w;
                 let pixels = &mut self.bytes[start + x * TILE..start + self.w.min((x + 1) * TILE)];
-                if threshold {
+                if threshold && max - min < self.flat {
+                    pixels.fill(u8::from(cut < 128));
+                } else if threshold {
                     for b in pixels {
                         *b = u8::from(*b <= cut)
                     }
@@ -375,7 +382,7 @@ impl Reader {
         }
         let ranges = vec![(0, 0); w.div_ceil(TILE) * h.div_ceil(TILE)];
         Ok(Self {
-            photo: Photo { bytes, w, h, ranges },
+            photo: Photo { bytes, w, h, ranges, flat: 0 },
             phase: Phase::Range,
             row: 0,
             marks: Vec::new(),
@@ -389,6 +396,16 @@ impl Reader {
             best: (0, 0., 0.),
             result: None,
         })
+    }
+    /// For a bright code on a monitor, with a noisy camera image around it.
+    /// A local threshold in a nearly blank region amplifies sensor noise and
+    /// can fill the bounded finder list before all three corners are reached.
+    /// A blank tile and all its neighbours must span less than a fifth of the
+    /// frame's range and fewer than 48 levels. Ordinary photos keep all detail.
+    pub fn screen(bytes: Vec<u8>, w: usize, h: usize) -> Res<Self> {
+        let mut r = Self::new(bytes, w, h)?;
+        r.photo.flat = 48;
+        Ok(r)
     }
     pub fn seen(&self) -> bool {
         !self.maps.is_empty()

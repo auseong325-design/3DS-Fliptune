@@ -14,6 +14,7 @@ c89b7ad3	폴더	Folders	word	player	Kinds of lists on narrow tabs of the library
 dd21a09f	최근	Recent	word	player	Kinds of lists on narrow tabs of the library, also as titles of these lists · songs played lately	view/words
 f5c00cc1	장르 없음	No genre	word	player	Row and title of the songs that do not say their genre	view/words
 0aa5c914	모두	All	word	player	Small button: plays all songs of the list in their order. Also: everything	view/words
+681e6913	선택	Select	word	player		view/words
 e9fe8722	셔플	Shuffle	word	player	Small button: plays the songs of the list in mixed order	view/words
 d4cf0761	비우기	Clear	word	player	Small button: empties the queue	view/words
 7d4b1c10	비울까요?	Clear?	word	player	The same button while it waits for the second touch	view/words
@@ -68,15 +69,15 @@ ce5ef316	빈 목록	Empty playlist	word	player		view/words
 0b7aa466	없음	No matches	word	player; page that finds notes	The search found nothing	table/search view/words
 5f44dbeb	재생 중인 곡 없음	Not playing	word	player		view/words
 7e19ca2b	재생할 수 없음	Can't play this file	word	player		view/words
-f8b23184	읽는 중	Loading	word	player; voice recorder page; photo booth page; drawer	The memory card is being read	table/booth/draw table/diary/book table/memo/draw table/voice/draw
+f8b23184	읽는 중	Loading	word	player; voice recorder page; photo booth page; drawer	The memory card is being read	table/booth/draw table/diary/book table/kit/mod table/memo/draw
 3a3f5905	띄어쓰기	Space	word	player	The space bar	view/words
 125792f3	보기	Show	word	player	Key of the keyboard: shows what was found	view/words
 ea67eccc	화면	Screen	word	player	The four pages of the settings, on tabs	view/words
-16ba6df0	소리	Sound	word	player; film page	The four pages of the settings, on tabs	table/film/mod table/film/remote view/words
+16ba6df0	소리	Sound	word	player; film page	The four pages of the settings, on tabs	table/film/mod table/film/remote view/encore/sleeve view/words
 6b12c152	조작	Controls	word	player	The four pages of the settings, on tabs · buttons and touching	view/words
 93d78b97	카드	Card	word	player; book page	The four pages of the settings, on tabs · the memory card	table/reader/shelf view/words
 fb1e7d43	테마	Theme	word	player	The look of the player	view/words
-681bb438	언어	Language	word	player		view/words
+681bb438	언어	Language	word	player		view/encore/sleeve view/words
 8e70aaed	본체 언어	Console language	word	player	Value of Language: the one the console is set to	view/words
 9ca447ae	글자	Text size	word	player; book page		table/reader/mod view/words
 16cde6ad	보통	Normal	word	player; book page; drawing page	player: Values of Text size / player: Values of Clicks / drawing page: as fast as it was drawn	table/paint/making table/paint/mod table/reader/mod view/words
@@ -152,6 +153,8 @@ feb2028f	5초 앞으로	Forward 5 s	word	player	What a button can do	view/words
 8075716e	찾기	Search	word	player	What a button can do	view/words
 3afc8b1c	화면 끄기	Screens off	word	player	What a button can do	view/words
 ea86cb6b	켜면 바로 재생	Play on startup	word	player	The music goes on by itself when the player starts	view/words
+6d399eb8	이어폰 분리 시 멈춤	Pause on unplug	word	player	Pause when headphones are unplugged while the lid is open	view/words
+e8568dca	이어폰 리모컨	Headset remote	word	player	Button on the cable of a wired headset	view/words
 ce22a94c	음악	Music	word	player	Heading over the folder with the music	view/words
 dbdf6da9	다시 읽기	Rescan card	word	player		view/words
 71d9be88	장난감 설명서	Toy leaflets	word	player	The printed leaflets that lie with the toys of the drawer, with two or three hints	view/words
@@ -238,6 +241,8 @@ fdf57905	가수 {0}	{0} artist|{0} artists	count	player	{0}: how many	view/words
 1c2e4bb0	이 3DS에는 무거운 파일이라 소리가 끊김	Too much for this 3DS: the sound skips	word	player		view/words
 7205b718	소리가 안 나옴 · 앱을 껐다 켜 주세요	No sound: restart the app	word	player		view/words
 65e57abc	이어폰이 빠져서 멈춤	Paused: headphones unplugged	word	player		view/words
+ee30a704	버튼 감지에 마이크 사용 · 녹음 안 함	Mic for buttons · No recording	word	player		view/words
+12a132e1	이어폰 리모컨을 쓸 수 없어요.	Headset remote unavailable.	word	player		view/words
 129b1184	이어폰 없이 덮어서 멈춤	Paused: closed without headphones	word	player		view/words
 371743e5	압축 푸는 중 · {0}%	Unpacking · {0}%	values	player	a song in a packed file, which has to be taken out before it is heard; {0}: how much of that is done	view/words
 7aa8ca53	{0}까지 가는 중 · {1}%	Going to {0} · {1}%	values	player	{0}: a time in the song, 1:20; {1}: how much of the way there is done	view/words
@@ -247,6 +252,7 @@ b8a0aca7	카드에 쓸 수 없음	Can't write to the card	word	player; mixtape p
 d4a8b5ef	{0}곡 추가	{0} song added|{0} songs added	count	player	found on the card since the last time; {0}: how many	view/words
 d27df6fc	{0}곡 사라짐	{0} song gone|{0} songs gone	count	player	no longer on the card; {0}: how many	view/words
 aafaec1e	카드에 곡이 너무 많아 일부는 빠짐	Too many songs: some are left out	word	player		view/words
+031315ee	설정의 소리 탭에 특별 합주가 도착했어요	New record in Settings / Sound	word	player		view/words
 106756e5	메모리 부족	Not enough memory	word	player; PC link page: small displays and keys, very narrow; film page; voice recorder page; QR code page; photo booth page; drawing page; flipbook page; drawer	too little working memory	table/booth/draw table/diary/book table/film/above table/flip/mod
 f9c88859	바꾸지 못함	Not changed	word	player		view/words
 544b16f4	{0}곡까지만 저장함	Only {0} song saved|Only {0} songs saved	count	player	not all of a list could be saved; {0}: how many	view/words
@@ -261,6 +267,22 @@ d57f2f0a	카드를 읽을 수 없음	Can't read the card	word	player; mixtape pa
 5e3d869a	너무 큰 파일	File too big	word	player		view/words
 22b45a3f	이 3DS에는 너무 무거운 파일	Too heavy for this 3DS	word	player	this console is too slow for it	view/words
 111d6ee9	멈춤	Stopped	word	player	the reading of a file was stopped	view/words
+918559b0	스펙트로그램	Spectrogram	word	settings		view/sheets
+491cdb63	앨범 표지	Cover of the album	word	settings; drawing page		table/paint/mod view/sheets
+669c0145	곡 표지	Cover of the song	word	settings; drawing page		table/paint/mod view/sheets
+2305ee2c	자동	Auto	word	settings; book page	kind of text encoding: found by itself	table/reader/mod view/sheets
+c74f8f88	사진	Photos	word	settings; photo page		table/photos/envelopes view/sheets
+fa98ae58	정지	Stop	word	settings		view/sheets
+c456e66d	무작위	Random	word	settings		view/sheets
+37502d68	크레딧 룸	Credits Room	word	settings; player		view/encore/sleeve view/sheets
+449dec83	E  특별 합주	E  All together	word	settings		view/sheets
+b1efa2bc	A  전자피아노	A  Electric piano	word	settings		view/sheets
+3d046676	B  기타와 첼로	B  Guitar & cello	word	settings		view/sheets
+458a93f5	C  클라리넷	C  Clarinet	word	settings		view/sheets
+3466cce6	D  신스와 칩	D  Synth & chip	word	settings		view/sheets
+3f6b8706	F  오르골 독주	F  Music box solo	word	settings		view/sheets
+cb0c3dee	들어 주셔서 감사합니다.	Thank you for listening.	word	settings; player		view/encore/sleeve view/sheets
+0f5fd2d6	앞으로도 계속 들어주세요:)	Keep listening :)	word	settings; player		view/encore/sleeve view/sheets
 23e8202b	카메라 응답 없음	No answer from the camera	word	toy		view/toy/camera
 059b4284	사진을 저장하지 못함	Photo not saved	word	toy		view/toy/camera
 0967d630	X를 길게 눌러 감고 A로 찍는다. 작은 창을 톡 하면 눈에 댄다	Hold X to wind. A takes a photo. Tap the window to look through it	word	toy		view/toy/camera
@@ -319,16 +341,28 @@ a1023cbe	바닥을 끌면 돌고, 뒷면에도 글이 있다	Drag the mat to tur
 ded6bd62	렌즈를 톡 하면 안을 들여다본다	Tap a lens to look inside	word	toy		view/toy/viewer
 4d8f6087	위로 나온 디스크를 뽑으면 다음 것이 꽂힌다	Pull the disc out at the top: the next one goes in	word	toy		view/toy/viewer
 85a7ef89	마지막 디스크에는 일회용 카메라로 찍은 사진이 있다	The last disc has the photos from the disposable camera	word	toy		view/toy/viewer
+60d13910	만든 이	Created by	word	player		view/encore/sleeve
+eaacb5da	곡명	Title	word	player		view/encore/sleeve
+a09d829a	불이 꺼진 뒤에도	A Light Left On	word	player		view/encore/sleeve
+521acec4	시스템	System	word	player		view/encore/sleeve
+bb2e7917	동영상	Video	word	player		view/encore/sleeve
+2388c6fc	글꼴	Fonts	word	player		view/encore/sleeve
+0add3143	다시	Again	word	player; photo page		table/photos/cut view/encore/sleeve
+1b8c3ba2	멈춤	Pause	word	player; PC link page: small displays and keys, very narrow; mixtape page		table/mix table/pc/paint view/encore/sleeve
+761ff238	돌아가기	Back	word	player; QR code page; drawer	key: to the page before	table/qr/print table/wireless/check view/encore/sleeve
+292ecf86	처음부터	From the start	word	player; film page		table/film/mod view/encore/sleeve
+cfd9f316	{0}곡 선택	{0} selected	values	player	{0} is the number of selected songs	view/paint
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB	values	player	a band of the equalizer: {0} hertz, louder or softer by {1} decibels, with the signs that are used for them	view/paint
+c6a7ac91	취소	Cancel	word	player; photo booth page; drawer	stops the countdown	table/booth/draw table/diary table/diary/days table/wireless/check
 b50fffad	자동 찾기	Find PC	word	PC link page: small displays and keys, very narrow		table/pc
 05024610	주소 확인	Check PC address	word	PC link page: small displays and keys, very narrow		table/pc/paint
 bfa0f815	PC 주소	PC address	word	PC link page: small displays and keys, very narrow		table/pc/paint
 a2755184	PC 찾는 중	Finding a PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
-2c5d3e26	연결 중	Connecting	word	PC link page: small displays and keys, very narrow		table/pc/paint
+2c5d3e26	연결 중	Connecting	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
 9f324b5b	PC 확인 중	Checking PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
 9d28b343	등록 확인 중	Checking pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
 8e58f378	파일 목록	Files	word	PC link page: small displays and keys, very narrow		table/pc/paint
-d2b143e9	연결됨	Connected	word	PC link page: small displays and keys, very narrow		table/pc/paint
+d2b143e9	연결됨	Connected	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
 25c77634	PC로 보내는 중	Sending to PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
 a384f813	PC에서 받는 중	Receiving from PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
 bc036823	동기화 중	Syncing	word	PC link page: small displays and keys, very narrow		table/pc/paint
@@ -336,52 +370,51 @@ bc036823	동기화 중	Syncing	word	PC link page: small displays and keys, very 
 fe83f5bb	Wi-Fi 준비 중	Starting Wi-Fi	word	PC link page: small displays and keys, very narrow		table/pc/paint
 0dafdc1f	SD 읽기 오류	Can't read SD	word	PC link page: small displays and keys, very narrow		table/pc/paint
 86a554bb	등록 파일 손상	Damaged pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
-56ad8f28	연결 준비	Ready	word	PC link page: small displays and keys, very narrow		table/pc/paint
+56ad8f28	연결 준비	Ready	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
 7a63052a	SD 공간 부족	SD full	word	PC link page: small displays and keys, very narrow		table/pc/paint
 9b779eae	주소 오류	Invalid address	word	PC link page: small displays and keys, very narrow		table/pc/paint
-c83d08e3	덮개 닫힘	Lid closed	word	PC link page: small displays and keys, very narrow		table/pc/paint
-64596711	연결 종료	Disconnected	word	PC link page: small displays and keys, very narrow		table/pc/paint
-f5a516fa	응답 시간 초과	Timed out	word	PC link page: small displays and keys, very narrow		table/pc/paint
-620e1498	연결 끊김	Link lost	word	PC link page: small displays and keys, very narrow		table/pc/paint
+c83d08e3	덮개 닫힘	Lid closed	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
+64596711	연결 종료	Disconnected	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
+f5a516fa	응답 시간 초과	Timed out	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
+620e1498	연결 끊김	Link lost	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
 b2741042	등록이 다른 PC	Pairing mismatch	word	PC link page: small displays and keys, very narrow	the card is paired with another PC	table/pc/paint
 8111edb9	PC 확인 실패	PC check failed	word	PC link page: small displays and keys, very narrow		table/pc/paint
-94ba738f	통신 오류	Link error	word	PC link page: small displays and keys, very narrow		table/pc/paint
+94ba738f	통신 오류	Link error	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
 fb9bec77	첫 Wi-Fi 연결	Wi-Fi setup	word	PC link page: small displays and keys, very narrow		table/pc/paint
-e49f9f1d	PC에서 Fliptune 실행	Open Fliptune on PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
-f5af6208	연결 · Wi-Fi 연결	Connect · Wi-Fi link	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: its page Connect, there Wi-Fi link	table/pc/paint
-6a11ab65	대기 시작	Start listener	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: it begins to wait for the console	table/pc/paint
-b1a93df6	SD 등록 · 확인	Pair / check SD	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: it writes the pairing onto the card, or looks at it	table/pc/paint
+8210be81	F5 · 연결	F5 · Link	word	PC link page: small displays and keys, very narrow	PC keyboard shortcut and name of the Link tab	table/pc/paint table/pc/scanner
+1c67847a	대기 시작	Listen	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: it begins to wait for the console	table/pc/paint
+f2476479	SD 등록 · 확인	Pair SD	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: it writes the pairing onto the card, or looks at it	table/pc/paint
 6889b037	PC와 같은 공유기	Same network as PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
 fe0a355a	PC 주소 입력	Enter PC address	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f1132893	등록한 PC	Paired PC	word	PC link page: small displays and keys, very narrow	the PC that the card knows	table/pc/paint
+e5b90ec5	없음	Not found	word	PC link page: small displays and keys, very narrow; book page; drawer	the word is not in the book	table/memo table/pc/paint table/reader/mod
 08a4a8a1	등록한 PC 확인	Check paired PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
 eff1bcbd	연결 후 PC에서	Then, on the PC	word	PC link page: small displays and keys, very narrow	heading: what to do on the PC when the link is there again	table/pc/paint
-91293938	전송 · 다시 보내기	Copy · Send again	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: page Copy, there Send again	table/pc/paint
-8efdb227	맞추기 · 이어서	Sync · Resume	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: page Sync, there Resume	table/pc/paint
+f66680b7	파일 맞추기	File sync	word	PC link page: small displays and keys, very narrow	the PC button which resumes interrupted transfers	table/pc/paint
 4bc1c654	PC 절전 해제	Wake PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
 f9fe4959	Fliptune 다시 실행	Restart Fliptune	word	PC link page: small displays and keys, very narrow		table/pc/paint
 8a09d020	PC 앱 다시 실행	Restart PC app	word	PC link page: small displays and keys, very narrow		table/pc/paint
 82af0255	본체 전원 끄기	Power off 3DS	word	PC link page: small displays and keys, very narrow		table/pc/paint
-fed499df	SD 카드 확인	Check SD card	word	PC link page: small displays and keys, very narrow		table/pc/paint
+fed499df	SD 카드 확인	Check SD card	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
 1f7c4704	SD 공간 확보	Free space on SD	word	PC link page: small displays and keys, very narrow		table/pc/paint
 22d7b86d	등록 정보 읽는 중	Reading pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
-f1132893	등록한 PC	Paired PC	word	PC link page: small displays and keys, very narrow	the PC that the card knows	table/pc/paint
 d9ee79f0	같은 공유기	Same network	word	PC link page: small displays and keys, very narrow	both must be in the same network	table/pc/paint
-9725d225	PC 앱에서 연결	PC · Connect	word	PC link page: small displays and keys, very narrow	what to choose in the program on the PC: its page Connect	table/pc/paint
-551dfce9	본체의 서랍	3DS · Drawer	word	PC link page: small displays and keys, very narrow	where to go on the console: the tab Drawer	table/pc/paint
-57ad8996	공유기 누르기	Tap the router	word	PC link page: small displays and keys, very narrow		table/pc/paint
+551dfce9	본체의 서랍	3DS · Drawer	word	PC link page: small displays and keys, very narrow; QR code page	where to go on the console: the tab Drawer	table/pc/paint table/qr/print
+57ad8996	공유기 누르기	Tap the router	word	PC link page: small displays and keys, very narrow; QR code page		table/pc/paint table/qr/print
 8d26e267	연결 누르기	Tap Connect	word	PC link page: small displays and keys, very narrow		table/pc/paint
-4fbe3254	PC 앱 열기	Open PC app	word	PC link page: small displays and keys, very narrow		table/pc/paint
 4799fe2c	SD를 PC에 꽂기	Put SD in PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
 d98cfe06	SD를 본체로	SD back in 3DS	word	PC link page: small displays and keys, very narrow		table/pc/paint
 f99456db	본체 다시 켜기	Turn 3DS on	word	PC link page: small displays and keys, very narrow		table/pc/paint
 f7752939	완료	Done	word	PC link page: small displays and keys, very narrow; mixtape page; voice recorder page; drawer	PC link page: small displays and keys, very narrow: key: ends the writing / drawer: key: the words are written	table/diary/book table/mix table/pc/paint table/sticky
 acb6d12a	SD 오류	SD error	word	PC link page: small displays and keys, very narrow		table/pc/paint
 05d16a7c	같은 이름	File exists	word	PC link page: small displays and keys, very narrow		table/pc/paint
-2c5aca8f	취소됨	Canceled	word	PC link page: small displays and keys, very narrow		table/pc/paint
+2c5aca8f	취소됨	Canceled	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
 72b5d522	다시 시도	Retry	word	PC link page: small displays and keys, very narrow	key	table/pc/paint
 af93bff1	없음	Empty	word	PC link page: small displays and keys, very narrow		table/pc/paint
 6171b369	전송 오류	Copy failed	word	PC link page: small displays and keys, very narrow		table/pc/paint
-f4f511fa	거절됨	Refused	word	PC link page: small displays and keys, very narrow		table/pc/paint
+f4f511fa	거절됨	Refused	word	PC link page: small displays and keys, very narrow; drawer		table/pc/paint table/wireless/check
+0832f58e	PC 등록	Pair PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
+4bb30627	SD 카드	SD card	word	PC link page: small displays and keys, very narrow		table/pc/paint
 46db8d0f	등록 후 연결	After pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
 ec9b5c5c	취소 중	Canceling	word	PC link page: small displays and keys, very narrow		table/pc/paint
 a02af55f	PC 리모컨	PC remote	word	PC link page: small displays and keys, very narrow		table/pc/paint
@@ -390,39 +423,50 @@ a87d70f0	{0}/s	{0}/s	values	PC link page: small displays and keys, very narrow	h
 a981dd11	목록 대조 중	Comparing lists	word	PC link page: small displays and keys, very narrow		table/pc/paint
 20db550d	파일 대기 중	Waiting for files	word	PC link page: small displays and keys, very narrow		table/pc/paint
 53107237	곡 없음	Song missing	word	PC link page: small displays and keys, very narrow		table/pc/paint
-1d2ead66	PC 앱 · 연결	PC app · Connect	word	PC link page: small displays and keys, very narrow		table/pc/paint
+51303b8e	곡 없음	No song	word	PC link page: small displays and keys, very narrow		table/pc/paint
 dfc1a913	지금 듣는 곡	Now playing	word	PC link page: small displays and keys, very narrow	the song that is playing	table/pc/paint
 e0c1e7b6	본체에 보내기 켜기	Turn on sharing	word	PC link page: small displays and keys, very narrow	a switch in the program on the PC	table/pc/paint
-51303b8e	곡 없음	No song	word	PC link page: small displays and keys, very narrow		table/pc/paint
-5eb68023	메모에 저장됨	Saved in Notes	word	PC link page: small displays and keys, very narrow	key: writes what is shown into the notes, and what it says afterwards	table/pc/paint
-dd73e98b	메모	Note	word	PC link page: small displays and keys, very narrow; QR code page; calendar page; page that finds notes	PC link page: small displays and keys, very narrow: key: writes what is shown into the notes, and what it says afterwards / calendar page: a text one has written	table/pc/paint table/qr/print table/search table/top/calendar
-743c9b01	같은 공유기의 PC 주소	PC on this network	word	PC link page: small displays and keys, very narrow		table/pc/paint
-4bb30627	SD 카드	SD card	word	PC link page: small displays and keys, very narrow		table/pc/paint
-617927d4	SD 등록 완료	SD paired	word	PC link page: small displays and keys, very narrow		table/pc/paint
+216e86d7	PC 선택	Choose a PC	word	PC link page: small displays and keys, very narrow		table/pc/paint
 7e228025	연결 안 됨	Not connected	word	PC link page: small displays and keys, very narrow		table/pc/paint
+4333ef88	번호를 확인하세요.	Compare the codes.	word	PC link page: small displays and keys, very narrow		table/pc/paint
+ace2db44	PC에서 승인하세요.	Approve on the PC.	word	PC link page: small displays and keys, very narrow		table/pc/paint
+4b5e8700	등록 저장 중	Saving pairing	word	PC link page: small displays and keys, very narrow		table/pc/paint
+e8f93e99	B  취소	B  Cancel	word	PC link page: small displays and keys, very narrow	B, A, Y, X at the beginning are buttons of the console; two blanks after them	table/pc/paint
+c50f5a23	A  다시 찾기	A  Retry	word	PC link page: small displays and keys, very narrow		table/pc/paint
+c8a5d7a9	A  연결	A  Connect	word	PC link page: small displays and keys, very narrow		table/pc/paint
+b7f05159	A  번호 일치	A  Match	word	PC link page: small displays and keys, very narrow		table/pc/paint
+5eb68023	메모에 저장됨	Saved in Notes	word	PC link page: small displays and keys, very narrow	key: writes what is shown into the notes, and what it says afterwards	table/pc/paint
+dd73e98b	메모	Note	word	PC link page: small displays and keys, very narrow; QR code page; calendar page; page that finds notes; drawer	PC link page: small displays and keys, very narrow: key: writes what is shown into the notes, and what it says afterwards / calendar page: a text one has written	table/pc/paint table/qr/print table/search table/top/calendar
+743c9b01	같은 공유기의 PC 주소	PC on this network	word	PC link page: small displays and keys, very narrow		table/pc/paint
+617927d4	SD 등록 완료	SD paired	word	PC link page: small displays and keys, very narrow		table/pc/paint
 f4f38a86	PC와 같은 공유기	Same network	word	PC link page: small displays and keys, very narrow	both must be in the same network	table/pc/paint
 af9168c4	연결 재시도	Retry link	word	PC link page: small displays and keys, very narrow		table/pc/paint
 f3cc32ba	내 주소	My address	word	PC link page: small displays and keys, very narrow		table/pc/paint
 6f562cda	무선 연결	Wi-Fi	word	PC link page: small displays and keys, very narrow		table/pc/paint
-e8f93e99	B  취소	B  Cancel	word	PC link page: small displays and keys, very narrow	B, A, Y, X at the beginning are buttons of the console; two blanks after them	table/pc/paint
 68de51cf	B  연결 끊기	B  Disconnect	word	PC link page: small displays and keys, very narrow		table/pc/paint
 a7e04814	A  SD 확인	A  Check SD	word	PC link page: small displays and keys, very narrow	A is a button; looks at the pairing on the card	table/pc/paint
 de2b6c35	A  등록 확인	A  Check SD	word	PC link page: small displays and keys, very narrow	A is a button; looks at the pairing on the card	table/pc/paint
-c8a5d7a9	A  연결	A  Connect	word	PC link page: small displays and keys, very narrow		table/pc/paint
 804b252a	Y  처음 등록	Y  Setup	word	PC link page: small displays and keys, very narrow	Y is a button; pairs for the first time	table/pc/paint
 0b0e8adc	Y  다음 단계	Y  Next steps	word	PC link page: small displays and keys, very narrow		table/pc/paint
 f8365148	Y  주소 입력	Y  Address	word	PC link page: small displays and keys, very narrow		table/pc/paint
 f876949c	X  내 PC	X  My PCs	word	PC link page: small displays and keys, very narrow		table/pc/paint
-3d298e92	B  뒤로	B  Back	word	PC link page: small displays and keys, very narrow		table/pc/paint
+3d298e92	B  뒤로	B  Back	word	PC link page: small displays and keys, very narrow		table/pc/paint table/pc/scanner
 da8bedc6	X  PC 리모컨	X  Remote	word	PC link page: small displays and keys, very narrow		table/pc/paint
 be3d6aa6	A  전송 취소	A  Cancel	word	PC link page: small displays and keys, very narrow		table/pc/paint
 bf3731a7	Y  이어 듣기	Y  Resume	word	PC link page: small displays and keys, very narrow		table/pc/paint
-1b8c3ba2	멈춤	Pause	word	PC link page: small displays and keys, very narrow; mixtape page		table/mix table/pc/paint
 8affd60e	이전	Prev	word	PC link page: small displays and keys, very narrow; book page	key: to the song or place before; very short	table/pc/paint table/reader/tools
 30cc9b21	음소거	Mute	word	PC link page: small displays and keys, very narrow	key: switches the sound of the PC off	table/pc/paint
 48beea5c	Y  표지	Y  Cover	word	PC link page: small displays and keys, very narrow		table/pc/paint
 c1941f68	Y  가사	Y  Lyrics	word	PC link page: small displays and keys, very narrow		table/pc/paint
-69afaf09	닫기	Close	word	PC link page: small displays and keys, very narrow		table/pc/paint
+69afaf09	닫기	Close	word	PC link page: small displays and keys, very narrow; film page		table/film/mod table/pc/paint
+e0a8683c	카메라를 켤 수 없음	Camera unavailable	word	PC link page: small displays and keys, very narrow; QR code page; photo booth page; flipbook page		table/booth/draw table/flip/mod table/pc/scanner table/qr/print
+9b4f7466	QR 없음	No QR code found	word	PC link page: small displays and keys, very narrow; QR code page		table/pc/scanner table/qr/print
+312da348	PC 연결용 QR 코드가 아니에요.	Not a PC link QR code.	word	PC link page: small displays and keys, very narrow		table/pc/scanner
+741a9b54	찾는 중	Searching	word	PC link page: small displays and keys, very narrow; book page; film page; QR code page; page that finds notes; drawer		table/film/mod table/pc/scanner table/qr/print table/reader/shelf
+a50e2f97	바깥 · 자동 읽기	Outer · Auto scan	word	PC link page: small displays and keys, very narrow; QR code page	the outer cameras look for codes by themselves	table/pc/scanner table/qr/print
+32797993	네모 안에 QR 맞추기	Frame the QR code	word	PC link page: small displays and keys, very narrow; QR code page	hold the camera so that the code lies in the square	table/pc/scanner table/qr/print
+7da157fb	다시 켜기	Retry	word	PC link page: small displays and keys, very narrow; QR code page	key	table/pc/scanner table/qr/print
+1312eb12	지금 읽기	Scan now	word	PC link page: small displays and keys, very narrow; QR code page	key: takes the picture now and reads the QR code	table/pc/scanner table/qr/print
 9977bce3	받는 사람	For	word	mixtape page	on a mixtape: the person it is for	table/mix
 6468990c	날짜	Date	word	mixtape page; photo booth page; to-do list; drawer		table/booth/edit table/memo/draw table/mix table/top/slips
 37842c34	A면으로	To side A	word	mixtape page		table/mix
@@ -448,7 +492,6 @@ e003cafd	더	More	word	mixtape page; voice recorder page; photo booth page; draw
 c0bc1fc9	A면	Side A	word	mixtape page		table/mix/inlay
 ce8d2ff1	B면	Side B	word	mixtape page		table/mix/inlay
 6b2d61c4	빈 책	Empty book	word	book page		table/reader/draw table/reader/print
-2305ee2c	자동	Auto	word	book page	kind of text encoding: found by itself	table/reader/mod
 0b04acd4	한국어	Korean	word	book page		table/reader/mod
 392ce32c	일본어	Japanese	word	book page		table/reader/mod
 2ab6bf26	중국어	Chinese	word	book page		table/reader/mod
@@ -456,7 +499,7 @@ fa02dedb	서유럽	Western	word	book page	kind of text encoding: Western Europe	
 4c14284a	접은 귀 펴기	Unfold the corner	word	book page	takes away the folded corner that marks a page	table/reader/mod
 37fd1e33	귀 접기	Fold the corner	word	book page	marks the page of a book, as one does with paper	table/reader/mod
 e17e8c98	차례	Contents	word	book page	the table of contents of a book	table/reader/mod
-67810239	찾기	Find	word	book page; drawer		table/memo table/reader/mod
+67810239	찾기	Find	word	book page; drawer		table/memo table/reader/mod table/wireless/check
 d083dbe8	크게 보기	Enlarge	word	book page		table/reader/mod
 ec803cf1	넓게	Wide	word	book page	space between lines	table/reader/mod
 e0a01031	글씨	Typeface	word	book page	typeface for the pages of a book	table/reader/mod
@@ -474,7 +517,6 @@ bcab0dc3	{0}초	{0} s	values	book page; photo page	{0} seconds, as short as it c
 893952b1	인코딩	Encoding	word	book page		table/reader/mod
 80ce4695	원문	Plain text	word	book page	shows a Markdown text without its layout	table/reader/mod
 454a0e98	보던 자리로	Back to my place	word	book page		table/reader/mod
-e5b90ec5	없음	Not found	word	book page; drawer	the word is not in the book	table/memo table/reader/mod
 1c235732	너무 큰 그림	Picture too big	word	book page; photo page		table/photos table/reader/print
 9838525a	지원하지 않는 그림	Picture not supported	word	book page		table/reader/print
 2df465f7	깨진 그림	Damaged picture	word	book page		table/reader/print
@@ -487,7 +529,6 @@ e89bc7d6	암호가 걸린 책	Password-protected	word	book page		table/reader/pr
 3eed62cd	너무 큰 책	Book too big	word	book page		table/reader/print
 620799a1	카드에 없음	Not on the card	word	book page; film page	the file is no longer on the memory card	table/film/above table/reader/print
 0b8abddb	책 없음	No books	word	book page		table/reader/shelf
-741a9b54	찾는 중	Searching	word	book page; film page; QR code page; page that finds notes		table/film/mod table/qr/print table/reader/shelf table/reader/tools
 545a48d8	{0}쪽	{0} page|{0} pages	count	book page	how many pages the book has	table/reader/shelf
 e84361f3	새 책	New	word	book page	a book that nobody has begun to read	table/reader/shelf
 903f2591	처음	Start	word	book page	of a book	table/reader/tools
@@ -498,7 +539,6 @@ aa677505	이 본체는 {0}까지	up to {0} on this 3DS	values	film page	{0}: 800
 38033abe	최대 {0} {1}	up to {0} {1}	values	film page	{0}: 800×240; {1}: a kind of file, MPEG-4	table/film/above
 04de6bbe	읽을 수 없는 파일	Can't read this file	word	film page; flipbook page; drawer		table/film/above table/flip/mod table/memo/draw table/words/draw
 f34b1c2b	동영상 파일	Film files	word	film page		table/film/above
-292ecf86	처음부터	From the start	word	film page		table/film/mod
 441965f8	자막	Subtitles	word	film page		table/film/mod table/film/remote
 4642599d	자막 시간 −0.5	Subtitle time −0.5	word	film page		table/film/mod
 b07ac493	자막 시간 +0.5	Subtitle time +0.5	word	film page		table/film/mod
@@ -557,42 +597,35 @@ c59babfd	할 일	To do	word	QR code page; to-do list	things that have to be done
 ec7f4215	복사한 글	Clipboard	word	QR code page	the text that was copied	table/qr
 c4395836	암호 빼고 저장	Omit password	word	QR code page		table/qr
 36e1d56f	암호도 저장	Save password	word	QR code page		table/qr
-1312eb12	지금 읽기	Scan now	word	QR code page	key: takes the picture now and reads the QR code	table/qr/print
 e32e9afd	사진 열기	Pick photo	word	QR code page; photo booth page		table/booth/draw table/qr/print
 617041ff	렌즈 전환	Flip cam	word	QR code page	key: changes between the inner and the outer camera	table/qr/print
 b970804a	QR 만들기	Make QR	word	QR code page		table/qr/print
-00ce08a3	메모 저장	Save note	word	QR code page		table/qr/print
-f1bb18d8	복사	Copy	word	QR code page; drawer		table/memo/draw table/qr/print
+00ce08a3	메모 저장	Save note	word	QR code page; drawer		table/qr/print table/wireless/check
+f1bb18d8	복사	Copy	word	QR code page; drawer		table/memo/draw table/qr/print table/wireless/check
 ef78eea9	QR 보기	Show QR	word	QR code page; drawer		table/memo table/qr/print
 f437705d	암호 보기	Password	word	QR code page	key: shows the password of a Wi-Fi code	table/qr/print
 4e327072	할 일로	To-do list	word	QR code page	key: puts the text into the to-do list	table/qr/print
-761ff238	돌아가기	Back	word	QR code page	key: to the page before	table/qr/print
 0faf3886	이전	Previous	word	QR code page		table/qr/print
 dbf932d6	붙이기	Paste	word	QR code page; drawer	key: puts the copied text in	table/memo/draw table/qr/print table/words/draw
 6e2c072b	사진	Photo	word	QR code page; drawing page; calendar page; page that finds notes; drawer		table/paint/mod table/qr/print table/search table/sticky
 2054a828	할 일 읽는 중	Loading to-do list	word	QR code page		table/qr/print
-9b4f7466	QR 없음	No QR code found	word	QR code page		table/qr/print
 ddaf89bc	방금 읽은 QR	Already scanned	word	QR code page		table/qr/print
-e0a8683c	카메라를 켤 수 없음	Camera unavailable	word	QR code page; photo booth page; flipbook page		table/booth/draw table/flip/mod table/qr/print
 2d4568ef	메모에 저장됨	Note saved	word	QR code page		table/qr/print
 c22b95ca	복사됨	Copied	word	QR code page; drawer		table/memo table/qr/print
 28ea6981	사진 없음	Photo missing	word	QR code page; photo booth page; drawer		table/booth/draw table/qr/print table/sticky
 860015ae	메모 저장 실패	Note not saved	word	QR code page		table/qr/print
-b77f9aa9	메모 저장 중	Saving note	word	QR code page		table/qr/print
+b77f9aa9	메모 저장 중	Saving note	word	QR code page; drawer		table/qr/print table/wireless/check
 044e91fc	내용 없음	No text	word	QR code page		table/qr/print
 cbee6f47	곡 없음	No songs	word	QR code page		table/qr/print
 3dea8ec2	위아래로 밀기	Slide to scroll	word	QR code page		table/qr/print
 a1667019	읽기 완료	Scan complete	word	QR code page		table/qr/print
 86cc7683	안쪽 · 자동 읽기	Inner · Auto scan	word	QR code page	the inner camera looks for codes by itself	table/qr/print
-a50e2f97	바깥 · 자동 읽기	Outer · Auto scan	word	QR code page	the outer cameras look for codes by themselves	table/qr/print
 e064a999	QR 만드는 중	Making a QR code	word	QR code page		table/qr/print
 ac1d1677	사진 속 QR 찾는 중	Scanning the photo	word	QR code page		table/qr/print
 701149b2	다른 사진 고르기	Try another photo	word	QR code page		table/qr/print
 f998a626	사진에서 읽기	Scan a photo	word	QR code page		table/qr/print
-32797993	네모 안에 QR 맞추기	Frame the QR code	word	QR code page	hold the camera so that the code lies in the square	table/qr/print
 8199fce0	QR로 만들 글	Text for your QR code	word	QR code page		table/qr/print
 f57d5a9c	믹스테이프로	To mixtape	word	QR code page; page with the songs of the month		table/chart table/qr/print
-7da157fb	다시 켜기	Retry	word	QR code page	key	table/qr/print
 22da10f5	다시 읽기	Rescan	word	QR code page	key: reads the next QR code	table/qr/print
 1af0ea89	이름	Name	word	QR code page; photo page; drawer	on an envelope with photos: its name, how many there are, the folder they come from	table/diary/book table/diary/cover table/photos/envelopes table/qr/ticket
 c4916c18	이메일	Email	word	QR code page	an e-mail	table/qr/ticket
@@ -621,9 +654,7 @@ b2444ffb	뒷면	Back of the photo	word	photo page	the back of the photo, with da
 48bb3d88	멈춤	Stop	word	photo page		table/photos
 8a7e3f91	사진 없음	No photos	word	photo page		table/photos
 6252fc8b	열 수 없는 사진	Can't open this photo	word	photo page; drawing page; drawer		table/memo table/paint/mod table/photos
-0add3143	다시	Again	word	photo page		table/photos/cut
 1f58c968	카메라	Camera	word	photo page; flipbook page	photos of the console's camera	table/flip/mod table/photos/envelopes
-c74f8f88	사진	Photos	word	photo page		table/photos/envelopes
 6cdbbab4	매수	Prints	word	photo page	on an envelope with photos: its name, how many there are, the folder they come from	table/photos/envelopes
 631f5514	곳	From	word	photo page	on an envelope with photos: its name, how many there are, the folder they come from	table/photos/envelopes
 7e14af82	저장하지 못함	Not saved	word	photo booth page; flipbook page; drawer		table/booth/draw table/diary/book table/flip/mod table/memo/draw
@@ -635,7 +666,6 @@ e95bd15d	네 컷	Four	word	photo booth page	four pictures on the strip, the othe
 b6657035	한 장	Single	word	photo booth page	one large picture, the other choice is Four	table/booth/draw
 b21535b4	원본	Original	word	photo booth page	no filter: the picture as the camera sees it	table/booth/draw
 265350c2	찍기	Shoot	word	photo booth page	the shutter button: starts the countdown	table/booth/draw table/booth/mod
-c6a7ac91	취소	Cancel	word	photo booth page; drawer	stops the countdown	table/booth/draw table/diary table/diary/days
 e9faa5d9	놓기	Place	word	photo booth page; drawing page	key: puts the letters down on the drawing	table/booth/edit table/paint/letters table/paint/mod
 b5ee6fb9	너무 김	Too long	word	photo booth page	the text does not fit onto the print	table/booth/edit
 31bcee53	스티커	Stickers	word	photo booth page; drawing page		table/booth/edit table/paint/stamps
@@ -661,8 +691,6 @@ f4199c1a	갈색 종이	Kraft	word	drawing page	kind of paper: brown	table/paint/
 adfc06c3	칠판	Chalkboard	word	drawing page		table/paint/mod
 e500e222	길게	Long	word	drawing page	size of a drawing: higher than wide	table/paint/mod
 1319c8ef	도트	Dots	word	drawing page	size of a drawing: few large dots	table/paint/mod
-669c0145	곡 표지	Cover of the song	word	drawing page		table/paint/mod
-491cdb63	앨범 표지	Cover of the album	word	drawing page		table/paint/mod
 487d55c7	뒤 겹	Back	word	drawing page	the lower of two layers of a drawing	table/paint/mod
 5c6b59d3	앞 겹	Front	word	drawing page	the upper of two layers of a drawing	table/paint/mod
 9f19cc53	겹	Layers	word	drawing page		table/paint/mod
@@ -804,7 +832,7 @@ cc1ad87c	UTF-8로 저장함	Saved as UTF-8	word	drawer	the text file has another
 c05be597	사진 붙이기	Attach photo	word	drawer		table/memo
 030000c4	휴대폰	Phone	word	drawer		table/memo
 31a1d58d	컴퓨터	Computer	word	drawer		table/memo
-de8e9348	글자판	Keyboard	word	drawer	drawer: which keyboard is there, that of a telephone or that of a computer / drawer: brings the keyboard back	table/memo table/memo/draw
+de8e9348	글자판	Keyboard	word	drawer	drawer: which keyboard is there, that of a telephone or that of a computer / drawer: brings the keyboard back	table/memo table/memo/draw table/words/draw
 d1f15a88	새 종이	New sheet	word	drawer		table/memo
 9e87101a	사진은 서랍에 있음	The photo is in the drawer	word	drawer	the photograph was taken off the note and is a thing of its own now	table/memo
 6f027b4c	종이가 가득 참	The sheet is full	word	drawer	the notepad takes no more letters	table/memo

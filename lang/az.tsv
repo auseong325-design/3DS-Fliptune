@@ -117,6 +117,7 @@ ce27a3e0	Wheel	Çarx
 98188795	Scene	Səhnə
 2d744d74	Cover	Üz qabığı
 340bd0fa	Spectrum	Spektr
+918559b0	Spectrogram	Spektroqram
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Zil
 295ca464	Vocal	Vokal
@@ -153,6 +154,8 @@ feb2028f	Forward 5 s	5 san irəli
 8075716e	Search	Axtar
 3afc8b1c	Screens off	Ekranları söndür
 ea86cb6b	Play on startup	Açılışda çal
+6d399eb8	Pause on unplug	Qulaqlıq çıxanda fasilə
+e8568dca	Headset remote	Qulaqlıq pultu
 ce22a94c	Music	Musiqi
 dbdf6da9	Rescan card	Kartı yenidən oxu
 71d9be88	Toy leaflets	Oyuncaq təlimatları
@@ -239,6 +242,8 @@ fdf57905	{0} artist|{0} artists	{0} ifaçı|{0} ifaçı
 1c2e4bb0	Too much for this 3DS: the sound skips	Bu 3DS yüklənir, səs kəsilir
 7205b718	No sound: restart the app	Səs yoxdur: tətbiqi yenidən açın
 65e57abc	Paused: headphones unplugged	Fasilə: qulaqlıq çıxarıldı
+ee30a704	Mic for buttons · No recording	Mikrofon düymələr üçün · Səs yazılmır
+12a132e1	Headset remote unavailable.	Qulaqlıq pultu əlçatan deyil.
 129b1184	Paused: closed without headphones	Fasilə: qapaq qulaqlıqsız bağlandı
 371743e5	Unpacking · {0}%	Arxiv açılır · {0}%
 7aa8ca53	Going to {0} · {1}%	Keçid: {0} · {1}%
@@ -322,6 +327,14 @@ ded6bd62	Tap a lens to look inside	İçinə baxmaq üçün linzaya toxunun
 85a7ef89	The last disc has the photos from the disposable camera	Son diskdə kameranın fotoları var
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	PC tap
+0832f58e	Pair PC	PC-ni cütlə
+216e86d7	Choose a PC	PC seç
+4333ef88	Compare the codes.	Kodları müqayisə et.
+ace2db44	Approve on the PC.	PC-də təsdiqlə.
+4b5e8700	Saving pairing	Cütlük saxlanır
+c50f5a23	A  Retry	A  Yenə sına
+b7f05159	A  Match	A  Eynidir
+312da348	Not a PC link QR code.	PC bağlantı QR kodu deyil.
 05024610	Check PC address	PC ünvanını yoxla
 bfa0f815	PC address	PC ünvanı
 a2755184	Finding a PC	PC axtarılır
@@ -348,16 +361,14 @@ b2741042	Pairing mismatch	Başqa PC ilə cütləşib
 8111edb9	PC check failed	PC təsdiqlənmədi
 94ba738f	Link error	Əlaqə xətası
 fb9bec77	Wi-Fi setup	Wi-Fi ayarı
-e49f9f1d	Open Fliptune on PC	PC-də Fliptune-u açın
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Bağlantı
+1c67847a	Listen	3DS-i gözlə
+f2476479	Pair SD	SD-ni qoş
 6889b037	Same network as PC	PC ilə eyni şəbəkə
 fe0a355a	Enter PC address	PC ünvanını yazın
 08a4a8a1	Check paired PC	Cütləşmiş PC-ni yoxlayın
 eff1bcbd	Then, on the PC	Yenidən qoşulanda PC-də
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Faylları eyniləşdir
 4bc1c654	Wake PC	PC-ni oyadın
 f9fe4959	Restart Fliptune	Fliptune-u yenidən açın
 8a09d020	Restart PC app	PC-də yenidən açın
@@ -367,11 +378,9 @@ fed499df	Check SD card	SD kartı yoxlayın
 22d7b86d	Reading pairing	Cütlük oxunur
 f1132893	Paired PC	Cütləşmiş PC
 d9ee79f0	Same network	Eyni şəbəkə
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Siyirmə
 57ad8996	Tap the router	Routerə toxunun
 8d26e267	Tap Connect	«Qoşul»a toxunun
-4fbe3254	Open PC app	PC tətbiqini açın
 4799fe2c	Put SD in PC	SD-ni PC-yə taxın
 d98cfe06	SD back in 3DS	SD-ni 3DS-ə qaytarın
 f99456db	Turn 3DS on	3DS-i yandırın
@@ -391,7 +400,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Siyahılar tutuşdurulur
 20db550d	Waiting for files	Fayllar gözlənilir
 53107237	Song missing	Mahnı tapılmadı
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	İndi çalınır
 e0c1e7b6	Turn on sharing	Paylaşımı açın
 51303b8e	No song	Mahnı yoxdur
@@ -817,3 +825,23 @@ aef4c25e	Plays the music on your SD card	SD kartdakı musiqini çalır
 e0a01031	Typeface	Şrift
 c687d808	Dots	Nöqtələr
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Yeni val · Ayarlar / Səs
+fa98ae58	Stop	Dayandır
+c456e66d	Random	Təsadüfi
+37502d68	Credits Room	Titr zalı
+449dec83	E  All together	E  Hamı birlikdə
+b1efa2bc	A  Electric piano	A  Elektropiano
+3d046676	B  Guitar & cello	B  Gitara və violonçel
+458a93f5	C  Clarinet	C  Klarnet
+3466cce6	D  Synth & chip	D  Sint və çip
+3f6b8706	F  Music box solo	F  Musiqi qutusu
+cb0c3dee	Thank you for listening.	Dinlədiyinizə təşəkkür.
+0f5fd2d6	Keep listening :)	Dinləməyə davam edin :)
+60d13910	Created by	Hazırlayan
+eaacb5da	Title	Ad
+a09d829a	A Light Left On	Yanan bir işıq
+521acec4	System	Sistem
+bb2e7917	Video	Video
+2388c6fc	Fonts	Şriftlər
+681e6913	Select	Seç
+cfd9f316	{0} selected	Seçilənlər {0}

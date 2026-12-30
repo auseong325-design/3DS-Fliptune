@@ -24,6 +24,14 @@ impl Door {
 }
 impl Opener for Door {
     fn open(&mut self, t: &Track) -> Res<Box<dyn Demux>> {
+        if let Some(name) = t.path.strip_prefix("*credits/") {
+            self.forget();
+            if !crate::encore::FILES.contains(&name) {
+                return Err(Error::Missing);
+            }
+            let data = self.os.rom().open(&format!("/assets/credits/{name}"))?;
+            return ft_media::open_with(data, name, None);
+        }
         if let Some((path, n)) = t.path.split_once(FILM) {
             self.forget();
             let sound = ft_video::Sound::open(self.os.card().open(path)?, files::name(path), n.parse().unwrap_or(0))?;
@@ -122,6 +130,12 @@ impl render::Beside for Near {
             _ => at(folder),
         }
     }
+    fn new_console(&self) -> bool {
+        self.os.console().new
+    }
+    fn cancelled(&self) -> bool {
+        matches!(&self.patience, Wait::For(p) if p.decoder_cancelled())
+    }
     fn rest(&self, done: u64, all: u64) -> Res<()> {
         let Wait::For(p) = &self.patience else { return Err(Error::Stopped) };
         self.os.pause();
@@ -154,6 +168,7 @@ pub fn format(s: &Song) -> String {
         Some(Codec::Opus) => "Opus".into(),
         Some(Codec::Vorbis) => "Vorbis".into(),
         Some(Codec::Alac) => "ALAC".into(),
+        Some(Codec::Render) if files::ext(s.file) == "miniusf" => "miniUSF".into(),
         // these come in files of other kinds, too, whose endings say nothing about the sound
         Some(Codec::Ac3) => "AC3".into(),
         Some(Codec::Eac3) => "EAC3".into(),
@@ -195,7 +210,7 @@ pub fn cost(codec: Option<Codec>, ending: &str, rate: u32, channels: u8, kbps: u
     match codec {
         // Counted (codec/render/README.md): programs of a Game Boy Advance or a PlayStation need up to 98. Most are light, but
         // nobody knows before it is too late: with the fast clock, and nothing is said. The others need less than half of it.
-        Some(Codec::Render) if matches!(render::kind(ending), Some(8 | 9)) => crate::MUCH,
+        Some(Codec::Render) if matches!(render::kind(ending), Some(8 | 9 | render::USF)) => crate::MUCH,
         Some(Codec::Render) => 50,
         _ => ft_media::work(codec, rate, channels, kbps),
     }
@@ -264,9 +279,16 @@ mod tests {
         {
             assert!(cost(Some(codec), "", rate, ch, kbps) < crate::FAST, "{codec:?}");
         }
-        for (ending, heavy) in
-            [("gsf", true), ("minigsf", true), ("miniPSF", true), ("mod", false), ("spc", false), ("vgz", false)]
-        {
+        for (ending, heavy) in [
+            ("gsf", true),
+            ("minigsf", true),
+            ("miniPSF", true),
+            ("usf", true),
+            ("miniUSF", true),
+            ("mod", false),
+            ("spc", false),
+            ("vgz", false),
+        ] {
             assert_eq!(cost(Some(Codec::Render), ending, 32_728, 2, 0) > crate::FAST, heavy, "{ending}");
         }
         assert!(cost(Some(Codec::Flac), "", 192_000, 2, 6_000) > crate::FAST);

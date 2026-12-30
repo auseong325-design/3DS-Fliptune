@@ -136,14 +136,31 @@ impl Queue {
             _ if self.shuffle => self.rng.below(songs.len() as u32) as usize,
             _ => 0,
         };
+        self.replace_list(songs, at, from, self.shuffle);
+    }
+    /// Play just the explicit selection, in tap order. Commit only after both
+    /// buffers fit so a rejected selection leaves even Play Next untouched.
+    pub(crate) fn start_picked(&mut self, songs: Vec<Id>) -> bool {
+        if songs.is_empty() || songs.len() > MAX || !self.replace_list(songs, 0, Origin::Songs, false) {
+            return false;
+        }
+        self.pushed.clear();
+        if self.repeat == Repeat::One {
+            self.repeat = Repeat::Off;
+        }
+        true
+    }
+    fn replace_list(&mut self, songs: Vec<Id>, at: usize, from: Origin, shuffle: bool) -> bool {
         let before = core::mem::replace(&mut self.list, songs);
         if !self.room(0) {
             self.list = before;
-            return;
+            return false;
         }
+        self.shuffle = shuffle;
         self.from = from;
         self.heard.clear();
         self.enter(at);
+        true
     }
     /// A row of the list becomes the present song, and the round is made anew around it.
     fn enter(&mut self, at: usize) {

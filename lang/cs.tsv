@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Kolo
 98188795	Scene	Scéna
 2d744d74	Cover	Obal
 340bd0fa	Spectrum	Spektrum
+918559b0	Spectrogram	Spektrogram
 cf44c376	Bass	Basy
 11a8c3ba	Treble	Výšky
 295ca464	Vocal	Zpěv
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	Vpřed o 5 s
 8075716e	Search	Hledat
 3afc8b1c	Screens off	Vypnout displeje
 ea86cb6b	Play on startup	Hrát při spuštění
+6d399eb8	Pause on unplug	Pauza při odpojení
+e8568dca	Headset remote	Tlačítka sluchátek
 ce22a94c	Music	Hudba
 dbdf6da9	Rescan card	Znovu načíst kartu
 71d9be88	Toy leaflets	Návody k hračkám
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} interpret|{0} interpreti|{0} interpretů
 1c2e4bb0	Too much for this 3DS: the sound skips	Zvuk vynechává: 3DS nestíhá
 7205b718	No sound: restart the app	Bez zvuku: restartujte aplikaci
 65e57abc	Paused: headphones unplugged	Pauza: odpojena sluchátka
+ee30a704	Mic for buttons · No recording	Mikrofon pro tlačítka · Bez záznamu
+12a132e1	Headset remote unavailable.	Tlačítka sluchátek nejsou dostupná.
 129b1184	Paused: closed without headphones	Pauza: zavřeno bez sluchátek
 371743e5	Unpacking · {0}%	Rozbalování · {0} %
 7aa8ca53	Going to {0} · {1}%	Přechod na {0} · {1} %
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Klepnutím na čočku nahlédnete dovnitř
 85a7ef89	The last disc has the photos from the disposable camera	Na posledním kotouči jsou fotky z fotoaparátu
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Najít PC
+0832f58e	Pair PC	Spárovat PC
+216e86d7	Choose a PC	Vybrat PC
+4333ef88	Compare the codes.	Porovnejte kódy.
+ace2db44	Approve on the PC.	Potvrďte na PC.
+4b5e8700	Saving pairing	Ukládání párování
+c50f5a23	A  Retry	A  Znovu
+b7f05159	A  Match	A  Shodují se
+312da348	Not a PC link QR code.	Není to QR pro spojení s PC.
 05024610	Check PC address	Ověřit adresu PC
 bfa0f815	PC address	Adresa PC
 a2755184	Finding a PC	Hledání PC…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Spárováno s jiným PC
 8111edb9	PC check failed	Kontrola PC selhala
 94ba738f	Link error	Chyba spojení
 fb9bec77	Wi-Fi setup	Nastavit Wi-Fi
-e49f9f1d	Open Fliptune on PC	Otevřít Fliptune na PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Připojit
+1c67847a	Listen	Čekat na 3DS
+f2476479	Pair SD	Spárovat SD
 6889b037	Same network as PC	Stejná síť jako PC
 fe0a355a	Enter PC address	Zadat adresu PC
 08a4a8a1	Check paired PC	Ověřit spárované PC
 eff1bcbd	Then, on the PC	Na PC po opětovném spojení
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Synchronizace souborů
 4bc1c654	Wake PC	Probudit PC
 f9fe4959	Restart Fliptune	Restartovat Fliptune
 8a09d020	Restart PC app	Restartovat aplikaci PC
@@ -403,11 +414,9 @@ fed499df	Check SD card	Ověřit SD kartu
 22d7b86d	Reading pairing	Čtení párování…
 f1132893	Paired PC	Spárované PC
 d9ee79f0	Same network	Stejná síť
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Zásuvka
 57ad8996	Tap the router	Klepnout na router
 8d26e267	Tap Connect	Klepnout na Připojit
-4fbe3254	Open PC app	Otevřít aplikaci PC
 4799fe2c	Put SD in PC	Vložit SD do PC
 d98cfe06	SD back in 3DS	SD zpět do 3DS
 f99456db	Turn 3DS on	Zapnout 3DS
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Porovnání seznamů…
 20db550d	Waiting for files	Čekání na soubory…
 53107237	Song missing	Skladba chybí
-1d2ead66	PC app · Connect	Aplikace PC · Connect
 dfc1a913	Now playing	Právě hraje
 e0c1e7b6	Turn on sharing	Zapnout sdílení
 51303b8e	No song	Bez skladby
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Přehrává hudbu z SD karty
 e0a01031	Typeface	Písmo
 c687d808	Dots	Body
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Nová deska · Nastavení / Zvuk
+fa98ae58	Stop	Zastavit
+c456e66d	Random	Náhodně
+37502d68	Credits Room	Síň autorů
+449dec83	E  All together	E  Všichni spolu
+b1efa2bc	A  Electric piano	A  Elektrické piano
+3d046676	B  Guitar & cello	B  Kytara a cello
+458a93f5	C  Clarinet	C  Klarinet
+3466cce6	D  Synth & chip	D  Synťák a čip
+3f6b8706	F  Music box solo	F  Hrací skříňka
+cb0c3dee	Thank you for listening.	Děkujeme za poslech.
+0f5fd2d6	Keep listening :)	Poslouchejte i dál :)
+60d13910	Created by	Vytvořil
+eaacb5da	Title	Název
+a09d829a	A Light Left On	Světlo, které zůstalo
+521acec4	System	Systém
+bb2e7917	Video	Video
+2388c6fc	Fonts	Písma
+681e6913	Select	Vybrat
+cfd9f316	{0} selected	Vybráno {0}

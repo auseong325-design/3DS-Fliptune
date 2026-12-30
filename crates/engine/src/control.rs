@@ -40,7 +40,7 @@ pub struct Control {
     packed: packed::Gauge,
     sound: sound::Gauge,
     out: Rate,
-    cues: Tx<(u32, Cue)>,
+    cues: Tx<mixer::Request>,
     old_banks: Rx<Numbered>,
     banks: u32,
     old_speech: Rx<speech::Order>,
@@ -71,7 +71,7 @@ impl Control {
         packed: packed::Gauge,
         sound: sound::Gauge,
         out: Rate,
-        cues: Tx<(u32, Cue)>,
+        cues: Tx<mixer::Request>,
         old_banks: Rx<Numbered>,
         old_speech: Rx<speech::Order>,
     ) -> Self {
@@ -200,8 +200,15 @@ impl Control {
     }
     /// Its loudness is its own, the volume of the music does not touch it.
     pub fn cue(&mut self, c: Cue) {
-        // more than sixteen within one buffer are not worth waiting for
-        let _ = self.cues.put((self.banks, c));
+        self.send_cue(c, None);
+    }
+    /// Start both channels on the same sample, even at a mix block boundary.
+    pub fn stereo(&mut self, left: Cue, right: u16) {
+        self.send_cue(left, Some(right));
+    }
+    fn send_cue(&mut self, c: Cue, right: Option<u16>) {
+        // A full queue drops the whole pair together.
+        let _ = self.cues.put((self.banks, c, right));
         self.wake.voice();
     }
     /// Something of its own beside the music, in place of what was said until now. `None`: silence
@@ -257,6 +264,11 @@ impl Control {
         let id = s.track.id;
         self.before = self.now.take();
         Some(Event::Finished { id })
+    }
+    /// Session listening clock. Source timestamps, seeking and mixer effects never advance it.
+    /// The frame counter wraps after more than a day at the console rate.
+    pub fn music_ms(&self) -> u32 {
+        self.out.ms(self.sh.music_frames.load(Relaxed) as u64) as u32
     }
     pub fn now(&self) -> Now {
         let h = self.sh.ear.read();
@@ -414,6 +426,7 @@ impl Control {
         let now =
             self.now.as_ref().map(|s| Wanted { track: s.track.clone(), from_ms: self.from_ms, piece: self.piece });
         let next = self.next.as_ref().map(|s| (s.turn, s.track.clone()));
+        self.sh.stopped.store(now.is_none(), Release);
         self.sh.plan.post(Box::new(Plan { turn: self.turn, now, next }));
         self.wake.feeder();
         self.wake.cook();

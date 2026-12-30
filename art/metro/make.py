@@ -42,8 +42,8 @@ def panel(kind):
                     continue
                 if abs(x-160) > 140 and abs(y-134) > 39:
                     continue
-                d.line((x-1, y+1, x+1, y+1), '#54535f')
-                d.rectangle((x-1, y-1, x+1, y), '#0f101a')
+                d.line((x-1, y+1, x+1, y+1), '#464651')
+                d.rectangle((x-1, y-1, x+1, y), '#161721')
         for x in [15, 305]:
             screw(d, x, 87)
         # Only the edges of the stepped tuning ring protrude around the spring keys.
@@ -53,7 +53,7 @@ def panel(kind):
                 r = 59 if j % 3 == 0 else 55
                 d.line((160+side*51*math.cos(a), 134+51*math.sin(a),
                         160+side*r*math.cos(a), 134+r*math.sin(a)),
-                       '#d2763a' if j % 3 == 0 else '#88838a')
+                       '#d98140' if j % 3 == 0 else '#706e76')
         for i, c in enumerate(('#0b0c15', '#696976', '#24222f')):
             d.line((4, 192 + i, 315, 192 + i), c)
         for x in [12, 88, 163, 239]:

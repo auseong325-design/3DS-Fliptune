@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Hjul
 98188795	Scene	Scene
 2d744d74	Cover	Omslag
 340bd0fa	Spectrum	Spektrum
+918559b0	Spectrogram	Spektrogram
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Diskant
 295ca464	Vocal	Vokal
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	5 s frem
 8075716e	Search	Søg
 3afc8b1c	Screens off	Sluk skærme
 ea86cb6b	Play on startup	Afspil ved start
+6d399eb8	Pause on unplug	Pause ved frakobling
+e8568dca	Headset remote	Headsetknapper
 ce22a94c	Music	Musik
 dbdf6da9	Rescan card	Læs kort igen
 71d9be88	Toy leaflets	Vejledninger
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} kunstner|{0} kunstnere
 1c2e4bb0	Too much for this 3DS: the sound skips	Lyden hakker: 3DS er overbelastet
 7205b718	No sound: restart the app	Ingen lyd: genstart appen
 65e57abc	Paused: headphones unplugged	Pause: høretelefoner taget ud
+ee30a704	Mic for buttons · No recording	Mikrofon til knapper · Ingen optagelse
+12a132e1	Headset remote unavailable.	Headsetknapper ikke tilgængelige.
 129b1184	Paused: closed without headphones	Pause: låget lukket uden høretelefoner
 371743e5	Unpacking · {0}%	Pakker ud · {0} %
 7aa8ca53	Going to {0} · {1}%	Går til {0} · {1} %
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Tryk på en linse for at kigge ind
 85a7ef89	The last disc has the photos from the disposable camera	Den sidste skive har fotos fra kameraet
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Find pc
+0832f58e	Pair PC	Par pc
+216e86d7	Choose a PC	Vælg en pc
+4333ef88	Compare the codes.	Sammenlign koderne.
+ace2db44	Approve on the PC.	Godkend på pc’en.
+4b5e8700	Saving pairing	Gemmer parring
+c50f5a23	A  Retry	A  Prøv igen
+b7f05159	A  Match	A  Ens
+312da348	Not a PC link QR code.	Ikke en QR-kode til pc.
 05024610	Check PC address	Tjek pc-adresse
 bfa0f815	PC address	Pc-adresse
 a2755184	Finding a PC	Søger pc…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Parret med anden pc
 8111edb9	PC check failed	Pc-tjek mislykkedes
 94ba738f	Link error	Netværksfejl
 fb9bec77	Wi-Fi setup	Indstil Wi-Fi
-e49f9f1d	Open Fliptune on PC	Åbn Fliptune på pc
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Opret forbindelse
+1c67847a	Listen	Vent på 3DS
+f2476479	Pair SD	Par SD-kort
 6889b037	Same network as PC	Samme net som pc
 fe0a355a	Enter PC address	Angiv pc-adresse
 08a4a8a1	Check paired PC	Tjek parret pc
 eff1bcbd	Then, on the PC	På pc efter ny forbindelse
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Filsynkronisering
 4bc1c654	Wake PC	Væk pc
 f9fe4959	Restart Fliptune	Genstart Fliptune
 8a09d020	Restart PC app	Genstart pc-app
@@ -403,11 +414,9 @@ fed499df	Check SD card	Tjek SD-kort
 22d7b86d	Reading pairing	Læser parring…
 f1132893	Paired PC	Parret pc
 d9ee79f0	Same network	Samme net
-9725d225	PC · Connect	Pc · Connect
 551dfce9	3DS · Drawer	3DS · Skuffe
 57ad8996	Tap the router	Tryk på routeren
 8d26e267	Tap Connect	Tryk på Tilslut
-4fbe3254	Open PC app	Åbn pc-app
 4799fe2c	Put SD in PC	Sæt SD i pc
 d98cfe06	SD back in 3DS	SD tilbage i 3DS
 f99456db	Turn 3DS on	Tænd 3DS
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Sammenligner lister…
 20db550d	Waiting for files	Venter på filer…
 53107237	Song missing	Sang mangler
-1d2ead66	PC app · Connect	Pc-app · Connect
 dfc1a913	Now playing	Spiller nu
 e0c1e7b6	Turn on sharing	Slå deling til
 51303b8e	No song	Ingen sang
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Afspiller musik fra SD-kortet
 e0a01031	Typeface	Skrifttype
 c687d808	Dots	Prikker
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Ny plade · Opsætning / Lyd
+fa98ae58	Stop	Stop
+c456e66d	Random	Tilfældig
+37502d68	Credits Room	Takkerum
+449dec83	E  All together	E  Alle sammen
+b1efa2bc	A  Electric piano	A  Elklaver
+3d046676	B  Guitar & cello	B  Guitar og cello
+458a93f5	C  Clarinet	C  Klarinet
+3466cce6	D  Synth & chip	D  Synth og chip
+3f6b8706	F  Music box solo	F  Spilledåse
+cb0c3dee	Thank you for listening.	Tak fordi du lyttede.
+0f5fd2d6	Keep listening :)	Bliv ved med at lytte :)
+60d13910	Created by	Skabt af
+eaacb5da	Title	Titel
+a09d829a	A Light Left On	Et lys står tændt
+521acec4	System	Systemet
+bb2e7917	Video	Videoer
+2388c6fc	Fonts	Skrifttyper
+681e6913	Select	Vælg
+cfd9f316	{0} selected	{0} valgt

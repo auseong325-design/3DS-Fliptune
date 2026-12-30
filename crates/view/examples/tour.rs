@@ -133,8 +133,18 @@ struct Shot {
 impl<'a> Hand<'a> {
     fn new(files: &'a Files, look: Look, wanted: Option<Vec<String>>) -> Hand<'a> {
         let theme = skin::theme(look.theme).group();
-        let groups =
-            [art::UI, art::CRATES, art::DEMO, art::FACE, art::THUMBS, drawer::GROUP, art::CASSETTE, art::SAVERS, theme];
+        let mut groups = vec![
+            art::UI,
+            art::CRATES,
+            art::DEMO,
+            art::FACE,
+            art::THUMBS,
+            drawer::GROUP,
+            art::CASSETTE,
+            art::SAVERS,
+            theme,
+        ];
+        groups.extend(art::records::bundle(theme));
         let view = View::new(files.fonts.clone()).unwrap();
         let chip = files.chip(&groups);
         let mut h = Hand {
@@ -246,8 +256,12 @@ impl<'a> Hand<'a> {
         self.tab(0);
         self.tab(1);
         self.press(Keys::X);
-        self.tap(110.0, 41.5 + 21.0 * kind as f32);
+        self.tap_shelf_choice(kind);
         self.wait(1200);
+    }
+    fn tap_shelf_choice(&mut self, kind: usize) {
+        let rows = if skin::theme(self.look.theme).way() == Way::Wheel { 10.0 } else { 9.0 };
+        self.tap(110.0, 31.0 + (kind as f32 + 0.5) * (168.0 / rows));
     }
     fn key(&mut self, key: Key) {
         let (x, y) = keys::Face::LATIN.places().find(|k| k.0 == key).unwrap().1.middle();
@@ -378,6 +392,55 @@ fn notes_on_it(h: &mut Hand) {
 /// Playing, the menu, words, volume, notes, the opening
 fn playing(h: &mut Hand) {
     h.shot("play");
+    // The same jacket should fill exactly the middle 240x240 in all of these.
+    if h.wanted.as_ref().is_some_and(|names| names.iter().any(|n| n.starts_with("jacket"))) {
+        let mut demo = Demo::new();
+        demo.settings[Setting::Upper as usize] = 1;
+        h.restart(demo);
+        h.wait(750);
+        h.shot("jacket");
+        h.both_eyes("jacket-eyes");
+        h.demo.status.loud = 22;
+        h.wait(200);
+        h.shot("jacket-volume");
+        h.demo.status.charging = true;
+        h.demo.status.sleep = Some(120);
+        h.demo.status.scan = Some((812, 1540));
+        h.wait(1750);
+        h.shot("jacket-all");
+        h.demo.status.scan = Some((112305, 228012));
+        h.demo.status.sleep = None;
+        h.demo.status.after_song = true;
+        h.demo.status.charging = false;
+        h.demo.status.battery = 1;
+        h.wait(250);
+        h.shot("jacket-end");
+        h.demo.status.scan = None;
+        h.demo.status.after_song = false;
+        h.demo.cover = false;
+        h.demo.late = vec![h.demo.now().album.unwrap()];
+        h.wait(96);
+        h.shot("jacket-out");
+        h.wait(350);
+        h.shot("jacket-paper");
+        h.demo.cover = true;
+        h.demo.late.clear();
+        h.wait(96);
+        h.shot("jacket-in");
+        h.wait(350);
+        h.shot("jacket-restored");
+        h.restart(Demo::new());
+    }
+    let history = h.wanted.as_ref().is_none_or(|names| names.iter().any(|n| n.starts_with("history")));
+    if history {
+        let mut demo = Demo::new();
+        demo.settings[Setting::Upper as usize] = 3;
+        let restore = Demo::new();
+        h.restart(demo);
+        h.wait(8200);
+        h.shot("history");
+        h.restart(restore);
+    }
     h.both_eyes("play-eyes");
     let (x, y, _) = at::BIG[1];
     h.hold(x, y, 160);
@@ -530,6 +593,15 @@ fn shelves(h: &mut Hand) {
     h.shot("albums-far");
     h.shelf(1);
     h.shot("songs");
+    h.press(Keys::X);
+    h.tap_shelf_choice(8);
+    h.shot("picking");
+    h.press(Keys::A);
+    h.press(Keys::DOWN);
+    h.press(Keys::A);
+    h.shot("picked");
+    h.press(Keys::B);
+    h.press(Keys::UP);
     h.times(Keys::DOWN, 1);
     h.press(Keys::SELECT);
     h.shot("songs-pushed");
@@ -738,6 +810,53 @@ fn finding(h: &mut Hand) {
 }
 /// The savers as they come when nobody does anything, and where they are chosen; the water of the sleep timer in the hand
 fn resting(h: &mut Hand) {
+    if h.wanted.as_ref().is_some_and(|names| names.iter().any(|n| n.starts_with("flap-"))) {
+        h.demo.settings[Setting::Dim as usize] = 30;
+        h.demo.settings[Setting::Saver as usize] = 1;
+        h.demo.state = Playing::Paused;
+        h.wait(36_400);
+        for (hour, min) in [(1, 23), (4, 56), (7, 38), (19, 9), (11, 11), (13, 31), (21, 14), (23, 59)] {
+            (h.demo.status.date.hour, h.demo.status.date.min) = (hour, min);
+            h.wait(720);
+            h.shot(&format!("flap-{hour:02}{min:02}"));
+        }
+        (h.demo.status.date.hour, h.demo.status.date.min) = (0, 0);
+        for i in 0..=17 {
+            h.wait(32);
+            h.shot(&format!("flap-turn-{i:02}"));
+        }
+        h.restart(Demo::new());
+    }
+    if h.wanted.as_ref().is_some_and(|names| names.iter().any(|n| n.starts_with("drip-"))) {
+        // Press no keys through the real idle timeout. No sleep timer is armed.
+        h.demo.settings[Setting::Dim as usize] = 30;
+        h.demo.settings[Setting::Saver as usize] = 7;
+        h.demo.status.sleep = None;
+        h.demo.status.after_song = false;
+        h.wait(36_400);
+        h.shot("drip-plain");
+        h.wait(20_130);
+        h.shot("drip-later");
+        h.demo.status.sleep = Some(37);
+        h.wait(1600);
+        h.shot("drip-timer");
+        h.demo.status.sleep = Some(1);
+        h.wait(1550);
+        h.demo.status.sleep = None;
+        h.wait(8500);
+        h.shot("drip-back");
+        h.demo.status.after_song = true;
+        h.wait(1600);
+        h.shot("drip-song");
+        h.press(Keys::B);
+        h.demo.status.after_song = false;
+        h.press(Keys::X);
+        h.times(Keys::DOWN, 2);
+        h.press(Keys::A);
+        h.wait(1200);
+        h.shot("drip-sheet");
+        h.restart(Demo::new());
+    }
     h.demo.settings[Setting::Dim as usize] = 30;
     for (i, name) in ["clock", "song", "analog", "record", "night", "cassette", "water"].iter().enumerate() {
         h.demo.status.sleep = (i == 6).then_some(37);

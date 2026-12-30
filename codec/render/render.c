@@ -28,6 +28,12 @@ struct rnd {
 
 // Set only for the duration of a call. Each allocation belongs to one song.
 static rnd_t *active;
+bool rnd_cancelled(void)
+{
+    if (!active || !active->opt.cancelled) return false;
+    const rnd_options *o = &active->opt;
+    return o->cancelled(o->cancel_user ? o->cancel_user : o->user) != 0;
+}
 static int patience;            // Pieces of work until decoder_continue says no; negative: never
 bool decoder_continue(void)
 {
@@ -96,8 +102,7 @@ static bool start(rnd_t *r)
     return true;
 }
 
-rnd_t *rnd_open_with(int kind, const uint8_t *bytes, size_t len, unsigned song, unsigned rate,
-                     const rnd_options *options)
+static const decoder_ops_t *select_ops(int kind, const uint8_t *bytes, size_t len, const char *name)
 {
     static const decoder_ops_t *const ops[] = {
         [RND_XMP] = &xmp_ops,
@@ -108,29 +113,41 @@ rnd_t *rnd_open_with(int kind, const uint8_t *bytes, size_t len, unsigned song, 
         [RND_SDAT] = &sdat_ops,
         [RND_GSF] = &gsf_ops,
         [RND_PSF] = &psf_ops,
+        [RND_USF] = &usf_ops,
     };
-    rnd_options o = options ? *options : (rnd_options){0};
-    if (!o.budget || o.budget > 32 << 20) o.budget = 32 << 20;
-    if (o.why) *o.why = RND_DAMAGED;
-    if (kind < 1 || (size_t)kind >= sizeof(ops)/sizeof(*ops) || !ops[kind] || (bytes && !len) || (!bytes && !o.open) ||
-        len > MAX_INPUT || song > UINT16_MAX || rate < 8000 || rate > 96000) return NULL;
+    if (kind < 1 || (size_t)kind >= sizeof(ops)/sizeof(*ops)) return NULL;
     // Imago Orpheus and id Software use the same suffix.
-    const char *ext = o.name ? strrchr(o.name,'.') : NULL;
+    const char *ext = name ? strrchr(name,'.') : NULL;
     if (kind == RND_XMP && bytes && ext && !strcasecmp(ext,".imf") &&
         (len < 64 || memcmp(bytes+60,"IM10",4))) kind = RND_VGM;
+    const decoder_ops_t *selected = ops[kind];
+    if (kind == RND_XMP && bytes && len >= 16 && (!memcmp(bytes,"HVL",3) || !memcmp(bytes,"THX",3))) selected = &hively_ops;
+    if (kind == RND_XMP && bytes && len >= 32 &&
+        (!memcmp(bytes,"SMOD",4) || !memcmp(bytes,"FC14",4) || !memcmp(bytes,"COSO",4) || !memcmp(bytes,"TFMX",5)))
+        selected = &hippel_ops;
+    if (kind == RND_XMP && bytes && len >= 512 &&
+        (!memcmp(bytes,"TFMX-",5) || !memcmp(bytes,"TFMX ",5) || !memcmp(bytes,"TFHD",4)))
+        selected = &tfmx_ops;
+    return selected;
+}
+
+rnd_t *rnd_open_with(int kind, const uint8_t *bytes, size_t len, unsigned song, unsigned rate,
+                     const rnd_options *options)
+{
+    rnd_options o = options ? *options : (rnd_options){0};
+    // Only the New-family USF decoder needs a larger arena. Its caller gates the machine.
+    const size_t ceiling = (kind == RND_USF ? 48u : 32u) << 20;
+    if (!o.budget || o.budget > ceiling) o.budget = ceiling;
+    if (o.why) *o.why = RND_DAMAGED;
+    const decoder_ops_t *selected = select_ops(kind, bytes, len, o.name);
+    if (!selected || (bytes && !len) || (!bytes && !o.open) ||
+        len > MAX_INPUT || song > UINT16_MAX || rate < 8000 || rate > 96000) return NULL;
     rnd_t *r = o.budget < sizeof(rnd_t) ? NULL : resize(&o, NULL, 0, sizeof(*r));
     if (!r) {
         if (o.why) *o.why = RND_MEMORY;
         return NULL;
     }
-    *r = (rnd_t){.opt = o, .ops = ops[kind], .rate = rate, .used = sizeof(*r)};
-    if (kind == RND_XMP && bytes && len >= 16 && (!memcmp(bytes,"HVL",3) || !memcmp(bytes,"THX",3))) r->ops = &hively_ops;
-    if (kind == RND_XMP && bytes && len >= 32 &&
-        (!memcmp(bytes,"SMOD",4) || !memcmp(bytes,"FC14",4) || !memcmp(bytes,"COSO",4) || !memcmp(bytes,"TFMX",5)))
-        r->ops = &hippel_ops;
-    if (kind == RND_XMP && bytes && len >= 512 &&
-        (!memcmp(bytes,"TFMX-",5) || !memcmp(bytes,"TFMX ",5) || !memcmp(bytes,"TFHD",4)))
-        r->ops = &tfmx_ops;
+    *r = (rnd_t){.opt = o, .ops = selected, .rate = rate, .used = sizeof(*r)};
     active = r;
     patience = -1;
     decoder_t *self = NULL;
@@ -207,7 +224,11 @@ static int render(rnd_t *r, int32_t *out, int frames)
             memcpy(r->buf[0], r->buf[r->index], 8);
             r->index = 0;
             r->valid = 1;
-            if (fill(r, 1) <= 0) memcpy(r->buf[1], r->buf[0], 8);
+            // Extend the last sample only at a clean end. A failed decoder must not keep
+            // returning the same sample forever while the resampler waits for its neighbour.
+            int next = fill(r, 1);
+            if (next < 0) return done ? done : -1;
+            if (!next) memcpy(r->buf[1], r->buf[0], 8);
         }
         if (out) for (int ch = 0; ch < 2; ch++) {
             int64_t a = r->buf[r->index][ch], b = r->buf[r->index + 1][ch];
@@ -225,6 +246,7 @@ int rnd_read(rnd_t *r, int32_t *stereo, int frames)
     if (!r || !stereo || frames < 0 || frames > INT32_MAX / 8 || !r->d.priv) return -1;
     active = r;
     int n = render(r, stereo, frames);
+    if (r->ops == &usf_ops && r->d.io_failed) n = -1;
     active = NULL;
     return n;
 }
@@ -240,6 +262,7 @@ static void land(rnd_t *r, uint64_t native)
 int rnd_approach(rnd_t *r, uint64_t frame, int work)
 {
     if (!r || !r->d.priv || frame > (uint64_t)r->rate * 86400) return -1;
+    if (r->ops == &usf_ops && r->d.io_failed) return -1;
     if (r->info.frames && frame > r->info.frames) frame = r->info.frames;
     active = r;
     patience = work;
@@ -247,9 +270,11 @@ int rnd_approach(rnd_t *r, uint64_t frame, int work)
     // Close before it: with sound, then nothing of it is lost.
     if (frame < r->pos || frame - r->pos > r->rate / 4) {
         uint64_t to = frame * r->native / r->rate, got = r->d.ops->seek(&r->d, to);
-        land(r, got);
         if (r->d.io_failed || got > to) result = -1;
-        else if (frame - r->pos > r->rate / 4) result = 0;
+        else {
+            land(r, got);
+            if (frame - r->pos > r->rate / 4) result = 0;
+        }
     }
     while (result == 1 && frame > r->pos) {
         int n = frame - r->pos > 4096 ? 4096 : (int)(frame - r->pos);

@@ -34,6 +34,7 @@ typedef struct {
     uint64_t fade_from;         // Already unrolled loops: the fade starts here, 0 for none
     uint8_t passes;             // Of a finite loop
     bool looped, back;
+    bool xmi_loop;              // Explicit timed XMIDI section, possibly under half a second
     bool failed;                // Out of memory
     bool count;                 // Only measure
     uint32_t notes;
@@ -66,6 +67,8 @@ static inline void tempo_change(tempo_map_t *t, uint32_t tick, uint64_t per)
 }
 
 enum { SMF_NONE, SMF_OK, SMF_BAD };
+// Select one EVNT without loading all the other songs in a catalogue.
+int xmi_read(decoder_t *d, seq_t *q, track_info_t *info);
 // Parsers of a whole file in memory. SMF_NONE: some other format.
 int dos_parse(const uint8_t *p, uint32_t n, seq_t *q, track_info_t *info, unsigned song);
 int smf_parse(const uint8_t *p, uint32_t size, seq_t *q, track_info_t *info);

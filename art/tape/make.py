@@ -19,7 +19,7 @@ from signs import Big, starter, star, tint
 # what lies where: the same numbers as `skin::at` and the RIM of the theme's file
 RIM = (3, 3, 4, 5)
 PLATE, THING, ROOM, SIDE = 1, 2, 8, 32
-MATERIAL, DARK = 0xDBCFB1, 0x193D43                     # the plate, and the things that are dark
+MATERIAL, DARK = 0xD7CBAD, 0x193D43                     # the plate, and the things that are dark
 
 MAP = '''
 uniform int page, form; uniform vec3 half_; uniform float high, big;
@@ -82,7 +82,7 @@ void skin(int id, vec3 p, inout vec3 n, inout Skin s) {{
         }}
         if (p.z > 34. && p.z < 77. && p.x > 10. && p.x < 310.) paper(p, 0xFFF7E2,s);
         float r = length(p.xz - vec2(160,134));
-        if (abs(r - 47.5) < 2.) satin(p,0xCFB892,.28,s);
+        if (abs(r - 47.5) < 2.) satin(p,0xB7A78B,.46,s);
     }}
     if (id == 1 && page == 2 && p.z < 200. && p.z > 28. && p.x >= 7. && p.x < 313.) {{
         paper(p,0xFFFAE8,s);
@@ -105,22 +105,22 @@ void skin(int id, vec3 p, inout vec3 n, inout Skin s) {{
             float r = length(p.xz - half_.xz);
             if (half_.x>20.) {{
                 if (r > 40.) {{
-                    satin(p,0xDEC497,.3,s);
-                    if (r < 41. || abs(r-43.0)<.55) s.rgb *= .15;
+                    satin(p,0xD8CAAC,.43,s);
+                    if (r < 41.3) s.rgb *= .22;
                     if (r > 44.2) s.rgb *= .48;
                 }} else {{
-                    paint(p,0xCC3411,1.,s);
-                    s.rough = .27;
+                    paint(p,0xB03519,1.,s);
+                    s.rough = .44;
                     if (r > 37.8) s.rgb *= .60;
                     float u = smoothstep(29., 38., r);
-                    n = normalize(n + vec3(p.x - half_.x,0.,p.z - half_.z) * (.009 + .005*u));
+                    n = normalize(n + vec3(p.x - half_.x,0.,p.z - half_.z) * (.004 + .008*u));
                 }}
             }} else s.rough = .33;
         }}
         if (form == 2 && p.z > 57.) s.rgb *= .47;
         if (form == 2 && p.z > 56. && p.z <= 57.) s.rgb *= 1.25;
-        if (form == 2 && p.z > 48. && p.z < 54. && abs(p.x-half_.x)<18.)
-            s.rgb *= mod(p.z,3.) < 1.? .37:1.08;
+        if (form == 2 && p.z > 48. && p.z < 54. && abs(p.x-half_.x)<20.)
+            s.rgb *= mod(p.z,3.) < 1.? .42:(mod(p.z,3.) < 2.? 1.23:1.);
     }}
     n = normalize(n + (vec3(noise(p * 1.7), 0, noise(p * 1.7 + 9.)) - vec3(.5, 0, .5)) * .10);              // the grain of the mould
 }}
@@ -145,7 +145,7 @@ def draw(rays):
     for name, r, high in (('BIG', 45, 0.), ('BIG_DOWN', 45, -3.), ('ROUND', 11, .4), ('ROUND_DOWN', 11, -1.6), ('KNOB', 6, 1.)):
         g.sprite(name, t.thing(THING, 2 * r, 2 * r, (3, 3, 5, 5), form=1, half_=(float(r), 3., float(r)), high=high, tone=linear(0xCD3918 if r >= 11 else 0x643423)), **small)
     for name, height in [('SIDE', .8), ('SIDE_DOWN', -3.)]:
-        g.sprite(name, t.thing(THING, 66, 64, (5, 5, 5, 5), form=2, half_=(33., 3., 32.), high=height, tone=linear(0xF6EACE)), **small)
+        g.sprite(name, t.thing(THING, 66, 64, (5, 5, 5, 5), form=2, half_=(33., 3., 32.), high=height, tone=linear(0xF0E4C6)), **small)
     g.sprite('FADER', t.thing(THING, 21, 13, RIM, half_=(10.5, 2.5, 6.5), high=1.4, tone=linear(DARK)), **small)
     for name, r in dict(TAB_ON=0x183F48, TAB=0xE4D3B2, TAB_DOWN=0xCBAB7A).items():
         top = 1 if name == 'TAB_ON' else 5

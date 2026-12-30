@@ -657,6 +657,10 @@ impl Gauge {
             let [n, linked, home, lid, network, tls, other] = crate::pc::counts();
             if n > 0 {
                 writeln!(t, "PC link: {n} requests, {linked} connected; ended: HOME {home}, lid {lid}, network {network}, TLS {tls}, other {other}")?;
+                let detail = crate::pc::network_failure();
+                if detail != 0 {
+                    writeln!(t, "PC link: last network stage {} code {}", detail >> 16, detail as i16)?;
+                }
             }
         }
         if self.spent[2] != 0 {

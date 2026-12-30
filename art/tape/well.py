@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw, ImageFilter
 K = 4
 INK, DEEP, BLACK = '#203841', '#152930', '#0f181c'
 RIM, MILK, LIGHT = '#bcab89', '#f6ebcd', '#fffceb'
-STRIPES = ('#df4820', '#efaa34', '#216365')
+STRIPES = ('#c74b24', '#dfa141', '#346165')
 
 
 class Part:
@@ -163,8 +163,10 @@ def shell():
     p.box(36, 45, 21, 24, INK, 2)
     p.shape([(39,65),(44,49),(49,49),(54,65),(50,65),(49,62),(44,62),(43,65)], MILK)
     p.shape([(45,59),(46.5,53),(48,59)], INK)
-    # The pencil crosses the old duration on the end of the label.
-    p.line([(225, 72), (241, 71), (231, 73), (240, 73)], '#847157', .75)
+    # A ruled card, with a corner to lift the label. Keep the title area clear.
+    p.line([(62,73),(242,73)], '#dcc9a5', .75)
+    p.shape([(239,40),(248,40),(248,49)], '#e7d6b6')
+    p.line([(239,40),(248,49)], '#c6b38d', .75)
     for x in (25, 254):
         for y in (41, 174):
             p.screw(x, y, 3, x*.71+y)
@@ -180,11 +182,16 @@ def shell():
     p.box(41,89.5,198,65,BLACK,8)
     p.box(43,91,194,63,(28,56,65,24),7)
     p.box(44,92,192,61,(21,43,52,12),6)
+    # Shadow cast by the lip of the viewing slit.
+    for j in range(5):
+        p.line([(46-j/2,91+j),(234+j/2,91+j)], (11,26,31,100-18*j),1)
     p.line([(40,119),(40,97),(43,92),(48,89),(115,89)],'#f6ffff',1)
     p.line([(40,139),(40,106)],'#a5cac8',1)
     p.line([(154,156),(231,156),(236,154),(239,150)],'#dfeadf',1)
     for x in range(125, 156, 5):
-        p.box(x, 91, 1, 6 if x == 140 else 3, MILK)
+        p.box(x, 91, 1, 6 if x == 140 else 3, '#dddebe')
+    for i in range(-3,4):
+        p.box(139.5+i*5, 147 if i==0 else 149, 1, 6 if i==0 else 4, '#b5c1aa')
     p.shape([(35,181), (48,158), (232,158), (245,181)], '#ad9266')
     p.shape([(36,181), (49,159), (231,159), (244,181)], MILK)
     p.box(46, 162, 188, 20, '#595850', 3)
@@ -197,10 +204,10 @@ def shell():
     p.line([(198,154),(229,154),(233,152)],'#aaa994',.75)
     p.screw(140, 155, 3.2)
     # The same strip of daylight crosses two different fields under the lid.
-    p.shape([(60,91),(81,91),(46,152),(43,149),(43,122)],(233,249,255,56))
+    p.shape([(60,91),(81,91),(46,152),(43,149),(43,122)],(233,249,255,37))
     p.shape([(86,91),(90,91),(54,154),(50,154)],(225,248,255,37))
     p.shape([(187,91),(208,91),(172,154),(151,154)],(223,245,253,23))
-    p.shape([(215,91),(217,91),(181,154),(179,154)],(226,250,255,48))
+    p.shape([(215,91),(217,91),(181,154),(179,154)],(226,250,255,30))
     p.line([(63,89),(84,89)],LIGHT,1.75)
     p.line([(143,155),(178,155)],'#fffde6',1)
     for x in [31, 229]:
@@ -263,6 +270,11 @@ def reel():
             p.line([at(3,-1),at(8,-1)], '#c9c3a8', .75)
             p.disc(*at(12,7),1.6,'#6f6651')
     p.disc(20,20,2,LIGHT)
+    # One pick-up mark, the other pockets are punched through the flange.
+    for k in (0,1,2,4,5):
+        x,y=20+14*cos(pi*k/3),20+14*sin(pi*k/3)
+        p.disc(x,y,1.7,'#a79a7b')
+        p.disc(x,y,1.15,INK)
     p.disc(6,20,2.8,'#90311d')
     p.disc(6,20,2.1,'#ff5b20')
     p.disc(5.5,19.5,.9,'#ffb34b')
@@ -274,11 +286,11 @@ def winding():
     p.disc(42,42,41,'#8c4e30')
     p.disc(42,42,40.2,'#221512')
     for i in range(39, 0, -1):
-        p.disc(42,42,i,['#301a13','#683b26','#3d2117','#48231b','#59321e'][i%5])
+        p.disc(42,42,i,['#35211c','#4a3024','#39231e','#442a20','#4b2e22','#34211c','#492d24'][(i*i+3*i+1)%7])
     # Short, unevenly spaced bands where the pack was wound again.
     for a, start, stop in [(0.,24,39),(.24,20,33),(2.5,28,39),(4.8,20,37)]:
         for r in range(start,stop,2):
-            p.d.arc([p.xy(42-r,42-r),p.xy(42+r,42+r)],a*180/pi,a*180/pi+23,'#996347',K//2)
+            p.d.arc([p.xy(42-r,42-r),p.xy(42+r,42+r)],a*180/pi,a*180/pi+19,'#71503a',K//2)
     return p.grain(1.3)
 
 
@@ -308,19 +320,27 @@ def jacket():
 
 def insert():
     p = Part(106,106)
-    p.box(0,0,106,106,'#f9dda1')
-    p.stripes(0,10,106,6)
-    p.box(0,83,106,23,'#de7841')
-    p.box(8,29,90,57,INK,5)
-    p.box(13,34,80,36, MILK,3)
-    p.stripes(13,42,80,3)
-    p.box(20,52,66,16,DEEP,7)
-    p.box(43,56,20,8,'#ae8359')
-    for x in (29,77):
-        p.disc(x,60,6,MILK)
-        p.disc(x,60,3,INK)
-    p.shape([(21,85),(26,74),(80,74),(85,85)],BLACK)
-    p.box(0,96,106,2,MILK)
+    # A screen-printed J-card. Four inks reversed out of warm uncoated stock.
+    stock, clay, gold, pine, night = '#f8e8c6','#bf522f','#e3a33f','#35706b','#21383e'
+    p.box(0,0,106,106,stock)
+    p.box(5,6,96,84,gold,1)
+    p.disc(65,41,24,clay)
+    for j in (30,35,39,42,44):
+        p.line([(6,j),(100,j)],stock,1)
+    p.shape([(5,26),(17,34),(29,47),(40,52),(56,44),(68,48),(88,31),(101,38),(101,90),(5,90)],pine)
+    p.shape([(5,42),(13,45),(30,58),(61,58),(76,53),(93,50),(101,46),(101,90),(5,90)],night)
+    # Ribbon of light on the water, shaped like a loose length of tape.
+    p.shape([(32,58),(86,58),(65,60),(46,61),(43,63),(74,67),(88,72),(86,76),
+             (70,81),(61,84),(60,90),(13,90),(20,84),(46,79),(69,75),(75,72),
+             (69,69),(35,64),(33,62),(42,60)],stock)
+    for x,y,w in ((17,67,9),(23,70,21),(53,65,7),(76,62,12),(82,82,15)):
+        p.box(x,y,w,1,gold)
+    for x,h in ((10,15),(15,11),(89,14),(95,19)):
+        for dy in (0,3,6):
+            p.shape([(x,55-h+dy),(x-h/5,65-h+dy),(x+h/5,65-h+dy)],night)
+    p.box(5,94,56,4,clay)
+    p.box(63,94,19,4,gold)
+    p.box(84,94,17,4,pine)
     return p.im.resize((100,100),Image.Resampling.LANCZOS)
 
 

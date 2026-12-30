@@ -7,7 +7,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
-import box as B, lines, paint, shape, word    # noqa: E402
+import box as B, intro, lines, paint, shape, word    # noqa: E402
 import pack                      # noqa: E402
 
 
@@ -52,7 +52,9 @@ def solids():
     """All parts, all their triangles where they stand, and those that never move"""
     parts = {k: f().arrays() for k, f in B.PARTS.items()}
     placed = {k: p + B.AT.get(k, 0) for k, (p, *_) in parts.items()}
-    return parts, np.concatenate(list(placed.values())), np.concatenate([p for k, p in placed.items() if k != 'DRUM'])
+    # Parts with their own pivot are drawn by the live mesh pass. A fixed silhouette
+    # over the winding key cuts through the brass as soon as it starts turning.
+    return parts, np.concatenate(list(placed.values())), np.concatenate([p for k, p in placed.items() if k not in B.AT])
 
 
 def group(parts, whole, rays):
@@ -61,8 +63,12 @@ def group(parts, whole, rays):
     g.texture('ROOM', paint.room(), fmt='rgb565', smooth=True)
     g.texture('GOLD', paint.room((1.0, .82, .60)), fmt='rgb565', smooth=True)
     g.sprite('NAME', word.picture(), fmt='rgba5551', dither=False)
+    first, last = word.reflection()
+    g.sprite('THREE_FIRST', first, fmt='rgba5551', dither=False)
+    g.sprite('THREE_LAST', last, fmt='rgba5551', dither=False)
     # across a drawn line: clear, light, clear
     g.texture('LINE', np.clip(1.6 - np.abs(np.arange(16) - 7.5) / 5, 0, 1)[:, None].repeat(8, 1) ** 1.5, fmt='a8')
+    intro.pictures(g)
     dark = np.array((.30, .22, .24))                    # where no light comes in, it is warm and not black
     for name, (p, n, uv, c) in parts.items():
         open_ = shape.shade(p, n, p if name in B.AT else whole, rays)[..., None]
@@ -73,13 +79,13 @@ def group(parts, whole, rays):
     g.save()
 
 
-def drawing(whole, still, sheet, key):
-    """`still`: triangles of what does not turn; `sheet`, `key`: those of the tune sheet and the key"""
+def drawing(whole, still, sheet):
+    """`still`: triangles of what does not turn; `sheet`: triangles of the tune sheet"""
     cam = Camera(whole)
     away = cam.screen(whole)[..., 2]
     seen = lines.Seen(cam, whole, away.min(), EYES)
-    runs, edge = lines.runs(seen, key), lines.outline(seen, still)
-    print(f'distance {away.min():.1f} to {away.max():.1f}, {len(runs)} lines with {sum(map(len, runs))} points, {len(edge)} pieces of outline')
+    edge = lines.outline(seen, still)
+    print(f'distance {away.min():.1f} to {away.max():.1f}, {len(edge)} pieces of outline')
     num = lambda v: f'{v:.5f}'
     dots = lambda p, scale: ', '.join('[' + ', '.join(str(round(v * k)) for v, k in zip(q, scale)) + ']' for q in p)
     rs = '// SPDX-License-Identifier: MIT\n//! Written by `art/face/make.py`.\n#![cfg_attr(rustfmt, rustfmt::skip)]\nuse ft_draw::{Camera, Mat};\n\n'
@@ -87,9 +93,7 @@ def drawing(whole, still, sheet, key):
     rs += f'    fov: {num(2 * np.arctan(1 / cam.f))}, near: 30., far: 90., glass: {num(away.min())}, eyes: {EYES},\n}};\n'
     for k, v in B.AT.items():
         rs += f'pub const {k}_AT: [f32; 3] = [{", ".join(num(q) for q in y_up(v))}];\n'
-    rs += '/// Lines: x, y, z in 1/16 of a point, and the thousandth of a second when the pen passes\npub const LINES: &[&[[i16; 4]]] = &[\n'
-    rs += ''.join(f'    &[{dots(r, (16, 16, 16, 1))}],\n' for r in runs) + '];\n'
-    rs += '/// The same for the name, from its upper left corner\npub const NAME: &[&[[i16; 4]]] = &[\n'
+    rs += '/// Letter strokes in sixteenths of a point from top left, followed by milliseconds\npub const NAME: &[&[[i16; 4]]] = &[\n'
     rs += ''.join(f'    &[{dots(r, (16, 16, 16, 1))}],\n' for r in lines.name()) + '];\n'
     rs += '/// Where the box ends and the ground begins: x, y, z at both ends of every piece\npub const EDGE: &[[[i16; 3]; 2]] = &[\n'
     rs += ''.join(f'    [{dots(e, (16, 16, 16))}],\n' for e in edge) + '];\n'
@@ -102,4 +106,4 @@ if __name__ == '__main__':
     parts, whole, still = solids()
     if 'lines' not in sys.argv:
         group(parts, whole, 8 if 'quick' in sys.argv else 64)
-    drawing(whole, still, parts['CARD'][0], parts['KEY'][0] + B.KEY_AT)
+    drawing(whole, still, parts['CARD'][0])

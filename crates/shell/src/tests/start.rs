@@ -102,6 +102,24 @@ fn the_first_index_preserves_the_plug_and_the_sleep_timer() {
     }
 }
 #[test]
+fn the_first_index_keeps_the_owners_choice_to_play_on_speakers() {
+    let mut b = Bench::on(music(3, 4, 30_000));
+    b.p.ui.happened(Happened::Plug(true));
+    b.until("view", |b| b.view().is_some());
+    b.fake.now.fetch_add(1_100_000, Relaxed);
+    b.wish(Intent::Set(Setting::PauseOnUnplug, 0));
+    b.wish(Intent::PlayAll(Shelf::Songs, false));
+    assert!(!b.shown().loaded);
+    b.happens(Happened::Plug(false));
+    b.until("library", |b| b.shown().loaded);
+    b.run(500);
+    assert!(!b.w.pause_on_unplug && b.loud);
+    b.happens(Happened::Plug(true));
+    b.run(1_100);
+    b.happens(Happened::Plug(false));
+    assert!(b.loud && b.p.ui.playing());
+}
+#[test]
 fn sleep_cancels_a_play_all_waiting_for_the_first_index() {
     let mut b = Bench::on(session(false));
     b.until("view", |b| b.view().is_some());
@@ -408,12 +426,18 @@ fn codec_change_preserves_the_card() {
         assert_eq!(b.title(), "Song 1-1");
         b.leave()
     };
-    let magic = if ft_media::ALL_CODECS { b"FTL1" } else { b"FTLF" };
+    let magic = if ft_media::ALL_CODECS {
+        b"FTL1"
+    } else if ft_media::EXTENDED_AUDIO {
+        b"FTLA"
+    } else {
+        b"FTLF"
+    };
     // A valid footer of the opposite edition. Reopening our own footer must skip the second scan.
     let m = make();
     let mut index = m.read(INDEX, 1 << 20).unwrap();
     let at = index.windows(4).rposition(|w| w == magic).unwrap();
-    index[at + 3] ^= b'1' ^ b'F';
+    index[at + 3] = if magic == b"FTL1" { b'A' } else { b'1' };
     let n = index.len() - 4;
     let sum = ft_base::crc32(0, &index[at..n]);
     index[n..].copy_from_slice(&sum.to_le_bytes());
@@ -424,6 +448,7 @@ fn codec_change_preserves_the_card() {
         let mut b = Bench::ready(m.clone());
         b.until("library and lists", |b| b.shown().listed && b.shown().status().scan.is_none());
         b.run(5_000);
+        assert!(!b.trouble().contains("index:"), "{}", b.trouble());
         let opened = b.fake.opened.lock().unwrap();
         assert_eq!(opened.iter().filter(|p| *p == SCAN).count(), scans);
         drop(opened);

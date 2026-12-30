@@ -145,7 +145,7 @@ impl Screens {
             }
             Duty::Upper => {
                 self.sound(Touch::On);
-                out.push(Intent::Set(Setting::Upper, (m.setting(Setting::Upper).clamp(0, 2) + 1) % 3));
+                out.push(Intent::Set(Setting::Upper, (m.setting(Setting::Upper).clamp(0, 3) + 1) % 4));
             }
             _ => {
                 if let Some(thing) = d.thing() {

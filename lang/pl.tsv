@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Koło
 98188795	Scene	Scena
 2d744d74	Cover	Okładka
 340bd0fa	Spectrum	Widmo
+918559b0	Spectrogram	Spektrogram
 cf44c376	Bass	Basy
 11a8c3ba	Treble	Soprany
 295ca464	Vocal	Wokal
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	Dalej o 5 s
 8075716e	Search	Szukaj
 3afc8b1c	Screens off	Wyłącz ekrany
 ea86cb6b	Play on startup	Graj przy starcie
+6d399eb8	Pause on unplug	Pauza po odłączeniu
+e8568dca	Headset remote	Przyciski słuchawek
 ce22a94c	Music	Muzyka
 dbdf6da9	Rescan card	Wczytaj kartę
 71d9be88	Toy leaflets	Instrukcje zabawek
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} artysta|{0} artystów|{0} artystów
 1c2e4bb0	Too much for this 3DS: the sound skips	Dźwięk się zacina: 3DS jest przeciążony
 7205b718	No sound: restart the app	Brak dźwięku: uruchom aplikację ponownie
 65e57abc	Paused: headphones unplugged	Pauza: odłączono słuchawki
+ee30a704	Mic for buttons · No recording	Mikrofon do przycisków · Bez nagrania
+12a132e1	Headset remote unavailable.	Przyciski słuchawek niedostępne.
 129b1184	Paused: closed without headphones	Pauza: zamknięto bez słuchawek
 371743e5	Unpacking · {0}%	Rozpakowywanie · {0}%
 7aa8ca53	Going to {0} · {1}%	Przejście do {0} · {1}%
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Dotknij soczewki, aby zajrzeć do środka
 85a7ef89	The last disc has the photos from the disposable camera	Na ostatnim krążku są zdjęcia z aparatu
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Znajdź PC
+0832f58e	Pair PC	Sparuj PC
+216e86d7	Choose a PC	Wybierz PC
+4333ef88	Compare the codes.	Porównaj kody.
+ace2db44	Approve on the PC.	Zatwierdź na PC.
+4b5e8700	Saving pairing	Zapisywanie parowania
+c50f5a23	A  Retry	A  Ponów
+b7f05159	A  Match	A  Zgodne
+312da348	Not a PC link QR code.	To nie QR do łączenia z PC.
 05024610	Check PC address	Sprawdź adres PC
 bfa0f815	PC address	Adres PC
 a2755184	Finding a PC	Szukanie PC…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Sparowano z innym PC
 8111edb9	PC check failed	Błąd kontroli PC
 94ba738f	Link error	Błąd łącza
 fb9bec77	Wi-Fi setup	Ustaw Wi-Fi
-e49f9f1d	Open Fliptune on PC	Otwórz Fliptune na PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Połącz
+1c67847a	Listen	Czekaj na 3DS
+f2476479	Pair SD	Sparuj SD
 6889b037	Same network as PC	Ta sama sieć co PC
 fe0a355a	Enter PC address	Wpisz adres PC
 08a4a8a1	Check paired PC	Sprawdź sparowany PC
 eff1bcbd	Then, on the PC	Na PC po wznowieniu
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Synchronizacja plików
 4bc1c654	Wake PC	Obudź PC
 f9fe4959	Restart Fliptune	Uruchom Fliptune ponownie
 8a09d020	Restart PC app	Otwórz znów aplikację PC
@@ -403,11 +414,9 @@ fed499df	Check SD card	Sprawdź kartę SD
 22d7b86d	Reading pairing	Odczyt parowania…
 f1132893	Paired PC	Sparowany PC
 d9ee79f0	Same network	Ta sama sieć
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Szuflada
 57ad8996	Tap the router	Dotknij routera
 8d26e267	Tap Connect	Dotknij „Połącz”
-4fbe3254	Open PC app	Otwórz aplikację PC
 4799fe2c	Put SD in PC	Włóż SD do PC
 d98cfe06	SD back in 3DS	SD znów do 3DS
 f99456db	Turn 3DS on	Włącz 3DS
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Porównanie list…
 20db550d	Waiting for files	Czekam na pliki…
 53107237	Song missing	Brak utworu
-1d2ead66	PC app · Connect	Aplikacja PC · Connect
 dfc1a913	Now playing	Teraz gra
 e0c1e7b6	Turn on sharing	Włącz udostępnianie
 51303b8e	No song	Brak utworu
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Odtwarza muzykę z karty SD
 e0a01031	Typeface	Czcionka
 c687d808	Dots	Piksele
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Nowa płyta · Ustawienia / Dźwięk
+fa98ae58	Stop	Zatrzymaj
+c456e66d	Random	Losowo
+37502d68	Credits Room	Sala twórców
+449dec83	E  All together	E  Wszyscy razem
+b1efa2bc	A  Electric piano	A  Pianino elektryczne
+3d046676	B  Guitar & cello	B  Gitara i wiolonczela
+458a93f5	C  Clarinet	C  Klarnet
+3466cce6	D  Synth & chip	D  Syntezator i chip
+3f6b8706	F  Music box solo	F  Pozytywka
+cb0c3dee	Thank you for listening.	Dzięki za wysłuchanie.
+0f5fd2d6	Keep listening :)	Słuchaj dalej :)
+60d13910	Created by	Autor
+eaacb5da	Title	Tytuł
+a09d829a	A Light Left On	Światło wciąż się pali
+521acec4	System	System
+bb2e7917	Video	Wideo
+2388c6fc	Fonts	Czcionki
+681e6913	Select	Wybierz
+cfd9f316	{0} selected	Wybrano {0}

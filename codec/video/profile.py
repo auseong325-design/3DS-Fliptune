@@ -37,7 +37,7 @@ def count(b):
 for size,fps,codec in [("320x240",24,"mpeg4"),("320x240",30,"mpeg4"),("400x240",24,"mpeg4"),("400x240",30,"mpeg4"),("800x240",24,"mpeg4"),("400x480",24,"mpeg4"),
                        ("256x144",24,"libx264"),("400x224",24,"libx264"),("400x240",24,"libx264"),("320x240",30,"libx264"),("256x192",15,"mjpeg"),("320x240",24,"mjpeg"),
                        ("400x240",24,"mjpeg"),("320x240",24,"flv")]:
-    if codec == "libx264" and os.environ.get("FT_CODECS", "free") == "free":
+    if codec == "libx264" and os.environ.get("FT_CODECS", "free") != "all":
         print("skip software H.264", size, fps, "(requires FT_CODECS=all)")
         continue
     opt={"mpeg4":" -q:v 5","flv":" -q:v 5","mjpeg":" -pix_fmt yuvj422p -q:v 4","libx264":" -profile:v baseline -refs 1 -crf 21"}[codec]

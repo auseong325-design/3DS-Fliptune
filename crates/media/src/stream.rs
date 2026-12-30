@@ -7,6 +7,10 @@ use crate::second::*;
 use ft_base::Window;
 pub(crate) mod bank;
 pub(crate) mod compressed;
+mod console;
+#[cfg(test)]
+mod console_tests;
+mod hps;
 mod nx;
 pub(crate) mod pair;
 mod repeat;
@@ -588,7 +592,8 @@ fn game(s: File, index: u8, probe: bool) -> Res<Track> {
         return Err(Error::TooBig);
     }
     let key = read::<4>(s, 0)?;
-    let mut h = Head { w: Window::new(s, 8192), big: false };
+    // HPS indexing visits many scattered 32-byte headers before playback.
+    let mut h = Head { w: Window::new(s, if &key == b" HAL" { 512 } else { 8192 }), big: false };
     let mut a = Layout::default();
     match &key {
         b"RSTM" | b"CSTM" | b"FSTM" | b"RWAV" | b"CWAV" | b"FWAV" => nintendo(&mut h, &key, index, &mut a)?,
@@ -600,7 +605,7 @@ fn game(s: File, index: u8, probe: bool) -> Res<Track> {
         b"STRG" | b"GRTS" => ast(&mut h, &mut a, key[0] == b'S')?,
         [128, 0, _, _] => adx(&mut h, &mut a)?,
         _ if other(&key) || matches!(h.d(8), Ok(0x80000001)) || matches!(h.d(16), Ok(0x80000001)) => {
-            return single::parse(&mut h, &key, probe)
+            return single::parse(&mut h, &key, index, probe)
         }
         _ => dsp(&mut h, &mut a)?,
     }
@@ -621,9 +626,7 @@ fn finish(a: Layout, end: u64) -> Res<Track> {
     if a.block != 0 && (a.spb == 0 || a.spb > 1 << 26 || a.spb.div_ceil(unit) * width > a.block) {
         return Err(Error::Bad("stream geometry"));
     }
-    let mut hist = [Ima::default(); 8];
-    for (v, c) in hist.iter_mut().zip(&a.channels) {
-        *v = c.init;
+    for c in &a.channels {
         let (p, k, _) = a.locate(c, a.total - 1)?;
         let need = k as u64 / unit as u64 * width as u64
             + if a.code == Code::Dsp { 2 + (k % 14 / 2) as u64 } else { width as u64 }
@@ -632,6 +635,9 @@ fn finish(a: Layout, end: u64) -> Res<Track> {
             return Err(Error::Short);
         }
     }
+    Ok(repeat::wrap(game_stream(&a)?, Box::new(Game::new(a))))
+}
+fn game_stream(a: &Layout) -> Res<Stream> {
     let ch = a.channels.len() as u32;
     let mut t = stream(Codec::Pcm, a.rate, ch, 16, Some(a.total as u64), 1024, 2048 * ch)?;
     t.pcm = Some(Format { kind: Kind::Int, bytes: 2, big_endian: false, channels: ch as u8 });
@@ -639,13 +645,18 @@ fn finish(a: Layout, end: u64) -> Res<Track> {
     t.extra.extend_from_slice(&a.start.to_le_bytes());
     t.extra.extend_from_slice(&a.end.to_le_bytes());
     t.extra.push(a.tracks.max(1));
-    let lanes = if a.block == 0 || a.block * ch >= 16384 { ch as usize } else { 1 };
-    Ok(repeat::wrap(
-        t,
-        Box::new(Game { a, at: 0, hist, marks: Vec::new(), cache: Vec::new(), lanes, held: [(0, 0); 8] }),
-    ))
+    Ok(t)
 }
 impl Game {
+    fn new(a: Layout) -> Self {
+        let ch = a.channels.len();
+        let lanes = if a.block == 0 || a.block * ch as u32 >= 16384 { ch } else { 1 };
+        let mut hist = [Ima::default(); 8];
+        for (v, c) in hist.iter_mut().zip(&a.channels) {
+            *v = c.init;
+        }
+        Self { a, at: 0, hist, marks: Vec::new(), cache: Vec::new(), lanes, held: [(0, 0); 8] }
+    }
     fn fetch(&mut self, s: File, c: usize, p: u64, n: usize) -> Res<&[u8]> {
         // 1024 frames of 16 bits are the most that is asked for at once
         let size = (16384 / self.lanes).max(4096);
@@ -667,14 +678,12 @@ impl Game {
         let k = (p - *base) as usize;
         Ok(&cache[k..k + n])
     }
-    fn run(&mut self, s: File, mut out: Option<&mut [u8]>) -> Res<Option<Packet>> {
+    fn run(&mut self, s: File, out: Option<&mut [u8]>) -> Res<Option<Packet>> {
         if self.at >= self.a.total {
             return Ok(None);
         }
         let n = (self.a.total - self.at).min(1024) as usize;
         let ch = self.a.channels.len();
-        let code = self.a.code;
-        let big = self.a.big;
         if out.as_ref().is_some_and(|b| b.len() < 2 * ch * n) {
             return Err(Error::Short);
         }
@@ -682,6 +691,14 @@ impl Game {
             self.marks.try_reserve(1).map_err(|_| Error::NoMemory)?;
             self.marks.push(self.hist);
         }
+        let at = self.at;
+        self.decode(s, out, n)?;
+        packet(2 * n * ch, at as u64, n as u32)
+    }
+    fn decode(&mut self, s: File, mut out: Option<&mut [u8]>, n: usize) -> Res<()> {
+        let ch = self.a.channels.len();
+        let code = self.a.code;
+        let big = self.a.big;
         let (unit, width) = code.shape();
         let mut states = self.hist;
         for (c, state) in states.iter_mut().enumerate().take(ch) {
@@ -750,9 +767,8 @@ impl Game {
             }
         }
         self.hist = states;
-        let at = self.at;
         self.at += n as u32;
-        packet(2 * n * ch, at as u64, n as u32)
+        Ok(())
     }
 }
 fn predict(code: Code, b: &[u8], i: usize, co: &[i16; 16], h: &mut Ima) -> i16 {

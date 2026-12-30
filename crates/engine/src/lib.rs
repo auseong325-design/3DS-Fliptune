@@ -62,6 +62,11 @@ pub trait Opener: Send {
 #[derive(Clone)]
 pub struct Patience(Arc<shared::Shared>);
 impl Patience {
+    /// Called from Cook, even while Feeder is already looking at the next song.
+    pub fn decoder_cancelled(&self) -> bool {
+        let turn = self.0.decoding.load(Relaxed);
+        turn != 0 && self.0.dead(turn)
+    }
     /// So much of a hundred is done, if that is worth telling. False: somebody has wished for something else; `Error::Stopped`
     /// is the answer then.
     pub fn tell(&self, part: Option<u8>) -> bool {

@@ -3,6 +3,17 @@
 #include "tags.h"
 #include <string.h>
 
+enum { LOG_LIMIT = 8 << 20, S98_DEVICES = 16 };
+// A standard VGM header has only one clock and AY variant per pair.
+typedef struct {
+    uint32_t hz;
+    uint8_t slot, second, pan, ym;
+} s98_device_t;
+typedef struct {
+    s98_device_t device[S98_DEVICES];
+    unsigned count;
+} s98_setup_t;
+
 // Transcribe once on open. The rack then sees its usual commands, including for
 // silent seeks, snapshots and the transition from the last loop into a fade.
 typedef struct {
@@ -16,7 +27,7 @@ static inline void put32(uint8_t *p, uint32_t x)
 }
 bool emit(log_t *l, unsigned cmd, unsigned a, unsigned b);
 bool elapse(log_t *l, uint32_t count, uint32_t num, uint32_t den);
-bool transcribe(decoder_t *d, track_info_t *info, uint8_t **file, uint32_t *size);
+bool transcribe(decoder_t *d, track_info_t *info, uint8_t **file, uint32_t *size, s98_setup_t *setup);
 uint8_t *log_space(log_t *l, unsigned n);
 bool mdx(log_t *l, track_info_t *info, const uint8_t *p, unsigned n);
 unsigned zx_kind(const char *ext);

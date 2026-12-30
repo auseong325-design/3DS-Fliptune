@@ -367,6 +367,7 @@ impl Worker {
             Order::Star(song, on) => self.books.marks.star(song, on),
             Order::Heard(song, when) => self.books.marks.heard(song, when),
             Order::Loud(song, loud) => self.books.marks.measured(song, loud),
+            Order::Jacket(request) => self.drawings.jackets.ask(request),
             Order::Save(state) => self.paper.state = Some(state),
             Order::Playing => self.paper.playing = true,
             Order::Find(question, text) => {
@@ -400,6 +401,9 @@ impl Worker {
         // A very early exit can precede the first opportunity to make the folder.
         _ = self.paper.folder(self.os.card(), &|| true);
         self.books.finish_changes(&*self.os);
+        if let Err(e) = self.drawings.jackets.finish(self.os.card(), &self.books.lib, self.os.console().new) {
+            self.os.log(&alloc::format!("cover choice: {e}"));
+        }
         let card = self.os.card();
         if let Err(e) = self.books.marks.save(card) {
             self.os.log(&alloc::format!("marks: {e}"));

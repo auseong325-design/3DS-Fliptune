@@ -224,6 +224,7 @@ pub struct Demo {
     pub shuffle: bool,
     pub repeat: u8,
     pub status: Status,
+    pub credits: crate::model::Credits,
     pub settings: [i32; Setting::ALL.len()],
     /// The owner's own setting of the equalizer
     pub gains: [i8; BANDS],
@@ -346,6 +347,7 @@ impl Demo {
         }
         settings[Setting::Opening as usize] = 2;
         settings[Setting::LidKeys as usize] = 1;
+        settings[Setting::PauseOnUnplug as usize] = 1;
         settings[Setting::Leaflets as usize] = 0xFFFF;
         let mut d = Demo {
             time: 72.0,
@@ -357,6 +359,7 @@ impl Demo {
             languages: Vec::from([1, 2]),
             shuffle: false,
             repeat: 0,
+            credits: Default::default(),
             status: Status {
                 date: Date { year: 2026, month: 12, day: 24, hour: 21, min: 14, sec: 0 },
                 battery: 4,
@@ -531,6 +534,15 @@ impl Demo {
                 let at = self.queue.iter().position(|q| Some(Kind::Song(q.song)) == song);
                 self.start(at.unwrap_or(0));
             }
+            Intent::PlayPicked(ref songs) if !songs.is_empty() => {
+                self.tape = false;
+                self.shuffle = false;
+                if self.repeat == 2 {
+                    self.repeat = 0;
+                }
+                self.queue = songs.iter().copied().map(one).collect();
+                self.start(0);
+            }
             Intent::PlaySide(ref songs, at) => {
                 self.queue = songs.iter().copied().map(one).collect();
                 self.start(at as usize);
@@ -605,6 +617,10 @@ impl Demo {
                     self.saved_queue = self.saved_queue.wrapping_add(1);
                 }
             }
+            Intent::SavePicked(ref name, ref picked) => {
+                let name = self.other_name(name, None);
+                self.lists.push(Group { name, songs: picked.clone() });
+            }
             Intent::ListName(i, ref name) => {
                 let name = self.other_name(name, Some(i));
                 if let Some(l) = self.lists.get_mut(i as usize) {
@@ -665,6 +681,7 @@ impl Demo {
             }
             Intent::Gains(g) => self.gains = g,
             Intent::Duty(b, d) => self.duties[b as usize] = d,
+            Intent::Credit(_) | Intent::Record(_) => {}
             Intent::Rescan => self.status.scan = Some((312, 1204)),
             _ => {}
         }
@@ -841,6 +858,9 @@ impl Demo {
     }
 }
 impl Model for Demo {
+    fn credits(&self) -> crate::model::Credits {
+        self.credits
+    }
     fn languages(&self) -> &[u8] {
         &self.languages
     }
@@ -861,6 +881,10 @@ impl Model for Demo {
     }
     fn picture(&self) -> Option<&[u8]> {
         self.picture.as_deref()
+    }
+    fn jacket(&self, album: bool) -> Option<(u64, bool)> {
+        let id = if album { self.now().album? } else { self.song()? };
+        Some((id as u64, false))
     }
     fn now(&self) -> Now<'_> {
         let Some(id) = self.song() else { return Now::default() };
@@ -1176,6 +1200,8 @@ pub fn notes() -> Vec<Note> {
         Note::Way(63, None),
         Note::Silent,
         Note::PlugOut,
+        Note::RemoteMic,
+        Note::RemoteUnavailable,
         Note::Lid,
         Note::CardFull,
         Note::CardLocked,

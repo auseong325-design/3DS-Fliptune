@@ -156,6 +156,7 @@ ce27a3e0	Wheel	轉盤
 98188795	Scene	場景
 2d744d74	Cover	封面
 340bd0fa	Spectrum	頻譜
+918559b0	Spectrogram	聲譜圖
 cf44c376	Bass	低音
 11a8c3ba	Treble	高音
 295ca464	Vocal	人聲
@@ -192,6 +193,8 @@ feb2028f	Forward 5 s	快轉5秒
 8075716e	Search	搜尋
 3afc8b1c	Screens off	關閉螢幕
 ea86cb6b	Play on startup	啟動時播放
+6d399eb8	Pause on unplug	拔下耳機時暫停
+e8568dca	Headset remote	耳機線控
 ce22a94c	Music	音樂
 dbdf6da9	Rescan card	重新掃描
 71d9be88	Toy leaflets	玩具說明書
@@ -278,6 +281,8 @@ fdf57905	{0} artist|{0} artists	{0}位歌手
 1c2e4bb0	Too much for this 3DS: the sound skips	這台主機播放此檔案時會斷音
 7205b718	No sound: restart the app	沒有聲音 · 請重新啟動程式
 65e57abc	Paused: headphones unplugged	已拔下耳機，暫停播放
+ee30a704	Mic for buttons · No recording	使用麥克風感應按鍵 · 不錄音
+12a132e1	Headset remote unavailable.	無法使用耳機線控。
 129b1184	Paused: closed without headphones	闔上主機時未接耳機，已暫停
 371743e5	Unpacking · {0}%	正在解壓縮 · {0}%
 7aa8ca53	Going to {0} · {1}%	正在跳至{0} · {1}%
@@ -361,6 +366,14 @@ ded6bd62	Tap a lens to look inside	點鏡片，看看裡面
 85a7ef89	The last disc has the photos from the disposable camera	最後一張圓盤裡是相機拍的照片
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	搜尋電腦
+0832f58e	Pair PC	配對電腦
+216e86d7	Choose a PC	選擇電腦
+4333ef88	Compare the codes.	請比對兩邊的號碼。
+ace2db44	Approve on the PC.	請在電腦上同意。
+4b5e8700	Saving pairing	正在儲存配對
+c50f5a23	A  Retry	A  重試
+b7f05159	A  Match	A  號碼相同
+312da348	Not a PC link QR code.	這不是連接電腦的QR碼。
 05024610	Check PC address	檢查電腦位址
 bfa0f815	PC address	電腦位址
 a2755184	Finding a PC	正在搜尋電腦
@@ -387,16 +400,14 @@ b2741042	Pairing mismatch	已與其他電腦配對
 8111edb9	PC check failed	無法驗證電腦
 94ba738f	Link error	通訊錯誤
 fb9bec77	Wi-Fi setup	首次Wi-Fi連線
-e49f9f1d	Open Fliptune on PC	在電腦開啟Fliptune
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · 連線
+1c67847a	Listen	等待連線
+f2476479	Pair SD	配對 SD 卡
 6889b037	Same network as PC	與電腦連上同一個網路
 fe0a355a	Enter PC address	輸入電腦位址
 08a4a8a1	Check paired PC	檢查已配對電腦
 eff1bcbd	Then, on the PC	重新連線後在電腦上操作
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	同步檔案
 4bc1c654	Wake PC	喚醒電腦
 f9fe4959	Restart Fliptune	重新啟動Fliptune
 8a09d020	Restart PC app	重新啟動電腦程式
@@ -406,11 +417,9 @@ fed499df	Check SD card	檢查SD卡
 22d7b86d	Reading pairing	正在讀取配對資訊
 f1132893	Paired PC	已配對電腦
 d9ee79f0	Same network	同一網路
-9725d225	PC · Connect	電腦 · Connect
 551dfce9	3DS · Drawer	3DS · 抽屜
 57ad8996	Tap the router	點選路由器
 8d26e267	Tap Connect	點選「連線」
-4fbe3254	Open PC app	開啟電腦程式
 4799fe2c	Put SD in PC	將SD卡插入電腦
 d98cfe06	SD back in 3DS	將SD卡插回主機
 f99456db	Turn 3DS on	重新開機
@@ -430,7 +439,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	正在比對清單
 20db550d	Waiting for files	等待檔案
 53107237	Song missing	歌曲不存在
-1d2ead66	PC app · Connect	電腦程式 · Connect
 dfc1a913	Now playing	正在播放
 e0c1e7b6	Turn on sharing	開啟「傳送到主機」
 51303b8e	No song	沒有歌曲
@@ -856,3 +864,23 @@ aef4c25e	Plays the music on your SD card	播放SD卡中的音樂
 e0a01031	Typeface	字體
 c687d808	Dots	像素
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	新唱片 · 設定 / 聲音
+fa98ae58	Stop	停止
+c456e66d	Random	隨機
+37502d68	Credits Room	製作人員室
+449dec83	E  All together	E  特別合奏
+b1efa2bc	A  Electric piano	A  電鋼琴
+3d046676	B  Guitar & cello	B  吉他與大提琴
+458a93f5	C  Clarinet	C  單簧管
+3466cce6	D  Synth & chip	D  合成器與晶片
+3f6b8706	F  Music box solo	F  音樂盒獨奏
+cb0c3dee	Thank you for listening.	感謝聆聽。
+0f5fd2d6	Keep listening :)	今後也請繼續聽下去 :)
+60d13910	Created by	製作
+eaacb5da	Title	標題
+a09d829a	A Light Left On	為你留一盞燈
+521acec4	System	系統
+bb2e7917	Video	影片
+2388c6fc	Fonts	字型
+681e6913	Select	選擇
+cfd9f316	{0} selected	已選 {0} 首

@@ -651,10 +651,26 @@ fn settings() {
     r.press(Keys::A);
     assert_eq!(r.view.screens.page, Page::Equalizer);
     r.press(Keys::B);
+    for _ in 0..4 {
+        r.press(Keys::DOWN);
+    }
+    r.wait(500);
+    r.tap_name("value", "무작위");
+    assert_eq!(r.wishes(), [Intent::Credit(None)]);
     r.press(Keys::X);
     r.press(Keys::X);
     r.tap_name("value", "다시 읽기");
     assert_eq!(r.wishes(), [Intent::Rescan]);
+    r.demo.credits.unlocked = true;
+    let rows = sheets::lines(1, &r.demo, crate::words::words(1), "");
+    let choices: Vec<_> = rows
+        .iter()
+        .filter_map(|l| match l {
+            Line::Credit(_, _, choice) => Some(*choice),
+            _ => None,
+        })
+        .collect();
+    assert_eq!(choices, [None, Some(4), Some(0), Some(1), Some(2), Some(3), Some(5)]);
 }
 /// A very long title is cut everywhere: the particulars of the song are the place to read it to its end.
 #[test]
@@ -692,7 +708,7 @@ fn the_menu_and_its_sheets() {
     r.tap_name("choice", "곡 정보");
     assert!(r.names("fact").iter().any(|f| f == "여름 끝의 버스"));
     r.press(Keys::B);
-    assert_eq!(r.names("choice").len(), 8);
+    assert_eq!(r.names("choice").len(), 9);
     r.press(Keys::B);
     assert!(r.names("sheet").is_empty());
     assert_eq!(r.view.screens.page, Page::Play);
@@ -704,8 +720,9 @@ fn lyrics_from_the_upper_picture_list_leave_the_saved_picture_alone() {
     r.demo.settings[Setting::Upper as usize] = 2;
     r.press(Keys::X);
     r.tap_name("choice", w.upper);
-    assert_eq!(r.names("choice"), [w.uppers[0], w.uppers[1], w.uppers[2], w.lyrics]);
+    assert_eq!(r.names("choice"), [w.uppers[0], w.uppers[1], w.uppers[2], "스펙트로그램", w.lyrics]);
     assert_eq!(r.on("choice"), [w.uppers[2]]);
+    r.press(Keys::DOWN);
     r.press(Keys::DOWN);
     r.press(Keys::A);
     r.wait(300);
@@ -1460,9 +1477,33 @@ fn how_long_a_saver_stays() {
     assert!(r.view.lights() && r.view.lower());
     assert_eq!(r.wishes(), []);
 }
-/// The timer ends the music while its water clock is up: the last drop falls, then a clock stands there for the rest of the night.
 #[test]
-fn a_water_clock_that_has_run_out_is_a_clock() {
+fn a_water_clock_without_a_timer_matches_the_selection() {
+    use scene::saver::Kind as Saver;
+    for charging in [false, true] {
+        let mut r = rig();
+        r.demo.settings[Setting::Saver as usize] = 7;
+        r.demo.settings[Setting::Dim as usize] = if charging { 30 } else { 0 };
+        r.demo.status.sleep = None;
+        r.demo.status.after_song = false;
+        r.demo.status.charging = charging;
+        let wait = if charging { 30_000 } else { 60_000 };
+        r.wait(wait - 2000);
+        assert!(r.view.guard.is_none());
+        r.wait(10_000);
+        assert_eq!(r.view.guard.as_ref().unwrap().kind(), Saver::Water);
+        assert!(r.view.lights() && !r.view.lower());
+        r.press(Keys::B);
+        assert!(r.view.guard.is_none() && r.view.lower());
+        r.wait(wait + 1000);
+        assert_eq!(r.view.guard.as_ref().unwrap().kind(), Saver::Water);
+        assert_eq!(r.demo.settings[Setting::Saver as usize], 7);
+    }
+}
+
+/// When the timer runs out its last drop sounds once and the water keeps telling wall time.
+#[test]
+fn the_water_clock_stays_after_the_timer_runs_out() {
     use scene::saver::Kind as Saver;
     let mut r = rig();
     r.demo.settings[Setting::Saver as usize] = 7;
@@ -1476,10 +1517,11 @@ fn a_water_clock_that_has_run_out_is_a_clock() {
     r.wait(2_000);
     assert_eq!(kind(&r), Some(Saver::Water));
     r.wait(6_000);
-    assert_eq!(kind(&r), Some(Saver::Clock));
+    assert_eq!(kind(&r), Some(Saver::Water));
     // and the light below stayed out meanwhile
     assert!(!r.view.lower());
     r.demo.status.date.sec = 0;
+    r.wait(2_000);
     assert_eq!(r.idle(20_000), (0, 0));
 }
 /// The next song comes over the one before, together with its cover, and then nothing moves any more.
@@ -1620,6 +1662,30 @@ fn desk() -> Rig {
     r.view.uploads();
     logged();
     r
+}
+#[test]
+fn picked_photos_go_back_to_the_original_song_or_album() {
+    for album in [false, true] {
+        let mut r = rig();
+        r.view.furnish(leaf, None);
+        let id = r.demo.jacket(album).unwrap().0;
+        r.tap_on(at::SMALL[3]);
+        r.tap_name("choice", "표지");
+        assert_eq!(r.names("choice"), ["곡 표지", "앨범 표지", "곡 표지", "앨범 표지"]);
+        r.press(Keys::B);
+        assert_eq!(r.chosen("choice"), "표지");
+        r.press(Keys::A);
+        r.wait(400);
+        r.tap_name("choice", if album { "앨범 표지" } else { "곡 표지" });
+        r.wait(400);
+        assert!(logged().contains("gets Choose"));
+        assert_eq!(r.view.screens.page, Page::Drawer);
+        r.press(Keys::B);
+        r.wait(400);
+        assert_eq!(r.view.screens.page, Page::Play);
+        assert!(r.wishes().contains(&Intent::Jacket(album, id, Some(format!("/{}.png", toy::PICTURES)))));
+        logged();
+    }
 }
 #[test]
 fn lyrics_are_timed_from_the_player() {
@@ -1793,10 +1859,45 @@ fn what_the_player_says_fits_its_strip() {
         assert!(wide <= 270, "{text} takes {wide} points");
     }
 }
+/// Supply the packed language folder to exercise every translation, including right-to-left text.
+#[test]
+fn headset_settings_and_the_microphone_note_fit() {
+    use std::{env, fs, path::Path};
+    let r = rig();
+    let words_dir = env::var_os("FT_ROOM_WORDS");
+    let row = Rect::new(10.0, 0.0, 300.0, 28.0);
+    for (id, lang) in ft_text::tongue::ALL.iter().enumerate() {
+        let w = if id < 2 {
+            words::words(id as i32 + 1)
+        } else {
+            let Some(path) = &words_dir else { break };
+            let bytes = fs::read(Path::new(path).join(format!("{}.ftw", lang.code))).unwrap();
+            words::Words::load(lang, &bytes).unwrap()
+        };
+        for kind in [Note::RemoteMic, Note::RemoteUnavailable] {
+            let note = w.note(&kind);
+            let width = r.view.letters.width(Font::Body, &note);
+            assert!(width <= 270, "{} {note} takes {width} points", lang.code);
+        }
+        for (large, font) in [(false, Font::Body), (true, Font::Title)] {
+            for name in [w.pause_on_unplug, w.headset_remote] {
+                let width = r.view.letters.width(font, name) as f32;
+                let cells = |names: &[&str]| crate::kit::cells(&r.view.letters, large, row, names)[0].x - row.x;
+                // The screen can open a sheet if both choices cannot be shown next to the label.
+                if width + 14.0 > cells(&[w.off, w.on]) {
+                    for value in [w.off, w.on] {
+                        assert!(width + 28.0 <= cells(&[value]), "{} {name} {value} large={large}", lang.code);
+                    }
+                }
+            }
+        }
+    }
+}
 /// The name of a setting stands whole beside its values, in both languages and sizes
 #[test]
 fn settings_have_room() {
     let mut r = rig();
+    r.demo.credits.unlocked = true;
     r.demo.status.wide = true;
     let mut bad = vec![];
     for (language, large) in [(1, false), (1, true), (2, false), (2, true)] {
@@ -1822,7 +1923,7 @@ fn settings_have_room() {
                         (name, skin::offers().iter().map(|o| vec![o.1[(language == 2) as usize]]).collect())
                     }
                     Line::Rescan(name) => (w.music, vec![vec![name]]),
-                    Line::Again(name, what) => (name, vec![vec![what]]),
+                    Line::Again(name, what) | Line::Credit(name, what, _) => (name, vec![vec![what]]),
                     Line::Fact(name, value) => {
                         // Lagoon reserves 88 points even for a row without a heading.
                         let width = r.view.letters.width(font, &value);

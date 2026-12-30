@@ -95,13 +95,15 @@ fn closed(l: &mut List, r: Rect, date: ft_base::Date) {
         l.quad(a::BLANK.tex, Blend::Alpha, pos, [dot; 4], [c; 4], [0.; 4]);
     }
 }
-/// The cover of an album, or the sleeve of the theme, coloured by a number
+/// A print chosen by the album, also used for the small copy in lists.
+fn print_for(seed: u32) -> &'static ft_draw::Sprite {
+    [&a::SLEEVE0, &a::SLEEVE1, &a::SLEEVE2, &a::SLEEVE3][(seed.wrapping_mul(0x9e37_79b1) >> 30) as usize]
+}
 fn sleeve(l: &mut List, face: Face, r: Rect) {
-    const PAPERS: [Rgba; 4] = [Rgba::hex(0xFFFFFF), Rgba::hex(0xFDE5FF), Rgba::hex(0xDFE8FF), Rgba::hex(0xFFF3DC)];
     match (face, face.whole()) {
         (_, Some((t, uv))) => build::shrunk(l, t, uv[3].0, r, Rgba::WHITE),
         (Face::Colours([p, q]), _) => l.shade(r, p, q, 0.0),
-        (Face::Own(n), _) => l.stretch(&a::SLEEVE, r, PAPERS[n as usize % PAPERS.len()], 0.0),
+        (Face::Own(n), _) => l.stretch(print_for(n), r, Rgba::WHITE, 0.0),
         _ => {}
     }
 }
@@ -801,11 +803,12 @@ impl Folder {
     }
 }
 
-/// The wire is a parabola. Both cars stay on it even as the motor coasts to a stop.
+/// The two sides of the ropeway run in opposite directions.
 #[derive(Default)]
 struct Above {
     stage: Stage,
     phase: f32,
+    route: f32,
     standby: bool,
     singing: bool,
 }
@@ -820,6 +823,65 @@ fn reception(l: &mut List, x: f32, y: f32, v: f32) {
     }
 }
 
+const CABINS: [&ft_draw::Sprite; 6] = [&a::CAR0, &a::CAR1, &a::CAR2, &a::CAR3, &a::CAR4, &a::CAR5];
+
+fn cable_y(x: f32, front: bool) -> f32 {
+    let k = (x - 200.) / 185.;
+    (if front { 161. } else { 147. }) - 11. * k * k
+}
+
+fn cabin_x(route: f32, front: bool, car: usize) -> f32 {
+    let step = if front { 0.38 + route * 6. } else { 0.23 - route * 6. };
+    let place = car as f32 + 6. + step;
+    (place - 6. * libm::floorf(place / 6.)) * (if front { 248. } else { 208. }) - 48.
+}
+
+#[test]
+fn cabins_cross_without_reversing_or_wrapping_on_screen() {
+    for front in [false, true] {
+        for car in 0..CABINS.len() {
+            let mut prev = cabin_x(0., front, car);
+            let mut crossings = 0;
+            for frame in 1..=2880 {
+                let x = cabin_x(frame as f32 / 2880., front, car);
+                let delta = if front { x - prev } else { prev - x };
+                if delta < 0. {
+                    assert!(x.min(prev) + 27. < 15. && x.max(prev) - 27. > 385.);
+                } else {
+                    assert!(delta > 0. && delta <= 0.52);
+                    if (x - 200.) * (prev - 200.) <= 0. && prev != 200. {
+                        crossings += 1;
+                    }
+                }
+                if (-12.0..=412.0).contains(&x) {
+                    assert!((130.0..=161.0).contains(&cable_y(x, front)));
+                }
+                prev = x;
+            }
+            assert_eq!(crossings, 1);
+        }
+    }
+}
+
+fn ropeway(l: &mut List, route: f32) {
+    // Both ends of either loop are off the glass. Never draw over the bezel.
+    l.clip(Some(Rect::new(15., 31., 370., 176.)));
+    for front in [false, true] {
+        let w = if front { 53. } else { 34. };
+        for car in 0..CABINS.len() {
+            let x = cabin_x(route, front, car);
+            if x + w * 0.5 < 15. || x - w * 0.5 > 385. {
+                continue;
+            }
+            let y = cable_y(x, front);
+            let sprite = CABINS[if front { car } else { (car + 3) % CABINS.len() }];
+            let tint = if front { Rgba::WHITE } else { Rgba::hex(0xb7badc) };
+            l.stretch(sprite, Rect::new(x - w * 0.5, y - w / 12., w, w * 0.8125), tint, 0.);
+        }
+    }
+    l.clip(None);
+}
+
 impl Scene for Above {
     fn group(&self) -> u16 {
         art::FOLDER
@@ -829,8 +891,13 @@ impl Scene for Above {
     }
     fn step(&mut self, m: &Moment) -> bool {
         let went = self.stage.step(m);
-        if self.stage.motor > 0. {
-            self.phase += m.run() * ease(self.stage.motor) / 18.;
+        if self.stage.motor > 0. && m.run() > 0. {
+            let dt = m.run() * ease(self.stage.motor);
+            self.route += dt / 48.;
+            if self.route >= 1. {
+                self.route -= 1.;
+            }
+            self.phase += dt / 18.;
             if self.phase >= 1. {
                 self.phase -= 1.;
             }
@@ -856,21 +923,15 @@ impl Scene for Above {
         }
         let loud = s.loud[0].max(s.loud[1]);
         l.sprite(&a::RING, 147., 222., PALE.fade((0.18 + pulse * 0.65 + loud * 0.17) * s.motor), 0.);
-        let ride = libm::sinf(clock + 0.45);
-        for (i, car) in [&a::CAR1, &a::CAR0].into_iter().enumerate() {
-            let x = 200. + (if i == 0 { -1. } else { 1. }) * 150. * ride;
-            let k = (x - 200.) / 185.;
-            let y = 138. + 13. * i as f32 + 16. * k * k;
-            let w = if i == 0 { 34. } else { 60. };
-            l.stretch(car, Rect::new(x - w / 2., y - w / 12., w, w * 0.8125), Rgba::WHITE, 0.);
-        }
+        ropeway(l, self.route);
         if self.standby {
             closed(l, Rect::new(23., 36., 128., 128.), m.model.status().date);
             return;
         }
         let pic = if self.singing { Rect::new(54., 35., 96., 96.) } else { Rect::new(30., 45., 128., 128.) };
         bar(l, pic.inset(-4.).moved(2., 3.), INK.fade(0.6));
-        bar(l, pic.inset(-3.), PALE);
+        bar(l, pic.inset(-3.), Rgba::hex(0xece5dc));
+        bar(l, pic.inset(-1.), Rgba::hex(0x736780));
         for (face, c) in [(s.before.filter(|_| s.fade < 1.0), 1.0), (s.face, s.fade)] {
             let Some(face) = face else { continue };
             match (face, face.whole()) {
@@ -884,7 +945,8 @@ impl Scene for Above {
                     l.quad(t, Blend::Alpha, p, uv, [Rgba::WHITE.fade(c); 4], [0.0; 4]);
                 }
                 (Face::Colours([p, q]), _) => l.shade(pic, p.fade(c), q.fade(c), 0.0),
-                _ => l.stretch(&a::SLEEVE, pic, PALE.fade(c), 0.0),
+                (Face::Own(seed), _) => l.stretch(print_for(seed), pic, PALE.fade(c), 0.0),
+                _ => {}
             }
         }
         let r = Rect::new(174., 74., 199., 17.);

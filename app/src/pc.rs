@@ -7,12 +7,17 @@ use crate::{
     crew, gauge, os,
     sys::Who,
 };
+use alloc::string::ToString;
+use core::net::Ipv4Addr;
 use core::sync::atomic::{
     AtomicU32,
     Ordering::{AcqRel, Relaxed},
 };
 use ft_base::{Error, Files, Step};
-use ft_link::{native::Page, End, Pairing, Phase, FOLDERS};
+use ft_link::{
+    native::{Page, SetupPage},
+    End, FirstPair, Pairing, Phase, SetupPhase, SetupRequest, View, FOLDERS,
+};
 use ft_table::pc::{
     disk::Disk,
     player::Device,
@@ -26,6 +31,13 @@ struct Turns<'a> {
 }
 // No address, name, or transfer contents in the log.
 static COUNTS: [AtomicU32; 7] = [const { AtomicU32::new(0) }; 7];
+static FAILURE: AtomicU32 = AtomicU32::new(0);
+unsafe extern "C" {
+    fn ft_net_report() -> u32;
+}
+pub fn network_failure() -> u32 {
+    FAILURE.load(Relaxed)
+}
 pub fn counts() -> [u32; 7] {
     core::array::from_fn(|i| COUNTS[i].load(Relaxed))
 }
@@ -71,6 +83,10 @@ pub fn run(worker: &mut ft_shell::Worker, new: bool) {
         let c = w.cable.clone();
         COUNTS[0].fetch_add(1, Relaxed);
         let end = serve(&mut t, w, &c, new);
+        if matches!(&end, Stop::End(End::Network | End::Timeout)) {
+            // This worker is the sole user of the network adapter.
+            FAILURE.store(unsafe { ft_net_report() }, Relaxed);
+        }
         let i = match end {
             Stop::Home => 2,
             Stop::End(End::Lid) => 3,
@@ -88,10 +104,87 @@ pub fn run(worker: &mut ft_shell::Worker, new: bool) {
     }
     crate::crash::rests(Who::Worker);
 }
-fn serve(t: &mut Turns, w: port::Worker, c: &Cable, new: bool) -> Stop {
+fn enroll(t: &mut Turns, request: SetupRequest, c: &Cable) -> Result<(Pairing, Ipv4Addr), Stop> {
+    let mut page = SetupPage::open(request, ms()).map_err(Stop::End)?;
+    let mut due = 0;
+    let mut burst = 0;
+    loop {
+        if let Some(e) = c.interrupted() {
+            return Err(e);
+        }
+        if t.ended {
+            return Err(Stop::End(End::Closed));
+        }
+        let now = ms();
+        if now < due || burst == 8 {
+            t.other(due.saturating_sub(now).min(20) as u32);
+            burst = 0;
+            continue;
+        }
+        let mut result = Ok(Step::Did);
+        t.one(|| {
+            result = page.step(now, c.selection(), c.confirmation());
+            c.enrolling(page.local(), page.peer(), page.view());
+            Step::Did
+        });
+        burst += 1;
+        if let Step::Wait(delay) = result.map_err(Stop::End)? {
+            due = now.saturating_add(delay.into());
+        }
+        if page.view().phase == SetupPhase::Saving {
+            break;
+        }
+    }
+    let (local, peer) = (page.local(), page.peer());
+    // Release the TLS stream and SOC before requesting any card writes.
+    let mut first = FirstPair::new(page.finish().map_err(Stop::End)?);
+    let until = ms() + 20_000;
+    let window = t.worker.card_window();
+    loop {
+        let writable = window().1;
+        let interrupted = c.interrupted().or_else(|| (t.ended || ms() >= until).then_some(Stop::End(End::Timeout)));
+        if let Some(e) = interrupted {
+            if !t.ended && writable {
+                t.one(|| {
+                    first.discard(&Card);
+                    Step::Did
+                });
+            }
+            return Err(e);
+        }
+        if !writable {
+            t.other(30);
+            continue;
+        }
+        let mut saved = Ok(false);
+        t.one(|| {
+            saved = first.step(&Card);
+            Step::Did
+        });
+        match saved {
+            Ok(true) => break,
+            Ok(false) if !t.ended => t.other(1),
+            Ok(false) => return Err(Stop::End(End::Closed)),
+            Err(e) => {
+                if !t.ended && window().1 {
+                    t.one(|| {
+                        first.discard(&Card);
+                        Step::Did
+                    });
+                }
+                return Err(failed(e));
+            }
+        }
+    }
+    c.show(&View::new(local), false);
+    Ok((first.finish().map_err(failed)?, peer))
+}
+fn serve(t: &mut Turns, mut w: port::Worker, c: &Cable, new: bool) -> Stop {
+    let request = w.setup.take();
     let window = t.worker.card_window();
     let until = ms() + 20000;
     let mut pair = None;
+    let mut checked = false;
     let mut dirs = FOLDERS.into_iter().chain(["/3ds/Fliptune/link"]);
     let mut error = None;
     loop {
@@ -105,12 +198,14 @@ fn serve(t: &mut Turns, w: port::Worker, c: &Cable, new: bool) -> Stop {
             t.other(40);
             continue;
         }
-        if pair.is_none() {
+        if !checked {
             t.one(|| {
                 match Pairing::read(&Card) {
                     Ok(v) => pair = Some(v),
+                    Err(Error::Missing) if request.is_some() => (),
                     Err(e) => error = Some(failed(e)),
                 }
+                checked = true;
                 Step::Did
             });
         } else if !window().1 {
@@ -126,7 +221,21 @@ fn serve(t: &mut Turns, w: port::Worker, c: &Cable, new: bool) -> Stop {
             break;
         }
     }
-    let Some(pair) = pair else { return Stop::Damaged };
+    let (pair, initial_peer) = match (pair, request) {
+        // An existing registration, even one inserted during discovery, always wins.
+        (Some(p), _) => (p, None),
+        (None, Some(request)) => match enroll(t, request, c) {
+            Ok((p, peer)) => (p, Some(peer)),
+            Err(e) => return e,
+        },
+        _ => return Stop::Damaged,
+    };
+    if let Some(e) = c.interrupted() {
+        return e;
+    }
+    if t.ended {
+        return Stop::End(End::Closed);
+    }
     let allowed = || window().1 && c.interrupted().is_none();
     let disk = Disk { card: &Card, id: pair.origin(), allowed: &allowed };
     let mut player = match Device::open(w, &disk, new, os::date, card::modified) {
@@ -138,6 +247,9 @@ fn serve(t: &mut Turns, w: port::Worker, c: &Cable, new: bool) -> Stop {
         Err(Error::NoMemory) => return Stop::End(End::Memory),
         Err(_) => return Stop::End(End::Network),
     };
+    if let Some(peer) = initial_peer {
+        page.manual(&peer.to_string(), ms());
+    }
     let mut due = 0;
     let mut check = ms() + 1500;
     let search = ms() + 60000;

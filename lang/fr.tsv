@@ -150,6 +150,7 @@ ce27a3e0	Wheel	Roue
 98188795	Scene	Décor
 2d744d74	Cover	Pochette
 340bd0fa	Spectrum	Spectre
+918559b0	Spectrogram	Spectrogramme
 cf44c376	Bass	Graves
 11a8c3ba	Treble	Aigus
 295ca464	Vocal	Voix
@@ -186,6 +187,8 @@ feb2028f	Forward 5 s	Avance 5 s
 8075716e	Search	Chercher
 3afc8b1c	Screens off	Écran noir
 ea86cb6b	Play on startup	Lecture au démarrage
+6d399eb8	Pause on unplug	Pause au débranchement
+e8568dca	Headset remote	Boutons du casque
 ce22a94c	Music	Musique
 dbdf6da9	Rescan card	Analyser la carte
 71d9be88	Toy leaflets	Notices
@@ -272,6 +275,8 @@ fdf57905	{0} artist|{0} artists	{0} artiste|{0} artistes
 1c2e4bb0	Too much for this 3DS: the sound skips	Fichier trop lourd : le son saute
 7205b718	No sound: restart the app	Pas de son : relancez l’appli
 65e57abc	Paused: headphones unplugged	Pause : écouteurs débranchés
+ee30a704	Mic for buttons · No recording	Micro pour boutons · Rien d’enregistré
+12a132e1	Headset remote unavailable.	Boutons du casque indisponibles.
 129b1184	Paused: closed without headphones	Pause : console fermée sans écouteurs
 371743e5	Unpacking · {0}%	Décompression · {0} %
 7aa8ca53	Going to {0} · {1}%	Accès à {0} · {1} %
@@ -355,6 +360,14 @@ ded6bd62	Tap a lens to look inside	Touchez une lentille pour regarder dedans
 85a7ef89	The last disc has the photos from the disposable camera	Le dernier disque contient les photos de l’appareil
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Chercher PC
+0832f58e	Pair PC	Jumeler le PC
+216e86d7	Choose a PC	Choisir un PC
+4333ef88	Compare the codes.	Comparez les codes.
+ace2db44	Approve on the PC.	Validez sur le PC.
+4b5e8700	Saving pairing	Jumelage en cours…
+c50f5a23	A  Retry	A  Réessayer
+b7f05159	A  Match	A  Identiques
+312da348	Not a PC link QR code.	Pas un QR de liaison au PC.
 05024610	Check PC address	Vérifier l’adresse
 bfa0f815	PC address	Adresse du PC
 a2755184	Finding a PC	Recherche du PC
@@ -381,16 +394,14 @@ b2741042	Pairing mismatch	Autre PC jumelé
 8111edb9	PC check failed	PC non vérifié
 94ba738f	Link error	Erreur de connexion
 fb9bec77	Wi-Fi setup	Configurer le Wi-Fi
-e49f9f1d	Open Fliptune on PC	Ouvrir Fliptune sur PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Connexion
+1c67847a	Listen	Attendre la 3DS
+f2476479	Pair SD	Associer la SD
 6889b037	Same network as PC	Même réseau que le PC
 fe0a355a	Enter PC address	Saisir l’adresse du PC
 08a4a8a1	Check paired PC	Vérifier le PC jumelé
 eff1bcbd	Then, on the PC	Sur le PC reconnecté
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Synchro des fichiers
 4bc1c654	Wake PC	Réveiller le PC
 f9fe4959	Restart Fliptune	Relancer Fliptune
 8a09d020	Restart PC app	Relancer l’appli PC
@@ -400,11 +411,9 @@ fed499df	Check SD card	Vérifier la carte SD
 22d7b86d	Reading pairing	Lecture du jumelage
 f1132893	Paired PC	PC jumelé
 d9ee79f0	Same network	Même réseau
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Tiroir
 57ad8996	Tap the router	3DS · Routeur
 8d26e267	Tap Connect	3DS · Connexion
-4fbe3254	Open PC app	Ouvrir l’appli PC
 4799fe2c	Put SD in PC	SD dans le PC
 d98cfe06	SD back in 3DS	SD dans la 3DS
 f99456db	Turn 3DS on	Allumer la 3DS
@@ -424,7 +433,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Comparaison des listes
 20db550d	Waiting for files	Attente des fichiers
 53107237	Song missing	Titre introuvable
-1d2ead66	PC app · Connect	Appli PC · Connect
 dfc1a913	Now playing	En lecture
 e0c1e7b6	Turn on sharing	Activer le partage
 51303b8e	No song	Aucun titre
@@ -850,3 +858,23 @@ aef4c25e	Plays the music on your SD card	Lit la musique de la carte SD
 e0a01031	Typeface	Police
 c687d808	Dots	Pixels
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Nouveau disque · Réglages / Son
+fa98ae58	Stop	Arrêter
+c456e66d	Random	Aléatoire
+37502d68	Credits Room	Salle des crédits
+449dec83	E  All together	E  Tous ensemble
+b1efa2bc	A  Electric piano	A  Piano électrique
+3d046676	B  Guitar & cello	B  Guitare et violoncelle
+458a93f5	C  Clarinet	C  Clarinette
+3466cce6	D  Synth & chip	D  Synthé et puce
+3f6b8706	F  Music box solo	F  Boîte à musique
+cb0c3dee	Thank you for listening.	Merci pour votre écoute.
+0f5fd2d6	Keep listening :)	Continuez à écouter :)
+60d13910	Created by	Création
+eaacb5da	Title	Titre
+a09d829a	A Light Left On	Une lumière reste allumée
+521acec4	System	Système
+bb2e7917	Video	Vidéo
+2388c6fc	Fonts	Polices
+681e6913	Select	Choisir
+cfd9f316	{0} selected	Sélection ({0})

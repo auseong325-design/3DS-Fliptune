@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Колело
 98188795	Scene	Сцена
 2d744d74	Cover	Обложка
 340bd0fa	Spectrum	Спектър
+918559b0	Spectrogram	Спектрограма
 cf44c376	Bass	Баси
 11a8c3ba	Treble	Високи
 295ca464	Vocal	Вокал
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	5 с напред
 8075716e	Search	Търсене
 3afc8b1c	Screens off	Изгаси екраните
 ea86cb6b	Play on startup	Пуск при старт
+6d399eb8	Pause on unplug	Пауза при изваждане
+e8568dca	Headset remote	Бутони на слушалките
 ce22a94c	Music	Музика
 dbdf6da9	Rescan card	Обнови картата
 71d9be88	Toy leaflets	За играчките
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	{0} артист|{0} артисти
 1c2e4bb0	Too much for this 3DS: the sound skips	Файлът затруднява 3DS: звукът прекъсва
 7205b718	No sound: restart the app	Няма звук: рестартирайте приложението
 65e57abc	Paused: headphones unplugged	Пауза: слушалките са изключени
+ee30a704	Mic for buttons · No recording	Микрофон за бутони · Без запис
+12a132e1	Headset remote unavailable.	Бутоните на слушалките не работят.
 129b1184	Paused: closed without headphones	Пауза: конзолата е затворена без слушалки
 371743e5	Unpacking · {0}%	Разархивиране · {0}%
 7aa8ca53	Going to {0} · {1}%	Към {0} · {1}%
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Докоснете леща, за да пог
 85a7ef89	The last disc has the photos from the disposable camera	На последния диск са снимките от камерата
 6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
 b50fffad	Find PC	Търси ПК
+0832f58e	Pair PC	Сдвои ПК
+216e86d7	Choose a PC	Избери ПК
+4333ef88	Compare the codes.	Сравни кодовете.
+ace2db44	Approve on the PC.	Потвърди на ПК.
+4b5e8700	Saving pairing	Запазване на сдвояване
+c50f5a23	A  Retry	A  Пак
+b7f05159	A  Match	A  Съвпадат
+312da348	Not a PC link QR code.	Не е QR код за връзка с ПК.
 05024610	Check PC address	Провери адреса на ПК
 bfa0f815	PC address	Адрес на ПК
 a2755184	Finding a PC	Търсене на ПК
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	Сдвоено с друг ПК
 8111edb9	PC check failed	ПК не е потвърден
 94ba738f	Link error	Лоша връзка
 fb9bec77	Wi-Fi setup	Настрой Wi-Fi
-e49f9f1d	Open Fliptune on PC	Отвори Fliptune на ПК
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Свържи
+1c67847a	Listen	Чакай 3DS
+f2476479	Pair SD	Сдвои SD
 6889b037	Same network as PC	Същата мрежа като ПК
 fe0a355a	Enter PC address	Въведи адреса на ПК
 08a4a8a1	Check paired PC	Провери сдвоения ПК
 eff1bcbd	Then, on the PC	На ПК след свързване
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Синхронизация на файлове
 4bc1c654	Wake PC	Събуди ПК
 f9fe4959	Restart Fliptune	Рестартирай Fliptune
 8a09d020	Restart PC app	Пусни пак на ПК
@@ -398,11 +409,9 @@ fed499df	Check SD card	Провери SD картата
 22d7b86d	Reading pairing	Четене на сдвояването
 f1132893	Paired PC	Сдвоен ПК
 d9ee79f0	Same network	Същата мрежа
-9725d225	PC · Connect	ПК · Connect
 551dfce9	3DS · Drawer	3DS · Чекмедже
 57ad8996	Tap the router	Докосни рутера
 8d26e267	Tap Connect	Докосни „Свържи“
-4fbe3254	Open PC app	Fliptune на ПК
 4799fe2c	Put SD in PC	Сложи SD в ПК
 d98cfe06	SD back in 3DS	Върни SD в 3DS
 f99456db	Turn 3DS on	Включи 3DS
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/с
 a981dd11	Comparing lists	Сравнение на списъци
 20db550d	Waiting for files	Изчакване на файлове
 53107237	Song missing	Песента липсва
-1d2ead66	PC app · Connect	На ПК · Connect
 dfc1a913	Now playing	Сега звучи
 e0c1e7b6	Turn on sharing	Включи споделянето
 51303b8e	No song	Няма песен
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	Пуска музиката от SD к�
 e0a01031	Typeface	Шрифт
 c687d808	Dots	Точки
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Нова плоча · Настройки / Звук
+fa98ae58	Stop	Стоп
+c456e66d	Random	Случайно
+37502d68	Credits Room	Зала с надписи
+449dec83	E  All together	E  Всички заедно
+b1efa2bc	A  Electric piano	A  Електропиано
+3d046676	B  Guitar & cello	B  Китара и чело
+458a93f5	C  Clarinet	C  Кларинет
+3466cce6	D  Synth & chip	D  Синт и чип
+3f6b8706	F  Music box solo	F  Музикална кутия
+cb0c3dee	Thank you for listening.	Благодарим, че слушахте.
+0f5fd2d6	Keep listening :)	Слушайте и занапред :)
+60d13910	Created by	Създадено от
+eaacb5da	Title	Заглавие
+a09d829a	A Light Left On	Една светлина още грее
+521acec4	System	Система
+bb2e7917	Video	Видео
+2388c6fc	Fonts	Шрифтове
+681e6913	Select	Избор
+cfd9f316	{0} selected	Избрани {0}

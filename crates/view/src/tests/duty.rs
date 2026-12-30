@@ -30,6 +30,37 @@ fn give(r: &mut Rig, button: usize, duty: Duty) {
     r.tap_on(at::TABS[0]);
 }
 #[test]
+fn headset_options_are_separate_switches_before_the_button_assignments() {
+    for (language, letters) in [(1, 0), (1, 1), (2, 0), (2, 1)] {
+        let mut demo = Demo::new();
+        demo.settings[Setting::Language as usize] = language;
+        demo.settings[Setting::Letters as usize] = letters;
+        let mut r = Rig::new(demo);
+        r.tap_on(at::TABS[4]);
+        r.tap_on(crate::screens::PARTS[2]);
+        for (setting, to) in [(Setting::PauseOnUnplug, 0), (Setting::HeadsetRemote, 1)] {
+            let lines = &r.view.screens.lines;
+            let index = lines.iter().position(|l| matches!(l, Line::Pick(s, ..) if *s == setting)).unwrap();
+            assert!(index < lines.iter().position(|l| matches!(l, Line::Button(..))).unwrap());
+            assert_eq!(r.demo.setting(setting), 1 - to);
+            let cell: usize =
+                lines[..index].iter().map(|l| if let Line::Pick(_, _, names, _) = l { names.len() } else { 1 }).sum();
+            let touch = r.seen("value")[cell + to as usize].1;
+            r.tap_on(touch);
+            assert_eq!(r.wishes(), [Intent::Set(setting, to)]);
+            assert_eq!(r.demo.setting(setting), to);
+            // Reopen Controls, navigate from the first row and undo with the buttons alone.
+            r.tap_on(crate::screens::PARTS[1]);
+            r.press(Keys::X);
+            for _ in 0..index {
+                r.press(Keys::DOWN);
+            }
+            r.press(Keys::A);
+            assert_eq!(r.wishes(), [Intent::Set(setting, 1 - to)]);
+        }
+    }
+}
+#[test]
 fn every_button_can_do_something_else() {
     let mut r = rig();
     // as it is at first
@@ -85,7 +116,7 @@ fn short_and_long_on_the_shoulders() {
     r.tap_on(at::TABS[2]);
     r.press(Keys::R);
     assert_eq!(r.view.screens.page, Page::Play);
-    assert_eq!(r.names("choice").len(), 8);
+    assert_eq!(r.names("choice").len(), 9);
 }
 #[test]
 fn every_duty_stands_on_the_sheet_once() {
@@ -98,7 +129,7 @@ fn every_duty_stands_on_the_sheet_once() {
 fn the_drawer_a_note_and_the_upper_screen() {
     let mut r = rig();
     give(&mut r, 3, Duty::Upper);
-    for to in [1, 2, 0] {
+    for to in [1, 2, 3, 0] {
         r.press(Keys::SELECT);
         assert_eq!(r.wishes(), [Intent::Set(Setting::Upper, to)]);
     }
@@ -169,7 +200,8 @@ fn everything_off_and_back_again() {
     r.tap_on(at::TABS[4]);
     r.press(Keys::X);
     r.press(Keys::X);
-    (0..3).for_each(|_| r.press(Keys::DOWN));
+    let first = r.view.screens.lines.iter().position(|l| matches!(l, Line::Button(0, ..))).unwrap();
+    (0..first).for_each(|_| r.press(Keys::DOWN));
     r.press(Keys::A);
     r.press(Keys::X);
     assert_eq!(r.wishes(), [Intent::Duty(0, 0)]);

@@ -23,6 +23,8 @@ mod clock;
 mod covers;
 mod drawn;
 mod edits;
+mod encore;
+mod jackets;
 mod kept;
 mod model;
 mod packs;
@@ -42,6 +44,7 @@ mod voice;
 mod words;
 mod worker;
 
+pub use ft_play::HeadsetKey;
 pub use ft_text::charset::console_language;
 pub use ft_text::tongue::of_console;
 pub use packs::words;
@@ -134,6 +137,10 @@ pub struct Wishes {
     pub draw: Fresh,
     /// May the console sleep when the lid is closed?
     pub may_sleep: bool,
+    /// Arm the output's fast mute as soon as the headphone contact is steady.
+    pub pause_on_unplug: bool,
+    /// The owner's opt-in. The console decides when the microphone is available.
+    pub headset_remote: bool,
     /// Light of the screens; `lower` is off by itself while a saver is up
     pub lights: bool,
     pub lower: bool,

@@ -9,7 +9,7 @@ use ft_link::{CardInfo, Control, Key, Now, Pc, Player, Receipt, Record, Reply, S
 use ft_view::{Intent, Setting};
 
 /// Settings numbers are stable. The four renamed themes retain the DSi IDs.
-pub const THEMES: [&str; 26] = [
+pub const THEMES: [&str; 28] = [
     "shop",
     "lagoon",
     "book",
@@ -36,6 +36,8 @@ pub const THEMES: [&str; 26] = [
     "prism",
     "tube",
     "clear",
+    "year2027",
+    "year2027n",
 ];
 
 pub struct Device<'a> {
@@ -143,8 +145,8 @@ impl Player for Device<'_> {
     fn pc(&mut self, msg: Pc) -> Receipt {
         let n = match msg {
             Pc::Hello { name, .. } => News::Hello(name.into()),
-            Pc::State { state, controls, serial, ms, length_ms, .. } => {
-                News::Play(state, controls, serial, ms, length_ms)
+            Pc::State { state, controls, serial, ms, length_ms, output, .. } => {
+                News::Play(state, controls, serial, ms, length_ms, output)
             }
             Pc::Song { serial, title, artist, album, .. } => {
                 News::Song(serial, title.into(), artist.into(), album.into())

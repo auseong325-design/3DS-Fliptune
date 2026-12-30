@@ -36,7 +36,17 @@ fn psf(src: &mut dyn Source, h: &[u8], i: &mut Info) -> Res<()> {
     src.read_full(at, &mut b)?;
     let b = b.strip_prefix(b"[TAG]").unwrap_or(&[]);
     let coding = if b.windows(5).any(|w| w.eq_ignore_ascii_case(b"utf8=")) { None } else { Some(charset::guess(b)) };
-    let (mut long, mut fade) = (0, 0);
+    let usf = h[3] == 0x21;
+    let (mut long, mut fade) = (0, None);
+    let duration = |value: &str| {
+        if usf {
+            // The USF player ignores a time outside a day and caps fade at two minutes.
+            let ms = parsed_time(value);
+            (ms <= 86_400_000).then_some(ms)
+        } else {
+            Some(time(value))
+        }
+    };
     for line in b.split(|&c| c == b'\n' || c == 0) {
         let Some(k) = line.iter().position(|&c| c == b'=') else { continue };
         let (Ok(key), value) = (core::str::from_utf8(&line[..k]), line[k + 1..].trim_ascii()) else { continue };
@@ -45,14 +55,21 @@ fn psf(src: &mut dyn Source, h: &[u8], i: &mut Info) -> Res<()> {
             None => String::from_utf8_lossy(value).into(),
         };
         match key.trim() {
-            k if k.eq_ignore_ascii_case("length") => long = time(&value),
-            k if k.eq_ignore_ascii_case("fade") => fade = time(&value),
+            k if k.eq_ignore_ascii_case("length") => long = duration(&value).unwrap_or(0),
+            k if k.eq_ignore_ascii_case("fade") => fade = duration(&value),
             k if k.eq_ignore_ascii_case("game") => i.album = value,
             k => apev2::field_value(i, k, &value),
         }
     }
     let unknown = if matches!(h[3], 0x24 | 0x25) { 0 } else { UNKNOWN };
-    i.ms = if long > 0 { long + fade } else { unknown };
+    i.ms = if usf {
+        let end = fade.unwrap_or(if long == 0 { FADE } else { 0 }).min(120_000);
+        (if long == 0 { UNKNOWN - FADE } else { long }) + end
+    } else if long > 0 {
+        long + fade.unwrap_or(0)
+    } else {
+        unknown
+    };
     // an archive without the number of the song
     if h[3] == 0x25 && more < 4 && packed > 2 {
         let mut part = sdat::Part { src, at: 18 + more, len: packed - 2 };
@@ -72,12 +89,16 @@ fn psf(src: &mut dyn Source, h: &[u8], i: &mut Info) -> Res<()> {
 }
 /// `1:02:03.5`, `.5`, `3 min`: as far as it is a time. At most six hours.
 fn time(s: &str) -> u32 {
+    let ms = parsed_time(s);
+    ms.min(21_599_000 + ms % 1000)
+}
+fn parsed_time(s: &str) -> u32 {
     let s = &s[..s.find(|c: char| !c.is_ascii_digit() && !matches!(c, ':' | '.' | ',')).unwrap_or(s.len())];
     let (whole, part) = s.split_once(['.', ',']).unwrap_or((s, ""));
     let number = |p: &str| if p.is_empty() { 0 } else { p.parse().unwrap_or(u32::MAX).min(99_999) };
     let secs = whole.split(':').fold(0, |n: u32, p| n.min(99_999) * 60 + number(p));
     let ms = part.bytes().map_while(|c| char::from(c).to_digit(10)).zip([100, 10, 1]).map(|(d, n)| d * n).sum::<u32>();
-    secs.min(21_599) * 1000 + ms
+    secs.min(99_999) * 1000 + ms
 }
 
 /// Text that ends with a zero or with its field. `?` is what some write when they do not know.
@@ -112,6 +133,110 @@ fn alike(n: usize, ms: u32) -> Vec<Piece> {
     alloc::vec![Piece { title: String::new(), ms }; n]
 }
 
+fn japanese(b: &[u8]) -> String {
+    match core::str::from_utf8(b.trim_ascii()) {
+        Ok(t) => t.into(),
+        Err(_) => charset::decode(b.trim_ascii(), charset::Charset::Cp932),
+    }
+}
+
+// Follow the same IFF boundaries as the MIDI player. Only chunk headers and
+// the two-byte directory count are needed to list songs, even in a large CAT.
+fn xmi(src: &mut dyn Source, head: &[u8]) -> Res<Vec<Piece>> {
+    struct Reader<'a> {
+        src: &'a mut dyn Source,
+        head: &'a [u8],
+        left: u32,
+        songs: usize,
+    }
+    impl Reader<'_> {
+        fn read<const N: usize>(&mut self, at: u64) -> Res<[u8; N]> {
+            let mut buf = [0; N];
+            if let Some(b) = self.head.get(at as usize..at as usize + N) {
+                buf.copy_from_slice(b);
+            } else {
+                self.src.read_full(at, &mut buf)?;
+            }
+            Ok(buf)
+        }
+        fn chunk(&mut self, at: &mut u64, end: u64) -> Res<([u8; 4], u64, u64)> {
+            self.left = self.left.checked_sub(1).ok_or(Error::TooBig)?;
+            if end - *at < 8 {
+                return Err(Error::Short);
+            }
+            let h = self.read::<8>(*at)?;
+            let size = u32::from_be_bytes([h[4], h[5], h[6], h[7]]) as u64;
+            let start = *at + 8;
+            let stop = start + size;
+            if stop > end {
+                return Err(Error::Short);
+            }
+            *at = (stop + (size & 1)).min(end);
+            Ok(([h[0], h[1], h[2], h[3]], start, stop))
+        }
+        fn tracks(&mut self, mut at: u64, end: u64, cat: bool) -> Res<()> {
+            if end - at < 4 || &self.read::<4>(at)? != b"XMID" {
+                return Err(Error::Bad("XMI group"));
+            }
+            at += 4;
+            let before = self.songs;
+            while at < end {
+                let (kind, start, stop) = self.chunk(&mut at, end)?;
+                match &kind {
+                    b"FORM" if cat => self.tracks(start, stop, false)?,
+                    b"FORM" | b"CAT " => return Err(Error::Bad("XMI nesting")),
+                    b"EVNT" => {
+                        if start == stop {
+                            return Err(Error::Short);
+                        }
+                        self.songs += 1;
+                        if self.songs > 9999 {
+                            return Err(Error::TooBig);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            if before == self.songs {
+                return Err(Error::Bad("empty XMI group"));
+            }
+            Ok(())
+        }
+    }
+    let len = src.len();
+    let mut r = Reader { src, head, left: 32768, songs: 0 };
+    let mut pos = 0;
+    let (mut root, mut start, mut end) = r.chunk(&mut pos, len)?;
+    let mut expected = None;
+    if head.get(8..12) == Some(b"XDIR") {
+        if end - start < 4 {
+            return Err(Error::Short);
+        }
+        let mut at = start + 4;
+        while at < end {
+            let (kind, a, b) = r.chunk(&mut at, end)?;
+            if &kind == b"INFO" {
+                if b - a < 2 || expected.is_some() {
+                    return Err(Error::Bad("XMI directory"));
+                }
+                expected = Some(u16::from_le_bytes(r.read(a)?) as usize);
+            }
+        }
+        (root, start, end) = r.chunk(&mut pos, len)?;
+        if expected.is_none() || &root != b"CAT " {
+            return Err(Error::Bad("XMI directory"));
+        }
+    }
+    r.tracks(start, end, &root == b"CAT ")?;
+    if expected.is_some_and(|n| n != r.songs) {
+        return Err(Error::Bad("XMI song count"));
+    }
+    let mut pieces = Vec::new();
+    pieces.try_reserve_exact(r.songs).map_err(|_| Error::NoMemory)?;
+    pieces.resize_with(r.songs, || Piece { title: String::new(), ms: 0 });
+    Ok(pieces)
+}
+
 pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
     let len = src.len();
     if len == 0 {
@@ -126,6 +251,11 @@ pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
     src.read_full(0, &mut h)?;
     let mut i = Info { codec: Some(Codec::Render), rate: render::rate(kind, ext), channels: 2, ..Info::default() };
     match &h[..] {
+        _ if ext.eq_ignore_ascii_case("mdx") && h.get(2..5) == Some(b"-lh") => {}
+        _ if ext.eq_ignore_ascii_case("mdx") => {
+            let n = h.windows(3).take(4096).position(|w| w == b"\r\n\x1a").ok_or(Error::Short)?;
+            i.title = japanese(&h[..n]);
+        }
         [b'N', b'E', b'S', b'M', 0x1A, ..] => {
             // of songs, title, artist
             (i.album, i.artist, i.pieces) =
@@ -149,32 +279,44 @@ pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
             i.pieces = alike(1, UNKNOWN)
         }
         [b'Z', b'X', b'A', b'Y', b'E', b'M', b'U', b'L', ..] => ay(src, &h, &mut i)?,
-        [b'S', b'A', b'P', b'\r' | b'\n', ..] => sap(&h, &mut i),
+        [b'S', b'A', b'P', b'\r' | b'\n', ..] => sap(&h, len, &mut i)?,
         _ if h.starts_with(b"SNES-SPC700 Sou") => spc(src, &h, &mut i)?,
-        [b'S', b'9', b'8', b'1' | b'3', ..] if h.len() >= 32 => {
+        [b'S', b'9', b'8', b'1'..=b'3', ..] if h.len() >= (if h[3] == b'1' { 28 } else { 32 }) => {
             let at = le32(&h, 16) as u64;
-            if (32..len).contains(&at) {
-                let mut tag = alloc::vec![0; (len - at).min(4096) as usize];
+            let dump = le32(&h, 20) as u64;
+            let limit = if dump > at { dump.min(len) } else { len };
+            if ((if h[3] == b'1' { 28 } else { 32 })..limit).contains(&at) {
+                let mut tag = alloc::vec![0; (limit - at).min(4096) as usize];
                 src.read_full(at, &mut tag)?;
                 let t = tag.split(|&c| c == 0).next().unwrap_or_default();
-                let japanese = |b: &[u8]| match core::str::from_utf8(b.trim_ascii()) {
-                    Ok(t) => t.into(),
-                    Err(_) => charset::decode(b.trim_ascii(), charset::Charset::Cp932),
-                };
+                let t = t.strip_prefix(b"\xef\xbb\xbf").unwrap_or(t);
                 if let Some(b) = t.strip_prefix(b"[S98]") {
-                    for line in b.strip_prefix(b"\xef\xbb\xbf").unwrap_or(b).split(|&c| c == b'\n') {
-                        let Some(pos) = line.iter().position(|&c| c == b'=') else { continue };
-                        let key = &line[..pos];
-                        let value = japanese(&line[pos + 1..]);
-                        if key.eq_ignore_ascii_case(b"title") {
-                            i.title = value;
-                        } else if key.eq_ignore_ascii_case(b"artist") {
-                            i.artist = value;
-                        } else if key.eq_ignore_ascii_case(b"game") {
-                            i.album = value;
+                    for line in b.split(|&c| c == b'\n') {
+                        let line = japanese(line.strip_prefix(b"\xef\xbb\xbf").unwrap_or(line));
+                        let Some((key, value)) = line.split_once(['=', '＝']) else { continue };
+                        let mut ascii = [0u8; 8];
+                        let mut n = 0;
+                        for c in key.trim().chars().take(9) {
+                            let c = if ('！'..='～').contains(&c) { c as u32 - 0xfee0 } else { c as u32 };
+                            if n == 8 || c > 127 {
+                                n = 0;
+                                break;
+                            }
+                            ascii[n] = (c as u8).to_ascii_lowercase();
+                            n += 1;
+                        }
+                        let field = match &ascii[..n] {
+                            b"title" => &mut i.title,
+                            b"artist" | b"composer" => &mut i.artist,
+                            b"game" | b"album" => &mut i.album,
+                            b"genre" => &mut i.genre,
+                            _ => continue,
+                        };
+                        if field.is_empty() {
+                            *field = value.trim().into();
                         }
                     }
-                } else {
+                } else if h[3] != b'3' {
                     i.title = japanese(t);
                 }
             }
@@ -401,11 +543,6 @@ pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
         _ if h.starts_with(b"PSG\x1a") => {}
         _ if h.starts_with(b"ProTracker 3.") || h.starts_with(b"Vortex Tracker II") => old::spectrum(&h, &mut i)?,
         _ if ext.eq_ignore_ascii_case("ym") || ext.eq_ignore_ascii_case("vtx") => old::tags(&h, &mut i)?,
-        _ if ext.eq_ignore_ascii_case("mdx") && h.get(2..5) == Some(b"-lh") => {}
-        _ if ext.eq_ignore_ascii_case("mdx") => {
-            let n = h.windows(3).take(1024).position(|w| w == b"\r\n\x1a").ok_or(Error::Short)?;
-            i.title = charset::decode(&h[..n], charset::Charset::Cp932);
-        }
         _ if h.starts_with(b"CTMF") && h.len() >= 37 => {
             for (at, dst) in [(14, &mut i.title), (16, &mut i.artist)] {
                 let off = le16(&h, at) as usize;
@@ -432,33 +569,7 @@ pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
             i.pieces = alike(1 + h[13] as usize, 0);
         }
         _ if kind == 1 => i.title = tracker(&h, ext),
-        _ if h.starts_with(b"FORM") && matches!(h.get(8..12), Some(b"XDIR" | b"XMID")) => {
-            let (mut at, mut count) = (0u64, 0usize);
-            let mut chunk = [0; 8];
-            for _ in 0..2048 {
-                if at + 8 > len {
-                    break;
-                }
-                src.read_full(at, &mut chunk)?;
-                let size = u32::from_be_bytes([chunk[4], chunk[5], chunk[6], chunk[7]]) as u64;
-                at += 8;
-                if size > len - at {
-                    return Err(Error::Short);
-                }
-                if matches!(&chunk[..4], b"FORM" | b"CAT ") && size >= 4 {
-                    at += 4;
-                    continue;
-                }
-                if &chunk[..4] == b"EVNT" {
-                    count += 1;
-                    if count > 256 {
-                        return Err(Error::TooBig);
-                    }
-                }
-                at += size + (size & 1);
-            }
-            i.pieces = alike(count, 0);
-        }
+        _ if render::is_xmi(&h) => i.pieces = xmi(src, &h)?,
         _ if kind == 2 => midi(&h, &mut i),
         _ => return Err(Error::Bad("game music")),
     }
@@ -561,11 +672,36 @@ fn ay(src: &mut dyn Source, h: &[u8], i: &mut Info) -> Res<()> {
     }
     Ok(())
 }
-/// Lines of text, then the music behind two bytes of 255
-fn sap(h: &[u8], i: &mut Info) {
-    let head = &h[..h.windows(2).position(|w| w == [255; 2]).unwrap_or(h.len())];
+/// The renderer reads minutes, seconds and up to three fractional digits.
+fn sap_time(rest: &[u8]) -> Option<u32> {
+    let value = core::str::from_utf8(rest).ok()?.split_ascii_whitespace().next()?;
+    let (minutes, seconds) = value.split_once(':')?;
+    let (seconds, part) = seconds.split_once('.').unwrap_or((seconds, ""));
+    let minutes = minutes.parse::<u32>().ok().filter(|&m| m <= 600)?;
+    let seconds = seconds.parse::<u32>().ok().filter(|&s| s < 60)?;
+    let fraction =
+        part.bytes().map_while(|c| char::from(c).to_digit(10)).zip([100, 10, 1]).map(|(d, n)| d * n).sum::<u32>();
+    Some((minutes * 60 + seconds) * 1000 + fraction)
+}
+/// A register recording ends its header with an empty line or FF FF.
+/// Stop there even if the first register bytes look like more text.
+fn sap(h: &[u8], len: u64, i: &mut Info) -> Res<()> {
     let (mut n, mut times) = (1, Vec::new());
-    for line in head.split(|&c| c == b'\r' || c == b'\n') {
+    let (mut recording, mut ntsc, mut stereo) = (false, false, false);
+    let (mut fast, mut data) = (None, None);
+    let mut tail = h;
+    while !tail.is_empty() {
+        if tail.starts_with(&[255, 255]) {
+            data = Some(h.len() - tail.len() + 2);
+            break;
+        }
+        let Some(end) = tail.iter().position(|&c| c == b'\n') else { break };
+        let line = tail[..end].strip_suffix(b"\r").unwrap_or(&tail[..end]);
+        tail = &tail[end + 1..];
+        if recording && line.is_empty() {
+            data = Some(h.len() - tail.len());
+            break;
+        }
         let (word, rest) = line.split_at(line.iter().position(|&c| c == b' ').unwrap_or(line.len()));
         let rest = rest.trim_ascii();
         let quoted = || text(rest.strip_prefix(b"\"").and_then(|r| r.split(|&c| c == b'"').next()).unwrap_or(&[]));
@@ -573,20 +709,46 @@ fn sap(h: &[u8], i: &mut Info) {
             b"NAME" => i.album = quoted(),
             b"AUTHOR" => i.artist = quoted(),
             b"SONGS" => n = number(rest).filter(|n| (1..=256).contains(n)).unwrap_or(1),
-            // `2:05.250`, `LOOP` behind it: it is played twice and fades
-            b"TIME" => {
-                let mut part = rest.split(|&c| c == b':' || c == b'.' || c == b' ').map(|p| number(p).unwrap_or(0));
-                let mut next = || part.next().unwrap_or(0).min(600);
-                let ms = (next() * 60 + next()) * 1000;
-                times.push(if rest.ends_with(b"LOOP") { 2 * ms + FADE } else { ms });
+            b"TYPE" => recording = rest == b"R",
+            b"NTSC" => ntsc = true,
+            b"STEREO" => stereo = true,
+            b"FASTPLAY" => fast = Some(number(rest).unwrap_or(0)),
+            b"TIME" if times.len() < 256 => {
+                times.push((sap_time(rest).unwrap_or(0), rest.ends_with(b"LOOP")));
             }
             _ => {}
         }
     }
-    i.pieces = alike(n as usize, UNKNOWN);
-    for (piece, ms) in i.pieces.iter_mut().zip(times).filter(|t| t.1 > 0) {
-        piece.ms = ms;
+    if recording {
+        // The header might exceed the probe window. Leave the duration to the renderer in that case.
+        let Some(data) = data else {
+            i.pieces = alike(1, 0);
+            return Ok(());
+        };
+        let bytes = len - data as u64;
+        let stride = if stereo { 18 } else { 9 };
+        let lines = fast.unwrap_or(if ntsc { 262 } else { 312 });
+        if n != 1 || bytes == 0 || bytes % stride != 0 || !(1..=32767).contains(&lines) {
+            return Err(Error::Bad("SAP"));
+        }
+        let clock = if ntsc { 1_789_773 } else { 1_773_447 };
+        let clocks = bytes / stride * u64::from(lines) * 114;
+        // A short TIME can trim the capture. No loop position is stored in a register dump.
+        let trim = times.first().filter(|&&(ms, looped)| ms > 0 && !looped).map_or(u32::MAX, |t| t.0);
+        let ms = (clocks * 1000 / clock).max(1).min(u64::from(trim));
+        if clocks > u64::from(u32::MAX) * clock / u64::from(i.rate) || ms > 86_400_000 {
+            return Err(Error::TooBig);
+        }
+        i.pieces = alike(1, ms as u32);
+    } else {
+        i.pieces = alike(n as usize, UNKNOWN);
+        for (piece, (ms, looped)) in i.pieces.iter_mut().zip(times) {
+            if ms > 0 {
+                piece.ms = if looped { 2 * ms + FADE } else { ms };
+            }
+        }
     }
+    Ok(())
 }
 fn number(b: &[u8]) -> Option<u32> {
     core::str::from_utf8(b).ok()?.trim().parse().ok()
@@ -929,6 +1091,31 @@ mod tests {
         let data = b"FORM\0\0\0\x18XMIDEVNT\0\0\0\x02\x90\0EVNT\0\0\0\x02\x90\0";
         let i = info(data, "two.xmi").unwrap();
         assert_eq!(i.pieces.len(), 2);
+        let mut cat = b"CAT \0\0\0\x24XMID".to_vec();
+        cat.extend_from_slice(data);
+        assert_eq!(info(&cat, "direct.xmi").unwrap().pieces.len(), 2);
+        let mut dir = b"FORM\0\0\0\x0eXDIRINFO\0\0\0\x02\x02\0".to_vec();
+        dir.extend_from_slice(&cat);
+        assert_eq!(info(&dir, "dir.xmi").unwrap().pieces.len(), 2);
+        dir[20] = 1;
+        assert!(info(&dir, "dir.xmi").is_err());
+        cat[7] -= 1;
+        assert!(info(&cat, "overrun.xmi").is_err());
+        assert!(info(b"CAT \0\0\0\x0cXMIDEVNT\0\0\0\0", "empty.xmi").is_err());
+    }
+    #[test]
+    fn titles_before_registers() {
+        let title = "S983 오르골";
+        let data = [title.as_bytes(), b"\r\n\x1a\0"].concat();
+        assert_eq!(info(&data, "marker.mdx").unwrap().title, title);
+        let tags = "[S98]ＴＩＴＬＥ＝Game\nCOMPOSER = Score\nalbum=Chip\ngenre=Test";
+        let b =
+            at(128, &[(0, b"S982"), (16, &32u32.to_le_bytes()), (20, &110u32.to_le_bytes()), (32, tags.as_bytes())]);
+        let i = info(&b, "two.s98").unwrap();
+        assert_eq!(
+            (i.title.as_str(), i.artist.as_str(), i.album.as_str(), i.genre.as_str()),
+            ("Game", "Score", "Chip", "Test")
+        );
     }
     #[test]
     fn s98_after_the_dump() {
@@ -951,6 +1138,32 @@ mod tests {
     fn pieces(i: &Info) -> Vec<(&str, u32)> {
         i.pieces.iter().map(|p| (&p.title[..], p.ms)).collect()
     }
+    #[test]
+    fn sap_register_rows_and_delimiters() {
+        let mut file = b"SAP\nNAME \"Capture\"\nTYPE R\nNTSC\nSTEREO\nFASTPLAY 39\nTIME 0:01 LOOP\n\n".to_vec();
+        let at = file.len();
+        file.resize(at + 18 * 640, 0);
+        // Both the blank line and the apparent tags after it belong to the payload.
+        file[at..at + 12].copy_from_slice(b"\r\nSONGS 8\n\xff\xff");
+        let i = info(&file, "dump.sap").unwrap();
+        assert_eq!((&i.title[..], i.ms), ("Capture", (640u64 * 39 * 114 * 1000 / 1_789_773) as u32));
+        file.pop();
+        assert!(info(&file, "short.sap").is_err());
+
+        let mut file = b"SAP\r\nTYPE R\r\n\xff\xff".to_vec();
+        file.resize(file.len() + 9 * 9000, 0);
+        assert_eq!(info(&file, "long.sap").unwrap().ms, (9000u64 * 312 * 114 * 1000 / 1_773_447) as u32);
+        let mut file = b"SAP\r\nTYPE R\r\nTIME 0:00.375\r\n\r\n".to_vec();
+        file.resize(file.len() + 9 * 120, 0);
+        assert_eq!(info(&file, "trim.sap").unwrap().ms, 375);
+    }
+
+    #[test]
+    fn sap_legacy_program_times() {
+        let file = b"SAP\nTYPE M\nCOVOX D600\nSONGS 2\nDEFSONG 1\nTIME 0:01.5 LOOP\nTIME 0:02.025\n\xff\xff";
+        assert_eq!(pieces(&info(file, "legacy.sap").unwrap()), [("", 11_000), ("", 2_025)]);
+    }
+
     fn chunk(id: &[u8], b: &[u8]) -> Vec<u8> {
         [&(b.len() as u32).to_le_bytes(), id, b].concat()
     }
@@ -999,7 +1212,7 @@ mod tests {
         let i = info(s, "a.sap").unwrap();
         assert_eq!(
             (&i.album[..], &i.artist[..], pieces(&i)),
-            ("Game", "Me", vec![("", 62_000), ("", 28_000), ("", UNKNOWN)])
+            ("Game", "Me", vec![("", 62_500), ("", 28_000), ("", UNKNOWN)])
         );
 
         // two songs at 20, their names at 40 and 44, their data at 50

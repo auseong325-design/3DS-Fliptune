@@ -2,7 +2,7 @@
 # the float SBR object, keeping the pinned sources and fixed decoder intact.
 mkdir -p ft
 src=$root/ffmpeg-9.1
-if [[ $FT_CODECS == all ]]; then
+if [[ $FT_CODECS != free ]]; then
 cp "$src/libavcodec/aacsbr.c" ft/
 sed '/dsp->vector_fmul    (out, v /,/dsp->vector_fmul_add(out, v + (1216/ c\
         extern void ft_sbr_window(float *, const float *, const float *, int);\
@@ -37,7 +37,7 @@ void ff_llauddsp_init_arm(LLAudDSPContext *c) {
 }
 C
 filters=(lossless_audiodsp_init_arm)
-if [[ $FT_CODECS == all ]]; then
+if [[ $FT_CODECS != free ]]; then
 cp ft/wmalosslessdec.c ft/ends.c # of wma.sh
 sed '/^    memset(s->cdlms\[ich\]\[ilms\].lms_updates + recent + order, 0, /,/(recent+order)); /d
 s/FFALIGN(s->cdlms\[ch\]\[ilms\].order, ROUND)/s->cdlms[ch][ilms].order/' \

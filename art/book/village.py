@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""The village that stands up from the book: sky, sheets of hills, everything on them, in four kinds of weather."""
+"""The village that stands up from the book: sky, sheets of hills, everything on them, in eight paper landscapes."""
 import numpy as np
 from paper import *
 
@@ -57,7 +57,7 @@ def sky(c, kind):
         for i in range(24):
             b = np.radians(i * 15 + 4)
             rays.append([(sx, sy)] + [(sx + 460 * np.cos(b + d), sy + 460 * np.sin(b + d)) for d in (0, .12)])
-        p.ink(p.area(*rays), col, full=a)
+        p.ink(p.area(*rays), col, full=a*.60)
     spine(p)
     p.shade(np.linspace(0, 1, p.a.shape[0], dtype=np.float32)[:, None] ** 14 * np.ones_like(p.a), .80)      # down into the fold at the foot
     return p.out(tooth=.055)
@@ -72,10 +72,12 @@ def crest(f, bottom, seed, x0=-2, x1=W + 2):
     return np.array([(x0, bottom)] + [(x, f(x - M) + g.uniform(-.28, .28)) for x in xs] + [(x1, bottom)])
 
 
-F1 = lambda x: 142 + 16 * np.sin(x * .021 + 1) + 5 * np.sin(x * .06)
-F2 = lambda x: 164 + 13 * np.sin(x * .026 + 3.4)
-F3 = lambda x: 186 + 6 * np.sin(x * .017 + .8)
-F4 = lambda x: 200 + 3 * np.sin(x * .017 + .8)
+# Complete cycles meet at the cut. The scenery passes behind the book spine.
+ANGLE = 2 * np.pi / W
+F1 = lambda x: 140 + 11 * np.sin(x * ANGLE + 1) + 6 * np.sin(x * ANGLE * 3)
+F2 = lambda x: 164 + 10 * np.sin(x * ANGLE * 2 + 3.4) + 1.8*np.sin(x * ANGLE * 5)
+F3 = lambda x: 186 + 4 * np.sin(x * ANGLE + .8)
+F4 = lambda x: 200 + 2 * np.sin(x * ANGLE * 2 + .8)
 TOP = (117, 147, 176, 193)              # first row of each sheet
 LOW = (182, 197, 208, 222)              # their feet, just behind the next one
 
@@ -109,7 +111,6 @@ def hill(c, i, kind):
     # what the sheet in front throws on this one
     nxt = (moved(F2, i), moved(F3, i), moved(F4, i))[i]
     p.shade(np.clip(blur(p.area(crest(lambda x: nxt(x) - 2.5, h + 30, 50 + i)), 2.4), 0, 1), .70)
-    spine(p, .20, 20)
     return p.out()
 
 
@@ -127,10 +128,9 @@ def road(c):
     p = Pic(W, h, 21)
     p.sheet(p.area(crest(f, h + 3, 44)), c['road'], edge=.7)
     g = np.random.default_rng(8)
-    for x in np.arange(-6, W, 34):                          # the line in the middle, painted by hand
+    for x in np.arange(6, W, 32):                          # the line in the middle, painted by hand
         y = 212 - TOP[3] - 5.5
         p.ink(p.area(scissors(box(x + g.uniform(-.5, .5), y, x + 16 + g.uniform(-.6, .6), y + 2), int(x) + 9, .2, 4)), c['line'], .2, .2, .92)
-    spine(p, .24, 22)
     return p.out()
 
 
@@ -151,7 +151,6 @@ def floor(c):
             q = p.area(scissors([(x, y), (x + w, y), (x + w - 2.2, y + d), (x + 2.2, y + d)], x + y, .15, 6))
             p.sheet(q, (252, 246, 232), .5, .16, (.8, 1.2, .8, .26))
             p.over(p.lines([(x, y), (x + w, y)], width=.8), (120, 88, 70), .4)
-    spine(p, .24, 22)
     p.shade(np.linspace(1, 0, p.a.shape[0], dtype=np.float32)[:, None] ** 5 * np.ones_like(p.a), .78)
     return p.out(tooth=.055)
 
@@ -410,14 +409,14 @@ def grass(c, seed):
 
 
 def board():
-    """The board on which the cover is pasted: two posts, a frame, paper corners"""
-    p = Pic(84, 112, 9)
-    for x in (16, 66):
-        foot(p, x + 1.6, 107, 9)
-        p.sheet(p.area(scissors(box(x, 40, x + 3.4, 107), 3, .1, 30)), (153, 119, 85), .5, .24)
+    """A suspended photo mount, fixed to the page above the moving village."""
+    p = Pic(84, 84, 9)
     p.sheet(p.area(scissors(box(3, 3, 81, 81), 4, .22, 16)), (170, 119, 85), .55, .2)
     p.sheet(p.area(scissors(box(7, 7, 77, 77), 5, .2, 18)), (255, 255, 252), .4, .14, (.6, 1.2, .9, .34))
     p.over(p.area(box(9.5, 9.5, 74.5, 74.5)), (214, 204, 184))
+    for x in (14,70):
+        p.sheet(p.area(ring(x,5,2.15)),(221,185,111),.48,.16)
+        p.over(p.area(ring(x,5,.94)),(75,58,44))
     return p
 
 
@@ -506,4 +505,60 @@ def strip():
     p.sheet(p.area(scissors(box(-6, 1, W + 6, 30), 6, .15, 26)), (250, 244, 230), .0, .0)
     p.over(p.area(box(-2, 1, W + 2, 1.7)), (255, 253, 246))
     spine(p, .14, 20, 1.2)
+    return p
+
+
+# New skies are narrow gradient prints in the unused margin of the sheet.
+# Their cutouts are at native resolution and cast the same shadows as the originals.
+def tint_sky(top, middle, base):
+    p = Pic(80, SKY_H, 7)
+    y = np.arange(p.h * K)[:, None]/K
+    x = np.arange(p.w * K)[None, :]/K
+    y = np.clip(y+np.sin(x*.09)*2.,0,p.h)
+    for i in range(3):
+        p.rgb[:,:,i] = np.interp(y,[0,104,176],[top[i],middle[i],base[i]])/255.
+    p.a[:]=1
+    p.shade(np.exp(-np.abs(x-40.)*.39)*np.ones_like(p.a),.86)
+    return p.out(tooth=.043)
+
+
+def blossom():
+    p=Pic(22,22,76)
+    for j in range(5):
+        pts=[(10,11),(6.8,5.3),(7.3,2.4),(9,1.6),(10.9,3),(12,1.5),(14.4,3),(14.6,5.6),(11,11)]
+        p.sheet(p.area(turn(pts, j*72+15,11,11)), (255,186+j*6,194+j*5),.65,.07,(.3,.8,.4,.16))
+    p.sheet(p.area(ring(11,11,2.65,n=9)),(232,139,65),.48,.09)
+    return p
+
+
+def maple():
+    p=Pic(26,28,41)
+    leaf=[(14,1),(16,8),(19,5),(18,13),(24,10),(22,15),(25,16),(17,20),(18,22),
+          (12,21),(6,22),(7,19),(1,14),(5,13),(4,9),(10,12),(8,6),(12,8)]
+    p.sheet(p.area(leaf),(208,85,44),.7,.12)
+    p.over(p.area(leaf)*p.area([(14,0),(26,0),(26,25),(11,25)]),(247,160,53),.84)
+    p.over(p.lines([(14,5),(11,26)],[(5,14),(12,19),(21,14)],width=.85),(147,64,41))
+    return p
+
+
+def kite():
+    p=Pic(43,59,17)
+    p.over(p.lines([(13,36),(13,42),(20,48),(20,52),(14,57)],width=1),(255,245,210))
+    for x,y in [(13,42),(20,50)]:
+        p.sheet(p.area([(x-3,y-3),(x+3,y),(x+2,y+3),(x-3,y)]),(229,95,56),.4,.11)
+    left,top,right,low,c=(3,12),(30,1.7),(40,25),(13,38),(23,19)
+    for a,b,col in [(left,top,(249,210,91)),(top,right,(219,72,53)),(right,low,(245,151,48)),(low,left,(35,127,157))]:
+        p.sheet(p.area([a,b,c]),col,.5,.13)
+    p.over(p.lines([top,low],[left,right],width=.8),(255,245,220))
+    return p
+
+
+def saturn():
+    p=Pic(50,38,34)
+    m=p.area(scissors(ring(25,18,14.3),1,.2,6))
+    p.sheet(m,(249,194,106),.9,.12)
+    for y,w,col in [(10,3,(235,144,94)),(15,2,(255,240,177)),(23,4,(229,119,101)),(28,1.5,(255,235,154))]:
+        p.over(p.lines([(8,y+4),(42,y-4)],width=w)*m,col)
+    pts=turn(ring(25,19,24,5,n=48),-13,25,19)
+    p.over(p.lines(pts,width=3)*np.maximum(1-m,p.area([(0,26),(50,14),(50,38),(0,38)])),(250,233,195))
     return p

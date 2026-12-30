@@ -147,7 +147,8 @@ fn opening_and_saver() {
                 continue;
             }
             if opening {
-                b.run(2_000);
+                // 3.23 s through the last picture, 350 ms into the player, two warm-up ticks.
+                b.run(3_700);
                 let f = b.view().unwrap().front.as_ref().unwrap();
                 assert!(!f.groups().0.contains(&art::FACE), "{case:?}");
             } else if !b.view().unwrap().lower() {

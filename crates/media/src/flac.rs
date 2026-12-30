@@ -250,8 +250,8 @@ fn meta<S: Source>(w: &mut Window<S>, tags: &mut Tags) -> Res<Meta> {
                     return Err(e);
                 }
             }
-            6 => match vorbis_comment::picture_block(at, |at, b| w.copy(at, b)) {
-                Ok((kind, at, len)) if at + len as u64 <= end.min(w.len()) => {
+            6 => match vorbis_comment::checked_block(at, end.min(w.len()), |at, b| w.copy(at, b)) {
+                Ok((kind, at, len)) => {
                     tags.picture(Place { at, len, kind: Wrapping::Plain }, kind);
                 }
                 Err(e @ Error::Io(_)) => return Err(e),
@@ -485,12 +485,20 @@ pub fn open(src: Box<dyn Source>, _name: &str) -> Res<Box<dyn Demux>> {
 pub fn probe(src: &mut dyn Source, _name: &str) -> Res<Info> {
     let mut tags = Tags::default();
     let mut w = Window::new(&mut *src, 8192);
+    let prefixed = w.get(0, 3)? == b"ID3";
     let m = meta(&mut w, &mut tags)?;
     let bytes = w.len().saturating_sub(m.first);
     let mut stream = m.head.stream();
     if stream.frames.is_none() {
         tags = Tags::default();
-        stream = Flac::new(src, &mut tags)?.stream;
+        stream = Flac::new(&mut *src, &mut tags)?.stream;
+    }
+    if prefixed && tags.info.cover.len == 0 {
+        let mut id = id3::Tags::default();
+        let mut w = Window::new(src, 8192);
+        if id3::front(&mut w, 0, Some(&mut id)).is_ok() {
+            tags.info.cover = id.cover;
+        }
     }
     Ok(tags.finish(&stream, bytes))
 }

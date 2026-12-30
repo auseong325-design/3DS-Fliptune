@@ -573,7 +573,7 @@ impl Track {
                     }
                     let a = Aac::read(&s.extra)?;
                     self.sbr = a.sbr;
-                    self.every = a.frame << (a.sbr && crate::ALL_CODECS) as u32;
+                    self.every = a.frame << (a.sbr && crate::EXTENDED_AUDIO) as u32;
                     (s.codec, s.rate, s.packet_frames, s.packet_bytes) = (Codec::Aac, a.rate, 2048, 8192);
                     s.channels = if a.channels > 0 { a.channels } else { s.channels };
                     return Ok(());
@@ -712,11 +712,11 @@ impl Aac {
             return Err(Error::Bad("rate of AAC"));
         }
         let sbr = high > core;
-        let channels = [0, if stereo && crate::ALL_CODECS { 2 } else { 1 }, 2, 3, 4, 5, 6, 8]
+        let channels = [0, if stereo && crate::EXTENDED_AUDIO { 2 } else { 1 }, 2, 3, 4, 5, 6, 8]
             .get(channels as usize)
             .copied()
             .unwrap_or(0);
-        Ok(Aac { rate: core << (sbr && crate::ALL_CODECS) as u32, channels, frame, sbr })
+        Ok(Aac { rate: core << (sbr && crate::EXTENDED_AUDIO) as u32, channels, frame, sbr })
     }
 }
 
@@ -1345,10 +1345,10 @@ impl Movie {
         let (mut start, mut real) = (s.start as u64, None);
         let itunes = self.gapless.filter(|_| s.codec == Codec::Aac).map(|[skip, pad, real]| {
             // HE-AAC is mostly counted without the high band, at half the rate. The sum tells.
-            if t.sbr && !crate::ALL_CODECS && !more && skip + pad + real > decoded + t.every as u64 {
+            if t.sbr && !crate::EXTENDED_AUDIO && !more && skip + pad + real > decoded + t.every as u64 {
                 return (skip / 2, real / 2);
             }
-            let half = t.sbr && crate::ALL_CODECS && (more || (skip + pad + real) * 2 <= decoded + t.every as u64);
+            let half = t.sbr && crate::EXTENDED_AUDIO && (more || (skip + pad + real) * 2 <= decoded + t.every as u64);
             (skip << half as u32, real << half as u32)
         });
         if let Some((skip, n)) = itunes.filter(|&(skip, n)| n > 0 && (more || skip + n <= decoded)) {
@@ -1368,7 +1368,7 @@ impl Movie {
             real = Some(written.saturating_sub(start));
         }
         // Whether the delay is in the number shows in the rest: encoders have delays of whole blocks.
-        if t.sbr && !crate::ALL_CODECS {
+        if t.sbr && !crate::EXTENDED_AUDIO {
             // Full-rate edits can already include the high band's filter delay.
             start = core_start(start);
         } else if t.sbr && start > 0 && (start < SBR_DELAY as u64 || (start - SBR_DELAY as u64) % 128 != 0) {

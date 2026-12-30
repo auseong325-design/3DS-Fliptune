@@ -22,27 +22,29 @@ def sleeve():
             a.oval(x+rand(-12,12),y+rand(-3,3),rand(4,11),rand(3,7),white)
     a.box(0,50,112,62,['007fae','50dfde','fffcd5','ffd36b'])
     a.line(white,1,0,50,112,50)
-    a.oval(60,100,39,4,'d78e39')
-    a.line(ink,2,43,56,19,12)
-    a.line(white,1,42,56,18,12)
-    a.oval(18,12,3,3,white)
-    a.box(33,40,46,27,ink,6)
-    a.box(37,44,38,26,'91ecff',3)
-    a.box(20,51,74,48,'9a4618',9)
-    a.box(20,50,73,47,['ffe444','ffa720','ff7317'],9)
-    a.box(25,54,62,9,ink,2)
-    for x in range(28,87,3):
-        a.box(x,56,1,5 if x%2 else 3,white)
-    a.box(49,55,2,7,'ff521c')
-    a.box(26,67,37,26,'06778b',5)
-    for x in range(30,62,4):
-        for y in range(70,93,4):
-            a.oval(x,y,1.1,1.1,ink)
-    for y,r in ((74,7),(88,4)):
-        a.oval(77,y,r+1,r+1,ink)
-        a.oval(77,y,r,r,'9effec')
-        a.line(white,1,77,y,77+r*.55,y-r*.64)
-    sparkle(a,88,55,6)
+    # A postcard from the other side of the beach. The awning hides the first few rows.
+    a.poly('347987',0,50,0,43,13,45,21,49,47,51,0,52)
+    for j in range(4):
+        for x in range(0,112,3):
+            y=56+5*j+1.25*np.sin(.12*x+j)
+            a.oval(x,y,2,.55,'e2f3d9' if j%2 else '38a2bb')
+    a.poly('f9d89c',0,73,38,79,88,81,112,78,112,112,0,112)
+    a.oval(56,96,38,4,'ca894f')
+    # Wood slats, fringe, and the seams between the cloth gores.
+    a.line('854a31',2.8,35,44,46,95)
+    a.line('fff7db',1,34,44,45,95)
+    for i,c in enumerate(['c84825','fff6d8','eb673b','fff7da','c94521']):
+        a.poly(c,34,37,3+i*15,66-i*3,19+i*15,63-i*3)
+        a.oval(11+i*15,65-i*3,7.6,3,c)
+    a.oval(34,37,1.7,1.7,'df512d')
+    a.poly('09607c',57,82,77,78,91,90,69,94)
+    for i in range(3):
+        a.line('fff9d8',2,60+i*6,82-i,71+i*6,93-i)
+    a.oval(90,80,8,8,'fdf5d9')
+    a.poly('e76c32',82,80,87,73,91,72,93,78,86,84)
+    a.oval(91,79,2,2,'f5be36')
+    a.box(0,104,112,3,'fffadc')
+    a.box(0,107,112,5,'268495')
     return a.done(2).convert('RGB')
 
 

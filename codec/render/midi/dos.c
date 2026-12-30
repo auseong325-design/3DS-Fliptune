@@ -12,7 +12,7 @@ typedef struct {
     unsigned running;
 } lane;
 typedef struct { unsigned tick, ch, key; } stop;
-enum { XMI, HMP, HMI, LANES = 32, RINGING = 256 };
+enum { HMP, HMI, LANES = 32, RINGING = 256 };
 
 static bool integer(lane *t, bool reverse, unsigned *result)
 {
@@ -76,9 +76,7 @@ static bool delay(lane *t, int mode)
 {
     unsigned dt = 0;
     if (t->p == t->end) { t->tick = UINT32_MAX; return true; }
-    if (mode == XMI) {
-        while (t->p < t->end && *t->p < 128) dt += *t->p++;
-    } else if (!integer(t,mode == HMP,&dt)) return false;
+    if (!integer(t,mode == HMP,&dt)) return false;
     t->tick += dt;
     return t->p < t->end;
 }
@@ -161,24 +159,10 @@ int dos_parse(const uint8_t *p, uint32_t n, seq_t *q, track_info_t *info, unsign
     if (n < 12) return SMF_NONE;
     if (!memcmp(p,"MUS\x1a",4)) return mus(p,n,q);
     lane tracks[LANES] = {0};
-    if (!memcmp(p,"FORM",4) && (!memcmp(p+8,"XDIR",4) || !memcmp(p+8,"XMID",4))) {
-        // Walk IFF headers in physical order. A FORM/CAT starts with its four-byte type.
-        unsigned count = 0;
-        for (unsigned at = 0; n-at >= 8;) {
-            const uint8_t *h = p+at;
-            unsigned size = be32(h+4);
-            at += 8;
-            if (size > n-at) return SMF_BAD;
-            if ((!memcmp(h,"FORM",4) || !memcmp(h,"CAT ",4)) && size >= 4) { at += 4; continue; }
-            if (!memcmp(h,"EVNT",4)) {
-                if (++count > 256) return SMF_BAD;
-                if (count == (song ? song : 1)) tracks[0] = (lane){p+at,p+at+size};
-            }
-            at += size;
-            if (at < n) at += size&1;
-        }
-        info->songs = count;
-        return tracks[0].p ? merge(tracks,1,XMI,120,q) : SMF_BAD;
+    if (!memcmp(p,"FORM",4) || !memcmp(p,"CAT ",4)) {
+        // Packed input reaches us after dio_load() has removed the gzip wrapper.
+        decoder_t view = {.data = p, .file_size = n, .song = song};
+        return xmi_read(&view, q, info);
     }
     if (n >= 64 && !memcmp(p,"HMIMIDIP",8)) {
         unsigned count = le32(p+48), at = !memcmp(p+8,"013195",6) ? 904 : 776;

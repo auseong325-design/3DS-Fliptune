@@ -20,7 +20,14 @@ impl Tls {
     /// Keep fd exclusively open and nonblocking until drop. The callback must
     /// fill the entire request from a system CSPRNG, returning zero on success.
     pub unsafe fn open(fd: i32, pair: &Pairing, random: Random) -> Res<Self> {
-        let der = pair.certificate();
+        // SAFETY: same socket and RNG lifetime as the caller promises.
+        unsafe { Self::pinned(fd, pair.certificate(), random) }
+    }
+    /// The enrollment transport checks the complete presented certificate
+    /// using the identical mbed TLS policy as an existing registration.
+    /// # Safety
+    /// As for open, the nonblocking socket and CSPRNG outlive this object.
+    pub unsafe fn pinned(fd: i32, der: &[u8], random: Random) -> Res<Self> {
         // The library takes its own copy and retains only fd and callback.
         let t = unsafe { ft_tls_open(fd, der.as_ptr(), der.len(), random) };
         NonNull::new(t).map(Self).ok_or(Error::Bad("TLS setup"))
@@ -49,4 +56,4 @@ impl Wire for Tls {
 #[cfg(target_os = "horizon")]
 mod ctr;
 #[cfg(target_os = "horizon")]
-pub use ctr::Page;
+pub use ctr::{Page, SetupPage};

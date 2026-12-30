@@ -147,6 +147,7 @@ ce27a3e0	Wheel	Хүрд
 98188795	Scene	Үзэгдэл
 2d744d74	Cover	Нүүр
 340bd0fa	Spectrum	Спектр
+918559b0	Spectrogram	Спектрограмм
 cf44c376	Bass	Басс
 11a8c3ba	Treble	Өндөр
 295ca464	Vocal	Хоолой
@@ -183,6 +184,8 @@ feb2028f	Forward 5 s	5 с урагш
 8075716e	Search	Хайх
 3afc8b1c	Screens off	Дэлгэц унтраах
 ea86cb6b	Play on startup	Нээхэд тоглуулах
+6d399eb8	Pause on unplug	Салгахад түр зогсоох
+e8568dca	Headset remote	Чихэвчний товч
 ce22a94c	Music	Хөгжим
 dbdf6da9	Rescan card	Картыг дахин унших
 71d9be88	Toy leaflets	Тоглоомын заавар
@@ -269,6 +272,8 @@ fdf57905	{0} artist|{0} artists	{0} дуучин|{0} дуучин
 1c2e4bb0	Too much for this 3DS: the sound skips	Энэ 3DS ачааллаа дийлэхгүй, дуу тасалдаж байна
 7205b718	No sound: restart the app	Дуугүй байна: аппыг дахин нээнэ үү
 65e57abc	Paused: headphones unplugged	Түр зогсов: чихэвч салсан
+ee30a704	Mic for buttons · No recording	Товч мэдрэх микрофон · Бичихгүй
+12a132e1	Headset remote unavailable.	Чихэвчний товч ажиллахгүй байна.
 129b1184	Paused: closed without headphones	Түр зогсов: чихэвчгүй хаасан
 371743e5	Unpacking · {0}%	Задалж байна · {0}%
 7aa8ca53	Going to {0} · {1}%	{0} руу шилжиж байна · {1}%
@@ -352,6 +357,14 @@ ded6bd62	Tap a lens to look inside	Линзийг товшвол дотор нь
 85a7ef89	The last disc has the photos from the disposable camera	Сүүлчийн дискэнд камерын зураг бий
 6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
 b50fffad	Find PC	PC хайх
+0832f58e	Pair PC	PC хослуулах
+216e86d7	Choose a PC	PC сонгох
+4333ef88	Compare the codes.	Кодуудыг харьцуулна уу.
+ace2db44	Approve on the PC.	PC дээр зөвшөөрнө үү.
+4b5e8700	Saving pairing	Хослол хадгалж байна
+c50f5a23	A  Retry	A  Дахих
+b7f05159	A  Match	A  Ижил
+312da348	Not a PC link QR code.	PC холбох QR код биш.
 05024610	Check PC address	PC хаяг шалгах
 bfa0f815	PC address	PC хаяг
 a2755184	Finding a PC	PC хайж байна
@@ -378,16 +391,14 @@ b2741042	Pairing mismatch	Өөр PC-тэй хосолсон
 8111edb9	PC check failed	PC танигдсангүй
 94ba738f	Link error	Сүлжээний алдаа
 fb9bec77	Wi-Fi setup	Wi-Fi тохируулах
-e49f9f1d	Open Fliptune on PC	PC дээр Fliptune нээх
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Холболт
+1c67847a	Listen	3DS хүлээх
+f2476479	Pair SD	SD холбох
 6889b037	Same network as PC	PC-тэй нэг сүлжээнд
 fe0a355a	Enter PC address	PC хаяг оруулах
 08a4a8a1	Check paired PC	Хосолсон PC шалгах
 eff1bcbd	Then, on the PC	Дахин холбоод PC дээр
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Файл тааруулах
 4bc1c654	Wake PC	PC сэрээх
 f9fe4959	Restart Fliptune	Fliptune дахин нээх
 8a09d020	Restart PC app	PC дээр дахин нээх
@@ -397,11 +408,9 @@ fed499df	Check SD card	SD карт шалгах
 22d7b86d	Reading pairing	Хослол уншиж байна
 f1132893	Paired PC	Хосолсон PC
 d9ee79f0	Same network	Нэг сүлжээ
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Шургуулга
 57ad8996	Tap the router	Чиглүүлэгчийг товших
 8d26e267	Tap Connect	«Холбох» товших
-4fbe3254	Open PC app	PC апп нээх
 4799fe2c	Put SD in PC	SD-г PC-д хийх
 d98cfe06	SD back in 3DS	SD-г 3DS-д буцаах
 f99456db	Turn 3DS on	3DS асаах
@@ -421,7 +430,6 @@ a87d70f0	{0}/s	{0}/с
 a981dd11	Comparing lists	Жагсаалт тулгаж байна
 20db550d	Waiting for files	Файл хүлээж байна
 53107237	Song missing	Дуу олдсонгүй
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Одоо тоглож буй
 e0c1e7b6	Turn on sharing	Хуваалцахыг асаах
 51303b8e	No song	Дуу алга
@@ -847,3 +855,23 @@ aef4c25e	Plays the music on your SD card	SD картын хөгжим тоглу
 e0a01031	Typeface	Фонт
 c687d808	Dots	Цэгэн
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Шинэ пянз · Тохиргоо / Дуу
+fa98ae58	Stop	Зогсоох
+c456e66d	Random	Санамсаргүй
+37502d68	Credits Room	Бүтээгчдийн танхим
+449dec83	E  All together	E  Бүгд хамт
+b1efa2bc	A  Electric piano	A  Цахилгаан төгөлдөр хуур
+3d046676	B  Guitar & cello	B  Гитар ба морин хийл
+458a93f5	C  Clarinet	C  Кларнет
+3466cce6	D  Synth & chip	D  Синт ба чип
+3f6b8706	F  Music box solo	F  Хөгжмийн хайрцаг
+cb0c3dee	Thank you for listening.	Сонссонд баярлалаа.
+0f5fd2d6	Keep listening :)	Цаашдаа ч сонсоорой :)
+60d13910	Created by	Бүтээсэн
+eaacb5da	Title	Нэр
+a09d829a	A Light Left On	Ассаар үлдсэн гэрэл
+521acec4	System	Систем
+bb2e7917	Video	Видео
+2388c6fc	Fonts	Үсгийн хэв
+681e6913	Select	Сонгох
+cfd9f316	{0} selected	Сонгосон ({0})

@@ -72,7 +72,9 @@ impl Shown {
 impl Ui {
     pub(crate) fn edit(&mut self, now: u64, i: Intent) {
         match i {
-            Intent::NewList(name, queue) => self.new_list(&name, queue),
+            Intent::NewList(name, queue) => self.new_list(&name, queue, Vec::new()),
+            Intent::SavePicked(name, songs) if !songs.is_empty() => self.new_list(&name, false, songs),
+            Intent::Jacket(album, id, path) => self.send(Order::Jacket((album, id, path))),
             Intent::ListRemove(i, row) => self.change_list(i, |l| l.take_out(row as usize)),
             Intent::ListMove(i, from, to) => self.change_list(i, |l| l.shift(from as usize, to as usize)),
             Intent::ListAdd(i, songs) => {
@@ -101,7 +103,7 @@ impl Ui {
         self.list_changes = self.list_changes.wrapping_add(1);
         self.send(Order::Change(c));
     }
-    fn new_list(&mut self, name: &str, queue: bool) {
+    fn new_list(&mut self, name: &str, queue: bool, picked: Vec<u32>) {
         let m = &mut self.shown;
         if m.lists.room() == 0 {
             // A late write of the previous queue cannot confirm the one just refused.
@@ -111,7 +113,7 @@ impl Ui {
             return m.say(Note::NotDone);
         }
         let q = &m.player.queue;
-        let songs = if queue { (0..q.len()).filter_map(|i| q.row(i)).map(|r| r.id).collect() } else { Vec::new() };
+        let songs = if queue { (0..q.len()).filter_map(|i| q.row(i)).map(|r| r.id).collect() } else { picked };
         let mut list = List::made(&m.list_name(name, None), Vec::new());
         list.add(&songs);
         if list.songs.len() < songs.len() {

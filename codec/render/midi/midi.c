@@ -202,7 +202,7 @@ static uint64_t last_note(const seq_t *q, bool loops)
 
 static bool looped(const seq_t *q)
 {
-    return q->back && q->loop_end > q->loop_start + SYNTH_RATE / 2;
+    return q->back && q->loop_end > q->loop_start + (q->xmi_loop ? 0 : SYNTH_RATE / 2);
 }
 
 static bool measure(player_t *p)
@@ -236,41 +236,55 @@ static int parse(const uint8_t *file, uint32_t size, seq_t *q, track_info_t *inf
     snprintf(info->codec, sizeof(info->codec), result == SMF_NONE ? "MIDI" : "RCP");
     if (result == SMF_NONE) result = dos_parse(file, size, q, info, song);
     if (result == SMF_NONE) result = smf_parse(file, size, q, info);
-    info->rate = SYNTH_RATE;
-    info->channels = 2;
-    info->bits = 27;
-    info->gapless = true;
     return result;
 }
 
 static bool explain(decoder_t *d, const seq_t *q, int result)
 {
     if (q->failed) snprintf(d->error, sizeof(d->error), "Out of memory");
+    else if (result != SMF_OK && d->error[0]) return false;
     else if (result == SMF_NONE) snprintf(d->error, sizeof(d->error), "Not a MIDI file");
     else if (result == SMF_BAD) snprintf(d->error, sizeof(d->error), "No notes in this file");
     else return true;
     return false;
 }
 
+static bool read_score(decoder_t *d, seq_t *q, track_info_t *info, bool *partial)
+{
+    info->rate = SYNTH_RATE;
+    info->channels = 2;
+    info->bits = 27;
+    info->gapless = true;
+    // XMIDI directories can be much larger than one song. Look through
+    // them before applying the whole-file limit or the short probe window.
+    int result = xmi_read(d, q, info);
+    if (result == SMF_NONE)
+    {
+        if (partial && d->file_size > MEASURE)
+        {
+            uint8_t head[512];
+            if (dio_seek(d, 0, SEEK_SET)) return false;
+            size_t n = dio_read(d, head, sizeof(head));
+            parse(head, n, q, info, d->song);
+            *partial = true;
+            info->total_frames = 0;
+            return true;
+        }
+        uint32_t size;
+        uint8_t *file = dio_load(d, partial ? MEASURE * 4 : LARGEST, &size);
+        if (!file) return false;
+        result = parse(file, size, q, info, d->song);
+        free(file);
+    }
+    return explain(d, q, result);
+}
+
 static bool probe(decoder_t *d, track_info_t *info)
 {
-    uint32_t size;
-    if (d->file_size > MEASURE)
-    {
-        // Large files are recordings or black MIDI. Only what is certain.
-        uint8_t head[512];
-        size_t n = dio_read(d, head, sizeof(head));
-        seq_t q = { .count = true };
-        parse(head, n, &q, info, d->song);
-        info->total_frames = 0;
-        return true;
-    }
-    uint8_t *file = dio_load(d, MEASURE * 4, &size);
-    if (!file) return false;
     seq_t q = { .count = true };
-    int result = parse(file, size, &q, info, d->song);
-    free(file);
-    if (!explain(d, &q, result)) return false;
+    bool partial = false;
+    if (!read_score(d, &q, info, &partial)) return false;
+    if (partial) return true;
     synth_clock_t clock;
     bool loops = looped(&q);
     if (!planned(&q, loops, &clock)) synth_length(&clock, last_note(&q, loops) + 2 * SYNTH_RATE, 0);
@@ -300,20 +314,14 @@ static bool load_banks(decoder_t *d, bank_t *b, want_t *want, unsigned wants)
 
 static bool open(decoder_t *d, track_info_t *info)
 {
-    uint32_t size;
-    uint8_t *file = dio_load(d, LARGEST, &size);
-    if (!file) return false;
     player_t *p = calloc(1, sizeof(*p));
     if (!p)
     {
-        free(file);
         snprintf(d->error, sizeof(d->error), "Out of memory");
         return false;
     }
     d->priv = p;
-    int result = parse(file, size, &p->seq, info, d->song);
-    free(file);
-    if (!explain(d, &p->seq, result)) return false;
+    if (!read_score(d, &p->seq, info, NULL)) return false;
     info->loops = p->loops = looped(&p->seq);
     if (d->probing)
     {

@@ -156,12 +156,18 @@ pub enum Codec {
     Iac,
 }
 pub const ALL_CODECS: bool = cfg!(ft_all_codecs);
+/// HE-AAC (including Parametric Stereo) and WMA Pro/Lossless in the two local editions.
+pub const EXTENDED_AUDIO: bool = cfg!(ft_audio_codecs);
 
 impl Codec {
     /// Keep the file numbers stable even when a decoder is absent.
     pub fn available(self) -> bool {
         use Codec::*;
-        ALL_CODECS || !matches!(self, WmaPro | WmaLossless | Eac3 | Atrac9 | Xma1 | Xma2 | Als)
+        match self {
+            WmaPro | WmaLossless => EXTENDED_AUDIO,
+            Eac3 | Atrac9 | Xma1 | Xma2 | Als => ALL_CODECS,
+            _ => true,
+        }
     }
 
     fn require(self) -> Res<()> {
@@ -686,3 +692,17 @@ pub fn adpcm(microsoft: bool, block: &[u8], out: &mut [u8], channels: usize) -> 
 }
 pub use mka::old_aac;
 pub use work::work;
+
+#[test]
+fn audio_edition_capabilities() {
+    // Explicit HE-AAC and PS, both with a 22.05 kHz mono LC core.
+    let rate = if EXTENDED_AUDIO { 44100 } else { 22050 };
+    assert_eq!(aac(&[0x2b, 0x8a, 0x08, 0x00]), Some((rate, 1)));
+    assert_eq!(aac(&[0xeb, 0x8a, 0x08, 0x00]), Some((rate, if EXTENDED_AUDIO { 2 } else { 1 })));
+    for codec in [Codec::WmaPro, Codec::WmaLossless] {
+        assert_eq!(codec.available(), EXTENDED_AUDIO);
+    }
+    for codec in [Codec::Eac3, Codec::Atrac9, Codec::Xma1, Codec::Xma2, Codec::Als] {
+        assert_eq!(codec.available(), ALL_CODECS);
+    }
+}

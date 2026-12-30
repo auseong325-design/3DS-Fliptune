@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Rrota
 98188795	Scene	Skena
 2d744d74	Cover	Kopertina
 340bd0fa	Spectrum	Spektri
+918559b0	Spectrogram	Spektrogrami
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Të larta
 295ca464	Vocal	Vokal
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	5 s përpara
 8075716e	Search	Kërko
 3afc8b1c	Screens off	Fik ekranet
 ea86cb6b	Play on startup	Luaj në nisje
+6d399eb8	Pause on unplug	Pauzë kur hiqen kufjet
+e8568dca	Headset remote	Butonat e kufjeve
 ce22a94c	Music	Muzikë
 dbdf6da9	Rescan card	Rilexo kartën
 71d9be88	Toy leaflets	Për lodrat
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	{0} artist|{0} artistë
 1c2e4bb0	Too much for this 3DS: the sound skips	Skedar i rëndë për 3DS: zëri ndërpritet
 7205b718	No sound: restart the app	Pa zë: rinisni aplikacionin
 65e57abc	Paused: headphones unplugged	Pauzë: u hoqën kufjet
+ee30a704	Mic for buttons · No recording	Mikrofoni për butonat · Pa regjistrim
+12a132e1	Headset remote unavailable.	Butonat e kufjeve nuk punojnë.
 129b1184	Paused: closed without headphones	Pauzë: konsola u mbyll pa kufje
 371743e5	Unpacking · {0}%	Po shpaketohet · {0}%
 7aa8ca53	Going to {0} · {1}%	Po shkon te {0} · {1}%
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Prekni një lente për të parë brenda
 85a7ef89	The last disc has the photos from the disposable camera	Disku i fundit ka fotot nga kamera
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Gjej PC
+0832f58e	Pair PC	Çifto PC-në
+216e86d7	Choose a PC	Zgjidh PC-në
+4333ef88	Compare the codes.	Krahaso kodet.
+ace2db44	Approve on the PC.	Mirato në PC.
+4b5e8700	Saving pairing	Po ruhet çiftimi
+c50f5a23	A  Retry	A  Riprovo
+b7f05159	A  Match	A  Përputhen
+312da348	Not a PC link QR code.	S’është QR për lidhje me PC.
 05024610	Check PC address	Kontrollo adresën
 bfa0f815	PC address	Adresa e PC-së
 a2755184	Finding a PC	Po kërkohet PC
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	Çiftuar me PC tjetër
 8111edb9	PC check failed	PC i paverifikuar
 94ba738f	Link error	Gabim lidhjeje
 fb9bec77	Wi-Fi setup	Cilësime Wi-Fi
-e49f9f1d	Open Fliptune on PC	Hap Fliptune në PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Lidhja
+1c67847a	Listen	Prit 3DS
+f2476479	Pair SD	Çifto SD
 6889b037	Same network as PC	I njëjti rrjet me PC
 fe0a355a	Enter PC address	Shkruaj adresën e PC-së
 08a4a8a1	Check paired PC	Verifiko PC-në e çiftuar
 eff1bcbd	Then, on the PC	Në PC pas rilidhjes
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Sinkronizim skedarësh
 4bc1c654	Wake PC	Zgjo PC-në
 f9fe4959	Restart Fliptune	Rinis Fliptune
 8a09d020	Restart PC app	Rinis aplikacionin në PC
@@ -398,11 +409,9 @@ fed499df	Check SD card	Kontrollo SD
 22d7b86d	Reading pairing	Lexim i çiftimit
 f1132893	Paired PC	PC i çiftuar
 d9ee79f0	Same network	I njëjti rrjet
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Sirtari
 57ad8996	Tap the router	Prek ruterin
 8d26e267	Tap Connect	Prek «Lidhu»
-4fbe3254	Open PC app	Hap programin në PC
 4799fe2c	Put SD in PC	Fut SD në PC
 d98cfe06	SD back in 3DS	Kthe SD në 3DS
 f99456db	Turn 3DS on	Ndiz 3DS
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Krahasim listash
 20db550d	Waiting for files	Në pritje të skedarëve
 53107237	Song missing	Kënga mungon
-1d2ead66	PC app · Connect	Në PC · Connect
 dfc1a913	Now playing	Po luan
 e0c1e7b6	Turn on sharing	Aktivizo ndarjen
 51303b8e	No song	Pa këngë
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	Luan muzikën nga karta SD
 e0a01031	Typeface	Shkronja
 c687d808	Dots	Pika
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Disk i ri · Cilësime / Zëri
+fa98ae58	Stop	Ndalo
+c456e66d	Random	Rastësisht
+37502d68	Credits Room	Salla e autorëve
+449dec83	E  All together	E  Të gjithë bashkë
+b1efa2bc	A  Electric piano	A  Piano elektrike
+3d046676	B  Guitar & cello	B  Kitarë dhe violonçel
+458a93f5	C  Clarinet	C  Klarinetë
+3466cce6	D  Synth & chip	D  Sint dhe çip
+3f6b8706	F  Music box solo	F  Kuti muzikore
+cb0c3dee	Thank you for listening.	Faleminderit që dëgjuat.
+0f5fd2d6	Keep listening :)	Vazhdoni të dëgjoni :)
+60d13910	Created by	Krijuar nga
+eaacb5da	Title	Titulli
+a09d829a	A Light Left On	Një dritë mbetet ndezur
+521acec4	System	Sistemi
+bb2e7917	Video	Video
+2388c6fc	Fonts	Shkronjat
+681e6913	Select	Zgjidh
+cfd9f316	{0} selected	Zgjedhur ({0})

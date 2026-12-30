@@ -858,7 +858,7 @@ fn spools(l: &mut List, reels: [Spool; 2], still: bool) {
             Blend::Alpha,
             path,
             uv(a::BLANK),
-            [Rgba::hex(0x401c13), Rgba::hex(0xe5a15f), Rgba::hex(0x401c13), Rgba::hex(0xe5a15f)],
+            [Rgba::hex(0x301f19), Rgba::hex(0x956442), Rgba::hex(0x301f19), Rgba::hex(0x956442)],
             [4.; 4],
         );
         for (sprite, r, z) in [(a::WIND, radius * 42. / 41., 4.), (a::HUB, 20., 3.)] {
@@ -930,7 +930,7 @@ impl Scene for Above {
         if !idle {
             l.sprite(&a::APRON, 14., 205., Rgba::WHITE, 0.);
             // A dark slip sheet separates the packs from the drive underneath.
-            l.stretch(&a::BLANK, Rect::new(38., 88., 204., 69.), Rgba::hex(0x2a4145), 5.);
+            l.stretch(&a::BLANK, Rect::new(38., 88., 204., 69.), Rgba::hex(0x263a3b), 5.);
             let reels = wind(now.ms, now.len_ms);
             spools(l, reels, m.still());
             let turns = reels[1].turns;

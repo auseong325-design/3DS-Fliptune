@@ -1,0 +1,76 @@
+# Careful only. Use a test library with a track longer than 30 seconds, starting paused.
+expect heartbeat changes within 6s
+wait 7s
+touch 285 217
+expect playing within 4s
+wait 1150ms
+touch 32 14
+wait 700ms
+expect playing
+look
+remote up
+plug in
+wait 1400ms
+# No reaction until explicitly enabled.
+remote down
+wait 100ms
+remote up
+wait 700ms
+expect playing
+headset on
+wait 450ms
+remote down
+wait 100ms
+remote up
+expect paused within 2s
+shot paused
+remote down
+wait 100ms
+remote up
+expect playing within 2s
+look
+# Closed lid: the user can pause and resume without opening the console.
+lid close
+wait 450ms
+expect playing
+remote down
+wait 100ms
+remote up
+expect paused within 2s
+wait 600ms
+remote down
+wait 100ms
+remote up
+expect playing within 2s
+lid open
+wait 650ms
+# The default is safe on removal. Reinsertion never restarts a song.
+plug out
+expect paused within 1s
+plug in
+wait 1550ms
+expect paused
+remote down
+wait 100ms
+remote up
+expect playing within 2s
+autopause off
+wait 350ms
+plug out
+wait 850ms
+expect playing
+plug in
+wait 1600ms
+# Lid safety always takes priority, even with the option off.
+lid close
+wait 600ms
+plug out
+expect paused within 1s
+lid open
+wait 700ms
+expect paused
+shot removed
+expect gaps 0
+expect trouble 0
+look
+close

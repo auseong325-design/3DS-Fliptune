@@ -4,17 +4,19 @@
 
 ## 한국어
 
-3DS Fliptune은 음악 확장자 **286종**을 지원한다. DSi판의 110종이 모두 들어 있다. 일반 음악 폴더에 넣으면 된다. 시스템 폴더와 일부 앱 폴더는 검색에서 제외한다.
+3DS Fliptune은 New 기종에서 음악 확장자 **289종**, 구형에서 **287종**을 지원한다. DSi판의 110종이 모두 들어 있다. 일반 음악 폴더에 넣으면 된다. 시스템 폴더와 일부 앱 폴더는 검색에서 제외한다.
 
 기존 합성 카드로 **106종**을 PC 엔진에서 끝까지 재생하고 각각 한 번씩 탐색했다. 그 뒤에 더한 형식은 [드문 파일](#드문-파일)에 따로 적었다. 구형·New 열은 이전 설치판을 에뮬레이터로 실행한 기록이다. 두 설정에서 각각 105곡이 시작됐다. 실제 기기와 최신 통합판의 결과는 아직 없다.
 
 ### 공개판과 전체판
 
-기본값인 공개판(`free`)은 음악 확장자 **286종**, 영상 확장자 **54종**을 지원한다. AAC Main·LC·LTP를 재생한다. HE-AAC와 HE-AAC v2는 LC 부분만 원래 길이로 나온다. 고음 확장은 빠지고 v2는 모노로 들릴 수 있다. H.264는 New의 영상 칩이 받는 파일만 볼 수 있다. 소리만 지원하지 않는 영상은 무음으로 재생한다.
+기본값인 공개판(`free`)은 New 기종에서 음악 확장자 **289종**, 구형에서 **287종**, 영상 확장자 **54종**을 지원한다. AAC Main·LC·LTP를 재생한다. HE-AAC와 HE-AAC v2는 LC 부분만 원래 길이로 나온다. 고음 확장은 빠지고 v2는 모노로 들릴 수 있다. H.264는 New의 영상 칩이 받는 파일만 볼 수 있다. 소리만 지원하지 않는 영상은 무음으로 재생한다.
 
-전체판(`FT_CODECS=all`)은 음악 **290종**, 영상 **56종**을 찾는다. 이 판에만 WMA Pro·Lossless, E-AC-3, ATRAC9, XMA 1·2, MPEG-4 ALS, FastAudio, AAC의 SBR·PS·LD·ELD, 소프트웨어 H.264, WMV 9·VC-1, Mobiclip이 있다. 공개판도 `ec3 eac3 at9 xma`와 `moflex mods`를 목록에 남겨 둔다. 재생할 수 없는 곡도 재생목록에서 빠지거나 압축 파일 안의 곡 번호가 바뀌지 않는다. xWMA는 WMA 2를 담을 수 있어 두 판 모두 찾는다. 판을 바꾸면 색인을 새로 만든다.
+개인용 오디오 확장판(`FT_CODECS=audio`)은 공개판에 HE-AAC의 SBR, HE-AAC v2의 PS, WMA Pro와 Lossless만 더한다. 같은 확장자를 사용하며 영상 구성도 공개판과 같다.
 
-아래 확장자 목록은 공개판 기준이다. 기존 재생·탐색·부하 시험 수치와 드문 파일 및 게임 녹음의 비교 결과는 전체판 기준이다.
+전체판(`FT_CODECS=all`)은 New 기종에서 음악 **293종**, 구형에서 **291종**, 영상 **56종**을 찾는다. 오디오 확장판에 E-AC-3, ATRAC9, XMA 1·2, MPEG-4 ALS, FastAudio, AAC-LD·ELD, 소프트웨어 H.264, WMV 9·VC-1, Mobiclip이 더해진다. 공개판도 `ec3 eac3 at9 xma`와 `moflex mods`를 목록에 남겨 둔다. 재생할 수 없는 곡도 재생목록에서 빠지거나 압축 파일 안의 곡 번호가 바뀌지 않는다. xWMA는 WMA 2를 담을 수 있어 세 판 모두 찾는다. 판을 바꾸면 색인을 새로 만든다. 외부 배포는 공개판으로 제한한다.
+
+아래 확장자 목록은 공개판 기준이다. 기존 재생·탐색·부하 시험 수치와 드문 파일 및 게임 녹음의 비교 결과는 이전 전체판 기준이다. 12월 28일의 코덱 확장은 소스에 반영한 범위다. 새 실행 파일에서의 재생·부하 시험은 남아 있다.
 
 ### 한눈에 보기
 
@@ -66,6 +68,7 @@
 | 닌텐도 DS | sdat ncsf | ○ | ○ | 정확 | 곡이 정한 끝까지 | SDAT 및 곡 번호 없는 NCSF |
 | | sseq minincsf 2sf mini2sf | ○ | ○ | 정확 | 곡이 정한 끝까지 | |
 | GBA · PlayStation | gsf minigsf psf minipsf | △ | ○ | 정확, 먼 곳은 기다림 | 곡이 정한 끝까지 | |
+| 닌텐도 64 · New 전용 | usf miniusf | — | △ | 먼 구간은 기다림 | 길이와 페이드 태그 | miniUSF에 필요한 .usflib를 함께 두세요. |
 
 [106종의 엔진 측정값](FORMATS-engine.txt)에서 ‘정확’은 PC 엔진이 표시한 위치와 출력 파형의 차이가 5 ms 미만이었다는 뜻이다. 녹음은 합성 원음, 연주하는 음악은 처음부터 연주한 출력과 견줬다. 이어짐의 ○는 이 예시에서 버퍼가 비지 않았고 녹음의 시작·끝 차이가 각각 5 ms 이내였다는 뜻이다. 연주 형식에는 따로 비교할 원음이 없다. 파일에 든 무음과 페이드가 남을 수 있다. MP3·M4A·FLAC의 시험용 표지는 태그에서 위치와 크기를 확인했다.
 
@@ -80,7 +83,7 @@
 | 그 밖의 파일 | 확장자 |
 |---|---|
 | 그 밖의 음악 | dts dtshd thd truehd mlp oma aa3 at3 aea hca xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr hcom aud adp |
-| 게임 녹음 | lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp |
+| 게임 녹음 | lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp |
 | 재생 목록 | m3u m3u8 wpl asx pls xspf jspf b4s zpl aimppl4 |
 | 동영상 | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv |
 | 사진 | jpg jpeg jpe jfif mpo jps png apng gif webp bmp dib tif tiff dspg qoi wbmp ico cur tga icb vda vst pcx psd dds ppm pgm pbm pnm xbm xpm sgi rgb rgba bw sun ras dng arw sr2 cr2 nef nrw pef srw rw2 orf raf cr3 kra ora xcf jp2 j2k j2c jpc jpf jpx ilbm lbm iff pict pct mac macp pntg xwd ani hdr rgbe pfm fits fit fts dpx pcd ktx jls avif avifs jxl |
@@ -99,18 +102,24 @@
 | Ogg | Vorbis, Opus, FLAC, Speex | Theora 영상만 있는 파일 |
 | WMA | 1·2, Voice | Pro, Lossless, DRM |
 | FLAC · ALAC · WavPack · TTA | 24비트, 192 kHz까지. WavPack은 하이브리드와 부동소수점도 | WavPack 3 이전, 암호가 걸린 TTA |
-| APE | Fast·Normal·High·Extra High, 3.95부터 | Insane은 어느 본체에서도 거절한다. 3.95보다 오래된 파일 |
+| APE | Fast·Normal·High·Extra High, 3.93부터 | Insane은 어느 본체에서도 거절한다. 3.93보다 오래된 파일 |
 | DSD | 2.8 MHz(DSD64), 5.6 MHz(DSD128). New에서는 WavPack으로 묶은 것도 | 11.2 MHz부터, 48 kHz 계열, DST로 압축한 dff |
 | Matroska · WebM | 첫 소리 트랙 | 통째로 압축된 파일 |
 | DTS · TrueHD · MLP | DTS는 core, TrueHD·MLP는 스테레오로 든 부분 | DTS의 무손실 부분(XLL)과 DTS Express, Atmos 정보 |
 | AAC의 다른 갈래 | Main, LTP | xHE-AAC |
 | 게임기의 녹음 | 스테레오 두 채널, 반복 구간, 모노 파일 짝 | 암호가 걸린 ADX |
-| MIDI | SMF 0·1·2, 레코포저, SoundFont 2, SF3 | 다채널 Vorbis 샘플 |
-| NSF · KSS · VGM · S98 v1/v3 | 확장 음원, 여러 칩 | S98 v2 |
-| SAP · SID | SAP B·C·D·R·S | BASIC으로 된 SID |
+| MIDI | SMF 0·1·2, 레코포저, SoundFont 2, SF3, XMI의 FORM·CAT XMID와 FOR·NEXT | 다채널 Vorbis 샘플, XMI 무한 반복 중첩 |
+| NSF · KSS · VGM · S98 | S98 v1·v3와 비압축 v2 일부, SN76489, 같은 종류의 칩 두 개에 독립 클록·채널 지정 | 압축 S98, 같은 종류의 칩 세 개 이상 |
+| SAP · SID | SAP B·C·D·M·R·S, COVOX D600, 빈 줄 또는 FF FF로 헤더를 구분하는 R | 압축·다곡 R, BASIC으로 된 SID |
 | GSF · PSF | GBA, PlayStation 1 | PSF2, 14 MB보다 큰 GSF |
 
 스테레오보다 채널이 많은 파일은 스테레오로 섞는다. 48 kHz든 192 kHz든 3DS가 내는 32.7 kHz로 바꿔서 나온다.
+
+### Nintendo 64 · New 전용
+
+New Nintendo 3DS·New Nintendo 3DS XL·New Nintendo 2DS XL에서 USF를 직접 연다. miniUSF 곡이 참조하는 `.usflib`의 이름과 하위 폴더 구조를 유지한다. 공용 파일은 음악 목록에서 제외한다. 구형에서는 목록에 넣지 않으며, 예전 색인이나 압축 파일에서 발견해도 재생을 건너뛴다.
+
+길이 표시가 없으면 기본 2분 30초에 8초 동안 소리가 작아진다. 먼 곳을 찾을 때는 원래 프로그램이 그 위치까지 소리를 계산하므로 시간이 걸린다. 디코더의 동시 할당 한도는 48 MiB이고, 남은 메모리가 부족하면 파일을 건너뛴다. 파일과 음원 처리 방식에 따라 느리거나 지원하지 않는 곡이 있다. [시험 기록](../tools/new-only/README.md)의 첫 성능 추정은 단순한 신호에 한정된다.
 
 ### New에서도 빠진 형식
 
@@ -119,8 +128,6 @@
 - 새턴 SSF·miniSSF — [합성곡 3개의 ARM11 명령 수](../tools/new-only/README.md)로 추정한 New 한 코어 부하가 중앙값 74.1%, 최고 130.0%라 기준(60%, 85%)을 넘었다.
 
 - 드림캐스트 DSF·miniDSF — [같은 시험](../tools/new-only/README.md)에서 New 한 코어 부하가 중앙값 112.1%, 최고 165.0%로 추정돼 제외했다. DSD 녹음인 `.dsf`는 재생한다.
-
-- 닌텐도 64 USF·miniUSF — [합성곡 3개](../tools/new-only/README.md)에서 New 한 코어 부하는 중앙값 3.5%, 최고 4.7%로 추정됐지만 재생 상태만 24,279,896바이트로 8 MB를 넘었다.
 
 - VP9 — [400×240, 초당 24장 시험](../tools/new-only/README.md)에서 잡음을 넣은 영상은 New 두 코어가 일을 똑같이 나눠도 156.4%, ARMv6 필터를 써도 134.2%가 필요한 것으로 추정됐다.
 
@@ -167,8 +174,8 @@ DST로 묶은 dff는 New에서도 제때 풀 수 없다고 보아(한 비트마�
 | acb awb afs aax | 내장 AWB 또는 이름이 같은 옆 파일, 직접 연결되거나 신시사이저 한 단계를 거치는 큐 이름, AFS 파일과 AAX 구간별 재생 | 복잡한 큐 연결과 AAX 구간을 끊김 없이 잇는 기능은 없음 |
 | xwb xsb nus3bank sgd sgxd sgh sgb | XACT 35–46, 같은 이름의 최신 XSB에서 단순 큐 이름, NUS3 음색과 SGXD 파형 | 일부 부호화 방식, 큐 명령과 뱅크 버전은 제외 |
 | wem bnk pck | PCM, 36바이트 IMA 블록, Opus 3041, 헤더가 셋이거나 코드북이 온전히 들어 있는 초기 Vorbis, ATRAC9 | 이름은 미디어 번호. 외부·축약 코드북은 제외 |
-| adx hca lopus nop opus idsp hps bns mca ktss kns rwsd | 암호 없는 ADX v3–5 방식 2–4, HCA, Switch Opus와 일반적인 DSP 배치 | HPS는 일정한 블록, MCA는 3–5, RWSD는 파형 하나. KVS는 평문 Ogg 헤더 필요 |
-| xa str ads ss2 vgs msf xvag thp | 4비트 CD-ROM XA의 채널별 곡, PS ADPCM과 일부 PCM·ATRAC3·ATRAC9, 동영상 소리 | XA는 처음 512섹터에서 최대 32개를 찾음. VGS는 같은 표본율, THP는 영상 다음에 소리가 있는 형식 |
+| adx hca lopus nop opus idsp hps bns mca ktss kns rwsd brwsd | 암호 없는 ADX v3–5 방식 2–4, HCA, Switch Opus, KTSS DSP 트랙별 선택, 가변 HPS 블록과 반복, BNS의 두 섹션 순서 | MCA 3–5, RWSD·BRWSD 1.02의 단일 파형. KVS는 평문 Ogg 헤더 필요 |
+| xa str ads ss2 vgs msf xvag thp | 4비트 CD-ROM XA의 채널별 곡, ADS·SS2 반복, PS ADPCM과 일부 PCM·ATRAC3·ATRAC9, 동영상 소리 | XA는 처음 512섹터에서 최대 32개를 찾음. VGS는 같은 표본율, THP는 영상 다음에 소리가 있는 형식 |
 | ogg opus | 표본 번호로 적힌 LOOPSTART와 LOOPEND 또는 LOOPLENGTH | 지원하는 반복 구간은 두 번 재생한 뒤 8초 동안 소리가 줄어듦. 일부 뱅크 부호화에서는 반복되지 않음 |
 
 모노 DSP·VAG·ADX·IDSP·닌텐도 파형이 `_l`과 `_r`, `_L`과 `_R` 또는 `(channel 0)`과 `(channel 1)`로 짝을 이루면 함께 재생한다. 파일 두 개 모두 목록에 남는다. 여러 채널인 게임 스트림은 대체로 첫 두 채널을 쓴다. 암호 키는 시도하지 않는다.
@@ -234,7 +241,7 @@ DST로 묶은 dff는 New에서도 제때 풀 수 없다고 보아(한 비트마�
 - 가사는 `노래.lrc`나 파일의 태그에서 읽는다. 시간이 적혀 있으면 노래를 따라간다.
 - CD+G는 MP3·WAV·FLAC·OGG 또는 ZIP 속 곡 옆의 같은 이름 `.cdg`를 읽는다. 300×216, 16색, 초당 75섹터다. 다섯 초마다 화면을 저장해 이동한다. 최대 10분이며 저장 화면이 256개나 3 MiB를 넘으면 그림만 생략한다. CUE로 나눈 곡은 제외한다. 합성 CD+G로 ARM11 명령을 세어 추정한 첫 화면 준비는 구형 7.05 ms, New 2.35 ms였다. 한두 칸의 강조는 0.04~0.06 ms와 0.01~0.02 ms, 뒤로 이동은 1.19 ms와 0.40 ms였다. 파일 읽기와 기기의 화면 전송 시간은 빠져 있다.
 - NSF, GBS, SAP, SID, SDAT 같은 파일은 안에 든 곡이 앨범처럼 펼쳐진다. 재생 목록에는 `game.nsf*3`처럼 적는다.
-- 옆에 두는 `_lib` 파일(2SF, NCSF, GSF, PSF)과 `노래.sbnk`·`노래.swar`(SSEQ)는 곡과 같은 폴더에 있어야 한다.
+- 옆에 두는 `_lib` 파일(2SF, NCSF, GSF, PSF, miniUSF)과 `노래.sbnk`·`노래.swar`(SSEQ)는 곡과 같은 폴더에 있어야 한다.
 
 ### MIDI의 악기
 
@@ -277,8 +284,8 @@ PC에서 같은 MIDI의 출력을 비교했다. 전용 SF2는 공통 파일이 �
 | ROL · D00 | ROL과 같은 이름의 BNK 또는 standard.bnk, EdLib의 여러 곡 | 악기 누락, D00의 세부 반복점은 미확인 |
 | A2M · AMD · MAD · DFM | AdLib Tracker II 1·4·5·8, AMUSIC 압축·일반, MAD+, Digital-FM | A2T와 후기 A2M, 일부 효과 미확인 |
 | RAD · HSC · LDS | Reality 1·2, HSC-Tracker와 LOUDNESS의 FM 음원 | MIDI 출력, 디지털 샘플, 모든 효과는 미확인 |
-| AHX · HVL | 음표, 악기 목록, 엔벌로프, 기본 파형과 팬 | 필터, 링 변조, 노이즈와 일부 효과 |
-| MDX | 9트랙 FM과 같은 폴더에 있는 PDX의 ADPCM | PCM8, 소프트웨어 LFO, 발음 지연, 세부 음량과 반복 효과 |
+| AHX · HVL | 최대 16채널, 필터, 링 변조, 노이즈, 악기 효과, 여러 곡 | 악보는 16비트 제목 위치 이전, 본편 30분 이내. 새 합성기 출력 비교는 대기 중 |
+| MDX | 9·16파트, FM 8채널과 같은 폴더의 PDX에서 ADPCM 동시 2채널, 발음 지연, 변조와 반복 | 선형 PCM과 PCM8 전용 명령은 제외. 소프트웨어 LFO와 페이드는 근사 |
 | 목록 | M3U의 두 곡, M3U8·WPL·ASX·PLS의 세 곡을 원래 순서대로 읽고 CUE 3개 구간의 시작과 끝을 확인 | 외부 주소 재생 |
 | 가사 | LRC, M4A의 일반 가사, FLAC의 시간 가사에서 세 줄과 한글, 시간 유무 확인 | 전체 화면의 글줄 배치 |
 | CD+G | 합성 표본의 245개 화면을 FFmpeg와 비교해 점과 색 확인, 뒤로 이동, ZIP 속 같은 이름 구별 | 실기에서 소리와 맞는지, 읽는 속도 |
@@ -291,17 +298,19 @@ PC에서 같은 MIDI의 출력을 비교했다. 전용 SF2는 공통 파일이 �
 
 ## English
 
-3DS Fliptune supports **286 audio extensions**, including all 110 recognized by the DSi edition. Use a regular music folder. The scanner skips system folders and some application folders.
+3DS Fliptune supports **289 audio extensions** on New models and **287** on older models, including all 110 recognized by the DSi edition. Use a regular music folder. The scanner skips system folders and some application folders.
 
 The PC engine played **106 synthetic files** to the end and sought once in each. Later additions are listed under [rare files](#rare-files). The Old and New columns refer to an earlier installed build in the emulator, with 105 starts on each model. No physical console or current integrated build was tested here.
 
 ### Public and full builds
 
-The default public build (`free`) supports **286 audio extensions** and **54 film extensions**. It plays AAC Main, LC and LTP. HE-AAC and HE-AAC v2 play at their original speed and duration using the LC core. The extra high frequencies are absent and v2 may sound mono. H.264 requires the video chip on a New model. A film with unsupported sound plays silently.
+The default public build (`free`) supports **289 audio extensions** on New models and **287** on older models and **54 film extensions**. It plays AAC Main, LC and LTP. HE-AAC and HE-AAC v2 play at their original speed and duration using the LC core. The extra high frequencies are absent and v2 may sound mono. H.264 requires the video chip on a New model. A film with unsupported sound plays silently.
 
-The full build (`FT_CODECS=all`) scans **290 audio extensions** and **56 film extensions**. Only this build includes WMA Pro and Lossless, E-AC-3, ATRAC9, XMA 1 and 2, MPEG-4 ALS, FastAudio, AAC SBR, PS, LD and ELD, software H.264, WMV 9, VC-1 and Mobiclip. The public build also lists `ec3 eac3 at9 xma` and `moflex mods`. Unplayable songs keep their places in playlists and their numbers in archives. Both builds scan xWMA because it can carry WMA 2. Switching builds triggers a new scan.
+The local audio edition (`FT_CODECS=audio`) adds SBR and Parametric Stereo for HE-AAC and HE-AAC v2, plus WMA Pro and Lossless. It uses the same extensions and video decoders as the public build.
 
-The extension lists below describe the public build. Earlier playback, seek and load figures and the comparisons for rare files and game recordings used the full build.
+The full build (`FT_CODECS=all`) scans **293 audio extensions** on New models and **291** on older models and **56 film extensions**. It also includes E-AC-3, ATRAC9, XMA 1 and 2, MPEG-4 ALS, FastAudio, AAC-LD and ELD, software H.264, WMV 9, VC-1 and Mobiclip. The public build also lists `ec3 eac3 at9 xma` and `moflex mods`. Unplayable songs keep their places in playlists and their numbers in archives. All three editions scan xWMA because it can carry WMA 2. Switching editions triggers a new scan. Releases use only the public edition.
+
+The extension lists below describe the public build. Playback, seeking, load and recording comparisons refer to the earlier full build. The 28 December additions describe source changes. Playback and performance checks of a new executable are pending.
 
 ### At a glance
 
@@ -353,6 +362,7 @@ Old covers 3DS, 3DS XL and 2DS. New covers New 3DS, New 3DS XL and New 2DS XL. �
 | Nintendo DS | sdat ncsf | ○ | ○ | exact | as the song ends | SDAT and unnumbered NCSF |
 | | sseq minincsf 2sf mini2sf | ○ | ○ | exact | as the song ends | |
 | GBA · PlayStation | gsf minigsf psf minipsf | △ | ○ | exact, far places take a while | as the song ends | |
+| Nintendo 64 · New only | usf miniusf | — | △ | distant seeks take time | length and fade tags | Keep the matching .usflib with miniUSF tracks. |
 
 In the [106 engine results](FORMATS-engine.txt), “exact” means the PC engine position and output waveform differed by less than 5 ms. Recordings were checked against the synthetic input. Rendered music was checked against its own uninterrupted output. ○ for transitions means no underrun and, for recordings, less than 5 ms of offset at each end. Fades and recorded silence may remain. The MP3, M4A and FLAC samples had embedded covers with a reported location and size.
 
@@ -367,7 +377,7 @@ These are the remaining audio endings and files listed in the drawer. [Discs and
 | Other files | Endings |
 |---|---|
 | Other audio | dts dtshd thd truehd mlp oma aa3 at3 aea hca xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr hcom aud adp |
-| Game recordings | lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp |
+| Game recordings | lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp |
 | Playlists | m3u m3u8 wpl asx pls xspf jspf b4s zpl aimppl4 |
 | Films | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv |
 | Pictures | jpg jpeg jpe jfif mpo jps png apng gif webp bmp dib tif tiff dspg qoi wbmp ico cur tga icb vda vst pcx psd dds ppm pgm pbm pnm xbm xpm sgi rgb rgba bw sun ras dng arw sr2 cr2 nef nrw pef srw rw2 orf raf cr3 kra ora xcf jp2 j2k j2c jpc jpf jpx ilbm lbm iff pict pct mac macp pntg xwd ani hdr rgbe pfm fits fit fts dpx pcd ktx jls avif avifs jxl |
@@ -386,18 +396,24 @@ These are the remaining audio endings and files listed in the drawer. [Discs and
 | Ogg | Vorbis, Opus, FLAC, Speex | files with nothing but Theora |
 | WMA | 1, 2, Voice | Pro, Lossless, DRM |
 | FLAC · ALAC · WavPack · TTA | 24 bits, up to 192 kHz; hybrid and float WavPack | WavPack before 4, TTA with a password |
-| APE | Fast, Normal, High, Extra High, from 3.95 on | Insane is refused on every console. Files older than 3.95 |
+| APE | Fast, Normal, High, Extra High, from 3.93 on | Insane is refused on every console. Files older than 3.93 |
 | DSD | 2.8 MHz (DSD64), 5.6 MHz (DSD128); on New also packed in WavPack | 11.2 MHz and above, multiples of 48 kHz, dff packed with DST |
 | Matroska · WebM | the first track with sound | files that are packed as a whole |
 | DTS · TrueHD · MLP | the core of DTS, the stereo part of TrueHD and MLP | the lossless part of DTS (XLL), DTS Express, Atmos data |
 | Other kinds of AAC | Main, LTP | xHE-AAC |
 | Recordings of consoles | two sides, loops, matching mono files | encrypted ADX |
-| MIDI | SMF 0, 1, 2, Recomposer, SoundFont 2, SF3 | Multichannel Vorbis samples |
-| NSF · KSS · VGM · S98 v1/v3 | expansion chips, many kinds of chips | S98 v2 |
-| SAP · SID | SAP B, C, D, R, S | SID tunes in BASIC |
+| MIDI | SMF 0, 1, 2, Recomposer, SoundFont 2, SF3, XMI FORM or CAT XMID and FOR/NEXT | Multichannel Vorbis samples, nested infinite XMI loops |
+| NSF · KSS · VGM · S98 | S98 v1, v3 and some uncompressed v2 logs, SN76489, two chips per type with separate clocks and channel masks | Compressed S98, three or more chips of one type |
+| SAP · SID | SAP B, C, D, M, R, S, COVOX D600, blank-line or FF FF separators for R | Compressed or multi-song R, SID tunes in BASIC |
 | GSF · PSF | GBA, PlayStation 1 | PSF2, GSF above 14 MB |
 
 More than two channels are mixed down to two. Whatever the rate of a file is, 48 or 192 kHz, it comes out at the 32.7 kHz of the 3DS.
+
+### Nintendo 64 on the New family
+
+USF playback is available on New Nintendo 3DS, New Nintendo 3DS XL and New Nintendo 2DS XL. Keep the names and relative locations of the `.usflib` files referenced by miniUSF tracks. Shared libraries are hidden from the song list. Older models skip USF files, including tracks reached through a previously saved index or an archive.
+
+A track without a length tag plays for 2 minutes 30 seconds and fades for 8 seconds by default. Seeking far ahead can take time because the original program must run to that point. The decoder has a 48 MiB allocation ceiling and skips files when memory runs short. Some programs may be too demanding or incompatible. The [initial estimates](../tools/new-only/README.md) used simple generated signals.
 
 ### Left out even on New
 
@@ -406,8 +422,6 @@ More than two channels are mixed down to two. Whatever the rate of a file is, 48
 - Saturn SSF and miniSSF — [ARM11 counts on three generated tracks](../tools/new-only/README.md) put the estimated load at 74.1% median and 130.0% peak on one New core, above the 60% and 85% limits.
 
 - Dreamcast DSF and miniDSF — [the same test](../tools/new-only/README.md) gave an estimated 112.1% median and 165.0% peak on one New core. The player still reads `.dsf` recordings in DSD.
-
-- Nintendo 64 USF and miniUSF — [three generated tracks](../tools/new-only/README.md) took an estimated 3.5% median and 4.7% peak on one New core. Decoder state alone needed 24,279,896 bytes, over the 8 MB limit.
 
 - VP9 — at [400×240 and 24 fps](../tools/new-only/README.md), the noisy test clip required an estimated 156.4% of two New cores, or 134.2% with the ARMv6 filter, even with perfect sharing.
 
@@ -454,8 +468,8 @@ Open a bank like an album. In a playlist, `music.fsb*2` means its second recordi
 | acb awb afs aax | Embedded or same-stem AWB, names from direct cues or one synth level, AFS members, individual AAX segments | ACB event chains and a seamless AAX join are missing |
 | xwb xsb nus3bank sgd sgxd sgh sgb | XACT 35–46, simple cue names from a matching modern XSB, NUS3 tones and SGXD waves | Not every encoding, cue script or bank version |
 | wem bnk pck | PCM, 36-byte IMA blocks, Opus 3041, early Vorbis with three headers or full inline books, ATRAC9 | Media IDs for names. No external or simplified Vorbis books |
-| adx hca lopus nop opus idsp hps bns mca ktss kns rwsd | Unlocked ADX v3–5 types 2–4, HCA, Switch Opus, common DSP layouts | Regular HPS blocks, MCA 3–5, single-wave RWSD. KVS needs a clear Ogg header |
-| xa str ads ss2 vgs msf xvag thp | 4-bit CD-ROM XA programmes, PS ADPCM, some PCM, ATRAC3 and ATRAC9 wrappers, video sound | XA looks for up to 32 programmes in the first 512 sectors. VGS needs matching rates. THP needs video then audio |
+| adx hca lopus nop opus idsp hps bns mca ktss kns rwsd brwsd | Unlocked ADX v3–5 types 2–4, HCA, Switch Opus, separate KTSS DSP tracks, variable HPS blocks and loops, either BNS section order | MCA 3–5, single-wave RWSD and BRWSD 1.02. KVS needs a clear Ogg header |
+| xa str ads ss2 vgs msf xvag thp | 4-bit CD-ROM XA programmes, ADS and SS2 loops, PS ADPCM, some PCM, ATRAC3 and ATRAC9 wrappers, video sound | XA looks for up to 32 programmes in the first 512 sectors. VGS needs matching rates. THP needs video then audio |
 | ogg opus | LOOPSTART and LOOPEND or LOOPLENGTH in samples | Two passes and eight seconds of fade for supported tagged and game loops. Not every bank encoding loops |
 
 Matching mono DSP, VAG, ADX, IDSP and Nintendo wave pairs with `_l` and `_r`, `_L` and `_R` or `(channel 0)` and `(channel 1)` play together. Both files remain listed. Multichannel game streams normally play their first pair. No keys are tried.
@@ -521,7 +535,7 @@ One file is one album, without unpacking it first. With made-up files every song
 - Lyrics come from `song.lrc` or from the tags of the file, and follow the song if they have times.
 - CD+G reads a matching `.cdg` beside MP3, WAV, FLAC or OGG and beside a song inside a ZIP. The picture has 300×216 dots in 16 colours at 75 sectors per second. Checkpoints are at most five seconds of commands apart. A file longer than ten minutes, over 256 checkpoints or over 3 MiB of saved pictures leaves the song and text available. CUE tracks are excluded. Counting ARM11 instructions for a synthetic disc gives 7.05/2.35 ms (Old/New) to prepare the first picture, 0.04–0.06/0.01–0.02 ms to highlight one or two cells and 1.19/0.40 ms to jump back. These sample estimates exclude card reads and hardware upload time. Busy pictures can take longer.
 - NSF, GBS, SAP, SID, SDAT and the like open up into the songs inside, like an album. In a playlist they are written `game.nsf*3`.
-- `_lib` files (2SF, NCSF, GSF, PSF) and `song.sbnk`, `song.swar` (SSEQ) have to lie in the folder of the song.
+- `_lib` files (2SF, NCSF, GSF, PSF, miniUSF) and `song.sbnk`, `song.swar` (SSEQ) have to lie in the folder of the song.
 
 ### Instruments for MIDI
 
@@ -564,8 +578,8 @@ About 320×240 suits the old consoles and 640×480 the New ones; it depends on t
 | ROL · D00 | Matching BNK or standard.bnk beside ROL, multiple EdLib songs | Missing instruments rejected. D00 restarts at the beginning on loop |
 | A2M · AMD · MAD · DFM | AdLib Tracker II 1, 4, 5, 8, packed or plain AMUSIC, MAD+, Digital-FM | No A2T or later A2M. Some effects untested |
 | RAD · HSC · LDS | Reality 1 and 2, HSC-Tracker and LOUDNESS FM | No MIDI output or digital samples. Some effects untested |
-| AHX · HVL | Notes, performance lists, envelopes, basic waves and panning | Filters, ring modulation, noise fidelity and some effects |
-| MDX | Nine-track FM and ADPCM from an adjacent PDX | PCM8, software LFO, key delay, exact dynamics and loop effects |
+| AHX · HVL | Up to 16 channels, filters, ring modulation, noise, instrument effects and subsongs | Score before the 16-bit title offset, 30 minutes before fade. New replay output comparison pending |
+| MDX | 9 or 16 parts, eight FM channels and two simultaneous ADPCM voices from a nearby PDX, key delay, modulation and repeats | No linear PCM or PCM8-specific calls. Software LFO and fade are approximate |
 | Playlists | Two M3U entries and three each in M3U8, WPL, ASX and PLS in order, plus three CUE track boundaries | Playback from remote URLs |
 | Lyrics | Three lines, Korean text and timing flags in LRC, plain M4A lyrics and timed FLAC lyrics | Line layout on screen |
 | CD+G | All dots and colours in 245 synthetic frames against FFmpeg, backwards jumps and duplicate names in a ZIP | Timing and card reads on the console |

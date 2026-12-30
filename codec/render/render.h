@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 typedef struct rnd rnd_t;
-enum rnd_kind { RND_XMP = 1, RND_MIDI, RND_GME, RND_VGM, RND_SID, RND_STREAM, RND_SDAT, RND_GSF, RND_PSF };
+enum rnd_kind { RND_XMP = 1, RND_MIDI, RND_GME, RND_VGM, RND_SID, RND_STREAM, RND_SDAT, RND_GSF, RND_PSF, RND_USF };
 typedef struct {
     uint64_t frames;
     uint32_t songs, loops;
@@ -24,6 +24,9 @@ typedef struct {
     void *(*resize)(void *user, void *p, size_t old, size_t n);             // like realloc; n = 0 frees
     size_t budget;
     int *why;                   // rnd_why, when the song cannot be opened
+    // Optional, valid through close. USF can run a program for a while before the first audio block.
+    int (*cancelled)(void *user);
+    void *cancel_user;          // defaults to user, can outlive the temporary file handles
 } rnd_options;
 enum rnd_why { RND_DAMAGED, RND_MEMORY, RND_MISSING, RND_UNSUPPORTED };
 rnd_t *rnd_open(int kind, const uint8_t *bytes, size_t length, unsigned song, unsigned rate);

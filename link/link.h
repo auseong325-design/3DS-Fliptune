@@ -18,7 +18,10 @@ int ft_tls_recv(ft_tls *t, uint8_t *p, size_t n);
 // One page, one owner. Addresses are four bytes in network order.
 int ft_net_open(uint8_t ip[4], uint8_t mask[4]);
 int ft_net_alive(void);
+uint32_t ft_net_report(void);
 int ft_net_beacon(uint8_t packet[40], uint8_t from[4]);
+int ft_net_offer(uint8_t *packet, size_t capacity, uint8_t from[4]);
+int ft_net_ask(const uint8_t peer[4]);
 int ft_net_connect(const uint8_t peer[4]);
 int ft_net_poll(void); // fd + 1, 0 pending, -1 on failure
 int ft_net_random(uint8_t *p, size_t n);

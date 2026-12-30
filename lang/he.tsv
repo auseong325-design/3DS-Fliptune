@@ -155,6 +155,7 @@ ce27a3e0	Wheel	גלגל
 98188795	Scene	סצנה
 2d744d74	Cover	עטיפה
 340bd0fa	Spectrum	ספקטרום
+918559b0	Spectrogram	ספקטרוגרמה
 cf44c376	Bass	בס
 11a8c3ba	Treble	גבוהים
 295ca464	Vocal	שירה
@@ -191,6 +192,8 @@ feb2028f	Forward 5 s	5 שנ׳ קדימה
 8075716e	Search	חיפוש
 3afc8b1c	Screens off	כיבוי מסכים
 ea86cb6b	Play on startup	ניגון בהפעלה
+6d399eb8	Pause on unplug	השהיה בניתוק אוזניות
+e8568dca	Headset remote	לחצני אוזניות
 ce22a94c	Music	מוזיקה
 dbdf6da9	Rescan card	סריקה חוזרת
 71d9be88	Toy leaflets	דפי הדרכה
@@ -277,6 +280,8 @@ fdf57905	{0} artist|{0} artists	אמן אחד|שני אמנים|{0} אמנים
 1c2e4bb0	Too much for this 3DS: the sound skips	הצליל נקטע עקב עומס על ה־3DS
 7205b718	No sound: restart the app	אין קול. יש להפעיל את היישום מחדש
 65e57abc	Paused: headphones unplugged	מושהה עקב ניתוק האוזניות
+ee30a704	Mic for buttons · No recording	מיקרופון ללחצנים · ללא הקלטה
+12a132e1	Headset remote unavailable.	לחצני האוזניות לא זמינים.
 129b1184	Paused: closed without headphones	מושהה עקב סגירה ללא אוזניות
 371743e5	Unpacking · {0}%	מחלץ · {0}%
 7aa8ca53	Going to {0} · {1}%	מעבר אל {0} · {1}%
@@ -360,6 +365,14 @@ ded6bd62	Tap a lens to look inside	נגיעה בעדשה להצצה פנימה
 85a7ef89	The last disc has the photos from the disposable camera	בדיסק האחרון נמצאות התמונות מהמצלמה
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	איתור מחשב
+0832f58e	Pair PC	שיוך מחשב
+216e86d7	Choose a PC	בחירת מחשב
+4333ef88	Compare the codes.	יש להשוות את הקודים.
+ace2db44	Approve on the PC.	יש לאשר במחשב.
+4b5e8700	Saving pairing	שומר שיוך…
+c50f5a23	A  Retry	A  ניסיון חוזר
+b7f05159	A  Match	A  זהים
+312da348	Not a PC link QR code.	זה לא קוד QR לחיבור מחשב.
 05024610	Check PC address	בדיקת כתובת מחשב
 bfa0f815	PC address	כתובת מחשב
 a2755184	Finding a PC	מחפש מחשב…
@@ -386,16 +399,14 @@ b2741042	Pairing mismatch	משויך למחשב אחר
 8111edb9	PC check failed	בדיקת המחשב נכשלה
 94ba738f	Link error	שגיאת קשר
 fb9bec77	Wi-Fi setup	הגדרת Wi-Fi
-e49f9f1d	Open Fliptune on PC	פתיחת Fliptune במחשב
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · חיבור
+1c67847a	Listen	המתנה ל־3DS
+f2476479	Pair SD	שיוך כרטיס SD
 6889b037	Same network as PC	ברשת של המחשב
 fe0a355a	Enter PC address	הזנת כתובת מחשב
 08a4a8a1	Check paired PC	בדיקת מחשב משויך
 eff1bcbd	Then, on the PC	במחשב לאחר חיבור מחדש
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	סנכרון קבצים
 4bc1c654	Wake PC	השכמת המחשב
 f9fe4959	Restart Fliptune	הפעלת Fliptune מחדש
 8a09d020	Restart PC app	הפעלת יישום המחשב מחדש
@@ -405,11 +416,9 @@ fed499df	Check SD card	בדיקת כרטיס SD
 22d7b86d	Reading pairing	קורא שיוך…
 f1132893	Paired PC	מחשב משויך
 d9ee79f0	Same network	אותה רשת
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · מגירה
 57ad8996	Tap the router	נגיעה בנתב
 8d26e267	Tap Connect	נגיעה ב״חיבור״
-4fbe3254	Open PC app	פתיחת היישום במחשב
 4799fe2c	Put SD in PC	הכנסת SD למחשב
 d98cfe06	SD back in 3DS	החזרת SD ל־3DS
 f99456db	Turn 3DS on	הפעלת 3DS
@@ -429,7 +438,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	משווה רשימות…
 20db550d	Waiting for files	ממתין לקבצים…
 53107237	Song missing	שיר חסר
-1d2ead66	PC app · Connect	במחשב · Connect
 dfc1a913	Now playing	מתנגן כעת
 e0c1e7b6	Turn on sharing	הפעלת שיתוף
 51303b8e	No song	אין שיר
@@ -855,3 +863,23 @@ aef4c25e	Plays the music on your SD card	נגן מוזיקה מכרטיס SD
 e0a01031	Typeface	גופן
 c687d808	Dots	נקודות
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	תקליט חדש · הגדרות / צליל
+fa98ae58	Stop	עצירה
+c456e66d	Random	אקראי
+37502d68	Credits Room	חדר הקרדיטים
+449dec83	E  All together	E  כולם יחד
+b1efa2bc	A  Electric piano	A  פסנתר חשמלי
+3d046676	B  Guitar & cello	B  גיטרה וצ׳לו
+458a93f5	C  Clarinet	C  קלרינט
+3466cce6	D  Synth & chip	D  סינת׳ ושבב
+3f6b8706	F  Music box solo	F  תיבת נגינה
+cb0c3dee	Thank you for listening.	תודה שהאזנתם.
+0f5fd2d6	Keep listening :)	המשיכו להאזין :)
+60d13910	Created by	יוצר
+eaacb5da	Title	כותרת
+a09d829a	A Light Left On	אור שנותר דולק
+521acec4	System	מערכת
+bb2e7917	Video	וידאו
+2388c6fc	Fonts	גופנים
+681e6913	Select	בחירה
+cfd9f316	{0} selected	נבחרו {0}

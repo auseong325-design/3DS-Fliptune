@@ -155,6 +155,7 @@ ce27a3e0	Wheel	Колесо
 98188795	Scene	Сцена
 2d744d74	Cover	Обложка
 340bd0fa	Spectrum	Спектр
+918559b0	Spectrogram	Спектрограмма
 cf44c376	Bass	Басы
 11a8c3ba	Treble	Высокие
 295ca464	Vocal	Голос
@@ -191,6 +192,8 @@ feb2028f	Forward 5 s	На 5 с вперед
 8075716e	Search	Поиск
 3afc8b1c	Screens off	Экраны выкл.
 ea86cb6b	Play on startup	Музыка при запуске
+6d399eb8	Pause on unplug	Пауза при отключении
+e8568dca	Headset remote	Кнопки гарнитуры
 ce22a94c	Music	Музыка
 dbdf6da9	Rescan card	Сканировать карту
 71d9be88	Toy leaflets	Листки к игрушкам
@@ -277,6 +280,8 @@ fdf57905	{0} artist|{0} artists	{0} артист|{0} артиста|{0} арти
 1c2e4bb0	Too much for this 3DS: the sound skips	Звук прерывается: 3DS не справляется
 7205b718	No sound: restart the app	Нет звука: перезапустите приложение
 65e57abc	Paused: headphones unplugged	Пауза: наушники отключены
+ee30a704	Mic for buttons · No recording	Микрофон для кнопок · Без записи
+12a132e1	Headset remote unavailable.	Кнопки гарнитуры недоступны.
 129b1184	Paused: closed without headphones	Пауза: консоль закрыта без наушников
 371743e5	Unpacking · {0}%	Распаковка · {0} %
 7aa8ca53	Going to {0} · {1}%	Переход к {0} · {1} %
@@ -360,6 +365,14 @@ ded6bd62	Tap a lens to look inside	Коснитесь линзы, чтобы з�
 85a7ef89	The last disc has the photos from the disposable camera	На последнем диске — фото с камеры
 6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
 b50fffad	Find PC	Найти ПК
+0832f58e	Pair PC	Привязать ПК
+216e86d7	Choose a PC	Выбрать ПК
+4333ef88	Compare the codes.	Сравните коды.
+ace2db44	Approve on the PC.	Подтвердите на ПК.
+4b5e8700	Saving pairing	Сохранение привязки
+c50f5a23	A  Retry	A  Еще раз
+b7f05159	A  Match	A  Совпадают
+312da348	Not a PC link QR code.	Не QR-код для связи с ПК.
 05024610	Check PC address	Проверить адрес ПК
 bfa0f815	PC address	Адрес ПК
 a2755184	Finding a PC	Поиск ПК
@@ -386,16 +399,14 @@ b2741042	Pairing mismatch	Привязан другой ПК
 8111edb9	PC check failed	Ошибка проверки ПК
 94ba738f	Link error	Ошибка связи
 fb9bec77	Wi-Fi setup	Настройка Wi-Fi
-e49f9f1d	Open Fliptune on PC	Открыть Fliptune на ПК
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Подключение
+1c67847a	Listen	Ждать 3DS
+f2476479	Pair SD	Привязать SD
 6889b037	Same network as PC	Та же сеть, что у ПК
 fe0a355a	Enter PC address	Ввести адрес ПК
 08a4a8a1	Check paired PC	Проверить привязанный ПК
 eff1bcbd	Then, on the PC	После подключения на ПК
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Сверка файлов
 4bc1c654	Wake PC	Разбудить ПК
 f9fe4959	Restart Fliptune	Перезапустить Fliptune
 8a09d020	Restart PC app	Заново открыть на ПК
@@ -405,11 +416,9 @@ fed499df	Check SD card	Проверить карту SD
 22d7b86d	Reading pairing	Чтение привязки
 f1132893	Paired PC	Привязанный ПК
 d9ee79f0	Same network	Та же сеть
-9725d225	PC · Connect	ПК · Connect
 551dfce9	3DS · Drawer	3DS · Ящик
 57ad8996	Tap the router	Коснитесь роутера
 8d26e267	Tap Connect	Жмите «Подключить»
-4fbe3254	Open PC app	Fliptune на ПК
 4799fe2c	Put SD in PC	Вставьте SD в ПК
 d98cfe06	SD back in 3DS	SD обратно в 3DS
 f99456db	Turn 3DS on	Включить 3DS
@@ -429,7 +438,6 @@ a87d70f0	{0}/s	{0}/с
 a981dd11	Comparing lists	Сверка списков
 20db550d	Waiting for files	Ожидание файлов
 53107237	Song missing	Песня не найдена
-1d2ead66	PC app · Connect	На ПК · Connect
 dfc1a913	Now playing	Сейчас играет
 e0c1e7b6	Turn on sharing	Включить передачу
 51303b8e	No song	Нет песни
@@ -855,3 +863,23 @@ aef4c25e	Plays the music on your SD card	Музыка с карты SD
 e0a01031	Typeface	Шрифт
 c687d808	Dots	Пиксели
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Новая пластинка · Настройки / Звук
+fa98ae58	Stop	Стоп
+c456e66d	Random	Случайно
+37502d68	Credits Room	Зал титров
+449dec83	E  All together	E  Все вместе
+b1efa2bc	A  Electric piano	A  Электропиано
+3d046676	B  Guitar & cello	B  Гитара и виолончель
+458a93f5	C  Clarinet	C  Кларнет
+3466cce6	D  Synth & chip	D  Синт и чип
+3f6b8706	F  Music box solo	F  Музыкальная шкатулка
+cb0c3dee	Thank you for listening.	Спасибо, что слушали.
+0f5fd2d6	Keep listening :)	Слушайте и дальше :)
+60d13910	Created by	Автор проекта
+eaacb5da	Title	Название
+a09d829a	A Light Left On	Огонёк в темноте
+521acec4	System	Система
+bb2e7917	Video	Видео
+2388c6fc	Fonts	Шрифты
+681e6913	Select	Выбрать
+cfd9f316	{0} selected	Выбрано {0}

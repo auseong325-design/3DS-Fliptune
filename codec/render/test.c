@@ -3,10 +3,11 @@
 #include <stdio.h>
 
 #ifdef __arm__
-static unsigned char heap[8<<20] __attribute__((aligned(4096)));
-static unsigned used, peak;
+// QEMU only. Extra capacity for New 3DS USF. The renderer still enforces each format's budget.
+static unsigned char heap[52<<20] __attribute__((aligned(4096)));
+static unsigned used, peak, heap_limit = 8u << 20;
 void *_sbrk_r(struct _reent *unused, int delta) {
-    if (used + delta > sizeof(heap)) return (void *)-1;
+    if (used + delta > heap_limit) return (void *)-1;
     void *p = heap + used;
     used += delta;
     if (used > peak) peak = used;
@@ -93,11 +94,15 @@ static void say(const char *text, unsigned a, unsigned b)
 }
 
 // Input: kind, length of the song, rate, mode, number of files beside it; the song; for each file 32 bytes with the name, its
-// length and its bytes. Mode 0 checks the song, n renders n blocks (for counting instructions).
+// length and its bytes. Mode 0 checks the song, n renders n blocks (for counting instructions),
+// UINT32_MAX writes all Q31 stereo frames, including the last partial block, on host or ARM.
 int main(void)
 {
     uint32_t h[5];
     transfer(0,h,sizeof h);
+#ifdef __arm__
+    if (h[0] == RND_USF) heap_limit = sizeof heap;
+#endif
     if (h[1] > sizeof data || h[4] > 16) return 1;
     transfer(0,data,h[1]);
     if (h[0] == RND_XMP && h[1] >= 2 && data[0]+256u*data[1] == h[1]-2) options.name = "song.imf";
@@ -139,14 +144,21 @@ int main(void)
     say("  %u frames, %u songs", (unsigned)info->frames, info->songs);
 #ifndef __arm__
     fprintf(stderr, ", '%s' '%s' '%s'\n", info->title, info->artist, info->game);
+    if (getenv("PLAY")) h[3] = UINT32_MAX;
 #endif
-#ifndef __arm__
-    if (getenv("PLAY")) { // The whole song, 32 bit stereo
-        for (int n; (n = rnd_read(a,out,1024)) > 0;) transfer(1,out,n * 8);
+    if (h[3] == UINT32_MAX) {
+        unsigned frames = 0;
+        int n;
+        while ((n = rnd_read(a,out,1024)) > 0) {
+            transfer(1,out,n * 8);
+            frames += n;
+        }
         rnd_close(a);
-        return 0;
-    }
+#ifdef __arm__
+        transfer(2, (unsigned[]){peak, frames}, 8);
 #endif
+        return n < 0 ? 3 : 0;
+    }
     if (h[3]) {
         unsigned frames = 0;
         for (int n, i=0; i<(int)h[3] && (n = rnd_read(a,out,1024)) > 0; i++) frames += n;

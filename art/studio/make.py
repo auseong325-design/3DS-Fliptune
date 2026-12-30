@@ -23,8 +23,9 @@ def surface(w, h, rgb, kind='metal'):
     if kind == 'wood':
         z = y + 1.8*np.sin(x/45+y/12) + 2.5*np.sin(x/79-y/19) + .6*np.cos(x/22+y/6)
         z += 3*np.exp(-((x-w*.37)/35)**2)*np.sin(y*.12)
-        a = 12*np.sin(3*z) + 8*np.sin(z*.53) + 5*np.sin(1.66*z) + 4*np.cos(6*z)
-        a += 10*np.cos(x/99) + rng.normal(0, 5, x.shape)
+        a = 6*np.sin(3*z+.2*np.sin(x/68)) + 7*np.sin(z*.53) + 4*np.sin(1.66*z) + 2*np.cos(6*z)
+        a -= 6*np.maximum(0, np.cos(z*.26+x*.004))**7
+        a += 8*np.cos(x/99) + rng.normal(0, 3, x.shape)
     elif kind == 'felt':
         a = rng.normal(0, 8, x.shape) + 3*np.sin(x*3+y)
     else:
@@ -99,9 +100,15 @@ def turned(r, down=False, cone=False):
     light = -np.cos(a-.8)
     rad = rr/r
     shade = 1 + .05*np.sin(rr*5) + .09*np.cos(2*a+1.3)
-    face = (236, 154, 48)
+    face = (219, 148, 61)
     if cone:
-        shade += .15*light + .08*np.sin(136*a) - .55*np.exp(-((rad-.32)/.13)**2)
+        # The paper curves away from the light, with three pressed ribs.
+        face = (203, 151, 82)
+        shade = .93-.24*light + .03*np.sin(82*a) + .014*np.sin(rr*3)
+        shade += np.random.default_rng(114).normal(0,.065,rr.shape)
+        shade -= .33*np.exp(-((rad-.26)/.09)**2)
+        for lip in (.445,.515,.585):
+            shade += .14*np.exp(-((rad-lip)/.012)**2) - .13*np.exp(-((rad-lip-.023)/.012)**2)
     elif down:
         shade *= .8
     col = np.array(face)*shade[..., None]
@@ -111,8 +118,20 @@ def turned(r, down=False, cone=False):
                  (.87, (114, 100, 78), .7), (.9, (45, 40, 37)), (.954, (180, 157, 125), .69), (.98, (19, 13, 9))]:
         band(*args)
     if cone:
-        for rad0, color, k in [(.39, (91, 77, 62), .6), (.34, (24, 20, 20), 0), (.3, (47, 42, 39), .45)]:
-            col[rad < rad0] = (np.array(color)*(1+k*light[..., None]))[rad < rad0]
+        # Rolled rubber surround and a convex cloth dust cap sit proud of the cone.
+        band(.638,(36,29,25),.12)
+        band(.674,(68,58,47),.44)
+        band(.703,(36,34,31),-.38)
+        band(.75,(45,39,33),.16)
+        band(.813,(88,76,64),.4)
+        band(.85,(32,28,24),.3)
+        band(.958,(100,90,78),.45)
+        band(.984,(25,21,19))
+        cap = np.sqrt(np.maximum(0, 1-(rad/.265)**2))
+        cloth = .56+.48*cap + .38*light*rad/.265
+        cloth += .45*np.exp(-((x/r+.095)**2+(y/r+.104)**2)/.008)
+        col[rad<.297] = (37,26,18)
+        col[rad<.27] = (np.array([54,48,42])*cloth[...,None])[rad<.27]
     else:
         tick = (rad > .835) & (rad < .914) & (np.sin(a*72) > -.1)
         col[tick] *= 1.65
@@ -206,7 +225,7 @@ def dial(channel):
     w, h = 112, 74
     y, x = np.mgrid[:h, :w]
     light = np.exp(-((x-54)/60)**2-((y-26)/41)**2)
-    im = pixels(np.array([174, 86, 26])+np.array([108, 155, 134])*light[..., None])
+    im = pixels(np.array([169, 104, 47])+np.array([93, 131, 121])*light[..., None])
     k = 4
     im = im.resize((w*k,h*k))
     d = ImageDraw.Draw(im)
@@ -219,6 +238,10 @@ def dial(channel):
         d.line([point(a, 51),point(a, 58 if i%5 == 0 else 54)], color, 5 if i%5 == 0 else 3)
         if i < 40:
             d.line([point(a, 51),point(a+.046, 51)], color, 8 if i>=29 else 4)
+    # Inner reference line on the back of the scale.
+    for j in range(34):
+        u = -.92 + .046*j
+        d.line([point(u, 48), point(u+.046, 48)], '#a26135', 2)
     # Small screen printed figures. Use stems of equal weight all the way round.
     digits = {'0':'abcdef','1':'bc','2':'abged','3':'abgcd','5':'afgcd','-':'g'}
     strokes = [(0,0,3,0),(3,0,3,3),(3,3,3,6),(0,6,3,6),(0,3,0,6),(0,0,0,3),(0,3,3,3)]
@@ -299,9 +322,9 @@ def receiver(g):
     weave = Image.new('RGBA',cloth.size)
     d = ImageDraw.Draw(weave)
     for x in range(0,134,3):
-        d.line((x,0,x,68),(13,10,9,153))
+        d.line((x,0,x,68),(21,14,10,128))
     for y in range(0,68,3):
-        d.line((0,y,134,y),(190,151,98,67))
+        d.line((0,y,134,y),(167,135,91,57))
     cloth.alpha_composite(weave)
     d = ImageDraw.Draw(cloth)
     d.rectangle((0,0,133,3),'#362516')
@@ -462,7 +485,13 @@ def cabinet(g):
         for y in (11, 84):
             screw(d, x, y, -1 if x == 12 else 1)
     im.alpha_composite(turned(36, cone=True), (12, 11))
-    d.rectangle((37, 84, 58, 86), '#d8ab69')
+    # Fastening points are set in the pressed rim, not on the moving cone.
+    for x,y in ((26,25),(70,25),(26,69),(70,69)):
+        d.ellipse((x-2,y-2,x+2,y+2),'#121314')
+        d.line((x-1,y+1,x+1,y-1),'#90785a')
+    d.rectangle((36,83,59,87),'#181410')
+    d.rectangle((37,84,58,86),'#c9a36b')
+    d.line((42,85,54,85),'#735536')
     g.sprite('SLEEVE', im, fmt='rgb565')
 
 

@@ -12,6 +12,9 @@ typedef struct {
     unsigned version, files;
     psfc_tags_t *tags;
     psfc_sink_t *sink;
+    psfc_section_fn section;
+    void *user;
+    track_info_t *info;
 } load_t;
 
 typedef struct {
@@ -44,11 +47,18 @@ static bool read_header(decoder_t *d, decoder_t *top, unsigned version, header_t
     h->program = 16 + reserved;
     uint32_t at = h->program + h->packed, n = size - at;
     if (n <= 5) return true;
-    if (dio_seek(d, at, SEEK_SET) || dio_read(d, b, 5) != 5 || memcmp(b, "[TAG]", 5)) return true;
+    if (dio_seek(d, at, SEEK_SET) || dio_read(d, b, 5) != 5) return fail(top, "Cannot read tags");
+    if (memcmp(b, "[TAG]", 5)) return true;
     n = n - 5 > MAX_TEXT ? MAX_TEXT : n - 5;
     h->text = malloc(n + 1);
     if (!h->text) return fail(top, "Out of memory");
     h->text_size = dio_read(d, h->text, n);
+    if (h->text_size != n)
+    {
+        free(h->text);
+        h->text = NULL;
+        return fail(top, "Cannot read tags");
+    }
     h->text[h->text_size] = 0;
     return true;
 }
@@ -56,10 +66,11 @@ static bool read_header(decoder_t *d, decoder_t *top, unsigned version, header_t
 // Calls back for "name=value" lines. The callback may not change the text.
 typedef void (*tag_fn)(void *to, const char *name, size_t name_len, const char *value, size_t len);
 
-static void each_tag(const header_t *h, tag_fn fn, void *to)
+static void each_tag(const header_t *h, tag_fn fn, void *to, bool allow_empty)
 {
+    if (!h->text_size) return;
     const char *p = h->text, *end = p + h->text_size;
-    while (p && p < end)
+    while (p < end)
     {
         const char *line = p, *stop = memchr(p, '\n', end - p);
         if (!stop) stop = end;
@@ -71,7 +82,7 @@ static void each_tag(const header_t *h, tag_fn fn, void *to)
         while (b > a && (uint8_t)b[-1] <= 32) b--;
         while (v < stop && (uint8_t)*v <= 32) v++;
         while (stop > v && (uint8_t)stop[-1] <= 32) stop--;
-        if (b > a && stop > v) fn(to, a, b - a, v, stop - v);
+        if (b > a && (stop > v || allow_empty)) fn(to, a, b - a, v, stop - v);
     }
 }
 
@@ -184,20 +195,28 @@ static void collect(void *to, const char *name, size_t n, const char *value, siz
                 format_tag(c->info, map[i][1], c->utf8 ? TEXT_UTF8 : encoding(value, len), value, len);
 }
 
-static void find_refresh(void *to, const char *name, size_t n, const char *value, size_t len)
+static void find_options(void *to, const char *name, size_t n, const char *value, size_t len)
 {
     psfc_tags_t *t = to;
-    if (!t->refresh && named(name, n, "_refresh")) t->refresh = value[0] == '5' ? 50 : 60;
+    if (len && !t->refresh && named(name, n, "_refresh")) t->refresh = value[0] == '5' ? 50 : 60;
+    // USF 1.2 specifies presence, even when the value is "false".
+    if (named(name, n, "_enablecompare")) t->enable_compare = true;
+    if (named(name, n, "_enablefifofull")) t->enable_fifo = true;
+}
+
+static void song_tags(const header_t *h, track_info_t *info, psfc_tags_t *tags)
+{
+    *tags = (psfc_tags_t){.length_ms = ~0u, .fade_ms = ~0u, .gain = 4096};
+    collect_t c = {info, tags, false};
+    each_tag(h, find_utf8, &c, false);
+    each_tag(h, collect, &c, false);
 }
 
 bool psfc_tags(decoder_t *d, track_info_t *info, unsigned version, psfc_tags_t *tags)
 {
     header_t h;
-    *tags = (psfc_tags_t){.length_ms = ~0u, .fade_ms = ~0u, .gain = 4096};
     if (!read_header(d, d, version, &h)) return false;
-    collect_t c = {info, tags, false};
-    each_tag(&h, find_utf8, &c);
-    each_tag(&h, collect, &c);
+    song_tags(&h, info, tags);
     free(h.text);
     return true;
 }
@@ -212,7 +231,7 @@ void psfc_length(const psfc_tags_t *t, uint32_t rate, uint64_t *body, uint32_t *
 }
 
 typedef struct {
-    unsigned number;        // 1 for "_lib"
+    char key[8];             // "_lib", "_lib2" ... "_lib99"
     const char *value;
     size_t len;
 } find_lib_t;
@@ -220,24 +239,40 @@ typedef struct {
 static void find_lib(void *to, const char *name, size_t n, const char *value, size_t len)
 {
     find_lib_t *f = to;
-    char want[16];
-    if (f->value) return;
-    if (f->number < 2) strcpy(want, "_lib");
-    else snprintf(want, sizeof(want), "_lib%u", f->number);
-    if (!named(name, n, want)) return;
+    if (f->value || !named(name, n, f->key)) return;
     f->value = value;
     f->len = len;
 }
 
 static bool load_file(load_t *l, decoder_t *d, unsigned depth);
 
-// All files of a song lie in one folder.
+// Before handing a raw byte string to the host, reject parent references,
+// absolute paths and the special names used by rnd_side. Legacy encodings
+// are resolved by the host, which checks path components again after decoding.
+static bool relative_name(const char *name, size_t len)
+{
+    if (!len || name[0] == '/' || name[0] == '\\') return false;
+    size_t part = 0;
+    for (size_t i = 0; i <= len; i++)
+    {
+        if (i == len || name[i] == '/' || name[i] == '\\')
+        {
+            if (i - part == 2 && name[part] == '.' && name[part + 1] == '.') return false;
+            part = i + 1;
+        }
+        else if ((uint8_t)name[i] < 32 || name[i] == ':' || name[i] == '*') return false;
+    }
+    return true;
+}
+
+// All files of a song lie in one folder or its subfolders.
 static __attribute__((noinline)) bool load_library(load_t *l, const find_lib_t *f, unsigned depth)
 {
     decoder_t *top = l->top;
     char name[256];
     if (depth > MAX_DEPTH || ++l->files > MAX_FILES) return fail(top, "Too many library files");
     if (f->len >= sizeof(name)) return fail(top, "Library name too long");
+    if (l->section && !relative_name(f->value, f->len)) return fail(top, "Invalid library name");
     memcpy(name, f->value, f->len);
     name[f->len] = 0;
     decoder_t *d = rnd_side(name);
@@ -254,24 +289,34 @@ static __attribute__((noinline)) bool load_library(load_t *l, const find_lib_t *
 
 static bool load_file(load_t *l, decoder_t *d, unsigned depth)
 {
+    if (l->section && rnd_cancelled()) return fail(l->top, "Loading stopped");
     header_t h;
     if (!read_header(d, l->top, l->version, &h))
     {
         free(h.text);
         return false;
     }
-    each_tag(&h, find_refresh, l->tags);
-    find_lib_t f = {1, NULL, 0};
-    each_tag(&h, find_lib, &f);
+    if (l->section && (h.packed || h.crc))
+    {
+        free(h.text);
+        return fail(l->top, "Unexpected compressed program");
+    }
+    if (l->section && !depth) song_tags(&h, l->info, l->tags);
+    each_tag(&h, find_options, l->tags, true);
+    find_lib_t f = {.key = "_lib"};
+    each_tag(&h, find_lib, &f, false);
     bool ok = !f.value || load_library(l, &f, depth + 1);
-    if (ok && h.packed)
+    if (ok && l->section)
+        ok = !dio_seek(d, 16, SEEK_SET) && l->section(l->user, d, h.program - 16);
+    else if (ok && h.packed)
         ok = l->sink->begin(l->sink, depth) && !dio_seek(d, h.program, SEEK_SET) &&
              psfc_unpack(d, h.packed, h.crc, l->sink);
     if (!ok && d != l->top && d->error[0]) fail(l->top, d->error);
     for (unsigned i = 2; ok && i < 100; i++)
     {
-        f = (find_lib_t){i, NULL, 0};
-        each_tag(&h, find_lib, &f);
+        f = (find_lib_t){0};
+        snprintf(f.key, sizeof(f.key), "_lib%u", i);
+        each_tag(&h, find_lib, &f, false);
         if (!f.value) break;
         ok = load_library(l, &f, depth + 1);
     }
@@ -290,4 +335,11 @@ bool psfc_load(decoder_t *d, unsigned version, psfc_tags_t *tags, psfc_sink_t *s
     bool ok = load_file(l, d, 0) || fail(d, "Cannot load program");
     free(l);
     return ok;
+}
+
+bool psfc_sections(decoder_t *d, track_info_t *info, unsigned version, psfc_tags_t *tags,
+                   psfc_section_fn section, void *user)
+{
+    load_t l = {.top = d, .version = version, .tags = tags, .section = section, .user = user, .info = info};
+    return section && (load_file(&l, d, 0) || fail(d, "Cannot load reserved data"));
 }

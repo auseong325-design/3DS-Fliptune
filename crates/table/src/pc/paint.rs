@@ -1,11 +1,36 @@
 // SPDX-License-Identifier: GPL-3.0-only
+use super::setup::{self as pair, Action};
 use super::*;
 use crate::art::pc as a;
 use alloc::format;
-use ft_draw::{Font, Rgba, Sprite};
-use ft_link::Status;
+use ft_draw::{Align, Font, Rgba, Sprite};
+use ft_link::{SetupPhase, SetupView, Status};
+use ft_view::build::short;
 use kit::{Pen, Ruling, Stock, BLUE, FAINT, INK, RED};
 const W: Rgba = Rgba::WHITE;
+pub(super) fn centre(p: &mut Pen, at: Rect, ink: Rgba, s: &str) {
+    let f = kit::fit(p.t, &[p.font(), Font::Body, Font::Small], at.w, s);
+    p.t.label(p.l, f, at, Align::Middle, ink, s);
+}
+fn offer_name(view: &SetupView, ip: Ipv4Addr) -> Option<&str> {
+    view.nickname(ip).and_then(ft_link::nickname)
+}
+/// The address has a line of its own. It must remain equally easy to read
+/// for a right-to-left name, two identical names, and an unnamed computer.
+fn named_cell(p: &mut Pen, at: Rect, name: &str, address: &str, active: bool, seed: u32) {
+    let width = at.w - 7.;
+    let f = kit::fit(p.t, &[Font::Body, Font::Small], width, name);
+    let text = kit::fitting(p.t, f, name, width);
+    let row = Rect::new(at.x + 3.5, at.y - 1., width, 17.);
+    p.t.label(p.l, f, row, Align::Middle, if active { BLUE } else { INK }, &text);
+    let row = Rect::new(row.x, at.y + 15., width, 15.);
+    p.t.label(p.l, Font::Small, row, Align::Middle, if active { BLUE } else { INK }, address);
+    if active {
+        let extent = (p.t.width(Font::Small, address) as f32 * 0.5 + 5.).min(at.w * 0.5 - 2.);
+        let (x, y) = (at.middle().0, at.y + 30.);
+        kit::stroke(p, (x - extent, y), (x + extent, y), seed, 1., BLUE);
+    }
+}
 /// A name: what there is no room for is left out.
 fn line(p: &mut Pen, x: f32, y: f32, w: f32, c: Rgba, s: &str) {
     let f = p.font();
@@ -72,13 +97,13 @@ fn title(p: &Pen, s: &State) -> &'static str {
     }
 }
 fn window(p: &mut Pen, s: &State, after_pairing: bool, unpaired: bool) {
-    let pc = p.tr("PC에서 Fliptune 실행", "Open Fliptune on PC");
-    // tr: what to choose in the program on the PC: its page Connect, there Wi-Fi link
-    let tab = p.tr("연결 · Wi-Fi 연결", "Connect · Wi-Fi link");
+    let pc = "Fliptune-3DS.exe";
+    // tr: PC keyboard shortcut and name of the Link tab
+    let tab = p.tr("F5 · 연결", "F5 · Link");
     // tr: what to choose in the program on the PC: it begins to wait for the console
-    let listen = p.tr("대기 시작", "Start listener");
+    let listen = p.tr("대기 시작", "Listen");
     // tr: what to choose in the program on the PC: it writes the pairing onto the card, or looks at it
-    let pair = p.tr("SD 등록 · 확인", "Pair / check SD");
+    let pair = p.tr("SD 등록 · 확인", "Pair SD");
     let network = p.tr("PC와 같은 공유기", "Same network as PC");
     let addr = p.tr("PC 주소 입력", "Enter PC address");
     let mut ip = String::new();
@@ -99,10 +124,9 @@ fn window(p: &mut Pen, s: &State, after_pairing: bool, unpaired: bool) {
                 [
                     // tr: heading: what to do on the PC when the link is there again
                     p.tr("연결 후 PC에서", "Then, on the PC"),
-                    // tr: what to choose in the program on the PC: page Copy, there Send again
-                    p.tr("전송 · 다시 보내기", "Copy · Send again"),
-                    // tr: what to choose in the program on the PC: page Sync, there Resume
-                    p.tr("맞추기 · 이어서", "Sync · Resume"),
+                    p.tr("F5 · 연결", "F5 · Link"),
+                    // tr: the PC button which resumes interrupted transfers
+                    p.tr("파일 맞추기", "File sync"),
                 ]
             }
             Stop::End(End::Network | End::Timeout) => [network, p.tr("PC 절전 해제", "Wake PC"), listen],
@@ -128,9 +152,8 @@ pub(super) fn setup_steps(p: &Pen, after_pairing: bool) -> [&'static str; 6] {
         [
             // tr: both must be in the same network
             p.tr("같은 공유기", "Same network"),
-            // tr: what to choose in the program on the PC: its page Connect
-            p.tr("PC 앱에서 연결", "PC · Connect"),
-            p.tr("대기 시작", "Start listener"),
+            p.tr("F5 · 연결", "F5 · Link"),
+            p.tr("대기 시작", "Listen"),
             // tr: where to go on the console: the tab Drawer
             p.tr("본체의 서랍", "3DS · Drawer"),
             p.tr("공유기 누르기", "Tap the router"),
@@ -138,10 +161,10 @@ pub(super) fn setup_steps(p: &Pen, after_pairing: bool) -> [&'static str; 6] {
         ]
     } else {
         [
-            p.tr("PC 앱 열기", "Open PC app"),
+            "Fliptune-3DS.exe",
             p.tr("본체 전원 끄기", "Power off 3DS"),
             p.tr("SD를 PC에 꽂기", "Put SD in PC"),
-            p.tr("SD 등록 · 확인", "Pair / check SD"),
+            p.tr("SD 등록 · 확인", "Pair SD"),
             p.tr("SD를 본체로", "SD back in 3DS"),
             p.tr("본체 다시 켜기", "Turn 3DS on"),
         ]
@@ -152,7 +175,7 @@ fn setup(p: &mut Pen, after_pairing: bool) {
     let f = letters(p, 142., &steps);
     for (j, step) in steps.iter().enumerate() {
         let y = 18. + j as f32 * 21.;
-        p.hand((135., y), -0.04, 15., BLUE, &["1", "2", "3", "4", "5", "6"][j]);
+        p.hand((135., y), -0.04, 15., BLUE, ["1", "2", "3", "4", "5", "6"][j]);
         let accent = if after_pairing { j == 2 || j == 5 } else { j == 3 };
         word_in(p, f, 155., y, 142., if accent { BLUE } else { INK }, step);
     }
@@ -220,6 +243,21 @@ impl Page {
         let (x, y) = place(console);
         p.l.sprite(console, x, y, W, 0.);
         let s = &self.state;
+        if let Some(view) = &s.setup {
+            word(p, 54., 29., 174., W, p.tr("PC 등록", "Pair PC"));
+            let ip = if s.peer.is_unspecified() { self.pairing.focus(view).unwrap_or(s.peer) } else { s.peer };
+            let peer = short(format_args!("{ip}"));
+            let lines = if ip.is_unspecified() || s.phase == Phase::Ended {
+                ["Fliptune-3DS.exe", p.tr("F5 · 연결", "F5 · Link"), "QR  /  PIN"]
+            } else {
+                [offer_name(view, ip).unwrap_or("3DS Fliptune"), p.tr("PC 주소", "PC address"), &peer]
+            };
+            let f = letters(p, 193., &lines);
+            for (j, line) in lines.into_iter().enumerate() {
+                word_in(p, f, 55., 56. + 25. * j as f32, 193., if j == 2 { BLUE } else { INK }, line);
+            }
+            return;
+        }
         let unpaired = self.again && self.begun && s.stop == Stop::End(End::Unpaired);
         word(
             p,
@@ -283,22 +321,19 @@ impl Page {
         } else if self.remote {
             self.now(p)
         } else if s.linked() {
-            line(p, 54., 53., 190., BLUE, &self.air.name);
+            word(p, 54., 53., 190., BLUE, self.peer_name.as_deref().unwrap_or_default());
             if let Some(status) = s.last {
                 rows(p, 54., 72., 190., 2, s.file.rsplit('/').next().unwrap_or(""));
                 word(p, 54., 110., 190., if status == Status::OkStatus { BLUE } else { RED }, result(p, status))
             } else {
-                (if self.air.name.is_empty() { word } else { line })(
+                let idle = self.air.title.is_empty() && self.air.artist.is_empty();
+                (if idle { word } else { line })(
                     p,
                     54.,
                     79.,
                     190.,
                     INK,
-                    if self.air.name.is_empty() {
-                        p.tr("파일 대기 중", "Waiting for files")
-                    } else {
-                        &self.air.artist
-                    },
+                    if idle { p.tr("파일 대기 중", "Waiting for files") } else { &self.air.artist },
                 );
                 (if self.missing { word } else { line })(
                     p,
@@ -316,8 +351,21 @@ impl Page {
 
     fn now(&self, p: &mut Pen) {
         let a = &self.air;
+        if a.title.is_empty() && a.output != 0 {
+            let pc = self.peer_name.as_deref().filter(|s| !s.is_empty()).unwrap_or("Fliptune");
+            line(p, 54., 55., 193., BLUE, pc);
+            if a.state == 0 {
+                word(p, 54., 80., 193., INK, p.tr("곡 없음", "No song"));
+            } else {
+                line(p, 54., 80., 193., INK, &format!("{} / {}", clock(self.second), clock(a.len / 1000)));
+            }
+            // tr: the song that is playing
+            let share = p.tr("지금 듣는 곡", "Now playing");
+            word(p, 54., 105., 193., FAINT, &format!("F5 · {share}"));
+            return;
+        }
         if a.title.is_empty() && a.state == 0 {
-            word(p, 54., 55., 193., INK, p.tr("PC 앱 · 연결", "PC app · Connect"));
+            word(p, 54., 55., 193., INK, p.tr("F5 · 연결", "F5 · Link"));
             // tr: the song that is playing
             word(p, 54., 80., 193., BLUE, p.tr("지금 듣는 곡", "Now playing"));
             // tr: a switch in the program on the PC
@@ -346,9 +394,154 @@ impl Page {
             rows(p, 49., 166., 190., 2, s)
         }
     }
+    fn registration(&self, p: &mut Pen, view: &SetupView) {
+        let s = &self.state;
+        let controls = &self.pairing;
+        let w = p.words;
+        let browse = controls.browsing(s, view);
+        let primary = controls.primary(s, view);
+        let label = |y| Rect::new(35., y, 250., 23.);
+        let failed = s.phase == Phase::Ended;
+        if controls.entering(s, view) {
+            let code = &controls.code;
+            let mut digits = *b"--- ---";
+            for (j, &d) in code.digits.iter().take(code.len).enumerate() {
+                digits[j + j / 3] = b'0' + d;
+            }
+            let number = core::str::from_utf8(&digits).unwrap_or("");
+            kit::paper(p, Rect::new(18., 4., 284., 35.), Stock::Cream, Ruling::Lines(35.), 26.);
+            centre(p, Rect::new(24., 10., 67., 23.), BLUE, "PC PIN");
+            p.t.label(p.l, Font::BodyTwice, Rect::new(91., 6., 138., 32.), Align::Middle, INK, number);
+            if code.errors != 0 {
+                centre(p, Rect::new(229., 10., 65., 23.), RED, &short(format_args!("! {}/3", code.errors)));
+            }
+            for (j, label) in pair::PAD.iter().enumerate() {
+                let mut feel = controls.press.feel(Action::Pad(j));
+                feel.on = code.focus == j;
+                feel.off = (j == 11 && code.len != 6) || (j == 9 && code.len == 0);
+                kit::button(p, pair::pad(j), label, feel);
+            }
+            return;
+        }
+        let list = browse && !failed && !view.peers.is_empty();
+        kit::paper(p, Rect::new(16., 9., 288., 138.), Stock::Cream, Ruling::Lines(35.), 26.);
+        kit::tape(p, (232., 10.), 0.05, 18);
+        if list {
+            centre(p, label(12.), BLUE, w.tr("PC 선택", "Choose a PC"));
+            let named = view.peers.iter().any(|&ip| offer_name(view, ip).is_some());
+            let focus = controls.focus(view);
+            for (j, &ip) in view.peers.iter().take(6).enumerate() {
+                let at = pair::cell(j);
+                let active = focus == Some(ip);
+                let address = short(format_args!("{ip}"));
+                if named {
+                    named_cell(p, at, offer_name(view, ip).unwrap_or("PC"), &address, active, 73 + j as u32);
+                    continue;
+                }
+                let f = letters(p, at.w - 12., &[&address]);
+                p.t.label(p.l, f, at, Align::Middle, if active { BLUE } else { INK }, &address);
+                if active {
+                    let width = (p.t.width(f, &address) as f32 + 12.).min(at.w - 5.);
+                    kit::circle(
+                        p,
+                        Rect::new(at.middle().0 - width * 0.5, at.y + 4., width, at.h - 8.),
+                        73 + j as u32,
+                        1.,
+                    );
+                }
+            }
+        } else {
+            let offline;
+            let contacting = failed
+                && matches!(s.stop, Stop::End(End::Network | End::Timeout))
+                && view.phase == SetupPhase::Contacting
+                && !s.local.is_unspecified()
+                && !s.peer.is_unspecified();
+            let (status, ink) = if failed {
+                let error: &str = match s.stop {
+                    Stop::End(End::Auth) => w.tr("거절됨", "Refused"),
+                    Stop::End(End::Network) => {
+                        let target = if contacting { "PC" } else { "Wi-Fi" };
+                        offline = short(format_args!("{target} · {}", w.tr("연결 안 됨", "Not connected")));
+                        &offline
+                    }
+                    _ => title(p, s),
+                };
+                (error, RED)
+            } else {
+                (
+                    match view.phase {
+                        SetupPhase::Searching if browse => w.tr("PC 찾는 중", "Finding a PC"),
+                        SetupPhase::Searching | SetupPhase::Contacting => w.tr("연결 중", "Connecting"),
+                        SetupPhase::Compare(_) | SetupPhase::Approval(_) => {
+                            w.tr("PC에서 승인하세요.", "Approve on the PC.")
+                        }
+                        SetupPhase::Saving => w.tr("등록 저장 중", "Saving pairing"),
+                    },
+                    BLUE,
+                )
+            };
+            let name = if failed { None } else { offer_name(view, s.peer) };
+            p.hand_on((38., 15.), -0.02, 165., BLUE, name.unwrap_or("3DS Fliptune · PC"));
+            centre(p, label(43.), ink, status);
+            // A recognized invitation is distinct from a failed search even
+            // if Wi-Fi could not start. Only the public destination is shown.
+            let peer = if view.qr && !s.peer.is_unspecified() {
+                short(format_args!("QR · {}", s.peer))
+            } else {
+                short(format_args!("{}", s.peer))
+            };
+            if contacting {
+                let endpoint = short(format_args!("TCP · {}:{}", s.peer, ft_link::PORT));
+                centre(p, label(78.), INK, &endpoint);
+                centre(p, label(113.), FAINT, "F5   ›   QR / PIN");
+            } else if browse {
+                centre(p, label(78.), INK, w.tr("PC와 같은 공유기", "Same network as PC"));
+                if failed && view.qr {
+                    centre(p, label(113.), BLUE, if s.peer.is_unspecified() { "QR" } else { &peer });
+                } else if failed {
+                    centre(p, label(113.), FAINT, "F5   ›   QR / PIN");
+                } else if s.local.is_unspecified() {
+                    centre(p, label(113.), FAINT, w.tr("Wi-Fi 준비 중", "Starting Wi-Fi"));
+                } else {
+                    centre(p, label(113.), FAINT, &short(format_args!("3DS   {}", s.local)));
+                }
+            } else if let SetupPhase::Compare(code) | SetupPhase::Approval(code) = view.phase {
+                if code < 1_000_000 && (view.qr || matches!(view.phase, SetupPhase::Approval(_))) {
+                    let number = short(format_args!("{code:06}"));
+                    p.t.label(p.l, Font::BodyTwice, Rect::new(40., 73., 240., 32.), Align::Middle, INK, &number);
+                }
+                if !s.peer.is_unspecified() {
+                    centre(p, label(113.), FAINT, &peer);
+                }
+            } else if !s.peer.is_unspecified() {
+                centre(p, label(78.), INK, &peer);
+            }
+        }
+        let cancel = w.tr("B  취소", "B  Cancel");
+        if browse {
+            kit::button(p, pair::QR, "X  QR", controls.press.feel(Action::Scan));
+            kit::button(p, pair::SD, "Y  SD", controls.press.feel(Action::Sd));
+            if let Some(action) = primary {
+                let text = match action {
+                    Action::Retry => w.tr("A  다시 찾기", "A  Retry"),
+                    Action::Choose(_) => "A  PIN",
+                    _ => cancel,
+                };
+                kit::button(p, pair::MAIN, text, controls.press.feel(action));
+            }
+        } else if primary == Some(Action::Back) {
+            kit::button(p, pair::CANCEL, cancel, controls.press.feel(Action::Back));
+        }
+    }
     pub(super) fn lower(&mut self, p: &mut Pen) {
         kit::mat(p, kit::Side::Bottom);
         let s = &self.state;
+        if let Some(view) = &s.setup {
+            self.registration(p, view);
+            self.bar.draw(p);
+            return;
+        }
         if let Some((msg, saved)) = self.note.as_ref().filter(|_| !s.transfer()) {
             kit::paper(p, Rect::new(32., 18., 256., 166.), Stock::Cream, Ruling::Lines(19.), 26.);
             kit::tape(p, (217., 19.), 0.06, 53);
@@ -397,6 +590,25 @@ impl Page {
             let end = clock(self.air.len / 1000);
             let x = 291. - p.t.width(Font::Small, &end) as f32;
             p.write(Font::Small, (x, 19.), 0., INK, &end);
+            // Display the confirmed PC level, never a speculative local change.
+            if matches!(self.air.output, 1..=101 | 129..=229) {
+                let value = (self.air.output & 127) - 1;
+                let muted = self.air.output & 128 != 0;
+                let ink = if muted { RED } else { BLUE };
+                let text = format!("{value}%");
+                let right = 206. - p.t.width(Font::Small, &text) as f32;
+                p.write(Font::Small, (right, 19.), 0., ink, &text);
+                let width = (right - 119.).clamp(0., 60.);
+                for j in 0..10 {
+                    let level = (j * 10) < value && !muted;
+                    let col = if level { BLUE } else { FAINT.fade(0.36) };
+                    let x = 111. + width * j as f32 / 10.;
+                    p.l.rect(Rect::new(x, 24., (width / 10. - 1.).max(1.), 6.), col, 0.);
+                }
+                if muted {
+                    p.l.rect(Rect::new(111., 26., width, 2.), RED, 0.);
+                }
+            }
         } else {
             let first = matches!(s.stop, Stop::End(End::Unpaired) | Stop::Damaged);
             kit::paper(
@@ -412,7 +624,8 @@ impl Page {
             if first {
                 setup(p, self.after_pairing);
             } else {
-                p.hand((x, 22.), -0.03, 149., BLUE, if self.air.name.is_empty() { "Fliptune" } else { &self.air.name });
+                let name = self.peer_name.as_deref().filter(|n| !n.is_empty()).unwrap_or("Fliptune");
+                p.hand_on((x, 22.), -0.03, 149., BLUE, name);
                 let peer = if s.linked() { s.peer } else { s.local };
                 if s.phase == Phase::Ended {
                     let caption = match s.stop {
@@ -427,7 +640,7 @@ impl Page {
                         .first()
                         .filter(|_| !matches!(s.stop, Stop::Reading | Stop::Card | Stop::Full | Stop::Waiting))
                     {
-                        line(p, x, 68., 151., FAINT, if name.is_empty() { "PC" } else { name });
+                        word(p, x, 68., 151., FAINT, if name.is_empty() { "PC" } else { name });
                         line(p, x, 88., 151., INK, &ip.to_string());
                     } else if matches!(s.stop, Stop::Ready | Stop::End(End::Closed | End::Lid) | Stop::Home) {
                         // tr: both must be in the same network

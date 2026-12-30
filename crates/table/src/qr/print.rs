@@ -7,6 +7,22 @@ use ft_view::words::{Pair, Words};
 fn centre(p: &mut Pen, r: Rect, f: Font, c: Rgba, s: &str) {
     p.t.label(p.l, f, r, Align::Middle, c, s)
 }
+/// The actual camera texture belongs to the console, independent of the
+/// page using it. Keep its aspect ratio and target marks on both pages.
+pub(crate) fn preview(p: &mut Pen) {
+    kit::paper(p, Rect::new(24., 12., 352., 216.), kit::Stock::White, kit::Ruling::Plain, 0.);
+    p.l.quad(
+        Tex::EYE,
+        Blend::Solid,
+        [(30., 18.), (370., 18.), (30., 222.), (370., 222.)],
+        [(0., 0.), (400., 0.), (0., 240.), (400., 240.)],
+        [Rgba::WHITE; 4],
+        [0.; 4],
+    );
+    let at = Rect::new(114., 34., 174., 174.);
+    corners(p, at.moved(1., 1.), Rgba::hex(0x253435));
+    corners(p, at, Rgba::hex(0xffdf8a));
+}
 fn rows(p: &Pen, s: &str, width: i32) -> Vec<core::ops::Range<usize>> {
     ft_text::wrap::wrap(s, &|ch| p.t.letter(p.font(), ch), width, 4096)
 }
@@ -51,6 +67,9 @@ impl Key {
 }
 impl Till {
     fn message(&self, p: &Pen) -> String {
+        if self.mode == Mode::Router {
+            return "3DS Fliptune · PC".into();
+        }
         let pair = match self.status {
             Status::Looking if self.mode == Mode::Photo => Pair("사진", "Photo"),
             Status::Looking => Pair("찾는 중", "Searching"),
@@ -129,24 +148,6 @@ impl Till {
         }
         centre(p, Rect::new(91., 155., 218., 26.), p.font(), kit::INK, text);
     }
-    fn viewfinder(&self, p: &mut Pen) {
-        if !matches!(self.seeing, Seeing::Yes(_)) {
-            self.sample(p);
-            return;
-        }
-        kit::paper(p, Rect::new(24., 12., 352., 216.), kit::Stock::White, kit::Ruling::Plain, 0.);
-        p.l.quad(
-            Tex::EYE,
-            Blend::Solid,
-            [(30., 18.), (370., 18.), (30., 222.), (370., 222.)],
-            [(0., 0.), (400., 0.), (0., 240.), (400., 240.)],
-            [Rgba::WHITE; 4],
-            [0.; 4],
-        );
-        let at = Rect::new(114., 34., 174., 174.);
-        corners(p, at.moved(1., 1.), Rgba::hex(0x253435));
-        corners(p, at, Rgba::hex(0xffdf8a));
-    }
     fn receipt(&mut self, p: &mut Pen) {
         let Some(t) = &self.ticket else { return };
         let mut revealed = String::new();
@@ -182,7 +183,18 @@ impl Till {
     pub(super) fn above(&mut self, p: &mut Pen) {
         kit::mat(p, kit::Side::Top);
         match self.mode {
-            Mode::Live | Mode::Photo => self.viewfinder(p),
+            Mode::Live | Mode::Photo if matches!(self.seeing, Seeing::Yes(_)) => preview(p),
+            Mode::Live | Mode::Photo => self.sample(p),
+            Mode::Router => {
+                slip(p, 32., 151.);
+                kit::tape(p, (179., 34.), -0.06, 3);
+                centre(p, Rect::new(91., 58., 218., 26.), Font::Bold, kit::BLUE, "3DS Fliptune · PC");
+                let rows = [p.tr("본체의 서랍", "3DS · Drawer"), p.tr("공유기 누르기", "Tap the router"), "QR"];
+                for (j, s) in rows.into_iter().enumerate() {
+                    let f = kit::fit(p.t, &[p.font(), Font::Body, Font::Small], 218., s);
+                    centre(p, Rect::new(91., 91. + 27. * j as f32, 218., 26.), f, kit::INK, s);
+                }
+            }
             Mode::Paper => self.receipt(p),
             Mode::Edit => {
                 if let Some(d) = &mut self.draft {

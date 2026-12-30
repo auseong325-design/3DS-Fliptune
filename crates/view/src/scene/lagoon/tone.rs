@@ -5,7 +5,7 @@ use crate::{
     art::lagoon as a,
     skin::{Feel, Pen},
 };
-use ft_draw::{Align, Blend, Font, Rect, Rgba};
+use ft_draw::{Align, Blend, Font, Rect, Rgba, Tex};
 
 /// Ten grooves in the lid. Coloured water stands in each of them between the middle and its slider.
 pub fn equalizer(p: &mut Pen, at: &[Rect; 10], gains: &[i8; 10], names: &[&str; 10], feel: &[Feel; 10], on: bool) {
@@ -63,8 +63,32 @@ pub fn spectrum(
     levels: [u8; 2],
 ) {
     pool.floor(p.list);
+    // Refracted light remains visible behind the peaks. The deeper water carries a depth scale
+    // and two readable channels even in the quiet part between songs.
+    let deep = Rgba::hex(0x003E62);
+    let shallow = Rgba::hex(0x02566E).fade(0.26);
+    p.list.quad(
+        Tex::NONE,
+        Blend::Alpha,
+        [(0., 0.), (400., 0.), (0., 240.), (400., 240.)],
+        [(0., 0.); 4],
+        [shallow, shallow, deep.fade(0.87), deep.fade(0.87)],
+        [8.; 4],
+    );
     let foot = at.y + 136.0;
-    swell(p, foot, peaks, 0.45, 6.0);
+    let rule = Rgba::hex(0xB2F7FF);
+    for j in 0..=4 {
+        let y = foot - 28. * j as f32;
+        for k in 1..=24 {
+            let len = if k % 6 == 1 { 6. } else { 2. };
+            p.list.rect(Rect::new(STEP * k as f32 - len / 2., y, len, 1.), rule.fade(0.48), 7.);
+        }
+    }
+    let channels = [at.y + 162., at.y + 185.];
+    for y in channels {
+        p.list.rect(Rect::new(at.x + 24., y, at.w - 48., 1.), rule.fade(0.29), 1.);
+    }
+    swell(p, foot, peaks, 0.56, 6.0);
     swell(p, foot, bands, 1.0, 3.0);
     for i in 0..24 {
         let near = |k: usize| peaks.get(k).copied().unwrap_or(0);
@@ -75,13 +99,18 @@ pub fn spectrum(
         }
     }
     for (side, wave) in waves.into_iter().enumerate() {
-        let y = at.y + 162.0 + 23.0 * side as f32;
-        crest(p, Rect::new(at.x + 24.0, y, at.w - 48.0, 0.0), wave, (levels[side] as f32 / 48.0).min(1.0));
+        let y = channels[side];
+        let mid = Rect::new(at.x + 24.0, y, at.w - 48.0, 1.0);
+        crest(p, mid, wave, (levels[side] as f32 / 48.0).min(1.0));
         let d = 9.0 + 21.0 * levels[side] as f32 / 255.0;
         let s = [&a::BUBBLE0, &a::BUBBLE1, &a::BUBBLE2, &a::BUBBLE3].into_iter().rfind(|s| s.w as f32 - 2.0 >= d);
         let s = s.unwrap_or(&a::BUBBLE0);
         let x = if side == 0 { at.x + 13.0 } else { at.x + at.w - 13.0 };
         p.list.turned(s, x, y, 0.0, d / (s.w as f32 - 2.0), Rgba::WHITE, 0.0);
+    }
+    for (side, y) in channels.into_iter().enumerate() {
+        let label = Rect::new(if side == 0 { 363. } else { 19. }, y - 7., 18., 14.);
+        p.letters.label(p.list, Font::Small, label, Align::Middle, Rgba::WHITE, ["L", "R"][side]);
     }
 }
 /// Height of the water at a band. Its neighbours lift it, too: water has no edges.

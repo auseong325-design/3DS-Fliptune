@@ -267,3 +267,20 @@ fn the_ordinary_lists_are_there_too() {
     r.tap_name("ring", "MENU");
     assert_eq!(r.view.screens.page, Page::Wheel);
 }
+
+#[test]
+fn selecting_from_the_wheel_uses_the_current_shelf_and_opens_the_queue() {
+    let mut r = songs(Demo::new());
+    r.press(Keys::X);
+    r.tap_name("choice", words::KOREAN.select);
+    assert_eq!(r.view.screens.page, Page::Shelf);
+    assert!(r.view.screens.picking);
+    assert_eq!(r.view.screens.shelf, Shelf::Songs);
+    r.wishes();
+    r.press(Keys::A);
+    r.press(Keys::DOWN);
+    r.press(Keys::A);
+    r.press(Keys::SELECT);
+    assert_eq!(r.view.screens.page, Page::Queue);
+    assert!(matches!(r.wishes().as_slice(), [Intent::PlayPicked(v)] if v.len() == 2));
+}

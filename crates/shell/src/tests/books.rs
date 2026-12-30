@@ -343,7 +343,8 @@ fn lists_of_the_card() {
 /// An index as the last version wrote it, without genres
 fn before_genres(index: &[u8]) -> Vec<u8> {
     const SIZES: [usize; 19] = [1, 76, 8, 22, 28, 24, 8, 4, 10, 8, 24, 2, 2, 2, 2, 2, 2, 2, 2];
-    let end = &index[index.len() - 172..];
+    // Magic, version, side marks, 19 (length, CRC) pairs, console flags and CRC.
+    let end = &index[index.len() - (16 + SIZES.len() * 8 + 8)..];
     let (mut lists, mut table, mut at) = (vec![], vec![], 0);
     for (i, size) in SIZES.into_iter().enumerate() {
         let n = u32::from_le_bytes(end[16 + 8 * i..][..4].try_into().unwrap());

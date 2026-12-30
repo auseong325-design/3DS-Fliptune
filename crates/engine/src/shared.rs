@@ -66,6 +66,10 @@ pub struct Shared {
     pub sized: AtomicU32,
     /// Feeder: the turn of the song that it opens or seeks in, 0: none; and how much of a hundred is done, `HERE`: nobody has told
     pub opening: AtomicU32,
+    /// Cook may be emulating a different song while Feeder looks ahead.
+    pub decoding: AtomicU32,
+    /// Stop frees any retained decoder arena. Pause and seek do not.
+    pub stopped: AtomicBool,
     pub opened: AtomicU32,
     /// Cook: the milliseconds that computed music has got to on its way to the place that is wanted. `HERE`: it is on no way
     pub way: AtomicU32,
@@ -82,6 +86,8 @@ pub struct Shared {
     pub tap: Tap,
     /// Voice adds up milliseconds of unwanted silence, Control takes them
     pub dry: AtomicU32,
+    /// Output frames from music scenes that have reached the speakers.
+    pub music_frames: AtomicU32,
     /// Feeder sleeps because there is no room
     pub feeder_rests: AtomicBool,
     /// Cook has nothing to work on
@@ -113,6 +119,8 @@ impl Shared {
             length: AtomicU32::new(0),
             sized: AtomicU32::new(0),
             opening: AtomicU32::new(0),
+            decoding: AtomicU32::new(0),
+            stopped: AtomicBool::new(true),
             opened: AtomicU32::new(HERE),
             way: AtomicU32::new(HERE),
             plan: Mail::new(),
@@ -125,6 +133,7 @@ impl Shared {
             ear: Ear::default(),
             tap: Tap::new(),
             dry: AtomicU32::new(0),
+            music_frames: AtomicU32::new(0),
             feeder_rests: AtomicBool::new(false),
             cook_idle: AtomicBool::new(false),
             sounds: AtomicBool::new(false),

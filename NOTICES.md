@@ -15,7 +15,7 @@ Versions of project files follow the workspace version in `Cargo.toml`. The sour
 | fliptune-app, ft-shell, ft-table, ft-codec | Fliptune contributors. Console, player, drawer and decoder interfaces in app, crates and codec/rs | GPL-3.0-only · LICENSE |
 | ft-base ft-books ft-draw ft-drawer ft-dsp ft-engine ft-image ft-library ft-link ft-media ft-pack ft-photo ft-play ft-qr ft-text ft-toys ft-video ft-view | Fliptune contributors. Reusable project code in crates, including the C and ARM routines. Exceptions below | MIT · Fliptune-MIT.txt |
 | Pocket, fold phone and LCD, DSi port in crates/toys/c | DSi Music authors listed in the original notice. Separated clocks, drawing, state and input. Includes generated art.bin and wall.bin. art/lying/make.py also converts the town and paper plane sprites from pocket/gen/art.bin for the LCD | MIT · crates/toys/c/pocket/LICENSE (include unchanged with binaries), Fliptune-MIT.txt |
-| [FFmpeg 9.1](https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz), libavcodec and libavutil | © FFmpeg developers. Logging and ARM enum fixes, AAC core and AC-3 changes in codec/free.py for the default build, SBR windows for the full build, lossless filters, WMA tails, tables of rare codecs on the heap, DTS core only, separate film symbols. See codec/SOURCES.md and codec/video/build.sh | LGPL-2.1+ · FFmpeg-LGPL-2.1.txt |
+| [FFmpeg 9.1](https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz), libavcodec and libavutil | © FFmpeg developers. Logging and ARM enum fixes, AAC and AC-3 changes in codec/free.py for the public and audio editions, SBR windows for the audio and full editions, lossless filters, WMA tails, tables of rare codecs on the heap, DTS core only, separate film symbols. See codec/SOURCES.md and codec/video/build.sh | LGPL-2.1+ · FFmpeg-LGPL-2.1.txt |
 | FFmpeg 9.1 file notices | This software is based in part on the work of the Independent JPEG Group. Speex, iLBC (WebRTC), Interplay ACM, VP8/libvpx, MIPS fixed-point DSP/SBR, IJG and ARM IDCT, musl scanning, Boost math. Per-file authors and terms reproduced with the Opus ARM notice | BSD, MIT, IJG, Boost-1.0 · Codec-notices.txt |
 | [Opus 1.6.1](https://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz) | Xiph.Org and coauthors in Opus.txt. Fixed-point products and FFT selection changed | BSD-3-Clause, ARM BSD-2-Clause · Opus.txt, Codec-notices.txt |
 | [Game_Music_Emu 0.6.6](https://github.com/libgme/game-music-emu/tree/e5088858f504c200a65b798fa9553dabff089458) | © 2003–2007 Shay Green. Shortened CPU cores, timing and sound adapted, ARM paths added | LGPL-2.1+ · FFmpeg-LGPL-2.1.txt |
@@ -34,15 +34,19 @@ Versions of project files follow the workspace version in `Cargo.toml`. The sour
 | [Rust nightly 2026-12-04](https://github.com/rust-lang/rust) core, alloc, panic_abort | Rust Project contributors, rebuilt for ARM | MIT option · Rust.txt |
 | compiler_builtins 0.1.160, same rust-src | Rust and LLVM contributors, rebuilt for ARM | MIT **and** Apache-2.0 WITH LLVM-exception, MIT option for dual-licensed code · compiler-builtins.txt |
 
-Audio decoder symbols in both builds. The default AAC decoder contains only Main, LC and LTP.
+Audio decoder symbols in all editions. The default AAC decoder contains only Main, LC and LTP.
 
 `audio: aac ac3 adpcm_4xm adpcm_adx adpcm_afc adpcm_aica adpcm_ct adpcm_dtk adpcm_ea adpcm_ea_maxis_xa adpcm_ea_r1 adpcm_ea_r2 adpcm_ea_r3 adpcm_ea_xas adpcm_g722 adpcm_g726 adpcm_g726le adpcm_ima_amv adpcm_ima_apc adpcm_ima_citrix adpcm_ima_dk3 adpcm_ima_dk4 adpcm_ima_ea_eacs adpcm_ima_ea_sead adpcm_ima_iss adpcm_ima_moflex adpcm_ima_oki adpcm_ima_qt adpcm_ima_rad adpcm_ima_wav adpcm_ima_ws adpcm_ima_xbox adpcm_ms adpcm_mtaf adpcm_psx adpcm_rhetorex adpcm_sanyo adpcm_sbpro_2 adpcm_sbpro_3 adpcm_sbpro_4 adpcm_swf adpcm_thp adpcm_thp_le adpcm_vima adpcm_xa adpcm_yamaha alac amrnb amrwb ape aptx aptx_hd atrac1 atrac3 atrac3p binkaudio_dct binkaudio_rdft bonk cook dca dfpwm dsicinaudio dss_sp evrc flac g723_1 g728 g729 gsm gsm_ms hca iac ilbc imc interplay_acm interplay_dpcm mace3 mace6 mlp mp3 mpc7 mpc8 msnsiren nellymoser osq qcelp qdm2 qdmc qoa ra_144 ra_288 ralf rka roq_dpcm sbc shorten sipr siren smackaud speex tak truehd truespeech tta twinvq vmdaudio vorbis wavarc wavpack wmav1 wmav2 wmavoice xan_dpcm`
 
-Additional symbols with `FT_CODECS=all`
+Additional symbols with `FT_CODECS=audio` or `FT_CODECS=all`
 
-`audio-all: als atrac9 eac3 fastaudio wmalossless wmapro xma1 xma2`
+`audio-extended: wmalossless wmapro`
 
-Film decoder symbols in both builds. The New model’s MVD service is separate.
+Additional symbols with `FT_CODECS=all` only
+
+`audio-all: als atrac9 eac3 fastaudio xma1 xma2`
+
+Film decoder symbols in all editions. The New model’s MVD service is separate.
 
 `video: amv anm bink cdxl cinepak cscd dsicinvideo dvvideo eacmv eamad eatgq eatgv eatqi eightbps escape124 escape130 ffvhuff flashsv flashsv2 flic flv fourxm h261 h263 huffyuv idcin indeo2 indeo3 indeo4 indeo5 interplay_video mdec mjpeg mjpegb mpeg1video mpeg2video mpeg4 msmpeg4v1 msmpeg4v2 msmpeg4v3 msrle msvideo1 mszh qtrle roq rpza rv10 rv20 rv30 rv40 smacker smc sp5x svq1 svq3 theora thp truemotion1 truemotion2 tscc vmdvideo vp3 vp4 vp5 vp6 vp6a vp6f vp7 vp8 vqa wmv1 wmv2 xan_wc4 zlib zmbv`
 
@@ -62,7 +66,7 @@ TFMX in tfmx.c is a new GPL-3.0-only interpreter. Period values and file layout 
 
 [libtfmxaudiodecoder](https://github.com/mschwendt/libtfmxaudiodecoder/tree/84022f5d14e5593d31dec1e835e24dd91f7ef96b/src/Jochen) by Michael Schwendt, GPL-2.0-or-later, distributed here under GPLv3 (LICENSE). On 26 December 2026 Fliptune extracted the 47 SMOD oscillator waves and descriptors from SMOD.cpp into smod.h, and used the period values and format layout from the Jochen player for a new bounded GPL-3.0-only four-channel interpreter in hippel.c. The full reference player is used for PC comparison only.
 
-[HivelyTracker](https://github.com/pete-gordon/hivelytracker/tree/f393ca7c6416f00bcb574b334a7e8b57dcb19eb2/Replayer_Windows) by Pete Gordon, BSD-3-Clause, HivelyTracker.txt. The new GPL-3.0-only codec/render/hively.c follows its file layout, instrument commands and Amiga period values. The upstream replay is used separately for PC comparisons.
+[HivelyTracker](https://github.com/pete-gordon/hivelytracker/tree/f393ca7c6416f00bcb574b334a7e8b57dcb19eb2/Replayer_Windows) by Pete Gordon, BSD-3-Clause, HivelyTracker.txt. The AHX and HVL adapter in codec/render/hively.c uses the DS/DSi replayer in codec/render/hively, with the original notice in hively/LICENSE. Adaptations include the sequencer, filter state tables, oscillators, mixer and seek snapshots. The upstream player also serves as a PC reference.
 
 DOS MIDI readers (codec/render/midi/dos.c), Fliptune contributors, GPL-3.0-only. New code from [MUS](https://moddingwiki.shikadi.net/wiki/MUS_Format) and [XMI](https://www.vgmpf.com/Wiki/index.php?title=XMI) layouts. HMI and HMP field offsets checked against [WildMIDI](https://github.com/Mindwerks/wildmidi/tree/master/src) library documentation and implementation (LGPLv3), no copied code.
 
@@ -76,7 +80,7 @@ codec/render/vgm/d00.cpp adapts AdPlug d00.cpp/h by Simon Peter et al., 1999–2
 
 DOSBox DRO and id IMF (codec/render/vgm/opl.c), Fliptune contributors, GPL-3.0-only. Written from the [DRO](https://moddingwiki.shikadi.net/wiki/DRO_Format) and [IMF](https://moddingwiki.shikadi.net/wiki/IMF_Format) file descriptions.
 
-SAP R and S additions in codec/render/gme/sap.cpp follow the [ASAP specification](https://asap.sourceforge.net/sap-format.html). Same LGPL-2.1-or-later as the Game_Music_Emu port. HES uses the existing MSM5205 implementation in gme/parts.c.
+The SAP additions for D, R, S and COVOX playback in codec/render/gme/sap.cpp follow the [ASAP specification](https://asap.sourceforge.net/sap-format.html). The legacy type M entry points follow the [Atariki SAP description](https://atariki.krap.pl/index.php/SAP_%28format_pliku%29). Same LGPL-2.1-or-later as the Game_Music_Emu port. HES uses the existing MSM5205 implementation in gme/parts.c.
 
 ZX Spectrum PT3, dual PT3 and PSG reader (codec/render/vgm/spectrum.c), Fliptune contributors, GPL-3.0-only. Original code. Format references: [ACNews 12](https://zxpress.ru/en/ezines/acnews/12/technical-description-of-the-pro-tracker-v3-x-music-module-format-for-zx-spectrum-file-structure), [Turbo Sound and PSG layouts](https://github.com/vitamin-caig/zxtune/tree/develop/src/formats/chiptune/aym).
 
@@ -86,9 +90,15 @@ Additional original ZX readers (PT1, PT2, STC, STP, ASC, AS0, PSC, SQT, FTC, GTR
 
 YM and VTX readers (codec/render/vgm/ym.c), Fliptune contributors, GPL-3.0-only, original code. LHA and LH5 unpacked by the existing ft-pack crate.
 
-MDX and PDX (codec/render/vgm/mdx.c), Fliptune contributors, GPL-3.0-only. Written from the [MXDRV file description](https://github.com/vampirefrog/mdxtools/blob/master/docs/MDX.md). Uses the existing YM2151 and OKIM6258.
+MDX and PDX (codec/render/vgm/mdx.c), Fliptune contributors, GPL-3.0-only. Written from the [MXDRV file description](https://github.com/vampirefrog/mdxtools/blob/master/docs/MDX.md). Uses the existing YM2151 and up to two OKIM6258 channels for PDX samples.
 
-S98 v1/v3 reader (codec/render/vgm/log.c and log.h) by Fliptune contributors, GPL-3.0-only. Original implementation from the [S98 layout](https://hed0rah.github.io/audio_files_anatomy/s98-anatomy.html), using the existing rack. No external code or music.
+S98 reader for v1, v3 and a subset of uncompressed v2 logs (codec/render/vgm/log.c and log.h) by Fliptune contributors, GPL-3.0-only. Original implementation from the [S98 layout](https://hed0rah.github.io/audio_files_anatomy/s98-anatomy.html), using the existing rack. No external code or music.
+
+Console stream readers in crates/media/src/stream (including console.rs, single.rs, hps.rs and nx.rs) are Fliptune code. IDSP, HPS, BNS, MCA, RWSD/BRWSD, ADS/SS2, VGS, MSF, XVAG, KTSS and the LOPUS/NOP paths share the stream and packet machinery. Thanks to the [vgmstream project](https://github.com/vgmstream/vgmstream) for format references and a comparison tool used in development. The application does not link the comparison tool. Opus paths use the Opus decoder credited above.
+
+Monkey's Audio (APE, MAC) uses Fliptune's reader in crates/media/src/ape.rs and FFmpeg's APE decoder with the lossless filtering changes described above. The APE reader and packet limits are separate from the APEv2 tag parser. The WMA Pro and Lossless decoders belong to the optional audio and full builds only. See docs/FORMATS.md for the file variants and device limits.
+
+The New-family USF decoder uses [lazyusf2](https://gitlab.com/kode54/lazyusf2/-/tree/421f00bcaa1988b8e1825e91780129f24fbd1aa0) by Christopher Snowhill (kode54) and Mupen64Plus contributors, GPL-2.0-or-later, with CC0 RSP code and the X-Scale notice. The source archive includes the original snapshot and the Fliptune changes under codec/render/usf/core. See [lazyusf2.txt](licenses/lazyusf2.txt), [lazyusf2-GPL-2.0.txt](licenses/lazyusf2-GPL-2.0.txt) and [lazyusf2-CC0-1.0.txt](licenses/lazyusf2-CC0-1.0.txt).
 
 These are registrations, not a list of playable files. Other readers and renderers including SID, SDAT, GSF, PSF, VGM, MIDI, PCM and DSD are project code except as specified here and in codec/render/SOURCES.md. No DSi Helix code or tables, game BIOS, Nintendo firmware, FDK encoder or survey build is part of this distribution.
 
@@ -111,19 +121,25 @@ Disc images including CHD, archives, and recorded game banks (BCSAR, FSB, ACB/AW
 | [devkitARM r68-1](https://github.com/devkitPro/buildscripts), newlib 4.6.0.20260123-5 | Per-file authors in newlib.txt. C runtime, libg, libm and libsysbase from the port. tools/build_paths.py anonymizes diagnostic paths after linking | Mixed, including BSD · newlib.txt |
 | [GCC 16.1.0-1](https://gcc.gnu.org/), libgcc and startup objects | Free Software Foundation and contributors, as packaged | GPL-3.0+ with GCC runtime exception 3.1 · LICENSE, GCC-exception.txt |
 | [picasso 2.7.2-3](https://github.com/devkitPro/picasso), [3dstools 1.3.1-3](https://github.com/devkitPro/3dstools) | fincs and devkitPro contributors. Assemble project shader, package executable. general-tools 1.4.4-1 bin2s wraps project bytes. Tools run on the build host | MIT · picasso.txt, installed COPYING files show GPLv3 · LICENSE (tools only, package metadata says ISC) |
-| [bannertool 1.2.3](https://github.com/carstene1ns/3ds-bannertool/tree/1.2.3) | Steveice10 and carstene1ns. CIA banner plate template with our image and sound | MIT · bannertool.txt |
+| [bannertool 1.2.3](https://github.com/carstene1ns/3ds-bannertool/tree/1.2.3) | Steveice10 and carstene1ns. CIA banner packaging and optional static plate template | MIT · bannertool.txt |
+| [pycgfx](https://github.com/skyfloogle/pycgfx/tree/6c2e0cd53a5f4c3265b9aa9a1f30806f8291116e) | External authoring tool for the original Smoke 90 and R1 record meshes and motion. The D selection cue mixes original synthesis and mechanical effects made with Sound. | Tool not bundled |
 | [makerom 0.19.0](https://github.com/3DSGuy/Project_CTR/tree/makerom-v0.19.0) | 3DSGuy, applestash and Jakcron. CIA Homebrew logo. tools/cia/makerom.patch fixes ordering, timestamps and version | MIT · makerom.txt |
 
 ## Pictures, sound and data
+
+The six recordings in `assets/credits` use Fliptune's music-box credits theme. A–D are alternate arrangements, E is a new ensemble arrangement and F is the unaccompanied music box. The local arrangement sessions and original recording are retained separately.
 
 Groups below name folders in art. The drawing scripts supply the corresponding .ftg pictures or models. tools/thumbs.py reduces the player's own upper-screen previews and packs art/thumbs. Each sounds.py supplies the .fts sound pack. The sound scripts are MIT except film, pc and voice under GPL-3.0-only. The recordings retain the separate terms below. The packers in tools use project code. Where present, each group's NOTICE.md gives the individual cuts and uses.
 
 | Source groups | Work of the Fliptune contributors | Terms |
 |---|---|---|
+| `art: encore` | Credits Room. The articulated opening music box, the six drawer models, the shop, booklet, street, logos and the two synthesized latch sounds are from the Fliptune contributors | MIT · Fliptune-MIT.txt |
 | `art: book crates face lagoon matte savers shop things thumbs` | Themes, album sleeves, opening, savers, drawer pictures and previews. face supplies the music-box icons, hand-drawn wordmark, banner and original synthetic opening sound | MIT · Fliptune-MIT.txt |
 | `art: amp berry clear folder ion orbit pop prism pulse soda stride tube` | Twelve themes by Fliptune contributors. Procedural graphics and synthesized contacts from tools/strike.py | MIT · Fliptune-MIT.txt |
 | `art: booth diary flip note sticky` | Photo booth, picture diary, flipbook, notepad and sticky notes by Fliptune contributors. Drawn parts, plus synthetic effects for booth and flip | GPL-3.0-only · LICENSE, sound scripts MIT · Fliptune-MIT.txt |
 | `art: arcade crystal jukebox luna matrix metro silver studio tape wheel` | Theme artwork drawn by each group's make.py and local helpers. Each sounds.py synthesizes 14 control effects with tools/strike.py from tones and noise, without recorded samples | MIT · Fliptune-MIT.txt |
+| `art: records` | Original record racks, panel artwork and instrument markings by Fliptune contributors. Packed with each theme and in `panels: rack_shop rack_book rack_lagoon rack_year2027 rack_year2027n` for large themes. No additional sound | MIT · Fliptune-MIT.txt |
+| `art: year2027 year2027n` | Original sunrise postcard and winter railway prints, keys, glass and animation layers. Shared drawing helpers in tools/art/edition include paint.py from this project's DS edition. Separate paper and metal control effects synthesized by tools/strike.py, with no recordings | MIT · Fliptune-MIT.txt |
 | `art: camera capsule cassette cd floppy globe kaleido keys lying musicbox phone pinwheel rings spring tilt viewer` | Toy models, textures, controls and effects | MIT · Fliptune-MIT.txt |
 | `art: chart film mix paint photos qr reader table top` | Drawer pages, labels and stationery. mix reuses cassette print and sound. Paint stamps come from this project's DSi edition | GPL-3.0-only · LICENSE |
 | `art: pc` | Netbook, the six consoles drawn from this project's own measures (assets/pocket_*.ftg), small router with its tag and four synthetic connector sounds, made here | GPL-3.0-only · LICENSE |
@@ -165,7 +181,7 @@ Give recipients this file, LICENSE and the complete licenses directory. Include 
 For downloads, provide equivalent access at no extra charge to the complete matching source alongside both binaries (GPL §6, LGPL 2.1 §6). Include the project tree, exact library sources, data and editable inputs, generated files, interface definitions, configuration, patches and scripts to build, modify, relink and install both forms. A checkout with download links alone is incomplete.
 
 - Use the pins and hashes in Cargo.lock, rust-toolchain.toml, codec/SOURCES.md, codec/render/SOURCES.md, tools/fonts.sh and tools/cia/get.sh. Include the OpenDSP revision above with its firmware sources, third_party and build tools, and the matching devkitPro port sources and patches.
-- Changes by Fliptune contributors, 24–27 December 2026. Preserve dated change notices with the affected sources. codec/fetch.sh and opus-exact.sed prepare the libraries. codec/build.sh arm runs wma.sh with wma.patch and arm.sh with qmf.S and taps.S. codec/video/build.sh builds the second FFmpeg configuration. codec/render/build.sh builds the included ports. Rebuild all archives from clean directories, including the film cache, before running `FT_RELEASE=1 bash build-app.sh cia`. Do not use FT_SURVEY or --clips for distribution.
+- Changes by Fliptune contributors, 24–28 December 2026. Preserve dated change notices with the affected sources. codec/fetch.sh and opus-exact.sed prepare the libraries. codec/build.sh arm runs wma.sh with wma.patch and arm.sh with qmf.S and taps.S. codec/video/build.sh builds the second FFmpeg configuration. codec/render/build.sh builds the included ports. Rebuild all archives from clean directories, including the film cache, before running `FT_RELEASE=1 bash build-app.sh cia`. Do not use FT_SURVEY or --clips for distribution.
 - Source-only or diagnostic components include fliptune-core 0.1.0 and ft-soft (MIT), fliptune-probe 0.2.1, ft-chip ft-desk ft-ears ft-hostile ft-pages ft-songs and ft-clip-read 0.1.0 (GPL-3.0-only). Project licences as above. [qrcodegen-no-heap 1.8.1](https://crates.io/crates/qrcodegen-no-heap/1.8.1) by Project Nayuki is MIT (qrcodegen.txt).
 
 The source ZIP has no project history. Start with BUILD.md. It contains the edited Game_Music_Emu and libxmp sources in w/fliptune/codec/render, Wuffs, the original screen font and recording inputs, and hash-pinned FFmpeg, Opus and packaging sources. inputs/opendsp.tar contains the ARM library, firmware source and banks, Teak compiler recipe and third-party codecs from the commit above. The SoundLab application, Opus training scripts and libogg documentation are omitted. The separate MIDI sampling script is from this project's DSi edition, retargeted to a single 3DS bank on 27 December 2026. It is an original project tool used here under GPL-3.0-only. No Helix implementation is used in that script. The SDK supplies the system libraries and compiler. The attached libctru and citro3d source snapshots are 36fe1ada5b7ebe53ba4decda36d764a55f8fefb6 and 9f21cf7b380ce6f9e01a0420f19f0763e5443ca7 respectively.

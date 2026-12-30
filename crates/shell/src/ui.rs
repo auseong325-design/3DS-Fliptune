@@ -20,7 +20,7 @@ use ft_drawer::store::Song;
 use ft_dsp::bands::{Bands, Needle};
 use ft_dsp::Frame;
 use ft_engine::{Control, Cue, Event, State as Engine, Track};
-use ft_library::{covers, find::Hit, mark, Loud};
+use ft_library::{covers, find::Hit, Loud};
 use ft_play::{Act, Ask, Fact, Id, Notice, Player, Queue, Repeat, Saved, Sleep, Tags};
 use ft_view::model::{Kind, Note, Now, Playing, Seeing, DUTIES, OWN, WAVE};
 use ft_view::{art, words, Input, Intent, Keys, Model, Setting, Shelf};
@@ -136,6 +136,9 @@ pub struct Ui {
     /// Cover and words of the present song, cover of the next one
     pic: Option<Piece>,
     next_pic: Option<Piece>,
+    /// Debounce the selected row before requesting an individual jacket. No reads on fast scrolling.
+    browse: Option<(Id, u64)>,
+    preview: Option<Piece>,
     words: Option<Piece>,
     /// Which words are shown or known to be missing
     words_key: Option<u64>,
@@ -276,6 +279,8 @@ impl Ui {
             leaves: None,
             pic: None,
             next_pic: None,
+            browse: None,
+            preview: None,
             words: None,
             words_key: None,
             written: ft_text::lyrics::changes(),
@@ -319,6 +324,7 @@ impl Ui {
         ui.apply(Setting::Eq);
         ui.apply(Setting::Guise);
         ui.apply(Setting::LidKeys);
+        ui.apply(Setting::PauseOnUnplug);
         ui.apply(Setting::Language);
         let play = ui.shown.setting(Setting::AutoPlay) == 1 && !ended_badly;
         ui.ask(now, if play { Ask::Resume } else { Ask::Ready });
@@ -335,6 +341,7 @@ impl Ui {
         let start = self.os.micros();
         let now = start / 1_000;
         self.listen(now);
+        self.announce_record(now);
         spent::on(Part::News, || self.read_news(now));
         self.engine(now);
         let film = self.film(now);
@@ -398,6 +405,7 @@ impl Ui {
                         intent,
                         Intent::Play(..)
                             | Intent::PlayAll(..)
+                            | Intent::PlayPicked(_)
                             | Intent::PlaySide(..)
                             | Intent::Relist(_)
                             | Intent::Toggle
@@ -421,6 +429,16 @@ impl Ui {
             }
             self.intents = intents;
         }
+        if self.shown.encore.active() {
+            if self.broken_groups.contains(&art::ENCORE) {
+                // The album is modal. With no stage there is no visible way
+                // back, so restore the previous song and report the failure.
+                self.end_credit(now, true);
+                self.shown.say(Note::Skipped("Fliptune".into(), Error::Bad("credits room")));
+            } else if !self.view.as_ref().is_some_and(View::in_credits) {
+                self.end_credit(now, true);
+            }
+        }
         let ear = self.shown.ear.borrow().wanted || self.sensors & 4 != 0;
         if ear && !self.lid {
             w.rest = w.rest.min(16);
@@ -438,6 +456,7 @@ impl Ui {
         self.keys = i.keys;
         self.look();
         self.scene(w.lights);
+        w.rest = w.rest.min(self.browse(now, w.lights));
         w.rest = w.rest.min(self.want(w.lights));
         if self.save_at.is_some_and(|at| now >= at) {
             self.save();
@@ -453,12 +472,14 @@ impl Ui {
             works || self.view.as_ref().is_some_and(|v| v.unsaved())
         };
         w.may_sleep = self.may_sleep && !owes && self.ring.is_none() && self.shown.clocks.left().is_none();
+        w.pause_on_unplug = self.shown.player.pause_on_unplug();
+        w.headset_remote = self.shown.setting(Setting::HeadsetRemote) == 1;
         w.rest = w.rest.min(voices);
         if self.lid && owes {
             w.rest = w.rest.min(50);
         }
         w.rest = w.rest.min(film);
-        w.may_sleep &= !self.shown.cinema.runs();
+        w.may_sleep &= !self.shown.cinema.runs() && !self.shown.encore.active();
         // A toy moves by itself, and the songs are being looked for: the first picture of a page or a theme is long as well.
         if w.lights && (i.any() || self.place().1.is_some() || !self.shown.loaded || self.shown.status.scan.is_some()) {
             self.at_it = now + AT_IT;
@@ -523,10 +544,12 @@ impl Ui {
     }
     pub fn happened(&mut self, h: Happened) {
         let leaves = matches!(h, Happened::Away | Happened::Asleep | Happened::Closing | Happened::Lid(true));
-        if leaves || h == Happened::Plug(false) {
+        let unplug = h == Happened::Plug(false) && self.shown.player.pause_on_unplug();
+        if leaves || unplug {
             self.play_on_load = None;
             // Button and toy samples have their own mixer, independent of both the song and the bell.
             self.control.hush(0.001);
+            self.end_credit(self.now(), false);
         }
         self.film_happened(h);
         if leaves {
@@ -539,7 +562,7 @@ impl Ui {
                 self.end_ring();
                 self.leave_off()
             }
-            Happened::Lid(true) | Happened::Plug(false) if self.ring.is_none() => self.leave_off(),
+            _ if (unplug || h == Happened::Lid(true)) && self.ring.is_none() => self.leave_off(),
             Happened::Lid(false) => {
                 self.silence();
                 false
@@ -635,6 +658,36 @@ impl Ui {
     pub fn playing(&self) -> bool {
         self.shown.player.playing()
     }
+    /// Bind each click sequence to the current song, play state and stop counter.
+    /// Recording, films, alarms and the credits own their audio controls.
+    pub fn headset_target(&self) -> Option<(Id, bool, u32)> {
+        let m = &self.shown;
+        if self.quit
+            || !m.loaded
+            || m.setting(Setting::HeadsetRemote) != 1
+            || self.ring.is_some()
+            || m.ear.borrow().wanted
+            || self.sensors & 4 != 0
+            || m.encore.active()
+            || m.cinema.screen().is_some()
+            || m.cinema.has_engine()
+            || self.seen_stops != m.player.stops()
+        {
+            return None;
+        }
+        Some((m.player.queue.now()?, m.player.playing(), m.player.stops()))
+    }
+    pub fn headset_button(&mut self, key: ft_play::HeadsetKey) {
+        if self.headset_target().is_none() {
+            return;
+        }
+        self.play_on_load = None;
+        self.shown.player.headset(self.now(), key, &mut self.acts);
+        self.run();
+    }
+    pub fn headset_unavailable(&mut self) {
+        self.shown.say(Note::RemoteUnavailable);
+    }
     /// For `tools/desk`: in the next frame with lit screens, as if it had been chosen on them.
     pub fn want_too(&mut self, i: Intent) {
         self.intents.push(i);
@@ -712,6 +765,13 @@ impl Ui {
         self.acts = acts;
     }
     pub(crate) fn order(&mut self, a: Act) {
+        if self.shown.encore.active() && matches!(a, Act::Play { .. } | Act::Stop | Act::Resume | Act::Cut) {
+            self.shown.encore.forget();
+            if self.shown.encore.reset_fade() {
+                self.control.fade(1.0, 60);
+            }
+            self.shown.changed();
+        }
         if matches!(a, Act::Play { .. } | Act::Stop) {
             self.ahead.clear();
         }
@@ -730,7 +790,7 @@ impl Ui {
                 self.tag = self.tags.play(id);
                 self.control.play(self.track(self.tag, id), from_ms, run);
             }
-            Act::Follow(next) if self.shown.cinema.has_engine() => self.follow = next,
+            Act::Follow(next) if self.shown.cinema.has_engine() || self.shown.encore.active() => self.follow = next,
             Act::Follow(next) => {
                 self.follow = next;
                 let track = next.map(|id| {
@@ -740,13 +800,13 @@ impl Ui {
                 self.control.follow(track);
                 self.next_pic = next.map(|id| self.pieces(id).0);
             }
-            Act::Pause if self.shown.cinema.has_engine() => {}
+            Act::Pause if self.shown.cinema.has_engine() || self.shown.encore.active() => {}
             Act::Pause => self.control.pause(),
             Act::Resume if self.dead => self.reload(true),
             Act::Resume => self.control.resume(),
             Act::Cut => self.control.cut(),
             // told to the engine when the song is loaded again
-            Act::Seek(_) | Act::Ab(_) if self.shown.cinema.has_engine() => {}
+            Act::Seek(_) | Act::Ab(_) if self.shown.cinema.has_engine() || self.shown.encore.active() => {}
             Act::Seek(ms) => self.control.seek(ms),
             Act::Stop => self.control.stop(),
             Act::Ab(piece) => self.control.ab(piece),
@@ -800,10 +860,30 @@ impl Ui {
     }
     /// What the engine has to say
     fn engine(&mut self, now: u64) {
+        if self.shown.settings.music_ms < crate::encore::GOAL {
+            let film = self.shown.cinema.has_engine();
+            let clock = self.control.music_ms();
+            if self.shown.encore.count(&mut self.shown.settings, clock, film) {
+                self.save_at = Some(now);
+            }
+        }
         while let Some(e) = self.control.poll() {
             self.event(now, e, false);
         }
         let n = self.control.now();
+        if self.shown.encore.active() {
+            let e = &mut self.shown.encore;
+            if n.id == e.tag && !e.menu.finished && !e.menu.opening && n.state != Engine::Loading {
+                e.menu.ms = n.ms;
+            }
+            // The record is cued in pause while its stage is loaded. No frames
+            // drain then. Waiting for buffered sound would block the stage itself.
+            let runs = !e.menu.opening && !e.menu.finished && !e.menu.paused;
+            self.shared.set_safe(now as u32, runs.then_some(n.safe_ms));
+            self.shown.playing = if self.shown.song().is_some() { Playing::Paused } else { Playing::Nothing };
+            (self.leaves, self.shown.way) = (None, None);
+            return;
+        }
         if self.shown.cinema.has_engine() {
             self.shared.set_safe(now as u32, self.shown.cinema.runs().then_some(n.safe_ms));
             self.shown.playing = if self.shown.song().is_some() { Playing::Paused } else { Playing::Nothing };
@@ -912,9 +992,25 @@ impl Ui {
         let tag = match e {
             Event::Began { id } | Event::Length { id, .. } | Event::Finished { id } | Event::Failed { id, .. } => id,
             Event::Loud { id, .. } => id,
-            Event::Dry { .. } if self.shown.cinema.has_engine() => return,
+            Event::Dry { .. } if self.shown.cinema.has_engine() || self.shown.encore.active() => return,
             Event::Dry { ms } => return self.dry(ms),
         };
+        if self.shown.encore.active() && tag == self.shown.encore.tag {
+            match e {
+                Event::Finished { .. } => {
+                    // Leave the last page readable once the lights have gone out.
+                    self.shown.encore.menu.finished = true;
+                    self.shown.encore.menu.ms = 90_901;
+                    self.shown.changed();
+                }
+                Event::Failed { why, .. } => {
+                    self.shown.say(Note::Skipped("Fliptune".into(), why));
+                    self.end_credit(now, true);
+                }
+                _ => {}
+            }
+            return;
+        }
         if tag == cinema::TAG {
             return self.film_said(&e);
         }
@@ -1062,6 +1158,20 @@ impl Ui {
                 self.ask(now, Ask::Shuffle(mixed));
                 self.ask(now, Ask::Start { songs, at: if mixed { usize::MAX } else { 0 }, from });
             }
+            Intent::PlayPicked(mut songs) => {
+                if !self.shown.loaded || songs.len() > self.shown.list_limit() {
+                    return;
+                }
+                // A rescan or a decoder error may have invalidated a pick.
+                songs.retain(|&id| {
+                    (id as usize) < self.shown.lib.len()
+                        && !self.shown.lib.is_broken(id)
+                        && !self.shown.broken.contains(&id)
+                });
+                if self.shown.available(&mut songs, None).is_some() {
+                    self.ask(now, Ask::PlayPicked(songs));
+                }
+            }
             Intent::PlaySide(mut songs, at) => {
                 let Some(at) = self.shown.available(&mut songs, Some(at as usize)) else { return };
                 self.ask(now, Ask::Shuffle(false));
@@ -1111,6 +1221,9 @@ impl Ui {
                 self.send(Order::Find(self.question, text));
             }
             Intent::Set(s, v) => {
+                if s == Setting::HeadsetRemote && v == 1 && self.shown.setting(s) == 0 {
+                    self.shown.say(Note::RemoteMic);
+                }
                 self.shown.settings.set(s, v);
                 self.apply(s);
                 self.save_at = Some(now + SETTLED);
@@ -1128,6 +1241,8 @@ impl Ui {
                 }
                 self.save_at = Some(now + SETTLED);
             }
+            Intent::Credit(choice) => self.credit(now, choice),
+            Intent::Record(action) => self.record(now, action),
             Intent::Rescan => self.send(Order::Rescan),
             Intent::Why(id) if id != LAST => {
                 let (title, path) = (self.shown.names(id).0.into(), self.shown.lib.song(id).source().into());
@@ -1189,10 +1304,11 @@ impl Ui {
             Setting::Eq => self.control.eq(self.shown.gains(v).map(|half| half as f32 * 0.5)),
             Setting::Guise => self.control.guise(ft_dsp::guise::Kind::ALL[v as usize]),
             Setting::LidKeys => self.shown.player.set_lid_keys(v == 1),
+            Setting::PauseOnUnplug => self.shown.player.set_pause_on_unplug(v == 1),
             Setting::Language => {
                 self.send(Order::Sort(ft_text::Order::of(ft_view::screens::Screens::tongue(&self.shown))))
             }
-            Setting::Level if self.shown.cinema.has_engine() => {}
+            Setting::Level if self.shown.cinema.has_engine() || self.shown.encore.active() => {}
             Setting::Level if self.shown.loaded && self.shown.song().is_some() => {
                 self.reload(self.shown.player.playing());
                 self.present = None;
@@ -1215,7 +1331,14 @@ impl Ui {
             _ => 1.0,
         };
         if let Some(p) = self.packs.iter().find(|p| p.group == group && n < p.count) {
-            self.control.cue(Cue { sound: p.first + n, gain: gain * loud, pan, speed });
+            let cue = Cue { sound: p.first + n, gain: gain * loud, pan, speed };
+            // Both channels come from the same pack. Older single-channel packs still play centred.
+            let right = art::face_snd::MUSIC_RIGHT & 0xFF;
+            if sound == art::face_snd::MUSIC && right < p.count {
+                self.control.stereo(cue, p.first + right);
+            } else {
+                self.control.cue(cue);
+            }
         }
     }
     /// The lid is closed: only the buttons on the edge can be reached.
@@ -1333,12 +1456,11 @@ impl Ui {
             let s = self.shown.lib.song(id);
             (s.path().into(), self.shown.lib.mark(id), s.part, s.cover, s.lyrics, Some(s.album))
         };
-        let own = self.shown.drawn.song(&self.shown.lib, &self.as_the_drawer_knows(id), album);
+        let own = self.shown.drawn.song(&self.shown.lib, &self.as_the_drawer_knows(id), address, album);
         let key = match album {
             _ if own.is_some() => own.as_ref().map_or(0, |o| o.1),
             Some(album) if cover.len == 0 => covers::key(&self.shown.lib, album),
-            // songs of one folder with pictures of the same length have the same picture
-            _ => mark(files::folder(&path)) ^ (cover.len as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15),
+            _ => covers::inside_key(address, cover),
         };
         // somebody may have written new ones since
         let words = (address ^ (ft_text::lyrics::changes() as u64) << 40, words);
@@ -1351,8 +1473,8 @@ impl Ui {
         } else {
             path.clone()
         };
-        let words = Piece { key: words.0, path: source, place: words.1, part, album, drawn: None };
-        (Piece { key, path, place: cover, part, album, drawn: own.map(|o| o.0) }, words)
+        let words = Piece { key: words.0, path: source, place: words.1, part, album, drawn: None, preview: false };
+        (Piece { key, path, place: cover, part, album, drawn: own.map(|o| o.0), preview: false }, words)
     }
     /// A song in the words of the drawer
     fn as_the_drawer_knows(&self, id: Id) -> Song {
@@ -1420,7 +1542,7 @@ impl Ui {
             (if i < now { &mut self.next.groups } else { &mut self.next.soon }).push(*g);
         }
         while self.shown.groups.iter().map(|g| g.1).sum::<usize>() > GROUPS && self.drop_group(&all) {}
-        if opening {
+        if opening || all.first() == Some(&art::ENCORE) {
             // another bank would end the music
             all.truncate(1);
         }
@@ -1506,9 +1628,20 @@ impl Ui {
             News::Sounds(bank, packs) => {
                 self.control.bank(bank);
                 self.shown.music |= packs.iter().any(|p| p.group == art::FACE);
+                self.shown.encore.sounds_ready = packs.iter().any(|p| p.group == art::ENCORE);
                 self.packs = packs;
             }
             News::Pic(key, tiles) => self.large.push((key, tiles)),
+            News::Preview(key, tiles) => {
+                if self.preview.as_ref().is_some_and(|p| p.key == key) {
+                    self.preview = None;
+                    if let (Some((id, _)), Some(image)) = (self.browse, tiles) {
+                        self.uploads.push(Upload { tex: Tex::TRACK, what: Fill::Tiles(image) });
+                        self.shown.lifted = Some(id);
+                        self.shown.repaint();
+                    }
+                }
+            }
             News::Words(key, lines, graphics) => {
                 if self.words.as_ref().is_some_and(|w| w.key == key) {
                     let news = lines.is_some()
@@ -1527,6 +1660,7 @@ impl Ui {
                 self.shown.repaint();
             }
             News::Drawn(all, albums) => {
+                self.forget_lifted();
                 self.shown.drawn = all;
                 albums.into_iter().for_each(|a| self.shown.sleeves.renew(a));
                 self.pic = self.present.map(|id| self.pieces(id).0);
@@ -1605,6 +1739,7 @@ impl Ui {
     }
     /// A library: the first one, or one that was built anew.
     fn library(&mut self, now: u64, p: Box<Package>) {
+        self.forget_lifted();
         let of = |map: &[Option<u32>], i: u32| map.get(i as usize).copied().flatten();
         let song = |id: Id| of(&p.songs, id);
         let all = |ids: &mut Vec<Id>| *ids = ids.iter().filter_map(|&id| song(id)).collect();
@@ -1767,6 +1902,43 @@ impl Ui {
             self.os.wake_worker();
         }
     }
+    fn forget_lifted(&mut self) {
+        self.preview = None;
+        self.browse = None;
+        self.shown.lifted = None;
+    }
+    fn browse(&mut self, now: u64, lit: bool) -> u32 {
+        let id =
+            self.view.as_ref().filter(|_| lit).and_then(View::lifted).filter(|i| (*i as usize) < self.shown.lib.len());
+        if self.browse.map(|b| b.0) != id {
+            self.forget_lifted();
+            self.browse = id.map(|i| (i, now.saturating_add(220)));
+        }
+        let Some((i, due)) = self.browse else { return u32::MAX };
+        if due == u64::MAX {
+            return u32::MAX;
+        }
+        if due > now {
+            return (due - now) as u32;
+        }
+        self.browse = Some((i, u64::MAX));
+        let mut p = self.pieces(i).0;
+        // Folder-only art is already on the album. An album choice is also already there.
+        let lib = &self.shown.lib;
+        let choices = &self.shown.drawn.choices;
+        if (p.place.len == 0 && p.drawn.is_none())
+            || (choices.get(false, lib.mark(i)).is_none()
+                && p.album.is_some_and(|a| choices.get(true, lib.album(a).mark).is_some()))
+        {
+            return u32::MAX;
+        }
+        // This job goes behind the playing and upcoming tracks, and never populates their caches.
+        p.preview = true;
+        p.key ^= 0x4341_5345_3132_3821;
+        p.album = None;
+        self.preview = Some(p);
+        u32::MAX
+    }
     /// Tells the worker what the screens need. Returns milliseconds until this wants to be called again.
     fn want(&mut self, lit: bool) -> u32 {
         let next = &mut self.next;
@@ -1783,6 +1955,9 @@ impl Ui {
             |key: u64| self.on_chip.as_ref().is_some_and(|c| c.0 == key) || self.large.iter().any(|l| l.0 == key);
         let pics = [self.pic.as_ref(), self.next_pic.as_ref().filter(|_| lit)];
         next.pics.extend(pics.into_iter().flatten().filter(|p| !known(p.key)).cloned());
+        if let Some(p) = self.preview.as_ref().filter(|_| lit) {
+            next.pics.push(p.clone());
+        }
         next.words = self.words.clone().filter(|w| lit && self.words_key != Some(w.key));
         if *next != self.wants {
             if !self.shared.want(next) {

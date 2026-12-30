@@ -13,6 +13,7 @@ pub enum Kind {
     /// Which shelf
     Shelves,
     Menu,
+    Jacket,
     Sleep,
     Eq,
     Upper,
@@ -49,6 +50,8 @@ pub const EQ: u8 = 3;
 pub const UPPER: u8 = 4;
 pub const TIMING: u8 = 5;
 pub const NOTE: u8 = 6;
+pub const INFO: u8 = 7;
+pub const JACKET: u8 = 8;
 
 /// The kinds of shelves in the order of `Words::kinds`
 pub const SHELVES: [Shelf; 8] = [
@@ -94,8 +97,10 @@ pub fn choices(kind: Kind, m: &dyn Model, w: &'static Words, shelf: Shelf) -> Ve
         Kind::Eq => one_of(&w.eqs, m.setting(Setting::Eq).max(0) as usize),
         Kind::Upper => {
             let [scene, cover, spectrum] = w.uppers;
-            let mut all = one_of(&[scene, cover, spectrum, w.lyrics], m.setting(Setting::Upper).clamp(0, 2) as usize);
-            all[3].off = m.lyrics().is_none() && m.graphics().is_none();
+            let history = w.tr("스펙트로그램", "Spectrogram");
+            let mut all =
+                one_of(&[scene, cover, spectrum, history, w.lyrics], m.setting(Setting::Upper).clamp(0, 3) as usize);
+            all[4].off = m.lyrics().is_none() && m.graphics().is_none();
             all
         }
         Kind::Saver => one_of(&w.savers, m.setting(Setting::Saver).max(0) as usize),
@@ -128,11 +133,33 @@ pub fn choices(kind: Kind, m: &dyn Model, w: &'static Words, shelf: Shelf) -> Ve
                 line(w.ab, ab, off),
                 line(w.sleep, sleep, false),
                 line(w.eq, eq_name(m.setting(Setting::Eq), w).into(), false),
-                line(w.upper, w.uppers[m.setting(Setting::Upper).clamp(0, 2) as usize].into(), false),
+                line(
+                    w.upper,
+                    match m.setting(Setting::Upper) {
+                        3 => w.tr("스펙트로그램", "Spectrogram"),
+                        n => w.uppers[n.clamp(0, 2) as usize],
+                    }
+                    .into(),
+                    false,
+                ),
                 line(w.timing, String::new(), off),
                 line(w.note, m.slips().map_or(String::new(), |s| format!("{}", w.count(s.list.len() as u32))), off),
                 line(w.info, String::new(), off),
+                line(w.uppers[1], String::new(), off || m.jacket(false).is_none()),
             ]
+        }
+        Kind::Jacket => {
+            let row = |album, reset| {
+                let name = if album {
+                    w.tr("앨범 표지", "Cover of the album")
+                } else {
+                    w.tr("곡 표지", "Cover of the song")
+                };
+                let value = if reset { w.tr("자동", "Auto") } else { w.tr("사진", "Photos") };
+                let off = m.jacket(album).is_none_or(|(_, set)| reset && !set);
+                Choice { name, value: value.into(), off, ..Choice::default() }
+            };
+            vec![row(false, false), row(true, false), row(false, true), row(true, true)]
         }
         Kind::Language => {
             let now = m.setting(Setting::Language);
@@ -214,6 +241,7 @@ pub enum Line {
     Rescan(&'static str),
     /// The leaflets of the toys are shown once more
     Again(&'static str, &'static str),
+    Credit(&'static str, &'static str, Option<u8>),
     Fact(&'static str, String),
 }
 /// The groups of the settings that have something to choose
@@ -247,18 +275,42 @@ pub fn lines(part: u8, m: &dyn Model, w: &'static Words, theme: &'static str) ->
             }
             lines
         }
-        1 => vec![
-            Line::Pick(Setting::Clicks, w.clicks, w.click.into(), vec![0, 3, 1, 2]),
-            Line::Open(Kind::Eq, w.eq, eq_name(m.setting(Setting::Eq), w)),
-            Line::Open(Kind::Guise, w.guise, w.guises[m.setting(Setting::Guise).clamp(0, 4) as usize]),
-            pick(Setting::Level, w.level, &w.levels),
-            pick(Setting::Output, w.output, &w.outputs),
-        ],
+        1 => {
+            let mut v = vec![
+                Line::Pick(Setting::Clicks, w.clicks, w.click.into(), vec![0, 3, 1, 2]),
+                Line::Open(Kind::Eq, w.eq, eq_name(m.setting(Setting::Eq), w)),
+                Line::Open(Kind::Guise, w.guise, w.guises[m.setting(Setting::Guise).clamp(0, 4) as usize]),
+                pick(Setting::Level, w.level, &w.levels),
+                pick(Setting::Output, w.output, &w.outputs),
+            ];
+            let music = m.credits();
+            let stop = w.tr("정지", "Stop");
+            let random = if music.random && music.playing.is_some() { stop } else { w.tr("무작위", "Random") };
+            v.push(Line::Credit(w.tr("크레딧 룸", "Credits Room"), random, None));
+            if music.unlocked {
+                let mut pressing = |name, n| {
+                    let active = music.playing == Some(n) && !music.random;
+                    v.push(Line::Credit(name, if active { stop } else { w.play }, Some(n)));
+                };
+                pressing(w.tr("E  특별 합주", "E  All together"), 4);
+                pressing(w.tr("A  전자피아노", "A  Electric piano"), 0);
+                pressing(w.tr("B  기타와 첼로", "B  Guitar & cello"), 1);
+                pressing(w.tr("C  클라리넷", "C  Clarinet"), 2);
+                pressing(w.tr("D  신스와 칩", "D  Synth & chip"), 3);
+                pressing(w.tr("F  오르골 독주", "F  Music box solo"), 5);
+            }
+            if music.playing.is_some() {
+                v.extend(closing_lines(w));
+            }
+            v
+        }
         2 => {
             let mut v = vec![
                 pick(Setting::LeftHand, w.hand, &w.hands),
                 pick(Setting::LidKeys, w.lid_keys, &switch),
                 pick(Setting::AutoPlay, w.auto_play, &switch),
+                pick(Setting::PauseOnUnplug, w.pause_on_unplug, &switch),
+                pick(Setting::HeadsetRemote, w.headset_remote, &switch),
             ];
             v.extend(
                 duty::there(m)
@@ -283,9 +335,17 @@ pub fn lines(part: u8, m: &dyn Model, w: &'static Words, theme: &'static str) ->
             for &(ko, en) in CREDITS {
                 v.push(Line::Fact("", w.either([ko, en]).into()));
             }
+            v.extend(closing_lines(w));
             v
         }
     }
+}
+
+fn closing_lines(w: &Words) -> [Line; 2] {
+    [
+        Line::Fact("", w.tr("들어 주셔서 감사합니다.", "Thank you for listening.").into()),
+        Line::Fact("", w.tr("앞으로도 계속 들어주세요:)", "Keep listening :)").into()),
+    ]
 }
 
 const fn both(text: &'static str) -> (&'static str, &'static str) {
@@ -307,11 +367,15 @@ const CREDITS: &[(&str, &str)] = &[
     ("옛 책 · 퍼블릭 도메인", "Old book · Public domain"),
     ("오르골 · 옛 가락과 창작곡", "Music box · PD / original"),
     both("FFmpeg · LGPL-2.1+"),
+    both("APE · Monkey's Audio"),
     both("Speex, libvpx · BSD"),
     both("IJG · JPEG / musl · MIT"),
     both("MIPS · BSD / Boost · 1.0"),
+    both("lazyusf2 · GPL-2.0+"),
+    both("kode54 · Mupen64Plus"),
     both("Game_Music_Emu"),
     both("Shay Green · LGPL-2.1+"),
+    both("SAP · ASAP spec"),
     both("Opus, opusfile · BSD-3"),
     both("OpenDSP · BSD-2"),
     both("Mbed TLS · Apache-2.0"),
@@ -324,12 +388,18 @@ const CREDITS: &[(&str, &str)] = &[
     both("M. Schwendt · GPL-2+"),
     both("ayfly · GPL-2+"),
     both("HivelyTracker · BSD-3"),
+    both("Pete Gordon · AHX/HVL"),
     both("IT unpacker · PD"),
     both("OpenMPT · BSD-3"),
     both("MilkyTracker · BSD-3"),
     both("ymfm · BSD-3"),
+    both("Aaron Giles · FM tables"),
+    both("Fliptune · S98, MDX"),
     both("jsSID · WTFPL"),
     both("MuseScore_General · MIT"),
+    both("Fliptune · MUS, XMI"),
+    both("Fliptune · KTSS, IDSP"),
+    both("vgmstream · format docs"),
     both("Wuffs · MIT"),
     both("dav1d · BSD-2"),
     both("J40 · MIT-0"),
@@ -399,6 +469,9 @@ mod tests {
     fn an_empty_card_offers_nothing_for_the_song() {
         let m = Demo::empty();
         let c = choices(Kind::Menu, &m, &KOREAN, Shelf::Albums);
-        assert_eq!(c.iter().map(|c| c.off).collect::<Vec<_>>(), [true, true, false, false, false, true, true, true]);
+        assert_eq!(
+            c.iter().map(|c| c.off).collect::<Vec<_>>(),
+            [true, true, false, false, false, true, true, true, true]
+        );
     }
 }

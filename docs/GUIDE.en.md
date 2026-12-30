@@ -1,5 +1,21 @@
 # 3DS Fliptune guide
 
+## Cover view and clocks
+
+During playback choose **Menu → Upper screen → Cover**. The square cover sits in the centre. Each of the 28 themes has new illustrations on either side, with the time, battery and volume beside the cover. Metro FM now has a single moon over the shelves and spectrogram. Several other themes have clearer spacing around the decorations.
+
+Choose **Settings → Screen → Screen saver → Water clock** with or without a sleep timer. The upper glass starts at 60 each minute and releases a drop every second. A sleep timer shows the remaining time. When it finishes the same water clock returns to the time of day. The flip clock, water clock and analogue clock have newly drawn numerals.
+
+## Tracks and covers
+
+Tap **Select** in a list, then pick tracks in playback order. Tap **Play** to listen or **Save** to choose a playlist. Pick **New playlist** to name a new one. Press B while choosing the destination to return to the selection. Open a playlist for editing, then drag the handles or hold SELECT and press up or down to reorder it.
+
+Open **Menu → Cover** for the playing song. Choose **Photos** for the song or album and select a photo. Choose **Auto** for that scope to remove the choice. Keep the image at the same location on the card. Fliptune leaves the original files untouched. The player now recognizes more FLAC covers, including front covers among multiple pictures, pictures in comments and progressive JPEGs.
+
+In **Menu → Upper screen → Spectrogram**, the right edge is now. Each division is one second. Low frequencies are at the bottom, high frequencies at the top. Colour shows the strength of the signal. The last eight seconds freeze on pause. Each theme has its own backgrounds for the record shelves and the analyser.
+
+**Dawn 2027** is a New Year postcard. A sailboat crosses the harbour at sunrise. Press the postage stamp to play. **Snowfall 2027** is a snow globe with a clock tower and a train crossing the bridge.
+
 [Start](../README.en.md) · [한국어](GUIDE.ko.md)
 
 [Installing](#installing) · [Files on the card](#files-on-the-card) · [Buttons](#buttons) · [Playing](#playing) · [With the lid closed](#with-the-lid-closed) · [Library and queue](#library-and-queue) · [Search](#search) · [Lyrics and sound](#lyrics-and-sound) · [Themes and screens](#themes-and-screens) · [The drawer](#the-drawer) · [Toys](#toys) · [Photos and books](#photos-and-books) · [Films](#films) · [Connecting a PC](#connecting-a-pc) · [What it keeps on the card](#what-it-keeps-on-the-card) · [When something is wrong](#when-something-is-wrong) · [Files it opens](#files-it-opens)
@@ -22,6 +38,8 @@ The 3DS doesn't tell capital letters from small ones in folder names. `/3ds/flip
 It has been used on an old 3DS XL and a New 3DS XL. The other models, the 2DS family included, are untested. The `.cia` has only been tried in an emulator.
 
 ## Files on the card
+
+**New models only** · Play Nintendo 64 `.usf` and `.miniusf` tracks. Copy the matching `.usflib` alongside your miniUSF tracks and keep its original name. The library stays out of the song list. Long seeks may take a while.
 
 ```text
 top of the card/
@@ -84,7 +102,13 @@ These are the defaults. The slider on the side of the console sets the volume.
 
 Plug in your headphones, **wait at least a second** and close the lid while music is playing. L and R still work. If they get pressed in your bag, turn off **Settings → Controls → L/R when closed**.
 
-Closing the lid without headphones or pulling the plug out pauses the music. With playback paused, closing the lid lets the console sleep. Open it and press A on the Play screen to listen again.
+**Settings → Controls → Pause on unplug** is on by default. Unplugging your headphones pauses playback. Plugging them back in never resumes it automatically. Turn this setting off to keep listening through the speakers while the lid is open. Closing the lid without headphones or unplugging them with the lid closed always pauses playback. Open the lid and press A on the Play screen to listen again.
+
+**Settings → Controls → Headset remote** is off by default. Plug in a compatible wired headset with a single button and turn this setting on. The app powers the microphone to detect button presses. The console samples sound into temporary memory. The app never reads those samples or saves a recording.
+
+- Press once to play or pause. Press twice quickly for the next track or three times for the previous track, even in the middle of a song.
+- If you pause with the remote while the lid is closed, press again within 60 seconds to resume. After that, the usual sleep rules apply.
+- The remote does not control music during recordings, videos, alarms or the credits. Your console and launch environment must support the `cdc:CHK` and `mic:u` services. Compatibility on real hardware is still unverified.
 
 ## Library and queue
 
@@ -96,6 +120,13 @@ Tap **Library** again or press X to choose **Albums, Songs, Artists, Genres, Fol
 - In **Queue**, drag the handle on the right to move a song. Swipe left to remove any song except the one playing. You can also tap **Remove** above the selected song. In Queue or an open playlist, hold SELECT and press up or down to move a song, or left to remove it (right in right-to-left languages). In Queue, moves land after the playing song. Tap SELECT alone for **Next**. **Save** makes a playlist of up to 5,000 songs.
 - Start a fresh list with **Playlists → New playlist**. Open a list, choose **Edit → Add**, pick songs and press **Done**. New lists go into `/3ds/Fliptune/lists` as `.m3u8`. Existing playlists such as `.m3u`, `.pls` and `.wpl` appear alongside them.
 - In **Folders**, swipe a song left and confirm **Throw away?** to move the actual song and its matching `.lrc` to the bin. Use **Drawer → Bin → Restore** to get them back.
+
+### Play a selection
+
+1. Tap **Select** above a song list or search results. With buttons, press **X**, highlight **Select** and press **A**. This also works on the wheel.
+2. Tap songs once or use the D-pad and **A**. The numbers show playback order. Tap again to unselect. **All** appends this list, skipping duplicates and unreadable songs. Use X to switch shelves or Y to search. Pick up to 5,000 songs.
+3. Press **Play** or **SELECT** to open the queue and start with the first pick. This replaces the queue, including Play Next. Shuffle and repeat-one switch off. Repeat-all stays as set. **Cancel** keeps the old queue.
+4. Use **Save** in the queue to name a playlist under `/3ds/Fliptune/lists/`. Save long lists before leaving the app.
 
 ## Search
 
@@ -117,18 +148,19 @@ For CD+G, put `song.cdg` next to `song.mp3` or put both in the same folder insid
 - Set **Settings → Sound → Volume leveling** to **Song** or **Album** to even out loud and quiet music. The app uses ReplayGain values when present. Otherwise it measures songs as you listen all the way through. For an album it needs every song.
 - **Settings → Sound → Sound mode** offers **Radio, Tape, 8-bit** and **Karaoke**. Karaoke turns down sounds shared by the two channels. Some recordings keep much of the voice.
 - **Settings → Sound → Output** starts at 32 kHz. A change to 47 kHz takes effect next time you open the app.
+- In **Settings → Sound → Credits Room**, the sleeve with the bus slides in beside a fixed turntable. The record spins at 33⅓ rpm and the arm tracks the song. Tap the record or press A to pause or resume. Turn the pages with left and right, or press X to follow the music again. Drag the record up or down to seek and press Y to start over. Press B to return to the previous song.
 
 ## Themes and screens
 
 ![Choosing a theme](images/en/themes.png)
 
-Choose from 26 themes in **Settings → Screen → Theme**. Some change how you pick songs.
+Choose from 28 themes in **Settings → Screen → Theme**. Some change how you pick songs.
 
 - You start in **Record Shop**. Flip through the sleeves in the crate.
 - In **Wheel Classic**, turn the wheel on the lower screen with the stylus. Press the middle to open.
 - In **Diner 45**, press a letter and a number from A1 to K9, then A to play.
 
-Under **Menu → Upper screen**, choose **Scene, Cover** or **Spectrum** by tapping a line or pressing A. For a song with lyrics, choose **Lyrics** from the same list. B brings back your picture. Raise the 3D slider for depth.
+Under **Menu → Upper screen**, choose **Scene, Cover, Spectrum** or **Spectrogram** by tapping a line or pressing A. For a song with lyrics, choose **Lyrics** from the same list. B brings back your picture. Raise the 3D slider for depth.
 
 Both screens go dark after a minute of inactivity. **Settings → Screen → Screen off** offers **30s, 1m, 3m** and **Never**. **Screen saver** has seven choices and starts off. Tap to dismiss a saver or press X to turn it off in settings too.
 
@@ -221,20 +253,36 @@ Open stereo films from the console's camera as they are. For other 3D films put 
 
 ## Connecting a PC
 
-![The first connection](images/en/pc.png)
+Connect the PC and 3DS to the same router. Open **3DS Fliptune** (`Fliptune-3DS.exe`) on Windows. Press **F5** for **Link** and select the adapter on that network. The 3DS has its own pairing even on cards shared with a DS or DSi. If the card is already paired for 3DS, skip to **Reconnecting** below.
 
-[Fliptune](https://github.com/auseong325-design/fliptune) for Windows can pair a 3DS card directly **from version 1.1.0**. Windows versions 1.0.x pair only DSi cards. If you have one of those versions, skip this section. Connect the PC and 3DS to the same router.
+**First pairing**
 
-1. The first time, open the app once on the 3DS and close it. Turn off the console and put the card in the PC.
-2. In Fliptune on the PC, choose **Connect → Wi-Fi link → Pair / check SD**. Select the top of the card.
-3. Return the card to the console, turn it on and start the app. Leave the card there for future connections.
-4. Press **Start listener** on the PC. Take the router out of **Drawer** on the 3DS and press A. Next time you only need this step.
+You can give the PC a nickname on the **Link** tab. The console shows this name beside its IP address. Use up to 16 characters within 32 UTF-8 bytes. Pick a name you are comfortable sharing on the local network while an invitation is open. Clearing the nickname keeps the pairing.
+
+1. Connect the PC and console to the same private network. In **Fliptune-3DS.exe 1.1.27** on Windows, press **F5** and choose **QR / PIN**. Check the adapter address and PC name if several are in use.
+2. On the 3DS, open **Drawer → PC**. To pair without a camera, choose your PC and press **A**. Enter all six digits shown on your PC, including any leading zeroes. Use the touch screen or the D-pad and A. **X** erases a digit. Confirm with **OK** or **START**.
+3. To scan a QR code, press **X** on the PC list. While scanning, press **X** again or tap the camera button to switch between the inner and outer cameras. Press **B** to return to the list if the camera is unavailable or the code is hard to read.
+4. Choose **Codes match** on the PC only if both screens agree and your console is waiting for approval. An invitation lasts two minutes, with up to 45 seconds to confirm. Open a new invitation after three mistakes or a timeout. Existing pairings carry over.
+
+**Pairing by SD card**
+
+If the PC has no **QR / PIN** button or you prefer to use the card, press **Y  SD** on the pairing screen for directions. Run the app once on the 3DS, close it and turn off the console. Put the card in the PC, select **Link → Pair SD** and choose the root of the FAT32 card. Return the card to the console and start the app again.
+
+![Steps for pairing by SD card](images/en/pc.png)
+
+**Reconnecting**
+
+On the PC, select **Listen**. On the 3DS, take the router out of **Drawer** and press A to **Connect**. Leave the card in the console for future connections.
 
 Music, photos, books and films arrive under `/3ds/Fliptune` and appear in the library and drawer. Once transfers finish, press X for **PC remote** and X or B to go back. If the PC has sent a position and the song is also on the card, press Y on the connection screen to **Resume** it on the 3DS. Putting the router away or closing the lid disconnects.
 
-If **Check SD** shows **Paired PC** and **Not found**, repeat step 2.
+**PC remote** · Add music to the Windows 3DS Fliptune library in 1.1.27, connect, and press X on the console after any transfer. Play, pause, skip and adjust or mute Fliptune's own volume. Seek is available when the length is known. The level display reflects the value reported by the PC.
 
-If the PC doesn't appear, check whether its firewall lets Fliptune use UDP and TCP port 47731. Press Y during **Finding a PC** to enter its address. Move with left and right, change numbers with up and down and press A.
+Choose **F5 → Share song** on the PC to include the title, lyrics and artwork. **Windows media** is a separate option that uses the current media session and its available playback controls. Audio stays on the PC. Older PC tools require Share song for remote control.
+
+If a PC is missing during first pairing, keep **QR / PIN** open on the PC and select **Retry** or **X  QR** on the 3DS. When looking for an already paired PC, press Y to enter its address. Move with left and right, change numbers with up and down and press A.
+
+If the connection fails, check whether the firewall lets Fliptune use UDP and TCP port 47731. To resume an interrupted transfer, reconnect and choose **File sync** on the PC.
 
 ## What it keeps on the card
 
@@ -270,7 +318,7 @@ When reporting a problem, include your console model, app version, what you did 
 
 ## Files it opens
 
-The public build opens files with 286 audio and 54 film extensions. For patent reasons, this build leaves out some decoders. HE-AAC files play but sound dull, because the treble is left out. H.264 films play only if the video chip of a New model accepts them. If it refuses one, convert it with the MPEG-4 settings above. If only the sound is unsupported, the picture still plays. See [build differences](FORMATS.md#public-and-full-builds).
+The public build opens 289 audio extensions on New models and 287 on older models. It also opens 54 film extensions. For patent reasons, this build leaves out some decoders. HE-AAC files play but sound dull, because the treble is left out. H.264 films play only if the video chip of a New model accepts them. If it refuses one, convert it with the MPEG-4 settings above. If only the sound is unsupported, the picture still plays. See [build differences](FORMATS.md#public-and-full-builds).
 
 Files with the same extension can use different formats inside. See [FORMATS.md](FORMATS.md#english) for details. Some rare formats have only been tried with made-up samples.
 
@@ -288,13 +336,13 @@ Files with the same extension can use different formats inside. See [FORMATS.md]
 
 **Phones, MiniDisc, recorders** amr awb qcp gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc oma aa3 at3 aea dss acm vqf qoa sbc msbc aptx aptxhd
 
-**Recordings from games** brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast hca xwma xwm iss xa xai aud adp lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp
+**Recordings from games** brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast hca xwma xwm iss xa xai aud adp lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp
 
 **Tracker modules** mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx
 
 **MIDI** mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp
 
-**Music of consoles and computers** nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr ts rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf
+**Music of consoles and computers** nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr ts rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf usf miniusf
 
 **CD images** chd cue ccd nrg mds toc cdi gdi
 

@@ -297,6 +297,24 @@ fn the_first_picture_never_comes() {
     }
 }
 #[test]
+fn an_open_console_can_continue_the_film_on_speakers() {
+    let mut b = bench();
+    b.happens(Happened::Plug(true));
+    b.wish(Intent::Set(ft_view::Setting::PauseOnUnplug, 0));
+    b.wish(Intent::Play(ft_view::Shelf::Songs, 0));
+    b.run(2_000);
+    open(&mut b, "One", 0);
+    film(&mut b, Film::Run(true));
+    b.run(1_000);
+    let at = screen(&b).ms;
+    b.happens(Happened::Plug(false));
+    b.run(500);
+    assert!(b.loud && screen(&b).state == Reeling::Runs && screen(&b).ms > at);
+    film(&mut b, Film::Close);
+    b.run(1_000);
+    assert!(b.loud && b.p.ui.playing());
+}
+#[test]
 fn taking_out_the_plug_cancels_the_waiting_song() {
     let mut b = bench();
     b.happens(Happened::Plug(true));

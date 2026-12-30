@@ -121,6 +121,7 @@ ce27a3e0	Wheel	Дөңгелек
 98188795	Scene	Көрініс
 2d744d74	Cover	Мұқаба
 340bd0fa	Spectrum	Спектр
+918559b0	Spectrogram	Спектрограмма
 cf44c376	Bass	Бас
 11a8c3ba	Treble	Жоғары
 295ca464	Vocal	Вокал
@@ -157,6 +158,8 @@ feb2028f	Forward 5 s	5 с алға
 8075716e	Search	Іздеу
 3afc8b1c	Screens off	Экрандарды өшіру
 ea86cb6b	Play on startup	Ашқанда ойнату
+6d399eb8	Pause on unplug	Ажыратқанда кідірту
+e8568dca	Headset remote	Құлаққап түймелері
 ce22a94c	Music	Музыка
 dbdf6da9	Rescan card	Картаны қайта оқу
 71d9be88	Toy leaflets	Нұсқаулықтар
@@ -243,6 +246,8 @@ fdf57905	{0} artist|{0} artists	{0} әнші|{0} әнші
 1c2e4bb0	Too much for this 3DS: the sound skips	Бұл 3DS-ке салмақ түсіп, дыбыс үзіліп тұр
 7205b718	No sound: restart the app	Дыбыс жоқ: қолданбаны қайта ашыңыз
 65e57abc	Paused: headphones unplugged	Кідіріс: құлаққап ажыратылды
+ee30a704	Mic for buttons · No recording	Түймеге микрофон · Жазылмайды
+12a132e1	Headset remote unavailable.	Құлаққап түймелері қолжетімсіз.
 129b1184	Paused: closed without headphones	Кідіріс: құлаққапсыз жабылды
 371743e5	Unpacking · {0}%	Ашылуда · {0}%
 7aa8ca53	Going to {0} · {1}%	Өту: {0} · {1}%
@@ -326,6 +331,14 @@ ded6bd62	Tap a lens to look inside	Ішіне қарау үшін линзаны
 85a7ef89	The last disc has the photos from the disposable camera	Соңғы дискіде камера фотолары бар
 6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
 b50fffad	Find PC	PC іздеу
+0832f58e	Pair PC	PC жұптау
+216e86d7	Choose a PC	PC таңдау
+4333ef88	Compare the codes.	Кодтарды салыстырыңыз.
+ace2db44	Approve on the PC.	PC-де растаңыз.
+4b5e8700	Saving pairing	Жұптау сақталуда
+c50f5a23	A  Retry	A  Қайталау
+b7f05159	A  Match	A  Бірдей
+312da348	Not a PC link QR code.	PC-ге қосу QR коды емес.
 05024610	Check PC address	PC мекенжайын тексеру
 bfa0f815	PC address	PC мекенжайы
 a2755184	Finding a PC	PC ізделуде
@@ -352,16 +365,14 @@ b2741042	Pairing mismatch	Басқа PC-мен жұптасқан
 8111edb9	PC check failed	PC расталмады
 94ba738f	Link error	Желі қатесі
 fb9bec77	Wi-Fi setup	Wi-Fi баптау
-e49f9f1d	Open Fliptune on PC	PC-де Fliptune ашыңыз
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Байланыс
+1c67847a	Listen	3DS күту
+f2476479	Pair SD	SD жұптау
 6889b037	Same network as PC	PC-мен бір желіде
 fe0a355a	Enter PC address	PC мекенжайын енгізіңіз
 08a4a8a1	Check paired PC	Жұптағы PC-ні тексеріңіз
 eff1bcbd	Then, on the PC	Қайта қосылған соң PC-де
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Файлдарды синхрондау
 4bc1c654	Wake PC	PC-ні оятыңыз
 f9fe4959	Restart Fliptune	Fliptune-ді қайта ашыңыз
 8a09d020	Restart PC app	PC-де қайта ашыңыз
@@ -371,11 +382,9 @@ fed499df	Check SD card	SD картаны тексеріңіз
 22d7b86d	Reading pairing	Жұп дерегі оқылуда
 f1132893	Paired PC	Жұптағы PC
 d9ee79f0	Same network	Бір желіде
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Тартпа
 57ad8996	Tap the router	Роутерді түртіңіз
 8d26e267	Tap Connect	Қосылуды түртіңіз
-4fbe3254	Open PC app	PC-де ашыңыз
 4799fe2c	Put SD in PC	SD-ні PC-ге салыңыз
 d98cfe06	SD back in 3DS	SD-ні 3DS-ке салыңыз
 f99456db	Turn 3DS on	3DS-ті қосыңыз
@@ -395,7 +404,6 @@ a87d70f0	{0}/s	{0}/с
 a981dd11	Comparing lists	Тізімдер салыстырылуда
 20db550d	Waiting for files	Файл күтілуде
 53107237	Song missing	Ән табылмады
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Қазір ойнауда
 e0c1e7b6	Turn on sharing	Бөлісуді қосыңыз
 51303b8e	No song	Ән жоқ
@@ -821,3 +829,23 @@ aef4c25e	Plays the music on your SD card	SD картадағы музыканы 
 e0a01031	Typeface	Қаріп
 c687d808	Dots	Нүктелер
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Жаңа күйтабақ · Баптау / Дыбыс
+fa98ae58	Stop	Тоқтату
+c456e66d	Random	Кездейсоқ
+37502d68	Credits Room	Авторлар залы
+449dec83	E  All together	E  Бәрі бірге
+b1efa2bc	A  Electric piano	A  Электропианино
+3d046676	B  Guitar & cello	B  Гитара мен виолончель
+458a93f5	C  Clarinet	C  Кларнет
+3466cce6	D  Synth & chip	D  Синт пен чип
+3f6b8706	F  Music box solo	F  Музыкалық қобдиша
+cb0c3dee	Thank you for listening.	Тыңдағаныңызға рақмет.
+0f5fd2d6	Keep listening :)	Тыңдай беріңіз :)
+60d13910	Created by	Авторы
+eaacb5da	Title	Атауы
+a09d829a	A Light Left On	Сөнбеген жарық
+521acec4	System	Жүйе
+bb2e7917	Video	Бейне
+2388c6fc	Fonts	Қаріптер
+681e6913	Select	Таңдау
+cfd9f316	{0} selected	Таңдалды ({0})

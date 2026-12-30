@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: MIT
+//! Written by `tools/pack.py`: what is in `assets/encore.ftg`.
+#![cfg_attr(rustfmt, rustfmt::skip)]
+use ft_draw::{Tex};
+
+pub const GLOBE: Tex = Tex(0x3100);
+pub const CAMERA: Tex = Tex(0x3101);
+pub const BACK: Tex = Tex(0x3102);
+pub const CASSETTE: Tex = Tex(0x3103);
+pub const CAPSULE: Tex = Tex(0x3104);
+pub const FLOPPY: Tex = Tex(0x3105);
+pub const KEYS: Tex = Tex(0x3106);
+pub const PRINT: Tex = Tex(0x3107);
+pub const PURPLE: Tex = Tex(0x3108);
+pub const GREEN: Tex = Tex(0x3109);
+pub const WHITE: Tex = Tex(0x310A);
+pub const SKY: Tex = Tex(0x310B);
+pub const DESK: Tex = Tex(0x310C);
+pub const WOOD: Tex = Tex(0x310D);
+pub const REFLECTION: Tex = Tex(0x310E);
+pub const DECK: Tex = Tex(0x310F);
+pub const DECK_FOOT: Tex = Tex(0x3110);
+pub const VINYL: Tex = Tex(0x3111);
+pub const HALO: Tex = Tex(0x3112);
+pub const STEEL: Tex = Tex(0x3113);
+pub const CASE: Tex = Tex(0x3114);
+pub const LID: Tex = Tex(0x3115);
+pub const SCORE: Tex = Tex(0x3116);
+pub const BRASS: Tex = Tex(0x3117);
+pub const DRUM: Tex = Tex(0x3118);
+pub const KEY: Tex = Tex(0x3119);
+pub const HINGE: Tex = Tex(0x311A);
+pub const CATCH: Tex = Tex(0x311B);
+pub const GLOBE_0: Tex = Tex(0x311C);
+pub const GLOBE_5: Tex = Tex(0x311D);
+pub const GLOBE_8: Tex = Tex(0x311E);
+pub const CAMERA_0: Tex = Tex(0x311F);
+pub const CAMERA_BACK: Tex = Tex(0x3120);
+pub const CASSETTE_0: Tex = Tex(0x3121);
+pub const CAPSULE_0: Tex = Tex(0x3122);
+pub const CAPSULE_9: Tex = Tex(0x3123);
+pub const FLOPPY_0: Tex = Tex(0x3124);
+pub const KEYS_0: Tex = Tex(0x3125);
+pub const KEYS_7: Tex = Tex(0x3126);
+pub const SKY_PANEL: Tex = Tex(0x3127);
+pub const TOWN: Tex = Tex(0x3128);
+pub const SHELVES: Tex = Tex(0x3129);
+pub const TRIM: Tex = Tex(0x312A);
+pub const SLEEVES: Tex = Tex(0x312B);
+pub const PRINT_PANEL: Tex = Tex(0x312C);
+pub const PURPLE_PANEL: Tex = Tex(0x312D);
+pub const SHADE: Tex = Tex(0x312E);
+pub const BULB: Tex = Tex(0x312F);
+pub const GREEN_PANEL: Tex = Tex(0x3130);
+pub const COUNTER: Tex = Tex(0x3131);
+pub const SKIN: Tex = Tex(0x3132);

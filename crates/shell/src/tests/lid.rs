@@ -111,6 +111,67 @@ fn the_plug_comes_out() {
     }
 }
 #[test]
+fn the_unplug_option_applies_to_the_output_and_to_the_queue() {
+    let mut b = playing(true);
+    assert!(b.w.pause_on_unplug);
+    b.wish(Intent::Set(Setting::PauseOnUnplug, 0));
+    assert!(!b.w.pause_on_unplug);
+    let ms = b.shown().now().ms;
+    b.happens(Happened::Plug(false));
+    b.run(1_000);
+    assert!(!b.shown().status().plug && b.w.may_sleep && b.loud);
+    assert!(b.shown().now().ms >= ms + 900);
+    assert_eq!(note(&mut b), None);
+    b.happens(Happened::Plug(true));
+    b.run(1_100);
+    assert!(b.loud && !b.w.may_sleep);
+    b.happens(Happened::Lid(true));
+    assert!(b.w.pause_on_unplug);
+    b.happens(Happened::Plug(false));
+    assert!(!b.loud && !b.p.ui.playing());
+    b.happens(Happened::Asleep);
+    b.happens(Happened::Awake);
+    b.happens(Happened::Lid(false));
+    b.happens(Happened::Plug(true));
+    b.run(1_100);
+    assert!(!b.loud && !b.w.pause_on_unplug);
+    assert_eq!(note(&mut b), Some(Note::PlugOut));
+    b.wish(Intent::Toggle);
+    b.wish(Intent::Set(Setting::PauseOnUnplug, 1));
+    b.run(500);
+    assert!(b.loud && b.w.pause_on_unplug);
+    b.happens(Happened::Plug(false));
+    assert!(!b.loud);
+}
+#[test]
+fn headset_controls_are_independent_and_survive_a_restart() {
+    let mut b = playing(true);
+    assert!(!b.w.headset_remote && b.w.pause_on_unplug);
+    b.wish(Intent::Set(Setting::HeadsetRemote, 1));
+    assert!(b.w.headset_remote && b.w.pause_on_unplug);
+    assert_eq!(note(&mut b), Some(Note::RemoteMic));
+    b.wish(Intent::Set(Setting::HeadsetRemote, 1));
+    assert_eq!(note(&mut b), None);
+    b.wish(Intent::Set(Setting::PauseOnUnplug, 0));
+    let mut b = Bench::ready(b.leave());
+    assert!(b.w.headset_remote && !b.w.pause_on_unplug);
+    assert_eq!(note(&mut b), None);
+    b.happens(Happened::Plug(true));
+    b.run(1_100);
+    b.wish(Intent::Toggle);
+    b.run(1_000);
+    b.happens(Happened::Plug(false));
+    assert!(b.loud && b.p.ui.playing());
+    b.wish(Intent::Set(Setting::HeadsetRemote, 0));
+    assert!(!b.w.headset_remote && !b.w.pause_on_unplug);
+    b.wish(Intent::Toggle);
+    b.happens(Happened::Plug(true));
+    b.run(1_100);
+    b.happens(Happened::Plug(false));
+    b.run(500);
+    assert!(!b.loud && !b.p.ui.playing());
+}
+#[test]
 fn a_plug_that_is_not_all_the_way_in() {
     let mut b = playing(false);
     for _ in 0..5 {

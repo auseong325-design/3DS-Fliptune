@@ -2,6 +2,8 @@
 //! The netbook and the console it runs on, with a small router between them.
 pub mod disk;
 mod paint;
+mod scanner;
+mod setup;
 #[cfg(feature = "wireless")]
 pub(crate) use paint::POCKETS;
 pub mod player;
@@ -54,12 +56,12 @@ pub fn with_desk(d: Desk) -> Box<dyn Toy> {
 
 #[derive(Default)]
 struct Air {
-    name: String,
     title: String,
     artist: String,
     album: String,
     state: u8,
     can: u8,
+    output: u8,
     serial: u8,
     ms: u32,
     len: u32,
@@ -79,6 +81,9 @@ struct Page {
     jack: Voices,
     state: State,
     desk: Option<Desk>,
+    reader: Option<scanner::Scanner>,
+    pairing: setup::Controls,
+    sd_guide: bool,
     timeout: u64,
     check: Option<work::Asked<Stop>>,
     begun: bool,
@@ -88,6 +93,9 @@ struct Page {
     after_pairing: bool,
     back: bool,
     remote: bool,
+    /// Independent of music sharing. None until an authenticated Hello,
+    /// Some("") when the user has deliberately removed their nickname.
+    peer_name: Option<String>,
     air: Air,
     up: Vec<Upload>,
     made: bool,
@@ -193,10 +201,13 @@ impl Page {
     // An old command, or the release of an old touch, must never reach a new session.
     fn clear_session(&mut self) {
         self.press.forget();
+        self.pairing = setup::Controls::default();
+        self.sd_guide = false;
         self.sheet = None;
         self.address = None;
         self.remote = false;
         self.note = None;
+        self.peer_name = None;
         self.air = Air::default();
         self.resume = port::Resume::default();
         self.queue.clear();
@@ -215,11 +226,15 @@ impl Page {
         out.push(Intent::Work(Work::new(Start(Some(w)))));
     }
     fn close(&mut self, out: &mut Vec<Intent>) {
+        if let Some(mut reader) = self.reader.take() {
+            reader.close(out);
+        }
         if let Some(d) = self.desk.take() {
             d.cable.stop.store(true, Release);
             out.push(Intent::Attenuate(0))
         }
         self.clear_session();
+        self.state.setup = None;
         self.state.phase = Phase::Ended;
         self.state.stop = Stop::End(End::Closed);
         self.state.local = Ipv4Addr::UNSPECIFIED;
@@ -240,6 +255,13 @@ impl Page {
             Next => self.air.can & 2 != 0,
             Prev => self.air.can & 4 != 0,
             Play => self.air.can & 8 != 0,
+            // A legacy PC accepts the mixer keys while sharing a song.
+            // An idle link alone cannot collect these keys on such a PC.
+            Less | More | Mute => match self.air.output {
+                0 => self.air.state != 0,
+                127 => false,
+                _ => true,
+            },
             Words => !self.air.lyrics.is_empty(),
             _ => true,
         }
@@ -255,19 +277,18 @@ impl Page {
     }
     fn remember(&mut self, out: &mut Vec<Intent>) {
         let ip = self.state.peer;
-        if ip.is_unspecified() || !self.state.linked() {
+        if ip.is_unspecified() || !self.state.linked() || self.state.setup.is_some() {
             return;
         }
-        let name = &self.air.name;
-        if self.known.first().is_some_and(|(a, n)| *a == ip && (name.is_empty() || n == name)) {
+        if self.known.first().is_some_and(|(a, n)| *a == ip && self.peer_name.as_ref().is_none_or(|s| s == n)) {
             return;
         }
-        let name = if name.is_empty() {
-            self.known.iter().find(|(a, _)| *a == ip).map(|x| x.1.clone()).unwrap_or_default()
-        } else {
-            name.chars().filter(|c| !c.is_control()).take(32).collect()
-        };
-        self.known.retain(|(a, n)| *a != ip && (name.is_empty() || *n != name));
+        let name = self
+            .peer_name
+            .clone()
+            .unwrap_or_else(|| self.known.iter().find(|(a, _)| *a == ip).map(|x| x.1.clone()).unwrap_or_default());
+        // A nickname belongs to the user, not to a unique computer.
+        self.known.retain(|(a, _)| *a != ip);
         self.known.insert(0, (ip, name));
         self.known.truncate(6);
         let mut data = Vec::new();
@@ -281,7 +302,7 @@ impl Page {
     fn receive(&mut self, m: &Moment, i: &Input, out: &mut Vec<Intent>) -> bool {
         let Some(d) = &mut self.desk else { return false };
         let mut dirty = false;
-        if let Some(mut n) = d.cable.local.get() {
+        if let Some(mut n) = d.cable.local.get().filter(|_| self.state.setup.is_none()) {
             let now = m.model.now();
             n.state = match now.state {
                 Playing::Yes => 1,
@@ -307,6 +328,22 @@ impl Page {
         if let Some(s) = d.cable.state.get() {
             if *s != self.state {
                 let interrupted = self.state.transfer() && s.phase == Phase::Ended;
+                if self.state.setup.is_some() || s.setup.is_some() {
+                    // A list update or a new challenge invalidates an old press,
+                    // even when both views have the same transport phase.
+                    if s.setup != self.state.setup || s.phase != self.state.phase || s.peer != self.state.peer {
+                        self.pairing.changed(&s);
+                        self.press.forget();
+                        if i.any() {
+                            self.hand.ignore(i.now);
+                        }
+                    }
+                    if s.setup.as_ref().map(|v| v.phase) != self.state.setup.as_ref().map(|v| v.phase)
+                        || s.local != self.state.local
+                    {
+                        self.timeout = 0;
+                    }
+                }
                 if s.phase != self.state.phase {
                     self.press.forget();
                     self.sheet = None;
@@ -322,6 +359,9 @@ impl Page {
                 }
                 if !s.linked() {
                     self.remote = false
+                }
+                if s.peer != self.state.peer && !self.state.peer.is_unspecified() {
+                    self.peer_name = None;
                 }
                 self.state.clone_from(&s);
                 if interrupted {
@@ -348,15 +388,16 @@ impl Page {
             let remote_visible = self.remote && !self.state.transfer() && self.note.is_none();
             dirty |= match &msg {
                 News::Do(_) | News::Track(..) | News::Changed => false,
-                News::Play(state, can, serial, ms, len) => {
+                News::Play(state, can, serial, ms, len, output) => {
                     self.air.serial != *serial
                         || self.remote
                             && (self.air.state != *state
                                 || self.air.can != *can
+                                || self.air.output != *output
                                 || self.air.len != *len
                                 || self.second != ms / 1000)
                 }
-                News::Hello(name) => self.air.name != *name,
+                News::Hello(name) => self.peer_name.as_ref() != Some(name),
                 News::Lyrics(_) => self.remote,
                 News::Resume(r) => self.resume != *r,
                 _ => true,
@@ -374,8 +415,8 @@ impl Page {
                     }
                 }
                 News::Resume(r) => self.resume = r,
-                News::Hello(name) => self.air.name = name,
-                News::Play(state, can, serial, ms, len) => {
+                News::Hello(name) => self.peer_name = Some(pc_name(&name)),
+                News::Play(state, can, serial, ms, len, output) => {
                     if self.air.serial != serial {
                         if remote_visible {
                             self.press.forget();
@@ -390,6 +431,7 @@ impl Page {
                     }
                     self.air.state = state;
                     self.air.can = can;
+                    self.air.output = output;
                     self.air.ms = ms;
                     self.air.len = len;
                     self.air.at = i.now;
@@ -400,6 +442,7 @@ impl Page {
                             self.press.forget();
                         }
                         self.air.can = 0;
+                        self.air.output = 0;
                         self.air.len = 0;
                         self.air.ms = 0;
                         self.air.state = 0;
@@ -450,12 +493,15 @@ impl Page {
         } else {
             self.second = self.air.ms / 1000
         }
-        if self.state.phase == Phase::Ended && self.state.stop == Stop::Waiting {
+        if self.state.stop == Stop::Waiting && (self.state.phase == Phase::Ended || self.state.setup.is_some()) {
             if self.timeout == 0 {
-                self.timeout = i.now + 24000;
+                // Also bound a queued job which never reaches the worker.
+                self.timeout = i.now
+                    + if self.state.setup.is_some() && !self.state.local.is_unspecified() { 180_000 } else { 24_000 };
             }
             if i.now >= self.timeout {
                 d.cable.stop.store(true, Release);
+                self.state.phase = Phase::Ended;
                 self.state.stop = Stop::End(End::Timeout)
             }
         }
@@ -639,13 +685,13 @@ impl Page {
             if k.has(Keys::Y) && self.enabled(Words) {
                 return Some(Words);
             }
-            if k.has(Keys::A) {
+            if k.has(Keys::A) && self.enabled(Mute) {
                 return Some(Mute);
             }
-            if a.has(Keys::UP) {
+            if a.has(Keys::UP) && self.enabled(More) {
                 return Some(More);
             }
-            if a.has(Keys::DOWN) {
+            if a.has(Keys::DOWN) && self.enabled(Less) {
                 return Some(Less);
             }
             if k.has(Keys::LEFT | Keys::RIGHT) && self.enabled(Seek) {
@@ -704,12 +750,39 @@ impl Page {
         }
     }
 }
+/// Stored names and the original Hello may be longer than a new nickname.
+/// Keep the old 32-byte field intact without a partial UTF-8 character or
+/// control sequences that could move text into the address column.
+fn pc_name(s: &str) -> String {
+    let mut clean = String::with_capacity(s.len().min(32));
+    for c in s.trim().chars().filter(|&c| ft_link::nickname_char(c)) {
+        if clean.is_empty() && c.is_whitespace() {
+            continue;
+        }
+        if clean.len() + c.len_utf8() > 32 {
+            break;
+        }
+        clean.push(c);
+    }
+    clean.truncate(clean.trim_end().len());
+    if clean.chars().all(|c| c.is_whitespace() || matches!(c, '\u{200c}' | '\u{200d}')) {
+        clean.clear();
+    }
+    clean
+}
 fn known(mut b: &[u8]) -> Vec<(Ipv4Addr, String)> {
     let mut records = Vec::new();
-    while records.len() < 6 && b.len() >= 5 {
+    for _ in 0..6 {
+        if b.len() < 5 {
+            break;
+        }
         let n = 5 + b[4] as usize;
-        let Some(v) = b.get(5..n).and_then(|x| core::str::from_utf8(x).ok()) else { break };
-        records.push((Ipv4Addr::new(b[0], b[1], b[2], b[3]), v.into()));
+        let Some(v) = b.get(5..n) else { break };
+        let ip = Ipv4Addr::new(b[0], b[1], b[2], b[3]);
+        if !ip.is_unspecified() && !records.iter().any(|(a, _)| *a == ip) {
+            let name = core::str::from_utf8(v).map(pc_name).unwrap_or_default();
+            records.push((ip, name));
+        }
         b = &b[n..]
     }
     records
@@ -726,6 +799,9 @@ impl Toy for Page {
         let model = Some(m.model.status().model.min(5));
         let mut dirty = self.model != model;
         self.model = model;
+        if self.reader.is_some() {
+            return dirty | self.scan_invitation(m, i, out);
+        }
         if !self.begun {
             self.begun = true;
             self.known = known(m.model.kept(crate::page::PC));
@@ -745,6 +821,11 @@ impl Toy for Page {
             self.check = None;
             self.again &= s == Stop::End(End::Unpaired);
             self.state.stop = s;
+            if self.state.stop == Stop::End(End::Unpaired) && !self.again {
+                self.enroll(ft_link::SetupRequest::Search, out);
+            } else if !self.again {
+                self.sd_guide = false;
+            }
             dirty = true;
         }
         if self.check.is_some() && i.now >= self.timeout {
@@ -757,6 +838,9 @@ impl Toy for Page {
         dirty |= self.receive(m, i, out) | self.songs(m, i, out);
         if active && self.desk.is_none() && i.any() {
             self.hand.ignore(i.now);
+        }
+        if self.state.setup.is_some() {
+            return dirty | self.pair_step(m, i, out);
         }
         if self.state.transfer() && !m.still() && !self.cancelling {
             self.flight = (self.flight + m.dt * 1.55) % 1.;
@@ -805,7 +889,12 @@ impl Toy for Page {
                 self.act(b, m, i, out);
                 dirty = true
             } else if self.bar.back || self.hand.keys.down.has(Keys::B) {
-                self.back = true
+                if self.sd_guide && self.check.is_none() {
+                    self.enroll(ft_link::SetupRequest::Search, out);
+                    dirty = true;
+                } else {
+                    self.back = true
+                }
             } else if self.hand.keys.down.has(Keys::A) && self.state.linked() && !self.state.transfer() && !self.remote
             {
                 out.push(Intent::Toggle)
@@ -823,6 +912,9 @@ impl Toy for Page {
         dirty | self.press.moves(m.dt)
     }
     fn rest(&self) -> u32 {
+        if let Some(reader) = &self.reader {
+            return reader.rest();
+        }
         self.bar.rest().min(if self.desk.is_some() || self.check.is_some() || !self.queue.is_empty() {
             50
         } else {
@@ -830,9 +922,15 @@ impl Toy for Page {
         })
     }
     fn top(&mut self, m: &Moment, l: &mut List, t: &mut Type) {
+        if let Some(reader) = &self.reader {
+            return reader.top(m, l, t);
+        }
         self.upper(&mut kit::Pen::new(m, l, t))
     }
     fn bottom(&mut self, m: &Moment, l: &mut List, t: &mut Type) {
+        if let Some(reader) = &mut self.reader {
+            return reader.bottom(m, l, t);
+        }
         self.lower(&mut kit::Pen::new(m, l, t))
     }
     fn back(&self) -> bool {
@@ -845,7 +943,12 @@ impl Toy for Page {
             self.up.push(Upload { tex: Tex::page(0), what: Fill::Drop })
         }
     }
-    fn hand_in(&mut self, _: &mut Vec<Intent>) {
+    fn hand_in(&mut self, out: &mut Vec<Intent>) {
+        if self.reader.is_some() {
+            self.close(out);
+            self.begun = false;
+            self.again = false;
+        }
         if let Some(d) = &self.desk {
             d.cable.stop.store(true, Release)
         }
@@ -854,12 +957,15 @@ impl Toy for Page {
         out.append(&mut self.up)
     }
     fn may_dim(&self) -> bool {
-        !self.state.transfer()
+        self.reader.is_none() && !self.state.transfer()
     }
 }
 
 #[cfg(test)]
 mod regression;
+
+#[cfg(test)]
+mod nickname_tests;
 
 #[cfg(test)]
 mod tests {
@@ -873,7 +979,7 @@ mod tests {
         for n in 1..=10u8 {
             p.state.phase = Phase::Connected;
             p.state.peer = Ipv4Addr::new(127, 0, 0, n);
-            p.air.name = alloc::format!("긴 이름 {n}{}", "한".repeat(120));
+            p.peer_name = Some(pc_name(&alloc::format!("긴 이름 {n}{}", "한".repeat(120))));
             p.remember(&mut out);
         }
         assert_eq!(p.known.len(), 6);
@@ -912,6 +1018,7 @@ mod tests {
             i.now += 16;
             p.step(&m, i, out)
         };
+        w.news.put(News::Play(0, 0, 0, 0, 0, 31)).ok();
         for _ in 0..11 {
             for pt in [Some((55., 125.)), Some((57., 124.)), None, None] {
                 i.touch = pt;

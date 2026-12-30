@@ -22,6 +22,7 @@ mod os;
 mod out;
 #[cfg(target_os = "horizon")]
 mod pc;
+mod remote;
 mod ring;
 mod sys;
 

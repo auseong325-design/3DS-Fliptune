@@ -105,31 +105,31 @@ fn what_rests_rests() {
         assert!(first == d.list.verts);
     }
 }
-/// The bus is where the song is, at both ends too, and its wheels have turned as far as it has come.
+/// The position row stays true at both ends even on a paused seek.
 #[test]
-fn bus() {
+fn position_row() {
     let mut d = Desk::new();
     d.demo.state = Playing::Paused;
     let len = d.demo.now().len_ms;
     for (ms, x) in [(0, FROM), (len / 2, FROM + WAY / 2.0), (len, FROM + WAY)] {
         d.demo.ms = ms;
         d.step(180);
-        assert!((d.book.village.bus - x).abs() < 0.1);
+        assert!((d.book.village.dots - x).abs() < 0.1);
     }
 }
-/// An album always has the same weather, a new song always gets its own page, even while pages are being turned.
+/// Each song gets the same sheet on a return visit, even when changing songs in mid-turn.
 #[test]
 fn pages() {
     let mut d = Desk::new();
     let mut weather = HashMap::new();
     let songs = d.demo.songs.len() as u32;
     d.step(1);
-    for song in (0..songs).step_by(7).chain((0..songs).rev().step_by(11)) {
+    for song in (0..songs).chain((0..songs).rev().step_by(11)) {
         d.put(song);
         d.step(60);
         let (v, now) = (&d.book.village, d.demo.now());
         assert!(v.page.song == Some(song) && v.turn == 1.0 && v.page.title == now.title);
-        assert_eq!(*weather.entry(now.album).or_insert(v.page.weather), v.page.weather);
+        assert_eq!(*weather.entry(song).or_insert(v.page.weather), v.page.weather);
     }
     assert!((0..PRINTS.len()).all(|w| weather.values().any(|&v| v == w)));
     let mut r = ft_base::Rng::new(5);
@@ -142,6 +142,69 @@ fn pages() {
     d.step(90);
     assert!(d.book.village.page.song == Some(last) && !d.step(1));
 }
+#[test]
+fn continuous_road() {
+    let mut d = Desk::new();
+    d.step(90);
+    let song = d.demo.now().id;
+    for ms in [0, 1_000, 180_000, PERIOD - 1, PERIOD, 36_000_000, u32::MAX - 1000] {
+        d.demo.ms = ms;
+        d.step(1);
+        let v = &d.book.village;
+        assert_eq!(v.seen.drive_ms, ms);
+        assert_eq!(v.page.song, Some(song));
+        assert_eq!(v.turn, 1.0);
+        for speed in [8, 16, 24, 32, 48, 64] {
+            assert_eq!((along(ms + 1000, speed) as u32 + CIRCUIT - along(ms, speed) as u32) % CIRCUIT, speed);
+        }
+    }
+    assert_eq!(CIRCUIT as usize, WIDTH as usize * PLANS.len());
+}
+
+#[test]
+fn reduced_motion_only_moves_the_clock_and_position() {
+    let mut d = Desk::new();
+    d.demo.settings[crate::model::Setting::Motion as usize] = 0;
+    d.demo.ms = 45_000;
+    d.step(120);
+    let first = d.book.village.seen.progress;
+    d.demo.ms += 250;
+    assert!(!d.step(1));
+    d.demo.ms += 20_000;
+    assert!(d.step(1));
+    assert_eq!(d.book.village.seen.drive_ms, 0);
+    assert!(d.book.village.seen.progress > first);
+}
+
+#[test]
+fn every_sheet_on_the_road() {
+    let mut d = Desk::new();
+    d.step(120);
+    for weather in 0..PRINTS.len() {
+        d.book.village.page.weather = weather;
+        d.book.village.page.plan = weather % PLANS.len();
+        for sample in 0..96 {
+            d.demo.ms = sample * (PERIOD / 96);
+            d.step(if sample == 0 { 120 } else { 1 });
+            d.draw();
+            for u in d.letters.uploads() {
+                d.chip.upload(&u);
+            }
+            d.check(&format!("sheet {weather} at {sample}"), 96_000.0, SCENE);
+            if sample == 0 {
+                for eye in [-1.0, 1.0] {
+                    let image = d.chip.draw(&d.list, 400, 240, eye);
+                    assert!((0..96_000).all(|i| image.at(i % 400, i / 400) != [255, 0, 255]));
+                }
+                if let Some(dir) = std::env::var_os("FT_BOOK_PROOF") {
+                    let image = d.chip.draw(&d.list, 400, 240, 0.0);
+                    image.save_png(&Path::new(&dir).join(format!("sheet{weather}.png"))).unwrap();
+                }
+            }
+        }
+    }
+}
+
 #[test]
 fn cost() {
     let mut d = Desk::new();

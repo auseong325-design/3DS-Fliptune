@@ -104,7 +104,9 @@ class Source:
     """The tokens of a file without comments and tests, and what a translator is told about each line"""
 
     def __init__(self, path):
-        self.path, s = path, open(os.path.join(ROOT, path), encoding="utf-8").read()
+        self.path = path
+        with open(os.path.join(ROOT, path), encoding="utf-8") as source:
+            s = source.read()
         s = re.split(r"\n#\[cfg\(test\)\]\nmod \w+ \{", s)[0]
         self.tokens, self.told, self.docs, self.full, line = [], {}, {}, set(), 1
         for m in TOKEN.finditer(s):
@@ -243,7 +245,8 @@ def places(s):
 
 def tongues():
     """Code, plural and signs of the languages, from crates/text/src/tongue.rs"""
-    s = open(os.path.join(ROOT, "crates/text/src/tongue.rs"), encoding="utf-8").read()
+    with open(os.path.join(ROOT, "crates/text/src/tongue.rs"), encoding="utf-8") as source:
+        s = source.read()
     forms, body = {}, s[s.index("fn forms") : s.index("/// The form for")]
     for names, n in re.findall(r"((?:Plural::\w+(?: \| )?)+) => (\d)", body):
         forms.update({p: int(n) for p in re.findall(r"::(\w+)", names)})

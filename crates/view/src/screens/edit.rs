@@ -16,6 +16,7 @@ const TOLD: u32 = 2000;
 pub enum Naming {
     /// The queue as a new list
     Queue,
+    Selected,
     New,
     List(u32),
     /// The file of this song
@@ -241,6 +242,80 @@ impl Screens {
         }
     }
 
+    // A temporary selection uses the same IDs as the playlist editor, so
+    // it can span albums and searches and survive a library reindex.
+    pub(super) fn select_songs(&mut self, m: &dyn Model) {
+        if self.destination.is_some() {
+            self.cancel_destination(m);
+            self.sound(Touch::Close);
+        } else if self.picking {
+            self.end_picking();
+            self.sound(Touch::Close);
+        } else if self.asked.is_none() && !self.edits(m) && self.lists() && self.page != Page::Queue {
+            self.let_go();
+            self.picking = true;
+            self.asked = Some(Vec::new());
+            self.sound(Touch::Open);
+        }
+    }
+    pub(super) fn end_picking(&mut self) {
+        self.destination = None;
+        self.picking = false;
+        self.asked = None;
+    }
+    /// Saving deliberately bypasses the queue. Opening Lists via X still browses its songs.
+    pub(super) fn pick_destination(&mut self, m: &dyn Model) {
+        if !self.picking || !m.makes_lists() || self.asked.as_ref().is_none_or(Vec::is_empty) {
+            return self.sound(Touch::Stop);
+        }
+        let from = (self.shelf, self.page);
+        self.show(m, Shelf::Lists);
+        self.destination = Some(from);
+        self.sound(Touch::Open);
+    }
+    pub(super) fn cancel_destination(&mut self, m: &dyn Model) {
+        if let Some((shelf, page)) = self.destination.take() {
+            self.show(m, shelf);
+            self.go(m, page);
+        }
+    }
+    pub(crate) fn accepts(&self, m: &dyn Model, i: u32) -> bool {
+        let n = self.asked.as_ref().map_or(0, Vec::len);
+        self.picking
+            && n > 0
+            && m.makes_lists()
+            && if i == NEW {
+                n <= m.list_limit()
+            } else {
+                m.changes(i) && n <= m.list_limit().saturating_sub(m.rows(Shelf::List(i)) as usize)
+            }
+    }
+    pub(super) fn add_picked(&mut self, m: &dyn Model, i: u32, out: &mut Vec<Intent>) {
+        if !self.accepts(m, i) {
+            return self.sound(Touch::Stop);
+        }
+        if i == NEW {
+            return self.name(m, Naming::Selected, &name_of_day(m));
+        }
+        let songs = self.asked.take().unwrap_or_default();
+        self.end_picking();
+        self.show(m, Shelf::List(i));
+        self.editing = true;
+        self.sound(Touch::Push);
+        out.push(Intent::ListAdd(i, songs));
+    }
+    pub(super) fn play_picked(&mut self, m: &dyn Model, out: &mut Vec<Intent>) {
+        if !self.picking || self.asked.as_ref().is_none_or(Vec::is_empty) {
+            return self.sound(Touch::Stop);
+        }
+        if let Some(songs) = self.asked.take() {
+            out.push(Intent::PlayPicked(songs));
+            self.sound(Touch::Open);
+            self.go(m, Page::Queue);
+            self.queue.open_at(0);
+        }
+    }
+
     // What stands above the rows
 
     /// A third button above a list, left of the two
@@ -255,7 +330,7 @@ impl Screens {
     }
     /// The buttons above the open list, from the right, with their names; they grow to the left where a language has long ones.
     /// `모두` and `셔플` of an ordinary list belong to `Theme::head`.
-    pub fn above_rows(&self, m: &dyn Model, t: &Type) -> [Option<(Thing, Rect, &'static str)>; 3] {
+    pub fn above_rows(&self, m: &dyn Model, t: &Type) -> [Option<(Thing, Rect, &'static str)>; 4] {
         let w = Self::words(m);
         let [a, b] = self.named_above(m, w);
         let row = self.roll().chosen;
@@ -266,11 +341,71 @@ impl Screens {
             && self.roll().seen().contains(&row)
             && self.takes_out(m, row).is_some())
         .then(|| (Thing::Remove(row), Self::third(self.theme.places()), w.remove));
-        let mut buttons = [a, b, remove];
+        let mut buttons = [a, b, remove, None];
+        let p = self.theme.places();
+        if self.picking && self.lists() {
+            let cancel = w.tr("취소", "Cancel");
+            if self.destination.is_some() && self.page == Page::Shelf {
+                return [Some((Thing::Select, both_buttons(p), cancel)), None, None, None];
+            }
+            let mut next = 1 + b.is_some() as usize;
+            if m.makes_lists() && self.asked.as_ref().is_some_and(|a| !a.is_empty()) {
+                buttons[next] = Some((Thing::Save, p.all, w.save));
+                next += 1;
+            }
+            buttons[next] = Some((Thing::Select, p.all, cancel));
+            // Reserve the left of the header for the count, even in large text and RTL.
+            let gap = 3.0;
+            let edge = p.mix.x + p.mix.w;
+            let room = edge - p.rows[0].x - 60.0 - next as f32 * gap;
+            // Distribute by measured label width, not the longest of four equal columns.
+            // Use the same rects for the hit map and for painting. Keep 32px for the shortest key.
+            let widths = |font| buttons.map(|b| b.map_or(0., |(_, _, s)| (t.width(font, s) as f32 + 10.).max(34.)));
+            let mut sizes = widths(Font::Body);
+            if sizes.iter().sum::<f32>() > room {
+                sizes = widths(Font::Small);
+            }
+            for j in [0, next] {
+                if sizes.iter().sum::<f32>() <= room {
+                    break;
+                }
+                if let Some((_, _, label)) = &mut buttons[j] {
+                    *label = "";
+                    sizes[j] = 32.;
+                }
+            }
+            let mut extra = room - sizes.iter().sum::<f32>();
+            let mut right = edge;
+            for (i, (_, r, name)) in buttons.iter_mut().flatten().enumerate() {
+                let pad = if name.is_empty() {
+                    0.
+                } else {
+                    ((extra / (next + 1 - i) as f32).max(0.) as u32 as f32).min((r.w - sizes[i]).max(0.))
+                };
+                extra -= pad;
+                let w = sizes[i] + pad;
+                *r = Rect { x: right - w, w, ..*r };
+                right -= w + gap;
+            }
+            return buttons;
+        } else if self.plays_all(m) {
+            let r = Self::third(p);
+            if a.is_some() {
+                buttons[1] = Some((Thing::Select, Rect { x: 2.0 * r.x - p.all.x, ..r }, w.select));
+            } else {
+                buttons[0] = Some((Thing::Select, r, w.select));
+            }
+        }
         let mut end = f32::INFINITY;
-        for (_, r, name) in buttons.iter_mut().flatten() {
+        for (thing, r, name) in buttons.iter_mut().flatten() {
             let right = (r.x + r.w).min(end);
-            let wide = (t.width(Font::Body, name) as f32 + 10.0).min(WIDEST).max(r.w);
+            // Allow the shelf name and its margins at least 92 pixels before Select.
+            let cap = if *thing == Thing::Select && !self.picking && a.is_none() {
+                WIDEST.min(right - p.rows[0].x - 92.0)
+            } else {
+                WIDEST
+            };
+            let wide = (t.width(Font::Body, name) as f32 + 10.0).min(cap).max(r.w);
             *r = Rect { x: right - wide, w: wide, ..*r };
             end = r.x - 2.0;
         }
@@ -285,6 +420,13 @@ impl Screens {
             Page::Queue if queued > 0 => {
                 let save = if self.told > 0 { w.saved } else { w.save };
                 [(queued > 1).then_some((Thing::Clear, p.mix, w.clear)), Some((Thing::Save, p.all, save))]
+            }
+            Page::Shelf | Page::Search if self.picking && self.lists() => {
+                let any = all || self.page == Page::Search && m.rows(Shelf::Found) > 0;
+                [Some((Thing::PlayPicked, p.mix, w.play)), any.then_some((Thing::All, p.all, w.all))]
+            }
+            Page::Search if !self.typing && self.asked.is_none() && m.rows(Shelf::Found) > 0 => {
+                [Some((Thing::Select, p.mix, w.select)), None]
             }
             Page::Shelf if self.into.is_some() => {
                 [Some((Thing::Done, p.mix, w.done)), all.then_some((Thing::All, p.all, w.all))]
@@ -392,6 +534,7 @@ impl Screens {
         let name = self.keyboard.text.trim();
         match self.naming.as_ref().map(|n| n.what) {
             Some(Naming::Song(id)) => m.free(id, name),
+            Some(Naming::Selected) => !name.is_empty() && self.accepts(m, NEW),
             _ => !name.is_empty(),
         }
     }
@@ -404,6 +547,12 @@ impl Screens {
         self.sound(Touch::On);
         self.leave_name(m);
         out.push(match what {
+            Naming::Selected => {
+                let songs = self.asked.take().unwrap_or_default();
+                self.end_picking();
+                self.awaited = Some(Awaited::List(m.rows(Shelf::Lists), Wait::new(m)));
+                Intent::SavePicked(name, songs)
+            }
             Naming::Queue | Naming::New => {
                 self.awaited = Some(if what == Naming::Queue {
                     Awaited::Queue(m.saved_queue())
@@ -487,5 +636,61 @@ impl Screens {
             }
             _ => {}
         }
+    }
+}
+
+#[cfg(test)]
+mod selection_tests {
+    use super::*;
+    use crate::{demo::Demo, plain::Plain};
+
+    fn start(m: &Demo) -> Screens {
+        let mut s = Screens::new(Box::new(Plain::default()));
+        s.show(m, Shelf::Albums);
+        s.select_songs(m);
+        s.asked = Some(vec![4, 2, 6]);
+        s.pick_destination(m);
+        assert!(s.destination.is_some());
+        assert_eq!(s.shelf, Shelf::Lists);
+        s
+    }
+
+    #[test]
+    fn existing_playlist_keeps_order_and_queue() {
+        let mut m = Demo::new();
+        let mut s = start(&m);
+        let (len, now, queue) = (m.rows(Shelf::List(0)), m.song(), m.rows(Shelf::Queue));
+        let mut out = Vec::new();
+        s.open(&m, 1, &mut out);
+        assert_eq!(out, [Intent::ListAdd(0, vec![4, 2, 6])]);
+        m.obey(&out[0]);
+        for (n, id) in [4, 2, 6].into_iter().enumerate() {
+            assert_eq!(m.row(Shelf::List(0), len + n as u32).unwrap().kind, Kind::Song(id));
+        }
+        assert_eq!((m.song(), m.rows(Shelf::Queue)), (now, queue));
+        assert!(s.edits(&m) && !s.picking && s.asked.is_none());
+    }
+
+    #[test]
+    fn cancel_keeps_selection_and_new_list_uses_one_write() {
+        let mut m = Demo::new();
+        let mut s = start(&m);
+        let mut out = Vec::new();
+        s.open(&m, 0, &mut out);
+        s.back(&m);
+        s.back(&m);
+        assert!(s.destination.is_none() && s.picking);
+        assert_eq!(s.asked, Some(vec![4, 2, 6]));
+        s.pick_destination(&m);
+        s.open(&m, 0, &mut out);
+        s.keyboard.set("Weekend");
+        let before = m.rows(Shelf::Lists);
+        s.named(&m, &mut out);
+        assert_eq!(out, [Intent::SavePicked(String::from("Weekend"), vec![4, 2, 6])]);
+        m.obey(&out[0]);
+        s.arrives(&m, 16);
+        assert_eq!(s.shelf, Shelf::List(before));
+        assert_eq!(m.rows(s.shelf), 3);
+        assert!(s.edits(&m) && !s.picking && s.destination.is_none());
     }
 }

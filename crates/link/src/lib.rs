@@ -5,6 +5,7 @@ extern crate alloc;
 mod files;
 pub mod handoff;
 mod hash;
+mod invite;
 #[cfg(feature = "native")]
 pub mod native;
 mod pairing;
@@ -16,6 +17,7 @@ use core::net::Ipv4Addr;
 use files::{Transfer, Turn};
 pub use ft_base::Step;
 use ft_base::{Error, Files, Res};
+pub use invite::*;
 pub use pairing::*;
 pub use path::{allowed, Access};
 pub use player::*;

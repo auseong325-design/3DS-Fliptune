@@ -5,13 +5,17 @@ import os
 import sys
 import traceback
 
-folder, names = sys.argv[1], [n.partition(":") for n in sys.argv[2:]]
+listing = "--list" in sys.argv[2:]
+folder, names = sys.argv[1], [n.partition(":") for n in sys.argv[2:] if n != "--list"]
 sys.path.insert(0, folder)
 read = importlib.machinery.SourceFileLoader.get_data
 def source(self, path):
     text = read(self, path)
     if path.startswith(folder):
         text = text.replace(b'genre="Pop", ', b"")      # nobody asks the decoder for it
+        if path.endswith("test_sap_more.py"):
+            # A register dump can fill the whole 16 MiB input budget on 3DS.
+            text = text.replace(b"dump(bytes(9 * 350000))", b"dump(bytes(9 * 1900000))")
         if os.environ.get("HERE"): text = text.replace(b"47605", b"32728")
     return text
 importlib.machinery.SourceFileLoader.get_data = source
@@ -26,9 +30,14 @@ OTHER = {
     "numbered songs": "the streams of an archive are played by crates/media",
 }
 
+def cases_for(name):
+    adapters = {"mdx": "mdx_3ds", "s98": "s98_3ds", "xmi": "midi.xmi_3ds", "hvl": "hively.test_hvl"}
+    return importlib.import_module(adapters.get(name, "test_" + name))
+
+
 def one(job):
     name, i = job
-    test = importlib.import_module("test_" + name)
+    test = cases_for(name)
     label, call = test.cases()[i]
     if name == "psf" and label == "envelopes":
         # Rounded and not cut off, a slow beginning is heard a little earlier
@@ -42,8 +51,19 @@ def one(job):
     except Exception:
         return False, f"FAIL {name}: {label}: {traceback.format_exc()[-1500:]}"
 
+jobs = []
+for name, _, words in names:
+    cases = cases_for(name).cases()
+    selected = [(name, i) for i, (label, _) in enumerate(cases) if words in label]
+    if not selected:
+        sys.exit(f"No cases found for {name} {words}")
+    if listing:
+        print(f"{name}: {len(selected)}")
+    jobs.extend(selected)
+if listing:
+    print(f"{len(jobs)} cases, no decoder invoked")
+    sys.exit(0)
 common.WORK.mkdir(parents=True, exist_ok=True)
-jobs = [(n, i) for n, _, words in names for i, (label, _) in enumerate(importlib.import_module("test_" + n).cases()) if words in label]
 bad = 0
 with multiprocessing.get_context("fork").Pool(4) as pool:
     for ok, text in pool.imap(one, jobs):

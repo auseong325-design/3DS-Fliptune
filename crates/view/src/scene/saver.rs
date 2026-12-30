@@ -41,7 +41,7 @@ pub enum Kind {
     Record,
     Night,
     Cassette,
-    /// The water clock while the music is going to stop by itself, otherwise `Clock`
+    /// Live water clock. A running sleep timer takes over the same glasses.
     Water,
 }
 impl Kind {
@@ -49,15 +49,6 @@ impl Kind {
         [Kind::Clock, Kind::Song, Kind::Analog, Kind::Record, Kind::Night, Kind::Cassette, Kind::Water];
     pub fn of(setting: i32) -> Option<Kind> {
         Kind::ALL.get((setting as usize).wrapping_sub(1)).copied()
-    }
-    /// The water clock runs only while the music is going to stop by itself.
-    pub fn fitting(self, m: &dyn Model) -> Kind {
-        let s = m.status();
-        if self == Kind::Water && s.sleep.is_none() && !s.after_song {
-            Kind::Clock
-        } else {
-            self
-        }
     }
     /// Its pictures are in memory
     pub fn ready(self, m: &dyn Model) -> bool {

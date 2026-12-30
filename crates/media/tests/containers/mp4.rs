@@ -317,7 +317,7 @@ fn same(data: &[u8], s: &Song, warm: u64) -> Stream {
     assert_eq!(all.len(), s.packets.len());
     let mut at = 0;
     for (i, (a, b)) in all.iter().zip(&s.packets).enumerate() {
-        let frames = b.1 * if ft_media::ALL_CODECS && s.sound == Sound::HeAac { 2 } else { 1 };
+        let frames = b.1 * if ft_media::EXTENDED_AUDIO && s.sound == Sound::HeAac { 2 } else { 1 };
         assert_eq!((a.0.at, a.0.frames), (at, frames));
         assert!(a.1 == b.0, "packet {i}");
         at += frames as u64;
@@ -327,7 +327,7 @@ fn same(data: &[u8], s: &Song, warm: u64) -> Stream {
 
 const ALL: [(Sound, u64); 9] = [
     (Sound::Aac, 1024),
-    (Sound::HeAac, if ft_media::ALL_CODECS { 22050 } else { 11025 }),
+    (Sound::HeAac, if ft_media::EXTENDED_AUDIO { 22050 } else { 11025 }),
     (Sound::Alac, 0),
     (Sound::Mp3, 9 * 1152),
     (Sound::Opus, 3840),
@@ -364,7 +364,7 @@ fn every_kind_of_table() {
             let all: u64 = s.packets.iter().map(|p| p.1 as u64).sum();
             match sound {
                 Sound::Aac => assert_eq!((stream.codec, &stream.extra[..]), (Codec::Aac, &[0x12, 0x10][..])),
-                Sound::HeAac if !ft_media::ALL_CODECS => assert_eq!((stream.rate, stream.guess), (22050, all)),
+                Sound::HeAac if !ft_media::EXTENDED_AUDIO => assert_eq!((stream.rate, stream.guess), (22050, all)),
                 Sound::HeAac => assert_eq!((stream.rate, stream.guess), (44100, all * 2)),
                 Sound::Alac => assert_eq!((stream.extra.len(), stream.bits, stream.frames), (24, 16, Some(all))),
                 Sound::Mp3 => assert_eq!((stream.codec, stream.frames), (Codec::Mp3, None)),
@@ -525,7 +525,7 @@ fn no_gaps() {
         let x = Shape { edits, items, short, ..Shape::default() };
         let data = file(&hundred(sound), &x);
         let s = start(&data).stream().clone();
-        let want = if sound == Sound::HeAac && !ft_media::ALL_CODECS {
+        let want = if sound == Sound::HeAac && !ft_media::EXTENDED_AUDIO {
             (if want.0 > 0 { 2048 } else { 0 }, want.1.map(|n| n / 2))
         } else {
             want

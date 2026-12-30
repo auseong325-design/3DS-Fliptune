@@ -128,12 +128,12 @@ def jewel(r, down):
     u = np.hypot(x, h)/(r-inner)
     value = np.interp(u, [0, .72, .86, .95, 1], [.91, .88, .97, .77, .5])
     value -= .19*side+.18*down
-    value += .24*np.exp(-((h/r+.46+.13*(x/r)**2)/.25)**2)
-    red = np.stack([220*value, 20*value, 55*value], -1)
-    red += (np.maximum(0, value-1.02)*160)[:, :, None]
+    value += .17*np.exp(-((h/r+.46+.13*(x/r)**2)/.25)**2)
+    red = np.stack([207*value, 26*value, 49*value], -1)
+    red += (np.maximum(0, value-1.05)*125)[:, :, None]
     face = (u<1) & (edge < -inner+.5)
     fill(face, red[face])
-    fill((u>.91) & (u<.935) & (side<-.55) & face, (255, 177, 133))
+    fill((u>.91) & (u<.935) & (side<-.55) & face, (254, 166, 119))
     fill((u>.89) & (u<.925) & (side>.65) & face, (254, 53, 56))
     alpha = np.where(edge<3.65, 255, np.clip((d-np.hypot(x-1, y-1.6))*67, 0, 130))
     return Image.fromarray(np.clip(np.dstack([rgb, alpha]), 0, 255).astype('uint8')).resize((2*d, 2*d), Image.Resampling.LANCZOS)
@@ -417,14 +417,18 @@ def cabinet():
     fall = np.clip((brow-34)/56, 0, 1)**2
     light = np.where((brow < 90) & (y < 166), fall * (1.1-(x-60)*.0014), 0)
     a = np.array(p.im)
-    a[:,:,:3] = np.clip(a[:,:,:3] + light[:,:,None]*[127, 66, 8], 0, 255)
+    a[:,:,:3] = np.clip(a[:,:,:3] + light[:,:,None]*[104, 58, 13], 0, 255)
     p.im = Image.fromarray(a)
     p.d = ImageDraw.Draw(p.im)
     for x in (32, 384):
         for i, c in enumerate([DARK, '#a3b9be', '#f7fff5', '#81737a', INK, '#ad3029',
-                               '#f37223', '#f9aa29', '#ffd74d']):
+                               '#d06c27', '#df8c2c', '#efb74d']):
             p.box(x-19+i, 95+i, 38-2*i, 116, c, 10-i)
-        p.box(x-10, 104, 3, 90, '#ffe995')
+        # The lamps lose heat behind both collars of the tube.
+        for y in range(106,192):
+            u=min(1,(y-106)/17,(192-y)/15)
+            p.box(x-10,y,20,1,(int(204+39*u),int(125+74*u),int(50+38*u)))
+        p.box(x-10, 104, 3, 90, '#ffe4a4')
         p.box(x-9, 104, 1.5, 90, '#fffde1')
         p.box(x+6, 104, 3, 90, '#ffc13d')
         p.box(x+9, 104, 1, 90, '#fff9b6')
@@ -490,7 +494,7 @@ def cabinet():
 
 def bulb(p, x, y, on):
     for r, c in [(5, DARK), (4, '#d4ab70'), (3.3, '#ff5934' if on else '#97243a'),
-                 (2.3, '#ffe578' if on else '#dc4b38')]:
+                 (2.3, '#ffe578' if on else '#a93c34')]:
         p.dot(x, y, r, c)
     p.dot(x-1, y-1, 1, MILK)
 
@@ -498,7 +502,10 @@ def bulb(p, x, y, on):
 def record():
     p = Paint(126, 126)
     for r in range(61, 20, -1):
-        p.dot(63, 63, r, ['#100e19', '#27202f', '#171522', '#342c39'][r%4])
+        p.dot(63, 63, r, ['#15131c', '#211e28', '#1b1824', '#2c2733', '#191820', '#221e2a', '#18161d'][r%7])
+    for radius in (25, 39, 57):
+        d = (63-radius)*S
+        p.d.ellipse((d,d,126*S-d,126*S-d),outline='#443a45',width=S//2)
     # Runout, two bands and a worn ring of rim marks travelling with the cut.
     for start, end, radius in [(36, 113, 54), (155, 208, 43), (266, 297, 51), (252, 310, 30)]:
         d = (63-radius)*S
@@ -522,9 +529,9 @@ def glass():
     r = np.hypot(x, y)
     a = np.arctan2(y, x)
     stripe = np.sin(a-.99) + .002*(r-40) + .013*np.cos(r*2)
-    light = 85*np.exp(-(stripe/.35)**2) + 90*np.exp(-((stripe+.16)/.044)**2)
-    light += 128*np.exp(-((r-60)/1.1)**2)*np.maximum(0, -(x+y)/68)
-    light += 99*np.exp(-((r-56)/1.8)**2)*np.maximum(0, -x/65)
+    light = 65*np.exp(-(stripe/.32)**2) + 73*np.exp(-((stripe+.16)/.062)**2)
+    light += 100*np.exp(-((r-60)/1.1)**2)*np.maximum(0, -(x+y)/68)
+    light += 74*np.exp(-((r-56)/1.8)**2)*np.maximum(0, -x/65)
     alpha = np.where((r < 61) & (r > 22), light*(.78+.22*np.cos(r*2)), 0)
     c = np.where((x < 0)[:, :, None], [255, 213, 133], [167, 226, 216])
     return np.dstack([c, np.clip(alpha, 0, 255)]).astype('uint8')

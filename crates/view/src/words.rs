@@ -85,6 +85,7 @@ said! {
     // Buttons above a list
     /// Small button: plays all songs of the list in their order. Also: everything
     all: ("모두", "All"),
+    select: ("선택", "Select"),
     /// Small button: plays the songs of the list in mixed order
     mix: ("셔플", "Shuffle", "short"),
     /// Small button: empties the queue
@@ -347,6 +348,10 @@ said! {
     ],
     /// The music goes on by itself when the player starts
     auto_play: ("켜면 바로 재생", "Play on startup"),
+    /// Pause when headphones are unplugged while the lid is open
+    pause_on_unplug: ("이어폰 분리 시 멈춤", "Pause on unplug"),
+    /// Button on the cable of a wired headset
+    headset_remote: ("이어폰 리모컨", "Headset remote"),
     /// Heading over the folder with the music
     music: ("음악", "Music"),
     rescan: ("다시 읽기", "Rescan card"),
@@ -687,6 +692,8 @@ impl Words {
             }
             Note::Silent => self.tr("소리가 안 나옴 · 앱을 껐다 켜 주세요", "No sound: restart the app").into(),
             Note::PlugOut => self.tr("이어폰이 빠져서 멈춤", "Paused: headphones unplugged").into(),
+            Note::RemoteMic => self.tr("버튼 감지에 마이크 사용 · 녹음 안 함", "Mic for buttons · No recording").into(),
+            Note::RemoteUnavailable => self.tr("이어폰 리모컨을 쓸 수 없어요.", "Headset remote unavailable.").into(),
             Note::Lid => self.tr("이어폰 없이 덮어서 멈춤", "Paused: closed without headphones").into(),
             // tr: a song in a packed file, which has to be taken out before it is heard; {0}: how much of that is done
             Note::Way(part, None) => self.trf("압축 푸는 중 · {0}%", "Unpacking · {0}%", &[&part]),
@@ -705,6 +712,7 @@ impl Words {
                 dotted(&new.into_iter().chain(gone).collect::<Vec<_>>())
             }
             Note::TooMany => self.tr("카드에 곡이 너무 많아 일부는 빠짐", "Too many songs: some are left out").into(),
+            Note::Encore => self.tr("설정의 소리 탭에 특별 합주가 도착했어요", "New record in Settings / Sound").into(),
             Note::NoRoom => self.tr("메모리 부족", "Not enough memory").into(),
             Note::Saved => self.saved.into(),
             Note::NotDone => self.tr("바꾸지 못함", "Not changed").into(),

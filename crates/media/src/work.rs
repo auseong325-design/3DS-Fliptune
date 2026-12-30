@@ -69,6 +69,10 @@ const MOST: [u32; 2] = [90, 270];
 impl Stream {
     /// The same where only the file itself can tell, not what the library keeps of it.
     pub fn work(&self) -> Option<u8> {
+        // An archive or a misleading ending can hide the need for the fast clock.
+        if self.new_only() {
+            return Some(100);
+        }
         self.share().map(|share| share.min(254) as u8)
     }
     fn share(&self) -> Option<u32> {
@@ -97,11 +101,17 @@ impl Stream {
         let speed = self.rate as f32 / 44_100.0;
         Some((decode * speed * self.channels.min(2) as f32 / 2.0 + 2.0 + 5.0 * speed) as u32)
     }
+    /// A program can arrive with a wrong ending or inside a packed file.
+    /// Decide on the actual stream before asking the decoder to allocate its state.
+    pub fn new_only(&self) -> bool {
+        self.codec == Codec::Render && self.whole.as_ref().is_some_and(|w| w.kind == crate::render::USF)
+    }
     /// Would the sound of it only stutter? Said of files that cannot be played better by waiting: the strongest APE is worth a
     /// second of silence now and then (codec/README.md), Bonk with long filters and DSD in WavPack are not.
     pub fn too_heavy(&self, new: bool) -> bool {
-        matches!(self.codec, Codec::Bonk | Codec::DsdMsbf)
-            && self.share().is_some_and(|share| share > MOST[new as usize])
+        !new && self.new_only()
+            || matches!(self.codec, Codec::Bonk | Codec::DsdMsbf)
+                && self.share().is_some_and(|share| share > MOST[new as usize])
     }
 }
 

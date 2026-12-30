@@ -103,6 +103,8 @@ pub enum Thing {
     MiniButton,
     All,
     Mix,
+    Select,
+    PlayPicked,
     Clear,
     /// Above the queue: it becomes a list
     Save,
@@ -199,7 +201,7 @@ fn line_height(kind: Sheets, n: usize) -> f32 {
     match kind {
         Sheets::Menu => LINE.min(FULL / n.max(1) as f32),
         Sheets::Saver | Sheets::Eq => LINE,
-        Sheets::Shelves => FULL / 8.0,
+        Sheets::Shelves => FULL / n.max(8) as f32,
         Sheets::Info => FACT.min(FULL / n.max(1) as f32),
         _ => CHOICE,
     }
@@ -377,8 +379,14 @@ pub struct Screens {
     bookmark: Option<(u8, Box<dyn Toy>)>,
     /// Songs for the one in the hand, while the lists are open for it
     pub asked: Option<Vec<u32>>,
+    /// The selection belongs to a new playback queue, independent of a drawer or list edit.
+    pub picking: bool,
+    /// Source of the selection while choosing a playlist (including the naming step).
+    pub destination: Option<(Shelf, Page)>,
     /// A page of the drawer was opened from the player: how many lay open before it, and where it goes back to
     home: Option<(usize, Page)>,
+    /// Do not retarget a photo if the next track begins while the owner is browsing.
+    jacket: Option<(bool, u64)>,
     /// They go into this list of the owner, not to a page; then they are on their way there.
     pub into: Option<u32>,
     gives: Option<(u32, Vec<u32>)>,
@@ -481,7 +489,10 @@ impl Screens {
             out: Vec::new(),
             bookmark: None,
             asked: None,
+            picking: false,
+            destination: None,
             home: None,
+            jacket: None,
             into: None,
             gives: None,
             editing: false,
@@ -675,6 +686,9 @@ impl Screens {
         self.wheel.forget();
         (self.dial, self.swiped) = (None, None);
         let list = |i| if let Some(Shelf::List(i)) = to(Shelf::List(i)) { Some(i) } else { None };
+        if let Some((s, page)) = self.destination {
+            self.destination = Some((to(s).unwrap_or(Shelf::Albums), page));
+        }
         if let Some(i) = self.into {
             self.into = list(i);
             // the list is gone, and with it what the songs were for
@@ -816,6 +830,9 @@ impl Screens {
         if self.goes_back().is_some() {
             self.arrive();
         }
+        if self.picking && !matches!(page, Page::Shelf | Page::Search) {
+            self.end_picking();
+        }
         if self.into.is_some() && !matches!(page, Page::Shelf | Page::Search) {
             // the owner leaves the lists: what was chosen goes to its own
             self.put_down();
@@ -867,6 +884,7 @@ impl Screens {
         }
     }
     pub fn show(&mut self, m: &dyn Model, s: Shelf) {
+        self.destination = None;
         if self.lists_page() == Page::Wheel {
             self.go(m, Page::Wheel);
             return self.wheel_to(m, Some(s));
@@ -923,9 +941,11 @@ impl Screens {
             Page::Search if self.naming.is_some() => self.leave_name(m),
             Page::Search if self.typing && m.rows(Shelf::Found) > 0 => self.typing = false,
             Page::Search => self.go(m, self.lists_page()),
+            Page::Shelf if self.destination.is_some() => self.cancel_destination(m),
             Page::Shelf if self.edits(m) => self.editing = false,
             Page::Shelf if up.is_some() => self.show_above(m, up.unwrap_or_default()),
             _ if self.into.is_some() => self.done(m),
+            _ if self.picking => self.end_picking(),
             _ if self.asked.is_some() => self.go(m, Page::Drawer),
             _ => self.go(m, Page::Play),
         }
@@ -941,6 +961,11 @@ impl Screens {
             self.sound(if row.broken { Touch::Stop } else { Touch::Open });
             out.push(if row.broken { Intent::Why(id) } else { Intent::Play(rows.shelf, i - rows.ups()) });
             return;
+        }
+        if let Kind::List(list) = row.kind {
+            if self.destination.is_some() {
+                return self.add_picked(m, list, out);
+            }
         }
         if row.kind == Kind::List(edit::NEW) {
             return if self.asked.is_some() { self.sound(Touch::Stop) } else { self.name_new(m) };
@@ -961,13 +986,18 @@ impl Screens {
     /// In as the next song, or out again
     fn push(&mut self, m: &dyn Model, i: u32, out: &mut Vec<Intent>) {
         if let Some((id, pushed)) = self.can_push(m, i) {
-            self.sound(if pushed { Touch::Unpush } else { Touch::Push });
+            let limit = if self.picking || self.into.is_some() { m.list_limit() } else { MANY };
             match &mut self.asked {
                 Some(songs) if pushed => songs.retain(|&s| s != id),
-                Some(songs) if songs.len() < self.into.map_or(MANY, |_| m.list_limit()) => songs.push(id),
-                Some(_) => {}
+                Some(songs) => {
+                    if songs.len() >= limit || songs.try_reserve(1).is_err() {
+                        return self.sound(Touch::Stop);
+                    }
+                    songs.push(id);
+                }
                 None => out.push(Intent::Push(id, !pushed)),
             }
+            self.sound(if pushed { Touch::Unpush } else { Touch::Push });
         }
     }
     /// The song in this row that can be pushed in, and whether it is in
@@ -1004,7 +1034,7 @@ impl Screens {
         let at = match kind {
             _ if let Some(g) = grid => Rect::new(10.0, top, 300.0, g.sheet(choices.len())),
             Sheets::Shelves => Rect::new(from.x, top, 132.0, h),
-            Sheets::Info => Rect::new(10.0, bottom - h, 300.0, h),
+            Sheets::Info | Sheets::Jacket => Rect::new(10.0, bottom - h, 300.0, h),
             Sheets::Eq => Rect::new(10.0, from.y + from.h + 4.0, 300.0, h),
             Sheets::Saver => Rect::new(10.0, ((from.y - 2.0).min(bottom) - h).max(top), 300.0, h),
             // out of a button at the bottom upwards, out of a line of the settings over it
@@ -1033,8 +1063,14 @@ impl Screens {
             return all;
         }
         let mut all = sheets::choices(kind, m, w, self.shelf);
-        if kind == Sheets::Shelves && self.theme.way() == Way::Wheel && self.asked.is_none() {
-            all.push(Choice { name: w.wheel, on: !self.wheel.away, ..Choice::default() });
+        if kind == Sheets::Shelves && self.asked.is_none() {
+            if !self.edits(m) {
+                all.push(Choice { name: w.select, number: -1, ..Choice::default() });
+            }
+            // The last item is still a single Up from Albums on the wheel.
+            if self.theme.way() == Way::Wheel {
+                all.push(Choice { name: w.wheel, on: !self.wheel.away, ..Choice::default() });
+            }
         }
         if kind == Sheets::Sleep && self.poured {
             // these minutes come from none of the lines
@@ -1048,6 +1084,8 @@ impl Screens {
             s.chosen = match was {
                 Sheets::Sleep => sheets::SLEEP,
                 Sheets::Upper => sheets::UPPER,
+                Sheets::Info => sheets::INFO,
+                Sheets::Jacket => sheets::JACKET,
                 _ => s.choices.len() as u8 - 1,
             };
         }
@@ -1070,6 +1108,13 @@ impl Screens {
         let (kind, from) = (s.kind, s.from);
         self.sound(Touch::On);
         match (kind, i) {
+            (Sheets::Shelves, _) if number == -1 => {
+                self.sheet = None;
+                if self.page == Page::Wheel {
+                    self.show_rows(m);
+                }
+                self.select_songs(m);
+            }
             (Sheets::Shelves, _) => {
                 let closing = self.sheet.take().map(|s| Sheet { closing: true, ..s });
                 match sheets::SHELVES.get(i as usize) {
@@ -1089,7 +1134,19 @@ impl Screens {
             (Sheets::Menu, sheets::UPPER) => self.open_sheet(m, Sheets::Upper, from, Some(kind)),
             (Sheets::Menu, sheets::TIMING) => self.page_of_song(m, toy::WORDS, Given::Nothing),
             (Sheets::Menu, sheets::NOTE) => self.note(m),
+            (Sheets::Menu, sheets::JACKET) => self.open_sheet(m, Sheets::Jacket, from, Some(kind)),
             (Sheets::Menu, _) => self.open_sheet(m, Sheets::Info, from, Some(kind)),
+            (Sheets::Jacket, row) => {
+                let album = row % 2 != 0;
+                let Some((id, _)) = m.jacket(album) else { return };
+                if row < 2 {
+                    self.page_of_song(m, toy::PICTURES, Given::Choose);
+                    self.jacket = self.home.map(|_| (album, id));
+                } else {
+                    self.sheet = None;
+                    out.push(Intent::Jacket(album, id, None));
+                }
+            }
             (Sheets::Sleep, _) => {
                 self.poured = false;
                 out.push(match i as usize {
@@ -1103,7 +1160,7 @@ impl Screens {
             }
             (Sheets::Eq, i) => out.push(Intent::Set(Setting::Eq, i as i32)),
             // Lyrics has its own page. B brings back the picture that was saved here.
-            (Sheets::Upper, 3) => self.go(m, Page::Lyrics),
+            (Sheets::Upper, 4) => self.go(m, Page::Lyrics),
             (Sheets::Upper, i) => out.push(Intent::Set(Setting::Upper, i as i32)),
             (Sheets::Saver, i) => out.push(Intent::Set(Setting::Saver, i as i32)),
             (Sheets::Guise, i) => out.push(Intent::Set(Setting::Guise, i as i32)),
@@ -1158,6 +1215,10 @@ impl Screens {
                 self.button = b;
                 self.open_sheet(m, Sheets::Duty, self.row_place(m, line), None);
             }
+            Some(&Line::Credit(_, _, choice)) if step >= 0 => {
+                self.sound(Touch::Press);
+                out.push(Intent::Credit(choice));
+            }
             Some(Line::Again(..)) if step >= 0 => {
                 self.sound(Touch::Press);
                 out.push(Intent::Set(Setting::Leaflets, 0));
@@ -1211,7 +1272,9 @@ impl Screens {
             Thing::Mini | Thing::MiniButton | Thing::Choice(_) | Thing::Fact(_) | Thing::Level | Thing::Sheet => {
                 Some(GLASS)
             }
-            Thing::All | Thing::Mix | Thing::Clear | Thing::Save => of(self.theme.places().rows[0]),
+            Thing::All | Thing::Mix | Thing::Clear | Thing::Save | Thing::Select | Thing::PlayPicked => {
+                of(self.theme.places().rows[0])
+            }
             Thing::Remove(_) | Thing::Edit | Thing::Put | Thing::Done | Thing::Name => of(self.theme.places().rows[0]),
             Thing::Row(_) | Thing::Number(_) | Thing::Push(_) | Thing::Handle(_) | Thing::Sure(_) | Thing::List => {
                 of(self.field(m).0)
@@ -1279,7 +1342,15 @@ impl Screens {
         let p = self.theme.places();
         match self.page {
             Page::Settings => PARTS.iter().enumerate().for_each(|(i, r)| f(Thing::Part(i as u8), *r)),
-            Page::Search => f(Thing::Typed, at::TYPED),
+            Page::Search if !self.picking => {
+                let mut r = at::TYPED;
+                if let Some((_, button, _)) = self.above_rows(m, t)[0] {
+                    let field = self.theme.places().rows[0];
+                    let shift = if Self::from_right(m) { GLASS - (2.0 * field.x + field.w) } else { 0.0 };
+                    r.w = button.x + shift - r.x - 3.0;
+                }
+                f(Thing::Typed, r);
+            }
             Page::Shelf if self.edits(m) => f(Thing::Name, self.name_place(m, t)),
             Page::Shelf if self.plays_all(m) => {
                 f(Thing::All, p.all);
@@ -1300,9 +1371,14 @@ impl Screens {
                         let cells = kit::cells(t, Self::large(m), r, names);
                         (0..names.len()).for_each(|k| f(Thing::Cell(i, k as u8), Rect { y: r.y, h: r.h, ..cells[k] }));
                     }
-                    Some(Line::Few(..) | Line::Open(..) | Line::Button(..) | Line::Rescan(_) | Line::Again(..)) => {
-                        f(Thing::Cell(i, 0), r)
-                    }
+                    Some(
+                        Line::Few(..)
+                        | Line::Open(..)
+                        | Line::Button(..)
+                        | Line::Rescan(_)
+                        | Line::Again(..)
+                        | Line::Credit(..),
+                    ) => f(Thing::Cell(i, 0), r),
                     _ => {}
                 },
                 _ if self.moves_rows(m) => {
@@ -1311,10 +1387,14 @@ impl Screens {
                 }
                 _ => {
                     f(Thing::Row(i), r);
-                    if self.numbered() && i >= self.rows(m).ups() {
+                    if !self.picking && self.numbered() && i >= self.rows(m).ups() {
                         f(Thing::Number(i), Rect { w: at::NUMBER, ..r });
                     }
-                    if self.page != Page::Lyrics && i == self.roll().chosen && self.can_push(m, i).is_some() {
+                    if !self.picking
+                        && self.page != Page::Lyrics
+                        && i == self.roll().chosen
+                        && self.can_push(m, i).is_some()
+                    {
                         f(Thing::Push(i), self.push_place(m, t, r));
                     }
                 }
@@ -1412,10 +1492,16 @@ impl Screens {
                 self.sound(Touch::Tab);
                 self.go(m, Page::Play);
             }
+            Thing::Select => self.select_songs(m),
+            Thing::PlayPicked => self.play_picked(m, out),
             Thing::All | Thing::Mix if self.asked.is_some() => {
                 self.sound(Touch::Push);
                 // One song beyond the limit lets the shell report a truncated list.
-                let limit = self.into.map_or(MANY, |_| m.list_limit().saturating_add(1));
+                let limit = if self.picking {
+                    m.list_limit()
+                } else {
+                    self.into.map_or(MANY, |_| m.list_limit().saturating_add(1))
+                };
                 m.select_all(self.rows(m).shelf, self.asked.get_or_insert_default(), limit);
             }
             Thing::All | Thing::Mix => {
@@ -1431,6 +1517,7 @@ impl Screens {
                 self.sure = SURE;
                 self.sound(Touch::Press);
             }
+            Thing::Save if self.picking => self.pick_destination(m),
             Thing::Save if self.told > 0 => {}
             Thing::Save => self.name_queue(m),
             Thing::Edit => self.edit(),
@@ -1450,7 +1537,7 @@ impl Screens {
             }
             Thing::Row(i) => {
                 // a song is chosen first and plays with the second touch; what only opens does so at once
-                let first = self.can_push(m, i).is_some() && self.roll().chosen != i;
+                let first = !self.picking && self.can_push(m, i).is_some() && self.roll().chosen != i;
                 self.roll_mut().choose(i, false);
                 if first {
                     self.sound(Touch::Row);
@@ -1924,6 +2011,12 @@ impl Screens {
         let typing = self.page == Page::Search && self.typing;
         let (roll, chosen) = (*self.roll(), self.roll().chosen);
         let side = k.again.has(Keys::RIGHT) as i32 - k.again.has(Keys::LEFT) as i32;
+        if self.picking && !typing && k.down.has(Keys::SELECT) {
+            if self.destination.is_some() {
+                return self.open(m, chosen, out);
+            }
+            return self.play_picked(m, out);
+        }
         if self.row_keys(m, out) {
             return;
         }
@@ -2003,9 +2096,9 @@ impl Screens {
         }
         let was = (self.page, self.part, self.sheet.is_some());
         self.upper = match m.setting(Setting::Upper) {
-            1 | 2 if m.now().state == Playing::Nothing => Above::Scene,
+            1..=3 if m.now().state == Playing::Nothing => Above::Scene,
             1 => Above::Cover,
-            2 => Above::Spectrum,
+            2 | 3 => Above::Spectrum,
             _ => Above::Scene,
         };
         // what a hand moves goes by the time in which things move, not by the rest before it
@@ -2104,8 +2197,11 @@ impl Screens {
         if self.held.is_none() {
             self.level = None;
         }
+        // Only the timer editor should show an empty, closed clock when the timer is off.
+        // A saver preview instead shows exactly what will appear after the idle timeout.
+        let off = self.open_kind() == Some(Sheets::Sleep) && m.status().sleep.is_none() && !m.status().after_song;
         if let Some(s) = &mut self.saver {
-            s.pour(self.level);
+            s.pour(self.level.or(off.then_some(0)));
         }
     }
     fn open_kind(&self) -> Option<Sheets> {
@@ -2203,12 +2299,17 @@ impl Screens {
                 self.bookmark = Some((o.number, next));
             }
             let answer = o.toy.answer();
+            if o.number == toy::PICTURES && self.home.is_some_and(|(at, _)| at + 1 == level) {
+                if let (Some((album, id)), Given::File(path)) = (self.jacket.take(), &answer) {
+                    out.push(Intent::Jacket(album, id, Some(path.clone())));
+                }
+            }
             let Some(mut o) = self.out.pop() else { return true };
             if let Some(below) = self.out.last_mut() {
                 below.toy.given(answer);
             } else {
                 self.drawer.put(o.number);
-                if o.carried && ready {
+                if o.carried && ready && self.home.is_none() {
                     self.drawer.lend(true);
                     self.drawer.knock(w, i, out, false);
                     let from = self.carry.take().map_or(1.0, |c| c.t);
@@ -2260,6 +2361,8 @@ impl Screens {
         if settled {
             to.append(&mut self.late);
         }
+        let history = self.above() == Above::Spectrum && m.setting(Setting::Upper) == 3;
+        self.meter.history.upload(self.theme.group(), history, settled, to);
         self.drawer.uploads(to);
         self.stuck.uploads(m, to);
         let graphics = m.graphics().filter(|_| self.page == Page::Lyrics && self.above() == Above::Scene);
@@ -2400,6 +2503,7 @@ impl Screens {
         p.n(self.sheet.as_ref().map_or(99, |s| s.kind as u32 | (s.chosen as u32) << 8));
         p.n(self.sheet.as_ref().map_or(0, |s| (s.leaf.at * 300.0) as i32 as u32));
         p.n((self.sure > 0) as u32 | ((self.told > 0) as u32) << 1 | (self.editing as u32) << 2);
+        p.n(self.picking as u32 | ((self.destination.is_some() as u32) << 1));
         p.n(self.asked.as_ref().map_or(0, |a| 1 + a.len() as u32))
             .n((self.asks_for() > 0) as u32)
             .n(self.grab.map_or(u32::MAX, |g| (g * at::LINE.w) as u32));

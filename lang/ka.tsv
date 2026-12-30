@@ -156,6 +156,7 @@ ce27a3e0	Wheel	ბორბალი
 98188795	Scene	სცენა
 2d744d74	Cover	ყდა
 340bd0fa	Spectrum	სპექტრი
+918559b0	Spectrogram	სპექტროგრამა
 cf44c376	Bass	ბასი
 11a8c3ba	Treble	მაღალი
 295ca464	Vocal	ვოკალი
@@ -192,6 +193,8 @@ feb2028f	Forward 5 s	5 წმ წინ
 8075716e	Search	ძებნა
 3afc8b1c	Screens off	ეკრანის გათიშვა
 ea86cb6b	Play on startup	დაკვრა გაშვებისას
+6d399eb8	Pause on unplug	პაუზა გათიშვისას
+e8568dca	Headset remote	გარნიტურის ღილაკი
 ce22a94c	Music	მუსიკა
 dbdf6da9	Rescan card	კვლავ წაკითხვა
 71d9be88	Toy leaflets	ინსტრუქციები
@@ -278,6 +281,8 @@ fdf57905	{0} artist|{0} artists	{0} არტისტი|{0} არტისტ
 1c2e4bb0	Too much for this 3DS: the sound skips	გადატვირთვის გამო ამ 3DS-ზე ხმა წყდება
 7205b718	No sound: restart the app	ხმა არ არის. ხელახლა გაუშვით აპი
 65e57abc	Paused: headphones unplugged	პაუზა · ყურსასმენები გამოერთო
+ee30a704	Mic for buttons · No recording	მიკროფონი · ჩაწერა არ ხდება
+12a132e1	Headset remote unavailable.	გარნიტურის ღილაკი არ მუშაობს.
 129b1184	Paused: closed without headphones	პაუზა · დაიხურა ყურსასმენების გარეშე
 371743e5	Unpacking · {0}%	იხსნება · {0}%
 7aa8ca53	Going to {0} · {1}%	გადასვლა {0}-ზე · {1}%
@@ -361,6 +366,14 @@ ded6bd62	Tap a lens to look inside	შიგნით ჩასახედა�
 85a7ef89	The last disc has the photos from the disposable camera	ბოლო დისკზე კამერით გადაღებული ფოტოებია
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	PC-ის ძებნა
+0832f58e	Pair PC	PC-ის დაწყვილება
+216e86d7	Choose a PC	PC-ის არჩევა
+4333ef88	Compare the codes.	შეადარეთ კოდები.
+ace2db44	Approve on the PC.	დაადასტურეთ PC-ზე.
+4b5e8700	Saving pairing	დაწყვილების შენახვა
+c50f5a23	A  Retry	A  კვლავ
+b7f05159	A  Match	A  ემთხვევა
+312da348	Not a PC link QR code.	ეს PC-ის კავშირის QR არაა.
 05024610	Check PC address	მისამართის შემოწმება
 bfa0f815	PC address	PC-ის მისამართი
 a2755184	Finding a PC	ეძებს PC-ს…
@@ -387,16 +400,14 @@ b2741042	Pairing mismatch	დაწყვილებულია სხვა P
 8111edb9	PC check failed	PC ვერ შემოწმდა
 94ba738f	Link error	კავშირის შეცდომა
 fb9bec77	Wi-Fi setup	Wi-Fi-ის გამართვა
-e49f9f1d	Open Fliptune on PC	გახსენით Fliptune PC-ზე
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · კავშირი
+1c67847a	Listen	3DS-ის ლოდინი
+f2476479	Pair SD	SD-ის დაწყვილება
 6889b037	Same network as PC	PC-ის ქსელი
 fe0a355a	Enter PC address	შეიყვანეთ PC-ის მისამართი
 08a4a8a1	Check paired PC	შეამოწმეთ დაწყვილებული PC
 eff1bcbd	Then, on the PC	PC-ზე დაკავშირების შემდეგ
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	ფაილების სინქრონიზაცია
 4bc1c654	Wake PC	გააღვიძეთ PC
 f9fe4959	Restart Fliptune	ხელახლა გაუშვით Fliptune
 8a09d020	Restart PC app	ხელახლა გაუშვით PC-ის აპი
@@ -406,11 +417,9 @@ fed499df	Check SD card	შეამოწმეთ SD ბარათი
 22d7b86d	Reading pairing	დაწყვილების წაკითხვა…
 f1132893	Paired PC	დაწყვილებული PC
 d9ee79f0	Same network	იგივე ქსელი
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · უჯრა
 57ad8996	Tap the router	შეეხეთ როუტერს
 8d26e267	Tap Connect	შეეხეთ: დაკავშირება
-4fbe3254	Open PC app	გახსენით PC-ის აპი
 4799fe2c	Put SD in PC	ჩადეთ SD PC-ში
 d98cfe06	SD back in 3DS	დააბრუნეთ SD 3DS-ში
 f99456db	Turn 3DS on	ჩართეთ 3DS
@@ -430,7 +439,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	ადარებს სიებს…
 20db550d	Waiting for files	ელოდება ფაილებს…
 53107237	Song missing	სიმღერა ვერ მოიძებნა
-1d2ead66	PC app · Connect	PC-ის აპი · Connect
 dfc1a913	Now playing	ახლა იკვრება
 e0c1e7b6	Turn on sharing	ჩართეთ გაზიარება
 51303b8e	No song	სიმღერა არ არის
@@ -856,3 +864,23 @@ aef4c25e	Plays the music on your SD card	უკრავს მუსიკა�
 e0a01031	Typeface	შრიფტი
 c687d808	Dots	წერტილები
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	ახალი ფირფიტა · ოფციები / ხმა
+fa98ae58	Stop	გაჩერება
+c456e66d	Random	შემთხვევით
+37502d68	Credits Room	ავტორთა დარბაზი
+449dec83	E  All together	E  ყველა ერთად
+b1efa2bc	A  Electric piano	A  ელექტროპიანინო
+3d046676	B  Guitar & cello	B  გიტარა და ჩელო
+458a93f5	C  Clarinet	C  კლარნეტი
+3466cce6	D  Synth & chip	D  სინთი და ჩიპი
+3f6b8706	F  Music box solo	F  მუსიკალური ყუთი
+cb0c3dee	Thank you for listening.	დიდი მადლობა.
+0f5fd2d6	Keep listening :)	კვლავაც მოუსმინეთ :)
+60d13910	Created by	ავტორი
+eaacb5da	Title	სათაური
+a09d829a	A Light Left On	შუქი ისევ ანთია
+521acec4	System	სისტემა
+bb2e7917	Video	ვიდეო
+2388c6fc	Fonts	შრიფტები
+681e6913	Select	არჩევა
+cfd9f316	{0} selected	არჩეულია {0}

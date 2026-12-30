@@ -58,17 +58,12 @@ impl Times {
 const HINT: f32 = 5.0;
 const GOING: f32 = 0.5;
 
-/// The empty water clock stays so long: its last drop is still heard
-const EMPTY: u32 = 5_000;
-
 pub struct Guard {
     saver: Saver,
     /// What both screens showed before
     old: [List; 2],
     /// Another saver has begun, and what it goes over from is still the last picture
     begins: bool,
-    /// Milliseconds since this saver has had nothing to tell any more
-    empty: u32,
     age: f32,
     /// Nothing more to be seen below: its light can go out
     out: bool,
@@ -84,7 +79,6 @@ impl Guard {
             saver: Saver::new(kind),
             old,
             begins: false,
-            empty: 0,
             age: 0.0,
             out: false,
             fresh: Fresh::default(),
@@ -94,14 +88,11 @@ impl Guard {
     pub fn again(&mut self) {
         self.again = true;
     }
-    /// The saver that fits now: the timer of a water clock may have run out.
-    pub fn fit(&mut self, kind: Kind, ms: u32) {
-        self.empty = if kind == self.saver.kind() { 0 } else { self.empty + ms };
-        if self.empty >= EMPTY {
-            (self.saver, self.empty, self.begins) = (Saver::new(kind), 0, true);
-        }
+    /// Only an actual change of the selected saver replaces the scene.
+    pub fn switch(&mut self, kind: Kind) {
+        self.saver = Saver::new(kind);
+        self.begins = true;
     }
-    #[cfg(test)]
     pub fn kind(&self) -> Kind {
         self.saver.kind()
     }
@@ -123,7 +114,6 @@ impl Guard {
         if self.fresh.bottom {
             return 0;
         }
-        let hint = if self.empty > 0 { hint.min(EMPTY.saturating_sub(self.empty)) } else { hint };
         self.saver.rest().min(hint).min(if self.out || self.age < HINT { u32::MAX } else { 0 })
     }
     pub fn top(&mut self, w: &Moment, theme: &dyn Theme, words: &'static Words, l: &mut List, t: &mut Type) {

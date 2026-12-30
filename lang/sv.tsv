@@ -153,6 +153,7 @@ ce27a3e0	Wheel	Hjul
 98188795	Scene	Scen
 2d744d74	Cover	Omslag
 340bd0fa	Spectrum	Spektrum
+918559b0	Spectrogram	Spektrogram
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Diskant
 295ca464	Vocal	Sång
@@ -189,6 +190,8 @@ feb2028f	Forward 5 s	Framåt 5 s
 8075716e	Search	Sök
 3afc8b1c	Screens off	Släck skärmar
 ea86cb6b	Play on startup	Spela vid start
+6d399eb8	Pause on unplug	Paus vid urkoppling
+e8568dca	Headset remote	Headsetknappar
 ce22a94c	Music	Musik
 dbdf6da9	Rescan card	Läs om kortet
 71d9be88	Toy leaflets	Leksaksblad
@@ -275,6 +278,8 @@ fdf57905	{0} artist|{0} artists	{0} artist|{0} artister
 1c2e4bb0	Too much for this 3DS: the sound skips	Ljudet hackar: för tungt för 3DS
 7205b718	No sound: restart the app	Inget ljud: starta om appen
 65e57abc	Paused: headphones unplugged	Paus: hörlurarna urkopplade
+ee30a704	Mic for buttons · No recording	Mikrofon för knappar · Ingen inspelning
+12a132e1	Headset remote unavailable.	Headsetknappar ej tillgängliga.
 129b1184	Paused: closed without headphones	Paus: locket stängt utan hörlurar
 371743e5	Unpacking · {0}%	Packar upp · {0} %
 7aa8ca53	Going to {0} · {1}%	Går till {0} · {1} %
@@ -358,6 +363,14 @@ ded6bd62	Tap a lens to look inside	Tryck på en lins för att titta in
 85a7ef89	The last disc has the photos from the disposable camera	Sista skivan har fotona från kameran
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Hitta PC
+0832f58e	Pair PC	Parkoppla PC
+216e86d7	Choose a PC	Välj en PC
+4333ef88	Compare the codes.	Jämför koderna.
+ace2db44	Approve on the PC.	Godkänn på PC:n.
+4b5e8700	Saving pairing	Sparar parkoppling
+c50f5a23	A  Retry	A  Försök igen
+b7f05159	A  Match	A  Lika
+312da348	Not a PC link QR code.	Ingen QR-kod för PC-länk.
 05024610	Check PC address	Kolla PC-adress
 bfa0f815	PC address	PC-adress
 a2755184	Finding a PC	Söker PC…
@@ -384,16 +397,14 @@ b2741042	Pairing mismatch	Annan PC parkopplad
 8111edb9	PC check failed	PC ej verifierad
 94ba738f	Link error	Nätfel
 fb9bec77	Wi-Fi setup	Ställ in Wi-Fi
-e49f9f1d	Open Fliptune on PC	Öppna Fliptune på PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Anslut
+1c67847a	Listen	Vänta på 3DS
+f2476479	Pair SD	Parkoppla SD
 6889b037	Same network as PC	Samma nät som PC
 fe0a355a	Enter PC address	Ange PC-adress
 08a4a8a1	Check paired PC	Kolla parkopplad PC
 eff1bcbd	Then, on the PC	På PC vid ny kontakt
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Filsynk
 4bc1c654	Wake PC	Väck PC
 f9fe4959	Restart Fliptune	Starta om Fliptune
 8a09d020	Restart PC app	Starta om PC-appen
@@ -403,11 +414,9 @@ fed499df	Check SD card	Kolla SD-kort
 22d7b86d	Reading pairing	Läser parkoppling…
 f1132893	Paired PC	Parkopplad PC
 d9ee79f0	Same network	Samma nät
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Låda
 57ad8996	Tap the router	Tryck på routern
 8d26e267	Tap Connect	Tryck på Anslut
-4fbe3254	Open PC app	Öppna PC-appen
 4799fe2c	Put SD in PC	Sätt SD i PC
 d98cfe06	SD back in 3DS	SD åter i 3DS
 f99456db	Turn 3DS on	Slå på 3DS
@@ -427,7 +436,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Jämför listor…
 20db550d	Waiting for files	Väntar på filer…
 53107237	Song missing	Låt saknas
-1d2ead66	PC app · Connect	PC-app · Connect
 dfc1a913	Now playing	Spelas nu
 e0c1e7b6	Turn on sharing	Slå på delning
 51303b8e	No song	Ingen låt
@@ -853,3 +861,23 @@ aef4c25e	Plays the music on your SD card	Spelar musik från SD-kortet
 e0a01031	Typeface	Typsnitt
 c687d808	Dots	Punkter
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Ny skiva · Alternativ / Ljud
+fa98ae58	Stop	Stoppa
+c456e66d	Random	Slumpa
+37502d68	Credits Room	Eftertextsrum
+449dec83	E  All together	E  Alla tillsammans
+b1efa2bc	A  Electric piano	A  Elpiano
+3d046676	B  Guitar & cello	B  Gitarr och cello
+458a93f5	C  Clarinet	C  Klarinett
+3466cce6	D  Synth & chip	D  Synt och chip
+3f6b8706	F  Music box solo	F  Speldosa
+cb0c3dee	Thank you for listening.	Tack för att du lyssnade.
+0f5fd2d6	Keep listening :)	Fortsätt lyssna :)
+60d13910	Created by	Skapad av
+eaacb5da	Title	Titel
+a09d829a	A Light Left On	Ett ljus står tänt
+521acec4	System	System
+bb2e7917	Video	Video
+2388c6fc	Fonts	Typsnitt
+681e6913	Select	Välj
+cfd9f316	{0} selected	Valda ({0})

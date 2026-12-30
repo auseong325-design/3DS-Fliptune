@@ -18,6 +18,7 @@ pub struct View {
     /// So many of them are not seen yet
     pub later: usize,
     pub covers: Vec<u32>,
+    pub track: Option<u32>,
     pub lights: bool,
     pub lower: bool,
     pub locked: bool,
@@ -52,6 +53,7 @@ impl View {
             groups: vec![0, 1],
             later: 1,
             covers: Vec::new(),
+            track: None,
             lights: true,
             lower: true,
             locked: false,
@@ -117,6 +119,9 @@ impl View {
     pub fn toy(&self) -> Option<u8> {
         None
     }
+    pub fn in_credits(&self) -> bool {
+        self.front.as_ref().is_none_or(|v| v.in_credits())
+    }
     pub fn page(&self) -> ft_view::skin::Page {
         ft_view::skin::Page::Play
     }
@@ -149,6 +154,9 @@ impl View {
     }
     pub fn groups(&self) -> (Vec<u16>, usize) {
         (self.groups.clone(), self.groups.len() - self.later)
+    }
+    pub fn lifted(&self) -> Option<u32> {
+        self.track
     }
     pub fn covers(&self, out: &mut Vec<u32>) {
         out.extend(&self.covers);

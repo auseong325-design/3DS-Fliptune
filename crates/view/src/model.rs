@@ -170,6 +170,9 @@ pub enum Note {
     /// A song plays, but nothing is heard and it gets no further: the card or a part of the player does not answer
     Silent,
     PlugOut,
+    /// Explain microphone use when headset remote detection is enabled.
+    RemoteMic,
+    RemoteUnavailable,
     /// It played through the speakers when the lid was closed
     Lid,
     CardFull,
@@ -182,6 +185,7 @@ pub enum Note {
     TooMany,
     /// There is no memory for a queue as long as this one
     NoRoom,
+    Encore,
     Saved,
     /// Something the owner wanted to change on the card stays as it was
     NotDone,
@@ -193,7 +197,34 @@ pub enum Note {
     Way(u8, Option<u32>),
 }
 
+/// The Settings / Sound player. None selects a random A–D pressing.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Credits {
+    pub unlocked: bool,
+    pub playing: Option<u8>,
+    pub random: bool,
+    pub opening: bool,
+    pub paused: bool,
+    pub finished: bool,
+    /// Output position of the record. Seeking never changes the listening counter.
+    pub ms: u32,
+}
+
+/// The room borrows the audio engine, and never sends transport keys to the queue.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Record {
+    Begin,
+    Toggle,
+    Seek(u32),
+    Replay,
+    Fade,
+    Leave,
+}
+
 pub trait Model {
+    fn credits(&self) -> Credits {
+        Credits::default()
+    }
     fn status(&self) -> Status;
     /// The number of the language of the screens
     fn language(&self) -> i32 {
@@ -211,6 +242,14 @@ pub trait Model {
         &[1, 2]
     }
     fn now(&self) -> Now<'_>;
+    /// Stable identity and whether the user has assigned a photo, for the current song or album.
+    fn jacket(&self, _album: bool) -> Option<(u64, bool)> {
+        None
+    }
+    /// A song-level override or embedded picture differs from the album sleeve.
+    fn track_jacket(&self, _id: u32) -> Option<Tex> {
+        None
+    }
     /// Unplugs and sleep deadlines since startup. A page may resume only across the same count.
     fn stops(&self) -> u32 {
         0
@@ -608,6 +647,10 @@ pub enum Setting {
     Notes,
     /// Photographs and reading on the upper screen: 0 for 400 columns, 1 for 800.
     Wide,
+    /// Pause when the headphones come out, even with the lid open
+    PauseOnUnplug,
+    /// Enable detection of the wired headset's remote button
+    HeadsetRemote,
 }
 /// Number of the equalizer setting that the owner has made
 pub const OWN: i32 = 7;
@@ -618,11 +661,32 @@ pub const WAVE: usize = 96;
 pub const BUTTONS: usize = 20;
 pub const DUTIES: u8 = 19;
 impl Setting {
-    pub const ALL: [Setting; 21] = {
+    pub const ALL: [Setting; 23] = {
         use Setting::*;
         [
-            Theme, Language, Letters, Clicks, Depth, Tilt, LeftHand, Dim, LidKeys, Level, Eq, AutoPlay, Opening,
-            Output, Saver, Upper, Motion, Guise, Leaflets, Notes, Wide,
+            Theme,
+            Language,
+            Letters,
+            Clicks,
+            Depth,
+            Tilt,
+            LeftHand,
+            Dim,
+            LidKeys,
+            Level,
+            Eq,
+            AutoPlay,
+            Opening,
+            Output,
+            Saver,
+            Upper,
+            Motion,
+            Guise,
+            Leaflets,
+            Notes,
+            Wide,
+            PauseOnUnplug,
+            HeadsetRemote,
         ]
     };
 }
@@ -636,6 +700,7 @@ pub enum Intent {
     Why(u32),
     /// The whole list from its beginning, or mixed
     PlayAll(Shelf, bool),
+    PlayPicked(Vec<u32>),
     Toggle,
     Next,
     Prev,
@@ -655,6 +720,10 @@ pub enum Intent {
     ClearQueue,
     /// A new list of the owner with this name: the queue, or an empty one. If there is one with the name, this gets a number.
     NewList(String, bool),
+    /// Name and selected song IDs in tap order. No playback or queue side effects.
+    SavePicked(String, Vec<u32>),
+    /// Album or song, frozen at picker entry. None restores automatic artwork.
+    Jacket(bool, u64, Option<String>),
     /// Lists of the owner, by the number in `Kind::List`: one row out, one to another place, songs behind the others, a new
     /// name, and the whole list into the tin of the drawer
     ListRemove(u32, u32),
@@ -680,6 +749,8 @@ pub enum Intent {
     Duty(u8, u8),
     /// Look through the card again
     Rescan,
+    Credit(Option<u8>),
+    Record(Record),
     /// A sound, `0x100 * group + number` like the pictures: loudness, place from left (-1) to right (1), speed
     Sound(u16, f32, f32, f32),
     /// The sounds that were begun until now fade away

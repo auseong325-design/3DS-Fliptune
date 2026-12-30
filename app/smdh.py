@@ -1,24 +1,17 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-"""The card of the app for the launcher and the HOME menu: names in the languages of the console, both icons drawn for their own size.
+"""One short label and one description for every system language.
 smdh.py icon-48.png icon-24.png version out.smdh"""
-import os
 import struct
 import sys
 from PIL import Image
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../tools"))
-import words
+# Localisation and the version live inside the app. System software may read any of the 16 records.
+NAMES = ("3DS Fliptune", "3DS Fliptune Music Player", "Fliptune")
 
-# In the order of CFG_Language. A console has one Portuguese for all.
-CODES = ["ja", "en", "fr", "de", "it", "es", "zh-Hans", "ko", "nl", "pt-PT", "ru", "zh-Hant"]
 # The last one counts the hours in the activity log and lets the HOME menu keep the icon for its next start. Only the installed
 # version is asked for them.
 VISIBLE, DEPTH, RECORDED = 1, 4, 0x100
-
-
-def names(version, code):
-    return ["3DS Fliptune", f"{words.one(code, *words.ABOUT)} · {version}", "Fliptune"]
 
 
 def title(short, long, author):
@@ -44,9 +37,9 @@ def icon(path, side):
     return bytes(out)
 
 
-large, small, version, out = sys.argv[1:]
+large, small, _version, out = sys.argv[1:]
 data = struct.pack("<4sHH", b"SMDH", 0, 0)
-data += b"".join(title(*names(version, (CODES + ["en"] * 4)[i])) for i in range(16))
+data += title(*NAMES) * 16
 # no age limits, every region, no network ids, flags, no contract, still banner, no StreetPass
 data += bytes(16) + struct.pack("<IIQIHHfI", 0x7FFFFFFF, 0, 0, VISIBLE | DEPTH | RECORDED, 0, 0, 0.0, 0) + bytes(8)
 data += icon(small, 24) + icon(large, 48)

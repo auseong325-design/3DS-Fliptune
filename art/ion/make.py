@@ -87,7 +87,7 @@ def lathe(p, x, y, radius, profile, flutes=0):
     a = np.arctan2(v, u)
     light = .48-.46*np.cos(a-.91)
     if flutes:
-        light += np.sin(flutes*a)*.19
+        light += np.sin(flutes*a)*.28*np.minimum(1,d/radius*1.4)
     cols = np.array([[[int(c[j:j+2], 16) for j in (0, 2, 4)] for c in row[1:]] for row in profile])
     lut = [row[0] for row in profile]
     out = np.empty((*d.shape, 4), 'uint8')
@@ -106,12 +106,12 @@ def push(r, down=False, main=False):
     lathe(p, c, c, r, [(0, '03070b', '070809'), (1, '758697', '091321'), (2, '111c29', '03070c'),
                        (3, '030710', '010407'), (4, '030710', '010407')])
     if main:
-        p.scale(c, c, r-3, r-7, 0, 360, 100, 5, '#55dcff')
+        p.scale(c, c, r-3, r-7, 0, 360, 60, 5, '#56bed5')
     lip = r-(8 if main else 3)
     lathe(p, c, c+1, lip, [(0, '060d15', '254154'), (2, '0e2131', '566a79')], 72)
     y = c+1-k
     lathe(p, c, y, lip, [(0, '0a1721', '84ccdf'), (1, '19506b', 'c2faff'),
-                        (2, '24a6d4', '3fd9f5'), (3, '0c2737', '183e53'),
+                        (2, '2c93b6', '6fd6e4'), (3, '0c2737', '183e53'),
                         (4, '102639', '486681'), (5, '091624', '254358'),
                         (lip-1, '08101a', '0e1a28')])
     p.arc(c, y, lip-5, 211, 278, '#6d8598', .5)
@@ -153,8 +153,8 @@ def lower(play):
             p.line([(x, 95), (x, 174)], '#10304a', .6)
         for y in range(98, 175, 12):
             p.line([(0, y), (320, y)], '#10304a', .6)
-        for j, c in enumerate(('#1c708c', '#2886a2', '#5fd8ed', '#b4faff')):
-            p.line([(x, 134+(16+j*2)*sin(x*.053+j*.19-1.5)) for x in range(321)], c, .8)
+        for j, c in enumerate(('#1d5770', '#6ccad2')):
+            p.line([(x, 134+(12+j*4)*sin(x*.048+j*.48-1.4)) for x in range(321)], c, .8)
         for x in (10, 310):
             for y in (85, 185):
                 p.screw(x, y, x+y)
@@ -192,17 +192,18 @@ def sleeve():
     for i in range(4, 128, 8):
         p.line([(i, 0), (i, 128)], '#173247', .6)
         p.line([(0, i), (128, i)], '#173247', .6)
-    p.disc(64, 64, 57, '#051122')
-    p.scale(64, 64, 52, 56, 0, 360, 100, 5, '#50cdee')
-    p.arc(64, 64, 50, 0, 360, '#77e5ff', 1.5)
-    p.arc(64, 64, 47, 0, 360, '#197395', .8)
-    for j in range(68):
-        a = j*pi/34
-        r = 24+18*abs(sin(a))*(.45+.55*rng.random())
-        p.line([(64+cos(a)*d, 64+sin(a)*d) for d in (23, r)], '#1da8d0', 1.2)
-    for j, c in ((-4, '#10587a'), (4, '#10587a'), (0, '#b7fbff')):
-        p.line([(i, 64+sin((i-64)*.37+j*.07)*exp(-((i-64)/26)**2)*20+j) for i in range(9, 120)], c, 2.7 if not j else 1)
-    p.disc(100, 29, 3.5, '#bdfaff')
+    # A long-exposure vector plot from the same instrument in XY mode.
+    p.disc(64,64,57,'#071721')
+    p.scale(64,64,53,56,0,360,60,5,'#429aa4')
+    for c,w in (('#0f3647',4),('#176771',2),('#90e7d9',.95)):
+        for j in range(3):
+            t=np.linspace(0,np.pi*2,340)
+            path=[(64+45*np.sin(3*v+.27+j*.12),64+39*np.sin(2*v)) for v in t]
+            p.line(path,c,w)
+    for x in (10,118):
+        p.line([(x,63),(x,66)],'#ffbf78',2)
+    p.line([(61,64),(67,64)],'#62c9bb')
+    p.line([(64,61),(64,67)],'#62c9bb')
     return p.finish()
 
 
@@ -253,13 +254,13 @@ def tube(p, x, y, r):
     t = np.clip(1-d, 0, 1)
     f = np.exp(-((u+.23)**2+(v+.17)**2)/.65)
     glass = np.empty((*u.shape, 4), 'uint8')
-    glass[..., :3] = [3, 12, 21]+f[..., None]*[3, 42, 58]+np.exp(-t[..., None]*17)*[2, 14, 17]
+    glass[..., :3] = [4, 14, 19]+f[..., None]*[4, 37, 42]+np.exp(-t[..., None]*17)*[2, 12, 14]
     glass[..., 3] = (d < 1)*255
     p.im.alpha_composite(Image.fromarray(glass), scaled((x-size, y-size)))
     for i in range(-4, 5):
         a = size*i/5
         b = (size**2-a**2)**.5
-        c = '#5793a0' if i == 0 else '#276376'
+        c = '#548e92' if i == 0 else '#245362'
         p.line([(x+a, y-b), (x+a, y+b)], c, .7)
         p.line([(x-b, y+a), (x+b, y+a)], c, .7)
     for i in range(-24, 25):
@@ -329,6 +330,7 @@ def wall():
     lathe(p, 212, 219, 10, [(0, '152336', '73aeca'), (2, '103958', '19c7eb'), (4, '0c171d', '386d7a')], 16)
     for j in range(3):
         p.line([(207-j, 220+j*3), (216-j, 222+j*3)], '#0e161a', 1.6)
+        p.line([(207-j, 221+j*3),(216-j,223+j*3)], '#496b74', .8)
     return p.finish()
 
 

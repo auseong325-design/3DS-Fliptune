@@ -239,7 +239,7 @@ fn a_note_waits_behind_cancel_and_returns_after_the_transfer() {
     assert!(h.has(Cancel) && !h.has(Note));
     h.down((80., 175.));
     h.worker.news.put(News::Note("Later note".into(), true)).ok();
-    h.worker.news.put(News::Play(1, 15, 3, 1_000, 80_000)).ok();
+    h.worker.news.put(News::Play(1, 15, 3, 1_000, 80_000, 0)).ok();
     h.release();
     assert!(h.worker.cable.cancel.load(Acquire));
     assert!(h.page.note.is_some() && !h.has(Cancel));
@@ -266,6 +266,46 @@ fn sixty_remote_round_trips_leave_the_connection_alone() {
 }
 
 #[test]
+fn remote_before_sharing_and_output_feedback() {
+    let mut h = Hand::new(Phase::Connected);
+    h.key(Keys::X);
+    for (x, y) in [(53., 127.), (160., 127.), (255., 127.), (159., 84.)] {
+        h.down((x, y));
+        h.release();
+    }
+    h.key(Keys::A);
+    h.key(Keys::UP);
+    assert!(h.worker.keys.take().is_none());
+    h.worker.news.put(News::Play(3, 14, 7, 0, 0, 31)).ok();
+    h.release();
+    assert!(h.page.enabled(Play) && h.page.enabled(Mute) && !h.page.enabled(Seek));
+    for pt in [(55., 82.), (159., 82.), (254., 82.), (55., 126.), (159., 126.), (254., 126.)] {
+        h.down(pt);
+        h.release();
+    }
+    assert!(matches!(h.worker.keys.take(), Some(Key::Previous)));
+    assert!(matches!(h.worker.keys.take(), Some(Key::Play)));
+    assert!(matches!(h.worker.keys.take(), Some(Key::Next)));
+    assert!(matches!(h.worker.keys.take(), Some(Key::Volume(-1))));
+    assert!(matches!(h.worker.keys.take(), Some(Key::Mute)));
+    assert!(matches!(h.worker.keys.take(), Some(Key::Volume(1))));
+    assert!(h.worker.keys.take().is_none());
+    h.worker.news.put(News::Play(1, 15, 7, 1000, 20000, 159)).ok();
+    h.release();
+    assert_eq!(h.page.air.output, 159);
+    assert!(h.page.enabled(Seek));
+    h.down((159., 82.));
+    h.release();
+    assert!(matches!(h.worker.keys.take(), Some(Key::Pause)));
+    h.worker.news.put(News::Play(2, 8, 8, 0, 0, 127)).ok();
+    h.release();
+    assert!(!h.page.enabled(Mute) && h.page.enabled(Play));
+    h.worker.news.put(News::Bye).ok();
+    h.release();
+    assert!(!h.page.enabled(Mute) && !h.page.enabled(Play));
+}
+
+#[test]
 fn only_available_controls_can_affect_the_current_song() {
     let mut h = Hand::new(Phase::Connected);
     h.key(Keys::X);
@@ -276,7 +316,7 @@ fn only_available_controls_can_affect_the_current_song() {
     h.key(Keys::RIGHT);
     h.key(Keys::Y);
     assert!(!h.page.air.full && h.worker.keys.take().is_none());
-    h.worker.news.put(News::Play(1, 15, 1, 9_990, 10_000)).ok();
+    h.worker.news.put(News::Play(1, 15, 1, 9_990, 10_000, 0)).ok();
     h.release();
     h.key(Keys::RIGHT);
     assert!(matches!(h.worker.keys.take(), Some(Key::Seek(10_000))));
@@ -285,7 +325,7 @@ fn only_available_controls_can_affect_the_current_song() {
     h.release();
     assert!(h.worker.keys.take().is_none());
     assert_eq!((h.page.air.can, h.page.air.len, h.page.second), (0, 0, 0));
-    h.worker.news.put(News::Play(2, 8, 2, 20_000, 100_000)).ok();
+    h.worker.news.put(News::Play(2, 8, 2, 20_000, 100_000, 0)).ok();
     h.release();
     h.down((158., 80.));
     h.release();

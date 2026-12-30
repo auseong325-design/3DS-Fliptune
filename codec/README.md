@@ -1,8 +1,8 @@
 # 플레이어 디코더
 
-기본값은 `FT_CODECS=free`다. [지원 형식](../docs/FORMATS.md#공개판과-전체판)에서 두 판을 비교할 수 있다. 전체판은 `FT_CODECS=all bash build-app.sh`로 만든다. 아래의 이전 측정값과 비교 시험은 전체판 기준이다.
+기본값은 `FT_CODECS=free`다. [지원 형식](../docs/FORMATS.md#공개판과-전체판)에서 세 구성을 비교할 수 있다. 개인용 `FT_CODECS=audio`는 HE-AAC의 고음·스테레오와 WMA Pro·Lossless를 추가한다. 전체판은 `FT_CODECS=all bash build-app.sh`로 만든다. 아래의 이전 측정값과 비교 시험은 전체판 기준이다.
 
-The default is `FT_CODECS=free`. Set `FT_CODECS=all` for the [full decoder set](../docs/FORMATS.md#public-and-full-builds) used for the historical measurements below. `free.py` prepares a private FFmpeg source tree for AAC core decoding and AC-3. The original sources stay intact.
+The default is `FT_CODECS=free`. The local `audio` edition restores HE-AAC SBR/PS and WMA Pro/Lossless. Set `FT_CODECS=all` for the [full decoder set](../docs/FORMATS.md#public-and-full-builds) used for the historical measurements below. `free.py` prepares separate FFmpeg sources for `free` and `audio`. Both omit AAC-LD, ELD, USAC and enhanced AC-3. Only `free` removes SBR and PS. The original sources stay intact.
 
 `tools/codecs.py`는 링크한 공개판에서 빠져야 할 심벌을 찾는다. AC-3의 옵션과 결합 대역 표, WMV 1·2의 VLC, SVQ3·RealVideo·VP8이 공유하는 예측·변환·픽셀 연산과 표는 남는다.
 

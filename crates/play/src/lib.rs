@@ -9,7 +9,7 @@ pub mod player;
 pub mod queue;
 pub mod tags;
 
-pub use player::{Act, Ask, Fact, Notice, Player, Sleep};
+pub use player::{Act, Ask, Fact, HeadsetKey, Notice, Player, Sleep};
 pub use queue::{Origin, Queue, Repeat, Row};
 pub use tags::Tags;
 

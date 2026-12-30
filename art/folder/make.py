@@ -16,9 +16,9 @@ from signs import Big, starter, tint
 S = 4
 WHITE, INK, VIOLET = 'fffefa', '24214f', '513497'
 NICKEL = '777696 c8c9e4 f9fbff ffffff bdbdd7 8585a4 5d587c b6b4d6 eceaff'
-PEARL = 'ffffff f3f2ff e7e6fc dbdbf4 c2c3e0 e2e0fa'
-GEM = 'bdacff 917be3 7057ce 593ab5 432994 36227d 5134a3'
-SHELL = 'ddddf5 fafbff e0def4 cac9ea b6b4da d9d7f7 faf9ff'
+PEARL = 'fefdfa f3f3fc e6e6f4 dbdbea b8b9d0 d9dbec'
+GEM = 'beaee7 9384cb 7362bc 5e4caa 473789 39316f 5b4997'
+SHELL = 'e0e0f2 fafbfc e1dfef cdcbe2 b6b7cf dadbea eeedf6'
 
 
 def size(*a):
@@ -294,8 +294,8 @@ def case():
 
 def town(a):
     rng = random.Random(905)
-    a.box(23,31,370,176,'1b194c 28245a 312e65 514384 bb80b4 f6b1a8')
-    for i in range(101):
+    a.box(23,31,370,176,'161838 262753 39376b 625386 b1779e ffc798')
+    for i in range(69):
         x,y = rng.randrange(26,391),rng.randrange(32,150)
         if x<175 or (y<71 and (x>266 or y<42)) or x>386:
             a.star(x,y,rng.choice([.8,1,1.3,2,2.8]),rng.choice(['b6beef','ffeda9','e1d2fe']))
@@ -315,16 +315,17 @@ def town(a):
                     a.disc(x+7,y-h-12,1,'ffac91')
             for j in range(y-h+3,205,5):
                 for i in range(x+2,x+w-2,4):
-                    if rng.random()<.42:
-                        a.box(i,j,2,2.5,rng.choice(['ffd288','fff5de','d5b5e8','a6bbf2']))
+                    if rng.random() < (.27 if y<189 else .34):
+                        a.box(i,j,2,2.5,rng.choice(['f4c996','ffedbd','f0b990','c3afd4','92b5dd']))
             x+=w+rng.randint(0,3)
-    # The two moving cabins meet halfway over the roofs.
-    for y in (138,151):
-        a.line([(x+8,y+((x-200)/185)**2*16) for x in range(15,386,5)],'21193e',1.1)
+    # These attachment curves match cable_y in the controller.
+    for y in (147,161):
+        a.line([(x+8,y-((x-200)/185)**2*11) for x in range(15,386,5)],'21193e',1.1)
     for x in [31,382]:
-        a.line([(x-3,205),(x,150),(x+3,205)],'221e45',2)
-        a.box(x-6,156,12,3,'29234a')
-        a.disc(x,149,1.3,'ff896d')
+        a.line([(x-3,205),(x,137),(x+3,205)],'221e45',2)
+        for j in (137,151):
+            a.box(x-6,j,12,2,'27234a')
+        a.disc(x,135,1.3,'ff896d')
 
 
 def lcd(im):
@@ -334,79 +335,131 @@ def lcd(im):
     glow = .9 + .035*np.cos((x-208)/46)
     for at, power in ((70, .17), (205, .21), (338, .15)):
         glow += power*np.exp(-((x-at)/62.)**2 - ((y-216)/64.)**2)
-    glow *= np.where(y % 3 == 0, .87, 1.03)*np.where(x % 3 == 0, .93, 1.02)
+    glow *= np.where(y % 3 == 0, .95, 1.01)*np.where(x % 3 == 0, .97, 1.01)
     a[31:207, 23:393] = a[31:207, 23:393]*glow[..., None] + 3*(y % 3 != 0)[..., None]
     return Image.fromarray(np.uint8(a.clip(0, 255)))
 
 
-def contact(opened):
+def closed_case():
     a = Plate(128,128)
-    if opened:
-        a.box(0,0,128,128,'302659 705aa4 dfa6c2')
-        for x in range(0,128,9):
-            h=13+(x*7)%23
-            a.box(x,128-h,10,h,'443a6e')
-            for j in range(128-h+4,125,6):
-                a.box(x+2,j,2,2,'ffe8ae')
-        a.disc(99,34,15,'ffeda9')
-        a.disc(104,29,14,'59468b')
-        for x,y,r in [(14,40,3),(84,12,2),(96,68,4),(25,14,4),(113,82,2)]:
-            a.star(x,y,r)
-        a.box(29,11,51,64,INK,8)
-        a.box(30,12,49,62,PEARL,7)
-        a.well(34,21,41,44,4,GEM)
-        a.box(46,15,17,3,INK,1)
-        a.disc(49,50,6,WHITE)
-        a.box(52,32,3,19,WHITE)
-        a.poly([(52,32),(66,37),(66,42),(52,37)],WHITE)
-        a.poly([(29,73),(80,73),(104,115),(51,115)],INK)
-        a.poly([(31,74),(79,74),(101,112),(52,112)],'e3dff9')
-        for i in range(3):
-            for j in range(3):
-                x,y=43+4*i+14*j,91+7*i
-                a.box(x,y,11,5,NICKEL,1)
-        a.box(40,81,10,5,'479c92',1)
-        a.box(73,81,10,5,'d04d79',1)
-        a.disc(61,83,8,'9890bf')
-        a.disc(61,83,6,GEM)
-        a.box(28,68,54,8,NICKEL,3)
-    else:
-        # Closed, with the outside clock, camera mirror and notification light.
-        a.box(35,8,61,114,'241e47',12)
-        a.box(36,8,58,111,NICKEL,11)
-        a.box(38,9,54,106,'bfaeef 7862ba 483577 8773c8',10,.3)
-        a.box(41,12,48,74,'3a315c 171332',8)
-        a.disc(65,26,11,NICKEL)
-        a.disc(65,26,9,'14132c')
-        a.disc(65,26,6,'504c86 142249')
-        a.disc(63,24,1.7,'a3ceff')
-        a.well(44,41,42,39,4,'221d4c')
-        a.disc(65,60,15,'b6b0fe')
-        a.disc(65,60,14,'231e55')
-        for j in range(12):
-            a.disc(65+math.sin(j*math.pi/6)*12,60+math.cos(j*math.pi/6)*12,.8,WHITE)
-        # The two hands follow the status clock in the view.
-        a.box(54,95,22,4,'e6d6ff 8564dd',2)
-        a.box(37,107,56,9,NICKEL,3)
-        a.im=a.im.rotate(-13,resample=Image.Resampling.BICUBIC)
+    # Closed, with the outside clock, camera mirror and notification light.
+    a.box(35,8,61,114,'241e47',12)
+    a.box(36,8,58,111,NICKEL,11)
+    a.box(38,9,54,106,'bfaeef 7862ba 483577 8773c8',10,.3)
+    a.box(41,12,48,74,'3a315c 171332',8)
+    a.disc(65,26,11,NICKEL)
+    a.disc(65,26,9,'14132c')
+    a.disc(65,26,6,'504c86 142249')
+    a.disc(63,24,1.7,'a3ceff')
+    a.well(44,41,42,39,4,'221d4c')
+    a.disc(65,60,15,'b6b0fe')
+    a.disc(65,60,14,'231e55')
+    for j in range(12):
+        a.disc(65+math.sin(j*math.pi/6)*12,60+math.cos(j*math.pi/6)*12,.8,WHITE)
+    # The two hands follow the status clock in the view.
+    a.box(54,95,22,4,'e6d6ff 8564dd',2)
+    a.box(37,107,56,9,NICKEL,3)
+    a.im=a.im.rotate(-13,resample=Image.Resampling.BICUBIC)
     return a.end()
+
+
+def postcard(index):
+    """Four small travel prints from the cable line, each legible at list size."""
+    skies = ['172750 384882 b66c89 f4ae86', '45688c 9dc4cb f1d7ac fbd5a0',
+             '28234e 423877 866498 f4b4a1', '623a68 b85c74 f99170 ffd591']
+    bays = ['ac778e 544e7d 272e56', '80afbe 508399 24435f',
+            '776293 443c74 26214b', 'bf717a 664770 382d55']
+    slopes = [('725580','433967','252341'), ('72949c','466f81','24425e'),
+              ('5e5487','393262','1b1d40'), ('975072','603963','2c2648')]
+    a=Plate(128,128)
+    a.box(0,0,128,97,skies[index],ax=.09,grain=5)
+    rng=random.Random(1959+index)
+    x,y=[(86,40),(34,32),(90,30),(57,48)][index]
+    sun=['ffeac8','fff6d4','ffefc7','ffdf9d'][index]
+    if index in (0,2):
+        for _ in range(36):
+            u,v=rng.randrange(128),rng.randrange(43)
+            if (u-x)**2+(v-y)**2>410:
+                a.disc(u,v,rng.choice([.4,.65,1]),'fff4da')
+        a.star(23,24,3.2)
+        a.star(71,10,1.8)
+    a.disc(x,y,[17,13,12,23][index],sun)
+    for bx,by,w in [(x-32,y+9,27),(x+5,y+11,25),(x+8,y+14,34),(x+21,y-1,12)]:
+        a.line([(bx,by),(bx+w,by)],sun,.75)
+    for j,c in enumerate(slopes[index][:2]):
+        pts=[(-3,94)]
+        for i in range(-4,138,7):
+            h=62+12*j+11*math.sin(i*.05+1.1*index+1.8*j)+rng.uniform(-4,4)
+            pts.append((i,h))
+        a.poly(pts+[(133,94)],c)
+    dark=slopes[index][2]
+    if index in (0,3):
+        for x0 in range(-1,128,6):
+            h=82-rng.randrange(1,11)
+            a.box(x0,h,5,86-h,dark)
+            if x0%5:
+                a.box(x0+1,h+1,1.5,1.5,sun)
+    a.box(0,85,128,43,bays[index],grain=5)
+    for j in range(38):
+        v=rng.randrange(86,128)
+        u=x+rng.gauss(0,4+(v-86)*.32)
+        a.line([(u,v),(u+rng.uniform(1,11),v)],rng.choice([sun,sun,'f3b38d']),rng.uniform(.4,1.15))
+    for i in range(6):
+        x0,y0,w= [(0,91,44),(0,95,28),(0,109,68),(87,100,45),(98,99,32),(-4,113,140)][i]
+        a.poly([(x0,y0),(x0+w,y0+6),(x0+w+11,130),(x0-3,130)],dark)
+    if index in (0,2):
+        # Car silhouette with a transom and warm windows, above the horizon.
+        for v in [19,21]:
+            a.line([(-2,v),(130,v+21)],dark,1.25)
+        a.line([(35,26),(49,28),(42,30),(42,37)],dark,2.2)
+        a.box(26,36,32,20,dark,5)
+        for j in range(3):
+            a.box(29+9*j,39,7,8,sun,1)
+        a.line([(29,50),(55,50)],'c67575',1)
+        a.box(32,56,20,1.7,dark)
+    else:
+        # Two towers and a gentle catenary in silhouette.
+        for u in [17,104]:
+            a.box(u,52,3,47,dark)
+            a.box(u-1,58,5,3,dark)
+            a.disc(u+1.4,51.5,.95,sun)
+        for u in range(-1,130,5):
+            v=77-24*((u-61)/44)**2
+            v=max(v,57) if 17<u<106 else 55+abs(u-(17 if u<18 else 105))*.9
+            a.line([(u,v),(u,79)],dark,.65)
+        a.line([(0,70),(18,54)]+[(u,77-23*((u-61.5)/43.5)**2) for u in range(18,106,3)]+[(105,54),(130,76)],dark,1.5)
+        a.box(0,79,128,2.4,dark)
+    # Handrail and two enamel route marks at the foot of the print.
+    a.line([(0,113),(128,113)],dark,2)
+    for u in range(6,128,14):
+        a.line([(u,113),(u,126)],dark,1.2)
+    a.box(7,119,12,1.5,sun)
+    a.box(21,119,4,1.5,'de8e7e')
+    return a.end().convert('RGB')
 
 
 def cabin(n):
     a = Plate(48,39)
-    for x in (13,35):
-        a.disc(x,4,3,INK)
-        a.disc(x,4,1,'bfb9df')
-    a.line([(13,4),(35,4),(24,6),(24,13)],INK,2)
-    a.box(3,11,42,26,'211c46',7)
-    a.box(4,12,40,23,['fa9388 e4526d a83363','c1dafa 679bdd 33529a'][n],6)
-    a.box(4,13,40,2,'ffe1bd',1)
-    for x in (6,18,31):
-        a.box(x,16,11,11,INK,2)
-        a.box(x+1,17,9,9,'fff6ce f7b971',1)
-        a.line([(x+2,19),(x+4,17)],WHITE)
-    a.box(6,29,36,1,'ffdbab')
-    a.box(14,35,20,2,INK)
+    colors = ['eb8b71 c7484c 883451','99cae0 4d8dbb 40568d','8bd6bb 3f9b89 296274',
+              'ffe099 e39c45 b76542','dbb0d7 a160a2 674873','f9eacc f1d2a2 ac8066']
+    for x in (15,33):
+        a.disc(x,4,2.6,INK)
+        a.disc(x,4,.9,'aba5c9')
+    a.line([(15,4),(33,4),(24,7),(24,12)],INK,2)
+    a.box(2,11,44,26,'211c40',6)
+    a.box(3.2,12,41.6,23.2,colors[n],5.6,.1)
+    a.box(6,11,36,1.8,'fde8c6',1)
+    a.box(5,15,38,13,'232040',3)
+    for j,x in enumerate((6,18.5,31)):
+        a.box(x,16,11,10,'ffefd2 f4bd81' if (n+j)%3 else 'b8cce7 7979a0',1.65)
+        a.line([(x+1,20),(x+4,17)],'fdf4e3',.8)
+        if j==(n+1)%3:
+            a.disc(x+6,22,1.8,'5e4560')
+            a.box(x+3.5,24,5,2,'5e4560',1)
+    a.line([(5,29),(43,29)],'ffeac0',.9)
+    a.box(7,31,4,1.4,'ffe8aa',.5)
+    a.box(37,31,4,1.4,'de5761',.5)
+    a.box(13,35,22,2.2,INK,1)
     return a.end()
 
 
@@ -414,8 +467,9 @@ def main_screen(g):
     a=case()
     town(a)
     g.sprite('WALL',lcd(a.end().convert('RGB')),fmt='etc1')
-    g.sprite('EMPTY',contact(False),fmt='rgba4')
-    g.sprite('SLEEVE',contact(True).convert('RGB'),fmt='rgb565')
+    g.sprite('EMPTY',closed_case(),fmt='rgba4')
+    for j in range(4):
+        g.sprite('SLEEVE'+str(j),postcard(j),fmt='rgb565')
     a=Plate(38,38)
     a.disc(19,19,17,'fff4bf')
     ImageDraw.Draw(a.im).ellipse(size(10,-3,42,29),(0,0,0,0))
@@ -425,7 +479,7 @@ def main_screen(g):
         a.disc(x,y,r,'c6a7e6')
     a.box(3,12,82,4,'c6a7e6',2)
     g.sprite('WISP',a.end(),fmt='rgba4')
-    for j in range(2):
+    for j in range(6):
         g.sprite('CAR'+str(j),cabin(j),fmt='rgba4')
     a=Plate(106,13)
     a.box(2,3,102,7,'c1afff ffffff 866cff',3)

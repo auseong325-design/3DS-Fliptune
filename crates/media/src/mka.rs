@@ -240,10 +240,10 @@ fn track<S: Source>(w: &mut Window<S>, mut at: u64, end: u64) -> Res<Option<Trac
             }
             let a = Aac::read(&extra)?;
             sbr = a.sbr || out == a.rate * 2;
-            s.rate = if a.sbr || !crate::ALL_CODECS { a.rate } else { a.rate << sbr as u32 };
+            s.rate = if a.sbr || !crate::EXTENDED_AUDIO { a.rate } else { a.rate << sbr as u32 };
             s.channels = if a.channels > 0 { a.channels } else { s.channels };
             (s.codec, s.extra, s.packet_frames, s.packet_bytes) = (Codec::Aac, extra, 2048, 8192);
-            Length::Each(a.frame << (sbr && crate::ALL_CODECS) as u32)
+            Length::Each(a.frame << (sbr && crate::EXTENDED_AUDIO) as u32)
         }
         "A_MPEG/L1" | "A_MPEG/L2" | "A_MPEG/L3" => {
             (s.packet_frames, s.packet_bytes) = (1152, 4096);
@@ -297,7 +297,7 @@ fn track<S: Source>(w: &mut Window<S>, mut at: u64, end: u64) -> Res<Option<Trac
     if s.codec != Codec::Opus {
         s.start = span(delay, s.rate).min(1 << 20) as u32;
         // Written by those who count without the high band
-        if sbr && !crate::ALL_CODECS {
+        if sbr && !crate::EXTENDED_AUDIO {
             s.start = crate::mp4::core_start(s.start as u64) as u32;
         } else if sbr && s.start > 0 && (s.start < SBR_DELAY || !(s.start - SBR_DELAY).is_multiple_of(128)) {
             s.start += SBR_DELAY;

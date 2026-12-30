@@ -396,3 +396,167 @@ fn the_playing_row_is_safe_and_select_alone_still_pushes() {
     r.wait(400);
     assert_eq!(r.wishes(), [Intent::Remove(at)]);
 }
+
+#[test]
+fn a_pick_is_one_tap_and_the_queue_follows_tap_order() {
+    let mut r = rig();
+    r.shelf(1);
+    // The saved position can be halfway through the library.
+    let first = r.view.screens.roll().first();
+    let songs = [3, 1, 2].map(|i| match r.demo.row(Shelf::Songs, first + i).unwrap().kind {
+        Kind::Song(id) => id,
+        _ => panic!(),
+    });
+    let was = r.demo.song();
+    r.wishes();
+    r.tap_name("small", KOREAN.select);
+    r.tap_name("small", KOREAN.play);
+    assert!(r.view.screens.picking);
+    for i in [3, 2, 1, 2, 2] {
+        let at = r.view.screens.row_place(&r.demo, first + i);
+        if i == 1 {
+            r.tap(at.x + 14.0, at.middle().1);
+        } else {
+            r.tap_on(at);
+        }
+    }
+    assert_eq!(r.view.screens.asked.as_deref(), Some(&songs[..]));
+    assert_eq!(r.demo.song(), was);
+    assert!(r.wishes().is_empty());
+    for label in ["1", "2", "3"] {
+        assert!(r.on("small").iter().any(|s| s == label));
+    }
+    r.tap_name("small", KOREAN.play);
+    assert_eq!(r.wishes(), [Intent::PlayPicked(songs.to_vec())]);
+    assert!(!r.view.screens.picking);
+    assert_eq!(r.view.screens.page, Page::Queue);
+    assert_eq!(r.demo.song(), Some(songs[0]));
+    assert_eq!(r.demo.rows(Shelf::Queue), 3);
+    assert_eq!(r.view.screens.roll().chosen, 0);
+    r.tap_name("small", KOREAN.save);
+    assert_eq!(r.view.screens.naming.as_ref().map(|n| n.what), Some(Naming::Queue));
+}
+
+#[test]
+fn pick_by_keys_or_cancel_without_changing_the_queue() {
+    let mut r = rig();
+    r.shelf(1);
+    let old = r.demo.song();
+    r.wishes();
+    r.press(Keys::X);
+    r.press(Keys::UP);
+    r.press(Keys::UP);
+    r.press(Keys::A);
+    assert!(r.view.screens.picking);
+    r.press(Keys::A);
+    r.press(Keys::DOWN);
+    r.press(Keys::A);
+    let picked = r.view.screens.asked.clone().unwrap();
+    assert_eq!(picked.len(), 2);
+    r.press(Keys::B);
+    assert!(!r.view.screens.picking);
+    assert_eq!(r.view.screens.asked, None);
+    assert_eq!(r.demo.song(), old);
+    assert!(r.wishes().is_empty());
+
+    r.tap_name("small", KOREAN.select);
+    r.press(Keys::A);
+    r.tap_name("small", "취소");
+    assert!(r.wishes().is_empty());
+    r.tap_name("small", KOREAN.select);
+    r.press(Keys::A);
+    r.press(Keys::UP);
+    r.press(Keys::A);
+    r.press(Keys::SELECT);
+    assert_eq!(r.wishes(), [Intent::PlayPicked(picked.into_iter().rev().collect())]);
+}
+
+#[test]
+fn picks_span_shelves_and_search_but_do_not_leak_into_another_page() {
+    let mut r = rig();
+    r.shelf(1);
+    r.tap_name("small", KOREAN.select);
+    r.press(Keys::A);
+    let first = r.view.screens.asked.clone().unwrap();
+    assert_eq!(first.len(), 1);
+    r.shelf(0);
+    r.tap_name("small", KOREAN.all);
+    let album = r.view.screens.asked.clone().unwrap();
+    assert!(album.starts_with(&first) && album.len() > 1);
+    r.tap_name("small", KOREAN.all);
+    r.press(Keys::Y);
+    assert_eq!(r.view.screens.page, Page::Search);
+    assert_eq!(r.view.screens.asked.as_ref(), Some(&album));
+    r.press(Keys::B);
+    r.tap_on(at::TABS[2]);
+    assert_eq!(r.view.screens.page, Page::Queue);
+    assert!(!r.view.screens.picking);
+    assert!(r.view.screens.asked.is_none());
+    assert!(!r.wishes().iter().any(|i| matches!(i, Intent::PlayPicked(_) | Intent::ListAdd(..) | Intent::Push(..))));
+}
+
+#[test]
+fn all_picks_skip_bad_songs_keep_the_first_pick_and_observe_the_list_limit() {
+    let mut demo = Demo::large(5_100);
+    demo.songs[0].broken = true;
+    let mut r = Rig::new(demo);
+    r.shelf(1);
+    r.tap_name("small", KOREAN.select);
+    r.press(Keys::DOWN);
+    r.press(Keys::DOWN);
+    r.press(Keys::A);
+    let first = r.view.screens.asked.as_ref().unwrap()[0];
+    r.tap_name("small", KOREAN.all);
+    r.tap_name("small", KOREAN.all);
+    let picked = r.view.screens.asked.as_ref().unwrap();
+    assert_eq!(picked.len(), r.demo.list_limit());
+    assert_eq!(picked[0], first);
+    assert!(!picked.contains(&0));
+    let mut unique = picked.clone();
+    unique.sort_unstable();
+    unique.dedup();
+    assert_eq!(unique.len(), picked.len());
+}
+
+#[test]
+fn search_results_can_start_a_selection_or_extend_one_without_playing() {
+    let mut r = rig();
+    r.press(Keys::Y);
+    type_in(&mut r, "ㅇㅕㄹㅡㅁ");
+    r.press(Keys::B);
+    assert_eq!((r.view.screens.page, r.view.screens.typing), (Page::Search, false));
+    let mut expected = Vec::new();
+    r.demo.select_all(Shelf::Found, &mut expected, r.demo.list_limit());
+    assert!(!expected.is_empty());
+    r.wishes();
+    r.tap_name("small", KOREAN.select);
+    r.tap_name("small", KOREAN.all);
+    assert_eq!(r.view.screens.asked.as_ref(), Some(&expected));
+    r.press(Keys::B);
+    assert_eq!(r.view.screens.page, Page::Shelf);
+    r.press(Keys::Y);
+    r.press(Keys::B);
+    r.tap_name("small", KOREAN.all);
+    assert_eq!(r.view.screens.asked.as_ref(), Some(&expected));
+    assert!(r.wishes().is_empty());
+    r.tap_name("small", KOREAN.play);
+    assert_eq!(r.wishes(), [Intent::PlayPicked(expected)]);
+}
+
+#[test]
+fn picking_from_an_existing_playlist_does_not_edit_that_playlist() {
+    let mut r = rig();
+    r.view.screens.show(&r.demo, Shelf::List(1));
+    r.due = 0;
+    r.wait(500);
+    let original = r.demo.rows(Shelf::List(1));
+    assert!(original > 2);
+    r.wishes();
+    r.tap_name("small", KOREAN.select);
+    r.press(Keys::A);
+    r.press(Keys::DOWN);
+    r.press(Keys::A);
+    r.press(Keys::SELECT);
+    assert!(matches!(r.wishes().as_slice(), [Intent::PlayPicked(v)] if v.len() == 2));
+    assert_eq!(r.demo.rows(Shelf::List(1)), original);
+}

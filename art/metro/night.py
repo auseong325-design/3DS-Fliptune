@@ -27,7 +27,7 @@ def night():
     sky += 9*np.exp(-((x-308)/94)**2)[..., None]
     sky += np.random.default_rng(72).normal(0, 1.35, (h,w,1))
     distance = np.hypot(x-305, y-51)
-    sky += np.exp(-((distance/33)**2))[..., None] * (62, 43, 25)
+    sky += np.exp(-((distance/33)**2))[..., None] * (49, 38, 27)
     im = Image.fromarray(np.clip(sky, 0, 255).astype('uint8'))
     d = ImageDraw.Draw(im)
     for i in range(130):
@@ -38,10 +38,10 @@ def night():
         d.line((x-2, y, x+2, y), '#a392a5')
         d.point((x, y), WHITE)
     # Warm rising moon, with a second set of wisps blown across its foot.
-    for r,c in [(19, '#cb8b74'), (18, '#ffc888'), (17, '#ffe4b4')]:
+    for r,c in [(19, '#cb8b74'), (18, '#ffc888'), (17, '#ffe1b2')]:
         d.ellipse((305-r,51-r,305+r,51+r), c)
     for x,y,w in [(296, 46, 3),(302, 53, 5),(296, 51, 3),(303, 38, 4),(315, 55, 2),(312, 41, 2),(307, 61, 4)]:
-        d.ellipse((x-w,y-w,x+w,y+w), '#ffdfaa')
+        d.ellipse((x-w,y-w,x+w,y+w), '#f6d6a9')
     for x,y,span,c in [(5,51,135,'#58446e'),(111,66,78,'#805175'),(164,54,39,'#62486c'),
                         (209,72,72,'#985970'),(277,64,48,'#e69989'),(304,61,26,'#ffaa83'),
                         (318,67,63,'#aa6379'),(363,49,41,'#5e4167'),(270,76,95,'#bc6977')]:
@@ -126,7 +126,10 @@ def district():
                 continue
             for off in ((1, 5, 11, 15) if i%3 else (3, 8, 13)):
                 seed = rng.random()
-                on = rng.choice(('#ffbd6e','#ffe49a','#ff974b','#ffc38b'))
+                on = rng.choice(('#eab16c','#ffe0a5','#ec925c','#eab186'))
+                # A single building has a mixture of lamp temperatures.
+                if i in (3,6,9,12) and seed < .28:
+                    on = '#c6b6ab' if y%3 else '#eba77b'
                 colour = on if seed < .17 else '#965367' if seed < .33 else '#3e3450'
                 d.rectangle((x+off, y, x+off+2, y+1), colour)
                 if .17 <= seed < .85:
@@ -163,10 +166,15 @@ def train():
                 d.rectangle((a,7,a+3,11),'#ffbc63')
                 d.line((a+2,7,a+2,16), '#673642')
             else:
-                d.rectangle((a,8,a+3,11),'#ffe49b' if (i+j)%3 else '#ffae58')
-                if (i+j)%2:
+                light=('#ffda94','#f9c783','#e9ad65','#bf835d','#ffd999')[(i*3+j)%5]
+                d.rectangle((a,8,a+3,11), light)
+                d.line((a,8,a+3,8), '#df9e69')
+                if (i,j) in ((0,1),(0,4),(1,0),(1,1),(2,3),(2,6),(3,1),(3,4)):
                     d.point((a+1,10), '#834a4a')
                     d.line((a+1,11,a+2,11), '#834a4a')
+                    if j in (0,4):
+                        d.point((a+2,9), '#80505a')
+                        d.line((a+2,10,a+3,11), '#744155')
         if i != 3:
             d.line((x+48,6,x+48,16),'#4d3440')
             d.line((x+49,7,x+49,16),'#120f23')

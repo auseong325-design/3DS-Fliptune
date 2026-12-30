@@ -171,6 +171,11 @@ fn a_file_on_its_way_out_cannot_be_queued_again() {
     assert_eq!(b.shown().song_of(&path, "/", None), None);
     assert!(b.shown().row(Shelf::Songs, row).unwrap().broken);
     let remains = ["Song 0-1", "Song 0-3"];
+    send(&mut b, Intent::PlayPicked(vec![gone, c, u32::MAX, a]));
+    assert_eq!(b.title(), "Song 0-3");
+    assert_eq!(titles(&b, Shelf::Queue), ["Song 0-3", "Song 0-1"]);
+    send(&mut b, Intent::PlayPicked(vec![gone, u32::MAX]));
+    assert_eq!(titles(&b, Shelf::Queue), ["Song 0-3", "Song 0-1"]);
     send(&mut b, Intent::PlaySide(vec![gone, a, c], 2));
     assert_eq!(b.title(), "Song 0-3");
     assert_eq!(titles(&b, Shelf::Queue), remains);
@@ -514,4 +519,29 @@ fn ten_thousand_changes() {
     }
     let tin = ft_drawer::store::list(&*b.fake.mem, "Trash").unwrap();
     assert_eq!(b.shown().lib.len() + tin.iter().filter(|n| n.path().ends_with(".au")).count(), 30, "no song is lost");
+}
+
+#[test]
+fn saving_the_picked_queue_keeps_its_exact_order_across_a_restart() {
+    let mut b = Bench::ready(music(2, 3, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    let names = ["Song 1-3", "Song 0-2", "Song 1-1"];
+    let picks = names.map(|name| id(&b, name));
+    let extra = id(&b, "Song 0-3");
+    b.wish(Intent::PlayAll(Shelf::Album(0), true));
+    b.wish(Intent::Push(extra, true));
+    b.wish(Intent::Repeat(2));
+    b.wish(Intent::PlayPicked(picks.to_vec()));
+    assert_eq!(b.title(), names[0]);
+    assert_eq!(titles(&b, Shelf::Queue), names);
+    assert!(!b.shown().shuffle());
+    assert_eq!(b.shown().repeat(), 0);
+    assert!(titles(&b, Shelf::Lists).is_empty());
+    b.wish(Intent::NewList("고른 곡".into(), true));
+    calm(&mut b);
+    let mut b = again(b);
+    assert_eq!(titles(&b, Shelf::List(list(&b, "고른 곡"))), names);
+    assert_eq!(titles(&b, Shelf::Queue), names);
+    b.wish(Intent::Next);
+    assert_eq!(b.title(), names[1]);
 }

@@ -371,6 +371,10 @@ fn words(p: &mut Pen, text: &str, at: (f32, f32), d: f32) {
 }
 /// The upper left corner of the note: on the side of the cover, away from the name of the song and from the times
 fn place(group: u16, above: Above) -> (f32, f32) {
+    if above == Above::Cover {
+        // Keep the folded tab entirely in the left margin.
+        return (8.0, 50.0);
+    }
     if above != Above::Scene {
         return (64.0, 32.0);
     }

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 mod common;
-use ft_link::{End, Phase::*, Status};
+use ft_link::{End, Phase::*, SetupPhase, SetupRequest, SetupView, Status};
 use ft_table::pc::{self, port::*};
 use ft_view::Keys;
 
@@ -8,6 +8,91 @@ fn main() {
     common::looks("pc", |_, make| {
         let mut d = make(pc::new());
         d.wait(300);
+        let first = take().unwrap();
+        assert!(matches!(first.setup, Some(SetupRequest::Search)));
+        d.shot("00a-auto");
+        let mut setup = SetupView {
+            peers: vec![
+                [192, 168, 144, 218].into(),
+                [192, 168, 144, 24].into(),
+                [192, 168, 144, 240].into(),
+                [192, 168, 144, 73].into(),
+                [192, 168, 144, 21].into(),
+                [192, 168, 144, 100].into(),
+            ],
+            ..Default::default()
+        };
+        let local = [192, 168, 144, 12].into();
+        let peer = setup.peers[2];
+        first.cable.enrolling(local, std::net::Ipv4Addr::UNSPECIFIED, &setup);
+        d.wait(220);
+        d.press(Keys::DOWN);
+        d.shot("00b-nearby");
+        setup.names = vec![
+            (setup.peers[0], "Studio".into()),
+            (setup.peers[1], "Studio".into()),
+            (peer, "노을빛 작업실 본체".into()),
+            (setup.peers[3], "حاسوب سارة".into()),
+            (setup.peers[5], "WWWWWWWWWWWWWWWW".into()),
+        ];
+        first.cable.enrolling(local, std::net::Ipv4Addr::UNSPECIFIED, &setup);
+        d.wait(220);
+        d.shot("00b-nicknames");
+        d.press(Keys::RIGHT);
+        d.shot("00b-right-to-left");
+        d.press(Keys::DOWN);
+        d.shot("00b-wide");
+        d.press(Keys::UP);
+        d.press(Keys::LEFT);
+        d.press(Keys::A);
+        assert_eq!(first.cable.selection(), Some(peer));
+        setup.peers.clear();
+        setup.names.retain(|(ip, _)| *ip == peer);
+        for (phase, name) in [
+            (SetupPhase::Contacting, "00c-contact"),
+            (SetupPhase::Compare(7062), "00d-compare"),
+            (SetupPhase::Approval(7062), "00e-pc"),
+            (SetupPhase::Saving, "00f-save"),
+        ] {
+            setup.phase = phase;
+            first.cable.enrolling(local, peer, &setup);
+            d.wait(220);
+            d.shot(name);
+            if phase == SetupPhase::Compare(7062) {
+                // Enter 007062, including both leading zeroes, without touch.
+                for k in [Keys::UP, Keys::RIGHT, Keys::A, Keys::A, Keys::UP, Keys::LEFT, Keys::A,
+                    Keys::DOWN, Keys::RIGHT, Keys::A, Keys::UP, Keys::UP, Keys::RIGHT, Keys::A,
+                    Keys::UP, Keys::LEFT, Keys::A] {
+                    d.press(k);
+                }
+                d.shot("00d-entered");
+                d.press(Keys::A);
+                assert_eq!(first.cable.confirmation(), Some(7062));
+            }
+        }
+        first.cable.finish(Stop::End(End::Timeout));
+        d.wait(220);
+        d.shot("00g-retry");
+        d.press(Keys::X);
+        d.wait(160);
+        d.shot("00h-camera");
+        d.press(Keys::X);
+        d.wait(160);
+        d.shot("00h-inner");
+        d.press(Keys::B);
+        d.wait(220);
+        let retry = take().unwrap();
+        retry.cable.finish(Stop::End(End::Network));
+        d.wait(220);
+        d.shot("00i-offline");
+        let (ui, failed) = cable();
+        failed.cable.enrolling(std::net::Ipv4Addr::UNSPECIFIED, peer, &SetupView { qr: true, ..Default::default() });
+        failed.cable.finish(Stop::End(End::Network));
+        d.page = pc::with_desk(ui);
+        d.wait(220);
+        d.shot("00j-qr-offline");
+        d.press(Keys::Y);
+        d.wait(220);
         d.shot("01-register");
         d.press(Keys::A);
         d.wait(700);
@@ -55,9 +140,12 @@ fn main() {
         d.wait(220);
         d.shot("07b-no-song");
         d.press(Keys::B);
+        w.news.put(News::Hello("노을빛 작업실 본체".into())).ok();
+        d.wait(200);
+        d.shot("07c-name-only");
         for n in [
             News::Hello("Jaemin".into()),
-            News::Play(1, 255, 7, 69750, 224500),
+            News::Play(1, 15, 7, 69750, 224500, 31),
             News::Song(7, "버스 정류장에서".into(), "Marin".into(), "At the corner".into()),
             News::Lyrics(vec![
                 (0, "Six stops north".into()),
@@ -184,7 +272,7 @@ fn main() {
         for (ip, name) in [
             (1, "Jaemin"),
             (3, "Studio"),
-            (4, "Kitchen"),
+            (4, "Studio"),
             (5, "정류장 옆 음악 작업실의 컴퓨터 이름이 아주 긴 경우"),
             (6, "Studio at the very end of the road"),
             (7, "Living room"),

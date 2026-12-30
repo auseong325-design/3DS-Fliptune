@@ -94,12 +94,12 @@ def lens(w,h,down=False,orange=False):
     y -= (.07 if down else -.045)
     d = np.hypot(x,y)
     k = (1-d)*scale
-    tint = ['ffed80','ffae0a','ff8404','ffa103','ffdc4e'] if orange else ['dfffff','69f8eb','20ceb9','29e5ce','b6fff5']
+    tint = ['ffe696','f9b844','ef8b20','f2a835','f9d073'] if orange else ['e3fff7','88eade','30beb2','52d2bf','b6f5e6']
     body = blend(.5+.5*y,tint)
     body *= (.79+.21*np.minimum(1,k/4)+lit*.06)[...,None]
     body += (np.exp(-((k-1)/.7)**2)*78 + 55*np.exp(-((k-3)/1.2)**2)*np.maximum(-lit,0))[...,None]
-    shine = np.clip((-.17-y-.23*x+.22*x*x)*30,0,1)*np.clip((.91-d)*20,0,1)
-    shine *= .2 + .43*np.maximum(0,-y)
+    shine = np.clip((-.17-y-.23*x+.22*x*x)*12,0,1)*np.clip((.91-d)*20,0,1)
+    shine *= .14 + .35*np.maximum(0,-y)
     shine += .73*np.exp(-((x+.45)/.25)**2-((y+.65+.47*(x+.45))/.07)**2)
     shine += .72*np.exp(-((x-.58)/.17)**2-((y-.56+.64*(x-.58))/.044)**2)
     body += (255-body)*np.minimum(shine,1)[...,None]
@@ -123,7 +123,7 @@ def ground(play,keyboard):
         a.box(9,33,302,45,['86c7c6','dcfff5','f6fffa','ccfff4'],4)
         a.box(13,76,294,1,'ffffff')
         # An enamel wave printed across the front, below the clear keys.
-        for i,c in enumerate(['fffef1','38c9cd','0b9eaf','05677f','ffc146','fff0bc']):
+        for i,c in enumerate(['fffef1','50bdbf','2396a9','17687c','f2bc61','fce9b2']):
             xy=[]
             for x in range(0,322,2):
                 y=[110,113,128,143,165,169][i]+math.sin(x*.027+i*.9)*8

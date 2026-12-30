@@ -155,6 +155,7 @@ ce27a3e0	Wheel	Անիվ
 98188795	Scene	Տեսարան
 2d744d74	Cover	Շապիկ
 340bd0fa	Spectrum	Սպեկտր
+918559b0	Spectrogram	Սպեկտրագիր
 cf44c376	Bass	Բաս
 11a8c3ba	Treble	Բարձր ձայներ
 295ca464	Vocal	Վոկալ
@@ -191,6 +192,8 @@ feb2028f	Forward 5 s	5 վ առաջ
 8075716e	Search	Որոնել
 3afc8b1c	Screens off	Անջատել էկրանները
 ea86cb6b	Play on startup	Նվագարկել գործարկելիս
+6d399eb8	Pause on unplug	Դադար անջատելիս
+e8568dca	Headset remote	Ականջակալի կոճակ
 ce22a94c	Music	Երաժշտություն
 dbdf6da9	Rescan card	Կրկին կարդալ քարտը
 71d9be88	Toy leaflets	Խաղալիքների ուղեցույց
@@ -277,6 +280,8 @@ fdf57905	{0} artist|{0} artists	{0} կատարող|{0} կատարող
 1c2e4bb0	Too much for this 3DS: the sound skips	Այս 3DS-ը ծանրաբեռնված է, ձայնն ընդհատվում է
 7205b718	No sound: restart the app	Ձայն չկա։ Վերագործարկեք հավելվածը
 65e57abc	Paused: headphones unplugged	Դադար · ականջակալներն անջատվեցին
+ee30a704	Mic for buttons · No recording	Խոսափող · Ձայնագրում չկա
+12a132e1	Headset remote unavailable.	Ականջակալի կոճակն անհասանելի է։
 129b1184	Paused: closed without headphones	Դադար · սարքը փակվել է առանց ականջակալների
 371743e5	Unpacking · {0}%	Ապափաթեթավորում · {0}%
 7aa8ca53	Going to {0} · {1}%	Անցում {0} · {1}%
@@ -360,6 +365,14 @@ ded6bd62	Tap a lens to look inside	Հպվեք ոսպնյակին՝ ներս նա
 85a7ef89	The last disc has the photos from the disposable camera	Վերջին սկավառակում տեսախցիկի լուսանկարներն են
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Գտնել PC
+0832f58e	Pair PC	Զուգավորել PC
+216e86d7	Choose a PC	Ընտրել PC
+4333ef88	Compare the codes.	Համեմատեք կոդերը։
+ace2db44	Approve on the PC.	Հաստատեք PC-ում։
+4b5e8700	Saving pairing	Զուգավորումը պահվում է
+c50f5a23	A  Retry	A  Կրկնել
+b7f05159	A  Match	A  Նույնն են
+312da348	Not a PC link QR code.	PC-ի կապի QR կոդ չէ։
 05024610	Check PC address	Ստուգել PC-ի հասցեն
 bfa0f815	PC address	PC-ի հասցե
 a2755184	Finding a PC	PC-ի որոնում…
@@ -386,16 +399,14 @@ b2741042	Pairing mismatch	Այլ PC-ի հետ է զուգավորված
 8111edb9	PC check failed	PC-ն չստուգվեց
 94ba738f	Link error	Կապի սխալ
 fb9bec77	Wi-Fi setup	Wi-Fi-ի կարգավորում
-e49f9f1d	Open Fliptune on PC	Բացել Fliptune-ը PC-ում
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Կապ
+1c67847a	Listen	Սպասել 3DS-ին
+f2476479	Pair SD	Զուգակցել SD
 6889b037	Same network as PC	PC-ի հետ նույն ցանցում
 fe0a355a	Enter PC address	Մուտքագրել PC-ի հասցեն
 08a4a8a1	Check paired PC	Ստուգել զուգավորված PC-ն
 eff1bcbd	Then, on the PC	PC-ում՝ նորից միանալուց հետո
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Համաժամացնել ֆայլերը
 4bc1c654	Wake PC	Արթնացնել PC-ն
 f9fe4959	Restart Fliptune	Վերագործարկել Fliptune-ը
 8a09d020	Restart PC app	Վերաբացել PC-ի հավելվածը
@@ -405,11 +416,9 @@ fed499df	Check SD card	Ստուգել SD քարտը
 22d7b86d	Reading pairing	Զուգավորման ընթերցում…
 f1132893	Paired PC	Զուգավորված PC
 d9ee79f0	Same network	Նույն ցանցը
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Դարակ
 57ad8996	Tap the router	Հպվել երթուղիչին
 8d26e267	Tap Connect	Սեղմել «Միանալ»
-4fbe3254	Open PC app	Բացել PC-ի հավելվածը
 4799fe2c	Put SD in PC	Տեղադրել SD-ն PC-ում
 d98cfe06	SD back in 3DS	SD-ն վերադարձնել 3DS
 f99456db	Turn 3DS on	Միացնել 3DS-ը
@@ -429,7 +438,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Ցանկերի համեմատում…
 20db550d	Waiting for files	Սպասում է ֆայլերին…
 53107237	Song missing	Երգը չկա
-1d2ead66	PC app · Connect	PC-ի հավելված · Connect
 dfc1a913	Now playing	Նվագարկվում է
 e0c1e7b6	Turn on sharing	Միացնել համօգտագործումը
 51303b8e	No song	Երգ չկա
@@ -855,3 +863,23 @@ aef4c25e	Plays the music on your SD card	Նվագարկում է SD քարտի �
 e0a01031	Typeface	Տառատեսակ
 c687d808	Dots	Կետեր
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Նոր ձայնասկավառակ · Կարգավ. / Ձայն
+fa98ae58	Stop	Կանգ
+c456e66d	Random	Պատահական
+37502d68	Credits Room	Հեղինակների սրահ
+449dec83	E  All together	E  Բոլորը միասին
+b1efa2bc	A  Electric piano	A  Էլեկտրադաշնամուր
+3d046676	B  Guitar & cello	B  Կիթառ և թավջութակ
+458a93f5	C  Clarinet	C  Կլառնետ
+3466cce6	D  Synth & chip	D  Սինթ և չիպ
+3f6b8706	F  Music box solo	F  Երաժշտական տուփ
+cb0c3dee	Thank you for listening.	Շնորհակալություն։
+0f5fd2d6	Keep listening :)	Շարունակեք լսել :)
+60d13910	Created by	Հեղինակ
+eaacb5da	Title	Վերնագիր
+a09d829a	A Light Left On	Մնացած լույսը
+521acec4	System	Ստեղնաշար
+bb2e7917	Video	Վիդեո
+2388c6fc	Fonts	Տառատեսակներ
+681e6913	Select	Ընտրել
+cfd9f316	{0} selected	Ընտրված է {0}

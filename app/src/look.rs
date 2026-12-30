@@ -102,6 +102,8 @@ pub fn wish() -> Option<Intent> {
             crate::eye::REFUSES.store(n == 23, Relaxed);
             return None;
         }
+        n @ 25..=26 => Intent::Set(ft_view::model::Setting::HeadsetRemote, (n - 25) as i32),
+        n @ 27..=28 => Intent::Set(ft_view::model::Setting::PauseOnUnplug, (n - 27) as i32),
         n @ 100..=400 => {
             crate::out::hold(n - 100);
             return None;

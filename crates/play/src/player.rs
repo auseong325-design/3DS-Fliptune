@@ -30,6 +30,13 @@ const JUMP_MS: u64 = 1_500;
 /// So near to the end of a song the engine may be in the next one already: it is a little ahead of the ear.
 const END_MS: u32 = 500;
 
+/// The single switch on a wired headset is independent of the shoulder buttons.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum HeadsetKey {
+    PlayPause,
+    Next,
+    Previous,
+}
 /// What somebody wants.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Ask {
@@ -39,6 +46,8 @@ pub enum Ask {
         at: usize,
         from: Origin,
     },
+    /// Replace the whole queue with the songs picked for this run.
+    PlayPicked(Vec<Id>),
     /// A row of the queue. The present one only goes on.
     Go(usize),
     Toggle,
@@ -213,6 +222,8 @@ pub struct Player {
     back: Option<bool>,
     asleep: Option<u64>,
     plug: bool,
+    /// Opt in to continuing on the speakers. A closed lid always takes priority.
+    allow_speakers: bool,
     /// Since when the contact of the socket is closed
     contact: Option<u64>,
     /// The headphones came out: silence without a fade
@@ -263,7 +274,7 @@ impl Player {
         let open = !(self.lid || self.away || self.asleep.is_some());
         let allowed = match a {
             Ask::Next | Ask::Prev => open || self.lid_keys && self.on,
-            Ask::Start { .. } | Ask::Go(_) | Ask::Toggle | Ask::Resume | Ask::Ready => open,
+            Ask::Start { .. } | Ask::PlayPicked(_) | Ask::Go(_) | Ask::Toggle | Ask::Resume | Ask::Ready => open,
             Ask::Seek(_) | Ask::SeekBy(_) | Ask::Ab => open,
             Ask::Pause | Ask::Sleep(_) => true,
             _ => {
@@ -280,12 +291,35 @@ impl Player {
         }
         self.settle(now, out);
     }
+    /// Accept controls from the jack only while the same plug is firmly seated.
+    /// A timer expiring during a click must win over the delayed play command.
+    pub fn headset(&mut self, now: u64, key: HeadsetKey, out: &mut Vec<Act>) {
+        let stops = self.stops;
+        self.clock(now);
+        if self.plug && !self.away && self.asleep.is_none() && self.stops == stops && self.queue.now().is_some() {
+            self.fails = 0;
+            match key {
+                HeadsetKey::PlayPause => self.on = !self.on,
+                HeadsetKey::Next => self.step(true),
+                // Three clicks always mean the preceding track, even after three seconds.
+                HeadsetKey::Previous if self.queue.back().is_some() => self.turn(),
+                HeadsetKey::Previous => self.seek(now, 0),
+            }
+        }
+        self.settle(now, out);
+    }
     fn obey(&mut self, now: u64, a: Ask) {
         match a {
             Ask::Start { songs, .. } if songs.is_empty() => {}
             Ask::Start { songs, at, from } => {
                 self.queue.start(songs, at, from);
                 if !self.queue.refused {
+                    self.turn();
+                    self.on = true;
+                }
+            }
+            Ask::PlayPicked(songs) => {
+                if self.queue.start_picked(songs) {
                     self.turn();
                     self.on = true;
                 }
@@ -418,12 +452,16 @@ impl Player {
             Fact::Plug(false) => {
                 self.contact = None;
                 if self.plug {
-                    self.stops = self.stops.wrapping_add(1);
-                }
-                if self.plug && self.on {
-                    self.on = false;
-                    self.cut = true;
-                    self.tell.push(Notice::PlugOut);
+                    // Even a plug put back before HOME returns must not restart the song.
+                    self.back = None;
+                    if self.pause_on_unplug() {
+                        self.stops = self.stops.wrapping_add(1);
+                        if self.on {
+                            self.on = false;
+                            self.cut = true;
+                            self.tell.push(Notice::PlugOut);
+                        }
+                    }
                 }
                 self.plug = false;
             }
@@ -762,6 +800,14 @@ impl Player {
     pub fn set_lid_keys(&mut self, on: bool) {
         self.lid_keys = on;
     }
+    /// Change what happens at the next unplug. Never start or stop by changing the setting.
+    pub fn set_pause_on_unplug(&mut self, pause: bool) {
+        self.allow_speakers = !pause;
+    }
+    /// The sound output and the other players must use the same rule as the queue.
+    pub fn pause_on_unplug(&self) -> bool {
+        self.lid || !self.allow_speakers
+    }
     /// The place to come back to
     pub fn place(&self) -> Option<(Id, u32)> {
         Some((self.queue.now()?, self.ms))
@@ -772,6 +818,7 @@ impl Player {
         self.clock(now);
         let resume = self.on;
         (loaded.contact, loaded.plug) = (self.contact, self.plug);
+        loaded.allow_speakers = self.allow_speakers;
         (loaded.timer, loaded.stops) = (self.timer, self.stops);
         (loaded.loud_at, loaded.told.quiet) = (self.loud_at, self.told.quiet);
         *self = loaded;

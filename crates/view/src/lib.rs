@@ -13,8 +13,11 @@ pub mod art;
 pub mod build;
 pub mod cdg;
 pub mod demo;
+mod encore;
 mod idle;
+mod mat;
 pub mod input;
+pub mod instrument;
 pub mod keys;
 pub mod kit;
 pub mod model;
@@ -89,6 +92,7 @@ pub struct View {
     /// The new picture while it is laid over the old one
     page: List,
     opening: Option<Opening>,
+    credits: Option<encore::Room>,
     began: bool,
     time: f64,
     /// The screens are off; milliseconds since anybody touched anything
@@ -109,6 +113,7 @@ pub struct View {
     stays: Option<model::Note>,
     line: (Option<usize>, f32),
     covers: Vec<u32>,
+    lifted: Option<u32>,
     /// What is known of the covers in sight, and seconds in which a new one still comes in
     arrived: (Print, f32),
     place: place::Place,
@@ -146,6 +151,7 @@ impl View {
             glass: Default::default(),
             page: List::default(),
             opening: None,
+            credits: None,
             began: false,
             time: 0.0,
             dark: false,
@@ -161,6 +167,7 @@ impl View {
             stays: None,
             line: (None, 1.0),
             covers: Vec::new(),
+            lifted: None,
             arrived: Default::default(),
             place: Default::default(),
             uploads: Vec::new(),
@@ -229,11 +236,19 @@ impl View {
         if self.guard.is_none() {
             spent::on(Part::Theme, || self.theme(m));
         }
-        let ready = m.ready(self.screens.theme.group());
+        let group = self.screens.theme.group();
+        let ready = m.ready(group) && art::records::bundle(group).is_none_or(|extra| m.ready(extra));
         let fading = self.savers && self.glass.iter().any(|g| g.old.is_some());
         self.savers = self.guard.is_some() || self.screens.savers() || times.near(self.idle) || fading;
         if self.opening.is_some() {
             return self.open(&w, i, ready, out);
+        }
+        if self.in_credits() && m.credits().playing.is_some() {
+            return self.room(&w, i, out);
+        }
+        if self.credits.take().is_some() {
+            self.screens.hand.ignore(i.now);
+            self.redraw();
         }
         if !ready && self.glass[0].shown.is_none() {
             // nothing to draw with yet
@@ -253,7 +268,7 @@ impl View {
     fn begin(&mut self, m: &dyn Model, out: &mut Vec<Intent>) {
         self.began = true;
         let opening = m.setting(Setting::Opening);
-        self.opening = (opening > 0).then(|| Opening::new(env!("CARGO_PKG_VERSION"), opening == 2));
+        self.opening = (opening > 0).then(|| Opening::new("", opening == 2));
         self.number = m.setting(Setting::Theme);
         self.screens.theme = (self.make)(self.number);
         self.loud.0 = Some(m.status().loud);
@@ -266,7 +281,7 @@ impl View {
     /// False while the screens are off. The first touch only switches them on.
     fn wake(&mut self, m: &dyn Model, i: &Input, times: &Times, out: &mut Vec<Intent>) -> bool {
         // somebody reads or watches without touching anything
-        let busy = self.opening.is_some() || self.screens.awake();
+        let busy = self.opening.is_some() || self.credits.is_some() || self.screens.awake();
         self.idle = if i.any() || busy { 0 } else { self.idle.saturating_add(i.dt) };
         let late = times.saver != u32::MAX && m.setting(Setting::Dim) > 0 && self.guard.is_none();
         let late = late && self.idle >= times.saver.saturating_add(idle::WAIT);
@@ -293,8 +308,8 @@ impl View {
     /// The saver on the upper screen. `None`: its pictures are not there yet, the pages stay.
     fn guarded(&mut self, w: &Moment, ms: u32, times: &Times, out: &mut Vec<Intent>) -> Option<Fresh> {
         let m = w.model;
+        let kind = Kind::of(m.setting(Setting::Saver))?;
         if self.guard.is_none() {
-            let kind = Kind::of(m.setting(Setting::Saver))?.fitting(m);
             if !kind.ready(m) {
                 return None;
             }
@@ -302,7 +317,9 @@ impl View {
             self.guard = Some(Guard::new(kind, old));
         }
         let g = self.guard.as_mut()?;
-        g.fit(Kind::of(m.setting(Setting::Saver))?.fitting(m), ms);
+        if kind != g.kind() && kind.ready(m) {
+            g.switch(kind);
+        }
         let fresh = g.step(w, ms, out);
         if fresh != Fresh::default() {
             self.letters.begin();
@@ -338,7 +355,11 @@ impl View {
             self.number = number;
             self.next = Some((self.make)(number)).filter(|t| t.group() != self.screens.theme.group());
         }
-        if self.next.as_ref().is_some_and(|t| m.ready(t.group())) {
+        if self
+            .next
+            .as_ref()
+            .is_some_and(|t| m.ready(t.group()) && art::records::bundle(t.group()).is_none_or(|g| m.ready(g)))
+        {
             if let Some(t) = self.next.take() {
                 self.screens.theme = t;
                 self.screens.refresh(m);
@@ -513,7 +534,7 @@ impl View {
         let settled = self.glass.iter().all(|g| g.old.is_none());
         spent::on(Part::Paints, || self.screens.uploads(m, settled, &mut self.uploads));
         if fresh != [false; 2] {
-            self.screens.covers(m, &mut self.covers);
+            self.lifted = self.screens.covers(m, &mut self.covers);
             self.place.keep(&self.screens, m);
         }
         let moving = fresh != [false; 2] || i.any();
@@ -592,7 +613,11 @@ impl View {
             }
             if self.loud.1 > 0 {
                 let t = (self.loud.1 as f32 / 150.0).min(1.0);
-                skin::volume(to, self.screens.theme.dress(), self.screens.corner.1, w.model.status().loud, t);
+                if self.screens.above() == Above::Cover {
+                    mat::volume(to, self.screens.theme.group(), w.model.status().loud, t);
+                } else {
+                    skin::volume(to, self.screens.theme.dress(), self.screens.corner.1, w.model.status().loud, t);
+                }
             }
             wait
         } else {
@@ -717,6 +742,9 @@ impl View {
         let wait = self.glass[0].wait.min(self.glass[1].wait);
         rest.min(kit::rest(wait)).min(self.screens.rest())
     }
+    pub fn in_credits(&self) -> bool {
+        self.screens.page == Page::Settings && self.screens.part == 1
+    }
     pub fn page(&self) -> Page {
         self.screens.page
     }
@@ -734,13 +762,21 @@ impl View {
     /// number: so many are for what the screens show now. The others can wait for the library, and the last one is a guess.
     pub fn groups(&self) -> (Vec<u16>, usize) {
         let mut g = Vec::with_capacity(8);
+        if self.credits.is_some() {
+            g.push(art::ENCORE);
+            // Leave the current theme resident for the return to Settings.
+            g.push(self.screens.theme.group());
+            return (g, 2);
+        }
         if self.opening.is_some() || !self.began {
             g.push(art::FACE);
         }
         if let Some(t) = &self.next {
             g.push(t.group());
+            g.extend(art::records::bundle(t.group()));
         }
         g.extend([self.screens.theme.group(), art::CRATES]);
+        g.extend(art::records::bundle(self.screens.theme.group()));
         for o in self.screens.out.iter().rev().chain(self.screens.goes_back()) {
             g.push(o.toy.group());
             g.extend_from_slice(o.toy.also());
@@ -771,6 +807,10 @@ impl View {
     /// Albums whose small covers are wanted, the most urgent first (what is seen, then where the flipping goes).
     pub fn covers(&self, out: &mut Vec<u32>) {
         out.extend_from_slice(&self.covers);
+    }
+    /// Track for which we may want a different jacket, after scrolling settles.
+    pub fn lifted(&self) -> Option<u32> {
+        self.lifted
     }
     /// False while the screens are switched off (START, or nobody touched anything for a while).
     pub fn lights(&self) -> bool {

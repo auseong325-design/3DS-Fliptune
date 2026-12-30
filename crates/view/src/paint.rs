@@ -228,18 +228,23 @@ impl Screens {
             }
             Above::Spectrum => {
                 let Meter { wave, bands, peaks, levels, .. } = &self.meter;
-                self.theme.spectrum(&mut p, at::SPECTRUM, &wave[0], &wave[1], bands, peaks, *levels);
+                let group = self.theme.group();
+                if m.setting(Setting::Upper) == 3 && art::records::panel(group, true).is_some() {
+                    crate::instrument::history(&mut p, group, &wave[0], &wave[1], *levels);
+                } else {
+                    self.theme.spectrum(&mut p, at::SPECTRUM, &wave[0], &wave[1], bands, peaks, *levels);
+                }
             }
-            Above::Cover => self.paint_cover(&mut p),
+            Above::Cover => crate::mat::draw(&mut p, self.theme.group(), &self.sleeve, self.louder),
             Above::Wheel => self.paint_way(&mut p),
             Above::Boxes => {
-                let dress = *self.theme.dress();
+                let dress = self.theme.rack();
                 if self.crates.draw(w, &dress, p.list, p.letters) {
                     p.wait = 0.0;
                 }
             }
             Above::One => {
-                let dress = *self.theme.dress();
+                let dress = self.theme.rack();
                 let rows = self.rows(m);
                 let moves = if rows.len(m) == rows.ups() {
                     // an empty box; the lower screen says what is missing
@@ -254,7 +259,11 @@ impl Screens {
                         _ => (r.name, p.words.songs(r.count)),
                     });
                     let album = row.and_then(|r| album_of(m, r.kind));
-                    self.crates.draw_one(w, &dress, album, name, &note, p.list, p.letters)
+                    let track = row.and_then(|r| match r.kind {
+                        Kind::Song(i) => m.track_jacket(i),
+                        _ => None,
+                    });
+                    self.crates.draw_one(w, &dress, album, track, name, &note, p.list, p.letters)
                 };
                 if moves {
                     p.wait = 0.0;
@@ -281,67 +290,14 @@ impl Screens {
         if self.page == Page::Play && matches!(self.above(), Above::Scene | Above::Cover | Above::Spectrum) {
             self.stuck.draw(&mut p, self.theme.group(), self.above());
         }
-        self.theme.status(&mut p, &status);
-        let corner = corner(&p.list.verts[from..]);
-        if corner != self.corner && self.above() == Above::Cover {
-            // the cover has to leave them their room
-            p.wait = 0.0;
+        if self.above() != Above::Cover {
+            self.theme.status(&mut p, &status);
+            self.corner = corner(&p.list.verts[from..]);
         }
-        self.corner = corner;
         if hides > 0.0 {
             self.paint_carry(w, p.list, p.letters, false);
         }
         p.wait
-    }
-    /// The cover as large as the screen is high, on the wall of the theme
-    fn paint_cover(&self, p: &mut Pen) {
-        const SIDE: f32 = 240.0;
-        const HIGH: f32 = 26.0;
-        let (d, now) = (self.theme.dress(), p.m.model.now());
-        let (w, h) = d.room.size();
-        p.list.blend(Blend::Solid);
-        p.list.sprite(&d.room, (400.0 - w) / 2.0, (240.0 - h) / 2.0, Rgba::WHITE, d.room_z);
-        p.list.blend(Blend::Alpha);
-        let left = 55.0;
-        for i in 0..8 {
-            // its shadow on both sides
-            let (dark, i) = (Rgba::BLACK.fade(0.26 * (1.0 - i as f32 / 8.0)), i as f32);
-            p.list.rect(Rect::new(left - 1.0 - i, 0.0, 1.0, SIDE), dark, 0.0);
-            p.list.rect(Rect::new(left + SIDE + i, 0.0, 1.0, SIDE), dark, 0.0);
-        }
-        let come = self.sleeve.fade;
-        for (face, t) in [(self.sleeve.before.filter(|_| come < 1.0), 1.0), (self.sleeve.face, come)] {
-            let Some(face) = face else { continue };
-            let r = Rect::new(left, 0.0, SIDE, SIDE);
-            if let Some((tex, uv)) = face.whole() {
-                let at = [(r.x, r.y), (r.x + r.w, r.y), (r.x, r.y + r.h), (r.x + r.w, r.y + r.h)];
-                p.list.quad(tex, Blend::Alpha, at, uv, [Rgba::WHITE.fade(t); 4], [0.0; 4]);
-                continue;
-            }
-            // the sleeve it has in the boxes
-            let name = if now.album_name.is_empty() { now.title } else { now.album_name };
-            crate::scene::crates::sleeve(p.list, p.letters, r, [0.0; 2], face.papers(), name, t);
-        }
-        // What the status says beyond its corners is read on the wall, not on the cover.
-        let right = left + SIDE;
-        for (x, end) in [(left, self.corner.0 + 6.0), (self.corner.1 - 6.0, right)] {
-            if x >= end || end <= left || x >= right {
-                continue;
-            }
-            // over the shadow beside it too
-            let (x, end) = (if x > left { x } else { x - 8.0 }, if end < right { end } else { end + 8.0 });
-            let wall = ft_draw::Sprite {
-                x: d.room.x + (x + (w - 400.0) / 2.0) as u16,
-                y: d.room.y + ((h - 240.0) / 2.0) as u16,
-                w: (end - x) as u16,
-                h: HIGH as u16,
-                ..d.room
-            };
-            p.list.sprite(&wall, x, 0.0, Rgba::WHITE, 0.0);
-            p.list.rect(Rect::new(x, HIGH, end - x, 1.0), Rgba::BLACK.fade(0.5), 0.0);
-            let side = if x < left { end } else { x - 1.0 };
-            p.list.rect(Rect::new(side, 0.0, 1.0, HIGH + 1.0), Rgba::BLACK.fade(0.5), 0.0);
-        }
     }
     /// The list the wheel goes through, or how far it has turned in the song
     fn paint_way(&mut self, p: &mut Pen) {
@@ -543,23 +499,48 @@ impl Screens {
         let (w, m) = (p.words, p.m.model);
         let rows = self.rows(m);
         let n = rows.len(m);
-        if self.page == Page::Search {
+        let buttons = self.above_rows(m, p.letters);
+        if self.page == Page::Search && buttons[0].is_none() {
             p.turned(GLASS, |p| self.theme.typed(p, &self.keyboard.text, false, false));
         } else {
             if let Some(d) = self.dial {
                 return self.paint_dial(p, &d);
             }
-            let (name, mut note) = title(m, &rows, w);
+            let (mut name, mut note) = title(m, &rows, w);
+            if self.page == Page::Search {
+                name.clone_from(&self.keyboard.text);
+                note.clear();
+            }
             if let Some(songs) = &self.asked {
-                note = w.given(songs.len());
+                if self.destination.is_some() {
+                    name = format!("{} · {}", w.put, songs.len());
+                    note.clear();
+                } else if self.picking {
+                    if w.kinds.contains(&name.as_str()) {
+                        note.clear();
+                    } else {
+                        note = name;
+                    }
+                    name = if songs.len() >= m.list_limit() {
+                        format!("{}/{}", songs.len(), m.list_limit())
+                    } else {
+                        w.trf("{0}곡 선택", "{0} selected", &[&songs.len()]) // tr: {0} is the number of selected songs
+                    };
+                } else {
+                    note = w.given(songs.len());
+                }
             }
             let mixes = self.plays_all(m).then(|| [self.feel(Thing::All), self.feel(Thing::Mix)]);
             // the name is worth more than how long it all takes
             let left = self.theme.places().rows[0].x;
-            let buttons = self.above_rows(m, p.letters);
             let first = buttons.iter().flatten().map(|b| b.1.x).reduce(f32::min);
             p.end = first.map(|x| x - 6.0);
             let room = first.unwrap_or(both_buttons(self.theme.places()).x) - left - 20.0;
+            if self.picking && p.letters.width(Font::Title, &name) as f32 + 8.0 > room {
+                // The count always survives narrow themes, long words and large type.
+                name.clear();
+                let _ = write!(name, "{}", self.asked.as_ref().map_or(0, Vec::len));
+            }
             if let Some(end) = note.find(" · ") {
                 let wide = p.letters.width(Font::Body, &note) as f32;
                 // `build::head` leaves out a note that takes more than its share: half of it says more than none
@@ -625,7 +606,7 @@ impl Screens {
                 let (name, note) = title(m, &rows, p.words);
                 // Preload the same lettering as the visible header, including narrow shelf names.
                 let mixes = self.plays_all(m).then(Default::default);
-                self.paint_head(&mut p, &name, &note, mixes, [None; 3]);
+                self.paint_head(&mut p, &name, &note, mixes, [None; 4]);
             }
             _ => {
                 // the chosen one first, then those around it
@@ -648,17 +629,18 @@ impl Screens {
         name: &str,
         note: &str,
         mixes: Option<[Feel; 2]>,
-        buttons: [Option<(Thing, Rect, &'static str)>; 3],
+        buttons: [Option<(Thing, Rect, &'static str)>; 4],
     ) {
         let (w, m) = (p.words, p.m.model);
-        p.letters.word = self.page == Page::Queue || p.words.kinds.contains(&name);
+        p.letters.word = self.picking || self.page == Page::Queue || p.words.kinds.contains(&name);
         // three keys leave little room, and the lit tab says it too
-        p.letters.spare = buttons[2].is_some();
+        p.letters.spare = !self.picking && (buttons[2].is_some() || mixes.is_some() && buttons[0].is_some());
         let places = self.theme.places();
         p.letters.beside = match (mixes.is_some(), &buttons) {
             (true, _) => beside(&[(w.all, places.all), (w.mix, places.mix)]),
-            (_, [Some(a), Some(b), Some(c)]) => beside(&[(a.2, a.1), (b.2, b.1), (c.2, c.1)]),
-            (_, [Some(a), Some(b), None]) => beside(&[(a.2, a.1), (b.2, b.1)]),
+            (_, [Some(a), Some(b), Some(c), Some(d)]) => beside(&[(a.2, a.1), (b.2, b.1), (c.2, c.1), (d.2, d.1)]),
+            (_, [Some(a), Some(b), Some(c), None]) => beside(&[(a.2, a.1), (b.2, b.1), (c.2, c.1)]),
+            (_, [Some(a), Some(b), None, None]) => beside(&[(a.2, a.1), (b.2, b.1)]),
             _ => beside(&[]),
         };
         self.theme.head(p, name, note, mixes);
@@ -673,7 +655,25 @@ impl Screens {
         }
         for (thing, at, name) in buttons.into_iter().flatten() {
             let on = thing == Thing::Clear && self.sure > 0 || thing == Thing::Save && self.told > 0;
-            self.theme.button(p, at, name, Feel { on, ..self.feel(thing) });
+            let off = thing == Thing::PlayPicked && self.asked.as_ref().is_none_or(Vec::is_empty);
+            let feel = Feel { on: on || thing == Thing::PlayPicked && !off, off, ..self.feel(thing) };
+            self.theme.button(p, at, name, feel);
+            if self.picking && name.is_empty() && matches!(thing, Thing::PlayPicked | Thing::Select) {
+                let (x, y) = at.middle();
+                let y = y + u32::from(feel.down && !off) as f32;
+                let ink = self.theme.dress().ink.fade(if off { 0.5 } else { 1. });
+                if thing == Thing::PlayPicked {
+                    for d in -5_i32..=5 {
+                        p.list.rect(Rect::new(x - 4., y + d as f32, (11 - 2 * d.abs()) as f32, 1.), ink, 0.);
+                    }
+                } else {
+                    for d in -4_i32..=4 {
+                        for v in [-d, d] {
+                            p.list.rect(Rect::new(x + v as f32 - 1., y + d as f32, 2., 1.), ink, 0.);
+                        }
+                    }
+                }
+            }
         }
         p.letters.beside = beside(&[]);
     }
@@ -714,7 +714,12 @@ impl Screens {
         let last = |i: &u32| *i == roll.chosen && carried != Some(*i);
         let order = seen.clone().filter(|i| !last(i) && carried != Some(*i)).chain(seen.clone().filter(last));
         for i in order.chain(carried) {
-            let Some(row) = rows.get(m, w, i) else { continue };
+            let Some(mut row) = rows.get(m, w, i) else { continue };
+            if let Kind::List(id) = row.kind {
+                if self.destination.is_some() {
+                    row.broken = !self.accepts(m, id);
+                }
+            }
             let mut at = Rect::new(field.x, field.y + roll.y(i), field.w, high);
             let mut feel = self.feel(Thing::Row(i));
             feel.chosen = i == roll.chosen;
@@ -778,9 +783,29 @@ impl Screens {
                 p.list.clip(p.clip);
             }
             let moves = p.page == Page::Queue;
-            let put = (feel.chosen && !moves || self.asked.is_some()).then(|| self.can_push(m, i));
+            if self.picking && !row.broken {
+                if let Kind::Song(id) = row.kind {
+                    let songs = self.asked.as_deref().unwrap_or_default();
+                    let order = songs.iter().position(|&song| song == id);
+                    let mut text = Short::default();
+                    let label = if let Some(index) = order {
+                        let _ = write!(text, "{}", index + 1);
+                        &*text
+                    } else {
+                        "+"
+                    };
+                    let width = if songs.len() >= 1000 { 40.0 } else { 32.0 };
+                    let slot = Rect::new(at.x, at.y + 1.0, width - 2.0, at.h - 2.0);
+                    let mark = Feel { on: order.is_some(), down: feel.down, ..Feel::default() };
+                    self.theme.small(p, slot, label, None, mark);
+                    at.x += width;
+                    at.w -= width;
+                }
+            }
+            let put = (!self.picking && (feel.chosen && !moves || self.asked.is_some())).then(|| self.can_push(m, i));
             let put = put.flatten();
-            let row = Row { pushed: put.map_or(row.pushed, |p| p.1), note: whose(m, rows.shelf, &row), ..row };
+            let pushed = !self.picking && put.map_or(row.pushed, |p| p.1);
+            let row = Row { pushed, note: whose(m, rows.shelf, &row), ..row };
             let push = put.filter(|_| feel.chosen && !moves);
             let push = push.map(|(_, on)| Push {
                 at: self.push_place(m, p.letters, at),
@@ -870,7 +895,9 @@ impl Screens {
                 }
                 // a button, not a value: nothing is filled
                 Line::Rescan(name) => self.theme.setting(p, at, w.music, &[name], 1, &[cell(0)]),
-                Line::Again(name, what) => self.theme.setting(p, at, name, &[what], 1, &[cell(0)]),
+                Line::Again(name, what) | Line::Credit(name, what, _) => {
+                    self.theme.setting(p, at, name, &[what], 1, &[cell(0)])
+                }
                 Line::Fact(name, value) => self.theme.fact(p, at, name, value),
             }
         }
@@ -1024,7 +1051,8 @@ impl Screens {
         p.list.clip(None);
     }
     /// Albums whose small covers are to be seen now or soon, the most urgent first
-    pub fn covers(&self, m: &dyn Model, out: &mut Vec<u32>) {
+    pub fn covers(&self, m: &dyn Model, out: &mut Vec<u32>) -> Option<u32> {
+        let mut track = None;
         out.clear();
         match self.above() {
             Above::Answers => {
@@ -1034,6 +1062,9 @@ impl Screens {
             Above::One => {
                 let row = self.rows(m).get(m, Self::words(m), self.roll().chosen);
                 out.extend(row.and_then(|r| album_of(m, r.kind)));
+                if let Some(Kind::Song(i)) = row.map(|r| r.kind) {
+                    track = Some(i);
+                }
             }
             Above::Drawer => self.drawer.covers(m, out),
             Above::Toy => {
@@ -1045,6 +1076,7 @@ impl Screens {
         }
         out.extend(m.now().album);
         self.crates.wants(out);
+        track
     }
 }
 /// The scale of the water clock; the minutes stand on a button of the theme, which the finger pushes up and down.

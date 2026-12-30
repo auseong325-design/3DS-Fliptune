@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "fliptune-app"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-codec",
@@ -38,11 +38,11 @@ dependencies = [
 
 [[package]]
 name = "ft-base"
-version = "1.1.0"
+version = "1.1.27"
 
 [[package]]
 name = "ft-books"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-image",
@@ -53,7 +53,7 @@ dependencies = [
 
 [[package]]
 name = "ft-chip"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-draw",
@@ -66,7 +66,7 @@ dependencies = [
 
 [[package]]
 name = "ft-codec"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-engine",
@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "ft-desk"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-chip",
@@ -97,7 +97,7 @@ dependencies = [
 
 [[package]]
 name = "ft-draw"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-text",
@@ -106,7 +106,7 @@ dependencies = [
 
 [[package]]
 name = "ft-drawer"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-image",
@@ -116,14 +116,14 @@ dependencies = [
 
 [[package]]
 name = "ft-dsp"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "libm",
 ]
 
 [[package]]
 name = "ft-ears"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-codec",
@@ -134,7 +134,7 @@ dependencies = [
 
 [[package]]
 name = "ft-engine"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-dsp",
@@ -143,7 +143,7 @@ dependencies = [
 
 [[package]]
 name = "ft-hostile"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-codec",
@@ -157,7 +157,7 @@ dependencies = [
 
 [[package]]
 name = "ft-image"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "libm",
@@ -165,7 +165,7 @@ dependencies = [
 
 [[package]]
 name = "ft-library"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-image",
@@ -176,7 +176,7 @@ dependencies = [
 
 [[package]]
 name = "ft-link"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-media",
@@ -184,7 +184,7 @@ dependencies = [
 
 [[package]]
 name = "ft-media"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-image",
@@ -195,7 +195,7 @@ dependencies = [
 
 [[package]]
 name = "ft-pack"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-image",
@@ -203,7 +203,7 @@ dependencies = [
 
 [[package]]
 name = "ft-pages"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-draw",
@@ -215,7 +215,7 @@ dependencies = [
 
 [[package]]
 name = "ft-photo"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-drawer",
@@ -224,7 +224,7 @@ dependencies = [
 
 [[package]]
 name = "ft-play"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-dsp",
@@ -234,7 +234,7 @@ dependencies = [
 
 [[package]]
 name = "ft-qr"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-drawer",
@@ -243,7 +243,7 @@ dependencies = [
 
 [[package]]
 name = "ft-shell"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-draw",
@@ -264,7 +264,7 @@ dependencies = [
 
 [[package]]
 name = "ft-soft"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-draw",
@@ -274,7 +274,7 @@ dependencies = [
 
 [[package]]
 name = "ft-songs"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-codec",
@@ -285,7 +285,7 @@ dependencies = [
 
 [[package]]
 name = "ft-table"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-books",
@@ -305,21 +305,21 @@ dependencies = [
 
 [[package]]
 name = "ft-text"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
 ]
 
 [[package]]
 name = "ft-toys"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "libm",
 ]
 
 [[package]]
 name = "ft-video"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-engine",
@@ -330,7 +330,7 @@ dependencies = [
 
 [[package]]
 name = "ft-view"
-version = "1.1.0"
+version = "1.1.27"
 dependencies = [
  "ft-base",
  "ft-draw",

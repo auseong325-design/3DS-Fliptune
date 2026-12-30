@@ -50,6 +50,16 @@ for kind, c in V.KINDS.items():
     still(f'FIR_{kind}', V.pine(c, 44, 6, snow), first and 1.4)
     still(f'LEAFY_{kind}', V.leafy(c, 42, 9, snow), first and 1.4)
     still(f'GRASS_{kind}', V.grass(c, 12))
+for k, tones in {
+        'SPRING': ((164,200,213),(255,209,198),(250,228,209)),
+        'BREEZE': ((76,155,198),(151,213,224),(251,246,204)),
+        'HARVEST': ((218,129,101),(255,208,135),(253,232,178)),
+        'ORBIT': ((37,42,79),(83,94,145),(178,147,176))}.items():
+    g.sprite('SKY_'+k,V.tint_sky(*tones),fmt='etc1',smooth=False)
+for name,p in [('BLOSSOM',V.blossom()),('MAPLE',V.maple()),('KITE',V.kite()),('SATURN',V.saturn())]:
+    still(name,p,1.4,.035)
+for k,inks in [('SPRING',((226,143,151),(249,194,187))),('HARVEST',((188,77,38),(245,154,52)))]:
+    still('LEAFY_'+k,V.leafy(dict(V.DAY,round=inks),42,9,False))
 g.sprite('FLOOR', V.floor(V.DAY), fmt='etc1', smooth=False)
 g.sprite('STRIP', V.strip().out(tooth=.03), fmt='etc1a4', smooth=False)
 for name, p in dict(SUN=V.sun(V.DAY, 'DAY'), MOON=V.moon(), CLOUD=V.cloud(V.DAY, 46, 5), CLOUD_PINK=V.cloud(V.EVENING, 40, 6),

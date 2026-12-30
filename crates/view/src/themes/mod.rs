@@ -5,6 +5,8 @@ use crate::{art, skin::Theme};
 use alloc::boxed::Box;
 use core::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
+pub mod year2027;
+pub mod year2027n;
 pub mod amp;
 pub mod arcade;
 pub mod berry;
@@ -66,6 +68,8 @@ pub const ALL: &[Entry] = &[
     // Themes introduced on 3DS
     Entry { id: "tube", name: ["유리관", "Glass Tube"], group: art::TUBE, make: tube::make },
     Entry { id: "clear", name: ["투명 케이스", "Clear Case"], group: art::CLEAR, make: clear::make },
+    Entry { id: "year2027", name: ["첫빛 2027", "Dawn 2027"], group: art::YEAR2027, make: year2027::make },
+    Entry { id: "year2027n", name: ["눈밤 2027", "Snowfall 2027"], group: art::YEAR2027N, make: year2027n::make },
 ];
 /// Pictures on the PC and tests show themes that are not finished as well; the app never does.
 static DRAFTS: AtomicBool = AtomicBool::new(false);

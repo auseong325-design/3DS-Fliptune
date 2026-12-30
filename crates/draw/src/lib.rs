@@ -93,6 +93,8 @@ impl Tex {
     pub const COVER_OLD: Tex = Tex(17);
     /// The sticky note on the upper screen of the player, 128x128
     pub const STUCK: Tex = Tex(18);
+    /// The one track currently pulled out on the song shelf. 19 and 20 are CD+G and band history.
+    pub const TRACK: Tex = Tex(21);
     /// Small covers, 128x128
     pub const SLEEVES: u16 = 64;
     pub const fn sleeve(slot: u16) -> Tex {
@@ -179,7 +181,7 @@ pub enum Fill {
     Letters { x: u16, y: u16, w: u16, h: u16, rows: alloc::vec::Vec<u8> },
     /// The whole picture, RGB565 in tiles
     Tiles(alloc::sync::Arc<alloc::vec::Vec<u8>>),
-    /// For `Tex::page`: a new empty picture, black or clear, in place of whatever was there. Sides are powers of two, 8 to 1024.
+    /// For an owned texture: a new empty picture, black or clear, in place of whatever was there. Sides are powers of two, 8 to 1024.
     /// `clear`: points are RGBA5551 instead of RGB565. `smooth`: right for what is not drawn at its own size.
     Make { w: u16, h: u16, clear: bool, smooth: bool },
     /// Tiles for a part of a picture that was made: `x`, `y`, `w`, `h` are multiples of 8

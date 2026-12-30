@@ -86,6 +86,8 @@ pub enum Pc<'a> {
     State {
         state: u8,
         controls: u8,
+        /// 0: legacy, 1..101: volume + 1, bit 7: muted, 127: no player mixer.
+        output: u8,
         serial: u8,
         ms: u32,
         length_ms: u32,

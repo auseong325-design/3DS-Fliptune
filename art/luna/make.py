@@ -87,16 +87,16 @@ def field(w, h, seed):
         return .43 + .15*math.sin(4.6*x+.25) + .04*math.sin(9*x)
     def near(x):
         return .38 - .16*math.cos(4.25*x-.53) + .03*math.sin(7*x)
-    for fn, colours in [(ridge, ('99bb79','7aa748','68914c')),
-                        (middle, ('c6e962','8bc044','5a9929')),
-                        (near, ('b8df35','7fbe1c','497f0b'))]:
+    for fn, colours in [(ridge, ('97b986','76a163','648b61')),
+                        (middle, ('cedd77','9db958','64953c')),
+                        (near, ('b2d952','79ac35','427825'))]:
         c0,c1,c2 = (np.array(rgb(c)) for c in colours)
         y,x = np.mgrid[:n*h, :n*w]
         x = x/(w*n)
         t = (y/(h*n) - np.vectorize(fn)(x[0]))
         shade = 0.06*np.sin(x*11+t*4) - .16*np.cos(x*6+t*3)
         if fn is middle:
-            shade += .09*np.sin(80*x+t*7) + .06*np.cos(33*x+t*6)
+            shade += .04*np.sin(78*x+t*7) + .045*np.cos(33*x+t*6)
         if fn is near:
             shade += .05*np.sin(16*x-t*5) - .055*np.cos(24*x+t*4)
         a = np.clip(t*2.2 + shade, 0, 1)[...,None]
@@ -118,10 +118,10 @@ def field(w, h, seed):
         y = rng.uniform(near(x),1.03)
         X, Y = x*w*n, y*h*n
         height = (y-near(x))**2 * rng.uniform(3,17)+1
-        c = rng.choice(['#98cb22','#82bb14','#579309','#b0d635','#c6df53'] if y < .7 else
-                       ['#488408','#7eb820','#639d0b','#97c738','#a5cf23','#54870e'])
+        c = rng.choice(['#92bd41','#87b846','#5e9c30','#bad259','#cfdf7b'] if y < .7 else
+                       ['#437624','#78ab39','#679629','#8fb642','#9fbe47','#508428'])
         d.line((X, Y, X+height*rng.uniform(-.25,.95), Y-height), c, rng.randint(1,2))
-    for i in range(w//4):
+    for i in range(w//6):
         x, y = rng.random(), rng.uniform(.54,.98)
         if y < near(x)+.06:
             continue
@@ -137,6 +137,37 @@ def meadow(w, h, seed):
         im.alpha_composite(cloud(seed+i, int(w*a), int(h*a*.72)), (int(w*x),int(h*y)))
     im.alpha_composite(field(w, h//2, seed), (0,h-h//2))
     return im
+
+
+def windprint():
+    # A small print from the same hillside, low down beside the fence.
+    im = meadow(384,384,36)
+    d = ImageDraw.Draw(im)
+    d.line([(0,359),(75,357),(186,307),(244,294),(248,282),(203,263),(207,254)],
+           '#b49f59',7)
+    d.polygon([(20,384),(171,314),(242,294),(243,283),(201,264),(206,251),
+               (209,251),(205,262),(257,281),(256,297),(188,322),(114,384)],'#edd584')
+    for x,y,w in [(217,248,6),(235,257,9),(260,268,12),(281,289,16),(266,320,23),(223,354,31)]:
+        d.line((x+w*.4,y-w*.35,x+w*1.5,y+w*.15),'#56812b',3)
+        d.rectangle((x,y-w,x+w//3,y),'#ac8755')
+        d.line((x,y-w,x,y),'#fff8db',max(1,w//8))
+    d.line([(218,245),(236,252),(262,261),(283,281),(269,308),(222,337)],'#ffeeba',3)
+    d.line([(218,246),(236,254),(262,265),(283,288),(269,317),(222,350)],'#92743f',2)
+    # A white windmill above the path. Compose at threefold scale for the smallest index cards.
+    d.polygon([(163,248),(174,155),(201,155),(215,250)], '#b6bac0')
+    d.polygon([(163,248),(174,155),(189,155),(185,247)], '#fffbed')
+    d.polygon([(167,160),(187,137),(208,160)], '#943823')
+    d.rectangle((179,220,192,246),'#585551')
+    d.rectangle((182,191,189,202),'#6d6a65')
+    for a in range(4):
+        sn,cs=math.sin(a*math.pi/2+.47),math.cos(a*math.pi/2+.47)
+        def at(x,y):
+            return (187+cs*x-sn*y,155+sn*x+cs*y)
+        d.polygon([at(19,0),at(25,-7),at(78,-16),at(78,0)], '#faf3d8')
+        d.line([at(0,0),at(80,0)],'#786453',4)
+        d.line([at(73,0),at(73,-15)],'#d0643f',4)
+    d.ellipse((180,148,194,162),'#853d29')
+    return im.resize((128,128),Image.Resampling.LANCZOS)
 
 
 def play_page():
@@ -213,14 +244,14 @@ def button(r, green, down):
     rad = np.hypot(xx,yy)
     tone = np.clip(.48-.46*yy/r-.19*xx/r,0,1)
     if green:
-        c = blend('27820e','89db17',tone)
+        c = blend('2f7c16','8ed02c',tone)
     else:
-        c = blend('093693','2279fb',tone)
+        c = blend('113f94','2881eb',tone)
     # The crescent at the lower edge is reflected skylight.
     c += np.clip((yy/r-.35)*1.6,0,1)[...,None] * (np.array([38,59,12]) if green else [5,38,64])
     c += np.clip((rad-r+6)/2,0,1)[...,None] * (light[...,None]*110-53)
-    shine = np.hypot(xx*.78,yy+r*.64)<r*.64
-    c += (255-c)*((.12+np.clip((-yy/r)*.41,0,.43))*shine)[...,None]
+    shine = np.clip((r*.64-np.hypot(xx*.78,yy+r*.64))/2.,0,1)
+    c += (255-c)*((.105+np.clip((-yy/r)*.36,0,.4))*shine)[...,None]
     mask = (d<=r-3.7)&(rad<=r-3.85)
     stop(mask, (c*(.78 if down else 1)).clip(0,255))
     im = Image.fromarray(a.astype('uint8'))
@@ -424,6 +455,10 @@ def kite():
     d.line([(110,12),(79,211)],'#ffe5b6',2)
     d.line([(12,65),(99,75),(180,85)],'#ffe7ad',2)
     d.polygon([(140,55),(151,45),(163,59),(152,70)],'#ffe9af')
+    # Folded seams and the thread over the repair.
+    d.line([(14,72),(78,208),(174,90)],'#cb4923',3)
+    for x,y in ((143,54),(151,49),(154,66),(158,60)):
+        d.line((x-1,y-2,x+2,y+1),'#aa5230',2)
     d.ellipse((94,71,105,82),'#734622')
     d.line([(98,76),(108,78)],'#ffde8c',3)
     return im.resize((48,56),Image.Resampling.LANCZOS)
@@ -575,7 +610,7 @@ def draw():
     desk(g)
     files(g)
     sky_art(g)
-    g.sprite('SLEEVE',meadow(128,128,36),fmt='rgb565')
+    g.sprite('SLEEVE',windprint(),fmt='rgb565')
     g.save()
 
 

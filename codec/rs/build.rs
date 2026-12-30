@@ -27,7 +27,7 @@ fn main() {
     // codec/render/build.sh makes it: build-app.sh for the console, `share` for all copies on a PC
     let ctr = env::var("TARGET").unwrap().starts_with("armv6k-nintendo-3ds");
     let shared = || {
-        let dir = PathBuf::from(env::var_os("HOME")?).join("ctr/codec/host/render");
+        let dir = PathBuf::from(env::var_os("HOME")?).join("ctr/codec/host/render-usf-v1");
         println!("cargo:rerun-if-changed={}", dir.join("librender.a").display());
         (cfg!(target_os = "linux") && env::var("TARGET") == env::var("HOST") && dir.join("librender.a").is_file())
             .then_some(dir)

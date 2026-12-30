@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Кола
 98188795	Scene	Сцэна
 2d744d74	Cover	Вокладка
 340bd0fa	Spectrum	Спектр
+918559b0	Spectrogram	Спектраграма
 cf44c376	Bass	Басы
 11a8c3ba	Treble	Высокія
 295ca464	Vocal	Вакал
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	Наперад на 5 с
 8075716e	Search	Пошук
 3afc8b1c	Screens off	Выключыць экраны
 ea86cb6b	Play on startup	Граць пры запуску
+6d399eb8	Pause on unplug	Паўза пры адлучэнні
+e8568dca	Headset remote	Пульт навушнікаў
 ce22a94c	Music	Музыка
 dbdf6da9	Rescan card	Перачытаць карту
 71d9be88	Toy leaflets	Пра цацкі
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	{0} выканаўца|{0} выканаўцы|{0
 1c2e4bb0	Too much for this 3DS: the sound skips	3DS не паспявае: гук перарываецца
 7205b718	No sound: restart the app	Няма гуку: перазапусціце праграму
 65e57abc	Paused: headphones unplugged	Паўза: навушнікі адлучаны
+ee30a704	Mic for buttons · No recording	Мікрафон для кнопак · Без запісу
+12a132e1	Headset remote unavailable.	Пульт навушнікаў недаступны.
 129b1184	Paused: closed without headphones	Паўза: кансоль закрыта без навушнікаў
 371743e5	Unpacking · {0}%	Распакоўка · {0}%
 7aa8ca53	Going to {0} · {1}%	Пераход да {0} · {1}%
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Краніце лінзу, каб зазір�
 85a7ef89	The last disc has the photos from the disposable camera	На апошнім дыску фота з камеры
 6ebfe114	{0} Hz  {1} dB	{0} Гц  {1} дБ
 b50fffad	Find PC	Знайсці ПК
+0832f58e	Pair PC	Спалучыць ПК
+216e86d7	Choose a PC	Выбраць ПК
+4333ef88	Compare the codes.	Зверце коды.
+ace2db44	Approve on the PC.	Пацвердзіце на ПК.
+4b5e8700	Saving pairing	Захаванне пары
+c50f5a23	A  Retry	A  Зноў
+b7f05159	A  Match	A  Супадаюць
+312da348	Not a PC link QR code.	Не QR-код для сувязі з ПК.
 05024610	Check PC address	Зверыць адрас ПК
 bfa0f815	PC address	Адрас ПК
 a2755184	Finding a PC	Пошук ПК
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	У пары з іншым ПК
 8111edb9	PC check failed	Збой праверкі ПК
 94ba738f	Link error	Збой сувязі
 fb9bec77	Wi-Fi setup	Налады Wi-Fi
-e49f9f1d	Open Fliptune on PC	Адкрыць Fliptune на ПК
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Падлучыць
+1c67847a	Listen	Чакаць 3DS
+f2476479	Pair SD	Звязаць SD
 6889b037	Same network as PC	Тая ж сетка, што і на ПК
 fe0a355a	Enter PC address	Увесці адрас ПК
 08a4a8a1	Check paired PC	Праверыць ПК у пары
 eff1bcbd	Then, on the PC	На ПК пасля злучэння
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Сінхранізацыя файлаў
 4bc1c654	Wake PC	Абудзіць ПК
 f9fe4959	Restart Fliptune	Перазапусціць Fliptune
 8a09d020	Restart PC app	Перазапуск на ПК
@@ -398,11 +409,9 @@ fed499df	Check SD card	Праверыць SD
 22d7b86d	Reading pairing	Чытанне даных пары
 f1132893	Paired PC	ПК у пары
 d9ee79f0	Same network	Тая ж сетка
-9725d225	PC · Connect	ПК · Connect
 551dfce9	3DS · Drawer	3DS · Шуфляда
 57ad8996	Tap the router	Краніце роўтар
 8d26e267	Tap Connect	Краніце «Злучыць»
-4fbe3254	Open PC app	Fliptune на ПК
 4799fe2c	Put SD in PC	Уставіць SD у ПК
 d98cfe06	SD back in 3DS	SD назад у 3DS
 f99456db	Turn 3DS on	Уключыць 3DS
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/с
 a981dd11	Comparing lists	Зверка спісаў
 20db550d	Waiting for files	Чаканне файлаў
 53107237	Song missing	Песня адсутнічае
-1d2ead66	PC app · Connect	На ПК · Connect
 dfc1a913	Now playing	Цяпер грае
 e0c1e7b6	Turn on sharing	Уключыць перадачу
 51303b8e	No song	Няма песні
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	Грае музыку з карты SD
 e0a01031	Typeface	Шрыфт
 c687d808	Dots	Кропкі
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Новая пласцінка · Налады / Гук
+fa98ae58	Stop	Стоп
+c456e66d	Random	Выпадкова
+37502d68	Credits Room	Зала тытраў
+449dec83	E  All together	E  Усе разам
+b1efa2bc	A  Electric piano	A  Электрапіяніна
+3d046676	B  Guitar & cello	B  Гітара і віяланчэль
+458a93f5	C  Clarinet	C  Кларнет
+3466cce6	D  Synth & chip	D  Сінт і чып
+3f6b8706	F  Music box solo	F  Музычная шкатулка
+cb0c3dee	Thank you for listening.	Дзякуй, што слухалі.
+0f5fd2d6	Keep listening :)	Слухайце і надалей :)
+60d13910	Created by	Аўтар
+eaacb5da	Title	Назва
+a09d829a	A Light Left On	Агеньчык у цемры
+521acec4	System	Сістэма
+bb2e7917	Video	Відэа
+2388c6fc	Fonts	Шрыфты
+681e6913	Select	Выбраць
+cfd9f316	{0} selected	Выбрана {0}

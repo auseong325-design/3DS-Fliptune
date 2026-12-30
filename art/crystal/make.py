@@ -197,9 +197,9 @@ def key(w, h, kind, down=False):
         paint(m, d-1.6, mix(rgb(0x659bc4), rgb(WHITE), fac))
         paint(m, d-3., mix(rgb(0x266d9d), rgb(WHITE), .59+.47*light))
     if blue:
-        face = mix(rgb(0x023f80), rgb(0x16aeef), .4+v*.63+.25*u)
+        face = mix(rgb(0x164670), rgb(0x4aa4cf), .4+v*.63+.25*u)
         if big:
-            paint(face, np.exp(-((u-.14)**2*3+(v-.69)**2*18))*.64, 0x86faff)
+            paint(face, np.exp(-((u-.14)**2*3+(v-.69)**2*18))*.4, 0xb6ecfb)
     else:
         face = mix(rgb(0xf8fdff), rgb(0xc5e4f8), .34+v*.52+u*.1)
     if kind == 'slot':
@@ -210,7 +210,7 @@ def key(w, h, kind, down=False):
         face = mix(rgb(0x76c7fa), rgb(0xe3f8ff), .68+.64*v)
     if kind not in ('plate', 'slot'):
         split = v + .08 - (.19*u*u if big else .03*u)
-        paint(face, (.5-split*h/2).clip(0, 1) * (.15-.28*v).clip(.14, .55), WHITE)
+        paint(face, (.5-split*h/2).clip(0, 1) * (.116-.22*v).clip(.10, .45), WHITE)
     if kind in ('active', 'dark'):
         face *= [.74,.72,.87]
     if down:
@@ -303,11 +303,13 @@ def sleeve(n=128):
 
     # the rim: narrow cuts like the milled edge of a coin
     ring = band(r, 53, 60)
-    face(ring, .5 + .42*np.cos(way*48) * np.cos(way + 2.36))
+    face(ring, .5 + .37*np.cos(way*32) * np.cos(way + 2.36))
+    # A fine secondary bevel refracts light back onto each point.
+    face(band(r,48.5,51),.54+.37*np.cos(way*16+.1)*np.cos(way+2.36))
     paint(a, np.clip(1.2 - abs(r - 52), 0, 1) * .55, WHITE)
     paint(a, np.clip(1.2 - abs(r - 61), 0, 1) * .4, 0x04305f)
-    points(8, np.pi/8, 45., 26.)
-    points(8, 0., 51., 21.)
+    points(8, np.pi/8, 46., 30.)
+    points(8, 0., 50., 23.)
     # the button: eight faces that fall away from a flat middle
     k = np.round(way / (np.pi/4)) * np.pi/4
     d = r*np.cos(way - k)
@@ -337,8 +339,8 @@ def profile(at, stops):
 
 
 def brass(d):
-    return profile(d, [(-1,0x673314),(-.9,0xd78b33),(-.73,0xf1bd61),(-.48,0xffeb9a),
-                       (-.39,0xfff9d2),(-.24,0xffdb74),(.07,0xe8a849),(.42,0xb96a1c),
+    return profile(d, [(-1,0x694225),(-.9,0xba8346),(-.73,0xd9ab62),(-.48,0xf2d894),
+                       (-.39,0xffefc6),(-.24,0xf1d086),(.07,0xd3a55e),(.42,0xa77037),
                        (.7,0x833c0f),(.86,0x552e1c),(.96,0xdd993d),(1,0x93521f)])
 
 
@@ -380,7 +382,7 @@ def peg():
     paint(a,2.4-np.hypot(x-4.5,y-5.3),0x542605)
     paint(a,2.5-d,0x693417)
     paint(a,1.8-d,0xffd36b)
-    paint(a,1.7-np.hypot(x-3.7,y-2.9),0xffffee)
+    paint(a,1.35-np.hypot(x-3.6,y-2.75),0xfff3cf)
     return np.dstack((a,np.maximum(shadow,np.clip(3.4-np.hypot(x-4.5,y-4.4),0,1))))
 
 
@@ -389,7 +391,7 @@ def tine():
     d = -cut(x-6,y-14,9,28,1.5)
     steel = profile(x, [(1,0x273346),(2,0x8cabbf),(3,0xfdfdf5),(4,0xdce6ed),
                         (8,0x8aa9be),(9,0x63718a),(10,0x152234)])
-    steel *= (.9 + .19*np.sin(y*.26)+.07*np.cos(y*1.59))[...,None]
+    steel *= (.89 + .15*np.sin(y*.26)+.023*np.cos(y*1.59))[...,None]
     a = np.zeros_like(steel)+rgb(0x171f2e)
     paint(a,d+.5,steel.clip(0,1))
     paint(a,band(y,0,2)*band(x,2,10),0xfff6e1)
@@ -486,8 +488,12 @@ def wall():
         paint(a,inside*band(dx,-8,8),brass(-v/28))
         for k,c in [(-8,0x8e551c),(-7,0xfff7b0),(-4,0xab651c),(0,0xffdf82),(5,0x87461e),(7,0xffefaf)]:
             paint(a,inside*band(dx,k,k+1),c)
-    for k in (89,102,160,214,246,304):
-        paint(a,inside*band(x,k,k+1)*.23,0xa16133)
+    # Twenty tracks share their centres with the moving pins and tongues.
+    # Texture extends eight pixels to the left of the physical display.
+    for k in range(92,321,12):
+        strip=inside*band(v,-25,12)
+        paint(a,strip*band(x,k-1,k)*.20,0x85532a)
+        paint(a,strip*band(x,k,k+1)*.14,0xffedd0)
     paint(a,29-np.hypot((x-330)*3.7,v),brass(-v/28))
     paint(a,24-np.hypot((x-330)*4,v),brass(v/28))
     # Bright lip, shadow of the comb and the two winding bearings.

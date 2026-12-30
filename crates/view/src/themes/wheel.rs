@@ -729,43 +729,7 @@ impl Theme for Wheel {
         peaks: &[u8; 24],
         levels: [u8; 2],
     ) {
-        build::behind(p.list, &a::WALL, 0.);
-        // Two silver traces over the dark LCD. The level ladders are independently driven.
-        p.list.shade(Rect::new(24., 28., 344., 65.), Rgba::hex(0x172f49), Rgba::hex(0x375e7d), 0.);
-        let ice = Rgba::hex(0x82d5ff);
-        for (j, points) in [left, right].into_iter().enumerate() {
-            let x = 31. + j as f32 * 169.;
-            let r = Rect::new(x, 34., 159., 34.);
-            for k in 1..8 {
-                bar(p.list, Rect::new(x + k as f32 * 20., 34., 1., 34.), ice.fade(0.17));
-            }
-            bar(p.list, Rect::new(x, 51., 159., 1.), ice.fade(0.28));
-            build::wave(r, points).for_each(|v| bar(p.list, v, PALE));
-            for k in 0..18 {
-                let a = (levels[j] as f32 * (18. / 255.) - k as f32).clamp(0., 1.);
-                bar(p.list, Rect::new(x + 16. + k as f32 * 8., 76., 6., 9.), INK.mix(ice, a));
-            }
-            label(p, Font::Bold, Rect::new(x, 70., 14., 20.), Align::Left, PALE, ["L", "R"][j]);
-        }
-        // Same twenty-four columns as the audio analyser, with a held peak on each.
-        let foot = 208.;
-        const N: usize = 18;
-        for i in 0..24 {
-            let x = 29. + 14. * i as f32;
-            let n = build::lit(bands[i], N);
-            let peak = build::lit(peaks[i], N);
-            let cell = |lo: usize, hi: usize| Rect::new(x, foot - hi as f32 * 6., 11., (hi - lo) as f32 * 6.);
-            bar(p.list, cell(0, N), RULE);
-            if n > 0 {
-                bar(p.list, cell(0, n), LIVE);
-            }
-            if peak > 0 {
-                bar(p.list, cell(peak - 1, peak), INK);
-            }
-        }
-        for k in 1..N {
-            bar(p.list, Rect::new(29., foot - k as f32 * 6., 334., 1.), PALE);
-        }
+        crate::instrument::analyser(p, self.group(), left, right, bands, peaks, levels);
     }
     fn wheel(&mut self, p: &mut Pen, (x, y): (f32, f32), radius: f32, hub: f32, angle: f32, feel: [Feel; 5]) {
         let mid = (radius + hub) * 0.5;

@@ -156,9 +156,19 @@ static void vblank(void) { for (int i = 0; i < 2; i++) { pending[i] = false; if 
 void gspWaitForEvent(GSPGPU_Event id, bool next) { (void)next; if (!chip_no_vblank && (id == GSPGPU_EVENT_VBlank0 || id == GSPGPU_EVENT_VBlank1)) vblank(); }
 GSPGPU_Event gspWaitForAnyEvent(void) { vblank(); return GSPGPU_EVENT_VBlank0; }
 bool gspIsPresentPending(unsigned screen) { return pending[screen]; }
+static unsigned start_black;
+unsigned chip_black_screens(void) { return start_black; }
 bool gspPresentBuffer(unsigned screen, unsigned swap, const void *a, const void *b, u32 stride, u32 mode)
 {
     (void)swap;
+    if (start_black != 3 && screen < 2) {
+        unsigned n = (screen == GFX_TOP ? 400 : 320) * stride;
+        if (a && chip_piece((uintptr_t)a) >= n) {
+            unsigned i = 0;
+            while (i < n && ((const u8 *)a)[i] == 0) ++i;
+            if (i == n) start_black |= 1u << screen;
+        }
+    }
     chip_shown(screen, (uintptr_t)a, (uintptr_t)b, stride, mode);
     bool was = pending[screen];
     pending[screen] = true;

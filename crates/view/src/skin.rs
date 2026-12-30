@@ -246,6 +246,16 @@ pub trait Theme: Send {
     fn scene(&mut self) -> &mut dyn Scene;
     /// Boxes, background and labels for choosing records
     fn dress(&self) -> &Dress;
+    /// Display cases have their own horizon, lighting and floor. A playback scene cannot bleed through.
+    fn rack(&self) -> Dress {
+        let mut d = *self.dress();
+        if let Some(room) = crate::art::records::panel(self.group(), false) {
+            d.room = room;
+            d.ground = 89.0;
+            d.room_z = 11.0;
+        }
+        d
+    }
 
     /// Everything that lies still under the other things, for each page
     fn ground(&mut self, p: &mut Pen, page: Page);
@@ -598,8 +608,8 @@ pub fn thumb(l: &mut List, number: i32, at: Rect, there: bool) {
 }
 /// Where the print of a theme lies on the sheet with all of them: four in a row
 fn print(number: i32) -> Sprite {
-    let n = number.clamp(0, 27) as u16;
-    Sprite { tex: crate::art::thumbs::ALL, x: 64 * (n % 4), y: 36 * (n / 4), w: 51, h: 32, scale: 1 }
+    let n = number.clamp(0, 31) as u16;
+    Sprite { tex: crate::art::thumbs::ALL, x: 64 * (n % 4), y: 32 * (n / 4), w: 51, h: 32, scale: 1 }
 }
 /// The bar of the volume while the slider moves, on the theme's label, between the clock and the battery where no theme shows
 /// anything; `signs`: where the signs left of the battery begin. `loud`: 0 to 63; `t`: how much of it is to be seen. All cells have the same size and distance, whatever the volume.
@@ -623,6 +633,18 @@ pub fn volume(l: &mut List, d: &Dress, signs: f32, loud: u8, t: f32) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn all_prints_have_room_and_the_new_pair_stays_together() {
+        let list = offers();
+        let end = &list[list.len() - 2..];
+        assert_eq!(theme(end[0].0).group(), crate::art::YEAR2027);
+        assert_eq!(theme(end[1].0).group(), crate::art::YEAR2027N);
+        for (id, _) in list {
+            let thumb = print(id);
+            assert!((0..32).contains(&id));
+            assert!(thumb.x + thumb.w <= 256 && thumb.y + thumb.h <= 256);
+        }
+    }
     /// Whoever adds a theme also makes its small picture: `tools/thumbs.py`
     #[test]
     fn every_theme_has_its_print() {

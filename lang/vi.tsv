@@ -147,6 +147,7 @@ ce27a3e0	Wheel	Vòng xoay
 98188795	Scene	Cảnh
 2d744d74	Cover	Bìa
 340bd0fa	Spectrum	Phổ âm
+918559b0	Spectrogram	Phổ âm
 cf44c376	Bass	Trầm
 11a8c3ba	Treble	Cao
 295ca464	Vocal	Giọng
@@ -183,6 +184,8 @@ feb2028f	Forward 5 s	Tới 5 giây
 8075716e	Search	Tìm
 3afc8b1c	Screens off	Tắt màn hình
 ea86cb6b	Play on startup	Phát khi mở máy
+6d399eb8	Pause on unplug	Tạm dừng khi rút
+e8568dca	Headset remote	Nút tai nghe
 ce22a94c	Music	Nhạc
 dbdf6da9	Rescan card	Quét lại thẻ
 71d9be88	Toy leaflets	Hướng dẫn đồ chơi
@@ -269,6 +272,8 @@ fdf57905	{0} artist|{0} artists	{0} nghệ sĩ
 1c2e4bb0	Too much for this 3DS: the sound skips	Tệp quá nặng cho 3DS này, âm thanh bị ngắt
 7205b718	No sound: restart the app	Mất tiếng: mở lại ứng dụng
 65e57abc	Paused: headphones unplugged	Tạm dừng vì đã rút tai nghe
+ee30a704	Mic for buttons · No recording	Dùng mic nhận nút · Không ghi âm
+12a132e1	Headset remote unavailable.	Không dùng được nút tai nghe.
 129b1184	Paused: closed without headphones	Tạm dừng: gập máy khi không có tai nghe
 371743e5	Unpacking · {0}%	Đang giải nén · {0}%
 7aa8ca53	Going to {0} · {1}%	Đang tới {0} · {1}%
@@ -352,6 +357,14 @@ ded6bd62	Tap a lens to look inside	Chạm thấu kính để nhìn vào trong
 85a7ef89	The last disc has the photos from the disposable camera	Đĩa cuối có ảnh chụp từ máy ảnh
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Tìm PC
+0832f58e	Pair PC	Ghép đôi PC
+216e86d7	Choose a PC	Chọn PC
+4333ef88	Compare the codes.	Đối chiếu mã.
+ace2db44	Approve on the PC.	Phê duyệt trên PC.
+4b5e8700	Saving pairing	Đang lưu ghép đôi
+c50f5a23	A  Retry	A  Thử lại
+b7f05159	A  Match	A  Trùng khớp
+312da348	Not a PC link QR code.	Không phải QR kết nối PC.
 05024610	Check PC address	Kiểm tra địa chỉ PC
 bfa0f815	PC address	Địa chỉ PC
 a2755184	Finding a PC	Đang tìm PC
@@ -378,16 +391,14 @@ b2741042	Pairing mismatch	Đã ghép với PC khác
 8111edb9	PC check failed	Không xác minh được PC
 94ba738f	Link error	Lỗi kết nối
 fb9bec77	Wi-Fi setup	Cài Wi-Fi
-e49f9f1d	Open Fliptune on PC	Mở Fliptune trên PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Kết nối
+1c67847a	Listen	Chờ 3DS
+f2476479	Pair SD	Ghép thẻ SD
 6889b037	Same network as PC	Cùng mạng với PC
 fe0a355a	Enter PC address	Nhập địa chỉ PC
 08a4a8a1	Check paired PC	Kiểm tra PC đã ghép
 eff1bcbd	Then, on the PC	Trên PC sau khi kết nối lại
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Đồng bộ tệp
 4bc1c654	Wake PC	Đánh thức PC
 f9fe4959	Restart Fliptune	Mở lại Fliptune
 8a09d020	Restart PC app	Mở lại ứng dụng PC
@@ -397,11 +408,9 @@ fed499df	Check SD card	Kiểm tra thẻ SD
 22d7b86d	Reading pairing	Đọc dữ liệu ghép đôi
 f1132893	Paired PC	PC đã ghép
 d9ee79f0	Same network	Cùng mạng
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Ngăn kéo
 57ad8996	Tap the router	Chạm bộ định tuyến
 8d26e267	Tap Connect	Chạm Kết nối
-4fbe3254	Open PC app	Mở ứng dụng PC
 4799fe2c	Put SD in PC	Cắm SD vào PC
 d98cfe06	SD back in 3DS	Lắp lại SD vào 3DS
 f99456db	Turn 3DS on	Bật 3DS
@@ -421,7 +430,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	So sánh danh sách
 20db550d	Waiting for files	Đang chờ tệp
 53107237	Song missing	Thiếu bài hát
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Đang phát
 e0c1e7b6	Turn on sharing	Bật chia sẻ
 51303b8e	No song	Không có bài
@@ -847,3 +855,23 @@ aef4c25e	Plays the music on your SD card	Phát nhạc trên thẻ SD
 e0a01031	Typeface	Phông chữ
 c687d808	Dots	Điểm ảnh
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Đĩa mới · Cài đặt / Âm thanh
+fa98ae58	Stop	Dừng
+c456e66d	Random	Ngẫu nhiên
+37502d68	Credits Room	Phòng ghi công
+449dec83	E  All together	E  Cùng hòa tấu
+b1efa2bc	A  Electric piano	A  Piano điện
+3d046676	B  Guitar & cello	B  Ghi-ta và cello
+458a93f5	C  Clarinet	C  Clarinet
+3466cce6	D  Synth & chip	D  Synth và chip
+3f6b8706	F  Music box solo	F  Hộp nhạc
+cb0c3dee	Thank you for listening.	Cảm ơn bạn đã lắng nghe.
+0f5fd2d6	Keep listening :)	Tiếp tục nghe nhé :)
+60d13910	Created by	Tác giả
+eaacb5da	Title	Tên bài
+a09d829a	A Light Left On	Ánh đèn còn sáng
+521acec4	System	Hệ thống
+bb2e7917	Video	Điện ảnh
+2388c6fc	Fonts	Phông chữ
+681e6913	Select	Chọn
+cfd9f316	{0} selected	Đã chọn {0}

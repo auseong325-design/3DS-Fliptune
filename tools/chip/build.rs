@@ -58,7 +58,15 @@ fn main() {
     let mut sources = vec![root.join("app/csrc/gfx.c"), root.join("probe/csrc/gpu.c"), out.join("programs.s")];
     sources.extend(files(&root.join("tools/chip/csrc"), &[]));
     sources.extend(files(&ctru.join("source/gpu"), &["gpu.c", "gx.c", "shaderProgram.c", "shbin.c"]));
-    sources.extend(files(&ctru.join("source"), &["gfx.c"]));
+    let lcd = ctru.join("source/gfx.c");
+    let black = out.join("first_black.c");
+    println!("cargo:rerun-if-changed={}", lcd.display());
+    run(Command::new("patch")
+        .args(["-s", "-F0", "-o"])
+        .arg(&black)
+        .arg(lcd)
+        .arg(root.join("app/csrc/first-black.patch")));
+    sources.push(black);
     sources.extend(files(&ctru.join("source/util/decompress"), &["decompress.c"]));
     sources.extend(files(&citro.join("source"), &[]));
     sources.extend(files(&citro.join("source/maths"), &[]));

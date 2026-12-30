@@ -155,6 +155,7 @@ ce27a3e0	Wheel	Wiel
 98188795	Scene	Scène
 2d744d74	Cover	Hoes
 340bd0fa	Spectrum	Spectrum
+918559b0	Spectrogram	Spectrogram
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Hoge tonen
 295ca464	Vocal	Stem
@@ -191,6 +192,8 @@ feb2028f	Forward 5 s	5 s vooruit
 8075716e	Search	Zoeken
 3afc8b1c	Screens off	Scherm uit
 ea86cb6b	Play on startup	Afspelen bij opstarten
+6d399eb8	Pause on unplug	Pauze bij loskoppelen
+e8568dca	Headset remote	Headsetknoppen
 ce22a94c	Music	Muziek
 dbdf6da9	Rescan card	Kaart opnieuw lezen
 71d9be88	Toy leaflets	Speelgoedfolders
@@ -277,6 +280,8 @@ fdf57905	{0} artist|{0} artists	{0} artiest|{0} artiesten
 1c2e4bb0	Too much for this 3DS: the sound skips	Geluid hapert: 3DS overbelast
 7205b718	No sound: restart the app	Geen geluid: app herstarten
 65e57abc	Paused: headphones unplugged	Pauze: koptelefoon los
+ee30a704	Mic for buttons · No recording	Microfoon voor knoppen · Geen opname
+12a132e1	Headset remote unavailable.	Headsetknoppen niet beschikbaar.
 129b1184	Paused: closed without headphones	Pauze: dichtgeklapt zonder koptelefoon
 371743e5	Unpacking · {0}%	Uitpakken · {0}%
 7aa8ca53	Going to {0} · {1}%	Naar {0} · {1}%
@@ -360,6 +365,14 @@ ded6bd62	Tap a lens to look inside	Tik op een lens om erin te kijken
 85a7ef89	The last disc has the photos from the disposable camera	Op de laatste schijf staan de foto’s van de camera
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Pc zoeken
+0832f58e	Pair PC	Pc koppelen
+216e86d7	Choose a PC	Kies een pc
+4333ef88	Compare the codes.	Vergelijk de codes.
+ace2db44	Approve on the PC.	Keur goed op de pc.
+4b5e8700	Saving pairing	Koppeling opslaan
+c50f5a23	A  Retry	A  Opnieuw
+b7f05159	A  Match	A  Gelijk
+312da348	Not a PC link QR code.	Geen QR voor pc-koppeling.
 05024610	Check PC address	Pc-adres controleren
 bfa0f815	PC address	Pc-adres
 a2755184	Finding a PC	Pc zoeken…
@@ -386,16 +399,14 @@ b2741042	Pairing mismatch	Andere pc gekoppeld
 8111edb9	PC check failed	Pc-controle mislukt
 94ba738f	Link error	Netwerkfout
 fb9bec77	Wi-Fi setup	Wifi instellen
-e49f9f1d	Open Fliptune on PC	Fliptune op pc openen
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Verbinding
+1c67847a	Listen	Wacht op 3DS
+f2476479	Pair SD	SD koppelen
 6889b037	Same network as PC	Zelfde netwerk als de pc
 fe0a355a	Enter PC address	Pc-adres invoeren
 08a4a8a1	Check paired PC	Gekoppelde pc controleren
 eff1bcbd	Then, on the PC	Na verbinding op de pc
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Bestandssynchronisatie
 4bc1c654	Wake PC	Pc wekken
 f9fe4959	Restart Fliptune	Fliptune herstarten
 8a09d020	Restart PC app	Pc-app herstarten
@@ -405,11 +416,9 @@ fed499df	Check SD card	SD-kaart controleren
 22d7b86d	Reading pairing	Koppeling lezen…
 f1132893	Paired PC	Gekoppelde pc
 d9ee79f0	Same network	Zelfde netwerk
-9725d225	PC · Connect	Pc · Connect
 551dfce9	3DS · Drawer	3DS · Lade
 57ad8996	Tap the router	Tik op de router
 8d26e267	Tap Connect	Tik op “Verbinden”
-4fbe3254	Open PC app	Pc-app openen
 4799fe2c	Put SD in PC	SD-kaart in de pc
 d98cfe06	SD back in 3DS	SD terug in de 3DS
 f99456db	Turn 3DS on	3DS aanzetten
@@ -429,7 +438,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Lijsten vergelijken…
 20db550d	Waiting for files	Wachten op bestanden…
 53107237	Song missing	Nummer ontbreekt
-1d2ead66	PC app · Connect	Pc-app · Connect
 dfc1a913	Now playing	Speelt nu
 e0c1e7b6	Turn on sharing	Delen aanzetten
 51303b8e	No song	Geen nummer
@@ -855,3 +863,23 @@ aef4c25e	Plays the music on your SD card	Muziek van de SD-kaart afspelen
 e0a01031	Typeface	Lettertype
 c687d808	Dots	Pixels
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Nieuwe plaat · Opties / Geluid
+fa98ae58	Stop	Stoppen
+c456e66d	Random	Willekeurig
+37502d68	Credits Room	Aftitelingskamer
+449dec83	E  All together	E  Allemaal samen
+b1efa2bc	A  Electric piano	A  Elektrische piano
+3d046676	B  Guitar & cello	B  Gitaar en cello
+458a93f5	C  Clarinet	C  Klarinet
+3466cce6	D  Synth & chip	D  Synth en chip
+3f6b8706	F  Music box solo	F  Speeldoos
+cb0c3dee	Thank you for listening.	Dank voor het luisteren.
+0f5fd2d6	Keep listening :)	Blijf luisteren :)
+60d13910	Created by	Gemaakt door
+eaacb5da	Title	Titel
+a09d829a	A Light Left On	Er brandt nog een licht
+521acec4	System	Het systeem
+bb2e7917	Video	Video
+2388c6fc	Fonts	Lettertypen
+681e6913	Select	Kies
+cfd9f316	{0} selected	{0} gekozen

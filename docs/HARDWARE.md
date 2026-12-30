@@ -90,7 +90,7 @@
 | HOME | T/apt.c:813–832. 절전 일시 금지 → ONSUSPEND → VRAM 저장·화면 전달 → DSP sleep → GPU 권리 반납 → HOME → 대기. 훅 전에 큐를 비울 시간이 보장되지 않는다. 훅에서 새 작업 차단·출력 정지 요청·조명 복원. GPU를 건드리는 스레드는 하나만 둔다. |
 | 돌아옴·닫기 | T/apt.c:647–699,371–391. 속도 설정 재적용 → 보통 GPU 권리·VRAM 복구와 ONRESTORE → DSP wake. CANCEL은 복구를 건너뛰고 DSP 취소·종료 표시. CANCELALL은 분기가 다르다. ONEXIT는 시스템 종료 지시를 받은 aptExit 쪽이다. → 훅만 믿지 말고 루프 반환·권리·출력 진행을 확인한 뒤 재개한다. |
 | 실제 절전 | T/apt.c:559–603,835–849. 질의 → 수락 → 이벤트 스레드에서 DSP sleep → 활성 앱 주 루프 ONSLEEP → 완료 회신·대기 → DSP wake → ONWAKEUP. 취소나 빠른 복귀로 훅이 생략될 수 있다. ONSLEEP에서 DSP 프레임을 기다리면 이미 멎었을 수 있다. **화면을 끈 채 자지 않는다.** 덮인 동안 끈 조명은 ONSLEEP에서 먼저 켠다: 두 기기에서 자고 깬 진단판, ftpd(F/platform.cpp handleAPTHook), ankushKun/3dsDL(awake.cpp), haritos90/kgb-3ds(power.rs)가 모두 그렇게 한다. 끈 채 자고 깨는 길은 누구에게서도 본 적이 없다. |
-| 덮고 듣기 | T/apt.c:268–280,559–575. 재생 중 미리 aptSetSleepAllowed(false). 비활성 앱은 설정과 무관하게 절전을 수락한다(종료 중 제외). true 복원 시 이미 닫혔으면 즉시 절전을 요청한다. 이어폰 해제·정지 시 먼저 출력을 멈추고 정책을 되돌린다. |
+| 덮고 듣기 | T/apt.c:268–280,559–575. 재생 중 미리 aptSetSleepAllowed(false). 비활성 앱은 설정과 무관하게 절전을 수락한다(종료 중 제외). true 복원 시 이미 닫혔으면 즉시 절전을 요청한다. 덮은 상태에서 이어폰 해제·정지 시 먼저 출력을 멈추고 정책을 되돌린다. 덮은 채 유선 리모컨으로 직접 일시 정지한 경우만 60초 안에 리모컨으로 이어 들을 수 있다. 뚜껑을 열거나 이어폰을 빼면 그 유예를 취소한다. |
 
 - **미확인** T/apt.c:813–855는 호출 스레드의 대기만 보인다. HOME에서 코어 0·1·2 작업이 계속되거나 동시에 멎는다는 보장이 없다. 모든 작업에 중지 세대를 전달하고 재개 때 시계·입력·버퍼를 다시 맞춘다. 훅 제한 시간 수치는 소스에 없다. 카드·join·반복 대기를 넣지 않는다.
 - **남의 실기** HOME에서 콘솔이 멎거나 HOME 메뉴가 죽은 까닭과 우리 쪽의 답.
@@ -377,7 +377,8 @@ Azahar에는 데이터 캐시도 정렬 예외도 VFP 보조 코드도 없고, �
 | 영상 칩의 그림과 출력 설정, BUSY (영상 스레드, New) | mvd 모듈 | 50 ms, 1초 동안 그림이 없으면 디코더로 | 영상이 한 번 멈칫한다. 로그 `film: video chip` |
 | 영상 칩 닫기 (영상 스레드, New) | mvd 모듈 | 0.2초(`codec/video/mvdstd.patch`) | 메모리를 돌려받지 않고 칩도 다시 쓰지 않는다 |
 | 영상 한 장의 색 바꾸기 (영상 스레드) | y2r 모듈 | 0.2초 | 영상이 멎었다고 말한다 |
-| 등록되지 않은 서비스: dsp·csnd·mic·cam·y2r·mvd | 아무도 | 부르기 전에 묻는다(`sys_offered`) | 그 기능만 없다. 소리는 다른 출력으로 |
+| 등록되지 않은 서비스: dsp·csnd·mic·cdc:CHK·cam·y2r·mvd | 아무도 | 부르기 전에 묻는다(`sys_offered`) | 그 기능만 없다. 소리는 다른 출력으로 |
+| 이어폰 리모컨 (주, 처음에는 끔) | cdc:CHK·mic:u | 사용자가 켜고 플러그가 1초간 안정된 뒤 재생 목록의 현재 곡이 있을 때만 연다. 서비스 자리를 기다리지 않는다. 코덱의 한 바이트를 한 번씩 읽고 12 ms 안에는 다시 묻지 않는다. 입력을 기다리는 반복 호출은 없다. | 오류 응답 시 정리하고 다음 시도까지 15초를 둔다. 서비스 자체가 응답하지 않으면 다른 주 스레드 IPC와 마찬가지로 중단할 수 없다. 실기 응답 시간은 미확인이다. |
 | 카메라가 쓰던 그림의 끝 (카메라 스레드) | cam 모듈 | 포트마다 0.2초 | 정지를 확인 못 한 버퍼는 돌려주지 않는다(미리 보기 768, 큰 사진 1,228.8 KB까지) |
 | gsp::Gpu, APT (시작과 상태 바뀜, 주) | 시스템 | 없다. 모든 홈브루가 같은 길이고 진단판이 두 기기에서 지났다. APT 명령을 버리면 HOME 메뉴와 어긋난다 | |
 | 단추·배터리·설정·조명에 묻기: hid·ptm·cfg·gsp::Lcd (주) | 그 서비스 | 없다. 끊을 방법이 없다. 진단판이 두 기기에서 같은 서비스에 물었고 다 대답했다 | 화면·HOME·POWER가 함께 멎는다. 음악은 지금 곡과 이미 열어 둔 다음 곡까지. 9초 뒤 로그. POWER를 길게 누르는 것만 남는다 |
@@ -527,3 +528,34 @@ PC 쪽을 켠 동안에만 Worker가 AC 상태를 한 번씩 묻고 SOC에 4 KiB
 - libctru 2.7.0 services/uds.c의 udsInit은 ndm:u에서 근거리 통신을 전용으로 잡고 nwm::UDS를 연다. 이름은 매번 두 단어(10자 이내)를 명시한다. 본체 설정 이름을 쓰지 않는다. 서비스 자체가 쓰는 기기 식별자(UDS 친구 코드 시드와 MAC)는 익명화되지 않는다. [예제](https://raw.githubusercontent.com/devkitPro/3ds-examples/master/network/uds/source/uds.c)와 같이 4 KiB 경계의 보통 메모리 12 KiB를 공유하고 0x2e30바이트를 수신에 준다. 검색은 16 KiB, 송수신은 32바이트 경계에서 끝을 4바이트로 맞춘다. 닫기는 호스트 해체 또는 참가 해제 → 바인드 해제 → UDS 종료 → NDM 반납이다. 종료 실패 때는 그 메모리를 다시 쓰지 않고 다음 열기도 거부한다(app/csrc/uds.patch).
 - §14의 동기 IPC와 같다. 작업 스레드 하나가 열고 닫는다. 이벤트를 기다리지 않는다. 한 번에 검색 한 번 또는 최대 네 조각을 읽고 두 조각을 보낸다. 가만히 있을 때는 50 ms마다, 조각은 4 ms 뒤에 다시 보고 상태와 생존 확인은 1초마다다. 손을 대지 않은 30분과 상대의 응답이 없는 25초를 구별한다. 구형에서 1 KiB의 SHA-256은 LINK.md 추정으로 0.13~0.22 ms다. 한 방향에 초당 250조각이면 약 3~6%다. 송신 앞에서 한 번에 계산하는 합, PNG 읽고 쓰기, IPC, 전파 지연, 실제 부하는 별도다. 음악의 여유를 쓰기마다 확인하고 중단 신호도 다시 본다.
 - **보류 근거**. HOME·잠자기·덮개 훅은 세대만 바꾼다. 카드가 4.8초 막히거나 검색·참가 IPC 중이거나 서랍 일지를 복구 중이면 작업 스레드가 다음 걸음에서 닫기 전에 APT가 멈춰 세울 수 있다. 훅에서 기다리거나 다른 스레드가 그 핸들을 빼앗아 닫으면 안전하지 않다. [Azahar의 NDM](https://github.com/azahar-emu/azahar/blob/master/src/core/hle/service/ndm/ndm_u.cpp)은 전용 모드 전환을 흉내만 낸다. [UDS 종료](https://github.com/azahar-emu/azahar/blob/master/src/core/hle/service/nwm/nwm_uds.cpp)도 에뮬레이터 내부의 큐와 매핑만 버린다. HOME과 절전이 그 사이에 무사한지는 구형과 New의 실물로 확인해야 한다. 일반 빌드에는 드라이버를 링크하지 않고 서랍의 MADE에도 넣지 않는다.
+
+### 한 버튼 이어폰의 입력 확인
+
+[PowerA의 3DS용 사용 설명](https://www.powera.com/en-gb/support-articles/nintendo-product-support/nintendo-ds-support/how-do-i-setup-and-use-the-stereo-chat-headset-for-nintendo-3ds/)에 맞춰 한 번은 재생·일시 정지, 두 번은 다음 곡, 세 번은 이전 곡으로 처리한다. 별도 볼륨 키와 제조사 전용 디지털 리모컨은 대상에서 제외했다.
+
+[Sound3DS가 확인한 코덱 동작](https://github.com/PeppiDev/sound3ds/blob/4496caddbf7f1ee842830101be6e5568ea779d3f/source/headset.c)을 참고했다. 연결이 1초 유지된 뒤 0쪽 0x43의 감지 기능을 필요할 때만 켠다. 100쪽 0x2C의 비트 1로 눌림을 읽는다. 종료할 때 직접 바꾼 설정만 복원한다. 110 ms 이상 뗀 상태에서 시작하며 22 ms 미만 접촉과 1초 이상 누름, 4회 이상의 연타는 동작으로 보내지 않는다. 마지막으로 뗀 뒤 405 ms가 지나면 묶음을 확정한다. 입력 확인 간격이 180 ms를 넘거나 곡과 재생 상태가 다른 조작으로 바뀌면 진행 중인 묶음을 취소한다.
+
+마이크 선에 전압을 공급하기 위해 [libctru의 mic 서비스](https://github.com/devkitPro/libctru/blob/master/libctru/source/services/mic.c)로 4 KiB 임시 버퍼에 순환 입력을 받는다. 리모컨은 이 버퍼를 읽거나 파일·네트워크로 내보내지 않는다. 종료할 때 메모리를 지우고 반납한다. 녹음기의 별도 버퍼와 섞이지 않게 한쪽을 닫고 다른 쪽을 연다. HOME·절전·분리·설정 해제 때도 닫는다.
+
+CIA는 서비스 목록에 `cdc:CHK`를 포함한다. [Luma3DS의 홈브루 실행 환경](https://github.com/LumaTeam/Luma3DS/blob/master/sysmodules/loader/source/hbldr.c)에 따라 3DSX에서 이 서비스를 사용할 수 없을 수 있다. 서비스 호출이 실패하면 음악 재생과 분리 감지는 그대로 두고 리모컨만 쓸 수 없다고 알린다. 실물 3DS에서 단자의 전기적 특성, 배터리 영향, 닫은 상태의 마이크 동작과 서비스 지연을 따로 확인할 필요가 있다.
+
+## PC connection on Old and New 3DS
+
+Run the current Windows companion on the same LAN. Keep its invitation open
+while connecting. If possible try a saved pairing too. A network failure or
+timeout adds a numbered stage and signed status to the execution log. No
+address, invitation or pairing key is included. The number identifies the
+last stage reached, not necessarily the cause.
+
+| Stage | Last operation |
+| --- | --- |
+| 1–4 | service lookup, wireless status, SOC startup, local address |
+| 5–6 | LAN ready (discovery), or LAN changed |
+| 7–9 | socket creation, connect, poll |
+| 10–12 | SO_ERROR, peer confirmation, established TCP |
+
+After a writable poll, some systems still return a raw -26 for SO_ERROR
+([libctru issue 412](https://github.com/devkitPro/libctru/issues/412)).
+Confirm the selected endpoint on the same nonblocking socket. Pending
+results are subject to the original deadline and cancellation. TLS and
+the pairing approval flow are unchanged.

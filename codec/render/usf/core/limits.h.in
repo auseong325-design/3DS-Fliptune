@@ -1,0 +1,42 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// Internal to the patched library. No global state or background threads.
+#include <setjmp.h>
+#include <stddef.h>
+
+enum {
+    FT_ROM_PAGE = 1 << 14,
+    FT_ROM_PAGES = (64 << 20) / FT_ROM_PAGE,
+    FT_SAVE_4M = 0x40275c,
+    FT_SAVE_8M = 0x80275c,
+    FT_BUDGET = 48 << 20,
+    FT_SWITCH = 2, // yield after this instruction and release the decode cache
+    FT_SLICE = 4096
+};
+struct ft_chunk {
+    struct ft_chunk *next;
+    size_t size;
+};
+struct ft_context {
+    int (*cancel)(void *);
+    void *user;
+    size_t limit, live, peak;
+    uint32_t remaining, read_pos;
+    jmp_buf trap;
+    const char *failure;
+    struct ft_chunk *transient, *mappings;
+    uint8_t *upper_save;
+    uint8_t *rom[FT_ROM_PAGES];
+    uint32_t blank[FT_ROM_PAGE/4];
+    // Only virtual address ranges actually visited have second-level tables.
+    uint32_t *translation[1024];
+    precomp_block **code[1024];
+};
+_Noreturn void ft_usf_fail(usf_state_t *s, const char *reason);
+void ft_usf_poll(usf_state_t *s);
+void *ft_usf_alloc(usf_state_t *s, size_t size);
+void *ft_usf_translation_row(usf_state_t *s);
+int ft_usf_low_memory(usf_state_t *s);
+precomp_block **ft_usf_block(usf_state_t *s, uint32_t page);
+uint8_t *ft_usf_rom(usf_state_t *s, uint32_t offset);
+void ft_usf_copy_rom(usf_state_t *s, uint32_t ram, uint32_t rom, uint32_t bytes);
+#define FT_BLOCK(page) (*ft_usf_block(state, (page)))

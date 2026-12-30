@@ -515,7 +515,7 @@ impl Ui {
             return;
         }
         match h {
-            Happened::Plug(false) => {
+            Happened::Plug(false) if self.shown.player.pause_on_unplug() => {
                 self.film_run(false);
                 let c = &mut self.shown.cinema;
                 // Neither the end of an alarm nor ejecting the tape may start sound on the speakers.

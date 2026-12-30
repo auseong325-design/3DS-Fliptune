@@ -3,6 +3,48 @@
 use ft_play::Act::*;
 use ft_play::{Act, Ask, Fact, Id, Names, Notice, Origin, Player, Queue, Repeat, Sleep};
 
+#[test]
+fn wired_remote_works_with_the_lid_closed_and_without_shoulder_keys() {
+    use ft_play::HeadsetKey::*;
+    let mut d = Desk::headphones();
+    d.p.set_lid_keys(false);
+    d.fact(Fact::Lid(true));
+    d.p.headset(d.now, PlayPause, &mut Vec::new());
+    assert!(!d.p.playing());
+    d.p.headset(d.now, Next, &mut Vec::new());
+    assert_eq!(d.p.place(), Some((2, 0)));
+    assert!(!d.p.playing());
+    d.p.headset(d.now, PlayPause, &mut Vec::new());
+    assert!(d.p.playing());
+    d.fact(Fact::Began(2));
+    d.at(80_000);
+    d.p.headset(d.now, Previous, &mut Vec::new());
+    assert_eq!(d.p.place(), Some((1, 0)));
+    d.fact(Fact::Plug(false));
+    d.p.headset(d.now, PlayPause, &mut Vec::new());
+    assert!(!d.p.playing());
+}
+#[test]
+fn remote_cannot_revive_an_interrupted_song_or_override_the_timer() {
+    use ft_play::HeadsetKey::*;
+    let mut d = Desk::speakers();
+    d.fact(Fact::Plug(true));
+    d.p.headset(d.now + 500, Next, &mut Vec::new());
+    assert_eq!(d.p.queue.now(), Some(1));
+    d.wait(1_000);
+    d.ask(Ask::Sleep(Some(Sleep::Minutes(1))));
+    d.p.headset(d.now + 60_000, PlayPause, &mut Vec::new());
+    assert!(!d.p.playing());
+    for fact in [Fact::Away, Fact::Asleep] {
+        let mut d = Desk::headphones();
+        d.fact(fact);
+        d.p.headset(d.now, Next, &mut Vec::new());
+        assert_eq!(d.p.queue.now(), Some(1));
+        d.p.headset(d.now, PlayPause, &mut Vec::new());
+        assert!(!d.p.playing());
+    }
+}
+
 struct Desk {
     p: Player,
     now: u64,
@@ -110,6 +152,45 @@ fn headphones_out_under_the_lid_cuts_at_once() {
     assert_eq!(d.fact(Fact::Plug(true)), []);
     assert_eq!(d.wait(5_000), []);
     assert_eq!(d.fact(Fact::Lid(false)), [Lights(true)]);
+}
+#[test]
+fn a_deliberate_switch_to_speakers_never_restarts_the_song() {
+    let mut d = Desk::headphones();
+    let (place, stops) = (d.p.place(), d.p.stops());
+    d.p.set_pause_on_unplug(false);
+    assert_eq!(d.fact(Fact::Plug(false)), [MaySleep(true)]);
+    assert_eq!((d.p.place(), d.p.stops()), (place, stops));
+    assert!(d.p.playing());
+    assert_eq!(d.fact(Fact::Plug(true)), []);
+    assert_eq!(d.wait(1_000), [MaySleep(false)]);
+    d.p.set_pause_on_unplug(true);
+    assert_eq!(d.fact(Fact::Plug(false)), [Cut, MaySleep(true), PLUG_OUT]);
+    assert_eq!(d.p.stops(), stops + 1);
+    d.p.set_pause_on_unplug(false);
+    assert_eq!(d.fact(Fact::Plug(true)), []);
+    assert_eq!(d.wait(1_100), []);
+    assert_eq!(d.fact(Fact::Plug(false)), []);
+    assert!(!d.p.playing());
+}
+#[test]
+fn the_speaker_option_does_not_override_the_lid_or_home() {
+    let mut d = Desk::headphones();
+    d.p.set_pause_on_unplug(false);
+    d.fact(Fact::Lid(true));
+    assert!(d.p.pause_on_unplug());
+    assert_eq!(d.fact(Fact::Plug(false)), [Cut, MaySleep(true), PLUG_OUT]);
+    d.fact(Fact::Lid(false));
+    assert!(!d.p.playing() && !d.p.pause_on_unplug());
+    for pause in [false, true] {
+        let mut d = Desk::headphones();
+        d.p.set_pause_on_unplug(pause);
+        d.fact(Fact::Away);
+        d.fact(Fact::Plug(false));
+        d.fact(Fact::Plug(true));
+        d.wait(2_000);
+        assert_eq!(d.fact(Fact::Back), []);
+        assert!(!d.p.playing());
+    }
 }
 #[test]
 fn headphones_out_with_the_lid_open_cuts_as_well() {
@@ -705,4 +786,40 @@ fn numbers_for_the_engine() {
     assert_eq!([a, b, c].map(|tag| t.song(tag)), [Some(6), Some(Id::MAX), Some(6)]);
     t.began(c);
     assert_eq!([a, c].map(|tag| t.song(tag)), [None, Some(6)]);
+}
+
+#[test]
+fn explicit_picks_replace_play_next_and_play_in_order() {
+    let mut d = Desk::speakers();
+    d.ask(Ask::Push(11));
+    d.ask(Ask::Shuffle(true));
+    d.ask(Ask::Repeat(Repeat::One));
+    d.ask(Ask::PlayPicked(vec![7, 3, 9]));
+    assert!(d.p.playing());
+    assert_eq!(d.p.queue.ahead().collect::<Vec<_>>(), [7, 3, 9]);
+    assert!(!d.p.queue.shuffle());
+    assert_eq!(d.p.queue.repeat(), Repeat::Off);
+    d.fact(Fact::Began(7));
+    d.ask(Ask::Next);
+    assert_eq!(d.p.queue.now(), Some(3));
+    d.ask(Ask::Repeat(Repeat::All));
+    d.ask(Ask::PlayPicked(vec![9, 7]));
+    assert_eq!(d.p.queue.repeat(), Repeat::All);
+    assert_eq!(d.p.queue.ahead().collect::<Vec<_>>(), [9, 7]);
+}
+
+#[test]
+fn invalid_picks_and_a_closed_lid_leave_the_old_round_and_play_next_intact() {
+    let mut d = Desk::speakers();
+    d.ask(Ask::Shuffle(true));
+    d.ask(Ask::Repeat(Repeat::One));
+    d.ask(Ask::Push(11));
+    let before = d.p.queue.ahead().collect::<Vec<_>>();
+    d.ask(Ask::PlayPicked(Vec::new()));
+    d.ask(Ask::PlayPicked(vec![7; 20_001]));
+    d.fact(Fact::Lid(true));
+    d.ask(Ask::PlayPicked(vec![8, 4, 7]));
+    assert_eq!(d.p.queue.ahead().collect::<Vec<_>>(), before);
+    assert!(d.p.queue.shuffle());
+    assert_eq!(d.p.queue.repeat(), Repeat::One);
 }

@@ -27,7 +27,7 @@ const PLACE: u8 = 4;
 const CLOCKS: u8 = 5;
 
 /// Every setting with its lowest, highest and first value, in the order of `Setting`.
-const RULES: [(Setting, i32, i32, i32); 21] = [
+const RULES: [(Setting, i32, i32, i32); Setting::ALL.len()] = [
     (Setting::Theme, 0, ft_view::themes::FIRST - 1 + ft_view::themes::ALL.len() as i32, ft_view::skin::SHOP),
     (Setting::Language, 0, ft_text::tongue::ALL.len() as i32, 0),
     (Setting::Letters, 0, 1, 0),
@@ -43,15 +43,19 @@ const RULES: [(Setting, i32, i32, i32); 21] = [
     (Setting::Opening, 0, 2, 2),
     (Setting::Output, 0, 1, 0),
     (Setting::Saver, 0, ft_view::scene::saver::Kind::ALL.len() as i32, 0),
-    (Setting::Upper, 0, 2, 0),
+    (Setting::Upper, 0, 3, 0),
     (Setting::Motion, 0, 1, 1),
     (Setting::Guise, 0, 4, 0),
     (Setting::Leaflets, 0, 0xFFFF, 0),
     (Setting::Notes, 0, 2, 0),
     (Setting::Wide, 0, 1, 0),
+    (Setting::PauseOnUnplug, 0, 1, 1),
+    (Setting::HeadsetRemote, 0, 1, 0),
 ];
 /// Kept with the settings, but not one of them: how often the lid has stopped music from the speakers
 const LID_STOPS: u16 = 0x100;
+const LISTENING: u16 = 0x101;
+const ANNOUNCED: u16 = 0x102;
 /// So are the ten bands of the owner's own equalizer: this number and the nine after it
 const BAND: u16 = 0x110;
 /// And what the buttons do
@@ -61,6 +65,8 @@ const DUTY: u16 = 0x120;
 pub struct Settings {
     values: [i32; RULES.len()],
     pub lid_stops: i32,
+    pub music_ms: u32,
+    pub announced: bool,
     /// Half decibels, -24 to 24
     pub gains: [i8; BANDS],
     /// See `ft_view::model::Model::duties`
@@ -72,6 +78,8 @@ impl Default for Settings {
         Settings {
             values: RULES.map(|r| r.3),
             lid_stops: 0,
+            music_ms: 0,
+            announced: false,
             gains: [0; BANDS],
             duties: [0; BUTTONS],
             unknown: Vec::new(),
@@ -93,8 +101,15 @@ impl Settings {
         let own = RULES.iter().map(|r| (r.0 as u16, self.get(r.0)));
         let bands = (BAND..).zip(self.gains.map(i32::from));
         let duties = (DUTY..).zip(self.duties.map(i32::from));
-        for (n, v) in
-            own.chain([(LID_STOPS, self.lid_stops)]).chain(bands).chain(duties).chain(self.unknown.iter().copied())
+        let listened = (self.music_ms > 0).then_some((LISTENING, self.music_ms as i32));
+        let seen = self.announced.then_some((ANNOUNCED, 1));
+        for (n, v) in own
+            .chain([(LID_STOPS, self.lid_stops)])
+            .chain(listened)
+            .chain(seen)
+            .chain(bands)
+            .chain(duties)
+            .chain(self.unknown.iter().copied())
         {
             w.u16(n).i32(v);
         }
@@ -106,6 +121,8 @@ impl Settings {
             match RULES.get(n as usize) {
                 Some(rule) => s.set(rule.0, v),
                 None if n == LID_STOPS => s.lid_stops = v.max(0),
+                None if n == LISTENING => s.music_ms = v.clamp(0, crate::encore::GOAL as i32) as u32,
+                None if n == ANNOUNCED => s.announced = v == 1,
                 None if (BAND..BAND + BANDS as u16).contains(&n) => {
                     s.gains[(n - BAND) as usize] = v.clamp(-24, 24) as i8
                 }
@@ -272,6 +289,8 @@ mod tests {
         let mut settings = Settings::default();
         settings.set(Setting::Theme, 1);
         settings.lid_stops = 2;
+        settings.music_ms = crate::encore::GOAL;
+        settings.announced = true;
         settings.gains = [-24, 24, 1, 0, 0, 0, 0, 0, 0, -1];
         settings.duties[3] = DUTIES - 1;
         settings.duties[BUTTONS - 1] = 1;
@@ -320,6 +339,38 @@ mod tests {
             assert_eq!(s as usize, i);
             assert!((low..=high).contains(&first));
         }
+    }
+    #[test]
+    fn water_clock_and_upper_cover_survive_a_state_round_trip() {
+        let mut s = some();
+        s.settings.set(Setting::Saver, 7);
+        s.settings.set(Setting::Upper, 1);
+        let saved = s.write();
+        let reloaded = State::read(&saved);
+        assert_eq!(reloaded.settings.get(Setting::Saver), 7);
+        assert_eq!(reloaded.settings.get(Setting::Upper), 1);
+    }
+    #[test]
+    fn the_old_headphone_rule_is_the_default_on_existing_cards() {
+        let mut old = Wr::new();
+        old.u16(20).i32(1).u16(ANNOUNCED).i32(1).u16(77).i32(-5);
+        let mut settings = Settings::read(&old.data);
+        assert_eq!(settings.get(Setting::Wide), 1);
+        assert_eq!(Setting::PauseOnUnplug as u16, 21);
+        assert_eq!(settings.get(Setting::PauseOnUnplug), 1);
+        assert_eq!(Setting::HeadsetRemote as u16, 22);
+        assert_eq!(settings.get(Setting::HeadsetRemote), 0);
+        assert!(settings.announced);
+        assert_eq!(settings.unknown, [(77, -5)]);
+        settings.set(Setting::PauseOnUnplug, 0);
+        settings.set(Setting::HeadsetRemote, 1);
+        let mut saved = Wr::new();
+        settings.write(&mut saved);
+        assert_eq!(Settings::read(&saved.data), settings);
+        let mut invalid = Wr::new();
+        invalid.u16(21).i32(-1).u16(22).i32(2);
+        assert_eq!(Settings::read(&invalid.data).get(Setting::PauseOnUnplug), 1);
+        assert_eq!(Settings::read(&invalid.data).get(Setting::HeadsetRemote), 0);
     }
     #[test]
     fn the_own_equalizer_is_behind_the_presets() {

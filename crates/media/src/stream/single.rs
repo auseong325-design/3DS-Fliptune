@@ -21,7 +21,10 @@ fn blocks(a: &mut Layout, bytes: u64) -> Res<()> {
     }
     Ok(())
 }
-pub(super) fn parse(h: &mut Head, key: &[u8; 4], probe: bool) -> Res<Track> {
+pub(super) fn parse(h: &mut Head, key: &[u8; 4], index: u8, probe: bool) -> Res<Track> {
+    if index != 0 && (key != b"KTSS" || h.b(32)? != 2) {
+        return Err(Error::Missing);
+    }
     let mut a = Layout::default();
     let mut end = h.w.len();
     match key {
@@ -49,7 +52,9 @@ pub(super) fn parse(h: &mut Head, key: &[u8; 4], probe: bool) -> Res<Track> {
         }
         b"KTSS" => {
             a.rate = h.d(44)?;
-            a.inputs = h.b(40)? as u32 * h.b(41)? as u32;
+            let tracks = h.b(40)?;
+            let channels = h.b(41)?;
+            a.inputs = tracks as u32 * channels as u32;
             a.total = h.d(48)?;
             a.start = h.d(52)?;
             a.end = a.start.saturating_add(h.d(56)?);
@@ -61,7 +66,7 @@ pub(super) fn parse(h: &mut Head, key: &[u8; 4], probe: bool) -> Res<Track> {
                 super::compressed::mark(&mut t, a.start, a.end);
                 return Ok((t, r));
             }
-            if h.b(32)? != 2 {
+            if h.h(32)? != 2 {
                 return Err(Error::Unsupported("KTSS codec"));
             }
             let (p, step) = match h.b(34)? {
@@ -72,7 +77,20 @@ pub(super) fn parse(h: &mut Head, key: &[u8; 4], probe: bool) -> Res<Track> {
             a.data = 32 + h.off(36)?;
             a.block = 8;
             a.code = Code::Dsp;
-            pair(&mut a)?;
+            if index >= tracks {
+                return Err(Error::Missing);
+            }
+            if !(1..=32).contains(&a.inputs) || a.total == 0 || p + (a.inputs - 1) as u64 * step + 40 > a.data {
+                return Err(Error::Bad("KTSS channels"));
+            }
+            // The stride includes every track, but a pair must not span two mono tracks.
+            a.tracks = tracks;
+            let first = index * channels;
+            a.slots(&[first, first + 1][..channels.min(2) as usize])?;
+            end = a.data + a.total.div_ceil(14) as u64 * 8 * a.inputs as u64;
+            if end > h.w.len() {
+                return Err(Error::Short);
+            }
             for c in &mut a.channels {
                 h.coef(c, p + c.slot as u64 * step, true)?
             }
@@ -102,108 +120,9 @@ pub(super) fn parse(h: &mut Head, key: &[u8; 4], probe: bool) -> Res<Track> {
                 h.coef(c, table + 48 * c.slot as u64, true)?
             }
         }
-        b"BNS " => {
-            h.big = true;
-            let info = h.off(16)?;
-            let data = h.off(24)?;
-            if h.id(info)? != *b"INFO" || h.id(data)? != *b"DATA" || h.b(info + 8)? != 0 {
-                return Err(Error::Bad("BNS head"));
-            }
-            let p = info + 8;
-            a.inputs = h.b(p + 2)? as u32;
-            a.rate = h.h(p + 4)?;
-            a.total = h.d(p + 12)?;
-            if h.b(p + 1)? != 0 {
-                a.start = h.d(p + 8)?;
-                a.end = a.total
-            }
-            a.code = Code::Dsp;
-            pair(&mut a)?;
-            let table = p + h.off(p + 16)?;
-            for c in &mut a.channels {
-                let q = p + h.off(table + c.slot as u64 * 4)?;
-                c.data = data + 8 + h.off(q)?;
-                let r = p + h.off(q + 4)?;
-                h.coef(c, r, true)?
-            }
-        }
-        b"RWSD" => {
-            h.big = true;
-            let p = h.off(24)?;
-            if h.id(p)? != *b"WAVE" || h.d(p + 8)? != 1 {
-                return Err(Error::Unsupported("RWSD wave table"));
-            }
-            a.inputs = h.b(p + 18)? as u32;
-            a.rate = h.h(p + 20)?;
-            a.total = nibbles(h.d(p + 28)?);
-            if h.b(p + 17)? != 0 {
-                a.start = nibbles(h.d(p + 24)?);
-                a.end = a.total
-            }
-            a.code = Code::parse(h.b(p + 16)?)?;
-            pair(&mut a)?;
-            let mut data = h.off(8)?;
-            if h.id(data)? == *b"LABL" {
-                data += h.off(data + 4)?
-            }
-            let step = h.off(p + 80)?;
-            for c in &mut a.channels {
-                c.data = data + step * c.slot as u64;
-                if a.code == Code::Dsp {
-                    h.coef(c, p + 108 + c.slot as u64 * 48, true)?
-                }
-            }
-        }
-        b" HAL" => {
-            if h.id(4)? != *b"PST\0" {
-                return Err(Error::Bad("HPS head"));
-            }
-            h.big = true;
-            a.rate = h.d(8)?;
-            a.inputs = h.d(12)?;
-            a.total = nibbles(h.d(24)?) + 1;
-            a.code = Code::Dsp;
-            pair(&mut a)?;
-            let first = 128.max((16 + 56 * a.inputs as u64).next_multiple_of(32));
-            a.gap = (4 + 8 * a.inputs).next_multiple_of(32);
-            a.block = h.d(first)? / a.inputs;
-            a.data = first + a.gap as u64;
-            if a.block == 0 || a.block > 1 << 24 || a.block % 8 != 0 {
-                return Err(Error::Bad("HPS block"));
-            }
-            let stride = a.block as u64 * a.inputs as u64 + a.gap as u64;
-            let last = (a.total - 1) / (a.block / 8 * 14);
-            let tail = first + last as u64 * stride;
-            let next = h.off(tail + 8)?;
-            if next >= first && next <= tail && (next - first).is_multiple_of(stride) {
-                a.start = ((next - first) / stride) as u32 * (a.block / 8 * 14);
-                a.end = a.total
-            }
-            a.pad = h.d(tail)? / a.inputs;
-            for c in &mut a.channels {
-                h.coef(c, 32 + c.slot as u64 * 56, true)?
-            }
-        }
-        b"SShd" => {
-            if h.id(32)? != *b"SSbd" {
-                return Err(Error::Bad("ADS head"));
-            }
-            a.code = match h.d(8)? {
-                1 | 0x80000001 => Code::P16,
-                2 | 16 => Code::Vag,
-                _ => return Err(Error::Unsupported("ADS codec")),
-            };
-            a.rate = h.d(12)?;
-            a.inputs = h.d(16)?;
-            a.block = h.d(20)?;
-            pair(&mut a)?;
-            let len = h.off(36)?;
-            a.data = if end >= len + 2048 { 2048 } else { 40 };
-            end = end.min(a.data + len);
-            if a.inputs == 1 {
-                a.block = a.code.shape().1
-            }
-        }
+        b"BNS " | b"RWSD" => return console::wave(h, key == b"BNS "),
+        b" HAL" => return hps::open(h),
+        b"SShd" => return console::ads(h),
         b"VgS!" => {
             a.rate = h.d(8)?;
             let mut n = h.d(12)?;
@@ -300,11 +219,7 @@ pub(super) fn parse(h: &mut Head, key: &[u8; 4], probe: bool) -> Res<Track> {
     a.big = h.big;
     if a.block > 0 {
         let size = end.checked_sub(a.data).ok_or(Error::Short)?;
-        let pad = a.pad;
         blocks(&mut a, size)?;
-        if pad > 0 {
-            a.pad = pad
-        }
     }
     finish(a, end)
 }

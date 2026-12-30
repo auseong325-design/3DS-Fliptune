@@ -3,8 +3,15 @@
 use super::*;
 use ft_text::charset::{decode, Charset};
 
+/// N64 programs have a dedicated memory budget and require the New family. Keep this
+/// number in step with RND_USF. Shared .usflib data must never count as another song.
+pub const USF: u8 = 10;
+pub fn usf_ending(ext: &str) -> bool {
+    ext.eq_ignore_ascii_case("usf") || ext.eq_ignore_ascii_case("miniusf")
+}
+
 /// Endings as numbers: thousands of files are asked for theirs at each look through the card.
-const TYPES: [[u64; 56]; 9] = [
+const TYPES: [[u64; 56]; USF as usize] = [
     keys(b"mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd nst wow psm mdl umx rtm liq mmd0 mmd1 mmd2 mmd3 sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx"),
     keys(b"mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp"),
     keys(b"nsf nsfe gbs spc hes ay sap kss"),
@@ -15,6 +22,7 @@ const TYPES: [[u64; 56]; 9] = [
     keys(b"sdat sseq ncsf minincsf 2sf mini2sf"),
     keys(b"gsf minigsf"),
     keys(b"psf minipsf"),
+    keys(b"usf miniusf"),
 ];
 /// The unused places at the end are 0, which no ending is.
 const fn keys(list: &[u8]) -> [u64; 56] {
@@ -52,6 +60,17 @@ pub fn split(name: &str) -> Option<(&str, u16)> {
 /// files come with wrong endings. The ending decides for the kinds that do not say who they are.
 pub fn identify(name: &str, head: &[u8]) -> Option<(u8, u16)> {
     let (path, song) = split(name)?;
+    if path.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("usflib")) {
+        return None;
+    }
+    // A gzip wrapper can also carry an XMIDI sequence. The player unpacks it on open.
+    if head.starts_with(b"\x1f\x8b\x08") && path.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("xmi")) {
+        return Some((2, song));
+    }
+    // An MDX title is unrestricted text, even when it starts with another format's signature.
+    if path.rsplit_once('.').is_some_and(|(_, ext)| ext.eq_ignore_ascii_case("mdx")) && !recorded(head) {
+        return Some((4, song));
+    }
     let named = || {
         let ext = path.rsplit_once('.')?.1;
         if ext.eq_ignore_ascii_case("rol") && !head.starts_with(b"\0\0\x04\0") {
@@ -83,7 +102,7 @@ pub(crate) fn head_amd(h: &[u8]) -> bool {
 }
 
 fn signed(h: &[u8]) -> Option<u8> {
-    const SIGNS: [(&[u8], u8); 63] = [
+    const SIGNS: [(&[u8], u8); 64] = [
         (b"TFMX-SONG", 1),
         (b"TFMX ", 1),
         (b"TFMX-MOD", 1),
@@ -147,6 +166,7 @@ fn signed(h: &[u8]) -> Option<u8> {
         (b"PSF\x25", 7),
         (b"PSF\x22", 8),
         (b"PSF\x01", 9),
+        (b"PSF\x21", USF),
     ];
     if head_amd(h.get(1062..1071).unwrap_or_default()) {
         return Some(4);
@@ -163,11 +183,11 @@ fn signed(h: &[u8]) -> Option<u8> {
             || h.starts_with(b"PSG\x1a")
             || h.starts_with(b"CTMF")
             || h.starts_with(b"DBRAWOPL")
-            || matches!(h, [b'S', b'9', b'8', b'1' | b'3', ..]) =>
+            || matches!(h, [b'S', b'9', b'8', b'1'..=b'3', ..]) =>
         {
             Some(4)
         }
-        None if h.starts_with(b"FORM") && matches!(h.get(8..12), Some(b"XMID" | b"XDIR")) => Some(2),
+        None if is_xmi(h) => Some(2),
         None if h.starts_with(b"MUS\x1a") || h.starts_with(b"HMI-MIDISONG") || h.starts_with(b"HMIMIDIP") => Some(2),
         None if h.starts_with(b"RIFF") && matches!(h.get(8..12), Some(b"AMFF" | b"AM  ")) => Some(1),
         None if h.starts_with(b"RIFF") && h.get(8..12) == Some(b"RMID") => Some(2),
@@ -175,6 +195,11 @@ fn signed(h: &[u8]) -> Option<u8> {
         None => None,
     }
 }
+pub(super) fn is_xmi(h: &[u8]) -> bool {
+    (h.starts_with(b"FORM") && matches!(h.get(8..12), Some(b"XMID" | b"XDIR")))
+        || (h.starts_with(b"CAT ") && h.get(8..12) == Some(b"XMID"))
+}
+
 /// A sound file under the name of a song. Songs without a sign begin with their title, so letters alone prove nothing.
 fn recorded(h: &[u8]) -> bool {
     let odd = |h: &[u8]| h.iter().any(|&c| c < b' ');
@@ -195,6 +220,14 @@ pub trait Beside: Send + Sync {
     /// `all` is over. An error means that nobody waits for the song any more.
     fn rest(&self, _done: u64, _all: u64) -> Res<()> {
         Ok(())
+    }
+    /// Only the console opening this song can grant the extra memory and faster CPU.
+    fn new_console(&self) -> bool {
+        false
+    }
+    /// Polled by a running interpreter on the decoder thread, without holding an I/O lock.
+    fn cancelled(&self) -> bool {
+        false
     }
     /// Where a song of a packed file leaves its unpacker for the next one
     fn left(&self) -> Option<&crate::packed::Left> {
@@ -273,6 +306,9 @@ impl RenderDemux {
         name: &str,
         beside: Option<Arc<dyn Beside>>,
     ) -> Res<Self> {
+        if kind == USF && beside.as_deref().is_some_and(|b| !b.new_console()) {
+            return Err(Error::TooHeavy);
+        }
         let len = src.len();
         if len == 0 {
             return Err(Error::Short);
@@ -358,18 +394,40 @@ mod tests {
             ("ay", 3),
             ("gym", 4),
             ("miniNCSF", 7),
+            ("UsF", USF),
+            ("miniUSF", USF),
             ("2sf", 7),
         ] {
             assert_eq!(kind(ext), Some(n), "{ext}");
             assert!(crate::playable(ext));
         }
-        for ext in ["", " ", "\0", "mp3", "mo", "modx", "jpg", "nsfe2", "모드", "m d"] {
+        for ext in ["", " ", "\0", "usflib", "USFLIB", "mp3", "mo", "modx", "jpg", "nsfe2", "모드", "m d"] {
             assert_eq!(kind(ext), None, "{ext}");
         }
         assert!(crate::playable("flac") && crate::playable("adx") && !crate::playable("jpg") && !crate::playable(""));
-        assert_eq!(TYPES.map(|t| t.iter().filter(|&&k| k != 0).count()), [56, 12, 8, 39, 3, 0, 6, 2, 2]);
+        assert_eq!(TYPES.map(|t| t.iter().filter(|&&k| k != 0).count()), [56, 12, 8, 39, 3, 0, 6, 2, 2, 2]);
     }
-    /// The list of the DSi edition: what it plays is played here.
+    // Snapshot of the expanded DS and DSi registry. Include the bank formats
+    // listed separately in the two guides, even in the public edition.
+    #[test]
+    fn ds_and_dsi_formats() {
+        let endings =
+            "mp3 flac mp2 mp1 mpa m2a m1a wav wave w64 aif aiff aifc au snd caf voc 8svx aud hcom nist sph ogg \
+            oga opus spx mpc mpp mp+ m4a m4b alac m4r qoa weba mka lopus nop aac adts shn tta wv ape mac wma asf \
+            mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp mod xm s3m it mtm 669 med stm amf gdm ult uni asy \
+            imf okt stx far ptm dbm mmd nst wow psm mdl umx rtm liq mmd0 mmd1 mmd2 mmd3 sfx dsm mt2 ims digi dtm \
+            plm c67 dmf ams gt2 j2b symmod mptm ahx hvl nsf nsfe gbs spc hes ay sap kss gym sid psid rsid vgm \
+            vgz s98 dro wlf ym vtx psg cmf mdx pt3 pt2 pt1 stc stp asc psc sqt ftc rad hsc lds rix brstm bcstm \
+            bfstm brwav bcwav bfwav dsp strm swav adx vag bwav ast idsp hps bns mca rwsd brwsd ads ss2 vgs msf \
+            xvag ktss sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf";
+        let mut seen = alloc::collections::BTreeSet::new();
+        for ext in endings.split_ascii_whitespace() {
+            assert!(seen.insert(ext) && crate::playable(ext), "{ext}");
+        }
+        assert_eq!(seen.len(), 176);
+    }
+
+    /// The base table and its additions are printed separately from the bank formats.
     #[test]
     fn nothing_is_lost() {
         const DSI: &str = "mp3 mp2 mp1 mpa m2a m1a m4a m4b aac adts ogg oga opus wma asf flac alac tta wv ape mac \
@@ -379,7 +437,7 @@ mod tests {
             brstm bcstm bfstm brwav bcwav bfwav bwav dsp strm swav adx vag ast \
             sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf";
         const EXTRA: &str =
-            "cmf ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx ahx hvl mus xmi hmi hmp dro ym vtx sndh sc68 pt3 ts psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad mdx s98 m4r mp4 mov spx wmv tak mpc mp+ mpp dsf dff ac3 eac3 ec3 amr awb mka mkv webm weba";
+            "cmf ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx ahx hvl mus xmi hmi hmp dro ym vtx sndh sc68 pt3 ts psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad mdx s98 m4r mp4 mov spx wmv tak mpc mp+ mpp dsf dff ac3 eac3 ec3 amr awb mka mkv webm weba usf miniusf";
         let mut names = alloc::collections::BTreeSet::new();
         for ext in DSI.split_ascii_whitespace().chain(EXTRA.split_ascii_whitespace()) {
             if matches!(ext, "eac3" | "ec3") {
@@ -390,7 +448,7 @@ mod tests {
             assert!(names.insert(ext), "duplicate {ext}");
         }
         assert_eq!(DSI.split_ascii_whitespace().count(), 110);
-        assert_eq!(names.len(), 190);
+        assert_eq!(names.len(), 192);
         let doc = include_str!("../../../docs/FORMATS.md");
         for start in ["| 종류 | 확장자 |", "| Kind | Endings |"] {
             let table = doc.split_once(start).unwrap().1.lines().skip(2).take_while(|s| s.starts_with('|'));
@@ -412,6 +470,11 @@ mod tests {
     }
     #[test]
     fn wrong_endings() {
+        assert_eq!(identify("track", b"CAT \0\0\0\x04XMID"), Some((2, 0)));
+        assert_eq!(identify("track", b"CAT \0\0\0\x04XDIR"), None);
+        assert_eq!(identify("track", b"S982"), Some((4, 0)));
+        assert_eq!(identify("packed.xmi*2", b"\x1f\x8b\x08"), Some((2, 2)));
+        assert_eq!(identify("title.mdx", b"HVL that starts with a signature"), Some((4, 0)));
         assert_eq!(identify("a.dmf", b"ordinary"), None);
         assert_eq!(identify("a.ams", b"ordinary"), None);
         assert_eq!(identify("a.ams", b"Extreme\x01\x01"), Some((1, 0)));
@@ -438,6 +501,7 @@ mod tests {
             (b"PSF\x24", 7),
             (b"PSF\x22", 8),
             (b"PSF\x01", 9),
+            (b"PSF\x21", USF),
         ] {
             assert_eq!(kind("a.mp3", head), Some(n), "{head:?}");
             assert_eq!(kind("no ending", head), Some(n), "{head:?}");
@@ -475,6 +539,27 @@ mod tests {
         for bad in [&b""[..], b"/", b"..", b"../x", b"a\\..\\x", b"sdmc:/x"] {
             assert!(all(bad).is_empty(), "{bad:?}");
         }
+    }
+    #[test]
+    fn usf_shared_files_stay_out_of_the_list_and_old_models_never_allocate() {
+        struct Console(bool);
+        impl Beside for Console {
+            fn open(&self, _: &str) -> Res<Box<dyn Source>> {
+                panic!("no companion read on probe")
+            }
+            fn new_console(&self) -> bool {
+                self.0
+            }
+        }
+        assert_eq!(identify("score.USFLIB", b"PSF\x21"), None);
+        assert!(!crate::song_ending("usflib"));
+        assert_eq!(identify("song.miniusf", b"PSF\x21"), Some((USF, 0)));
+        let open = |new| RenderDemux::open(&mut Input(12 << 20), (USF, 0), "set.usf", Some(Arc::new(Console(new))));
+        assert!(matches!(open(false), Err(Error::TooHeavy)));
+        let d = open(true).unwrap();
+        assert!(d.stream().whole.as_ref().unwrap().bytes.is_empty());
+        assert!(d.stream().too_heavy(false));
+        assert!(!d.stream().too_heavy(true));
     }
     #[test]
     fn packets() {

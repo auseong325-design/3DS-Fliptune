@@ -685,7 +685,7 @@ fn before_the_song() {
         };
         b[72 + place] = flags;
         let found = audio(&mut &b[..], 0, 90).unwrap();
-        if !crate::ALL_CODECS && matches!(tag, 0x162 | 0x163) {
+        if !crate::EXTENDED_AUDIO && matches!(tag, 0x162 | 0x163) {
             assert!(found.is_none());
             frames.set(0);
             return 0;
@@ -705,7 +705,7 @@ fn before_the_song() {
         (10, 8000, 0, 480),
     ] {
         of(tag, rate, flags);
-        assert_eq!(frames.get(), if !crate::ALL_CODECS && tag != 10 { 0 } else { frame }, "{tag:x} {rate}");
+        assert_eq!(frames.get(), if !crate::EXTENDED_AUDIO && tag != 10 { 0 } else { frame }, "{tag:x} {rate}");
     }
 }
 
@@ -729,7 +729,7 @@ fn borrowed_bits() {
 
 /// Pro and Lossless begin only where a bit says so, and at a whole frame: the time in the file is up to half a frame early.
 #[test]
-#[cfg_attr(not(ft_all_codecs), ignore = "requires WMA Lossless (FT_CODECS=all)")]
+#[cfg_attr(not(ft_audio_codecs), ignore = "requires WMA Lossless (FT_CODECS=audio or all)")]
 fn where_the_decoder_can_begin() {
     let at = |i: u32| (i as u64 * 44_100 / 2048) * 2048;
     let early = |i: u32| [0, 512, 960, 0][i as usize % 4] * (i > 0) as u64;

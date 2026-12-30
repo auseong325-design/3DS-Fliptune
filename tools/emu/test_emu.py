@@ -17,6 +17,15 @@ from itertools import islice
 
 
 class Tests(unittest.TestCase):
+    def test_remote_requires_the_new_careful_input_layout(self):
+        written = []
+        rpc = SimpleNamespace(write_memory=lambda p, b: written.append((p, int.from_bytes(b, "little"))))
+        with self.assertRaises(ValueError):
+            emu.poke(rpc, {"ft_poke": (4096, 20)}, ("remote", "down"))
+        self.assertFalse(written)
+        emu.poke(rpc, {"ft_poke": (4096, 24)}, ("remote", "down"))
+        self.assertEqual(written, [(4116, 2)])
+
     def test_inputs(self):
         self.assertEqual(emu.action("touch 160 134 for 60ms".split()), (4, {"touch": (160, 134)}))
         self.assertEqual(emu.action("pad 0.8 0 for 1s".split()), (60, {"circle_pad": (123, 0)}))

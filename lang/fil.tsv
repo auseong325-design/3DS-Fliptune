@@ -119,6 +119,7 @@ ce27a3e0	Wheel	Gulong
 98188795	Scene	Eksena
 2d744d74	Cover	Pabalat
 340bd0fa	Spectrum	Spectrum
+918559b0	Spectrogram	Spektrogram
 cf44c376	Bass	Bass
 11a8c3ba	Treble	Treble
 295ca464	Vocal	Boses
@@ -155,6 +156,8 @@ feb2028f	Forward 5 s	Abante 5 s
 8075716e	Search	Hanap
 3afc8b1c	Screens off	Patayin ang screen
 ea86cb6b	Play on startup	Tugtog sa pagbukas
+6d399eb8	Pause on unplug	Hinto sa pagtanggal
+e8568dca	Headset remote	Pindutan sa headset
 ce22a94c	Music	Musika
 dbdf6da9	Rescan card	Basahin muli ang card
 71d9be88	Toy leaflets	Gabay sa laruan
@@ -241,6 +244,8 @@ fdf57905	{0} artist|{0} artists	{0} artista|{0} na artista
 1c2e4bb0	Too much for this 3DS: the sound skips	Hirap ang 3DS na ito, putol-putol ang tunog
 7205b718	No sound: restart the app	Walang tunog: buksang muli ang app
 65e57abc	Paused: headphones unplugged	Huminto: natanggal ang earphone
+ee30a704	Mic for buttons · No recording	Mic para sa pindutan · Di nagre-record
+12a132e1	Headset remote unavailable.	Di magamit ang pindutan sa headset.
 129b1184	Paused: closed without headphones	Huminto: isinara nang walang earphone
 371743e5	Unpacking · {0}%	Ina-unpack · {0}%
 7aa8ca53	Going to {0} · {1}%	Papunta sa {0} · {1}%
@@ -324,6 +329,14 @@ ded6bd62	Tap a lens to look inside	Tapikin ang lente para sumilip sa loob
 85a7ef89	The last disc has the photos from the disposable camera	Nasa huling disk ang mga litrato mula sa camera
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Hanapin ang PC
+0832f58e	Pair PC	Ipares ang PC
+216e86d7	Choose a PC	Pumili ng PC
+4333ef88	Compare the codes.	Ihambing ang mga code.
+ace2db44	Approve on the PC.	Aprubahan sa PC.
+4b5e8700	Saving pairing	Sine-save ang pairing
+c50f5a23	A  Retry	A  Ulit
+b7f05159	A  Match	A  Pareho
+312da348	Not a PC link QR code.	Hindi QR para sa PC link.
 05024610	Check PC address	Suriin ang adres ng PC
 bfa0f815	PC address	Adres ng PC
 a2755184	Finding a PC	Hinahanap ang PC
@@ -350,16 +363,14 @@ b2741042	Pairing mismatch	Ibang PC ang kapares
 8111edb9	PC check failed	Di natiyak ang PC
 94ba738f	Link error	Di makakonekta
 fb9bec77	Wi-Fi setup	I-set up ang Wi-Fi
-e49f9f1d	Open Fliptune on PC	Buksan ang Fliptune sa PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Koneksiyon
+1c67847a	Listen	Hintayin ang 3DS
+f2476479	Pair SD	Ipares ang SD
 6889b037	Same network as PC	Parehong network ng PC
 fe0a355a	Enter PC address	Ilagay ang adres ng PC
 08a4a8a1	Check paired PC	Suriin ang kapares na PC
 eff1bcbd	Then, on the PC	Sa PC pagkakonekta muli
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	I-sync ang mga file
 4bc1c654	Wake PC	Gisingin ang PC
 f9fe4959	Restart Fliptune	Buksang muli ang Fliptune
 8a09d020	Restart PC app	Buksang muli ang app sa PC
@@ -369,11 +380,9 @@ fed499df	Check SD card	Suriin ang SD card
 22d7b86d	Reading pairing	Binabasa ang pairing
 f1132893	Paired PC	Kapares na PC
 d9ee79f0	Same network	Iisang network
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Drawer
 57ad8996	Tap the router	Tapikin ang router
 8d26e267	Tap Connect	Tapikin ang Ikonekta
-4fbe3254	Open PC app	Buksan sa PC
 4799fe2c	Put SD in PC	Ipasok ang SD sa PC
 d98cfe06	SD back in 3DS	Ibalik ang SD sa 3DS
 f99456db	Turn 3DS on	Buksan ang 3DS
@@ -393,7 +402,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Inihahambing ang listahan
 20db550d	Waiting for files	Hinihintay ang mga file
 53107237	Song missing	Nawalang kanta
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Tumutugtog
 e0c1e7b6	Turn on sharing	Payagan ang pagbabahagi
 51303b8e	No song	Walang kanta
@@ -819,3 +827,23 @@ aef4c25e	Plays the music on your SD card	Pinatutugtog ang musika sa SD card
 e0a01031	Typeface	Tipo
 c687d808	Dots	Tuldok
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Bagong plaka · Mga setting / Tunog
+fa98ae58	Stop	Ihinto
+c456e66d	Random	Sapalaran
+37502d68	Credits Room	Silid ng mga lumikha
+449dec83	E  All together	E  Sabay-sabay
+b1efa2bc	A  Electric piano	A  De-kuryenteng piano
+3d046676	B  Guitar & cello	B  Gitara at cello
+458a93f5	C  Clarinet	C  Klarinete
+3466cce6	D  Synth & chip	D  Synth at chip
+3f6b8706	F  Music box solo	F  Kahon ng musika
+cb0c3dee	Thank you for listening.	Salamat sa pakikinig.
+0f5fd2d6	Keep listening :)	Patuloy kayong makinig :)
+60d13910	Created by	Gawa ni
+eaacb5da	Title	Pamagat
+a09d829a	A Light Left On	Isang Ilaw na Naiwang Bukas
+521acec4	System	Sistema
+bb2e7917	Video	Bidyo
+2388c6fc	Fonts	Mga font
+681e6913	Select	Piliin
+cfd9f316	{0} selected	{0} napili

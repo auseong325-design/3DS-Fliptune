@@ -23,6 +23,31 @@ fn see(h: &mut Hands<Till>, card: &Mem, s: &str) {
     assert!(h.page.mode == Mode::Paper)
 }
 #[test]
+fn pc_invitations_never_become_receipts_or_returned_text() {
+    let card = Mem::new();
+    for source in [false, true] {
+        let mut h = Hands::new(Till::default());
+        let text = "FT3:1:192.168.1.5:example-only:never-forward";
+        if source {
+            h.page.given(Given::Text(text.into()));
+        } else {
+            h.page.given(Given::Choose);
+            h.demo.seeing = Seeing::Yes(7);
+            *h.demo.shot.borrow_mut() = Some(Shot::Grey(picture(text)));
+        }
+        h.wait(&card, 4700);
+        assert!(h.page.mode == Mode::Router);
+        assert!(h.page.ticket.is_none() && h.page.maker.is_none() && h.page.codes.is_empty());
+        assert_eq!(h.page.buttons(), &[Key::Done]);
+        assert_eq!(h.page.answer(), Given::Nothing);
+        assert!(card.paths().is_empty());
+        h.press(&card, Keys::B);
+        assert_eq!(h.page.back(), source);
+    }
+    assert!(for_router("\u{feff}  ft3:2:x"));
+    assert!(!for_router("FT3 notes"));
+}
+#[test]
 fn password_stays_off_the_clipboard_card_and_code() {
     let mut h = Hands::new(Till::default());
     let card = Mem::new();

@@ -133,6 +133,9 @@ bool sys_open(void (*told)(int))
     tell_apt = told;
     for (int i = 0; i < EV_COUNT; i++) LightEvent_Init(&events[i], RESET_ONESHOT);
     if (!open_beat()) return false;
+    /* As soon as the app owns the displays, cover loading until gfxInit presents
+     * the two cleared buffers. This does not affect the system's launch logo. */
+    GSPGPU_SetLcdForceBlack(1);
     srvSetBlockingPolicy(true);                         /* never wait for a service that others have filled */
     has_ptmu = R_SUCCEEDED(ptmuInit());
     srvSetBlockingPolicy(false);
@@ -360,7 +363,8 @@ int64_t sys_clock(void) { return (int64_t)osGetTime() - 2208988800000ll; }   /* 
 #ifndef NDEBUG
 /* No emulator has a lid, headphones, a battery that runs down, a volume slider, or a depth slider that moves. tools/emu writes here: 0 what the console says,
  * shut and headset: 1 no, 2 yes; battery: level + 1, and 8 more while it is charged; loud: 0 to 63, + 1; deep: 0 to 100, + 1. */
-__attribute__((used)) volatile struct { uint32_t shut, headset, battery, loud, deep; } ft_poke;
+__attribute__((used)) volatile struct { uint32_t shut, headset, battery, loud, deep, remote; } ft_poke;
+uint32_t ear_fake_button(void) { return ft_poke.remote; }
 #define POKED(what, value) if (ft_poke.what) return (value)
 #else
 #define POKED(what, value)

@@ -3,7 +3,7 @@ use crate::mixer::{Mixer, Numbered};
 use crate::shared::{Heard, Mode, Shared};
 use crate::sound::{self, Mark, What};
 use crate::speech::{Order, Speaker};
-use crate::{Cue, Wake};
+use crate::Wake;
 use alloc::{boxed::Box, sync::Arc};
 use core::sync::atomic::Ordering::*;
 use ft_base::sync::{Rx, Tx};
@@ -41,6 +41,8 @@ enum Stop {
 #[derive(Clone, Copy, Default)]
 struct Scene {
     from: u32,
+    /// Music frames up to (but excluding) the beginning of this scene.
+    played: u32,
     moves: bool,
     us: u64,
     turn: u32,
@@ -114,7 +116,7 @@ impl Voice {
         ring: sound::Rx,
         out: Rate,
         start: u32,
-        cues: Rx<(u32, Cue)>,
+        cues: Rx<crate::mixer::Request>,
         old_banks: Tx<Numbered>,
         old_speech: Tx<Order>,
     ) -> Self {
@@ -504,10 +506,11 @@ impl Music {
         u32::MAX
     }
     fn scene(&mut self, s: Scene) {
+        let played = self.scenes[self.scene].total(self.count);
         if self.scenes[self.scene].from != self.count {
             self.scene = (self.scene + 1) % self.scenes.len();
         }
-        self.scenes[self.scene] = Scene { from: self.count, turn: self.turn, ..s };
+        self.scenes[self.scene] = Scene { from: self.count, played, turn: self.turn, ..s };
     }
     /// The place in the song of the next frame, in microseconds
     fn place(&self) -> u64 {
@@ -518,13 +521,21 @@ impl Music {
         let ear = self.count.wrapping_sub(self.late);
         let n = self.scenes.len();
         let back = (0..n - 1).find(|i| ear.wrapping_sub(self.scenes[(self.scene + n - i) % n].from) as i32 >= 0);
-        let back = back.unwrap_or(n - 1);
-        let s = &self.scenes[(self.scene + n - back) % n];
+        let s = &self.scenes[(self.scene + n - back.unwrap_or(n - 1)) % n];
+        // A corrected device latency can momentarily move the reported ear backwards.
+        // Never count that interval twice, or count the pre-roll before the first scene.
+        let heard = s.total(ear);
+        if back.is_some() && (heard.wrapping_sub(self.sh.music_frames.load(Relaxed)) as i32) > 0 {
+            self.sh.music_frames.store(heard, Relaxed);
+        }
         let ms = (s.us(ear, self.tick) / 1000) as u32;
-        (Heard { turn: s.turn, ms, ended: s.ended, dry: s.dry }, back > 0)
+        (Heard { turn: s.turn, ms, ended: s.ended, dry: s.dry }, back != Some(0))
     }
 }
 impl Scene {
+    fn total(&self, at: u32) -> u32 {
+        self.played.wrapping_add(if self.moves { at.wrapping_sub(self.from) } else { 0 })
+    }
     fn us(&self, at: u32, tick: u64) -> u64 {
         self.us + if self.moves { (at.wrapping_sub(self.from) as u64 * tick) >> 16 } else { 0 }
     }
@@ -533,6 +544,29 @@ impl Scene {
 #[cfg(test)]
 mod tests {
     use crate::tests::{all_of, track, Desk, Tape};
+    #[test]
+    fn listening_follows_the_output_across_tracks_and_ignores_silence_and_seeks() {
+        let tapes =
+            [(1, Tape { frames: 120_000, ..Default::default() }), (2, Tape { frames: 120_000, ..Default::default() })];
+        let mut d = Desk::new(tapes);
+        d.run(100);
+        assert_eq!(d.e.control.music_ms(), 0);
+        d.e.control.play(track(1), 0, true);
+        d.run(250);
+        d.e.control.pause();
+        d.run(100);
+        let first = d.e.control.music_ms();
+        assert!((190..320).contains(&first), "{first}");
+        d.run(300);
+        assert_eq!(d.e.control.music_ms(), first);
+        d.e.control.seek(1_600);
+        d.e.control.resume();
+        d.run(180);
+        d.e.control.play(track(2), 900, true);
+        d.run(180);
+        let extra = d.e.control.music_ms() - first;
+        assert!((250..380).contains(&extra), "{extra}");
+    }
     /// Between two looks at the wish this thread may be put aside for so long that the next song is there already.
     #[test]
     fn a_wish_that_was_read_too_early() {

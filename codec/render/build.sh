@@ -6,8 +6,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mode=${1:?host, asan, arm or share}
 if [ "$mode" = share ]; then
+    # The callback layout changed. Leave older workspaces' host library in place.
+    export CARGO_TARGET_DIR=${CARGO_TARGET_DIR:-$HOME/ctr/build/t/render}
     bash build.sh host lib
-    to=$HOME/ctr/codec/host/render; mkdir -p "$to"
+    to=$HOME/ctr/codec/host/render-usf-v1; mkdir -p "$to"
     cp "${CARGO_TARGET_DIR:?}/render/host/librender.a" "$to/new.a" && mv "$to/new.a" "$to/librender.a"
     exit
 fi

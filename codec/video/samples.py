@@ -34,7 +34,7 @@ def packets(film):
         if r.returncode or not r.stdout:
             raise ValueError((r.stderr.strip().split("\n") or ["nothing to read"])[0][:150])
         data = Path(d+"/a").read_bytes()
-        if data and os.environ.get("FT_CODECS", "free") == "free" and data[0] in (2, 14, 15, 45):
+        if data and os.environ.get("FT_CODECS", "free") != "all" and data[0] in (2, 14, 15, 45):
             raise NeedsDecoder(r.stderr.split("\n")[0])
         return data, r.stderr.split("\n")[0]
 

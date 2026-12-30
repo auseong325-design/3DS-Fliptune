@@ -1,0 +1,2087 @@
+--- a/ai/ai_controller.c
++++ b/ai/ai_controller.c
+@@ -66,6 +66,8 @@
+ 
+ static unsigned int get_dma_duration(struct ai_controller* ai)
+ {
++    if (ai->regs[AI_DACRATE_REG] > 0x3fff)
++        ft_usf_fail(ai->r4300->state, "USF invalid audio clock");
+     unsigned int samples_per_sec = ai->r4300->state->ROM_PARAMS.aidacrate / (1 + ai->regs[AI_DACRATE_REG]);
+ 
+     return (uint32_t)(((uint64_t)ai->regs[AI_LEN_REG]*ai->vi->delay*ai->r4300->state->ROM_PARAMS.vilimit)
+@@ -80,6 +82,8 @@
+       fprintf(ai->r4300->state->debug_log, "Audio DMA push: %d %d\n", dma->address, dma->length);
+ #endif
+ 
++    if (dma->address >= 0x800000u || dma->length > 0x800000u - dma->address)
++        ft_usf_fail(ai->r4300->state, "USF invalid audio buffer");
+     /* lazy initialization of sample format */
+     if (ai->samples_format_changed)
+     {
+--- a/api/callbacks.c
++++ b/api/callbacks.c
+@@ -37,42 +37,6 @@
+ 
+ void DebugMessage(usf_state_t * state, int level, const char *message, ...)
+ {
+-  va_list args;
+-  size_t len;
+-
+-  if (
+-#ifdef DEBUG_INFO
+-      1 ||
+-#endif
+-      level > 1 )
+-  {
+-#ifdef DEBUG_INFO
+-      if (state->debug_log)
+-      {
+-        char buffer[1024];
+-        va_start(args, message);
+-        vsprintf(buffer, message, args);
+-        va_end(args);
+-        fprintf(state->debug_log, "%s\n", buffer);
+-      }
+-      if ( level > 1 )
+-#endif
+-    return;
+-  }
+-
+-  len = strlen( state->error_message );
+-
+-  if ( len )
+-    state->error_message[ len++ ] = '\n';
+-
+-  va_start(args, message);
+-#if _MSC_VER >= 1300
+-  vsprintf_s(state->error_message + len, 16384 - len, message, args);
+-#else
+-  vsprintf(state->error_message + len, message, args);
+-#endif
+-  va_end(args);
+-
+-  state->last_error = state->error_message;
+-  state->stop = 1;
++    (void)message;
++    if (level <= 1) ft_usf_fail(state, "USF emulation error");
+ }
+--- a/main/main.c
++++ b/main/main.c
+@@ -137,7 +137,9 @@
+ #ifdef DEBUG_INFO
+     state->r4300emu = 0;
+ #else
+-    state->r4300emu = state->enable_trimming_mode ? 0 : 2;
++    // Under memory pressure allow a direct interpreter with no code cache.
++    state->r4300emu = state->ft.limit - state->ft.live < (4u << 20)
++        ? CORE_PURE_INTERPRETER : CORE_INTERPRETER;
+ #endif
+ 
+     /* set some other core parameters based on the config file values */
+--- a/main/savestates.c
++++ b/main/savestates.c
+@@ -67,7 +67,8 @@
+      (type *)(buff-count*sizeof(type)))
+ #define COPYARRAY(dst, buff, type, count) \
+     memcpy(dst, GETARRAY(buff, type, count), sizeof(type)*count)
+-#define GETDATA(buff, type) *GETARRAY(buff, type, 1)
++// Some 64-bit registers are only word-aligned in the on-disk format.
++#define GETDATA(buff, type) __extension__ ({ type v; memcpy(&v, buff, sizeof v); buff += sizeof v; v; })
+ 
+ #define PUTARRAY(src, buff, type, count) \
+     memcpy(buff, src, sizeof(type)*count); \
+@@ -89,6 +90,7 @@
+     state_size -= (size); \
+ }
+ 
++#if 0  // USF input is always Project64.
+ static int savestates_load_m64p(usf_state_t * state, unsigned char * ptr, unsigned int size)
+ {
+     unsigned char header[44];
+@@ -342,9 +344,10 @@
+     return 1;
+ }
+ 
++#endif
+ static int savestates_load_pj64(usf_state_t * state, unsigned char * ptr, unsigned int size)
+ {
+-    char buffer[1024];
++    _Alignas(uint32_t) char buffer[1024];
+     unsigned int vi_timer, SaveRDRAMSize;
+     int i;
+ #ifdef DYNAREC
+@@ -372,19 +375,11 @@
+ 
+     SaveRDRAMSize = GETDATA(curr, unsigned int);
+ 
+-    /* Read the rest of the savestate into memory. */
++    // Borrow the immutable upload. Development and target builds are little-endian.
++    if (SaveRDRAMSize != 0x400000 && SaveRDRAMSize != 0x800000) return 0;
+     savestateSize = SaveRDRAMSize + 0x2754;
+-    savestateData = curr = malloc(savestateSize);
+-    if (!savestateData)
+-        return 0;
+-    
+-    if (state_size < savestateSize)
+-    {
+-        free(savestateData);
+-        return 0;
+-    }
+-    
+-    read_bytes(savestateData, savestateSize);
++    if (state_size < savestateSize) return 0;
++    curr = savestateData = state_ptr;
+ 
+     // skip ROM header
+     curr += 0x40;
+@@ -535,8 +530,6 @@
+     state->g_si.regs[SI_STATUS_REG]         = GETDATA(curr, uint32_t);
+ 
+     // tlb
+-    memset(state->tlb_LUT_r, 0, 0x400000);
+-    memset(state->tlb_LUT_w, 0, 0x400000);
+     for (i=0; i < 32; i++)
+     {
+         unsigned int MyPageMask, MyEntryHi, MyEntryLo0, MyEntryLo1;
+@@ -579,8 +572,17 @@
+     COPYARRAY(state->g_si.pif.ram, curr, uint8_t, PIF_RAM_SIZE);
+ 
+     // RDRAM
+-    memset(state->g_rdram, 0, RDRAM_MAX_SIZE);
+-    COPYARRAY(state->g_rdram, curr, uint32_t, SaveRDRAMSize/4);
++    // RDRAM was cleared when the track was initialized or restarted.
++    if (SaveRDRAMSize == 0x400000) {
++        COPYARRAY(state->g_rdram, curr, uint32_t, SaveRDRAMSize/4);
++    } else {
++        size_t prefix = FT_SAVE_4M - (size_t)(curr - ptr);
++        if (prefix > SaveRDRAMSize || !state->ft.upper_save) return 0;
++        size_t suffix = SaveRDRAMSize - prefix;
++        memcpy(state->g_rdram, curr, prefix);
++        memcpy((uint8_t *)state->g_rdram + prefix, state->ft.upper_save, suffix);
++        curr = state->ft.upper_save + suffix;
++    }
+ 
+     // DMEM + IMEM
+     COPYARRAY(state->g_sp.mem, curr, uint32_t, SP_MEM_SIZE/4);
+@@ -598,6 +600,7 @@
+ 
+     open_rom_header(state, savestateData, sizeof(m64p_rom_header));
+ 
++    if (state->g_vi.regs[VI_V_SYNC_REG] > 0x3ff) return 0;
+     // Needs the rom header parsed first before the delay can be calculated
+     count_per_scanline = (unsigned int)((float)state->ROM_PARAMS.aidacrate / (float)state->ROM_PARAMS.vilimit) / (state->g_vi.regs[VI_V_SYNC_REG] + 1);
+     state->g_vi.delay = (state->g_vi.regs[VI_V_SYNC_REG] + 1) * count_per_scanline;
+@@ -616,11 +619,6 @@
+         generic_jump_to(state, state->last_addr);
+     }
+ #else
+-    if(state->r4300emu != CORE_PURE_INTERPRETER)
+-    {
+-        for (i = 0; i < 0x100000; i++)
+-            state->invalid_code[i] = 1;
+-    }
+ #ifdef DYNAREC
+     *(void **)&state->return_address = (void *)&dummy;
+ #endif
+@@ -632,14 +630,13 @@
+ 
+     // assert(savestateData+savestateSize == curr)
+ 
+-    free(savestateData);
+     return 1;
+ }
+ 
+ int savestates_load(usf_state_t * state, unsigned char * ptr, unsigned int size, unsigned int is_m64p)
+ {
+     if (is_m64p)
+-        return savestates_load_m64p(state, ptr, size);
++        return 0;
+     else
+         return savestates_load_pj64(state, ptr, size);
+ }
+--- a/memory/memory.c
++++ b/memory/memory.c
+@@ -152,9 +152,12 @@
+ static void osal_fastcall invalidate_code(usf_state_t * state, uint32_t address)
+ {
+     if (state->r4300emu != CORE_PURE_INTERPRETER && !state->invalid_code[address>>12])
+-        if (state->blocks[address>>12]->block[(address&0xFFF)/4].ops !=
+-            state->current_instruction_table.NOTCOMPILED)
+-            state->invalid_code[address>>12] = 1;
++    {
++        precomp_block *block = FT_BLOCK(address >> 12);
++        if (!block || !block->block ||
++            block->block[(address & 0xfff) / 4].ops != state->current_instruction_table.NOTCOMPILED)
++            state->invalid_code[address >> 12] = 1;
++    }
+ }
+ 
+ 
+@@ -1266,12 +1269,12 @@
+     else if (address >= 0x10000000)
+     {
+         if ((address - 0x10000000) < state->g_rom_size)
+-            return (unsigned int*)((unsigned char*)state->g_rom + address - 0x10000000);
++            return (unsigned int*)ft_usf_rom(state, address - 0x10000000);
+         else
+             return (unsigned int*)((unsigned char*)state->EmptySpace + (address & 0xFFFF));
+     }
+     else if ((address & 0xffffe000) == 0x04000000)
+         return (unsigned int*)((unsigned char*)state->g_sp.mem + (address & 0x1ffc));
+     else
+-        return NULL;
+-}
++        ft_usf_fail(state, "USF invalid instruction address");
++}
+--- a/pi/cart_rom.c
++++ b/pi/cart_rom.c
+@@ -53,7 +53,7 @@
+     }
+     else
+     {
+-        *value = *(uint32_t*)(pi->cart_rom.rom + addr);
++        *value = *(uint32_t*)ft_usf_rom(pi->r4300->state, addr & 0x3fffffc);
+     }
+ 
+     return 0;
+@@ -83,7 +83,7 @@
+     {
+         bit_array_set(state->barray_rom, addr / 4);
+         
+-        *value = *(uint32_t*)(pi->cart_rom.rom + addr);
++        *value = *(uint32_t*)ft_usf_rom(pi->r4300->state, addr & 0x3fffffc);
+     }
+     
+     return 0;
+--- a/pi/pi_controller.c
++++ b/pi/pi_controller.c
+@@ -100,85 +100,14 @@
+ 
+     longueur = (pi->regs[PI_WR_LEN_REG] & 0xFFFFFF)+1;
+     i = (pi->regs[PI_CART_ADDR_REG]-0x10000000)&0x3FFFFFF;
+-    longueur = (i + (int) longueur) > pi->cart_rom.rom_size ?
+-               (unsigned int)(pi->cart_rom.rom_size - i) : longueur;
+-    longueur = (pi->regs[PI_DRAM_ADDR_REG] + longueur) > 0x7FFFFF ?
+-               (0x7FFFFF - pi->regs[PI_DRAM_ADDR_REG]) : longueur;
+-
+-    if (i > pi->cart_rom.rom_size || pi->regs[PI_DRAM_ADDR_REG] > 0x7FFFFF)
+-    {
+-        pi->regs[PI_STATUS_REG] |= 3;
+-        update_count(state);
+-        add_interupt_event(state, PI_INT, state->g_delay_pi ? longueur/8 : 0);
+-
+-        return;
+-    }
+-
+-    if (state->r4300emu != CORE_PURE_INTERPRETER)
+-    {
+-        for (i=0; i<(int)longueur; i++)
+-        {
+-            unsigned long rdram_address1 = pi->regs[PI_DRAM_ADDR_REG]+i+0x80000000;
+-            unsigned long rdram_address2 = pi->regs[PI_DRAM_ADDR_REG]+i+0xa0000000;
+-            unsigned long rom_address = (((pi->regs[PI_CART_ADDR_REG]-0x10000000)&0x3FFFFFF)+i);
+-            unsigned long ram_address = (pi->regs[PI_DRAM_ADDR_REG]+i);
+-
+-            if (state->enable_trimming_mode)
+-            {
+-                bit_array_set(state->barray_rom, rom_address / 4);
+-                if (!(ram_address & 3) && (longueur - i) >= 4)
+-                {
+-                    if (!bit_array_test(state->barray_ram_read, ram_address / 4))
+-                        bit_array_set(state->barray_ram_written_first, ram_address / 4);
+-                }
+-            }
+-            
+-            ((unsigned char*)pi->ri->rdram.dram)[ram_address^S8]=
+-                pi->cart_rom.rom[rom_address^S8];
+-
+-            if (!state->invalid_code[rdram_address1>>12])
+-            {
+-                if (!state->blocks[rdram_address1>>12] ||
+-                    state->blocks[rdram_address1>>12]->block[(rdram_address1&0xFFF)/4].ops !=
+-                    state->current_instruction_table.NOTCOMPILED)
+-                {
+-                    state->invalid_code[rdram_address1>>12] = 1;
+-                }
+-#ifdef NEW_DYNAREC
+-                invalidate_block(state, rdram_address1>>12);
+-#endif
+-            }
+-            if (!state->invalid_code[rdram_address2>>12])
+-            {
+-                if (!state->blocks[rdram_address1>>12] ||
+-                    state->blocks[rdram_address2>>12]->block[(rdram_address2&0xFFF)/4].ops !=
+-                    state->current_instruction_table.NOTCOMPILED)
+-                {
+-                    state->invalid_code[rdram_address2>>12] = 1;
+-                }
+-            }
+-        }
+-    }
+-    else
+-    {
+-        for (i=0; i<(int)longueur; i++)
+-        {
+-            unsigned long rom_address = (((pi->regs[PI_CART_ADDR_REG]-0x10000000)&0x3FFFFFF)+i);
+-            unsigned long ram_address = (pi->regs[PI_DRAM_ADDR_REG]+i);
+-
+-            if (state->enable_trimming_mode)
+-            {
+-                bit_array_set(state->barray_rom, rom_address / 4);
+-                if (!(ram_address & 3) && (longueur - i) >= 4)
+-                {
+-                    if (!bit_array_test(state->barray_ram_read, ram_address / 4))
+-                        bit_array_set(state->barray_ram_written_first, ram_address / 4);
+-                }
+-            }
+-
+-            ((unsigned char*)pi->ri->rdram.dram)[ram_address^S8]=
+-                pi->cart_rom.rom[rom_address^S8];
+-        }
++    if ((size_t)i >= pi->cart_rom.rom_size || pi->regs[PI_DRAM_ADDR_REG] >= 0x800000u) {
++        longueur = 0;
++    } else {
++        uint32_t ram = pi->regs[PI_DRAM_ADDR_REG];
++        if (longueur > pi->cart_rom.rom_size - i)
++            longueur = pi->cart_rom.rom_size - i;
++        if (longueur > 0x800000u - ram) longueur = 0x800000u - ram;
++        ft_usf_copy_rom(state, ram, (unsigned)i, longueur);
+     }
+ 
+     /* HACK: monitor PI DMA to trigger RDRAM size detection
+--- a/r4300/cached_interp.c
++++ b/r4300/cached_interp.c
+@@ -26,6 +26,7 @@
+ #include "main/main.h"
+ #include "memory/memory.h"
+ 
++#include <string.h>
+ #include "r4300.h"
+ #include "cp0.h"
+ #include "cp1.h"
+@@ -60,6 +61,7 @@
+       if (!likely || take_jump) \
+       { \
+          state->PC++; \
++         if (state->delay_slot) ft_usf_fail(state,"USF branch in delay slot"); \
+          state->delay_slot=1; \
+          UPDATE_DEBUGGER(); \
+          state->PC->ops(state); \
+@@ -92,6 +94,7 @@
+       if (!likely || take_jump) \
+       { \
+          state->PC++; \
++         if (state->delay_slot) ft_usf_fail(state,"USF branch in delay slot"); \
+          state->delay_slot=1; \
+          UPDATE_DEBUGGER(); \
+          state->PC->ops(state); \
+@@ -127,7 +130,7 @@
+ 
+ #define CHECK_MEMORY() \
+    if (!state->invalid_code[state->address>>12]) \
+-      if (state->blocks[state->address>>12]->block[(state->address&0xFFF)/4].ops != \
++      if (FT_BLOCK(state->address>>12)->block[(state->address&0xFFF)/4].ops != \
+           state->current_instruction_table.NOTCOMPILED) \
+          state->invalid_code[state->address>>12] = 1;
+ 
+@@ -186,10 +189,10 @@
+ 
+ static void osal_fastcall NOTCOMPILED(usf_state_t * state)
+ {
+-   unsigned int *mem = fast_mem_access(state, state->blocks[state->PC->addr>>12]->start);
++   unsigned int *mem = fast_mem_access(state, FT_BLOCK(state->PC->addr>>12)->start);
+ 
+    if (mem != NULL)
+-      recompile_block(state, (int *)mem, state->blocks[state->PC->addr >> 12], state->PC->addr);
++      recompile_block(state, (int *)mem, FT_BLOCK(state->PC->addr >> 12), state->PC->addr);
+    else
+       DebugMessage(state, M64MSG_ERROR, "not compiled exception");
+ 
+@@ -505,6 +508,8 @@
+    else
+      {
+     unsigned int paddr = virtual_to_physical_address(state, addr, 2);
++    if (paddr && (paddr < 0x80000000 || paddr >= 0xc0000000))
++        ft_usf_fail(state,"USF invalid physical code address");
+     if (paddr)
+       {
+          unsigned int beg_paddr = paddr - (addr - (addr&~0xFFF));
+@@ -525,22 +530,24 @@
+    if (state->skip_jump) return;
+    paddr = update_invalid_addr(state, addr);
+    if (!paddr) return;
+-   state->actual = state->blocks[addr>>12];
++   if (addr & 3) ft_usf_fail(state, "USF unaligned instruction");
++   state->actual = FT_BLOCK(addr>>12);
+    if (state->invalid_code[addr>>12])
+      {
+-    if (!state->blocks[addr>>12])
++    if (!FT_BLOCK(addr>>12))
+       {
+-         state->blocks[addr>>12] = (precomp_block *) malloc(sizeof(precomp_block));
+-         state->actual = state->blocks[addr>>12];
+-         state->blocks[addr>>12]->code = NULL;
+-         state->blocks[addr>>12]->block = NULL;
+-         state->blocks[addr>>12]->jumps_table = NULL;
+-         state->blocks[addr>>12]->riprel_table = NULL;
++         FT_BLOCK(addr>>12) = ft_usf_alloc(state, sizeof(precomp_block));
++         state->actual = FT_BLOCK(addr>>12);
++         FT_BLOCK(addr>>12)->code = NULL;
++         FT_BLOCK(addr>>12)->block = NULL;
++         FT_BLOCK(addr>>12)->jumps_table = NULL;
++         FT_BLOCK(addr>>12)->riprel_table = NULL;
+       }
+-    state->blocks[addr>>12]->start = addr & ~0xFFF;
+-    state->blocks[addr>>12]->end = (addr & ~0xFFF) + 0x1000;
+-    init_block(state, state->blocks[addr>>12]);
++    FT_BLOCK(addr>>12)->start = addr & ~0xFFF;
++    FT_BLOCK(addr>>12)->end = (addr & ~0xFFF) + 0x1000;
++    init_block(state, FT_BLOCK(addr>>12));
+      }
++   if (!state->actual || !state->actual->block) ft_usf_fail(state, "USF invalid code page");
+    state->PC=state->actual->block+((addr-state->actual->start)>>2);
+    
+ #ifdef DYNAREC
+@@ -551,25 +558,8 @@
+ 
+ void osal_fastcall init_blocks(usf_state_t * state)
+ {
+-   int i;
+-   for (i=0; i<0x100000; i++)
+-   {
+-      state->invalid_code[i] = 1;
+-      state->blocks[i] = NULL;
+-   }
++    memset(state->invalid_code, 1, sizeof state->invalid_code);
+ }
+ 
+-void osal_fastcall free_blocks(usf_state_t * state)
+-{
+-   int i;
+-   for (i=0; i<0x100000; i++)
+-   {
+-        if (state->blocks[i])
+-        {
+-            free_block(state, state->blocks[i]);
+-            free(state->blocks[i]);
+-            state->blocks[i] = NULL;
+-        }
+-    }
+-}
+-
++// The frontend owns all caches and releases partial blocks after cancellation.
++void osal_fastcall free_blocks(usf_state_t *state) { (void)state; }
+--- a/r4300/interpreter_tlb.def
++++ b/r4300/interpreter_tlb.def
+@@ -38,73 +38,8 @@
+ 
+ static void TLBWrite(usf_state_t * state, unsigned int idx)
+ {
+-   if (state->r4300emu != CORE_PURE_INTERPRETER)
+-   {
+-      unsigned int i;
+-      if (state->tlb_e[idx].v_even)
+-      {
+-         for (i=state->tlb_e[idx].start_even>>12; i<=state->tlb_e[idx].end_even>>12; i++)
+-         {
+-            if(!state->invalid_code[i] &&(state->invalid_code[state->tlb_LUT_r[i]>>12] ||
+-               state->invalid_code[(state->tlb_LUT_r[i]>>12)+0x20000]))
+-               state->invalid_code[i] = 1;
+-            if (!state->invalid_code[i])
+-            {
+-                /*int j;
+-                md5_state_t state;
+-                md5_byte_t digest[16];
+-                md5_init(&state);
+-                md5_append(&state, 
+-                       (const md5_byte_t*)&state->g_rdram[(state->tlb_LUT_r[i]&0x7FF000)/4],
+-                       0x1000);
+-                md5_finish(&state, digest);
+-                for (j=0; j<16; j++) state->blocks[i]->md5[j] = digest[j];*/
+-                
+-                state->blocks[i]->adler32 = adler32(0, (const unsigned char *)&state->g_rdram[(state->tlb_LUT_r[i]&0x7FF000)/4], 0x1000);
+-                
+-                state->invalid_code[i] = 1;
+-            }
+-            else if (state->blocks[i])
+-            {
+-               /*int j;
+-                for (j=0; j<16; j++) state->blocks[i]->md5[j] = 0;*/
+-               state->blocks[i]->adler32 = 0;
+-            }
+-         }
+-      }
+-      if (state->tlb_e[idx].v_odd)
+-      {
+-         for (i=state->tlb_e[idx].start_odd>>12; i<=state->tlb_e[idx].end_odd>>12; i++)
+-         {
+-            if(!state->invalid_code[i] &&(state->invalid_code[state->tlb_LUT_r[i]>>12] ||
+-               state->invalid_code[(state->tlb_LUT_r[i]>>12)+0x20000]))
+-               state->invalid_code[i] = 1;
+-            if (!state->invalid_code[i])
+-            {
+-               /*int j;
+-               md5_state_t state;
+-               md5_byte_t digest[16];
+-               md5_init(&state);
+-               md5_append(&state, 
+-                      (const md5_byte_t*)&state->g_rdram[(state->tlb_LUT_r[i]&0x7FF000)/4],
+-                      0x1000);
+-               md5_finish(&state, digest);
+-               for (j=0; j<16; j++) state->blocks[i]->md5[j] = digest[j];*/
+-                
+-               state->blocks[i]->adler32 = adler32(0, (const unsigned char *)&state->g_rdram[(state->tlb_LUT_r[i]&0x7FF000)/4], 0x1000);
+-                
+-               state->invalid_code[i] = 1;
+-            }
+-            else if (state->blocks[i])
+-            {
+-               /*int j;
+-               for (j=0; j<16; j++) state->blocks[i]->md5[j] = 0;*/
+-               state->blocks[i]->adler32 = 0;
+-            }
+-         }
+-      }
+-   }
+-
++   if (idx >= 32) ft_usf_fail(state, "USF invalid TLB index");
++   // Block checksums are unnecessary. Updating a mapping always invalidates it.
+    tlb_unmap(state, &state->tlb_e[idx]);
+ 
+    state->tlb_e[idx].g = (state->g_cp0_regs[CP0_ENTRYLO0_REG] & state->g_cp0_regs[CP0_ENTRYLO1_REG] & 1);
+@@ -133,68 +68,6 @@
+    state->tlb_e[idx].phys_odd = state->tlb_e[idx].pfn_odd << 12;
+    
+    tlb_map(state, &state->tlb_e[idx]);
+-
+-   if (state->r4300emu != CORE_PURE_INTERPRETER)
+-   {
+-      unsigned int i;
+-      if (state->tlb_e[idx].v_even)
+-      {    
+-         for (i=state->tlb_e[idx].start_even>>12; i<=state->tlb_e[idx].end_even>>12; i++)
+-         {
+-            /*if (state->blocks[i] && (state->blocks[i]->md5[0] || state->blocks[i]->md5[1] ||
+-                  state->blocks[i]->md5[2] || state->blocks[i]->md5[3]))
+-            {
+-               int j;
+-               int equal = 1;
+-               md5_state_t state;
+-               md5_byte_t digest[16];
+-               md5_init(&state);
+-               md5_append(&state, 
+-                  (const md5_byte_t*)&state->g_rdram[(state->tlb_LUT_r[i]&0x7FF000)/4],
+-                  0x1000);
+-               md5_finish(&state, digest);
+-               for (j=0; j<16; j++)
+-                 if (digest[j] != state->blocks[i]->md5[j])
+-                   equal = 0;
+-               if (equal) state->invalid_code[i] = 0;
+-               }*/
+-               if(state->blocks[i] && state->blocks[i]->adler32)
+-               {
+-                  if(state->blocks[i]->adler32 == adler32(0,(const unsigned char *)&state->g_rdram[(state->tlb_LUT_r[i]&0x7FF000)/4],0x1000))
+-                     state->invalid_code[i] = 0;
+-               }
+-         }
+-      }
+-
+-      if (state->tlb_e[idx].v_odd)
+-      {    
+-         for (i=state->tlb_e[idx].start_odd>>12; i<=state->tlb_e[idx].end_odd>>12; i++)
+-         {
+-            /*if (state->blocks[i] && (state->blocks[i]->md5[0] || state->blocks[i]->md5[1] ||
+-                  state->blocks[i]->md5[2] || state->blocks[i]->md5[3]))
+-              {
+-            int j;
+-            int equal = 1;
+-            md5_state_t state;
+-            md5_byte_t digest[16];
+-            md5_init(&state);
+-            md5_append(&state, 
+-                   (const md5_byte_t*)&state->g_rdram[(state->tlb_LUT_r[i]&0x7FF000)/4],
+-                   0x1000);
+-            md5_finish(&state, digest);
+-            for (j=0; j<16; j++)
+-              if (digest[j] != state->blocks[i]->md5[j])
+-                equal = 0;
+-            if (equal) state->invalid_code[i] = 0;
+-            }*/
+-            if(state->blocks[i] && state->blocks[i]->adler32)
+-            {
+-               if(state->blocks[i]->adler32 == adler32(0,(const unsigned char *)&state->g_rdram[(state->tlb_LUT_r[i]&0x7FF000)/4],0x1000))
+-                  state->invalid_code[i] = 0;
+-            }
+-         }
+-      }
+-   }
+ }
+ 
+ DECLARE_INSTRUCTION(TLBWI)
+@@ -206,6 +79,7 @@
+ DECLARE_INSTRUCTION(TLBWR)
+ {
+    update_count(state);
++   if (state->g_cp0_regs[CP0_WIRED_REG] >= 32) ft_usf_fail(state, "USF invalid TLB size");
+    state->g_cp0_regs[CP0_RANDOM_REG] = (state->g_cp0_regs[CP0_COUNT_REG]/2 % (32 - state->g_cp0_regs[CP0_WIRED_REG]))
+                               + state->g_cp0_regs[CP0_WIRED_REG];
+    TLBWrite(state, state->g_cp0_regs[CP0_RANDOM_REG]);
+--- a/r4300/pure_interp.c
++++ b/r4300/pure_interp.c
+@@ -61,6 +61,7 @@
+       if (!likely || take_jump) \
+       { \
+         state->interp_PC.addr += 4; \
++        if (state->delay_slot) ft_usf_fail(state,"USF branch in delay slot"); \
+         state->delay_slot=1; \
+         InterpretOpcode(state); \
+         update_count(state); \
+@@ -740,6 +741,9 @@
+    state->stop = 0;
+    state->PC = &state->interp_PC;
+ 
+-   while (!state->stop)
++   unsigned slice = FT_SLICE;
++   while (!state->stop) {
++     if (!--slice) { ft_usf_poll(state); slice = FT_SLICE; }
+      InterpretOpcode(state);
++   }
+ }
+--- a/r4300/r4300.c
++++ b/r4300/r4300.c
+@@ -110,11 +110,10 @@
+         state->tlb_e[i].end_odd=0;
+         state->tlb_e[i].phys_odd=0;
+     }
+-    for (i=0; i<0x100000; i++)
+-    {
+-        state->tlb_LUT_r[i] = 0;
+-        state->tlb_LUT_w[i] = 0;
+-    }
++
++    for (i=0; i<1024; ++i)
++        if (state->ft.translation[i])
++            memset(state->ft.translation[i], 0, 4096);
+     state->llbit=0;
+     state->hi=0;
+     state->lo=0;
+@@ -296,11 +295,21 @@
+     else /* if (r4300emu == CORE_INTERPRETER) */
+     {
+         /* Prevent segfault on failed jump_to */
+-        if (!state->actual->block)
+-            return;
+-
+-        while (!state->stop)
++        if (!state->actual || !state->actual->block)
++            ft_usf_fail(state, "USF missing instruction block");
++        unsigned slice = FT_SLICE;
++        while (!state->stop) {
++            if (!--slice) {
++                ft_usf_poll(state);
++                if (ft_usf_low_memory(state)) { pure_interpreter(state); return; }
++                slice = FT_SLICE;
++            }
+             state->PC->ops(state);
++        }
++        if (state->stop == FT_SWITCH) {
++            if (!ft_usf_low_memory(state)) ft_usf_fail(state, "USF memory limit");
++            pure_interpreter(state);
++        }
+     }
+ }
+ 
+--- a/r4300/recomp.c
++++ b/r4300/recomp.c
+@@ -2648,7 +2648,7 @@
+ static size_t get_block_memsize(const precomp_block *block)
+ {
+   int length = get_block_length(block);
+-  return ((length+1)+(length>>2)) * sizeof(precomp_instr);
++  return (length + 2) * sizeof(precomp_instr); /* two FIN_BLOCK sentinels */
+ }
+ 
+ /**********************************************************************
+@@ -2674,14 +2674,14 @@
+     else
+ #endif
+     {
+-        block->block = (precomp_instr *) malloc(memsize);
++        block->block = ft_usf_alloc(state, memsize);
+         if (!block->block) {
+             DebugMessage(state, M64MSG_ERROR, "Memory error: couldn't allocate memory for cached interpreter.");
+             return;
+         }
+     }
+ 
+-    memset(block->block, 0, memsize);
++    // Newly allocated cache blocks are zeroed by ft_usf_alloc.
+     already_exist = 0;
+   }
+ 
+@@ -2767,62 +2767,63 @@
+     unsigned int paddr;
+     
+     paddr = virtual_to_physical_address(state, block->start, 2);
++    if (!paddr) ft_usf_fail(state,"USF invalid code mapping");
+     state->invalid_code[paddr>>12] = 0;
+-    if (!state->blocks[paddr>>12])
++    if (!FT_BLOCK(paddr>>12))
+     {
+-      state->blocks[paddr>>12] = (precomp_block *) malloc(sizeof(precomp_block));
+-      state->blocks[paddr>>12]->code = NULL;
+-      state->blocks[paddr>>12]->block = NULL;
+-      state->blocks[paddr>>12]->jumps_table = NULL;
+-      state->blocks[paddr>>12]->riprel_table = NULL;
+-      state->blocks[paddr>>12]->start = paddr & ~0xFFF;
+-      state->blocks[paddr>>12]->end = (paddr & ~0xFFF) + 0x1000;
++      FT_BLOCK(paddr>>12) = ft_usf_alloc(state, sizeof(precomp_block));
++      FT_BLOCK(paddr>>12)->code = NULL;
++      FT_BLOCK(paddr>>12)->block = NULL;
++      FT_BLOCK(paddr>>12)->jumps_table = NULL;
++      FT_BLOCK(paddr>>12)->riprel_table = NULL;
++      FT_BLOCK(paddr>>12)->start = paddr & ~0xFFF;
++      FT_BLOCK(paddr>>12)->end = (paddr & ~0xFFF) + 0x1000;
+     }
+-    init_block(state, state->blocks[paddr>>12]);
++    init_block(state, FT_BLOCK(paddr>>12));
+     
+     paddr += block->end - block->start - 4;
+     state->invalid_code[paddr>>12] = 0;
+-    if (!state->blocks[paddr>>12])
++    if (!FT_BLOCK(paddr>>12))
+     {
+-      state->blocks[paddr>>12] = (precomp_block *) malloc(sizeof(precomp_block));
+-      state->blocks[paddr>>12]->code = NULL;
+-      state->blocks[paddr>>12]->block = NULL;
+-      state->blocks[paddr>>12]->jumps_table = NULL;
+-      state->blocks[paddr>>12]->riprel_table = NULL;
+-      state->blocks[paddr>>12]->start = paddr & ~0xFFF;
+-      state->blocks[paddr>>12]->end = (paddr & ~0xFFF) + 0x1000;
++      FT_BLOCK(paddr>>12) = ft_usf_alloc(state, sizeof(precomp_block));
++      FT_BLOCK(paddr>>12)->code = NULL;
++      FT_BLOCK(paddr>>12)->block = NULL;
++      FT_BLOCK(paddr>>12)->jumps_table = NULL;
++      FT_BLOCK(paddr>>12)->riprel_table = NULL;
++      FT_BLOCK(paddr>>12)->start = paddr & ~0xFFF;
++      FT_BLOCK(paddr>>12)->end = (paddr & ~0xFFF) + 0x1000;
+     }
+-    init_block(state, state->blocks[paddr>>12]);
++    init_block(state, FT_BLOCK(paddr>>12));
+   }
+   else
+   {
+     if (block->start >= 0x80000000 && block->end < 0xa0000000 && state->invalid_code[(block->start+0x20000000)>>12])
+     {
+-      if (!state->blocks[(block->start+0x20000000)>>12])
++      if (!FT_BLOCK((block->start+0x20000000)>>12))
+       {
+-        state->blocks[(block->start+0x20000000)>>12] = (precomp_block *) malloc(sizeof(precomp_block));
+-        state->blocks[(block->start+0x20000000)>>12]->code = NULL;
+-        state->blocks[(block->start+0x20000000)>>12]->block = NULL;
+-        state->blocks[(block->start+0x20000000)>>12]->jumps_table = NULL;
+-        state->blocks[(block->start+0x20000000)>>12]->riprel_table = NULL;
+-        state->blocks[(block->start+0x20000000)>>12]->start = (block->start+0x20000000) & ~0xFFF;
+-        state->blocks[(block->start+0x20000000)>>12]->end = ((block->start+0x20000000) & ~0xFFF) + 0x1000;
++        FT_BLOCK((block->start+0x20000000)>>12) = ft_usf_alloc(state, sizeof(precomp_block));
++        FT_BLOCK((block->start+0x20000000)>>12)->code = NULL;
++        FT_BLOCK((block->start+0x20000000)>>12)->block = NULL;
++        FT_BLOCK((block->start+0x20000000)>>12)->jumps_table = NULL;
++        FT_BLOCK((block->start+0x20000000)>>12)->riprel_table = NULL;
++        FT_BLOCK((block->start+0x20000000)>>12)->start = (block->start+0x20000000) & ~0xFFF;
++        FT_BLOCK((block->start+0x20000000)>>12)->end = ((block->start+0x20000000) & ~0xFFF) + 0x1000;
+       }
+-      init_block(state, state->blocks[(block->start+0x20000000)>>12]);
++      init_block(state, FT_BLOCK((block->start+0x20000000)>>12));
+     }
+     if (block->start >= 0xa0000000 && block->end < 0xc0000000 && state->invalid_code[(block->start-0x20000000)>>12])
+     {
+-      if (!state->blocks[(block->start-0x20000000)>>12])
++      if (!FT_BLOCK((block->start-0x20000000)>>12))
+       {
+-        state->blocks[(block->start-0x20000000)>>12] = (precomp_block *) malloc(sizeof(precomp_block));
+-        state->blocks[(block->start-0x20000000)>>12]->code = NULL;
+-        state->blocks[(block->start-0x20000000)>>12]->block = NULL;
+-        state->blocks[(block->start-0x20000000)>>12]->jumps_table = NULL;
+-        state->blocks[(block->start-0x20000000)>>12]->riprel_table = NULL;
+-        state->blocks[(block->start-0x20000000)>>12]->start = (block->start-0x20000000) & ~0xFFF;
+-        state->blocks[(block->start-0x20000000)>>12]->end = ((block->start-0x20000000) & ~0xFFF) + 0x1000;
++        FT_BLOCK((block->start-0x20000000)>>12) = ft_usf_alloc(state, sizeof(precomp_block));
++        FT_BLOCK((block->start-0x20000000)>>12)->code = NULL;
++        FT_BLOCK((block->start-0x20000000)>>12)->block = NULL;
++        FT_BLOCK((block->start-0x20000000)>>12)->jumps_table = NULL;
++        FT_BLOCK((block->start-0x20000000)>>12)->riprel_table = NULL;
++        FT_BLOCK((block->start-0x20000000)>>12)->start = (block->start-0x20000000) & ~0xFFF;
++        FT_BLOCK((block->start-0x20000000)>>12)->end = ((block->start-0x20000000) & ~0xFFF) + 0x1000;
+       }
+-      init_block(state, state->blocks[(block->start-0x20000000)>>12]);
++      init_block(state, FT_BLOCK((block->start-0x20000000)>>12));
+     }
+   }
+ }
+@@ -2878,13 +2879,14 @@
+       {
+           unsigned int address2 =
+            virtual_to_physical_address(state, block->start + i*4, 0);
+-         if(state->blocks[address2>>12]->block[(address2&0xFFF)/4].ops == state->current_instruction_table.NOTCOMPILED)
+-           state->blocks[address2>>12]->block[(address2&0xFFF)/4].ops = state->current_instruction_table.NOTCOMPILED2;
++         if (!address2 || !FT_BLOCK(address2>>12) || !FT_BLOCK(address2>>12)->block) ft_usf_fail(state,"USF invalid code mapping");
++         if(FT_BLOCK(address2>>12)->block[(address2&0xFFF)/4].ops == state->current_instruction_table.NOTCOMPILED)
++           FT_BLOCK(address2>>12)->block[(address2&0xFFF)/4].ops = state->current_instruction_table.NOTCOMPILED2;
+       }
+     
+     state->SRC = source + i;
+     state->src = source[i];
+-    state->check_nop = source[i+1] == 0;
++    state->check_nop = i + 1 < length && source[i+1] == 0;
+     state->dst = block->block + i;
+     state->dst->addr = block->start + i*4;
+ #ifdef DYNAREC
+@@ -2912,7 +2914,6 @@
+ #endif
+       }
+     
+-    if (i >= length-2+(length>>2)) finished = 2;
+     if (i >= (length-1) && (block->start == 0xa4000000 ||
+                 block->start >= 0xc0000000 ||
+                 block->end   <  0x80000000)) finished = 2;
+@@ -2924,6 +2925,8 @@
+         !(i >= (length-1) && (block->start >= 0xc0000000 ||
+                   block->end   <  0x80000000)))
+       finished = 1;
++    // FIN_BLOCK fetches the next page, including a branch delay slot.
++    if (i >= length - 1) finished = 2;
+      }
+ 
+    if (i >= length)
+--- a/r4300/tlb.c
++++ b/r4300/tlb.c
+@@ -28,76 +28,47 @@
+ 
+ #include "main/rom.h"
+ 
+-void tlb_unmap(usf_state_t * state, tlb *entry)
++// Materialize only touched 4 MiB regions. Bits 12..31 store the physical
++// page, bit 0 records write permission. Unmapped entries remain zero.
++static void map_range(usf_state_t *s, unsigned first, unsigned last,
++                      unsigned phys, int dirty, int valid)
+ {
+-    unsigned int i;
+-
+-    if (entry->v_even)
+-    {
+-        for (i=entry->start_even; i<entry->end_even; i += 0x1000)
+-            state->tlb_LUT_r[i>>12] = 0;
+-        if (entry->d_even)
+-            for (i=entry->start_even; i<entry->end_even; i += 0x1000)
+-                state->tlb_LUT_w[i>>12] = 0;
+-    }
+-
+-    if (entry->v_odd)
+-    {
+-        for (i=entry->start_odd; i<entry->end_odd; i += 0x1000)
+-            state->tlb_LUT_r[i>>12] = 0;
+-        if (entry->d_odd)
+-            for (i=entry->start_odd; i<entry->end_odd; i += 0x1000)
+-                state->tlb_LUT_w[i>>12] = 0;
++    if (first >= last || (first >= 0x80000000 && last < 0xc0000000)
++            || phys >= 0x20000000) return;
++    uint32_t first_page = first >> 12, last_page = last >> 12;
++    for (uint32_t page = first_page; page <= last_page; ++page) {
++        s->invalid_code[page] = 1;
++        uint32_t **row = &s->ft.translation[page >> 10];
++        if (!(page & 1023)) ft_usf_poll(s);
++        if (!*row) {
++            if (!valid) continue;
++            *row = ft_usf_translation_row(s);
++        }
++        (*row)[page & 1023] = valid ?
++            (0x80000000u | (phys + ((page-first_page)<<12)) | !!dirty) : 0;
+     }
+ }
+ 
+-void tlb_map(usf_state_t * state, tlb *entry)
++static void translate(usf_state_t *s, tlb *entry, int valid)
+ {
+-    unsigned int i;
++    if (entry->v_even)
++        map_range(s,entry->start_even,entry->end_even,entry->phys_even,entry->d_even,valid);
++    if (entry->v_odd)
++        map_range(s,entry->start_odd,entry->end_odd,entry->phys_odd,entry->d_odd,valid);
++}
+ 
+-    if (entry->v_even)
+-    {
+-        if (entry->start_even < entry->end_even &&
+-            !(entry->start_even >= 0x80000000 && entry->end_even < 0xC0000000) &&
+-            entry->phys_even < 0x20000000)
+-        {
+-            for (i=entry->start_even;i<entry->end_even;i+=0x1000)
+-                state->tlb_LUT_r[i>>12] = 0x80000000 | (entry->phys_even + (i - entry->start_even) + 0xFFF);
+-            if (entry->d_even)
+-                for (i=entry->start_even;i<entry->end_even;i+=0x1000)
+-                    state->tlb_LUT_w[i>>12] = 0x80000000 | (entry->phys_even + (i - entry->start_even) + 0xFFF);
+-        }
+-    }
+-
+-    if (entry->v_odd)
+-    {
+-        if (entry->start_odd < entry->end_odd &&
+-            !(entry->start_odd >= 0x80000000 && entry->end_odd < 0xC0000000) &&
+-            entry->phys_odd < 0x20000000)
+-        {
+-            for (i=entry->start_odd;i<entry->end_odd;i+=0x1000)
+-                state->tlb_LUT_r[i>>12] = 0x80000000 | (entry->phys_odd + (i - entry->start_odd) + 0xFFF);
+-            if (entry->d_odd)
+-                for (i=entry->start_odd;i<entry->end_odd;i+=0x1000)
+-                    state->tlb_LUT_w[i>>12] = 0x80000000 | (entry->phys_odd + (i - entry->start_odd) + 0xFFF);
+-        }
+-    }
+-}
++void tlb_unmap(usf_state_t *s, tlb *entry) { translate(s,entry,0); }
++void tlb_map(usf_state_t *s, tlb *entry) { translate(s,entry,1); }
+ 
+ unsigned int virtual_to_physical_address(usf_state_t * state, unsigned int addresse, int w)
+ {
+-    if (w == 1)
+-    {
+-        if (state->tlb_LUT_w[addresse>>12])
+-            return (state->tlb_LUT_w[addresse>>12]&0xFFFFF000)|(addresse&0xFFF);
+-        else if (state->g_disable_tlb_write_exception)
+-            return 0;
+-    }
+-    else
+-    {
+-        if (state->tlb_LUT_r[addresse>>12])
+-            return (state->tlb_LUT_r[addresse>>12]&0xFFFFF000)|(addresse&0xFFF);
+-    }
++    uint32_t *row = state->ft.translation[addresse >> 22];
++    uint32_t v = row ? row[(addresse >> 12) & 1023] : 0;
++    if (v && (w != 1 || (v & 1)))
++        return (v & 0xfffff000) | (addresse & 0xfff);
++    if (w == 1 && state->g_disable_tlb_write_exception)
++        return 0;
++    if (!state->PC) ft_usf_fail(state,"USF unmapped entry point");
+     //printf("tlb exception !!! @ %x, %x, add:%x\n", addresse, w, PC->addr);
+     //getchar();
+ #ifdef DEBUG_INFO
+--- a/rsp/rsp_core.c
++++ b/rsp/rsp_core.c
+@@ -39,83 +39,36 @@
+ 
+ #include <string.h>
+ 
+-void dma_sp_write(struct rsp_core* sp)
+-{
+-    unsigned int i,j;
+-
+-    unsigned int l = sp->regs[SP_RD_LEN_REG];
+-
+-    unsigned int length = ((l & 0xfff) | 7) + 1;
+-    unsigned int count = ((l >> 12) & 0xff) + 1;
+-    unsigned int skip = ((l >> 20) & 0xfff);
+-
+-    unsigned int memaddr = sp->regs[SP_MEM_ADDR_REG] & 0xfff;
+-    unsigned int dramaddr = sp->regs[SP_DRAM_ADDR_REG] & 0xffffff;
+-
++static void sp_transfer(struct rsp_core *sp, int into_sp)
++{
++    unsigned int control = sp->regs[into_sp ? SP_RD_LEN_REG : SP_WR_LEN_REG];
++    unsigned int length = ((control & 0xfff) | 7) + 1;
++    unsigned int rows = ((control >> 12) & 0xff) + 1;
++    unsigned int skip = control >> 20;
++    unsigned int memaddr = sp->regs[SP_MEM_ADDR_REG] & 0xff8;
++    unsigned int dramaddr = sp->regs[SP_DRAM_ADDR_REG] & 0x7ffff8;
+     unsigned char *spmem = (unsigned char*)sp->mem + (sp->regs[SP_MEM_ADDR_REG] & 0x1000);
+     unsigned char *dram = (unsigned char*)sp->ri->rdram.dram;
+ 
+-    if (sp->r4300->state->enable_trimming_mode) {
+-        for(j=0; j<count; j++) {
+-            for(i=0; i<length; i++) {
+-                spmem[memaddr^S8] = dram[dramaddr^S8];
+-                if (!bit_array_test(sp->r4300->state->barray_ram_written_first, dramaddr / 4))
+-                    bit_array_set(sp->r4300->state->barray_ram_read, dramaddr / 4);
+-                memaddr++;
+-                dramaddr++;
+-            }
+-            dramaddr+=skip;
++    for (unsigned int row = 0; row < rows; ++row) {
++        unsigned int left = length;
++        if ((row & 7u) == 7u) ft_usf_poll(sp->r4300->state);
++        while (left) {
++            unsigned int n = 0x1000 - memaddr;
++            if (n > left) n = left;
++            if (n > 0x800000 - dramaddr) n = 0x800000 - dramaddr;
++            if (into_sp) memcpy(spmem + memaddr, dram + dramaddr, n);
++            else memcpy(dram + dramaddr, spmem + memaddr, n);
++            memaddr = (memaddr + n) & 0xfff;
++            dramaddr = (dramaddr + n) & 0x7fffff;
++            left -= n;
+         }
+-    } else {
+-        for(j=0; j<count; j++) {
+-            for(i=0; i<length; i++) {
+-                spmem[memaddr^S8] = dram[dramaddr^S8];
+-                memaddr++;
+-                dramaddr++;
+-            }
+-            dramaddr+=skip;
+-        }
+-    }
+-}
+-
+-void dma_sp_read(struct rsp_core* sp)
+-{
+-    unsigned int i,j;
+-
+-    unsigned int l = sp->regs[SP_WR_LEN_REG];
+-
+-    unsigned int length = ((l & 0xfff) | 7) + 1;
+-    unsigned int count = ((l >> 12) & 0xff) + 1;
+-    unsigned int skip = ((l >> 20) & 0xfff);
+-
+-    unsigned int memaddr = sp->regs[SP_MEM_ADDR_REG] & 0xfff;
+-    unsigned int dramaddr = sp->regs[SP_DRAM_ADDR_REG] & 0xffffff;
+-
+-    unsigned char *spmem = (unsigned char*)sp->mem + (sp->regs[SP_MEM_ADDR_REG] & 0x1000);
+-    unsigned char *dram = (unsigned char*)sp->ri->rdram.dram;
+-
+-    if (sp->r4300->state->enable_trimming_mode) {
+-        for(j=0; j<count; j++) {
+-            for(i=0; i<length; i++) {
+-                dram[dramaddr^S8] = spmem[memaddr^S8];
+-                if (!bit_array_test(sp->r4300->state->barray_ram_read, dramaddr / 4))
+-                    bit_array_set(sp->r4300->state->barray_ram_written_first, dramaddr / 4);
+-                memaddr++;
+-                dramaddr++;
+-            }
+-            dramaddr+=skip;
+-        }
+-    } else {
+-        for(j=0; j<count; j++) {
+-            for(i=0; i<length; i++) {
+-                dram[dramaddr^S8] = spmem[memaddr^S8];
+-                memaddr++;
+-                dramaddr++;
+-            }
+-            dramaddr+=skip;
+-        }
+-    }
+-}
++        dramaddr = (dramaddr + skip) & 0x7ffff8;
++    }
++}
++
++void dma_sp_write(struct rsp_core *sp) { sp_transfer(sp, 1); }
++void dma_sp_read(struct rsp_core *sp) { sp_transfer(sp, 0); }
+ 
+ static void update_sp_status(struct rsp_core* sp, uint32_t w)
+ {
+--- a/rsp_hle/alist.c
++++ b/rsp_hle/alist.c
+@@ -50,7 +50,7 @@
+ 
+ static int16_t* sample(struct hle_t* hle, unsigned pos)
+ {
+-    return (int16_t*)hle->alist_buffer + ((pos ^ S) & 0xfff);
++    return (int16_t*)hle->alist_buffer + ((pos ^ S) & 0x7ff);
+ }
+ 
+ static uint8_t* alist_u8(struct hle_t* hle, uint16_t dmem)
+@@ -60,7 +60,7 @@
+ 
+ static int16_t* alist_s16(struct hle_t* hle, uint16_t dmem)
+ {
+-    return (int16_t*)(hle->alist_buffer + ((dmem ^ S16) & 0xfff));
++    return (int16_t*)(hle->alist_buffer + ((dmem ^ S16) & 0xffe));
+ }
+ 
+ 
+@@ -94,6 +94,12 @@
+     }
+ 
+     return (int16_t)(ramp->value >> 16);
++}
++
++static inline void check_mix_span(struct hle_t *hle, unsigned dmem, unsigned bytes)
++{
++    if ((dmem & 1) || dmem > 0x1000 || bytes > 0x1000 - dmem)
++        ft_usf_hle_error(hle->user_defined);
+ }
+ 
+ /* global functions */
+@@ -106,10 +112,14 @@
+     uint32_t w1, w2;
+     unsigned int acmd;
+ 
+-    const uint32_t *alist = dram_u32(hle, *dmem_u32(hle, TASK_DATA_PTR));
+-    const uint32_t *const alist_end = alist + (*dmem_u32(hle, TASK_DATA_SIZE) >> 2);
++    uint32_t bytes = *dmem_u32(hle, TASK_DATA_SIZE);
++    uint32_t base = *dmem_u32(hle, TASK_DATA_PTR);
++    if ((bytes & 7u) || bytes > 0x40000) ft_usf_hle_error(hle->user_defined);
++    const uint32_t *alist = dram_u32(hle, ft_usf_dram(hle, base, bytes / 4, 4));
++    const uint32_t *const alist_end = alist + bytes / 4;
+ 
+     while (alist != alist_end) {
++        if (((alist_end - alist) & 31) == 0) ft_usf_hle_poll(hle->user_defined);
+         w1 = *(alist++);
+         w2 = *(alist++);
+ 
+@@ -155,6 +165,7 @@
+ 
+ void alist_clear(struct hle_t* hle, uint16_t dmem, uint16_t count)
+ {
++    if (count > 0x1000) ft_usf_hle_error(hle->user_defined);
+     while(count != 0) {
+         *alist_u8(hle, dmem++) = 0;
+         --count;
+@@ -166,7 +177,9 @@
+     /* enforce DMA alignment constraints */
+     dmem    &= ~3;
+     address &= ~7;
++    check_mix_span(hle, dmem, align(count, 8));
+     count = align(count, 8);
++    address = ft_usf_dram(hle, address, count, 1);
+     memcpy(hle->alist_buffer + dmem, hle->dram + address, count);
+ }
+ 
+@@ -175,12 +188,15 @@
+     /* enforce DMA alignment constraints */
+     dmem    &= ~3;
+     address &= ~7;
++    check_mix_span(hle, dmem, align(count, 8));
+     count = align(count, 8);
++    address = ft_usf_dram(hle, address, count, 1);
+     memcpy(hle->dram + address, hle->alist_buffer + dmem, count);
+ }
+ 
+ void alist_move(struct hle_t* hle, uint16_t dmemo, uint16_t dmemi, uint16_t count)
+ {
++    if (count > 0x1000) ft_usf_hle_error(hle->user_defined);
+     while (count != 0) {
+         *alist_u8(hle, dmemo++) = *alist_u8(hle, dmemi++);
+         --count;
+@@ -189,6 +205,7 @@
+ 
+ void alist_copy_every_other_sample(struct hle_t* hle, uint16_t dmemo, uint16_t dmemi, uint16_t count)
+ {
++    if (count > 0x1000) ft_usf_hle_error(hle->user_defined);
+     while (count != 0) {
+         *alist_s16(hle, dmemo) = *alist_s16(hle, dmemi);
+         dmemo += 2;
+@@ -199,6 +216,8 @@
+ 
+ void alist_repeat64(struct hle_t* hle, uint16_t dmemo, uint16_t dmemi, uint8_t count)
+ {
++    check_mix_span(hle, dmemi, 128);
++    check_mix_span(hle, dmemo, count * 128u);
+     uint16_t buffer[64];
+ 
+     memcpy(buffer, hle->alist_buffer + dmemi, 128);
+@@ -212,6 +231,10 @@
+ 
+ void alist_copy_blocks(struct hle_t* hle, uint16_t dmemo, uint16_t dmemi, uint16_t block_size, uint8_t count)
+ {
++    if (!block_size || !count) return;
++    unsigned bytes = count * align(block_size, 32);
++    check_mix_span(hle, dmemi, bytes);
++    check_mix_span(hle, dmemo, bytes);
+     int block_left = count;
+ 
+     do
+@@ -220,7 +243,7 @@
+ 
+         do
+         {
+-            memcpy(hle->alist_buffer + dmemo, hle->alist_buffer + dmemi, 0x20);
++            memmove(hle->alist_buffer + dmemo, hle->alist_buffer + dmemi, 0x20);
+             bytes_left -= 0x20;
+ 
+             dmemi += 0x20;
+@@ -234,6 +257,9 @@
+ 
+ void alist_interleave(struct hle_t* hle, uint16_t dmemo, uint16_t left, uint16_t right, uint16_t count)
+ {
++    check_mix_span(hle, left, count);
++    check_mix_span(hle, right, count);
++    check_mix_span(hle, dmemo, count * 2u);
+     uint16_t       *dst  = (uint16_t*)(hle->alist_buffer + dmemo);
+     const uint16_t *srcL = (uint16_t*)(hle->alist_buffer + left);
+     const uint16_t *srcR = (uint16_t*)(hle->alist_buffer + right);
+@@ -275,6 +301,13 @@
+         const int32_t *rate,
+         uint32_t address)
+ {
++    unsigned bytes = align(count, 16);
++    address = ft_usf_dram(hle, address, 80, 1);
++    check_mix_span(hle, dmemi, bytes);
++    check_mix_span(hle, dmem_dl, bytes);
++    check_mix_span(hle, dmem_dr, bytes);
++    check_mix_span(hle, dmem_wl, bytes);
++    check_mix_span(hle, dmem_wr, bytes);
+     size_t n = (aux) ? 4 : 2;
+ 
+     const int16_t* const in = (int16_t*)(hle->alist_buffer + dmemi);
+@@ -289,7 +322,7 @@
+ 
+     uint32_t ptr = 0;
+     int x, y;
+-    short save_buffer[40];
++    _Alignas(4) short save_buffer[40];
+ 
+     memcpy((uint8_t *)save_buffer, (hle->dram + address), sizeof(save_buffer));
+     if (init) {
+@@ -379,6 +412,13 @@
+         const int32_t *rate,
+         uint32_t address)
+ {
++    unsigned bytes = align(count, 4);
++    address = ft_usf_dram(hle, address, 80, 1);
++    check_mix_span(hle, dmemi, bytes);
++    check_mix_span(hle, dmem_dl, bytes);
++    check_mix_span(hle, dmem_dr, bytes);
++    check_mix_span(hle, dmem_wl, bytes);
++    check_mix_span(hle, dmem_wr, bytes);
+     unsigned k;
+     size_t n = (aux) ? 4 : 2;
+ 
+@@ -389,7 +429,7 @@
+     int16_t* const wr = (int16_t*)(hle->alist_buffer + dmem_wr);
+ 
+     struct ramp_t ramps[2];
+-    short save_buffer[40];
++    _Alignas(4) short save_buffer[40];
+ 
+     memcpy((uint8_t *)save_buffer, (hle->dram + address), 80);
+     if (init) {
+@@ -457,9 +497,16 @@
+         const int32_t *rate,
+         uint32_t address)
+ {
++    unsigned bytes = align(count, 4);
++    address = ft_usf_dram(hle, address, 80, 1);
++    check_mix_span(hle, dmemi, bytes);
++    check_mix_span(hle, dmem_dl, bytes);
++    check_mix_span(hle, dmem_dr, bytes);
++    check_mix_span(hle, dmem_wl, bytes);
++    check_mix_span(hle, dmem_wr, bytes);
+     size_t k;
+     struct ramp_t ramps[2];
+-    int16_t save_buffer[40];
++    _Alignas(4) int16_t save_buffer[40];
+ 
+     const int16_t * const in = (int16_t*)(hle->alist_buffer + dmemi);
+     int16_t* const dl = (int16_t*)(hle->alist_buffer + dmem_dl);
+@@ -531,6 +578,12 @@
+         uint16_t *env_steps,
+         const int16_t *xors)
+ {
++    unsigned bytes = align(count, 8) * 2u;
++    check_mix_span(hle, dmemi, bytes);
++    check_mix_span(hle, dmem_dl, bytes);
++    check_mix_span(hle, dmem_dr, bytes);
++    check_mix_span(hle, dmem_wl, bytes);
++    check_mix_span(hle, dmem_wr, bytes);
+     int16_t *in = (int16_t*)(hle->alist_buffer + dmemi);
+     int16_t *dl = (int16_t*)(hle->alist_buffer + dmem_dl);
+     int16_t *dr = (int16_t*)(hle->alist_buffer + dmem_dr);
+@@ -573,6 +626,8 @@
+ 
+ void alist_mix(struct hle_t* hle, uint16_t dmemo, uint16_t dmemi, uint16_t count, int16_t gain)
+ {
++    check_mix_span(hle, dmemo, count);
++    check_mix_span(hle, dmemi, count);
+     int16_t       *dst = (int16_t*)(hle->alist_buffer + dmemo);
+     const int16_t *src = (int16_t*)(hle->alist_buffer + dmemi);
+ 
+@@ -589,6 +644,7 @@
+ 
+ void alist_multQ44(struct hle_t* hle, uint16_t dmem, uint16_t count, int8_t gain)
+ {
++    check_mix_span(hle, dmem, count);
+     int16_t *dst = (int16_t*)(hle->alist_buffer + dmem);
+ 
+     count >>= 1;
+@@ -603,6 +659,8 @@
+ 
+ void alist_add(struct hle_t* hle, uint16_t dmemo, uint16_t dmemi, uint16_t count)
+ {
++    check_mix_span(hle, dmemo, count);
++    check_mix_span(hle, dmemi, count);
+     int16_t       *dst = (int16_t*)(hle->alist_buffer + dmemo);
+     const int16_t *src = (int16_t*)(hle->alist_buffer + dmemi);
+ 
+@@ -657,6 +715,7 @@
+         uint32_t pitch,     /* Q16.16 */
+         uint32_t address)
+ {
++    if (count > 0x1000) ft_usf_hle_error(hle->user_defined);
+     uint32_t pitch_accu;
+ 
+     uint16_t ipos = dmemi >> 1;
+@@ -698,6 +757,7 @@
+         uint32_t pitch,
+         uint32_t pitch_accu)
+ {
++    if (count > 0x1000) ft_usf_hle_error(hle->user_defined);
+     uint16_t ipos = dmemi >> 1;
+     uint16_t opos = dmemo >> 1;
+     count >>= 1;
+@@ -769,7 +829,7 @@
+         ? adpcm_predict_frame_2bits
+         : adpcm_predict_frame_4bits;
+ 
+-    assert((count & 0x1f) == 0);
++    if ((count & 0x1f) || count > 0x1000) ft_usf_hle_error(hle->user_defined);
+ 
+     if (init)
+         memset(last_frame, 0, 16*sizeof(last_frame[0]));
+@@ -807,12 +867,16 @@
+         uint32_t address,
+         const uint32_t* lut_address)
+ {
++    if (!count) return;
++    if ((count & 15) || count > 0x780) ft_usf_hle_error(hle->user_defined);
++    check_mix_span(hle, dmem, count);
++    address = ft_usf_dram(hle, address, 8, 2);
+     int x;
+     int16_t outbuff[0x3c0];
+     int16_t *outp = outbuff;
+ 
+-    int16_t* const lutt6 = (int16_t*)(hle->dram + lut_address[0]);
+-    int16_t* const lutt5 = (int16_t*)(hle->dram + lut_address[1]);
++    int16_t* const lutt6 = (int16_t*)(hle->dram + ft_usf_dram(hle, lut_address[0], 8, 2));
++    int16_t* const lutt5 = (int16_t*)(hle->dram + ft_usf_dram(hle, lut_address[1], 8, 2));
+ 
+     int16_t* in1 = (int16_t*)(hle->dram + address);
+     int16_t* in2 = (int16_t*)(hle->alist_buffer + dmem);
+@@ -925,6 +989,8 @@
+         int16_t* table,
+         uint32_t address)
+ {
++    if (!count) return;
++    check_mix_span(hle, dmemo, align(count, 16));
+     int16_t *dst = (int16_t*)(hle->alist_buffer + dmemo);
+ 
+     const int16_t* const h1 = table;
+@@ -982,6 +1048,8 @@
+         int16_t* table,
+         uint32_t address)
+ {
++    if (!count) return;
++    check_mix_span(hle, dmemo, align(count, 16));
+     int16_t *dst = (int16_t*)(hle->alist_buffer + dmemo);
+     int32_t i, prev;
+     int16_t frame[8];
+--- a/rsp_hle/alist_audio.c
++++ b/rsp_hle/alist_audio.c
+@@ -215,6 +215,7 @@
+     uint16_t count   = w1;
+     uint32_t address = get_address(hle, w2);
+ 
++    if (count > sizeof(hle->alist_audio.table)) ft_usf_hle_error(hle->user_defined);
+     dram_load_u16(hle, (uint16_t*)hle->alist_audio.table, address, align(count, 8) >> 1);
+ }
+ 
+--- a/rsp_hle/alist_naudio.c
++++ b/rsp_hle/alist_naudio.c
+@@ -189,6 +189,7 @@
+     uint16_t count   = w1;
+     uint32_t address = (w2 & 0xffffff);
+ 
++    if (count > sizeof(hle->alist_naudio.table)) ft_usf_hle_error(hle->user_defined);
+     dram_load_u16(hle, (uint16_t*)hle->alist_naudio.table, address, count >> 1);
+ }
+ 
+--- a/rsp_hle/alist_nead.c
++++ b/rsp_hle/alist_nead.c
+@@ -56,6 +56,7 @@
+     uint16_t count   = w1;
+     uint32_t address = (w2 & 0xffffff);
+ 
++    if (count > sizeof(hle->alist_nead.table)) ft_usf_hle_error(hle->user_defined);
+     dram_load_u16(hle, (uint16_t*)hle->alist_nead.table, address, count >> 1);
+ }
+ 
+--- a/rsp_hle/hle.c
++++ b/rsp_hle/hle.c
+@@ -62,24 +62,24 @@
+     unsigned char* dram,
+     unsigned char* dmem,
+     unsigned char* imem,
+-    unsigned int* mi_intr,
+-    unsigned int* sp_mem_addr,
+-    unsigned int* sp_dram_addr,
+-    unsigned int* sp_rd_length,
+-    unsigned int* sp_wr_length,
+-    unsigned int* sp_status,
+-    unsigned int* sp_dma_full,
+-    unsigned int* sp_dma_busy,
+-    unsigned int* sp_pc,
+-    unsigned int* sp_semaphore,
+-    unsigned int* dpc_start,
+-    unsigned int* dpc_end,
+-    unsigned int* dpc_current,
+-    unsigned int* dpc_status,
+-    unsigned int* dpc_clock,
+-    unsigned int* dpc_bufbusy,
+-    unsigned int* dpc_pipebusy,
+-    unsigned int* dpc_tmem,
++    uint32_t* mi_intr,
++    uint32_t* sp_mem_addr,
++    uint32_t* sp_dram_addr,
++    uint32_t* sp_rd_length,
++    uint32_t* sp_wr_length,
++    uint32_t* sp_status,
++    uint32_t* sp_dma_full,
++    uint32_t* sp_dma_busy,
++    uint32_t* sp_pc,
++    uint32_t* sp_semaphore,
++    uint32_t* dpc_start,
++    uint32_t* dpc_end,
++    uint32_t* dpc_current,
++    uint32_t* dpc_status,
++    uint32_t* dpc_clock,
++    uint32_t* dpc_bufbusy,
++    uint32_t* dpc_pipebusy,
++    uint32_t* dpc_tmem,
+     void* user_defined)
+ {
+     hle->dram         = dram;
+@@ -108,38 +108,14 @@
+ 
+ void hle_execute(struct hle_t* hle)
+ {
+-    uint32_t uc_start = *dmem_u32(hle, TASK_UCODE);
+-    uint32_t uc_dstart = *dmem_u32(hle, TASK_UCODE_DATA);
+-    uint32_t uc_dsize = *dmem_u32(hle, TASK_UCODE_DATA_SIZE);
+-
+-    bool match = false;
+-    struct cached_ucodes_t * cached_ucodes = &hle->cached_ucodes;
+-    struct ucode_info_t *info = NULL;
+-    if (cached_ucodes->count > 0)
+-        info = &cached_ucodes->infos[cached_ucodes->count-1];
+-    for (int i = 0; i < cached_ucodes->count; i++)
+-    {
+-        if (info->uc_start == uc_start && info->uc_dstart == uc_dstart && info->uc_dsize == uc_dsize)
+-        {
+-            match = true;
+-            break;
+-        }
+-        info--;
+-    }
+-
+-    if (!match)
+-    {
+-        info = &cached_ucodes->infos[cached_ucodes->count];
+-        info->uc_start = uc_start;
+-        info->uc_dstart = uc_dstart;
+-        info->uc_dsize = uc_dsize;
+-        info->uc_pfunc = task_detection(hle);
+-        cached_ucodes->count++;
+-        assert(cached_ucodes->count <= CACHED_UCODES_MAX_SIZE);
+-        assert(info->uc_pfunc != NULL);
+-    }
+-
+-    info->uc_pfunc(hle);
++    const uint32_t type = *dmem_u32(hle, TASK_TYPE);
++    if (type == 1 && hle->hle_gfx) {
++        send_dlist_to_gfx_plugin(hle);
++        return;
++    }
++    ucode_func_t fn = type == 2 && is_task(hle) ? try_audio_task_detection(hle) : NULL;
++    if (fn) fn(hle);
++    else HleForwardTask(hle->user_defined);
+ }
+ 
+ /* local functions */
+--- a/rsp_hle/hle.h
++++ b/rsp_hle/hle.h
+@@ -28,24 +28,24 @@
+     unsigned char* dram,
+     unsigned char* dmem,
+     unsigned char* imem,
+-    unsigned int* mi_intr,
+-    unsigned int* sp_mem_addr,
+-    unsigned int* sp_dram_addr,
+-    unsigned int* sp_rd_length,
+-    unsigned int* sp_wr_length,
+-    unsigned int* sp_status,
+-    unsigned int* sp_dma_full,
+-    unsigned int* sp_dma_busy,
+-    unsigned int* sp_pc,
+-    unsigned int* sp_semaphore,
+-    unsigned int* dpc_start,
+-    unsigned int* dpc_end,
+-    unsigned int* dpc_current,
+-    unsigned int* dpc_status,
+-    unsigned int* dpc_clock,
+-    unsigned int* dpc_bufbusy,
+-    unsigned int* dpc_pipebusy,
+-    unsigned int* dpc_tmem,
++    uint32_t* mi_intr,
++    uint32_t* sp_mem_addr,
++    uint32_t* sp_dram_addr,
++    uint32_t* sp_rd_length,
++    uint32_t* sp_wr_length,
++    uint32_t* sp_status,
++    uint32_t* sp_dma_full,
++    uint32_t* sp_dma_busy,
++    uint32_t* sp_pc,
++    uint32_t* sp_semaphore,
++    uint32_t* dpc_start,
++    uint32_t* dpc_end,
++    uint32_t* dpc_current,
++    uint32_t* dpc_status,
++    uint32_t* dpc_clock,
++    uint32_t* dpc_bufbusy,
++    uint32_t* dpc_pipebusy,
++    uint32_t* dpc_tmem,
+     void* user_defined);
+ 
+ void hle_execute(struct hle_t* hle);
+--- a/rsp_hle/hle_internal.h
++++ b/rsp_hle/hle_internal.h
+@@ -33,26 +33,26 @@
+     unsigned char* dmem;
+     unsigned char* imem;
+ 
+-    unsigned int* mi_intr;
++    uint32_t* mi_intr;
+ 
+-    unsigned int* sp_mem_addr;
+-    unsigned int* sp_dram_addr;
+-    unsigned int* sp_rd_length;
+-    unsigned int* sp_wr_length;
+-    unsigned int* sp_status;
+-    unsigned int* sp_dma_full;
+-    unsigned int* sp_dma_busy;
+-    unsigned int* sp_pc;
+-    unsigned int* sp_semaphore;
++    uint32_t* sp_mem_addr;
++    uint32_t* sp_dram_addr;
++    uint32_t* sp_rd_length;
++    uint32_t* sp_wr_length;
++    uint32_t* sp_status;
++    uint32_t* sp_dma_full;
++    uint32_t* sp_dma_busy;
++    uint32_t* sp_pc;
++    uint32_t* sp_semaphore;
+ 
+-    unsigned int* dpc_start;
+-    unsigned int* dpc_end;
+-    unsigned int* dpc_current;
+-    unsigned int* dpc_status;
+-    unsigned int* dpc_clock;
+-    unsigned int* dpc_bufbusy;
+-    unsigned int* dpc_pipebusy;
+-    unsigned int* dpc_tmem;
++    uint32_t* dpc_start;
++    uint32_t* dpc_end;
++    uint32_t* dpc_current;
++    uint32_t* dpc_status;
++    uint32_t* dpc_clock;
++    uint32_t* dpc_bufbusy;
++    uint32_t* dpc_pipebusy;
++    uint32_t* dpc_tmem;
+ 
+     /* for user convenience, this will be passed to "external" functions */
+     void* user_defined;
+@@ -61,7 +61,7 @@
+     int hle_aud;
+ 
+     /* alist.c */
+-    uint8_t alist_buffer[0x1000];
++    _Alignas(4) uint8_t alist_buffer[0x1000];
+ 
+     /* alist_audio.c */
+     struct alist_audio_t alist_audio;
+@@ -73,7 +73,7 @@
+     struct alist_nead_t alist_nead;
+ 
+     /* mp3.c */
+-    uint8_t  mp3_buffer[0x1000];
++    _Alignas(4) uint8_t mp3_buffer[0x1000];
+ 
+     struct cached_ucodes_t cached_ucodes;
+ };
+--- a/rsp_hle/memory.h
++++ b/rsp_hle/memory.h
+@@ -135,50 +135,61 @@
+     store_u32(hle->dmem, address & 0xfff, src, count);
+ }
+ 
++_Noreturn void ft_usf_hle_error(void *s);
++void ft_usf_hle_poll(void *s);
++
++static inline unsigned ft_usf_dram(struct hle_t *hle, uint32_t address, size_t count, unsigned width)
++{
++    address &= 0xffffff;
++    if ((address & (width - 1)) || address > 0x800000 || count > (0x800000 - address) / width)
++        ft_usf_hle_error(hle->user_defined);
++    return address;
++}
++
+ /* convenient functions DRAM access */
+ static inline uint8_t* dram_u8(struct hle_t* hle, uint32_t address)
+ {
+-    return u8(hle->dram, address & 0xffffff);
++    return u8(hle->dram, ft_usf_dram(hle, address, 1, 1));
+ }
+ 
+ static inline uint16_t* dram_u16(struct hle_t* hle, uint32_t address)
+ {
+-    return u16(hle->dram, address & 0xffffff);
++    return u16(hle->dram, ft_usf_dram(hle, address, 1, 2));
+ }
+ 
+ static inline uint32_t* dram_u32(struct hle_t* hle, uint32_t address)
+ {
+-    return u32(hle->dram, address & 0xffffff);
++    return u32(hle->dram, ft_usf_dram(hle, address, 1, 4));
+ }
+ 
+ static inline void dram_load_u8(struct hle_t* hle, uint8_t* dst, uint32_t address, size_t count)
+ {
+-    load_u8(dst, hle->dram, address & 0xffffff, count);
++    load_u8(dst, hle->dram, ft_usf_dram(hle, address, count, 1), count);
+ }
+ 
+ static inline void dram_load_u16(struct hle_t* hle, uint16_t* dst, uint32_t address, size_t count)
+ {
+-    load_u16(dst, hle->dram, address & 0xffffff, count);
++    load_u16(dst, hle->dram, ft_usf_dram(hle, address, count, 2), count);
+ }
+ 
+ static inline void dram_load_u32(struct hle_t* hle, uint32_t* dst, uint32_t address, size_t count)
+ {
+-    load_u32(dst, hle->dram, address & 0xffffff, count);
++    load_u32(dst, hle->dram, ft_usf_dram(hle, address, count, 4), count);
+ }
+ 
+ static inline void dram_store_u8(struct hle_t* hle, const uint8_t* src, uint32_t address, size_t count)
+ {
+-    store_u8(hle->dram, address & 0xffffff, src, count);
++    store_u8(hle->dram, ft_usf_dram(hle, address, count, 1), src, count);
+ }
+ 
+ static inline void dram_store_u16(struct hle_t* hle, const uint16_t* src, uint32_t address, size_t count)
+ {
+-    store_u16(hle->dram, address & 0xffffff, src, count);
++    store_u16(hle->dram, ft_usf_dram(hle, address, count, 2), src, count);
+ }
+ 
+ static inline void dram_store_u32(struct hle_t* hle, const uint32_t* src, uint32_t address, size_t count)
+ {
+-    store_u32(hle->dram, address & 0xffffff, src, count);
++    store_u32(hle->dram, ft_usf_dram(hle, address, count, 4), src, count);
+ }
+ 
+ #endif
+--- a/rsp_hle/mp3.c
++++ b/rsp_hle/mp3.c
+@@ -219,9 +219,10 @@
+     /* I think these are temporary storage buffers */
+     t6 = 0x08A0;
+     t5 = 0x0AC0;
+-    t4 = index;
+-
+-    writePtr = readPtr = address;
++    t4 = index & 0x1e;
++
++    writePtr = readPtr = ft_usf_dram(hle, address, 0x488, 1);
++    ft_usf_hle_poll(hle->user_defined);
+     /* Just do that for efficiency... may remove and use directly later anyway */
+     memcpy(hle->mp3_buffer + 0xCE8, hle->dram + readPtr, 8);
+     /* This must be a header byte or whatnot */
+--- a/rsp_hle/musyx.c
++++ b/rsp_hle/musyx.c
+@@ -144,8 +144,8 @@
+ static uint32_t voice_stage(struct hle_t* hle, musyx_t *musyx,
+                             uint32_t voice_ptr, uint32_t last_sample_ptr);
+ 
+-static void dma_cat8(struct hle_t* hle, uint8_t *dst, uint32_t catsrc_ptr);
+-static void dma_cat16(struct hle_t* hle, uint16_t *dst, uint32_t catsrc_ptr);
++static void dma_cat8(struct hle_t* hle, uint8_t *dst, uint32_t catsrc_ptr, size_t capacity);
++static void dma_cat16(struct hle_t* hle, uint16_t *dst, uint32_t catsrc_ptr, size_t capacity);
+ 
+ static void load_samples_PCM16(struct hle_t* hle, uint32_t voice_ptr, int16_t *samples,
+                                unsigned *segbase, unsigned *offset);
+@@ -204,6 +204,7 @@
+ {
+     uint32_t sfd_ptr   = *dmem_u32(hle, TASK_DATA_PTR);
+     uint32_t sfd_count = *dmem_u32(hle, TASK_DATA_SIZE);
++    if (!sfd_count || sfd_count > 32) ft_usf_hle_error(hle->user_defined);
+     uint32_t state_ptr;
+     musyx_t musyx;
+ 
+@@ -221,6 +222,7 @@
+              4);
+ 
+     for (;;) {
++        ft_usf_hle_poll(hle->user_defined);
+         /* parse SFD structure */
+         uint16_t sfx_index   = *dram_u16(hle, sfd_ptr + SFD_SFX_INDEX);
+         uint32_t voice_mask  = *dram_u32(hle, sfd_ptr + SFD_VOICE_BITMASK);
+@@ -267,6 +269,7 @@
+ {
+     uint32_t sfd_ptr   = *dmem_u32(hle, TASK_DATA_PTR);
+     uint32_t sfd_count = *dmem_u32(hle, TASK_DATA_SIZE);
++    if (!sfd_count || sfd_count > 32) ft_usf_hle_error(hle->user_defined);
+     musyx_t musyx;
+ 
+     HleVerboseMessage(hle->user_defined,
+@@ -275,6 +278,7 @@
+                       sfd_count);
+ 
+     for (;;) {
++        ft_usf_hle_poll(hle->user_defined);
+         /* parse SFD structure */
+         uint16_t sfx_index       = *dram_u16(hle, sfd_ptr + SFD_SFX_INDEX);
+         uint32_t voice_mask      = *dram_u32(hle, sfd_ptr + SFD_VOICE_BITMASK);
+@@ -470,7 +474,9 @@
+         /* otherwise process voices until a non null output_ptr is encountered */
+         for (;;) {
+             /* load voice samples (PCM16 or APDCM) */
+-            int16_t samples[SAMPLE_BUFFER_SIZE];
++            if (i >= MAX_VOICES) ft_usf_hle_error(hle->user_defined);
++            if ((i & 3) == 0) ft_usf_hle_poll(hle->user_defined);
++            int16_t samples[SAMPLE_BUFFER_SIZE] = {0};
+             unsigned segbase;
+             unsigned offset;
+ 
+@@ -499,7 +505,7 @@
+     return output_ptr;
+ }
+ 
+-static void dma_cat8(struct hle_t* hle, uint8_t *dst, uint32_t catsrc_ptr)
++static void dma_cat8(struct hle_t* hle, uint8_t *dst, uint32_t catsrc_ptr, size_t capacity)
+ {
+     uint32_t ptr1  = *dram_u32(hle, catsrc_ptr + CATSRC_PTR1);
+     uint32_t ptr2  = *dram_u32(hle, catsrc_ptr + CATSRC_PTR2);
+@@ -516,6 +522,7 @@
+                       size1,
+                       size2);
+ 
++    if (count1 + count2 > capacity) ft_usf_hle_error(hle->user_defined);
+     dram_load_u8(hle, dst, ptr1, count1);
+ 
+     if (size2 == 0)
+@@ -524,7 +531,7 @@
+     dram_load_u8(hle, dst + count1, ptr2, count2);
+ }
+ 
+-static void dma_cat16(struct hle_t* hle, uint16_t *dst, uint32_t catsrc_ptr)
++static void dma_cat16(struct hle_t* hle, uint16_t *dst, uint32_t catsrc_ptr, size_t capacity)
+ {
+     uint32_t ptr1  = *dram_u32(hle, catsrc_ptr + CATSRC_PTR1);
+     uint32_t ptr2  = *dram_u32(hle, catsrc_ptr + CATSRC_PTR2);
+@@ -541,6 +548,7 @@
+                       size1,
+                       size2);
+ 
++    if (count1 + count2 > capacity) ft_usf_hle_error(hle->user_defined);
+     dram_load_u16(hle, dst, ptr1, count1);
+ 
+     if (size2 == 0)
+@@ -561,13 +569,14 @@
+ 
+     HleVerboseMessage(hle->user_defined, "Format: PCM16");
+ 
++    if (count > SAMPLE_BUFFER_SIZE) ft_usf_hle_error(hle->user_defined);
+     *segbase = SAMPLE_BUFFER_SIZE - count;
+     *offset  = u8_3e;
+ 
+-    dma_cat16(hle, (uint16_t *)samples + *segbase, voice_ptr + VOICE_CATSRC_0);
++    dma_cat16(hle, (uint16_t *)samples + *segbase, voice_ptr + VOICE_CATSRC_0, count);
+ 
+     if (u16_42 != 0)
+-        dma_cat16(hle, (uint16_t *)samples, voice_ptr + VOICE_CATSRC_1);
++        dma_cat16(hle, (uint16_t *)samples, voice_ptr + VOICE_CATSRC_1, SAMPLE_BUFFER_SIZE);
+ }
+ 
+ static void load_samples_ADPCM(struct hle_t* hle, uint32_t voice_ptr, int16_t *samples,
+@@ -575,7 +584,8 @@
+ {
+     /* decompressed samples cannot exceed 0x400 bytes;
+      * ADPCM has a compression ratio of 5/16 */
+-    uint8_t buffer[SAMPLE_BUFFER_SIZE * 2 * 5 / 16];
++    /* One extra pair covers the up-to-31-sample offset and final stride. */
++    uint8_t buffer[SAMPLE_BUFFER_SIZE * 2 * 5 / 16 + 40] = {0};
+     int16_t adpcm_table[128];
+ 
+     uint8_t u8_3c = *dram_u8(hle, voice_ptr + VOICE_ADPCM_FRAMES    );
+@@ -592,14 +602,16 @@
+ 
+     count = u8_3c << 5;
+ 
++    if (count > SAMPLE_BUFFER_SIZE) ft_usf_hle_error(hle->user_defined);
+     *segbase = SAMPLE_BUFFER_SIZE - count;
+     *offset  = u8_3e & 0x1f;
+ 
+-    dma_cat8(hle, buffer, voice_ptr + VOICE_CATSRC_0);
++    dma_cat8(hle, buffer, voice_ptr + VOICE_CATSRC_0, sizeof(buffer));
+     adpcm_decode_frames(hle, samples + *segbase, buffer, adpcm_table, u8_3c, u8_3e);
+ 
++    if (u8_3d > SAMPLE_BUFFER_SIZE / 32) ft_usf_hle_error(hle->user_defined);
+     if (u8_3d != 0) {
+-        dma_cat8(hle, buffer, voice_ptr + VOICE_CATSRC_1);
++        dma_cat8(hle, buffer, voice_ptr + VOICE_CATSRC_1, sizeof(buffer));
+         adpcm_decode_frames(hle, samples, buffer, adpcm_table, u8_3d, u8_3f);
+     }
+ }
+@@ -626,6 +638,7 @@
+ 
+     for (i = 0; i < count; ++i) {
+         uint8_t c2 = nibbles[0];
++        if (c2 >= 0x80) ft_usf_hle_error(hle->user_defined);
+ 
+         const int16_t *book = (c2 & 0xf0) + table;
+         unsigned int rshift = (c2 & 0x0f);
+@@ -683,11 +696,9 @@
+     const uint16_t u16_4e = *dram_u16(hle, voice_ptr + VOICE_U16_4E);
+ 
+     /* init values and pointers */
+-    const int16_t       *sample         = samples + segbase + offset + u16_4e;
+-    const int16_t *const sample_end     = samples + segbase + end_point;
+-    const int16_t *const sample_restart = samples + (restart_point & 0x7fff) +
+-                                          (((restart_point & 0x8000) != 0) ? 0x000 : segbase);
+-
++    unsigned sample = segbase + offset + u16_4e;
++    unsigned sample_end = segbase + end_point;
++    unsigned sample_restart = (restart_point & 0x7fff) + ((restart_point & 0x8000) ? 0 : segbase);
+ 
+     uint32_t pitch_accu = pitch_q16;
+     uint32_t pitch_step = pitch_shift << 4;
+@@ -730,12 +741,13 @@
+         pitch_accu += pitch_step;
+ 
+         /* handle end/restart points */
+-        dist = sample - sample_end;
++        dist = (int)sample - (int)sample_end;
+         if (dist >= 0)
+             sample = sample_restart + dist;
+ 
+         /* apply resample filter */
+-        v = clamp_s16(dot4(sample, lut));
++        if (sample > SAMPLE_BUFFER_SIZE - 4) ft_usf_hle_error(hle->user_defined);
++        v = clamp_s16(dot4(samples + sample, lut));
+ 
+         for (k = 0; k < 4; ++k) {
+             /* envmix */
+@@ -824,11 +836,11 @@
+ 
+     /* mix up to 8 delayed subframes */
+     memset(subframe, 0, SUBFRAME_SIZE * sizeof(subframe[0]));
++    if (tap_count > 8 || (tap_count && (!cbuffer_length || cbuffer_length > 0x400000)))
++        ft_usf_hle_error(hle->user_defined);
+     for (i = 0; i < tap_count; ++i) {
+ 
+-        dpos = pos - tap_delays[i];
+-        if (dpos <= 0)
+-            dpos += cbuffer_length;
++        dpos = (pos + cbuffer_length - tap_delays[i] % cbuffer_length) % cbuffer_length;
+         dlength = SUBFRAME_SIZE;
+ 
+         if ((uint32_t)(dpos + SUBFRAME_SIZE) > cbuffer_length) {
+--- a/rsp_hle/plugin.c
++++ b/rsp_hle/plugin.c
+@@ -57,22 +57,8 @@
+ 
+ void HleErrorMessage(void* user_defined, const char *message, ...)
+ {
+-    usf_state_t* state;
+-    va_list ap;
+-    size_t len;
+-
+-    state = (usf_state_t*)user_defined;
+-    len = strlen( state->error_message );
+-
+-    if ( len )
+-        state->error_message[ len++ ] = '\n';
+-
+-    va_start( ap, message );
+-    vsprintf( state->error_message + len, message, ap );
+-    va_end( ap );
+-
+-    state->last_error = state->error_message;
+-    state->stop = 1;
++    (void)message;
++    ft_usf_fail((usf_state_t *)user_defined, "USF audio task error");
+ }
+ 
+ void HleWarnMessage(void* user_defined, const char *message, ...)
+@@ -121,10 +107,20 @@
+ void HleShowCFB(void* user_defined)
+ {
+     rsp_lle_run_task((usf_state_t *)user_defined);
+-    return 0;
+ }
+ 
+ int HleForwardTask(void* user_defined)
+ {
+-    /* disabled */
+-}
+\ No newline at end of file
++    rsp_lle_run_task((usf_state_t *)user_defined);
++    return 0;
++}
++
++_Noreturn void ft_usf_hle_error(void *s)
++{
++    ft_usf_fail(s, "USF invalid audio task");
++}
++
++void ft_usf_hle_poll(void *s)
++{
++    ft_usf_poll(s);
++}
+--- a/rsp_hle/ucodes.h
++++ b/rsp_hle/ucodes.h
+@@ -75,7 +75,7 @@
+     uint32_t loop;
+ 
+     /* storage for ADPCM table and polef coefficients */
+-    int16_t table[16 * 8];
++    int16_t table[16 * 16];
+ };
+ 
+ void alist_process_audio   (struct hle_t* hle);
+@@ -98,7 +98,7 @@
+     uint32_t loop;
+ 
+     /* storage for ADPCM table and polef coefficients */
+-    int16_t table[16 * 8];
++    int16_t table[16 * 16];
+ };
+ 
+ void alist_process_naudio     (struct hle_t* hle);
+@@ -123,7 +123,7 @@
+     uint32_t loop;
+ 
+     /* storage for ADPCM table and polef coefficients */
+-    int16_t table[16 * 8];
++    int16_t table[16 * 16];
+ 
+     /* filter audio command state */
+     uint16_t filter_count;
+--- a/rsp_lle/execute.h
++++ b/rsp_lle/execute.h
+@@ -24,6 +24,7 @@
+ {
+     register int PC;
+     int wrap_count = 0;
++    unsigned ft_slice = FT_SLICE / 8;
+ #ifdef SP_EXECUTE_LOG
+     int last_PC;
+ #endif
+@@ -56,6 +57,7 @@
+ #ifdef SP_EXECUTE_LOG
+         step_SP_commands(state, last_PC, inst);
+ #endif
++        if (!--ft_slice) { ft_usf_poll(state); ft_slice = FT_SLICE / 8; }
+         if (inst >> 25 == 0x25) /* is a VU instruction */
+         {
+             const int opcode = inst % 64; /* inst.R.func */
+--- a/rsp_lle/vu/vand.h
++++ b/rsp_lle/vu/vand.h
+@@ -13,7 +13,7 @@
+ \******************************************************************************/
+ #include "vu.h"
+ 
+-INLINE void do_and(usf_state_t * state, short* VD, short* VS, short* VT)
++static INLINE void do_and(usf_state_t * state, short* VD, short* VS, short* VT)
+ {
+ #ifdef ARCH_MIN_ARM_NEON
+ 
+--- a/rsp_lle/vu/vnand.h
++++ b/rsp_lle/vu/vnand.h
+@@ -13,7 +13,7 @@
+ \******************************************************************************/
+ #include "vu.h"
+ 
+-INLINE void do_nand(usf_state_t * state, short* VD, short* VS, short* VT)
++static INLINE void do_nand(usf_state_t * state, short* VD, short* VS, short* VT)
+ {
+ 
+ #ifdef ARCH_MIN_ARM_NEON
+--- a/rsp_lle/vu/vnor.h
++++ b/rsp_lle/vu/vnor.h
+@@ -13,7 +13,7 @@
+ \******************************************************************************/
+ #include "vu.h"
+ 
+-INLINE void do_nor(usf_state_t * state, short* VD, short* VS, short* VT)
++static INLINE void do_nor(usf_state_t * state, short* VD, short* VS, short* VT)
+ {
+ 
+ #ifdef ARCH_MIN_ARM_NEON
+--- a/rsp_lle/vu/vnxor.h
++++ b/rsp_lle/vu/vnxor.h
+@@ -13,7 +13,7 @@
+ \******************************************************************************/
+ #include "vu.h"
+ 
+-INLINE void do_nxor(usf_state_t * state, short* VD, short* VS, short* VT)
++static INLINE void do_nxor(usf_state_t * state, short* VD, short* VS, short* VT)
+ {
+ 
+ #ifdef ARCH_MIN_ARM_NEON
+--- a/rsp_lle/vu/vor.h
++++ b/rsp_lle/vu/vor.h
+@@ -13,7 +13,7 @@
+ \******************************************************************************/
+ #include "vu.h"
+ 
+-INLINE void do_or(usf_state_t * state, short* VD, short* VS, short* VT)
++static INLINE void do_or(usf_state_t * state, short* VD, short* VS, short* VT)
+ {
+ 
+ #ifdef ARCH_MIN_ARM_NEON
+--- a/rsp_lle/vu/vxor.h
++++ b/rsp_lle/vu/vxor.h
+@@ -13,7 +13,7 @@
+ \******************************************************************************/
+ #include "vu.h"
+ 
+-INLINE void do_xor(usf_state_t * state, short* VD, short* VS, short* VT)
++static INLINE void do_xor(usf_state_t * state, short* VD, short* VS, short* VT)
+ {
+ 
+ #ifdef ARCH_MIN_ARM_NEON
+--- a/usf/usf_internal.h
++++ b/usf/usf_internal.h
+@@ -189,6 +189,8 @@
+ } precomp_block;
+ #endif
+ 
++#include "usf/ft_limits.h"
++
+ struct usf_state
+ {
+     // main/main.c
+@@ -373,8 +375,6 @@
+     
+     // r4300/tlb.c
+     tlb tlb_e[32];
+-    unsigned int tlb_LUT_r[0x100000];
+-    unsigned int tlb_LUT_w[0x100000];
+     
+     // r4300/instr_counters.c
+ #ifdef COUNT_INSTR
+@@ -383,7 +383,6 @@
+     
+     // r4300/cached_interp.c
+     char invalid_code[0x100000];
+-    precomp_block *blocks[0x100000];
+     precomp_block *actual;
+     unsigned int jump_to_address;
+     
+@@ -476,6 +475,7 @@
+ #ifdef DEBUG_INFO
+     FILE * debug_log;
+ #endif
++    struct ft_context ft;
+ };
+ 
+ void usf_set_audio_format(void *, unsigned int frequency, unsigned int bits);

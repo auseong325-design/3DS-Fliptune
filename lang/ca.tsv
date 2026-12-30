@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Roda
 98188795	Scene	Escena
 2d744d74	Cover	Portada
 340bd0fa	Spectrum	Espectre
+918559b0	Spectrogram	Espectrograma
 cf44c376	Bass	Greus
 11a8c3ba	Treble	Aguts
 295ca464	Vocal	Veu
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	Endavant 5 s
 8075716e	Search	Cerca
 3afc8b1c	Screens off	Apaga pantalles
 ea86cb6b	Play on startup	Reprodueix en iniciar
+6d399eb8	Pause on unplug	Pausa en desconnectar
+e8568dca	Headset remote	Botons dels auriculars
 ce22a94c	Music	Música
 dbdf6da9	Rescan card	Rellegeix l’SD
 71d9be88	Toy leaflets	Guies de joguines
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	{0} artista|{0} artistes
 1c2e4bb0	Too much for this 3DS: the sound skips	Fitxer massa pesant per a la 3DS: el so es talla
 7205b718	No sound: restart the app	Sense so: reinicia l’aplicació
 65e57abc	Paused: headphones unplugged	Pausa: auriculars desconnectats
+ee30a704	Mic for buttons · No recording	Micròfon per als botons · No es grava
+12a132e1	Headset remote unavailable.	Botons dels auriculars no disponibles.
 129b1184	Paused: closed without headphones	Pausa: tapa tancada sense auriculars
 371743e5	Unpacking · {0}%	Descomprimint · {0} %
 7aa8ca53	Going to {0} · {1}%	Salt a {0} · {1} %
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Toca una lent per mirar a dins
 85a7ef89	The last disc has the photos from the disposable camera	L’últim disc té les fotos de la càmera
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Cerca PC
+0832f58e	Pair PC	Vincula el PC
+216e86d7	Choose a PC	Tria un PC
+4333ef88	Compare the codes.	Compara els codis.
+ace2db44	Approve on the PC.	Aprova-ho al PC.
+4b5e8700	Saving pairing	Desant el vincle
+c50f5a23	A  Retry	A  Reintenta
+b7f05159	A  Match	A  Iguals
+312da348	Not a PC link QR code.	No és un QR d’enllaç al PC.
 05024610	Check PC address	Comprova l’adreça
 bfa0f815	PC address	Adreça del PC
 a2755184	Finding a PC	Cercant el PC
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	Vinculat a un altre PC
 8111edb9	PC check failed	PC no verificat
 94ba738f	Link error	Error de xarxa
 fb9bec77	Wi-Fi setup	Configura Wi-Fi
-e49f9f1d	Open Fliptune on PC	Obre Fliptune al PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Connexió
+1c67847a	Listen	Espera la 3DS
+f2476479	Pair SD	Vincula l’SD
 6889b037	Same network as PC	Mateixa xarxa que el PC
 fe0a355a	Enter PC address	Escriu l’adreça del PC
 08a4a8a1	Check paired PC	Comprova el PC vinculat
 eff1bcbd	Then, on the PC	Al PC en reconnectar
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Sincronitza fitxers
 4bc1c654	Wake PC	Reactiva el PC
 f9fe4959	Restart Fliptune	Reinicia Fliptune
 8a09d020	Restart PC app	Reinicia l’app del PC
@@ -398,11 +409,9 @@ fed499df	Check SD card	Comprova l’SD
 22d7b86d	Reading pairing	Llegint el vincle
 f1132893	Paired PC	PC vinculat
 d9ee79f0	Same network	Mateixa xarxa
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Calaix
 57ad8996	Tap the router	Toca l’encaminador
 8d26e267	Tap Connect	Toca «Connecta»
-4fbe3254	Open PC app	Obre l’app del PC
 4799fe2c	Put SD in PC	Posa l’SD al PC
 d98cfe06	SD back in 3DS	Torna l’SD a la 3DS
 f99456db	Turn 3DS on	Encén la 3DS
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Comparant llistes
 20db550d	Waiting for files	Esperant fitxers
 53107237	Song missing	Falta la cançó
-1d2ead66	PC app · Connect	App del PC · Connect
 dfc1a913	Now playing	Ara sona
 e0c1e7b6	Turn on sharing	Activa l’enviament
 51303b8e	No song	Cap cançó
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	Reprodueix música de la targeta SD
 e0a01031	Typeface	Lletra
 c687d808	Dots	Píxels
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Disc nou · Ajustos / So
+fa98ae58	Stop	Atura
+c456e66d	Random	Aleatori
+37502d68	Credits Room	Sala de crèdits
+449dec83	E  All together	E  Tots junts
+b1efa2bc	A  Electric piano	A  Piano elèctric
+3d046676	B  Guitar & cello	B  Guitarra i violoncel
+458a93f5	C  Clarinet	C  Clarinet
+3466cce6	D  Synth & chip	D  Sinte i xip
+3f6b8706	F  Music box solo	F  Caixa de música
+cb0c3dee	Thank you for listening.	Gràcies per escoltar.
+0f5fd2d6	Keep listening :)	Continua escoltant :)
+60d13910	Created by	Creat per
+eaacb5da	Title	Títol
+a09d829a	A Light Left On	Un llum encès
+521acec4	System	Sistema
+bb2e7917	Video	Vídeo
+2388c6fc	Fonts	Tipografies
+681e6913	Select	Tria
+cfd9f316	{0} selected	Selecció ({0})

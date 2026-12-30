@@ -7,7 +7,7 @@ cd "${CARGO_TARGET_DIR:?}/films"
 trap 'rm -f compare.yuv' EXIT
 # First byte of examples/packets.rs is the stable Video number.
 without_decoder() {
- [[ $FT_CODECS == free ]] || return 1
+ [[ $FT_CODECS != all ]] || return 1
  case $(od -An -tu1 -N1 "$1" | tr -d ' ') in
     2|14|15|45) echo "skip $1 (software H.264, WMV3, VC-1 or Mobiclip needs FT_CODECS=all)" ;;
     *) return 1 ;;

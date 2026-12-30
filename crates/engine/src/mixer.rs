@@ -8,6 +8,8 @@ use ft_dsp::{Frame, Rate};
 
 /// A bank and its number, to know which cue was meant for which bank
 pub type Numbered = Box<(u32, Arc<Bank>)>;
+/// Bank, cue, and (for a stereo recording) its right channel in the same bank.
+pub(crate) type Request = (u32, Cue, Option<u16>);
 const VOICES: usize = 8;
 /// Seconds in which the sounds of a bank go when the next one takes over
 const GO: f32 = 0.25;
@@ -35,7 +37,7 @@ struct Playing {
     go: f32,
 }
 pub struct Mixer {
-    cues: Rx<(u32, Cue)>,
+    cues: Rx<Request>,
     /// Banks that are not used any more go back, because this thread never frees memory
     old: Tx<Numbered>,
     bank: Option<Numbered>,
@@ -52,7 +54,7 @@ pub struct Mixer {
     tick: f32,
 }
 impl Mixer {
-    pub fn new(cues: Rx<(u32, Cue)>, old: Tx<Numbered>, out: Rate) -> Self {
+    pub fn new(cues: Rx<Request>, old: Tx<Numbered>, out: Rate) -> Self {
         Mixer {
             cues,
             old,
@@ -71,7 +73,7 @@ impl Mixer {
         if self.left <= 0.0 || !self.sounds() {
             self.change();
         }
-        while let Some((bank, c)) = self.cues.take() {
+        while let Some((bank, c, right)) = self.cues.take() {
             if c.sound == HUSH {
                 let go = self.tick / c.gain.max(0.001);
                 self.voices.iter_mut().for_each(|v| v.go = v.go.max(go));
@@ -84,7 +86,12 @@ impl Mixer {
                     break;
                 }
             }
-            self.begin(bank, c);
+            if let Some(sound) = right {
+                self.begin(bank, Cue { pan: -1.0, ..c });
+                self.begin(bank, Cue { sound, pan: 1.0, ..c });
+            } else {
+                self.begin(bank, c);
+            }
         }
     }
     fn look(&mut self, sh: &Shared) {
@@ -181,6 +188,20 @@ mod tests {
         Box::new((n, Arc::new(Bank { sounds: vec![Sound { rate: 32_000, data: vec![value; 32_000] }] })))
     }
     #[test]
+    fn stereo_is_one_order_and_both_sides_start_on_the_same_sample() {
+        let (sh, (mut say, cues), (put, _old)) = (Shared::new(), fifo(4), fifo(4));
+        let mut m = Mixer::new(cues, put, Rate { num: 32_000, den: 1 });
+        let sound = |v| Sound { rate: 32_000, data: vec![0, v, 0] };
+        sh.bank.post(Box::new((1, Arc::new(Bank { sounds: vec![sound(16_384), sound(-8_192)] }))));
+        let cue = Cue { sound: 0, gain: 1.0, pan: 0.0, speed: 1.0 };
+        assert!(say.put((1, cue, Some(1))).is_ok());
+        m.orders(&sh);
+        let mut out = [[0.; 2]; 4];
+        m.mix(&mut out[..1]);
+        m.mix(&mut out[1..]);
+        assert_eq!(out, [[0., 0.], [0.5, -0.25], [0., 0.], [0., 0.]]);
+    }
+    #[test]
     fn hushed_softly_and_heard_again() {
         let (sh, (mut say, cues), (put, _old)) = (Shared::new(), fifo(4), fifo(4));
         let mut m = Mixer::new(cues, put, Rate { num: 32_000, den: 1 });
@@ -193,9 +214,9 @@ mod tests {
         };
         sh.bank.post(bank(1, 16_384));
         for _ in 0..2 {
-            assert!(say.put((1, cue)).is_ok());
+            assert!(say.put((1, cue, None)).is_ok());
             assert_eq!(heard(&mut m), [0.5; 160]);
-            assert!(say.put((1, hush(0.02))).is_ok());
+            assert!(say.put((1, hush(0.02), None)).is_ok());
             let mut before = 0.5;
             for v in [(); 5].iter().flat_map(|_| heard(&mut m)) {
                 assert!(v <= before && before - v < 0.001, "{before} {v}");
@@ -203,10 +224,10 @@ mod tests {
             }
             assert!(before == 0.0 && !m.sounds());
         }
-        assert!(say.put((1, hush(0.02))).is_ok() && say.put((1, cue)).is_ok());
+        assert!(say.put((1, hush(0.02), None)).is_ok() && say.put((1, cue, None)).is_ok());
         assert_eq!(heard(&mut m), [0.5; 160]);
         // one that begins while another one goes is as loud as ever, and does not end that one
-        assert!(say.put((1, hush(0.1))).is_ok() && say.put((1, cue)).is_ok());
+        assert!(say.put((1, hush(0.1), None)).is_ok() && say.put((1, cue, None)).is_ok());
         let mut before = 1.0;
         for v in [(); 25].iter().flat_map(|_| heard(&mut m)) {
             assert!(v <= before && before - v < 0.0002, "{before} {v}");
@@ -222,7 +243,7 @@ mod tests {
         let (mut before, mut last) = (0.0, 0.0f32);
         for (n, gain) in [(1, 0.5), (7, 0.01), (1, 0.01)] {
             for _ in 0..n {
-                assert!(say.put((1, Cue { sound: 0, gain, pan: 0.0, speed: 1.0 })).is_ok());
+                assert!(say.put((1, Cue { sound: 0, gain, pan: 0.0, speed: 1.0 }, None)).is_ok());
             }
             let mut x = [[0.0f32; 2]; 800];
             m.orders(&sh);
@@ -249,7 +270,7 @@ mod tests {
             x.map(|f| f[0])
         };
         sh.bank.post(bank(1, 16_384));
-        assert!(say.put((1, cue)).is_ok());
+        assert!(say.put((1, cue, None)).is_ok());
         assert_eq!(heard(&mut m), [0.5; 160]);
         sh.bank.post(bank(2, 8_192));
         let mut before = 0.5;
@@ -262,13 +283,13 @@ mod tests {
         assert!(before == 0.0 && old.take().is_none());
         assert!(heard(&mut m) == [0.0; 160] && old.take().is_some_and(|b| b.0 == 1));
         // a sound of the next bank does not wait
-        assert!(say.put((2, cue)).is_ok());
+        assert!(say.put((2, cue, None)).is_ok());
         assert_eq!(heard(&mut m), [0.25; 160]);
         sh.bank.post(bank(3, 16_384));
-        assert!(say.put((3, cue)).is_ok());
+        assert!(say.put((3, cue, None)).is_ok());
         assert_eq!(heard(&mut m), [0.5; 160]);
         // one for a bank that is gone is not heard
-        assert!(say.put((1, cue)).is_ok());
+        assert!(say.put((1, cue, None)).is_ok());
         assert_eq!(heard(&mut m), [0.5; 160]);
     }
 }

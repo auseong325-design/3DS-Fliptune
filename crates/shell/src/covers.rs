@@ -19,7 +19,7 @@ const LEAVE: u64 = 32 << 20;
 const LOOK_EVERY: u8 = 48;
 
 /// Memory for reading a picture
-fn limit(new: bool) -> usize {
+pub(crate) fn limit(new: bool) -> usize {
     if new {
         12 << 20
     } else {
@@ -45,9 +45,10 @@ impl Job for Large {
             self.now = None;
             return Did::Nothing;
         };
+        let side = if p.preview { SIZE } else { LARGE };
         if self.now.as_ref().is_none_or(|n| n.0 != p.key) {
             let beside = p.album.map_or(Vec::new(), |a| sources(&t.lib, a, t.os.card()));
-            let mut look = covers::Look::new(&t.lib, beside, LARGE as u16, self.limit);
+            let mut look = covers::Look::new(&t.lib, beside, side as u16, self.limit);
             if p.place.len > 0 {
                 look = look.first(String::from(&*p.path), Some(p.place));
             }
@@ -77,9 +78,9 @@ impl Job for Large {
                 None
             }
         };
-        let ready = |mut p| print::crisp(&mut p).and_then(|_| tile::rgb565(&p, LARGE));
+        let ready = |mut p| print::crisp(&mut p).and_then(|_| tile::rgb565(&p, side));
         let tiles = picture.and_then(|p| ready(p).ok()).map(Arc::new);
-        t.out.tell(News::Pic(*key, tiles));
+        t.out.tell(if p.preview { News::Preview(*key, tiles) } else { News::Pic(*key, tiles) });
         self.sent.add(t.out, *key);
         self.now = None;
         Did::Something

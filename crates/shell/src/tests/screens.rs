@@ -507,3 +507,28 @@ fn karaoke_follows_the_selected_song_in_a_zip() {
     b.until("second member", |b| b.shown().graphics().is_some());
     assert_eq!(b.shown().lyrics().unwrap()[0].text, "inside");
 }
+
+#[test]
+fn no_per_track_decodes_during_fast_scrolling_or_changes_to_the_playing_picture() {
+    let mut b = Bench::ready(music(6, 2, 60000));
+    b.wish(Intent::Play(Shelf::Album(1), 0));
+    b.until("playing", |b| b.shown().now().cover);
+    let song = b.shown().now().id;
+    let track = if song == 3 { 4 } else { 3 };
+    let mark = b.shown().lib.mark(track);
+    b.wish(Intent::Jacket(false, mark, Some("/Music/Album 002/cover.png".into())));
+    b.until("saved cover", |b| b.shown().drawn.choices.get(false, mark).is_some());
+    for i in (0..9).chain(1..7) {
+        b.view().unwrap().track = Some(i);
+        b.run(46);
+    }
+    assert!(!b.uploads.iter().any(|u| u.tex == Tex::TRACK));
+    b.view().unwrap().track = Some(track);
+    b.until("track jacket", |b| b.shown().track_jacket(track) == Some(Tex::TRACK));
+    assert_eq!(b.shown().now().id, song);
+    assert!(b.shown().now().cover);
+    b.view().unwrap().track = None;
+    b.run(80);
+    assert!(b.shown().track_jacket(track).is_none());
+    assert_eq!(b.uploads.iter().filter(|u| u.tex == Tex::TRACK).count(), 1);
+}

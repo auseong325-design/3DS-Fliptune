@@ -189,7 +189,9 @@ const NIGHT: Rgba = Rgba::hex(0xF0ECE4);
 const CREAM: Rgba = Rgba::hex(0xF3EAD4);
 /// The two figures of a number and where they stand on the leaf
 fn figures(v: u8) -> [(&'static Sprite, f32); 2] {
-    [(BIG[(v / 10 % 10) as usize], 7.0), (BIG[(v % 10) as usize], 65.0)]
+    let (a, b) = ((v / 10 % 10) as usize, (v % 10) as usize);
+    // Centre the narrower flag of 1 within the pair. All four halves use the same bearings.
+    [(BIG[a], if a == 1 { 8.0 } else { 7.0 }), (BIG[b], if b == 1 { 61.0 } else { 65.0 })]
 }
 /// The upper or the lower half of a figure
 fn cut(s: &Sprite, lower: bool) -> Sprite {

@@ -16,13 +16,20 @@ const FILE: &str = "library.ftl";
 const NEW: &str = "library.new";
 // Earlier indexes describe the full decoder set. Changing sets forces a scan,
 // including films and the rates and lengths of HE-AAC tracks.
-const MAGIC: u32 = u32::from_le_bytes(if ft_media::ALL_CODECS { *b"FTL1" } else { *b"FTLF" });
+const MAGIC: u32 = u32::from_le_bytes(if ft_media::ALL_CODECS {
+    *b"FTL1"
+} else if ft_media::EXTENDED_AUDIO {
+    *b"FTLA"
+} else {
+    *b"FTLF"
+});
 /// To be raised whenever the layout changes, or what is taken out of the music files. Files of the last versions are still
 /// read (`upgrade`), so that nobody has to wait until thousands of songs have been opened again:
 /// 3 (the first that owners had), 4: films, 5: genres, 6: sheets and chapters inside of the files,
 /// 7: how names are read, 8: films of Windows Media and RealMedia told from their music, 9: more kinds of packed files, and
-/// covers and sheets inside of them.
-const VERSION: u32 = 9;
+/// covers and sheets inside of them, 10: revised game tracks, loops, tags and legacy APE.
+/// 11: the footer records which set of packed tracks the current console can read.
+const VERSION: u32 = 12;
 const OLDEST: u32 = 3;
 const READ: usize = 32 << 10;
 const WRITE: usize = 16 << 10;
@@ -72,7 +79,7 @@ const fn end_of(version: u32) -> usize {
         lists += (SHAPE[i].2 <= version) as usize;
         i += 1;
     }
-    16 + 8 * lists + 4
+    16 + 8 * lists + if version >= 11 { 8 } else { 4 }
 }
 
 fn plain(lib: &Library) -> [&[u8]; PLAIN] {
@@ -149,7 +156,7 @@ impl Load {
             let start = tail.len().checked_sub(end_of(version));
             if let Some(start) = start {
                 let end = &tail[start..];
-                if end[..4] == MAGIC.to_le_bytes() && end[4..8] == version.to_le_bytes() {
+                if matches!(&end[..4], b"FTL1" | b"FTLA" | b"FTLF") && end[4..8] == version.to_le_bytes() {
                     break (from + start as u64, end);
                 }
             }
@@ -159,7 +166,7 @@ impl Load {
             }
         };
         let mut r = Rd::new(&end[8..]);
-        let lib = Library { beside: r.u64le()?, ..Library::default() };
+        let mut lib = Library { beside: r.u64le()?, ..Library::default() };
         let (mut lengths, mut sums) = ([0; LISTS], [0; LISTS]);
         let mut bytes = 0;
         for (i, (_, most, _)) in SHAPE.into_iter().enumerate().filter(|s| s.1 .2 <= version) {
@@ -170,11 +177,24 @@ impl Load {
             }
             bytes += *length * size(i, version);
         }
+        // Through version 10 an archive had exactly the old-model set of tracks.
+        if version >= 11 {
+            lib.with_usf = match r.u32le()? {
+                0 => false,
+                1 => true,
+                _ => return Err(DAMAGED),
+            };
+        }
         let songs = lengths[1];
         let whole = crc32(0, &end[..end.len() - 4]) == r.u32le()? && bytes as u64 == start;
         let listed = lengths[PLAIN].max(lengths[PLAIN + 2]);
         if !whole || lengths[PLAIN + 1] != songs || listed > songs || songs > 0 && lengths[3] == 0 {
             return Err(DAMAGED);
+        }
+        if end[..4] != MAGIC.to_le_bytes() {
+            // A valid footer from a different decoder set is a cache miss.
+            // Re-scan the files with this edition, keeping all user records.
+            return Err(Error::Missing);
         }
         Ok(Load {
             src,
@@ -363,8 +383,31 @@ fn upgrade(lib: &mut Library, i: usize, version: u32) {
     let read = version < 7
         && s.flags & (UNREAD | BROKEN | PART) == 0
         && s.title.of(&lib.text).chars().any(|c| matches!(c, '\u{3041}'..='\u{9fff}'));
-    let packed = version < 9 && ft_media::packed::known(&ext);
-    if film || several || read || packed {
+    // Archive entries can include the same newly readable tracks.
+    let expanded = version < 10
+        && (ft_media::packed::known(&ext)
+            || matches!(
+                &ext[..],
+                "rwsd"
+                    | "brwsd"
+                    | "bns"
+                    | "hps"
+                    | "ads"
+                    | "ss2"
+                    | "ktss"
+                    | "kns"
+                    | "mdx"
+                    | "ahx"
+                    | "hvl"
+                    | "sap"
+                    | "s98"
+                    | "xmi"
+                    | "ape"
+                    | "mac"
+            ));
+    // Keep bookmarks and lists. Only these entries need their picture locations re-read.
+    let pictures = version < 12 && matches!(&ext[..], "flac" | "ogg" | "oga" | "opus");
+    if film || several || read || expanded || pictures {
         // with another size it is a file that has changed
         s.size = !s.size;
     }
@@ -372,7 +415,7 @@ fn upgrade(lib: &mut Library, i: usize, version: u32) {
 /// The same for a film, or a packed file in which no music was found
 fn upgrade_film(lib: &mut Library, i: usize, version: u32) {
     let f = &mut lib.films[i];
-    if version < 9 && ft_media::packed::known(&ft_base::files::ext(f.path.of(&lib.text))) {
+    if version < 10 && ft_media::packed::known(&ft_base::files::ext(f.path.of(&lib.text))) {
         f.size = f.size.map(|n| !n);
     }
 }
@@ -540,9 +583,39 @@ impl Store {
         for (length, sum) in self.lengths.iter().zip(self.sums) {
             w.u32(*length).u32(sum);
         }
+        w.u32(self.lib.with_usf as u32);
         let sum = crc32(0, &w.data);
         w.u32(sum);
         self.buf.extend_from_slice(&w.data);
+    }
+}
+
+#[test]
+fn only_a_known_valid_edition_can_request_a_clean_rescan() {
+    use crate::fake::{card, scan};
+    use crate::tests::{empty, store};
+    let card = card(8, 2);
+    let lib = scan(&card, &empty());
+    let m = ft_base::Mem::new();
+    store(&m, &lib).unwrap();
+    let file = join(HOME, FILE);
+    let mut data = m.read(&file, 1 << 20).unwrap();
+    let start = data.len() - END;
+    for tag in [b"FTLF", b"FTLA", b"FTL1", b"FTL?"] {
+        data[start..start + 4].copy_from_slice(tag);
+        seal(&mut data);
+        m.put(&file, data.clone());
+        let result = Load::open(&m);
+        if *tag == MAGIC.to_le_bytes() {
+            assert!(result.is_ok());
+        } else if tag == b"FTL?" {
+            assert!(matches!(result, Err(Error::Bad(_))));
+        } else {
+            assert!(matches!(result, Err(Error::Missing)));
+        }
+        data[start + 8] ^= 1;
+        m.put(&file, data.clone());
+        assert!(matches!(Load::open(&m), Err(Error::Bad(_))));
     }
 }
 

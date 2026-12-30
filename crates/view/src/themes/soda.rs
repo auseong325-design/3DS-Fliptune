@@ -821,7 +821,7 @@ impl Scene for Above {
         if self.singing {
             return;
         }
-        let r = Rect::new(188., 145., 207., 18.);
+        let r = Rect::new(186., 145., 180., 18.);
         if now.state == Playing::Nothing {
             return t.label(l, Font::Body, Rect { h: 50., ..r }, Align::Middle, INK, m.model.words().not_playing);
         }
@@ -852,7 +852,7 @@ impl Scene for Above {
         if now.len_ms == 0 {
             return;
         }
-        let x = 188. + 206. * pos;
+        let x = r.x + (r.w - 1.) * pos;
         bar(l, Rect::new(x - 1., 197., 3., 13.), Rgba::hex(0xff6716));
         bar(l, Rect::new(x, 197., 1., 13.), Rgba::hex(0xffed63));
     }

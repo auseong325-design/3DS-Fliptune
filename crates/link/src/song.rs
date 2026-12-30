@@ -28,6 +28,11 @@ fn decode(kind: usize, serial: u8, p: &[u8]) -> Reply<Pc<'_>> {
         2 if p.len() == 16 && p[0] <= 3 && p[1] <= 15 => Pc::State {
             state: p[0],
             controls: p[1],
+            // Keep accepting the old reserved byte; never use it as a command.
+            output: match p[3] {
+                level @ (1..=101 | 127 | 129..=229) => level,
+                _ => 0,
+            },
             serial: p[2],
             ms: word(&p[4..]),
             length_ms: word(&p[8..]),

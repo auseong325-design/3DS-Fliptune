@@ -155,6 +155,7 @@ ce27a3e0	Wheel	Wiel
 98188795	Scene	Toneel
 2d744d74	Cover	Omslag
 340bd0fa	Spectrum	Spektrum
+918559b0	Spectrogram	Spektrogram
 cf44c376	Bass	Bas
 11a8c3ba	Treble	Diskant
 295ca464	Vocal	Sang
@@ -191,6 +192,8 @@ feb2028f	Forward 5 s	5 s vorentoe
 8075716e	Search	Soek
 3afc8b1c	Screens off	Skerms af
 ea86cb6b	Play on startup	Speel by aanskakel
+6d399eb8	Pause on unplug	Pouse by ontkoppel
+e8568dca	Headset remote	Oorfoonknoppies
 ce22a94c	Music	Musiek
 dbdf6da9	Rescan card	Lees kaart weer
 71d9be88	Toy leaflets	Speelgoedgidse
@@ -277,6 +280,8 @@ fdf57905	{0} artist|{0} artists	{0} kunstenaar|{0} kunstenaars
 1c2e4bb0	Too much for this 3DS: the sound skips	Te swaar vir dié 3DS. Klank haak
 7205b718	No sound: restart the app	Geen klank nie. Herbegin die toepassing
 65e57abc	Paused: headphones unplugged	Pouse · oorfone ontkoppel
+ee30a704	Mic for buttons · No recording	Mikrofoon vir knoppies · Geen opname
+12a132e1	Headset remote unavailable.	Oorfoonknoppies nie beskikbaar nie.
 129b1184	Paused: closed without headphones	Pouse · toegemaak sonder oorfone
 371743e5	Unpacking · {0}%	Pak tans uit · {0}%
 7aa8ca53	Going to {0} · {1}%	Spring na {0} · {1}%
@@ -360,6 +365,14 @@ ded6bd62	Tap a lens to look inside	Tik op ’n lens om binne te kyk
 85a7ef89	The last disc has the photos from the disposable camera	Die laaste skyf het die foto’s van die kamera
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Soek PC
+0832f58e	Pair PC	Koppel PC
+216e86d7	Choose a PC	Kies ’n PC
+4333ef88	Compare the codes.	Vergelyk die kodes.
+ace2db44	Approve on the PC.	Keur goed op die PC.
+4b5e8700	Saving pairing	Stoor koppeling
+c50f5a23	A  Retry	A  Herprobeer
+b7f05159	A  Match	A  Dieselfde
+312da348	Not a PC link QR code.	Nie ’n QR vir PC-skakeling nie.
 05024610	Check PC address	Toets PC-adres
 bfa0f815	PC address	PC-adres
 a2755184	Finding a PC	Soek PC…
@@ -386,16 +399,14 @@ b2741042	Pairing mismatch	Ander PC gekoppel
 8111edb9	PC check failed	PC-toets misluk
 94ba738f	Link error	Verbindingsfout
 fb9bec77	Wi-Fi setup	Stel Wi-Fi op
-e49f9f1d	Open Fliptune on PC	Open Fliptune op PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Verbinding
+1c67847a	Listen	Wag vir 3DS
+f2476479	Pair SD	Koppel SD
 6889b037	Same network as PC	Selfde netwerk as PC
 fe0a355a	Enter PC address	Tik PC-adres in
 08a4a8a1	Check paired PC	Toets gekoppelde PC
 eff1bcbd	Then, on the PC	Op PC ná herverbinding
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Sinkroniseer lêers
 4bc1c654	Wake PC	Wek PC
 f9fe4959	Restart Fliptune	Herbegin Fliptune
 8a09d020	Restart PC app	Herbegin PC-program
@@ -405,11 +416,9 @@ fed499df	Check SD card	Toets SD-kaart
 22d7b86d	Reading pairing	Lees koppeling…
 f1132893	Paired PC	Gekoppelde PC
 d9ee79f0	Same network	Dieselfde netwerk
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Laai
 57ad8996	Tap the router	Tik op die roeteerder
 8d26e267	Tap Connect	Tik op Verbind
-4fbe3254	Open PC app	Open PC-program
 4799fe2c	Put SD in PC	Sit SD in PC
 d98cfe06	SD back in 3DS	SD terug in 3DS
 f99456db	Turn 3DS on	Skakel 3DS aan
@@ -429,7 +438,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Vergelyk lyste…
 20db550d	Waiting for files	Wag vir lêers…
 53107237	Song missing	Liedjie weg
-1d2ead66	PC app · Connect	PC-program · Connect
 dfc1a913	Now playing	Speel tans
 e0c1e7b6	Turn on sharing	Skakel deling aan
 51303b8e	No song	Geen liedjie
@@ -855,3 +863,23 @@ aef4c25e	Plays the music on your SD card	Speel die musiek op jou SD-kaart
 e0a01031	Typeface	Lettertipe
 c687d808	Dots	Punte
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Nuwe plaat · Instellings / Klank
+fa98ae58	Stop	Stop
+c456e66d	Random	Lukraak
+37502d68	Credits Room	Kredietkamer
+449dec83	E  All together	E  Almal saam
+b1efa2bc	A  Electric piano	A  Elektriese klavier
+3d046676	B  Guitar & cello	B  Kitaar en tjello
+458a93f5	C  Clarinet	C  Klarinet
+3466cce6	D  Synth & chip	D  Sint en skyfie
+3f6b8706	F  Music box solo	F  Musiekboks
+cb0c3dee	Thank you for listening.	Dankie vir die luister.
+0f5fd2d6	Keep listening :)	Hou aan luister :)
+60d13910	Created by	Gemaak deur
+eaacb5da	Title	Titel
+a09d829a	A Light Left On	’n Lig wat bly brand
+521acec4	System	Stelsel
+bb2e7917	Video	Video
+2388c6fc	Fonts	Lettertipes
+681e6913	Select	Kies
+cfd9f316	{0} selected	{0} gekies

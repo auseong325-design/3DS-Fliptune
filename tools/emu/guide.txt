@@ -79,6 +79,9 @@ stroke 260 120 68 120 68 120 for 650ms
 wait 900ms
 touch 252 156
 wait 2400ms
+# The guide shows the SD alternative after the two wireless pairing choices.
+press Y
+wait 750ms
 shot pc
 expect playing
 close

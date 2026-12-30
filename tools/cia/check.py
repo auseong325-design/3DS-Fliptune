@@ -3,6 +3,7 @@
 """Takes the finished .cia apart again and holds it against what it was made from: the numbers it tells the console, the program,
 the icon, the banner and every file inside.   check.py app.cia <build folder> <version>"""
 import filecmp
+import hashlib
 import os
 import re
 import struct
@@ -12,9 +13,13 @@ import tempfile
 from pathlib import Path
 
 import banner
+import boot
 import rsf
+import title_version
 
 TITLE = 0x000400000FBEA700
+# makerom 0.19.0 Homebrew, the ExeFS logo shipped in 1.0.0 through 1.1.0.
+HOME_LOGO = "62a5a1f9091aefb46b52e31fbeca2fdba9a99fe2473237e21e35b8d2e5659dff"
 
 
 def need(ok, what):
@@ -74,6 +79,20 @@ def same_files(a, b):
     return len(here)
 
 
+def launch_logo(cia, exefs):
+    """HOME looks up the launch logo before main. Direct emulator launches skip this step."""
+    with cia.open("rb") as f:
+        sizes = struct.unpack("<I4xIII", f.read(20))  # header, certificates, ticket, TMD
+        f.seek(sum((n + 63) & ~63 for n in sizes))
+        header = f.read(512)
+    need(header[0x100:0x104] == b"NCCH", "missing first content")
+    need(struct.unpack_from("<II", header, 0x198) == (0, 0), "unexpected NCCH launch logo")
+    logo = exefs / "logo.bin"
+    need(logo.is_file(), "missing ExeFS launch logo (Logo: Homebrew and -exefslogo required)")
+    need(logo.stat().st_size == 0x2000 and hashlib.sha256(logo.read_bytes()).hexdigest() == HOME_LOGO,
+         "unexpected ExeFS launch logo (expected makerom 0.19.0 Homebrew)")
+
+
 def main():
     cia, build, version = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
     with tempfile.TemporaryDirectory() as t:
@@ -84,21 +103,23 @@ def main():
         bad = [line for line in told.splitlines() if "FAIL" in line and "ignature" not in line]
         need(not bad, f"hashes are wrong: {bad}")
         need(told.count("GOOD") >= 25 and len(re.findall("(?:FAIL)", told)) == 3, "ctrtool has not read all of it")
-        major, minor, micro = map(int, version.split("."))
-        number = major << 10 | minor << 4 | micro
+        number = title_version.number(version)
         need(re.findall(r"T(?:itle|icket)Version: +\S+ \((\d+)\)", told) == [str(number)] * 2, f"version is not {version}")
         need(set(re.findall(r"(?:TitleId|Title id|Program id|Jump id): +([0-9a-f]{16})", told)) == {f"{TITLE:016x}"}, "title")
         need("Encrypted:   NO" in told and "Crypto Key           None" in told, "encrypted")
+        launch_logo(cia, t / "exefs")
         calls, services = exheader((t / "exheader").read_bytes(), build)
+        boot.installed(boot.inspect(build / "app.elf"), (t / "exheader").read_bytes())
         code = (t / "exefs/code.bin").read_bytes()
         for address, data in program(build / "app.elf"):
             need(code[address - 0x100000:][:len(data)] == data, f"program differs in the part at {address:#x}")
         need(filecmp.cmp(t / "exefs/icon.bin", build / "app.smdh", shallow=False), "icon and names")
         need(filecmp.cmp(t / "exefs/banner.bin", build / "app.bnr", shallow=False), "banner")
-        banner.read((t / "exefs/banner.bin").read_bytes())
+        boot.card((t / "exefs/icon.bin").read_bytes())
+        banner.installed((t / "exefs/banner.bin").read_bytes())
         files = same_files(t / "romfs", build / "romfs")
     print(f"{cia.name}: title {TITLE:016X}, version {version} ({number}), {calls} kernel calls, {services} services, "
-          f"{files} files, {os.path.getsize(cia) / 1e6:.1f} MB: as it was made")
+          f"Homebrew logo in ExeFS, {files} files, {os.path.getsize(cia) / 1e6:.1f} MB: as it was made")
 
 
 if __name__ == "__main__":

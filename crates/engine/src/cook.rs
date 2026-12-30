@@ -300,6 +300,9 @@ impl Cook {
     }
     /// Nothing to decode at the moment.
     fn idle(&mut self) -> Step {
+        if self.song.is_none() && self.sh.stopped.load(Acquire) {
+            self.dec = None;
+        }
         if self.tail.is_some() {
             // Nobody follows yet. The last frames stay inside until they are needed, so that he may still come.
             let enough = self.start.max(self.sound.cap() / 4);
@@ -320,9 +323,15 @@ impl Cook {
             self.starts = *s;
         }
         let Some(s) = self.starts.iter().flatten().find(|s| s.turn == rec.turn).cloned() else { return };
+        self.sh.decoding.store(rec.turn, Relaxed);
         let made = match &s.stream {
             Some(stream) => self.make(stream.clone(), s.file),
-            None => Ok(()), // Feeder has told why
+            None => {
+                // A failed jump has no stream. Free the previous decoder and never report
+                // its length as the length of the missing file.
+                self.dec = None;
+                Ok(())
+            }
         };
         let rate = s.stream.as_ref().map_or(1, |s| s.rate);
         let song = Song {
@@ -414,6 +423,16 @@ impl Cook {
             Ok(true) => d.decode(data, &mut self.pcm),
             Err(e) => Err(e),
         };
+        // A stopped or broken N64 program cannot recover at the next packet. Retrying
+        // would re-run it and could keep a large arena alive after a skip or a seek.
+        if let Err(why) = got {
+            if s.s.stream.as_ref().is_some_and(|stream| stream.new_only()) {
+                let news = if s.begun { News::Breaks(why, s.ms(rec.at)) } else { News::Hopeless(why) };
+                self.dec = None;
+                self.give_up(news);
+                return true;
+            }
+        }
         let got = got.map(|n| n.min(self.pcm.len()) as u64);
         s.more = !end && d.piece().is_some() && got.as_ref().is_ok_and(|&n| n > 0);
         if rest && got == Ok(0) {

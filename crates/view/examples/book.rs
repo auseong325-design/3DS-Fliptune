@@ -405,7 +405,7 @@ fn boxes(k: &mut Desk) {
                 k.l.clear(HOLE);
                 k.top = true;
                 let m = Moment { time: i as f64 / 60.0, ..moment(&d, 1.0 / 60.0, (0.0, 0.0)) };
-                c.draw_one(&m, b.dress(), album, name, note, &mut k.l, &mut k.letters);
+                c.draw_one(&m, b.dress(), album, None, name, note, &mut k.l, &mut k.letters);
             }
             all.push(k.picture(0.0));
         }

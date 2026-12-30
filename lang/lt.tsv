@@ -148,6 +148,7 @@ ce27a3e0	Wheel	Ratas
 98188795	Scene	Scena
 2d744d74	Cover	Viršelis
 340bd0fa	Spectrum	Spektras
+918559b0	Spectrogram	Spektrograma
 cf44c376	Bass	Žemi
 11a8c3ba	Treble	Aukšti
 295ca464	Vocal	Balsas
@@ -184,6 +185,8 @@ feb2028f	Forward 5 s	5 s pirmyn
 8075716e	Search	Ieškoti
 3afc8b1c	Screens off	Išjungti ekranus
 ea86cb6b	Play on startup	Groti paleidus
+6d399eb8	Pause on unplug	Pauzė atjungus
+e8568dca	Headset remote	Ausinių mygtukai
 ce22a94c	Music	Muzika
 dbdf6da9	Rescan card	Skaityti iš naujo
 71d9be88	Toy leaflets	Apie žaislus
@@ -270,6 +273,8 @@ fdf57905	{0} artist|{0} artists	{0} atlikėjas|{0} atlikėjai|{0} atlikėjų
 1c2e4bb0	Too much for this 3DS: the sound skips	3DS nespėja: garsas trūkinėja
 7205b718	No sound: restart the app	Nėra garso: paleiskite programą iš naujo
 65e57abc	Paused: headphones unplugged	Pauzė: atjungtos ausinės
+ee30a704	Mic for buttons · No recording	Mikrofonas mygtukams · Neįrašoma
+12a132e1	Headset remote unavailable.	Ausinių mygtukai nepasiekiami.
 129b1184	Paused: closed without headphones	Pauzė: konsolė užverta be ausinių
 371743e5	Unpacking · {0}%	Išpakuojama · {0} %
 7aa8ca53	Going to {0} · {1}%	Pereinama į {0} · {1} %
@@ -353,6 +358,14 @@ ded6bd62	Tap a lens to look inside	Palieskite lęšį, kad pažvelgtumėte vidun
 85a7ef89	The last disc has the photos from the disposable camera	Paskutiniame diske – kameros nuotraukos
 6ebfe114	{0} Hz  {1} dB	{0} Hz  {1} dB
 b50fffad	Find PC	Rasti PC
+0832f58e	Pair PC	Susieti PC
+216e86d7	Choose a PC	Pasirinkti PC
+4333ef88	Compare the codes.	Palyginkite kodus.
+ace2db44	Approve on the PC.	Patvirtinkite PC.
+4b5e8700	Saving pairing	Įrašoma pora
+c50f5a23	A  Retry	A  Vėl
+b7f05159	A  Match	A  Sutampa
+312da348	Not a PC link QR code.	Ne PC susiejimo QR kodas.
 05024610	Check PC address	Tikrinti PC adresą
 bfa0f815	PC address	PC adresas
 a2755184	Finding a PC	Ieškoma PC
@@ -379,16 +392,14 @@ b2741042	Pairing mismatch	Susieta su kitu PC
 8111edb9	PC check failed	PC nepatvirtintas
 94ba738f	Link error	Ryšio klaida
 fb9bec77	Wi-Fi setup	Wi-Fi sąranka
-e49f9f1d	Open Fliptune on PC	Atverti Fliptune PC
-f5af6208	Connect · Wi-Fi link	Connect · Wi-Fi link
-6a11ab65	Start listener	Start listener
-b1a93df6	Pair / check SD	Pair / check SD
+8210be81	F5 · Link	F5 · Ryšys
+1c67847a	Listen	Laukti 3DS
+f2476479	Pair SD	Susieti SD
 6889b037	Same network as PC	Tas pats tinklas kaip PC
 fe0a355a	Enter PC address	Įvesti PC adresą
 08a4a8a1	Check paired PC	Tikrinti susietą PC
 eff1bcbd	Then, on the PC	PC vėl prisijungus
-91293938	Copy · Send again	Copy · Send again
-8efdb227	Sync · Resume	Sync · Resume
+f66680b7	File sync	Failų sinchronizavimas
 4bc1c654	Wake PC	Pažadinti PC
 f9fe4959	Restart Fliptune	Perkrauti Fliptune
 8a09d020	Restart PC app	Perkrauti PC programą
@@ -398,11 +409,9 @@ fed499df	Check SD card	Tikrinti SD kortelę
 22d7b86d	Reading pairing	Skaitoma pora
 f1132893	Paired PC	Susietas PC
 d9ee79f0	Same network	Tas pats tinklas
-9725d225	PC · Connect	PC · Connect
 551dfce9	3DS · Drawer	3DS · Stalčius
 57ad8996	Tap the router	Lieskite maršrutizatorių
 8d26e267	Tap Connect	Paliesti „Jungtis“
-4fbe3254	Open PC app	Atverti PC programą
 4799fe2c	Put SD in PC	Įdėti SD į PC
 d98cfe06	SD back in 3DS	SD atgal į 3DS
 f99456db	Turn 3DS on	Įjungti 3DS
@@ -422,7 +431,6 @@ a87d70f0	{0}/s	{0}/s
 a981dd11	Comparing lists	Lyginami sąrašai
 20db550d	Waiting for files	Laukiama failų
 53107237	Song missing	Nėra dainos
-1d2ead66	PC app · Connect	PC · Connect
 dfc1a913	Now playing	Dabar groja
 e0c1e7b6	Turn on sharing	Įjungti bendrinimą
 51303b8e	No song	Nėra dainos
@@ -848,3 +856,23 @@ aef4c25e	Plays the music on your SD card	Groja muziką iš SD kortelės
 e0a01031	Typeface	Šriftas
 c687d808	Dots	Taškai
 0fd461db	Batang	Batang
+031315ee	New record in Settings / Sound	Nauja plokštelė · Nuostatos / Garsas
+fa98ae58	Stop	Stabdyti
+c456e66d	Random	Atsitiktinai
+37502d68	Credits Room	Kūrėjų salė
+449dec83	E  All together	E  Visi kartu
+b1efa2bc	A  Electric piano	A  Elektrinis pianinas
+3d046676	B  Guitar & cello	B  Gitara ir violončelė
+458a93f5	C  Clarinet	C  Klarnetas
+3466cce6	D  Synth & chip	D  Sintezatorius ir lustas
+3f6b8706	F  Music box solo	F  Muzikinė dėžutė
+cb0c3dee	Thank you for listening.	Ačiū, kad klausėtės.
+0f5fd2d6	Keep listening :)	Klausykitės ir toliau :)
+60d13910	Created by	Sukūrė
+eaacb5da	Title	Pavadinimas
+a09d829a	A Light Left On	Šviesa vis dar dega
+521acec4	System	Sistemos
+bb2e7917	Video	Vaizdo
+2388c6fc	Fonts	Šriftai
+681e6913	Select	Žymėti
+cfd9f316	{0} selected	Pasirinkta {0}

@@ -196,6 +196,8 @@ pub struct Library {
     by_mark: Vec<u32>,
     /// Sum of the marks of all lists and pictures, to see whether some came or went
     beside: u64,
+    /// Packed albums were indexed with New-family track support.
+    with_usf: bool,
 
     // the rest is made anew after loading, see `build::Finish`
     /// 0, 1, 2…
@@ -258,6 +260,10 @@ fn codec(n: u8) -> Option<Codec> {
     Codec::ALL.into_iter().find(|&c| c as u8 == n)
 }
 impl Library {
+    /// On an older console do not expose a New-family index while the SD is scanned.
+    pub fn fits_console(&self, new: bool) -> bool {
+        new || !self.with_usf
+    }
     pub fn empty() -> Library {
         Library::default()
     }
