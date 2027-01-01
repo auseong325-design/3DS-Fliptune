@@ -43,7 +43,7 @@ Both are the same player. They share the folder `/3ds/Fliptune`, so your setting
 
 Back up `/3ds/Fliptune/` before installing. Keep that folder when updating. Replace only the file `/3ds/fliptune/fliptune.3dsx` for the Homebrew Launcher edition.
 
-Earlier previews ran on an original 3DS XL and a New 3DS XL. This unified build has not yet been tested on hardware.
+I’ve used Fliptune on both an original Nintendo 3DS XL and a New Nintendo 3DS XL. In everyday use, including a playback session of over 10 hours, I haven’t encountered any crashes or playback issues. I haven’t run formal performance benchmarks or tested every feature and file format.
 
 ## Files on the card
 

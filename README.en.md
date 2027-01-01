@@ -85,7 +85,7 @@ You need a console with [Luma3DS](https://github.com/LumaTeam/Luma3DS). Pick one
 
 Put an album in `Music` at the top of the card. Choose the cover and a song in **Library → Albums** and press A. When updating, keep the `/3ds/Fliptune` folder with your settings and drawer. The app doesn't need a DSP firmware dump (`dspfirm.cdc`).
 
-Earlier previews ran on an original 3DS XL and a New 3DS XL. This unified build has not yet been tested on hardware.
+I’ve used Fliptune on both an original Nintendo 3DS XL and a New Nintendo 3DS XL. In everyday use, including a playback session of over 10 hours, I haven’t encountered any crashes or playback issues. I haven’t run formal performance benchmarks or tested every feature and file format.
 
 Some installers show **1088 (1.4.0)** for the CIA. This keeps the update newer than earlier previews with the same title ID. The application displays **1.1.27**.
 
