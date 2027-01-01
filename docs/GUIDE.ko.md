@@ -24,9 +24,13 @@
 
 ## 설치
 
-[배포 파일](https://github.com/auseong325-design/3DS-Fliptune/releases)에서 `fliptune-3ds-1.1.27.zip`을 받는다. 업데이트 전에 카드를 백업하고 `/3ds/Fliptune/`의 설정과 서랍을 보존한다. 앱 버전은 **1.1.27**이고 CIA 설치 번호는 **1088(1.4.0)**이다. Windows 동기화는 `fliptune-3ds-windows-1.1.27-x64.zip` 전체를 푼 뒤 `Fliptune-3DS.exe`를 연다.
+Luma3DS가 있는 본체에서 쓴다. 업데이트 전에 카드를 백업하고 `/3ds/Fliptune/`의 설정과 서랍을 보존한다. 앱 버전은 **1.1.27**이고 CIA 설치 번호는 **1088(1.4.0)**이다.
 
-Luma3DS가 있는 본체에서 쓴다. 파일은 두 가지이고 하나만 있으면 된다.
+HOME 메뉴에 바로 설치하려면 본체를 인터넷에 연결한다. **FBI → Remote Install → Scan QR Code**에서 아래 QR을 읽고 설치를 승인한다.
+
+![3DS Fliptune 1.1.27 설치용 QR 코드](images/install/fliptune-1.1.27.png)
+
+직접 설치하려면 [fliptune.cia](https://github.com/auseong325-design/3DS-Fliptune/releases/download/v1.1.27/fliptune.cia)를 받거나 [배포 파일](https://github.com/auseong325-design/3DS-Fliptune/releases)에서 `fliptune-3ds-1.1.27.zip`을 받아 아래 두 파일 중 하나를 고른다. Windows 동기화는 `fliptune-3ds-windows-1.1.27-x64.zip` 전체를 푼 뒤 `Fliptune-3DS.exe`를 연다.
 
 | | `fliptune.3dsx` | `fliptune.cia` |
 |---|---|---|

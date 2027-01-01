@@ -2,13 +2,21 @@
 
 ![오르골이 열리고 3DS Fliptune 로고가 나타나는 시작 화면](docs/images/opening.gif)
 
-**1.1.27** · [다운로드](https://github.com/auseong325-design/3DS-Fliptune/releases) · [사용법](docs/GUIDE.ko.md) · [변경 내역](CHANGELOG.md) · [English](README.en.md)
+**1.1.27** · [QR 설치](#qr-설치) · [다운로드](https://github.com/auseong325-design/3DS-Fliptune/releases) · [사용법](docs/GUIDE.ko.md) · [변경 내역](CHANGELOG.md) · [English](README.en.md)
 
 닌텐도 3DS에서 SD 카드의 음악을 듣는 홈브루 앱입니다. 이어폰을 꽂으면 본체를 덮은 채로도 듣고, 서랍에는 노래를 틀어 두고 만지는 장난감과 사진·책·동영상이 들어 있습니다. 테마는 36종이고, 화면에 나오는 말은 58개 언어에서 고릅니다.
 
+## QR 설치
+
+Luma3DS가 설치된 3DS·2DS를 인터넷에 연결하세요. **FBI → Remote Install → Scan QR Code**에서 아래 QR을 읽고 설치를 승인하면 HOME 메뉴에서 Fliptune을 열 수 있습니다.
+
+![FBI로 3DS Fliptune 1.1.27을 설치하는 QR 코드](docs/images/install/fliptune-1.1.27.png)
+
+[fliptune.cia 직접 다운로드](https://github.com/auseong325-design/3DS-Fliptune/releases/download/v1.1.27/fliptune.cia) · 95.2 MiB · 설치기에 **1088 (1.4.0)**으로 표시돼도 앱 버전은 **1.1.27**입니다.
+
 ## 내 기기에 맞는 파일
 
-[배포 파일](https://github.com/auseong325-design/3DS-Fliptune/releases)에서 **`fliptune-3ds-1.1.27.zip`**을 받으세요. 3DS·3DS XL·2DS는 음악 확장자 **374개**, New 3DS·New 3DS XL·New 2DS XL은 **383개**를 인식합니다. [형식별 재생 조건](docs/FORMATS.md#한국어)에서 필요한 동반 파일도 확인할 수 있습니다.
+Homebrew Launcher를 쓰거나 SD 카드로 설치하려면 [fliptune-3ds-1.1.27.zip](https://github.com/auseong325-design/3DS-Fliptune/releases/download/v1.1.27/fliptune-3ds-1.1.27.zip)을 받으세요. 3DS·3DS XL·2DS는 음악 확장자 **374개**, New 3DS·New 3DS XL·New 2DS XL은 **383개**를 인식합니다. [형식별 재생 조건](docs/FORMATS.md#한국어)에서 필요한 동반 파일도 확인할 수 있습니다.
 
 Windows x64 앱은 **`fliptune-3ds-windows-1.1.27-x64.zip`**에 있습니다. 폴더 전체를 풀고 `Fliptune-3DS.exe`를 여세요. 본체만 사용한다면 PC 앱을 설치할 필요가 없습니다.
 
@@ -73,7 +81,7 @@ Windows x64 앱은 **`fliptune-3ds-windows-1.1.27-x64.zip`**에 있습니다. �
 [Luma3DS](https://github.com/LumaTeam/Luma3DS)가 설치된 본체에서 씁니다. 둘 중 하나만 넣으면 됩니다.
 
 - **Homebrew Launcher**에서 열려면 `fliptune.3dsx`를 카드의 `/3ds/fliptune/`에 넣습니다.
-- **HOME 메뉴**에서 열려면 `fliptune.cia`를 카드 아무 데나 두고 FBI 같은 설치 프로그램으로 설치합니다.
+- **HOME 메뉴**에서 열려면 [QR로 설치](#qr-설치)하거나 `fliptune.cia`를 카드에 복사해 FBI 같은 설치 프로그램으로 설치합니다.
 
 카드 맨 위에 `Music` 폴더를 만들고 앨범 하나를 넣어 보세요. **목록 → 앨범**에서 표지와 곡을 고르고 A를 누릅니다. 새 판을 넣을 때는 설정과 서랍이 든 `/3ds/Fliptune` 폴더를 지우지 마세요. DSP 펌웨어(`dspfirm.cdc`)는 필요 없습니다.
 

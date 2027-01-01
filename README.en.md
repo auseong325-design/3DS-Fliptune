@@ -2,13 +2,21 @@
 
 ![The music box opens beside the 3DS Fliptune wordmark](docs/images/opening.gif)
 
-**1.1.27** · [Downloads](https://github.com/auseong325-design/3DS-Fliptune/releases) · [Guide](docs/GUIDE.en.md) · [Changes](CHANGELOG.md) · [한국어](README.md)
+**1.1.27** · [QR install](#qr-install) · [Downloads](https://github.com/auseong325-design/3DS-Fliptune/releases) · [Guide](docs/GUIDE.en.md) · [Changes](CHANGELOG.md) · [한국어](README.md)
 
 A homebrew music player for the Nintendo 3DS that plays the songs on your SD card and keeps playing with the lid closed when headphones are in. The drawer holds toys to play with while you listen, along with photos, books and films. The player has 36 themes, and the menus come in 58 languages.
 
+## QR install
+
+Connect your 3DS or 2DS running Luma3DS to the internet. Open **FBI → Remote Install → Scan QR Code**, scan the code below and confirm the installation. Launch Fliptune from the HOME Menu.
+
+![Scan with FBI to install 3DS Fliptune 1.1.27](docs/images/install/fliptune-1.1.27.png)
+
+[Download fliptune.cia](https://github.com/auseong325-design/3DS-Fliptune/releases/download/v1.1.27/fliptune.cia) · 95.2 MiB · The installer may show **1088 (1.4.0)**. The app version is **1.1.27**.
+
 ## Choose a download
 
-Get **`fliptune-3ds-1.1.27.zip`** from [Releases](https://github.com/auseong325-design/3DS-Fliptune/releases). The original 3DS, 3DS XL and 2DS recognize **374 music extensions**. New 3DS, New 3DS XL and New 2DS XL recognize **383**. See [formats and limits](docs/FORMATS.md#english) for companion files and playback conditions.
+For the Homebrew Launcher or manual SD card installation, download [fliptune-3ds-1.1.27.zip](https://github.com/auseong325-design/3DS-Fliptune/releases/download/v1.1.27/fliptune-3ds-1.1.27.zip). The original 3DS, 3DS XL and 2DS recognize **374 music extensions**. New 3DS, New 3DS XL and New 2DS XL recognize **383**. See [formats and limits](docs/FORMATS.md#english) for companion files and playback conditions.
 
 For the optional Windows x64 app, extract all of **`fliptune-3ds-windows-1.1.27-x64.zip`** and open `Fliptune-3DS.exe`. Keep the `Support/` folder beside it.
 
@@ -73,7 +81,7 @@ All 36 themes are included. Choose Settings → Screen → Theme on the console 
 You need a console with [Luma3DS](https://github.com/LumaTeam/Luma3DS). Pick one of the two files.
 
 - **To start it from the Homebrew Launcher**, copy `fliptune.3dsx` to `/3ds/fliptune/` on the card.
-- **To start it from the HOME Menu**, copy `fliptune.cia` anywhere on the card and install it with FBI or a similar installer.
+- **To start it from the HOME Menu**, [scan the QR code](#qr-install) or copy `fliptune.cia` to the card and install it with FBI or a similar installer.
 
 Put an album in `Music` at the top of the card. Choose the cover and a song in **Library → Albums** and press A. When updating, keep the `/3ds/Fliptune` folder with your settings and drawer. The app doesn't need a DSP firmware dump (`dspfirm.cdc`).
 

@@ -24,9 +24,13 @@ In **Menu → Upper screen → Spectrogram**, the right edge is now. Each divisi
 
 ## Installing
 
-Download `fliptune-3ds-1.1.27.zip` from [Releases](https://github.com/auseong325-design/3DS-Fliptune/releases). Back up the card before updating and keep your settings and drawer in `/3ds/Fliptune/`. The app shows **1.1.27** and the CIA installer can show **1088 (1.4.0)**. For Windows sync, extract all of `fliptune-3ds-windows-1.1.27-x64.zip` and open `Fliptune-3DS.exe`.
+The console needs Luma3DS. Back up the card before updating and keep your settings and drawer in `/3ds/Fliptune/`. The app shows **1.1.27** and the CIA installer can show **1088 (1.4.0)**.
 
-The console needs Luma3DS. There are two files, and one of them is enough.
+To install directly to the HOME Menu, connect the console to the internet. Open **FBI → Remote Install → Scan QR Code**, scan the code below and confirm the installation.
+
+![Scan with FBI to install 3DS Fliptune 1.1.27](images/install/fliptune-1.1.27.png)
+
+For manual installation, download [fliptune.cia](https://github.com/auseong325-design/3DS-Fliptune/releases/download/v1.1.27/fliptune.cia) or get `fliptune-3ds-1.1.27.zip` from [Releases](https://github.com/auseong325-design/3DS-Fliptune/releases) and pick one of the two files below. For Windows sync, extract all of `fliptune-3ds-windows-1.1.27-x64.zip` and open `Fliptune-3DS.exe`.
 
 | | `fliptune.3dsx` | `fliptune.cia` |
 |---|---|---|
