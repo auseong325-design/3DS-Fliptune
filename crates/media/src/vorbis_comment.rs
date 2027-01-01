@@ -225,21 +225,45 @@ fn number<F: Feed>(f: &mut F) -> Res<u32> {
     Ok(u32::from_le_bytes(b))
 }
 
-/// Finds the picture inside a FLAC picture block that begins at `at`: its kind, its place and its length.
-pub(crate) fn picture_block(at: u64, mut copy: impl FnMut(u64, &mut [u8]) -> Res<()>) -> Res<(u32, u64, u32)> {
-    let mut number = |at: u64| {
-        let mut b = [0; 4];
-        copy(at, &mut b).map(|_| u32::from_be_bytes(b))
+/// Read in increasing order so Ogg can use the same bounds as a flat FLAC
+/// block without buffering a packet. On success the next byte is the image.
+pub(crate) fn picture_header(
+    at: u64,
+    end: u64,
+    mut copy: impl FnMut(u64, &mut [u8]) -> Res<()>,
+) -> Res<(u32, u64, u32)> {
+    let mut take = |offset: u64, b: &mut [u8]| {
+        if offset.checked_add(b.len() as u64).is_some_and(|n| n <= end) {
+            copy(offset, b)
+        } else {
+            Err(Error::Bad("picture bounds"))
+        }
     };
-    let kind = number(at)?;
-    // Behind the kind: type and description, each with its length, then four numbers about the picture.
-    let text = at + 8 + number(at + 4)? as u64;
-    let data = text + 4 + number(text)? as u64 + 16;
-    Ok((kind, data + 4, number(data)?))
+    let mut word = [0; 4];
+    take(at, &mut word)?;
+    let kind = u32::from_be_bytes(word);
+    take(at + 4, &mut word)?;
+    let mime = u32::from_be_bytes(word) as u64;
+    if mime >= 3 {
+        take(at + 8, &mut word[..3])?;
+        if &word[..3] == b"-->" {
+            return Err(Error::Bad("linked picture"));
+        }
+    }
+    let bounds = Error::Bad("picture bounds");
+    let text = (at + 8).checked_add(mime).ok_or(bounds)?;
+    take(text, &mut word)?;
+    let size = (text + 4).checked_add(u32::from_be_bytes(word) as u64 + 16).ok_or(Error::Bad("picture bounds"))?;
+    take(size, &mut word)?;
+    let len = u32::from_be_bytes(word);
+    if len < 8 || len as u64 > end - (size + 4) {
+        return Err(Error::Bad("picture length"));
+    }
+    Ok((kind, size + 4, len))
 }
 
 /// Only inspect a small header while indexing. A bad front or a URL must not hide a real back cover.
-fn looks_like_art(b: &[u8]) -> bool {
+pub(crate) fn looks_like_art(b: &[u8]) -> bool {
     [
         b"\xff\xd8\xff" as &[u8],
         b"\x89PNG",
@@ -262,23 +286,9 @@ pub(crate) fn checked_block(
     end: u64,
     mut copy: impl FnMut(u64, &mut [u8]) -> Res<()>,
 ) -> Res<(u32, u64, u32)> {
-    let mut take = |offset: u64, b: &mut [u8]| {
-        if offset.checked_add(b.len() as u64).is_some_and(|n| n <= end) {
-            copy(offset, b)
-        } else {
-            Err(Error::Short)
-        }
-    };
-    let (kind, data, len) = picture_block(at, &mut take)?;
-    if len < 8 || data + len as u64 > end {
-        return Err(Error::Bad("picture length"));
-    }
+    let (kind, data, len) = picture_header(at, end, &mut copy)?;
     let mut head = [0; 8];
-    take(at + 8, &mut head[..3])?;
-    if &head[..3] == b"-->" {
-        return Err(Error::Bad("linked picture"));
-    }
-    take(data, &mut head)?;
+    copy(data, &mut head)?;
     looks_like_art(&head).then_some((kind, data, len)).ok_or(Error::Bad("picture signature"))
 }
 fn encoded_kind(value: &mut Vec<u8>, total: u32, bare: bool) -> Option<u32> {
@@ -374,13 +384,29 @@ impl<S: Source> Letters<S> {
             return Err(Error::TooBig);
         }
         let mut sample = [0u8; 256];
-        let mut wrapped = len % 4 == 1;
-        for pos in [0, len.saturating_sub(256)] {
-            let n = (len - pos).min(256) as usize;
-            src.read_full(pos, &mut sample[..n])?;
-            wrapped |= sample[..n].iter().any(u8::is_ascii_whitespace);
-            if wrapped || len <= 256 {
-                break;
+        let n = len.min(sample.len() as u64) as usize;
+        src.read_full(0, &mut sample[..n])?;
+        let mut wrapped = len % 4 == 1 || sample[..n].iter().any(u8::is_ascii_whitespace);
+        if !wrapped && len > n as u64 {
+            let mut tail = [0; 256];
+            src.read_full(len - tail.len() as u64, &mut tail)?;
+            wrapped = tail.iter().any(u8::is_ascii_whitespace);
+            if !wrapped && len > (sample.len() + tail.len()) as u64 {
+                // Checking the ends alone misses separators inserted in the
+                // middle of a field. Ordinary FLAC blocks carry an exact
+                // payload length. Only scan when it cannot account for the
+                // field, including old bare COVERART without a length.
+                let pad = tail.iter().rev().take(2).take_while(|&&c| c == b'=').count() as u64;
+                let bytes = (len - pad) * 3 / 4;
+                decode(&mut sample)?;
+                let head = &sample[..sample.len() / 4 * 3];
+                wrapped = looks_like_art(head)
+                    || !picture_header(0, bytes, |at, out| {
+                        let part = head.get(at as usize..).and_then(|p| p.get(..out.len())).ok_or(Error::Short)?;
+                        out.copy_from_slice(part);
+                        Ok(())
+                    })
+                    .is_ok_and(|(_, at, n)| at + n as u64 == bytes);
             }
         }
         if wrapped {
@@ -400,6 +426,10 @@ impl<S: Source> Letters<S> {
                     logical += 1;
                 }
                 pos += n as u64;
+            }
+            if logical == len {
+                // Keep direct reads for an unwrapped bare image.
+                start = Vec::new();
             }
             len = logical;
         }
@@ -545,6 +575,52 @@ mod picture_tests {
         assert_eq!(picture.len(), 8);
         picture.read_full(0, &mut b).unwrap();
         assert_eq!(b, *b"\x89PNG\r\n\x1a\n");
+    }
+    #[test]
+    fn headers_are_forward_only_and_never_run_into_the_next_tag() {
+        let bytes = fake_front();
+        let mut last = 0;
+        let end = bytes.len() as u64;
+        let mut read = |offset, out: &mut [u8]| {
+            assert!(offset >= last);
+            last = offset + out.len() as u64;
+            let mut file = bytes.as_slice();
+            file.read_full(offset, out)
+        };
+        assert_eq!(picture_header(0, end, &mut read).unwrap(), (3, end - 8, 8));
+        assert_eq!(last, end - 8);
+        for n in 0..end {
+            assert!(picture_header(0, n, |at, dst| {
+                assert!(at + dst.len() as u64 <= n);
+                let mut src = bytes.as_slice();
+                src.read_full(at, dst)
+            })
+            .is_err());
+        }
+        // Malformed description size, including at the end of a virtual source.
+        let mut bad = bytes;
+        bad[17..21].copy_from_slice(&u32::MAX.to_be_bytes());
+        for base in [0, u64::MAX - end] {
+            assert!(picture_header(base, base + end, |at, dst| {
+                let mut src = bad.as_slice();
+                src.read_full(at - base, dst)
+            })
+            .is_err());
+        }
+    }
+    #[test]
+    fn a_separator_in_the_middle_alone_is_seen_during_random_reads() {
+        for line in [&b"\n"[..], b"\r\n", b"\r\n\r\n"] {
+            let mut field = b"QUJD".repeat(400);
+            field.splice(787..787, line.iter().copied());
+            let mut image = Base64::new(Letters::new(field.as_slice()).unwrap()).unwrap();
+            assert_eq!(image.len(), 1200);
+            for at in [1176, 582, 0, 588] {
+                let mut bytes = [0; 24];
+                image.read_full(at, &mut bytes).unwrap();
+                assert_eq!(&bytes[..], b"ABCABCABCABCABCABCABCABC");
+            }
+        }
     }
     #[test]
     fn long_wrapped_fields_seek_both_ways_across_the_sparse_index() {

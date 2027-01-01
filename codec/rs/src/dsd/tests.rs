@@ -44,7 +44,7 @@ fn play(s: &Stream, packets: &[Vec<u8>]) -> Vec<[i32; 2]> {
 /// Both filters as one, in double precision
 fn slowly(bits: &[u8], by: usize) -> Vec<f64> {
     let whole = |h: &[i32], k: f64| -> Vec<f64> { h.iter().chain(h.iter().rev()).map(|x| *x as f64 * k).collect() };
-    let first = whole(if by == 1 { &BY16 } else { &BY32 }, (0.5f64).powi(29));
+    let first = whole(first_half(by), (0.5f64).powi(29));
     let mut half = [0.0; 23];
     half[11] = 0.5;
     for (k, h) in HALF.iter().enumerate() {
@@ -72,7 +72,7 @@ fn slowly(bits: &[u8], by: usize) -> Vec<f64> {
 #[test]
 fn as_slowly() {
     let bits = tone(8192, 1000.0, 0.5);
-    for (rate, by) in [(352_800, 1), (705_600, 2)] {
+    for (rate, by) in [(352_800, 1), (705_600, 2), (1_411_200, 4), (2_822_400, 8)] {
         let s = stream(Codec::DsdMsbf, rate, 1);
         let x = play(&s, &bits.chunks(4096).map(<[u8]>::to_vec).collect::<Vec<_>>());
         let want = slowly(&bits, by);
@@ -125,4 +125,115 @@ fn silence_and_nonsense() {
     assert_eq!(d.decode(&[0; 7], &mut [[0; 2]; 8]), Err(Error::Short));
     assert_eq!(d.decode(&[0; 6 * 80], &mut [[0; 2]; 8]), Err(Error::Short));
     assert!(decoder(&stream(Codec::DsdMsbf, 384_000, 2)).is_err());
+}
+
+/// Straight signed FIR, independent of the table layout, carry updates and byte order of the decoder.
+fn exact(bits: &[u8], by: usize) -> Vec<i32> {
+    let h = first_half(by);
+    let count = bits.len() / (4 * by) + DSD_DELAY as usize;
+    let mut padded = vec![QUIET; 10 * by];
+    padded.extend_from_slice(bits);
+    padded.resize(10 * by + count * 4 * by, QUIET);
+    let mut mid = vec![0i32; KEPT];
+    for block in padded.windows(12 * by).step_by(2 * by) {
+        let mut sum = 0i64;
+        for (i, &tap) in h.iter().chain(h.iter().rev()).enumerate() {
+            let sign = if block[i / 8] >> (7 - i % 8) & 1 == 0 { -1 } else { 1 };
+            sum += sign * i64::from(tap);
+        }
+        mid.push(i32::try_from(sum).unwrap());
+    }
+    mid.windows(23)
+        .step_by(2)
+        .map(|x| {
+            let mut pcm = i64::from(x[11]) >> 1;
+            for (i, &h) in HALF.iter().enumerate() {
+                pcm += (i64::from(x[i * 2] + x[22 - 2 * i]) * i64::from(h)) >> 32;
+            }
+            (pcm.clamp(-1 << 29, (1 << 29) - 1) << 2) as i32
+        })
+        .collect()
+}
+
+#[test]
+fn integer_fir_across_packet_boundaries() {
+    let mut x = 0x6375_8931u32;
+    let mut noise = || {
+        x ^= x << 13;
+        x ^= x >> 17;
+        x ^= x << 5;
+        x as u8
+    };
+    for by in [1, 2, 4, 8] {
+        let rate = 352_800 * by as u32;
+        let n = 4 * by * (2 * FRAMES + 3) - 1;
+        let a: Vec<_> = (0..n).map(|_| noise()).collect();
+        let b: Vec<_> = (0..n).map(|_| noise()).collect();
+        let left = exact(&a, by);
+        let right = exact(&b, by);
+        let stereo: Vec<_> = left.iter().zip(&right).map(|(&l, &r)| [l, r]).collect();
+        for codec in [Codec::DsdMsbf, Codec::DsdMsbfPlanar, Codec::DsdLsbfPlanar] {
+            let s = stream(codec, rate, 2);
+            let mut decoder = decoder(&s).unwrap();
+            let mut out = vec![[0; 2]; stereo.len()];
+            for split in [false, true] {
+                decoder.flush();
+                assert_eq!(decoder.end(&mut out).unwrap(), 0);
+                let (mut at, mut got) = (0, 0);
+                for len in [1, 2, 13, 31, 32, 63, 64, 127, 128, 257, n] {
+                    let end = if split { (at + len).min(n) } else { n };
+                    let (l, r) = (&a[at..end], &b[at..end]);
+                    let packet: Vec<u8> = match codec {
+                        Codec::DsdMsbf => l.iter().zip(r).flat_map(|(&l, &r)| [l, r]).collect(),
+                        Codec::DsdMsbfPlanar => [l, r].concat(),
+                        _ => l.iter().chain(r).map(|x| x.reverse_bits()).collect(),
+                    };
+                    if end / (by * 4) > at / (by * 4) {
+                        assert_eq!(decoder.decode(&packet, &mut []), Err(Error::Short));
+                    }
+                    got += decoder.decode(&packet, &mut out[got..]).unwrap();
+                    at = end;
+                    if at == n {
+                        break;
+                    }
+                }
+                assert_eq!(got, n / (4 * by));
+                assert_eq!(decoder.end(&mut []).unwrap(), 0);
+                while got < out.len() {
+                    assert_eq!(decoder.end(&mut out[got..got + 1]).unwrap(), 1);
+                    got += 1;
+                }
+                assert_eq!(decoder.end(&mut out).unwrap(), 0);
+                assert_eq!(out, stereo);
+            }
+        }
+    }
+}
+
+#[test]
+fn table_and_complement_cover_all_bytes() {
+    for by in [1, 2, 4, 8] {
+        let h = first_half(by);
+        let bound = 2 * h.iter().map(|&v| i64::from(v).abs()).sum::<i64>();
+        assert!(2 * bound <= i64::from(i32::MAX)); // Two samples are added before the half-band multiply.
+        let taps: Vec<_> = h.iter().chain(h.iter().rev()).copied().collect();
+        for lsb_first in [false, true] {
+            let tables = prepare(by, lsb_first).unwrap();
+            assert_eq!(tables.len() * core::mem::size_of::<Contributions>(), by * 3072);
+            for (k, row) in tables.as_chunks::<ROWS>().0.iter().enumerate() {
+                for x in 0..=255u8 {
+                    let byte = if lsb_first { x.reverse_bits() } else { x };
+                    for (p, sum) in lookup(row, x).into_iter().enumerate() {
+                        let at = ((5 - p) * 2 * by + k) * 8;
+                        let mut expected = 0;
+                        for bit in 0..8 {
+                            let tap = taps[at + bit];
+                            expected += if byte >> (7 - bit) & 1 == 0 { -tap } else { tap };
+                        }
+                        assert_eq!(sum, expected);
+                    }
+                }
+            }
+        }
+    }
 }

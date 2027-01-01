@@ -15,6 +15,7 @@ typedef struct {
     psfc_section_fn section;
     void *user;
     track_info_t *info;
+    const char *folder;       // During a recursive PSF2 load only
 } load_t;
 
 typedef struct {
@@ -30,6 +31,11 @@ static bool fail(decoder_t *d, const char *text)
 }
 
 // Reads the header and the tag text. Leaves the program for later.
+static bool checked_program(unsigned version)
+{
+    return version == 0x41 || version == 0x11 || version == 0x12;
+}
+
 static bool read_header(decoder_t *d, decoder_t *top, unsigned version, header_t *h)
 {
     uint8_t b[16];
@@ -38,9 +44,13 @@ static bool read_header(decoder_t *d, decoder_t *top, unsigned version, header_t
     if (b[3] != version)
     {
         rnd_blame(RND_UNSUPPORTED);
-        return fail(top, b[3] == 2 ? "PSF2 (PlayStation 2) is not supported" : "Wrong kind of PSF file");
+        return fail(top, "Wrong kind of PSF file");
     }
     uint32_t size = d->file_size, reserved = le32(b + 4);
+    if (checked_program(version) && reserved) {
+        rnd_blame(RND_UNSUPPORTED);
+        return fail(top, "Unexpected reserved data");
+    }
     h->packed = le32(b + 8);
     h->crc = le32(b + 12);
     if (reserved > size - 16 || h->packed > size - 16 - reserved) return fail(top, "The file is incomplete");
@@ -272,9 +282,19 @@ static __attribute__((noinline)) bool load_library(load_t *l, const find_lib_t *
     char name[256];
     if (depth > MAX_DEPTH || ++l->files > MAX_FILES) return fail(top, "Too many library files");
     if (f->len >= sizeof(name)) return fail(top, "Library name too long");
-    if (l->section && !relative_name(f->value, f->len)) return fail(top, "Invalid library name");
-    memcpy(name, f->value, f->len);
-    name[f->len] = 0;
+    if ((l->section || checked_program(l->version)) && !relative_name(f->value, f->len)) return fail(top, "Invalid library name");
+    // PSF2 _lib names are relative to the file declaring the dependency.
+    // A nested library in a subfolder keeps its own path for its children.
+    const char *parent = l->folder;
+    size_t prefix = 0;
+    if (parent) {
+        for (size_t i = 0; parent[i]; i++)
+            if (parent[i] == '/' || parent[i] == '\\') prefix = i + 1;
+        if (f->len >= sizeof(name) - prefix) return fail(top, "Library path too long");
+        memcpy(name, parent, prefix);
+    }
+    memcpy(name + prefix, f->value, f->len);
+    name[prefix + f->len] = 0;
     decoder_t *d = rnd_side(name);
     if (!d)
     {
@@ -282,14 +302,16 @@ static __attribute__((noinline)) bool load_library(load_t *l, const find_lib_t *
         snprintf(top->error, sizeof(top->error), "Missing library %.40s", name);
         return false;
     }
+    if (l->section && l->version == 2) l->folder = name;
     bool ok = load_file(l, d, depth) || fail(top, d->error[0] ? d->error : "Damaged library file");
+    l->folder = parent;
     free(d);
     return ok;
 }
 
 static bool load_file(load_t *l, decoder_t *d, unsigned depth)
 {
-    if (l->section && rnd_cancelled()) return fail(l->top, "Loading stopped");
+    if ((l->section || checked_program(l->version)) && rnd_cancelled()) return fail(l->top, "Loading stopped");
     header_t h;
     if (!read_header(d, l->top, l->version, &h))
     {
@@ -306,7 +328,8 @@ static bool load_file(load_t *l, decoder_t *d, unsigned depth)
     find_lib_t f = {.key = "_lib"};
     each_tag(&h, find_lib, &f, false);
     bool ok = !f.value || load_library(l, &f, depth + 1);
-    if (ok && l->section)
+    // PSF2 overlays *all* libraries first. The song replaces duplicate files.
+    if (ok && l->section && l->version != 2)
         ok = !dio_seek(d, 16, SEEK_SET) && l->section(l->user, d, h.program - 16);
     else if (ok && h.packed)
         ok = l->sink->begin(l->sink, depth) && !dio_seek(d, h.program, SEEK_SET) &&
@@ -319,6 +342,11 @@ static bool load_file(load_t *l, decoder_t *d, unsigned depth)
         each_tag(&h, find_lib, &f, false);
         if (!f.value) break;
         ok = load_library(l, &f, depth + 1);
+    }
+    if (ok && l->section && l->version == 2)
+    {
+        ok = !dio_seek(d, 16, SEEK_SET) && l->section(l->user, d, h.program - 16);
+        if (!ok && d != l->top && d->error[0]) fail(l->top, d->error);
     }
     free(h.text);
     return ok;

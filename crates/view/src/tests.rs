@@ -1105,6 +1105,31 @@ fn the_opening_is_silent_over_a_song() {
     }
 }
 #[test]
+fn a_saved_black_wheel_opens_beside_classic_and_keeps_its_id() {
+    let mut r = rig();
+    r.demo.settings[Setting::Theme as usize] = 26;
+    r.wait(400);
+    r.tap_on(at::TABS[4]);
+    r.press(Keys::DOWN);
+    r.press(Keys::UP);
+    r.press(Keys::A);
+    r.wait(400);
+    r.wishes();
+    assert_eq!(r.on("choice"), ["휠 블랙"]);
+    assert_eq!(r.chosen("choice"), "휠 블랙");
+    r.press(Keys::LEFT);
+    assert_eq!(r.chosen("choice"), "휠 클래식");
+    r.press(Keys::A);
+    r.tap_name("choice", "휠 블랙");
+    r.press(Keys::RIGHT);
+    assert_eq!(r.chosen("choice"), "다이너 45");
+    r.press(Keys::A);
+    assert_eq!(
+        r.wishes(),
+        [Intent::Set(Setting::Theme, 3), Intent::Set(Setting::Theme, 26), Intent::Set(Setting::Theme, 4)]
+    );
+}
+#[test]
 fn a_theme_changes_over_when_its_pictures_are_there() {
     let mut r = rig();
     fn make(n: i32) -> Box<dyn skin::Theme> {
@@ -1861,7 +1886,7 @@ fn what_the_player_says_fits_its_strip() {
 }
 /// Supply the packed language folder to exercise every translation, including right-to-left text.
 #[test]
-fn headset_settings_and_the_microphone_note_fit() {
+fn headset_settings_and_player_notifications_fit() {
     use std::{env, fs, path::Path};
     let r = rig();
     let words_dir = env::var_os("FT_ROOM_WORDS");
@@ -1874,8 +1899,9 @@ fn headset_settings_and_the_microphone_note_fit() {
             let bytes = fs::read(Path::new(path).join(format!("{}.ftw", lang.code))).unwrap();
             words::Words::load(lang, &bytes).unwrap()
         };
-        for kind in [Note::RemoteMic, Note::RemoteUnavailable] {
+        for kind in [Note::RemoteMic, Note::RemoteUnavailable, Note::Scanned(0, 0)] {
             let note = w.note(&kind);
+            assert!(!note.trim().is_empty(), "empty notification in {}", lang.code);
             let width = r.view.letters.width(Font::Body, &note);
             assert!(width <= 270, "{} {note} takes {width} points", lang.code);
         }

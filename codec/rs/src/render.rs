@@ -154,8 +154,8 @@ mod linked {
     impl Render {
         pub fn open(s: &Stream) -> Res<Self> {
             let whole = s.whole.clone().ok_or(Error::Bad("computed music"))?;
-            let usf = whole.kind == ft_media::render::USF;
-            if usf && !whole.beside.as_deref().is_some_and(Beside::new_console) {
+            let fast = ft_media::render::new_kind(whole.kind);
+            if fast && !whole.beside.as_deref().is_some_and(Beside::new_console) {
                 return Err(Error::TooHeavy);
             }
             room::ask(SMALL)?;
@@ -173,7 +173,7 @@ mod linked {
                 resize: Some(resize),
                 budget: 0,
                 why: &mut why,
-                cancelled: if usf { Some(cancelled) } else { None },
+                cancelled: if fast { Some(cancelled) } else { None },
                 cancel_user: Arc::as_ptr(&whole).cast_mut().cast(),
             };
             let bytes = if whole.bytes.is_empty() { core::ptr::null() } else { whole.bytes.as_ptr() };
@@ -182,7 +182,7 @@ mod linked {
                 rnd_open_with(whole.kind.into(), bytes, whole.bytes.len(), whole.song.into(), s.rate, &options)
             });
             let Some(song) = NonNull::new(song) else {
-                if usf && files.beside.as_deref().is_some_and(Beside::cancelled) {
+                if fast && files.beside.as_deref().is_some_and(Beside::cancelled) {
                     return Err(Error::Stopped);
                 }
                 return Err(files.failed.take().unwrap_or(match why {

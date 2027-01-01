@@ -43,6 +43,8 @@ struct Making {
     whole: bool,
     part: u32,
     package: Package,
+    /// Only a long queue saved by reference needs a playlist before the first index.
+    first_list: Option<(u64, Box<Lists>)>,
     patience: Patience,
     /// The mark of a song before and after its file got another name
     renamed: Option<(u64, u64)>,
@@ -151,8 +153,8 @@ fn moved(old: usize, was: impl Fn(u32) -> u64, new: usize, is: impl Fn(u32) -> u
     gathered((0..old as u32).map(|i| find(was(i))))
 }
 /// Songs for `ft_play` as far as the library alone knows them. Of a queue that is a whole shelf only its name was saved: then
-/// this notes that somebody has to look there, which only the main thread can.
-struct Shelved<'a>(&'a Library, Cell<bool>);
+/// note the origin, so a referenced playlist can be read before the main thread resumes it.
+struct Shelved<'a>(&'a Library, Cell<Option<Origin>>);
 impl Names for Shelved<'_> {
     fn mark(&self, id: Id) -> u64 {
         self.0.mark(id)
@@ -160,8 +162,8 @@ impl Names for Shelved<'_> {
     fn id(&self, mark: u64) -> Option<Id> {
         self.0.by_mark(mark)
     }
-    fn list(&self, _: Origin) -> Option<Vec<Id>> {
-        self.1.set(true);
+    fn list(&self, from: Origin) -> Option<Vec<Id>> {
+        self.1.set(Some(from));
         None
     }
 }
@@ -220,9 +222,22 @@ impl Making {
             }
             5 if !queue.is_empty() => {
                 let saved = Saved { data: core::mem::take(queue) };
-                let names = Shelved(new, Cell::new(false));
+                let names = Shelved(new, Cell::new(None));
                 let player = Player::restore(&saved, &names).ok();
-                p.player = player.filter(|p| p.queue.now().is_some() && !names.1.get());
+                p.player = player.filter(|p| p.queue.now().is_some() && names.1.get().is_none());
+                if let Some(Origin::List(mark)) = names.1.get() {
+                    self.first_list = Some((mark, Box::default()));
+                }
+            }
+            6 if self.first_list.is_some() => {
+                if let Some((mark, lists)) = &mut self.first_list {
+                    if !lists.step_first(t.os.card(), new, *mark)? {
+                        return Ok(false);
+                    }
+                    if let Some(list) = lists.all.iter().find(|l| l.mark == *mark) {
+                        p.resume_list = Some((*mark, gathered(list.songs.iter().copied())?));
+                    }
+                }
             }
             _ => {
                 p.ms = together(new.songs().iter().map(|&id| length(new, id)));
@@ -340,8 +355,16 @@ impl Books {
     }
     fn package(&mut self, lib: Arc<Library>, stored: bool, whole: bool) {
         let package = Package { lib: lib.clone(), anew: self.anew, ..Package::default() };
-        self.making =
-            Some(Making { lib, stored, whole, part: 0, package, renamed: None, patience: Patience::default() });
+        self.making = Some(Making {
+            lib,
+            stored,
+            whole,
+            part: 0,
+            package,
+            first_list: None,
+            renamed: None,
+            patience: Patience::default(),
+        });
     }
     /// The library after a change of a single file
     pub fn told_change(&mut self, lib: Arc<Library>, renamed: Option<(u64, u64)>) {
@@ -513,8 +536,9 @@ impl Books {
                     there.iter().zip(0..).filter(|&(there, i)| there.is_none() && a.row(i).is_some()).count()
                 };
                 let (new, gone) = (only(now, &self.before) as u32, only(&self.before, now) as u32);
-                // that genres are known now is seen where they are
-                if self.asked || !only_asks || (new, gone) != (0, 0) {
+                // Updating metadata, covers or genres in the background needs no acknowledgement.
+                // An explicit rescan always gets a result, even with no additions or removals.
+                if self.asked || (new, gone) != (0, 0) {
                     self.note = Some(Note::Scanned(new, gone));
                 }
             }
@@ -565,6 +589,9 @@ impl Job for Books {
             if let Some(ms) = m.patience.left(t.now) {
                 return Did::Later(ms);
             }
+            if m.part == 6 && m.first_list.is_some() && !t.may_read() {
+                return Did::HELD;
+            }
             let done = m.step(&self.lib, &self.marks, &mut self.queue, &mut self.old, t);
             match &done {
                 // the main thread gives covers away for it
@@ -581,7 +608,7 @@ impl Job for Books {
                     self.number += 1;
                     self.anew = false;
                     t.out.tell(News::Library(Box::new(m.package)));
-                    self.lists = Some(Lists::default());
+                    self.lists = Some(m.first_list.map_or_else(Lists::default, |(_, lists)| *lists));
                 }
             }
             return Did::Something;

@@ -38,12 +38,16 @@ debug = false
 # In crates that are made small a function that tools/count finds too dear gets `#[optimize(speed)]`.
 [profile.app]
 inherits = "release"
-opt-level = "s"
+opt-level = "z"
 lto = true
 codegen-units = 1
 incremental = false
 debug = "line-tables-only"
 [profile.app.package]
+# Keep the presentation code compact. Preserve the audio/video, DSP, decompression and graphics settings.
+ft-media = { opt-level = "s" }
+ft-video = { opt-level = "s" }
+ft-play = { opt-level = "s" }
 ft-dsp = { opt-level = 3 }
 ft-engine = { opt-level = 3 }
 ft-codec = { opt-level = 3 }

@@ -166,7 +166,7 @@ pub struct Dir {
     pub first: u16,
     pub here: u16,
     pub below: u16,
-    /// Changes with the cue sheets here; 0 if there are none
+    /// Tracks CUE sheets and sibling file names/sizes in folders with references
     pub sheets: [u16; 2],
 }
 #[repr(C)]

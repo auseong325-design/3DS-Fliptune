@@ -314,10 +314,10 @@ fn base64(b: &[u8]) -> String {
 }
 #[test]
 fn tags() {
-    let image = |n: u32| [&b"\xFF\xD8"[..], &(0..n).map(|i| (i * 13 / 8) as u8).collect::<Vec<u8>>()].concat();
+    let image = cover_png;
     let picture = |kind: u32, data: &[u8]| {
         let n = |n: u32| n.to_be_bytes();
-        [&n(kind)[..], &n(10), b"image/jpeg", &n(0), &[0; 16], &n(data.len() as u32), data].concat()
+        [&n(kind)[..], &n(9), b"image/png", &n(0), &[0; 16], &n(data.len() as u32), data].concat()
     };
     let words: Vec<String> = vec![
         "title=하늘".into(),
@@ -377,4 +377,51 @@ fn switch_codec_at_link() {
     b.headers[2].truncate(7);
     let both = [&a[..], &pages(&b, 4).concat()].concat();
     assert_eq!(info(&both).ms, info(&a).ms);
+}
+
+#[test]
+fn damaged_front_in_an_ogg_flac_keeps_the_valid_back() {
+    let picture = |kind: u32, data: &[u8]| {
+        let n = |n: u32| n.to_be_bytes();
+        [&n(kind)[..], &n(9), b"image/png", &n(0), &[0; 16], &n(data.len() as u32), data].concat()
+    };
+    let back = cover_png(2100);
+    let mut short = picture(3, &cover_png(20));
+    short.truncate(short.len() - 7);
+    let mut linked = picture(3, &back);
+    linked[8..11].copy_from_slice(b"-->");
+    for front in [picture(3, &[1; 50]), short, linked, vec![0; 3]] {
+        let blocks = [block(6, &picture(4, &back)), block(0x86, &front)];
+        let music = flac_in_ogg(21, &blocks, 1);
+        let data = pages(&music, 4).concat();
+        assert!(contents(&data, info(&data).cover) == back);
+        same(&data, &[&music]);
+    }
+}
+
+#[test]
+fn coverart_with_line_breaks_in_only_the_middle() {
+    let art = cover_png(42_000);
+    let mut text = base64(&art);
+    text.insert_str(20_000, "\r\n\r\n");
+    let field = format!("COVERART={text}");
+    let f = pages(&opus(9, &[&field], 1), 7).concat();
+    assert!(contents(&f, info(&f).cover) == art);
+}
+
+/// The end time on a non-final page is stale, but all packets and checksums are valid.
+/// A page can mark missing audio, never give a second packet the preceding packet's start.
+#[test]
+fn stale_page_clock_and_trimmed_tail() {
+    let mut s = opus(0, &[], 72);
+    s.packets = vec![(vec![0xfc, 0], 960); 7];
+    let mut p = pages(&s, 1);
+    p[4] = page(s.serial, 4, 0, 1920, &[2], &[0xfc, 0]);
+    let mut d = start(&p.concat());
+    assert_eq!(d.stream().frames, Some(7 * 960 - 312 - 200));
+    let all = walk(&mut *d);
+    assert_eq!(all.len(), 7);
+    for (k, (packet, _)) in all.iter().enumerate() {
+        assert_eq!(packet.at, k as u64 * 960);
+    }
 }

@@ -9,8 +9,6 @@
 #undef ft_rka_taps
 #undef ft_bonk_taps
 #define __arm__ 1
-int32_t ft_rka_taps(const int32_t *c, const int32_t *s, int n);
-int32_t ft_bonk_taps(const int32_t *k, int32_t *state, int n, int32_t x);
 #else
 #include "rare.h"
 #endif
@@ -32,13 +30,17 @@ int main(void) {
         if (n / d < 65536 && ft_divide(n, d, 1) != n / d) return 2;
     }
 #ifdef __arm__
-    static int32_t k[600], a[602], b[602];
+    static int32_t rk[600], ra[602];
+    static int k[600], a[602], b[602];
     for (int i = 0; i < 3000; i++) {
         int n = i % 520 + 1, wide = i % 3 ? 16 : 0;
-        for (int j = 0; j < n; j++) k[j] = (int32_t)any() >> wide, a[j + 1] = b[j + 1] = (int32_t)any() >> wide;
+        for (int j = 0; j < n; j++) {
+            rk[j] = k[j] = (int32_t)any() >> wide;
+            ra[j + 1] = a[j + 1] = b[j + 1] = (int32_t)any() >> wide;
+        }
         a[0] = b[0] = a[n + 1] = b[n + 1] = 77;
         int32_t x = (int32_t)any() >> wide;
-        if (ft_rka_taps(k, a + 1, n) != taps_of_rka(k, a + 1, n)) return 3;
+        if (ft_rka_taps(rk, ra + 1, n) != taps_of_rka(rk, ra + 1, n)) return 3;
         if (ft_bonk_taps(k + n, a + n, n, x) != taps_of_bonk(k + n, b + n, n, x) || memcmp(a, b, sizeof a)) return 4;
     }
 #endif

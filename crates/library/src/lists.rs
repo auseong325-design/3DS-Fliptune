@@ -19,7 +19,8 @@ use ft_text::charset::{decode, guess, Charset};
 use ft_text::fold::compose;
 use ft_text::{order::Readings, Order};
 
-pub const MOST: usize = 200;
+/// The scanner and the player must agree on the number of playlists.
+pub const MOST: usize = 256;
 /// Songs in one list
 pub const LONGEST: usize = 5_000;
 /// Of a longer file only the beginning is read.
@@ -176,6 +177,20 @@ pub struct Lists {
     done: bool,
 }
 impl Lists {
+    /// Before publishing the first index, read just the playlist named by a
+    /// saved queue. Continue with step() afterwards, using the same handles,
+    /// retry limits, memory budget and final sort. A missing list is settled too.
+    pub fn step_first(&mut self, files: &dyn Files, lib: &Library, wanted: u64) -> Res<bool> {
+        if self.now.is_none() {
+            if let Some(todo) = &mut self.todo {
+                let Some(i) = todo.iter().rposition(|path| mark(path) == wanted) else { return Ok(true) };
+                todo[i..].rotate_left(1);
+            }
+        }
+        self.step(files, lib)?;
+        Ok(false)
+    }
+
     /// Reads every list the scan has found, a piece of one at each step. True when all are there: own ones first, by name.
     /// An error means that the card did not answer. The next step asks again; what never answers is left out after a while.
     pub fn step(&mut self, files: &dyn Files, lib: &Library) -> Res<bool> {
@@ -186,10 +201,13 @@ impl Lists {
                     return Err(e);
                 }
             }
+            // Bound each source, then count only the lists that can actually
+            // be shown. A disc set or a radio station must not displace the
+            // last music list when a new one is added in the player's folder.
             let mut all = own.unwrap_or_default();
-            all.extend(others.unwrap_or_default());
-            all.extend(lib.lists().map(String::from));
             all.truncate(MOST);
+            all.extend(others.unwrap_or_default().into_iter().take(MOST));
+            all.extend(lib.lists().take(MOST).map(String::from));
             all.reverse();
             (self.todo, self.tries) = (Some(all), 0);
             return Ok(false);
@@ -209,6 +227,9 @@ impl Lists {
                     // the others are lists of something else: discs of games, stations on the net
                     if r.list.own || r.list.ours || !r.list.songs.is_empty() {
                         self.all.push(r.list);
+                        if self.all.len() == MOST {
+                            todo.clear();
+                        }
                     }
                 }
                 Err(e) if again(&mut self.tries, e) => {
@@ -239,9 +260,9 @@ impl Lists {
         }
         Ok(self.done)
     }
-    /// There may be so many more own ones.
+    /// A new playlist must not displace an existing one on the next scan.
     pub fn room(&self) -> usize {
-        MOST.saturating_sub(self.all.iter().filter(|l| l.own).count())
+        MOST.saturating_sub(self.all.len())
     }
 }
 /// A list as the card is to have it
@@ -596,11 +617,16 @@ impl Text {
         }
     }
     /// The present line, and where the next one begins
-    fn line(&self) -> Option<(Cow<'_, str>, usize)> {
+    fn line(&mut self) -> Option<(Cow<'_, str>, usize)> {
         let rest = self.data.get(self.at..).filter(|r| !r.is_empty())?;
         let end = rest.iter().position(|b| b"\r\n".contains(b)).unwrap_or(rest.len());
         let line = match self.set {
-            _ if end > LINE => "".into(),
+            _ if end > LINE => {
+                // The next path may still play, but this line could not be
+                // retained. Never replace the original with our partial view.
+                self.whole = false;
+                "".into()
+            }
             Charset::Utf8 => String::from_utf8_lossy(&rest[..end]),
             set => decode(&rest[..end], set).into(),
         };
@@ -610,10 +636,10 @@ impl Text {
 struct Reading {
     text: Text,
     list: List,
-    /// Said by the lines before a path: its length, 0 if unknown, and that it is only a part of the file: from, to in
-    /// 1/75 s
+    /// Length (0 if unknown) and start of a CUE track in 1/75 s, if specified.
     secs: u32,
-    part: Option<(u32, u32)>,
+    from: Option<u32>,
+    invalid: bool,
     /// Which song of the file, said by the DSi edition
     number: u16,
     /// Remarks since the last path. With a path that leads to a song only those stay that say nothing about it.
@@ -623,7 +649,16 @@ struct Reading {
 impl Reading {
     fn open(files: &dyn Files, path: &str) -> Res<Reading> {
         let (text, list) = (Text::open(files, path)?, List::new(path.into()));
-        Ok(Reading { text, list, secs: 0, part: None, number: 0, remarks: String::new(), about: String::new() })
+        Ok(Reading {
+            text,
+            list,
+            secs: 0,
+            from: None,
+            invalid: false,
+            number: 0,
+            remarks: String::new(),
+            about: String::new(),
+        })
     }
     /// Reads a piece or goes through some lines. True at the end.
     fn step(&mut self, lib: &Library, names: &mut Names) -> Res<bool> {
@@ -634,7 +669,7 @@ impl Reading {
             let full = self.list.songs.len() + self.list.lost as usize >= LONGEST;
             let Some((line, next)) = self.text.line().filter(|_| !full) else {
                 let left = self.text.data.get(self.text.at..).unwrap_or(&[]);
-                self.list.whole = self.text.whole && left.trim_ascii().is_empty();
+                self.list.whole &= self.text.whole && left.trim_ascii().is_empty();
                 keep(&mut self.list, &mut self.remarks, &mut self.about, None);
                 if !self.list.whole {
                     self.list.gone = Vec::new();
@@ -654,11 +689,14 @@ impl Reading {
             } else if ["#EXTART:", "#EXTALB:"].iter().any(|tag| line.starts_with(tag)) {
                 note(&mut self.about, line);
             } else if let Some(n) = line.strip_prefix("#DSI-TRACK:") {
-                self.number = n.trim().parse().unwrap_or(0);
+                match n.trim().parse() {
+                    Ok(n) => self.number = n,
+                    Err(_) => self.invalid = true,
+                }
                 note(&mut self.about, line);
             } else if let Some(part) = line.strip_prefix("#DSI-CUE:") {
-                let mut part = part.split(',').map(|n| n.trim().parse().unwrap_or(0));
-                self.part = Some((part.next().unwrap_or(0), part.next().unwrap_or(0)));
+                self.from = part.split(',').next().and_then(|n| n.trim().parse().ok());
+                self.invalid |= self.from.is_none();
                 note(&mut self.about, line);
             } else if line.starts_with('#') {
                 note(&mut self.remarks, line);
@@ -670,27 +708,35 @@ impl Reading {
                 let Ok(song) = find(lib, names, file, folder(&self.list.path), self.secs) else {
                     return Ok(false);
                 };
-                keep(&mut self.list, &mut self.remarks, &mut self.about, song.is_none().then_some(line));
-                let songs = song.map_or(&[][..], |id| lib.beside_it(id));
-                let is_it = |&&id: &&u32| {
-                    let s = lib.song(id);
-                    match (self.part, s.part) {
-                        (Some(part), Some(here)) => part.0 == here.0,
-                        _ => number > 0 && s.track == number && (s.piece > 0 || s.part.is_some()),
+                let one = self.from.is_some() || number > 0;
+                // Resolve the part before discarding its tags. An absent part of a
+                // known file must survive an edit just like an absent file.
+                let song = song.filter(|_| !self.invalid).and_then(|id| {
+                    if one {
+                        lib.select_part(id, self.from, number)
+                    } else {
+                        Some(id)
                     }
-                };
-                match (song, songs.iter().find(is_it)) {
-                    (_, Some(&id)) => self.list.songs.push(id),
-                    // the parts are listed one by one, but here the file is one song
-                    (Some(id), _) if self.part.is_some() || number > 0 => {
-                        if self.list.songs.last() != Some(&id) {
+                });
+                keep(&mut self.list, &mut self.remarks, &mut self.about, song.is_none().then_some(line));
+                match song {
+                    Some(id) if one => {
+                        // Parts listed separately can be a single unsplit file here.
+                        if lib.rec(id).is_part() || self.list.songs.last() != Some(&id) {
                             self.list.songs.push(id);
                         }
                     }
-                    (Some(_), _) => self.list.songs.extend(songs.iter().take(LONGEST - self.list.songs.len())),
-                    (None, _) => self.list.lost += 1,
+                    Some(id) => {
+                        // A single path can expand to an entire CUE sheet or
+                        // multi-song file, even on the very last input line.
+                        let songs = lib.beside_it(id);
+                        let room = self.list.room();
+                        self.list.whole &= songs.len() <= room;
+                        self.list.songs.extend(songs.iter().take(room));
+                    }
+                    None => self.list.lost += 1,
                 }
-                (self.secs, self.part, self.number) = (0, None, 0);
+                (self.secs, self.from, self.number, self.invalid) = (0, None, 0, false);
             }
             self.text.at = next;
         }
@@ -740,8 +786,23 @@ impl Library {
     pub fn by_line(&self, line: &str, base: &str, from: Option<u32>) -> Option<u32> {
         let ways = [path(line, base), percent(line).and_then(|l| path(&l, base))];
         let id = ways.iter().flatten().find_map(|p| self.by_path(p))?;
-        let begins = |id: &&u32| self.song(**id).part.map(|p| p.0) == from;
-        Some(from.and_then(|_| self.beside_it(id).iter().find(begins)).copied().unwrap_or(id))
+        if from.is_none() {
+            return Some(id);
+        }
+        self.select_part(id, from, 0)
+    }
+    /// Only an unsplit file can stand in for a requested part that is not there.
+    fn select_part(&self, id: u32, from: Option<u32>, number: u16) -> Option<u32> {
+        if !self.rec(id).is_part() {
+            return Some(id);
+        }
+        self.beside_it(id).iter().copied().find(|&i| {
+            let s = self.song(i);
+            match (from, s.part) {
+                (Some(from), Some(part)) => from == part.0,
+                _ => number > 0 && s.track == number,
+            }
+        })
     }
 }
 /// `a.nsf*7` is song 7 of that file; no name on the card has a `*`. The file, and the number or 0
@@ -836,7 +897,7 @@ impl Names {
                 dir = (s.folder, key(name(s.dir)));
             }
             // of several songs in one file only the first
-            if (s.piece > 0 || s.part.is_some()) && lib.beside_it(id as u32).first() != Some(&(id as u32)) {
+            if !lib.first_in_file(id as u32) {
                 continue;
             }
             self.rows.push((key(s.file), dir.1, id as u32));
@@ -1321,6 +1382,170 @@ mod tests {
             assert_eq!(read(&m, &lib)[0].songs.len(), n, "{cut}");
         }
     }
+    #[test]
+    fn cue_paths_on_the_second_file_still_reach_the_right_songs() {
+        let tag = fake::Tag { title: "Disc", ..Default::default() };
+        let c = fake::Card::new(&[("/m/a.flac", tag), ("/m/b.flac", tag)]);
+        c.mem.put(
+            "/m/record.cue",
+            b"FILE a.flac WAVE\nTRACK 01 AUDIO\nINDEX 01 00:00:00\nTRACK 02 AUDIO\nINDEX 01 00:05:00\n\
+              FILE b.flac WAVE\nTRACK 03 AUDIO\nINDEX 01 00:00:00\nTRACK 04 AUDIO\nINDEX 01 00:05:00\n",
+        );
+        let lib = fake::scan(&c, &Arc::new(Library::empty()));
+        let index = Mem::new();
+        crate::tests::store(&index, &lib).unwrap();
+        for lib in [&*lib, &crate::tests::load(&index).unwrap()] {
+            assert_eq!(lib.len(), 4);
+            let third = lib.by_path("/m/b.flac*3").unwrap();
+            let fourth = lib.by_path("/m/b.flac*4").unwrap();
+            assert_eq!(lib.by_path("/m/b.flac"), Some(third));
+            assert_eq!(lib.songs_of("/m/b.flac"), &[third, fourth]);
+            assert_eq!(lib.by_path("/m/b.flac*1"), None);
+            assert_eq!(lib.by_line("b.flac", "/m", Some(375)), Some(fourth));
+            assert_eq!(lib.at("/m/b.flac", 7), Some((fourth, 2)));
+        }
+    }
+
+    #[test]
+    fn cue_paths_in_different_folders_do_not_fall_back_to_a_similar_name() {
+        let tag = fake::Tag { title: "Disc", ..Default::default() };
+        let paths: Vec<_> = (0..80).map(|i| format!("/{i}/live.flac")).collect();
+        let files: Vec<_> = paths.iter().map(|p| (p.as_str(), tag)).collect();
+        let c = fake::Card::new(&files);
+        for i in 0..paths.len() {
+            c.mem.put(
+                &format!("/{i}/live.cue"),
+                b"FILE live.flac WAVE\nTRACK 07 AUDIO\nINDEX 01 00:00:00\nTRACK 08 AUDIO\nINDEX 01 00:05:00\n",
+            );
+        }
+        let lib = fake::scan(&c, &Arc::new(Library::empty()));
+        let index = Mem::new();
+        crate::tests::store(&index, &lib).unwrap();
+        for lib in [&*lib, &crate::tests::load(&index).unwrap()] {
+            assert_eq!(lib.len(), 2 * paths.len());
+            for path in &paths {
+                let first = lib.by_path(&format!("{path}*7")).unwrap();
+                assert_eq!(lib.songs_of(path), &[first, first + 1]);
+                assert_eq!(lib.by_path(&path.to_uppercase()), Some(first));
+            }
+        }
+    }
+
+    #[test]
+    fn cue_paths_keep_missing_parts_when_the_list_is_edited() {
+        let tag = fake::Tag { title: "Disc", ..Default::default() };
+        let c = fake::Card::new(&[("/m/side.flac", tag), ("/m/single.mp3", tag)]);
+        c.mem.put(
+            "/m/side.cue",
+            b"FILE side.flac WAVE\nTRACK 01 AUDIO\nINDEX 01 00:00:00\nTRACK 02 AUDIO\nINDEX 01 00:05:00\n",
+        );
+        let lib = fake::scan(&c, &Arc::new(Library::empty()));
+        let path = "/3ds/Fliptune/lists/side.m3u8";
+        let missing = "#DSI-CUE:999,0\n/m/side.flac\n/m/side.flac*99\n#DSI-CUE:bad,30\n/m/side.flac\n\
+                       #DSI-TRACK:xx\n/m/side.flac\n";
+        c.mem.put(path, format!("{missing}/m/single.mp3\n"));
+        let list = read(&c.mem, &lib).pop().unwrap();
+        let single = lib.by_path("/m/single.mp3").unwrap();
+        assert_eq!((list.songs.as_slice(), list.lost), (&[single][..], 4));
+        assert_eq!(lib.by_line("/m/side.flac", "", Some(999)), None);
+        assert_eq!(lib.by_line("/m/single.mp3", "", Some(999)), Some(single));
+        let mut edited = list.clone();
+        edited.songs.push(lib.by_path("/m/side.flac*2").unwrap());
+        save(&c.mem, &lib, &mut edited, Some(&list)).unwrap();
+        let saved = String::from_utf8(c.mem.read(&edited.path, BYTES).unwrap()).unwrap();
+        assert!(saved.contains(missing), "{saved}");
+        let again = read(&c.mem, &lib).pop().unwrap();
+        assert_eq!((again.songs, again.lost), (edited.songs, 4));
+    }
+
+    #[test]
+    fn a_partial_playlist_cannot_be_written_over_when_the_last_line_expands() {
+        let tag = fake::Tag { title: "Disc", ..Default::default() };
+        let card = fake::Card::new(&[("/m/side.flac", tag), ("/m/single.mp3", tag)]);
+        card.mem.put(
+            "/m/side.cue",
+            b"FILE side.flac WAVE\nTRACK 01 AUDIO\nINDEX 01 00:00:00\nTRACK 02 AUDIO\nINDEX 01 00:05:00\n",
+        );
+        let lib = fake::scan(&card, &Arc::new(Library::empty()));
+        assert_eq!(lib.songs_of("/m/side.flac").len(), 2);
+        for (rows, missing, whole) in
+            [(LONGEST - 2, false, true), (LONGEST - 1, false, false), (LONGEST - 2, true, false)]
+        {
+            let prefix = if missing { "gone.mp3\n" } else { "" };
+            let text = format!("{prefix}{}/m/side.flac\n", "/m/single.mp3\n".repeat(rows));
+            let path = "/3ds/Fliptune/lists/side.m3u8";
+            card.mem.put(path, text.as_bytes());
+            let l = read(&card.mem, &lib).pop().unwrap();
+            assert_eq!(l.songs.len() + l.lost as usize, LONGEST);
+            assert_eq!(l.whole, whole, "songs {rows}, missing {missing}");
+            if !whole {
+                assert!(save(&card.mem, &lib, &mut l.clone(), Some(&l)).is_err());
+                assert_eq!(card.mem.read(path, BYTES).unwrap(), text.as_bytes());
+            }
+        }
+    }
+
+    #[test]
+    fn a_partial_playlist_cannot_lose_an_oversized_comment() {
+        let path = "/3ds/Fliptune/lists/large.m3u8";
+        let text = format!("#{}\n/only here.ogg\n", "x".repeat(LINE + 1));
+        let (m, lib) = with_home(&[(path, text.as_bytes())]);
+        let l = read(&m, &lib).pop().unwrap();
+        assert_eq!(l.songs.len(), 1);
+        assert!(!l.whole);
+        assert!(save(&m, &lib, &mut l.clone(), Some(&l)).is_err());
+        assert_eq!(m.read(path, BYTES).unwrap(), text.as_bytes());
+    }
+
+    #[test]
+    fn an_unrelated_file_cannot_displace_the_last_music_list_after_adding_one() {
+        let tag = fake::Tag { title: "Single", ..Default::default() };
+        let c = fake::Card::new(&[("/m/single.mp3", tag)]);
+        for i in 0..MOST {
+            c.mem.put(&format!("/m/{i:03}.m3u8"), b"single.mp3\n");
+        }
+        let lib = fake::scan(&c, &Arc::new(Library::empty()));
+        let first = lib.lists().next().unwrap();
+        let last = lib.lists().last().unwrap();
+        c.mem.put(first, b"disc-one.chd\ndisc-two.chd\n");
+        let before = read(&c.mem, &lib);
+        assert_eq!(before.len(), MOST - 1);
+        assert!(before.iter().any(|l| l.path == last));
+        let mut added = List::made("New", vec![0]);
+        save(&c.mem, &lib, &mut added, None).unwrap();
+        let after = read(&c.mem, &lib);
+        assert_eq!(after.len(), MOST);
+        assert!(after.iter().any(|l| l.path == last));
+        assert!(after.iter().any(|l| l.path == added.path));
+        let mut lists = Lists::default();
+        while !lists.step_first(&c, &lib, mark(last)).unwrap() {}
+        assert_eq!(lists.all.len(), 1);
+        assert_eq!(lists.all[0].path, last);
+        while !lists.step(&c, &lib).unwrap() {}
+        assert_eq!(lists.all, after);
+        assert_eq!(lists.room(), 0);
+        c.mem.put("/3ds/Fliptune/lists/Extra.m3u8", b"#EXTM3U\n");
+        let overflow = read(&c.mem, &lib);
+        assert_eq!(overflow.len(), MOST);
+        assert!(overflow.iter().any(|l| l.name == "Extra"));
+    }
+
+    #[test]
+    fn all_256_indexed_playlists_have_a_place_in_the_player() {
+        let tag = fake::Tag { title: "Single", ..Default::default() };
+        let card = fake::Card::new(&[("/m/single.mp3", tag)]);
+        for i in 0..256 {
+            card.mem.put(&format!("/m/{i:03}.m3u8"), b"single.mp3\n");
+        }
+        let lib = fake::scan(&card, &Arc::new(Library::empty()));
+        assert_eq!(lib.lists().count(), 256);
+        let mut lists = Lists::default();
+        while !lists.step(&card, &lib).unwrap() {}
+        assert_eq!(lists.all.len(), 256);
+        assert!(lists.all.iter().all(|l| l.songs.len() == 1 && l.whole));
+        assert_eq!(lists.room(), 0);
+    }
+
     #[test]
     fn nothing_is_written_back_that_was_not_read_to_the_end() {
         let line = "/music/A/CD1/01.mp3\r\n";

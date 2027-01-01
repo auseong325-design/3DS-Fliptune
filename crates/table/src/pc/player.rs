@@ -9,7 +9,7 @@ use ft_link::{CardInfo, Control, Key, Now, Pc, Player, Receipt, Record, Reply, S
 use ft_view::{Intent, Setting};
 
 /// Settings numbers are stable. The four renamed themes retain the DSi IDs.
-pub const THEMES: [&str; 28] = [
+pub const THEMES: [&str; 36] = [
     "shop",
     "lagoon",
     "book",
@@ -36,8 +36,16 @@ pub const THEMES: [&str; 28] = [
     "prism",
     "tube",
     "clear",
+    "wheelblack",
     "year2027",
     "year2027n",
+    "aero",
+    "leopard",
+    "seven",
+    "snowleo",
+    "canyon",
+    "koi",
+    "catcher",
 ];
 
 pub struct Device<'a> {

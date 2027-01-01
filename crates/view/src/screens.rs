@@ -212,6 +212,7 @@ fn columns(kind: Sheets) -> usize {
 /// A song of the queue on its way to another place
 #[derive(Clone, Copy, Debug)]
 pub struct Carried {
+    kind: Kind,
     pub from: u32,
     to: u32,
     /// Top of the row, from the top of the visible part
@@ -874,6 +875,7 @@ impl Screens {
     fn drop_it(&mut self) {
         let Some(h) = self.held.take() else { return };
         self.grab = None;
+        self.wheel.scrub = None;
         match h.thing {
             Thing::List => self.roll_mut().release(0.0),
             Thing::Handle(_) => {
@@ -1240,7 +1242,7 @@ impl Screens {
     }
     /// The names and values in the open sheet and in the settings, after something in the model has changed
     pub fn refresh(&mut self, m: &dyn Model) {
-        self.check_swipe(m);
+        self.check_dragged_rows(m);
         let w = Self::words(m);
         if let Some(s) = self.sheet.take() {
             let facts = if s.kind == Sheets::Info { sheets::facts(m, w) } else { Vec::new() };
@@ -1318,9 +1320,13 @@ impl Screens {
             if m.slips().is_some_and(|s| !s.list.is_empty()) && m.setting(Setting::Notes) != 2 {
                 f(Thing::Slip, stuck::TOUCH);
             }
-            f(Thing::Line, Rect::new(at::LINE.x - 10.0, 52.0, at::LINE.w + 20.0, 25.0));
-            for (i, (x, y, r)) in at::BIG.into_iter().enumerate() {
-                f(Thing::Big(i as u8), Rect::new(x - r, y - r, 2.0 * r, 2.0 * r));
+            if self.play_wheel() {
+                self.wheel_things(f);
+            } else {
+                f(Thing::Line, Rect::new(at::LINE.x - 10.0, 52.0, at::LINE.w + 20.0, 25.0));
+                for (i, (x, y, r)) in at::BIG.into_iter().enumerate() {
+                    f(Thing::Big(i as u8), Rect::new(x - r, y - r, 2.0 * r, 2.0 * r));
+                }
             }
             return at::SMALL.iter().enumerate().for_each(|(i, r)| f(Thing::Small(i as u8), *r));
         }
@@ -1383,7 +1389,9 @@ impl Screens {
                 },
                 _ if self.moves_rows(m) => {
                     f(Thing::Row(i), r);
-                    f(Thing::Handle(i), Rect::new(r.x + r.w - HANDLE, r.y, HANDLE, r.h));
+                    if self.page != Page::Queue || m.queue_target(i, i).is_some() {
+                        f(Thing::Handle(i), Rect::new(r.x + r.w - HANDLE, r.y, HANDLE, r.h));
+                    }
                 }
                 _ => {
                     f(Thing::Row(i), r);
@@ -1455,6 +1463,13 @@ impl Screens {
     /// Something was touched and let go again.
     fn act(&mut self, m: &dyn Model, t: &Type, thing: Thing, now: u64, out: &mut Vec<Intent>) {
         match thing {
+            Thing::Tab(0)
+                if self.page == Page::Play
+                    && matches!(self.theme.group(), crate::art::WHEEL | crate::art::WHEELBLACK) =>
+            {
+                self.wheel.controls = !self.wheel.controls;
+                self.sound(Touch::Tab);
+            }
             Thing::Tab(1) if matches!(self.page, Page::Shelf | Page::Wheel) => self.shelves(m),
             Thing::Tab(i) => {
                 self.sound(Touch::Tab);
@@ -1746,12 +1761,15 @@ impl Screens {
         match thing {
             Thing::Letters => self.strip(m, y, true),
             Thing::Band(i) => self.grip(m, i, y),
-            Thing::Wheel => thing = self.take_wheel((x, y)),
+            Thing::Wheel => thing = self.take_wheel(m, (x, y)),
             Thing::Level => self.pull(y),
             Thing::Handle(row) => {
                 let top = self.roll().y(row);
                 let grip = y - self.field(m).0.y - top;
-                self.carried = Some(Carried { from: row, to: row, y: top, grip, gap: row as f32, down: None });
+                if let Some((kind, _)) = self.takes_out(m, row) {
+                    self.carried =
+                        Some(Carried { kind, from: row, to: row, y: top, grip, gap: row as f32, down: None });
+                }
             }
             Thing::Line if m.now().len_ms > 0 => self.grab = Some(line_at(x)),
             _ => {}
@@ -1843,18 +1861,30 @@ impl Screens {
         let list = if let (Shelf::List(i), true) = (self.shelf, self.edits(m)) { Some(i) } else { None };
         let Some(mut c) = self.carried else { return };
         let roll = self.roll_mut();
-        c.y = (y - r.y - c.grip).clamp(-row / 2.0, r.h - row / 2.0);
-        let over = c.y.min(0.0) + (c.y + row - r.h).max(0.0);
+        // Overshoot drives the scroll. Keep the floating title inside the
+        // viewport, even when a thumb is already on the mini player.
+        let hand = (y - r.y - c.grip).clamp(-row / 2.0, r.h - row / 2.0);
+        let over = hand.min(0.0) + (hand + row - r.h).max(0.0);
+        let bottom = (r.h - row).max(0.0);
+        c.y = hand.clamp(0.0, bottom);
         if over != 0.0 {
             roll.nudge(over / row * 0.5 * dt as f32);
         }
         let to = libm::roundf((roll.top() + c.y) / row).max(0.0) as u32;
         c.to = to.min(roll.n.saturating_sub(1));
+        if list.is_none() && c.to != c.from {
+            let target = m.queue_target(c.from, c.to).unwrap_or(c.from);
+            if c.to != target {
+                c.to = target;
+                c.y = roll.y(target).clamp(0.0, bottom);
+            }
+        }
         if up {
             roll.settle();
             c.down = Some(Wait::new(m));
             if c.to != c.from {
-                roll.choose(c.to, false);
+                let y = roll.y(c.to);
+                roll.choose(c.to, y < 0.0 || y > bottom);
                 out.push(list.map_or(Intent::Move(c.from, c.to), |i| Intent::ListMove(i, c.from, c.to)));
                 self.sound(Touch::Release);
             }
@@ -2513,7 +2543,13 @@ impl Screens {
         p.s(&self.keyboard.text);
         p.n(self.dial.map_or(0, |d| 1 + d.letter.map_or(0, |l| l + 1) + 16 * d.group));
         p.n(self.roll().chosen).n(self.roll().top() as i32 as u32);
-        if self.page == Page::Wheel {
+        if self.page == Page::Play {
+            p.n(self.play_wheel() as u32);
+            if self.play_wheel() {
+                p.n(self.wheel.scrub.and_then(|(_, ms)| ms).unwrap_or(u32::MAX));
+            }
+        }
+        if self.page == Page::Wheel || self.play_wheel() {
             p.n((self.wheel.angle * 24.0) as i32 as u32).n(self.wheel.seeks.is_some() as u32);
         }
         // the songs below belong to the record that is up

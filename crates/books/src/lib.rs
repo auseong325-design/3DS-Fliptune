@@ -169,6 +169,9 @@ pub struct Piece {
     pub anchors: Vec<Target>,
     pub continued: bool,
 }
+/// Pass a borrowed sink to share the chapter parser across the index, links, search and reader.
+/// Only completed pieces cross the callback boundary. No allocation is needed for the callback.
+pub type PieceSink<'a> = dyn FnMut(Piece) -> Res<()> + Send + 'a;
 impl Piece {
     /// Iterate the tab-separated cells of a row.
     pub fn cells<'a>(&'a self, row: &Paragraph) -> impl Iterator<Item = &'a str> {
@@ -408,7 +411,7 @@ pub async fn open_encoded(src: &mut dyn Source, name: &str, encoding: Option<Cha
     book.encoding = Some(if book.euc_jp { Charset::Cp949 } else { set });
     let mut toc = Vec::new();
     pause().await;
-    book.chapter(input.src, 0, |piece| {
+    let headings: &mut PieceSink<'_> = &mut |piece| {
         for p in &piece.paragraphs {
             if matches!(p.kind, Kind::Heading(_)) && toc.len() < 512 {
                 push(
@@ -422,8 +425,8 @@ pub async fn open_encoded(src: &mut dyn Source, name: &str, encoding: Option<Cha
             }
         }
         Ok(())
-    })
-    .await?;
+    };
+    book.chapter(input.src, 0, headings).await?;
     book.toc = toc;
     Ok(book)
 }

@@ -11,7 +11,12 @@ static struct { char text[64]; unsigned long long n; } func[NAMES];
 static unsigned find(const char *s) {
     unsigned i = 0;
     while (i < NAMES - 1 && func[i].text[0] && strncmp(func[i].text, s, 63)) ++i;
-    if (!func[i].text[0]) strncpy(func[i].text, s, 63);
+    if (!func[i].text[0]) {
+        size_t n = strlen(s);
+        if (n >= sizeof func[i].text) n = sizeof func[i].text - 1;
+        memcpy(func[i].text, s, n);
+        func[i].text[n] = 0;
+    }
     return i;
 }
 int main(void) {
@@ -35,7 +40,9 @@ int main(void) {
             length += strspn(l + 8, "0123456789abcdef") / 8;
         } else if (!strncmp(l, "0x", 2)) {
             const char *p = strchr(l + 10, ' '); // a disassembly instead of bytes
-            length += p != NULL;
+            // QEMU may precede OBJD-T raw bytes with an address-only line.
+            // Count that block once, using the bytes on the following line.
+            length += p && strspn(p, " \t\r\n") != strlen(p);
         }
     }
     for (unsigned i = 0; i < NAMES; ++i) if (func[i].n) printf("%llu %s\n", func[i].n, func[i].text);

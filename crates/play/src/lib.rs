@@ -24,6 +24,11 @@ pub trait Names {
     fn list(&self, _from: Origin) -> Option<Vec<Id>> {
         None
     }
+    /// An index can lend its rows instead. Saving compares them in place.
+    /// Only restoration needs an owned copy, which may not fit.
+    fn rows(&self, from: Origin) -> Option<alloc::borrow::Cow<'_, [Id]>> {
+        self.list(from).map(alloc::borrow::Cow::Owned)
+    }
 }
 /// Where the last session stopped.
 #[derive(Clone, Debug, Default, PartialEq)]

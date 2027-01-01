@@ -43,7 +43,7 @@ pub(crate) fn draw(p: &mut Pen, group: u16, sleeve: &Stage, louder: bool) {
             crate::scene::crates::sleeve(p.list, p.letters, r, [0.0; 2], face.papers(), name, opacity);
         }
     }
-    let wheel = group == art::WHEEL;
+    let wheel = matches!(group, art::WHEEL | art::WHEELBLACK);
     let state = wheel.then_some(now.state);
     indicators(p, &p.m.model.status(), colours.map(Rgba::hex), state, louder);
 }

@@ -16,6 +16,8 @@ cp "$src/libavutil/tx_float.c" ft/
 for f in tx tx_float; do "${C[@]}" -Ift -c ft/$f.c -o ft/$f.o; done
 $ar d lib/libavutil.a tx_double.o tx_int32.o avsscanf.o eval.o parseutils.o pixdesc.o random_seed.o sha.o
 $ar rcs lib/libavutil.a ft/tx.o ft/tx_float.o
-"${C[@]}" -c "$d/small.c" -o ft/small.o
+xll_flags=()
+if [[ $FT_CODECS == all ]]; then xll_flags+=(-DFT_USE_XLL); fi
+"${C[@]}" "${xll_flags[@]}" -c "$d/small.c" -o ft/small.o
 $ar d lib/libavcodec.a codec_desc.o encode.o exif.o
 $ar rcs lib/libavcodec.a ft/small.o

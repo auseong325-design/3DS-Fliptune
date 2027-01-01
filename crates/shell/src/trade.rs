@@ -22,6 +22,14 @@ use ft_view::words::Words;
 /// A picture for the picture chip: RGB565 in tiles
 pub type Tiles = Arc<Vec<u8>>;
 
+/// At shutdown the last renames may still be queued. Bind the saved marks
+/// to the worker's confirmed file names before sealing the state slot.
+#[derive(Clone, Debug, PartialEq)]
+pub struct FinalSave {
+    pub state: crate::state::State,
+    pub keys: Vec<(u32, u64)>,
+}
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum Order {
     /// What the owner did with a song, by its mark
@@ -32,6 +40,9 @@ pub enum Order {
     Loud(u64, Loud),
     /// The state of the player, to be written when there is time
     Save(Vec<u8>),
+    /// At shutdown the worker may still be finalising playlist names. The
+    /// keys are local to this session and never go on the card.
+    AfterLists(Box<FinalSave>),
     /// A song is heard: from now on the next start wants to know whether this one ended well
     Playing,
     /// Another question for the search, with its number
@@ -130,6 +141,8 @@ pub struct Package {
     /// The queue of the last time, at the first library, if all it needs is in there: for thousands of songs that is too much
     /// for one picture
     pub player: Option<Player>,
+    /// The one playlist referred to by the saved queue. Other lists arrive later.
+    pub resume_list: Option<(u64, Vec<Id>)>,
     /// What the DSi edition was playing, at the first start: songs, row, milliseconds
     pub resume: Option<(Vec<Id>, usize, u32)>,
 }

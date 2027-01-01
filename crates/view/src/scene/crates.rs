@@ -165,7 +165,9 @@ struct Seen {
 pub struct Crates {
     /// Albums there are
     count: i32,
-    /// The record that is chosen, and its place
+    /// Position in Albums. Previewing a row in another list never changes this bookmark.
+    chosen: i32,
+    /// Physical target of the hand, and its place
     album: i32,
     aim: i32,
     /// The place the hand has reached, and the time until it can flip the next one
@@ -194,6 +196,7 @@ impl Crates {
     pub fn new() -> Self {
         Crates {
             count: 0,
+            chosen: 0,
             album: 0,
             aim: 0,
             hand: 0,
@@ -240,12 +243,12 @@ impl Crates {
     }
     /// There is a record on this side of the one that is up.
     pub fn more(&self, way: i32) -> bool {
-        (0..self.count).contains(&(self.album + way))
+        (0..self.count).contains(&(self.chosen + way))
     }
     /// Exactly one record further or back
     pub fn step_by(&mut self, n: i32) {
-        let to = (self.album + n).clamp(0, (self.count - 1).max(0));
-        if n != 0 && to == self.album && self.count > 0 {
+        let to = (self.chosen + n).clamp(0, (self.count - 1).max(0));
+        if n != 0 && to == self.chosen && self.count > 0 && !self.one.there {
             // the end: it only gives a little
             let r = &mut self.ring[slot(self.aim)];
             if r.used && self.hand == self.aim && r.s[2] == Spring::still(r.s[2].at) {
@@ -262,6 +265,13 @@ impl Crates {
             // before the first look at the model
             return self.put(album);
         }
+        self.chosen = to;
+        if !self.one.there {
+            self.target(to);
+        }
+    }
+    /// Aim at one real record, even if the list skipped most of the library.
+    fn target(&mut self, to: i32) {
         if to == self.album {
             return;
         }
@@ -288,7 +298,8 @@ impl Crates {
     }
     /// Stands there at once, without a way: after the start, and when the library was built anew and albums have new numbers
     pub fn put(&mut self, album: u32) {
-        self.album = album.min(i32::MAX as u32) as i32;
+        self.chosen = album.min(i32::MAX as u32) as i32;
+        self.album = self.chosen;
         // the next step looks at the model afresh
         self.count = -1;
     }
@@ -306,7 +317,8 @@ impl Crates {
     }
     /// Something else is on the upper screen. When the boxes are seen again all is in its place, without a way there.
     pub fn hidden(&mut self) {
-        if !self.calm && self.count > 0 {
+        if (!self.calm || self.album != self.chosen) && self.count > 0 {
+            self.album = self.chosen;
             self.rest();
         }
         self.one.there = false;
@@ -314,7 +326,7 @@ impl Crates {
     }
     /// The record in front, the one the lower screen shows
     pub fn front(&self) -> u32 {
-        self.album as u32
+        self.chosen as u32
     }
 
     /// How many albums share a box: what is in sight, and more in large collections, so that there are not hundreds of boxes
@@ -404,23 +416,40 @@ impl Crates {
         self.reach();
     }
 
+    /// A new index invalidates both the physical positions and the old cover fades.
+    fn sync(&mut self, m: &Moment) -> bool {
+        let count = m.model.rows(Shelf::Albums).min(1 << 20) as i32;
+        if count == self.count {
+            return false;
+        }
+        self.count = count;
+        self.chosen = self.chosen.clamp(0, (count - 1).max(0));
+        self.seen.clear();
+        true
+    }
     /// How many records went by in this step (for the sound), and whether the picture is another one than before
     pub fn step(&mut self, m: &Moment) -> (u32, bool) {
-        let count = m.model.rows(Shelf::Albums).min(1 << 20) as i32;
-        if count != self.count {
-            self.count = count;
+        if self.sync(m) || self.one.there {
+            self.album = self.chosen;
             self.rest();
+            self.one.there = false;
         }
+        self.advance(m, None)
+    }
+    fn advance(&mut self, m: &Moment, track: Option<Tex>) -> (u32, bool) {
         let dt = pace(m);
         let was = self.calm;
         let mut flips = 0;
         if !was {
-            flips = self.flip(dt);
-            if self.swing(dt) {
+            // Lists can jump many boxes per key repeat. Keep the motion bounded and
+            // let the actual frame time drive the cover fade independently.
+            let travel = if self.one.there { (dt * 2.0).min(0.1) } else { dt };
+            flips = self.flip(travel);
+            if self.swing(travel) {
                 self.rest();
             }
         }
-        self.look_round(m.model, dt);
+        self.look_round(m.model, dt, track);
         (flips, !was || self.seen != self.next)
     }
     /// The hand goes on to the next record as soon as it can.
@@ -469,33 +498,44 @@ impl Crates {
         still & self.row.settle(self.row_aim as f32)
     }
     /// Makes the list of what stands in the picture.
-    fn look_round(&mut self, model: &dyn Model, dt: f32) {
+    fn look_round(&mut self, model: &dyn Model, dt: f32, track: Option<Tex>) {
         let middle = libm::roundf(self.row.at) as i32;
+        // Keep the identity of boxes that are still in sight. A skipped run
+        // can reuse an offscreen slot for a different neighbour of the target.
+        let mut visible = [(NOWHERE, 0); 8];
         for row in middle - 2..=middle + 2 {
-            self.boxes[(row & 7) as usize] = (row, self.box_at(row));
+            if ((row as f32 - self.row.at) * PITCH).abs() < 2.42 {
+                visible[(row & 7) as usize] = (row, self.box_at(row));
+            }
         }
+        self.boxes = visible;
         let mut next = core::mem::take(&mut self.next);
         next.clear();
         if self.count > 0 {
             for row in middle - 2..=middle + 2 {
                 let x = (row as f32 - self.row.at) * PITCH;
                 if x.abs() < 2.42 && (0..self.box_count()).contains(&self.box_at(row)) {
-                    self.look_into(model, dt, row, x, &mut next);
+                    self.look_into(model, dt, row, x, track, &mut next);
                 }
             }
         }
         self.next = core::mem::replace(&mut self.seen, next);
     }
-    fn look_into(&self, model: &dyn Model, dt: f32, row: i32, x: f32, out: &mut Vec<Seen>) {
+    fn look_into(&self, model: &dyn Model, dt: f32, row: i32, x: f32, track: Option<Tex>, out: &mut Vec<Seen>) {
         let springs = || self.ring.iter().filter(|r| r.used && r.row == row);
         let (first, at, last) = self.shown(row);
         let shift = if row == self.here() { self.hand - at } else { springs().next().map_or(0, |r| r.v - r.album) };
-        let ends = springs().fold((at + shift - FRONT, at + shift + BACK), |(a, b), r| (a.min(r.v), b.max(r.v)));
-        for v in (ends.0..=ends.1).rev() {
+        // On a long skip the springs can be thousands of records from the
+        // visible pile. Only these two short intervals can contribute a pose.
+        let (lo, hi) = (at + shift - FRONT, at + shift + BACK);
+        let (start, end) = springs().fold((i32::MAX, i32::MIN), |(a, b), r| (a.min(r.v), b.max(r.v)));
+        let back = start.max(hi + 1)..=end;
+        let front = start..=end.min(lo - 1);
+        for v in front.chain(lo..=hi).chain(back).rev() {
             let r = self.ring[slot(v)];
             let (album, pose) = if r.used && r.v == v && r.row == row {
                 (r.album, r.s.map(|s| s.at))
-            } else if (first..=last).contains(&(v - shift)) {
+            } else if (lo..=hi).contains(&v) && (first..=last).contains(&(v - shift)) {
                 // no springs where the hand is not near
                 (v - shift, self.goal(v, v - shift, row))
             } else {
@@ -507,6 +547,7 @@ impl Crates {
             }
             let Some(a) = model.album(album as u32) else { continue };
             let (cover, mut paper) = dressed(a.cover);
+            let cover = if album == self.album { track.or(cover) } else { cover };
             let old = self.seen.iter().find(|s| s.album == album as u32);
             let shown = match (cover, old) {
                 (None, _) => 0.0,
@@ -528,9 +569,8 @@ impl Crates {
 
     /// Albums whose covers are or will soon be seen, the most urgent first
     pub fn wants(&self, out: &mut Vec<u32>) {
-        let from = out.len();
         let mut add = |a: i32| {
-            if (0..self.count).contains(&a) && !out[from..].contains(&(a as u32)) {
+            if (0..self.count).contains(&a) && !out.contains(&(a as u32)) {
                 out.push(a as u32);
             }
         };
@@ -561,7 +601,7 @@ impl Crates {
     pub fn draw(&mut self, m: &Moment, d: &Dress, l: &mut List, t: &mut Type) -> bool {
         self.one.there = false;
         let words = m.model.words();
-        picture(m.model, &self.places(), &self.seen, "", d, l, t);
+        self.display(m.model, "", d, l, t);
         let Some(a) = m.model.album(self.front()) else {
             // the lower screen says that there is none
             return false;
@@ -586,7 +626,7 @@ impl Crates {
     pub fn draw_none(&mut self, m: &Moment, d: &Dress, l: &mut List, t: &mut Type) -> bool {
         let (_, moves) = self.step(m);
         (self.one.there, self.label.there) = (false, false);
-        picture(m.model, &self.places(), &self.seen, "", d, l, t);
+        self.display(m.model, "", d, l, t);
         moves
     }
     /// One record half out of the box, for the other lists: of the chosen song's album, or, if that is `None`, a plain sleeve with
@@ -603,66 +643,74 @@ impl Crates {
         l: &mut List,
         t: &mut Type,
     ) -> bool {
-        let (_, moves) = self.step(m);
-        let wanted = match album {
-            Some(a) => Up { album: a, seed: 0 },
-            None => Up { album: NO_ALBUM, seed: sum(name) },
-        };
-        let dt = pace(m);
-        let one = &mut self.one;
-        if !one.there {
-            // the list has just been opened
-            (one.up, one.high, one.shown) = (wanted, 1.0, 1.0);
+        let rebuilt = self.sync(m);
+        let fresh = rebuilt || !self.one.there;
+        let album = album.filter(|&a| a < self.count as u32);
+        if fresh {
+            (self.way, self.held, self.due, self.runs) = (0, 0.0, 0.0, false);
+            self.album = album.map_or(self.chosen, |a| a as i32);
+            self.rest();
+            self.seen.clear();
+        } else if let Some(a) = album {
+            self.target(a as i32);
+        } else if !self.calm {
+            // An unfiled sleeve has no destination. Give it a stationary box.
+            self.rest();
         }
-        if one.up == wanted {
-            one.high = (one.high + dt / 0.085).min(1.0);
+        self.one.there = true;
+        let dt = pace(m);
+        let (_, moves) = self.advance(m, album.and(track));
+        let mut still = self.calm;
+        let mut fading = false;
+        if let Some(a) = album {
+            // Keep the true pile, including the spring, depth and neighbours of
+            // this record. A new track on the same album only updates its jacket.
+            self.one.up = Up { album: a, seed: 0 };
+            self.one.high = 1.0;
+            if self.one.name != name {
+                self.one.name.clear();
+                self.one.name.push_str(name);
+            }
+            self.display(m.model, "", d, l, t);
         } else {
-            one.high -= dt / 0.065;
-            if one.high <= 0.0 {
-                (one.up, one.high, one.shown) = (wanted, 0.0, 1.0);
+            // Only a row without an album needs a temporary sleeve. Restore
+            // the real record before the next frame compares its cover state.
+            let first = self.album == self.range(self.row_aim).0;
+            let sleeve;
+            (sleeve, still, fading) = self.one.plain(name, track, first, fresh, dt);
+            let slot = self.seen.iter().position(|s| s.album == self.album as u32);
+            let original = slot.map(|i| core::mem::replace(&mut self.seen[i], sleeve));
+            if original.is_none() {
+                self.seen.push(sleeve);
+            }
+            self.display(m.model, &self.one.name, d, l, t);
+            if let (Some(i), Some(s)) = (slot, original) {
+                self.seen[i] = s;
+            } else {
+                self.seen.pop();
             }
         }
-        if one.up == wanted && (!one.there || one.name != name) {
-            one.name = name.to_string();
-        }
-        one.there = true;
-        let cover = m.model.album(one.up.album).map_or(Cover::None { seed: one.up.seed }, |a| a.cover);
-        let (cover, paper) = dressed(cover);
-        let cover = if one.up == wanted { track.or(cover) } else { cover };
-        if cover.is_some() {
-            one.shown = (one.shown + dt / 0.15).min(1.0);
-        } else {
-            (one.shown, one.paper) = (0.0, paper);
-        }
-        let (up, high, shown, paper) = (one.up, one.high, one.shown, one.paper);
-        // the pile stays as it is, only the record in the middle is another one
-        let front = self.front();
-        let [z, _, lean] = PLACES[FRONT as usize];
-        let (behind, before): (Vec<Seen>, Vec<Seen>) =
-            self.seen.iter().filter(|s| s.x != 0.0 || s.album != front).partition(|s| s.x != 0.0 || s.pose[0] < z);
-        let top = if before.is_empty() { 0.0 } else { LIFT + 0.12 };
-        let pose = [z, -0.45 + (top + 0.45) * high * (2.0 - high), lean];
-        let mut pile = behind;
-        pile.push(Seen { album: up.album, x: 0.0, pose, cover, shown, paper, warm: 1.0 });
-        pile.extend(before);
-        picture(m.model, &self.places(), &pile, &self.one.name, d, l, t);
-        let still = up == wanted && high >= 1.0;
         let label = self.label.draw(d, l, t, [name, note, ""], [None; 2], if still { dt } else { -1.0 });
-        moves || label || !still || cover.is_some() && shown < 1.0
+        moves && !fresh || label || !still || fading
     }
     /// The name on the one record of `draw_one`
     #[cfg(test)]
     pub fn held(&self) -> &str {
         &self.one.name
     }
-    /// Where the boxes stand that can be seen
-    fn places(&self) -> Vec<f32> {
+    /// Only the two boxes on each side of the nearest one can be in view.
+    fn display(&self, model: &dyn Model, name: &str, d: &Dress, l: &mut List, t: &mut Type) {
         let middle = libm::roundf(self.row.at) as i32;
-        (middle - 2..=middle + 2)
-            .filter(|&row| (0..self.box_count()).contains(&self.box_at(row)))
-            .map(|row| (row as f32 - self.row.at) * PITCH)
-            .filter(|x| x.abs() < 2.42)
-            .collect()
+        let mut places = [0.0; 5];
+        let mut n = 0;
+        for row in middle - 2..=middle + 2 {
+            let x = (row as f32 - self.row.at) * PITCH;
+            if x.abs() < 2.42 && (0..self.box_count()).contains(&self.box_at(row)) {
+                places[n] = x;
+                n += 1;
+            }
+        }
+        picture(model, &places[..n], &self.seen, name, d, l, t);
     }
 }
 impl Default for Crates {
@@ -692,6 +740,39 @@ struct One {
     there: bool,
 }
 
+impl One {
+    fn plain(&mut self, name: &str, track: Option<Tex>, first: bool, fresh: bool, dt: f32) -> (Seen, bool, bool) {
+        let wanted = Up { album: NO_ALBUM, seed: sum(name) };
+        if fresh || self.up.album != NO_ALBUM {
+            (self.up, self.high, self.shown, self.paper) = (wanted, 1.0, 1.0, None);
+        }
+        if self.up == wanted {
+            self.high = (self.high + dt / 0.085).min(1.0);
+        } else {
+            self.high -= dt / 0.065;
+            if self.high <= 0.0 {
+                (self.up, self.high, self.shown, self.paper) = (wanted, 0.0, 1.0, None);
+            }
+        }
+        if self.up == wanted && self.name != name {
+            self.name.clear();
+            self.name.push_str(name);
+        }
+        let cover = track.filter(|_| self.up == wanted);
+        if cover.is_some() {
+            self.shown = (self.shown + dt / 0.15).min(1.0);
+        } else {
+            (self.shown, self.paper) = (0.0, dressed(Cover::None { seed: self.up.seed }).1);
+        }
+        let still = self.up == wanted && self.high >= 1.0;
+        let fading = cover.is_some() && self.shown < 1.0;
+        let [z, _, lean] = PLACES[FRONT as usize];
+        let top = if first { 0.0 } else { LIFT + 0.12 };
+        let pose = [z, -0.45 + (top + 0.45) * self.high * (2.0 - self.high), lean];
+        let sleeve = Seen { album: NO_ALBUM, x: 0.0, pose, cover, shown: self.shown, paper: self.paper, warm: 1.0 };
+        (sleeve, still, fading)
+    }
+}
 /// Seconds of this step; never less than none, and never something that is no number
 fn pace(m: &Moment) -> f32 {
     if m.dt > 0.0 {

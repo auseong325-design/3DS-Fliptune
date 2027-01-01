@@ -296,20 +296,24 @@ impl Theme for Studio {
         if let Some(at) = x.inside {
             self.sign(p, Front::Kind(row.kind), at, note);
         }
+        // Keep the badge, grip and star with the row surface. This also
+        // works for the floating row, which cannot be batched behind its neighbours.
+        if let Some((x, y)) = x.star {
+            put(p.list, &a::STAR_ROW, x, y, RED);
+        }
+        if let Some((x, y)) = x.grip {
+            put(p.list, &a::GRIP, x, y, PENCIL);
+        }
+        if let Some(r) = x.next {
+            bar(p.list, r, RED);
+        }
         name(p, x.font, x.name, Align::Left, c, x.text);
         if let Some(r) = x.note {
             label(p, Font::Body, r, Align::Left, note, row.note);
         }
         label(p, x.font, x.tail, Align::Left, note, &x.right);
-        if let Some((x, y)) = x.star {
-            put(p.list, &a::STAR_ROW, x, y, RED);
-        }
         if let Some(r) = x.next {
-            bar(p.list, r, RED);
             label(p, Font::Body, r, Align::Middle, INK, p.words.next);
-        }
-        if let Some((x, y)) = x.grip {
-            put(p.list, &a::GRIP, x, y, PENCIL);
         }
         if let Some(t) = push {
             let text = if t.feel.on { p.words.pushed } else { p.words.push };

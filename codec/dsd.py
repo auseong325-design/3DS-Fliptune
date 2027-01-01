@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 """The two filters of codec/rs/src/dsd.rs:  python3 codec/dsd.py
 
-First by 16 (DSD64) or 32 (DSD128) down to 176.4 kHz. Only what would fold onto 0 to 20 kHz has to go there, so the filter is
+First by 16 (DSD64) up to 128 (DSD512) down to 176.4 kHz. Only what would fold onto 0 to 20 kHz has to go there, so the filter is
 short: least squares with weight on those bands alone. Then a half band filter down to 88.2 kHz."""
 import numpy as np
 
@@ -69,7 +69,7 @@ def rust(name, h, bits):
 
 
 if __name__ == "__main__":
-    for name, by, length, weight in (("BY16", 16, 96, 30), ("BY32", 32, 192, 30)):
+    for name, by, length, weight in (("BY16", 16, 96, 30), ("BY32", 32, 192, 30), ("BY64", 64, 384, 30), ("BY128", 128, 768, 30)):
         h, bands = first(by, length, weight)
         say(name, h, bands)
         rust(name, h[:length // 2], 29)

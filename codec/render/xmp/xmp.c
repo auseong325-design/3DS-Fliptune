@@ -11,7 +11,9 @@
 #include "libxmp/extras.h"
 #include "libxmp/far_extras.h"
 #include "libxmp/format.h"
+#include "libxmp/depackers/pack.h"
 #include "libxmp/med_extras.h"
+#include "libxmp/puma_extras.h"
 #include "libxmp/mixer.h"
 #include "libxmp/player.h"
 #include "formats.h"
@@ -285,6 +287,7 @@ static uint32_t *extra(const struct module_data *m, const struct channel_data *x
     *words = 0;
     if (HAS_MED_MODULE_EXTRAS(*m)) *words = sizeof(struct med_channel_extras) / 4;
     else if (HAS_FAR_MODULE_EXTRAS(*m)) *words = sizeof(struct far_channel_extras) / 4;
+    else if (HAS_PUMA(*m)) *words = sizeof(struct puma_channel) / 4;
     return *words ? xc->extra : NULL;
 }
 
@@ -526,6 +529,18 @@ static bool xmp_open(decoder_t *d, track_info_t *info)
         if (!(mem = dio_load(d, FILE_LIMIT, &size))) return false;
         h = (HIO_HANDLE){.mem = mem, .size = size};
     }
+    else if (ft_pack_name(d->data, d->file_size))
+    {
+        uint32_t size;
+        errno = 0;
+        mem = ft_unpack_module(d->data, d->file_size, FILE_LIMIT, &size);
+        if (!mem)
+        {
+            snprintf(d->error, sizeof(d->error), "%s", errno == ENOMEM ? full : "Damaged or unsupported packed module");
+            return false;
+        }
+        h = (HIO_HANDLE){.mem = mem, .size = size};
+    }
     const char *codec = "MOD";
     int error;
     struct context_data *c = load(&h, d->path, &codec, 0, &error);
@@ -605,6 +620,13 @@ static bool xmp_probe(decoder_t *d, track_info_t *info)
     {
         for (char *c = ext; *c; c++) if (*c >= 'a' && *c <= 'z') *c -= 32;
         describe(info, ext, "");
+        return true;
+    }
+    const char *wrapper = ft_pack_name(d->data, d->file_size);
+    if (wrapper)
+    {
+        if (!strcmp(wrapper, "XPK") && memcmp(d->data + 8, "SQSH", 4)) return false;
+        describe(info, wrapper, "");
         return true;
     }
     if (!libxmp_find_format(&h, ext, title, &codec)) return false;

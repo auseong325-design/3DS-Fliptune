@@ -495,7 +495,9 @@ impl Shop {
             (ink, note) = (FAINT, FAINT);
         }
         // one column for the signs, so that all names begin at the same place
-        centred(p.list, &a::GRIP, at.x + at.w - 13.0, y, Rgba::WHITE);
+        if p.shelf != Shelf::Queue || !row.playing {
+            centred(p.list, &a::GRIP, at.x + at.w - 13.0, y, Rgba::WHITE);
+        }
         let end = self.tail(p, at, row, at.x + at.w - 30.0, note);
         let left = PLACES.rows[0].x + 5.0;
         let sign = at.x + 16.0;

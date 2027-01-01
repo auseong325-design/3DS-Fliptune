@@ -46,12 +46,14 @@ void ff_encode_flush_buffers(AVCodecContext *c) { }
 struct AVCodecInternal *ff_encode_internal_alloc(void) { return NULL; }
 
 #ifndef FT_FILMS
-/* Of DTS only the core is played. What stands beside it, without loss or for low rates, is refused (more.sh). */
+/* Personal builds keep XLL. LBR is excluded from all profiles. */
 #include "libavcodec/dcadec.h"
+#ifndef FT_USE_XLL
 int ff_dca_xll_parse(DCAXllDecoder *s, const uint8_t *data, DCAExssAsset *asset) { return NO; }
 int ff_dca_xll_filter_frame(DCAXllDecoder *s, AVFrame *frame) { return NO; }
 void ff_dca_xll_flush(DCAXllDecoder *s) { }
 void ff_dca_xll_close(DCAXllDecoder *s) { }
+#endif
 int ff_dca_lbr_parse(DCALbrDecoder *s, const uint8_t *data, DCAExssAsset *asset) { return NO; }
 int ff_dca_lbr_filter_frame(DCALbrDecoder *s, AVFrame *frame) { return NO; }
 int ff_dca_lbr_init(DCALbrDecoder *s) { return 0; }
@@ -59,7 +61,7 @@ void ff_dca_lbr_init_tables(void) { }
 void ff_dca_lbr_flush(DCALbrDecoder *s) { }
 void ff_dca_lbr_close(DCALbrDecoder *s) { }
 
-/* xHE-AAC is refused by its number (mp4.rs). Its header cannot stand beside that of DTS: pointers are pointers. */
+/* USAC uses the separate libxaac path in the personal build. */
 int ff_aac_usac_config_decode(void *ac, void *avctx, void *gb, void *oc, int channel_config) { return NO; }
 int ff_aac_usac_reset_state(void *ac, void *oc) { return 0; }
 int ff_aac_usac_decode_frame(void *avctx, void *ac, void *gb, int *got_frame_ptr) { return NO; }

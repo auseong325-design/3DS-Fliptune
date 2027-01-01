@@ -646,7 +646,8 @@ fn shelves(h: &mut Hand) {
     h.press(Keys::UP);
     let rows = skin::theme(h.look.theme).places().rows[h.look.large as usize];
     let row = skin::theme(h.look.theme).places().row[h.look.large as usize];
-    let handle = (rows.x + rows.w - 14.0, rows.y + row * 2.5);
+    // The third visible row is currently playing and has no handle.
+    let handle = (rows.x + rows.w - 14.0, rows.y + row * 3.5);
     h.drag(handle, (handle.0, handle.1 + row * 1.4), 300);
     h.shot("queue-carried");
     h.wait(500);

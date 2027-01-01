@@ -268,6 +268,53 @@ fn the_ordinary_lists_are_there_too() {
     assert_eq!(r.view.screens.page, Page::Wheel);
 }
 
+fn playing_wheel(id: i32) -> Rig {
+    let mut r = Rig::new(Demo::new());
+    r.view = View::new(fonts()).unwrap();
+    r.demo.settings[Setting::Theme as usize] = id;
+    r.wait(400);
+    r.wishes();
+    assert!(r.view.screens.play_wheel());
+    r
+}
+
+#[test]
+fn both_player_wheels_seek_once_and_give_access_to_the_wide_controls() {
+    for id in [3, 26] {
+        let mut r = playing_wheel(id);
+        let from = r.demo.now().ms;
+        turn(&mut r, 4.0 * STEP + 0.05, 12.0);
+        let all = r.wishes();
+        assert!(matches!(all[..], [Intent::Seek(ms)] if ms.abs_diff(from + 20_000) < 1000), "{all:?} from {from}");
+        r.tap(160., 115.);
+        assert!(r.view.screens.wheel.controls);
+        r.tap_on(at::TABS[0]);
+        assert!(r.view.screens.play_wheel());
+        r.tap(220., 115.);
+        r.tap(100., 115.);
+        r.tap(160., 175.);
+        assert_eq!(r.wishes(), [Intent::Next, Intent::Prev, Intent::Toggle]);
+        r.tap(160., 55.);
+        assert_eq!(r.view.screens.page, Page::Wheel);
+    }
+}
+
+#[test]
+fn a_player_wheel_cannot_seek_the_following_song() {
+    for id in [3, 26] {
+        let mut r = playing_wheel(id);
+        for i in 0..=48 {
+            r.frame(Some(on_ring(0.4 + 1.2 * i as f32 / 48., 60.)));
+        }
+        assert!(matches!(r.view.screens.wheel.scrub, Some((_, Some(_)))));
+        assert!(r.wishes().is_empty());
+        r.demo.obey(&Intent::Next);
+        r.wait(80);
+        assert_eq!(r.view.screens.wheel.scrub, None);
+        assert!(r.wishes().is_empty());
+    }
+}
+
 #[test]
 fn selecting_from_the_wheel_uses_the_current_shelf_and_opens_the_queue() {
     let mut r = songs(Demo::new());
@@ -283,4 +330,54 @@ fn selecting_from_the_wheel_uses_the_current_shelf_and_opens_the_queue() {
     r.press(Keys::SELECT);
     assert_eq!(r.view.screens.page, Page::Queue);
     assert!(matches!(r.wishes().as_slice(), [Intent::PlayPicked(v)] if v.len() == 2));
+}
+
+fn reopened(r: &Rig) -> Rig {
+    let saved = r.view.save();
+    let mut a = Rig::new(Demo::new());
+    a.view = View::with(fonts(), |_| Box::new(Plain::with(Way::Wheel))).unwrap();
+    a.view.restore(&saved);
+    a.due = 0;
+    a.wait(650);
+    a.wishes();
+    a
+}
+
+#[test]
+fn restart_on_the_outer_menu_preserves_the_category() {
+    let mut r = over(Demo::new());
+    r.press(Keys::B);
+    r.press(Keys::DOWN);
+    r.press(Keys::DOWN);
+    assert_eq!(r.view.screens.wheel.shelf(), None);
+    let mut a = reopened(&r);
+    assert_eq!(a.view.screens.page, Page::Wheel);
+    assert_eq!(a.view.screens.wheel.shelf(), None);
+    assert_eq!(a.chosen("way"), r.chosen("way"));
+    a.press(Keys::A);
+    assert_eq!(a.view.screens.wheel.shelf(), Some(Shelf::Artists));
+}
+
+#[test]
+fn restart_distinguishes_the_album_index_from_its_track_list() {
+    let mut r = over(Demo::new());
+    r.press(Keys::DOWN);
+    let album = r.view.screens.wheel.chosen();
+    assert_eq!(r.view.screens.wheel.shelf(), Some(Shelf::Albums));
+    let mut a = reopened(&r);
+    assert_eq!(a.view.screens.wheel.shelf(), Some(Shelf::Albums));
+    assert_eq!(a.view.screens.wheel.chosen(), album);
+    a.press(Keys::A);
+    assert_eq!(a.view.screens.wheel.shelf(), Some(Shelf::Album(album)));
+    a.press(Keys::DOWN);
+    let mut b = reopened(&a);
+    assert_eq!(b.view.screens.wheel.shelf(), Some(Shelf::Album(album)));
+    assert_eq!(b.chosen("way"), a.chosen("way"));
+    b.press(Keys::B);
+    assert_eq!(b.view.screens.wheel.shelf(), Some(Shelf::Albums));
+    b.view.moved(&Some);
+    b.due = 0;
+    b.wait(320);
+    assert_eq!(b.view.screens.wheel.shelf(), Some(Shelf::Albums));
+    assert_eq!(b.view.screens.wheel.chosen(), album);
 }

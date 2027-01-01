@@ -72,13 +72,24 @@ static int buffer(AVCodecContext *c, AVFrame *f, int flags) {
     return rc;
 }
 
+// FFmpeg counts samples across all channels. A TTA block lasts 256/245 s.
+// Only these two formats need larger mono/stereo blocks at high rates.
+// Keep the normal ceiling for other decoders, multichannel and unrelated rates.
+static int sample_limit(const Dec *d) {
+    if (d->rate <= 192000 && d->channels <= 2) {
+        if (d->codec == DEC_TTA) return FFMAX(MOST, (d->rate * 256 / 245) * d->channels);
+        if (d->codec == DEC_WAVPACK) return FFMAX(MOST, FFMIN(d->rate, 131072) * d->channels);
+    }
+    return MOST;
+}
+
 static AVCodecContext *context(Dec *d, const AVCodec *c) {
     AVCodecContext *x = avcodec_alloc_context3(c);
     if (!x) return NULL;
     x->thread_count = 1;
     x->sample_rate = d->rate;
     av_channel_layout_default(&x->ch_layout, d->channels);
-    x->max_samples = MOST;
+    x->max_samples = sample_limit(d);
     x->get_buffer2 = buffer;
     x->opaque = d;
     return x;
@@ -178,7 +189,7 @@ static int setup(AVCodecContext *ctx, int codec, const uint8_t *x, int len, int 
             return BAD;
     } else if (codec == DEC_TTA) {
         if (len != 22 || AV_RL16(x+6) != ch || AV_RL32(x+10) != (unsigned)ctx->sample_rate ||
-            (unsigned)ctx->sample_rate * 256 / 245 * ch > 131072) return BAD;
+            (unsigned)ctx->sample_rate * 256 / 245 * ch > (unsigned)ctx->max_samples) return BAD;
     } else if (codec == DEC_TAK) {
         // The decoder wants the sample size before it has seen the first frame.
         if (len < 10) return BAD;
@@ -206,7 +217,7 @@ static int checked(Dec *d, int rc) {
     d->asked = 0;
     if (d->ctx->max_samples >= 0) return rc;
     rc = (int)d->ctx->max_samples;
-    d->ctx->max_samples = MOST;
+    d->ctx->max_samples = sample_limit(d);
     dec_flush(d);
     return rc;
 }

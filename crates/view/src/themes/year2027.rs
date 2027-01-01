@@ -14,6 +14,8 @@ const SELECTED: Rgba = PALE;
 const PHOTO: Rect = Rect::new(15.0, 171.0, 62.0, 62.0);
 const IDLE: Rect = Rect::new(88.0, 195.0, 299.0, 13.0);
 
+const SYMBOL: Rgba = PALE;
+const STATUS: Rgba = PALE;
 include!("edition.rs");
 
 fn landscape(l: &mut List, t: f32) {

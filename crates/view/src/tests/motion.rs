@@ -3,7 +3,7 @@
 use super::*;
 
 /// A song with a title far too long plays in this theme. Pictures of both screens in five seconds
-fn drawn(theme: i32, motion: i32) -> (u32, u32) {
+fn drawn(theme: i32, motion: i32, controls: bool) -> (u32, u32) {
     let mut demo = Demo::new();
     let long = demo.songs.iter().position(|s| s.name.chars().count() > 40).unwrap() as u32;
     demo.obey(&Intent::Play(Shelf::Songs, demo.find(Shelf::Songs, Kind::Song(long)).unwrap()));
@@ -13,12 +13,17 @@ fn drawn(theme: i32, motion: i32) -> (u32, u32) {
     r.view = View::new(fonts()).unwrap();
     r.demo.state = Playing::Yes;
     r.wait(3_000);
+    if controls && r.view.screens.play_wheel() {
+        r.tap(160., 115.);
+        r.wait(3000);
+        assert!(r.view.screens.wheel.controls);
+    }
     r.idle(5_000)
 }
 #[test]
 fn every_theme_stands_still() {
     for (n, [name, _]) in skin::offers() {
-        let (still, moves) = (drawn(n, 0), drawn(n, 1));
+        let (still, moves) = (drawn(n, 0, true), drawn(n, 1, true));
         // the clock of the song goes on, and what shows its place a point at a time
         assert!(still.0 <= 11 && moves.0 > 20 && still.1 <= 6 && moves.1 > 20, "{name}: {still:?} and {moves:?}");
     }
@@ -74,5 +79,14 @@ fn the_lists_find_their_letters_ready() {
         let new = r.view.letters.uploads().len();
         // it was more than seventy when they all came together
         assert!(new <= 36, "{name}: {new} letters at once");
+    }
+}
+
+#[test]
+fn the_dial_never_animates_an_invisible_lower_title() {
+    for id in [3, 26] {
+        let (still, moves) = (drawn(id, 0, false), drawn(id, 1, false));
+        assert!(still.0 <= 11 && moves.0 > 20);
+        assert!(still.1 <= 6 && moves.1 <= 6, "wheel {id}: {still:?} and {moves:?}");
     }
 }

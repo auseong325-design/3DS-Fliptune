@@ -5,7 +5,7 @@
 //! |---|---|---|---|
 //! | Voice | 0x20 | 0 | 16 KB |
 //! | Feeder | 0x28, 0x36 while it unpacks | 0 | 48 KB |
-//! | Cook | 0x33, 0x2F when sound gets short | 0 / 2 | 128 KB |
+//! | Cook | 0x33, 0x2F when sound gets short | 0 / 2 | 128 KB, 224 KB on New with USAC |
 //! | Film (`film.rs`), while one is open | 0x34 | 0 / 2 | 96 KB |
 //! | Eye (`eye.rs`), while the cameras are open | 0x35 | 0 / 0 | 24 KB |
 //! | Worker | 0x37, now and then 0x32 | 0 / 2 | 128 KB |
@@ -245,7 +245,9 @@ impl Crew {
             })
         })?;
         THREAD[Who::Feeder as usize].store(feeder.handle(), Release);
-        let cook = Thread::new(rank::COOK, if is_new { 2 } else { 0 }, 128 * KB, move || {
+        // USAC speech + preroll uses up to 95 KB on the decoder side alone.
+        let cook_stack = if is_new && ft_codec::LARGE_AUDIO_STACK { 224 * KB } else { 128 * KB };
+        let cook = Thread::new(rank::COOK, if is_new { 2 } else { 0 }, cook_stack, move || {
             let mut since = sys::tick();
             work(Who::Cook, || {
                 let made = cook.made();

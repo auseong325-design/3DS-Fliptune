@@ -71,10 +71,26 @@ pub fn panel(group: u16, meter: bool) -> Option<Sprite> {
         art::TUBE => Tex::asset(art::TUBE, 19),
 // pack clear 10
         art::CLEAR => Tex::asset(art::CLEAR, 10),
+// pack wheelblack 11
+        art::WHEELBLACK => Tex::asset(art::WHEELBLACK, 11),
 // pack rack_year2027 0
         art::YEAR2027 => Tex::asset(bundle(group)?, 0),
 // pack rack_year2027n 0
         art::YEAR2027N => Tex::asset(bundle(group)?, 0),
+// pack aero 12
+        art::AERO => Tex::asset(art::AERO, 12),
+// pack leopard 12
+        art::LEOPARD => Tex::asset(art::LEOPARD, 12),
+// pack seven 12
+        art::SEVEN => Tex::asset(art::SEVEN, 12),
+// pack snowleo 12
+        art::SNOWLEO => Tex::asset(art::SNOWLEO, 12),
+// pack canyon 15
+        art::CANYON => Tex::asset(art::CANYON, 15),
+// pack koi 14
+        art::KOI => Tex::asset(art::KOI, 14),
+// pack catcher 14
+        art::CATCHER => Tex::asset(art::CATCHER, 14),
         _ => return None,
     };
     Some(Sprite { tex, x: 8, y: if meter { 264 } else { 8 }, w: 416, h: 240, scale: 1 })
@@ -108,8 +124,16 @@ pub fn profile(group: u16) -> (u8,[u32;8]) {
         art::PRISM => (0, [0x3F3972, 0xFFFBFA, 0xFFEEFA, 0xE3D9EF, 0x6B50BB, 0x00859A, 0xFA6657, 0x34276E]),
         art::TUBE => (1, [0x010B11, 0x48666C, 0x031315, 0x14302F, 0x74FFDC, 0xF8B451, 0xF44D3E, 0xC5FBE3]),
         art::CLEAR => (1, [0x112E30, 0xD4F2DF, 0x103130, 0x245044, 0x6EE7BE, 0xFDB54B, 0xFF7038, 0xD3F5D8]),
+        art::WHEELBLACK => (1, [0x030812, 0x8D9BAD, 0x081321, 0x1C3449, 0x3B9ED9, 0x82D6FF, 0xFFF8CF, 0xBEDBF4]),
         art::YEAR2027 => (2, [0x205562, 0xFCF5D8, 0xFFF7D9, 0xD7DDC0, 0x185964, 0x388E8A, 0xD74932, 0x184B52]),
         art::YEAR2027N => (2, [0x0B142D, 0xEDB573, 0x0D1D40, 0x203052, 0x9AD2FC, 0xFCD887, 0xF09854, 0xE3EBFF]),
+        art::AERO => (0, [0x021532, 0xA4E5FF, 0x061A2F, 0x164675, 0x16C7ED, 0x85DD42, 0xFBCA4D, 0xE7FAFF]),
+        art::LEOPARD => (1, [0x535C69, 0xFFFFFF, 0xEAF0F9, 0xBFCFDF, 0x283E5A, 0x1A72C9, 0xD34539, 0x21344A]),
+        art::SEVEN => (1, [0x42729E, 0xFFFFFF, 0xF5FBFF, 0xB5CFE6, 0x245C92, 0x03955D, 0xF0A732, 0x143D63]),
+        art::SNOWLEO => (0, [0x090911, 0x9898A9, 0x101018, 0x2E3444, 0x62AEFF, 0xB99AF4, 0xFFF8FA, 0xDFEFF9]),
+        art::CANYON => (0, [0x122F30, 0xE9BC6A, 0x143132, 0x395950, 0x90C9A0, 0xFFB954, 0xF37732, 0xFFF0CB]),
+        art::KOI => (1, [0x3B6758, 0xD5B979, 0xFFF8E5, 0xD4DFC3, 0x137462, 0xA03E2F, 0xC18026, 0x143E3C]),
+        art::CATCHER => (0, [0x534875, 0xFFF5FF, 0xF9F3FF, 0xC5C2EB, 0x373BB1, 0xC52D69, 0xDC783F, 0x3B335F]),
 
         _ => (0,[0x111111,0xEAD6AA,0x172329,0x25313D,0x87BBC6,0xEA9154,0xFFAA4C,0xFFE5C0]),
     }
@@ -145,8 +169,16 @@ pub fn margins(group: u16) -> Option<([Sprite; 2], [u32; 2])> {
         art::PRISM => [0x513B8E, 0xFFF7FF],
         art::TUBE => [0x071719, 0x86FFDC],
         art::CLEAR => [0x114B46, 0xE7FFE5],
+        art::WHEELBLACK => [0x101923, 0xF1F8FF],
         art::YEAR2027 => [0x134454, 0xFFF9DD],
         art::YEAR2027N => [0x171B38, 0xFFECCB],
+        art::AERO => [0x122B42, 0xF8FCFF],
+        art::LEOPARD => [0xDCE0E6, 0x1A2634],
+        art::SEVEN => [0xABD8FA, 0x113254],
+        art::SNOWLEO => [0x12121A, 0xF1F2F8],
+        art::CANYON => [0x122F30, 0xFFF1C8],
+        art::KOI => [0x153A3A, 0xFFFDE9],
+        art::CATCHER => [0xF3ECFF, 0x3B335F],
         _ => return None,
     };
     let field = Sprite { x: 428, w: 80, ..panel(group, false)? };

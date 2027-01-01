@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")"
+source choice.sh
 export PATH=/opt/devkitpro/devkitARM/bin:$PATH
 export TMPDIR="$HOME/ctr/codec"
 host=$(bash build.sh host); asan=$(bash build.sh asan); arm=$(bash build.sh arm)

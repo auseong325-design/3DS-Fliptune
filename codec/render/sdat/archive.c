@@ -138,13 +138,124 @@ bool nds_set_bank(nds_song_t *s, uint8_t *file, uint32_t size)
     s->bank = file;
     s->bank_size = size;
     s->bytes += size;
-    return size >= 0x3c && !memcmp(file, "SBNK", 4);
+    if (size < 0x3c || memcmp(file, "SBNK", 4)) return false;
+    if (s->shared)
+    {
+        uint32_t n = le32(file + 8);
+        if (n < 0x3c || n > size || memcmp(file + 16, "DATA", 4) || le32(file + 0x38) > (n - 0x3c) / 4)
+            return false;
+        s->bank_size = n;
+    }
+    return true;
 }
 
 static uint8_t *load(const nds_archive_t *a, unsigned id, uint32_t *size)
 {
     uint32_t at;
     return nds_archive_file(a, id, &at, size) && *size <= FILE_MOST ? nds_read_all(a->src, at, *size) : NULL;
+}
+
+// SSAR rows refer to one command pool. A jump or call before the selected
+// row's entry remains valid. Do not cut the pool into individual sequences.
+// The matching limits and numbering live in crates/media/src/sdat.rs.
+enum { SSAR_MOST = 1024, SSAR_ROWS = 65536, SSAR_SONGS = 999 };
+
+static bool ssar_rows(nds_ssar_t *sel, nds_source_t *src, uint32_t at, uint32_t room,
+                      unsigned want, unsigned *songs, unsigned *left)
+{
+    uint8_t h[32], rows[32 * 12];
+    if (room < 32 || room > FILE_MOST || at > src->size || room > src->size - at) return true;
+    if (nds_read(src, at, h, 32) != 32) return false;
+    uint32_t size = le32(h + 8), commands = le32(h + 24), count = le32(h + 28);
+    if (memcmp(h, "SSAR\xff\xfe\0\x01", 8) || le32(h + 12) != 0x10010 || memcmp(h + 16, "DATA", 4) ||
+        size < 32 || size > room || le32(h + 20) != size - 16 || count > *left ||
+        commands < 32 + 12 * count || commands >= size) return true;
+    *left -= count;
+    unsigned first_bank = UINT32_MAX;
+    bool separate = false;
+    for (unsigned k = 0; k < count; k += 32)
+    {
+        unsigned n = count - k > 32 ? 32 : count - k;
+        if (!decoder_continue() || nds_read(src, at + 32 + k * 12, rows, n * 12) != n * 12) return false;
+        for (unsigned i = 0; i < n; i++)
+        {
+            const uint8_t *row = rows + i * 12;
+            uint32_t off = le32(row);
+            if (off >= size - commands || row[6] > 127) continue;
+            unsigned bank = le16(row + 4);
+            if (first_bank == UINT32_MAX) first_bank = bank;
+            if (first_bank != bank) separate = true;
+            if (*songs < SSAR_SONGS && ++*songs == want)
+            {
+                sel->at = at + commands;
+                sel->size = size - commands;
+                sel->entry = off;
+                sel->bank = bank;
+                sel->volume = row[6];
+                sel->priority = row[7];
+                sel->player = row[9];
+            }
+        }
+    }
+    if (separate) sel->several_banks = true;
+    return true;
+}
+
+bool nds_ssar_find(nds_ssar_t *sel, nds_source_t *src, const nds_archive_t *a, unsigned want, unsigned *songs)
+{
+    unsigned left = SSAR_ROWS;
+    if (!a) return ssar_rows(sel, src, 0, src->size, want, songs, &left);
+    // A library stored as a PSF has its own numbering and forward-only reads.
+    if (src->unpack || a->fat_size > INFO_MOST || a->fat > src->size || a->fat_size > src->size - a->fat) return true;
+    unsigned count = nds_archive_count(a, NDS_SSAR);
+    if (count > SSAR_MOST) count = SSAR_MOST;
+    for (unsigned k = 0; k < count && left && *songs < SSAR_SONGS; k++)
+    {
+        uint32_t at, size;
+        const uint8_t *e = nds_archive_entry(a, NDS_SSAR, k, 4);
+        if (!e || !nds_archive_file(a, le16(e), &at, &size)) continue;
+        if (!ssar_rows(sel, src, at, size, want, songs, &left)) return false;
+    }
+    return true;
+}
+
+static bool map_waves(nds_song_t *s, const nds_archive_t *a, const uint8_t *b, const char **why)
+{
+    for (int i = 0; i < 4; i++)
+    {
+        const uint8_t *w = nds_archive_entry(a, NDS_WAVES, le16(b + 4 + 2 * i), 4);
+        if (le16(b + 4 + 2 * i) == 0xffff || !w) continue;
+        nds_waves_t *to = &s->waves[i];
+        uint8_t h[0x3c];
+        if (!nds_archive_file(a, le32(w) & 0xffffff, &to->at, &to->size) || to->size < sizeof(h)) continue;
+        // The table follows from the size, so nothing is read before its turn.
+        to->count = (to->size - sizeof(h)) / 4;
+        if (to->count > WAVES_MOST) to->count = WAVES_MOST;
+        to->used = calloc(1, to->count / 8 + 1);
+        if (!to->used) { *why = "Out of memory"; return false; }
+    }
+    return true;
+}
+
+bool nds_ssar_bank(nds_song_t *s, const nds_archive_t *a, const nds_ssar_t *sel, const char **why)
+{
+    const uint8_t *b = nds_archive_entry(a, NDS_BANK, sel->bank, 12);
+    if (!b)
+    {
+        rnd_blame(RND_MISSING);
+        *why = "Bank missing in SSAR archive";
+        return false;
+    }
+    const uint8_t *player = nds_archive_entry(a, NDS_PLAYER, sel->player, 4);
+    s->channels = player ? le16(player + 2) : 0;
+    uint32_t size;
+    uint8_t *bank = load(a, le16(b), &size);
+    if (!bank || !nds_set_bank(s, bank, size))
+    {
+        *why = "Damaged SSAR bank";
+        return false;
+    }
+    return map_waves(s, a, b, why);
 }
 
 bool nds_load(nds_song_t *s, const nds_archive_t *a, unsigned sequence, const char **why)
@@ -169,29 +280,17 @@ bool nds_load(nds_song_t *s, const nds_archive_t *a, unsigned sequence, const ch
         *why = bank ? "Damaged bank" : "Damaged sequence";
         if (!p || !(bank ? nds_set_bank(s, p, size) : nds_set_sequence(s, p, size))) return false;
     }
-    for (int i = 0; i < 4; i++)
-    {
-        const uint8_t *w = nds_archive_entry(a, NDS_WAVES, le16(b + 4 + 2 * i), 4);
-        if (le16(b + 4 + 2 * i) == 0xffff || !w) continue;
-        nds_waves_t *to = &s->waves[i];
-        uint8_t h[0x3c];
-        if (!nds_archive_file(a, le32(w) & 0xffffff, &to->at, &to->size) || to->size < sizeof(h)) continue;
-        // The table follows from the size, so nothing is read before its turn.
-        to->count = (to->size - sizeof(h)) / 4;
-        if (to->count > WAVES_MOST) to->count = WAVES_MOST;
-        to->used = calloc(1, to->count / 8 + 1);
-        if (!to->used) { *why = "Out of memory"; return false; }
-    }
-    return true;
+    return map_waves(s, a, b, why);
 }
 
-static nds_wave_t *load_wave(nds_source_t *src, uint32_t at, uint32_t room, uint32_t *left, bool *whole)
+static nds_wave_t *load_wave(nds_source_t *src, uint32_t at, uint32_t room, uint32_t *left, bool *whole, bool strict)
 {
     uint8_t h[12];
     if (room < 16) return NULL;
     if (nds_read(src, at, h, 12) != 12) { *whole = false; return NULL; }
     if (h[0] > 2) return NULL;
     uint32_t start = le16(h + 6), words = le32(h + 8);
+    if (strict && (words > (room - 12) / 4 || start > (room - 12) / 4 - words)) return NULL;
     if (words > (room - 12) / 4) words = (room - 12) / 4;
     if (start > (room - 12) / 4 - words) start = (room - 12) / 4 - words;
     words += start;
@@ -238,18 +337,34 @@ bool nds_load_waves(nds_song_t *s, nds_source_t *src, uint32_t most)
         nds_waves_t *w = &s->waves[k];
         uint32_t last = 0;
         for (uint32_t i = 0; i < w->count; i++) if (w->used[i >> 3] >> (i & 7) & 1) last = i + 1;
-        uint8_t h[4];
-        if (last && nds_read(src, w->at + 0x38, h, 4) == 4 && le32(h) < last) last = le32(h);
+        uint8_t h[0x3c];
+        uint32_t entries = last;
+        if (last && s->shared)
+        {
+            if (nds_read(src, w->at, h, sizeof(h)) != sizeof(h) || memcmp(h, "SWAR", 4) ||
+                memcmp(h + 16, "DATA", 4)) return false;
+            entries = le32(h + 0x38);
+            uint32_t size = le32(h + 8);
+            if (size < 0x3c || size > w->size || size > src->size || w->at > src->size - size ||
+                entries > (size - 0x3c) / 4 || entries > WAVES_MOST) return false;
+            if (entries < last) { rnd_blame(RND_MISSING); return false; }
+            w->size = size;
+        }
+        else if (last && nds_read(src, w->at + 0x38, h, 4) == 4 && le32(h) < last)
+            entries = last = le32(h);
         w->count = last;
         if (!last) continue;
-        uint8_t *table = nds_read_all(src, w->at + 0x3c, 4 * last);
+        uint8_t *table = nds_read_all(src, w->at + 0x3c, 4 * entries);
         w->wave = calloc(last, sizeof(*w->wave));
         if (!table || !w->wave) { free(table); w->count = 0; whole = false; continue; }
         for (uint32_t i = 0; i < last && decoder_continue(); i++)
         {
-            uint32_t at = le32(table + 4 * i);
-            if (w->used[i >> 3] >> (i & 7) & 1 && at >= 0x3c && at < w->size)
-                w->wave[i] = load_wave(src, w->at + at, w->size - at, &left, &whole);
+            if (!(w->used[i >> 3] >> (i & 7) & 1)) continue;
+            uint32_t at = le32(table + 4 * i), end = w->size;
+            if (s->shared && i + 1 < entries) end = le32(table + 4 * (i + 1));
+            if (at >= 0x3c + (s->shared ? 4 * entries : 0) && at < end && end <= w->size)
+                w->wave[i] = load_wave(src, w->at + at, end - at, &left, &whole, s->shared);
+            if (s->shared && !w->wave[i]) whole = false;
         }
         free(table);
     }
@@ -290,8 +405,9 @@ bool nds_region(const nds_song_t *s, unsigned program, unsigned key, nds_region_
     uint32_t size = s->bank_size;
     if (program >= le32(b + 0x38) || program >= (size - 0x3c) / 4) return false;
     uint32_t record = le32(b + 0x3c + 4 * program), type = record & 255, at = record >> 8;
-    if (size < 16 || at < 0x3c || at > size - 12) return false;
+    if (at < 0x3c || at > size - 10) return false;
     if (type < 16) return region_from(b + at, type, r);
+    if (at > size - 12) return false;
     unsigned i = 0;
     if (type == 16)
     {

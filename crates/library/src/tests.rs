@@ -852,14 +852,18 @@ fn an_index_of_an_older_version() {
         store(&m, &old).unwrap();
         assert!(same(&load(&m).unwrap(), &old));
 
-        // only those songs are opened again whose names may be read in some way, and what may be a film
-        let title = |i: &u32| old.song(*i).title.contains(|c| matches!(c, 'ぁ'..='\u{9fff}'));
-        let asian = (0..old.len() as u32).filter(title).count() as u32;
+        // Version 12 also invalidated the offsets of covers in FLAC and Ogg.
+        // A song with both a reading and a picture should be visited only once.
+        let changed = |i: &u32| {
+            old.song(*i).title.contains(|c| matches!(c, 'ぁ'..='\u{9fff}'))
+                || matches!(ft_base::files::ext(old.file(*i)).as_str(), "flac" | "ogg" | "oga" | "opus")
+        };
+        let expected = (0..old.len() as u32).filter(changed).count() as u32;
         let mut s = Scan::with(old.clone(), reader());
         while !s.finished() {
             _ = s.step(&c).unwrap();
         }
-        assert_eq!((s.progress().songs, s.progress().read), (152, asian + (version == 3) as u32));
+        assert_eq!((s.progress().songs, s.progress().read), (152, expected + (version == 3) as u32));
         let new = scan(&c, &old);
         verify(&new);
         assert!(same(&new, &fresh), "{version}");
@@ -1225,7 +1229,7 @@ fn every_codec_has_a_number() {
             }
             GsmMs | G722 | G7231 | G726 | G726Le | G728 | G729 | Ilbc | Evrc | TrueSpeech | Dss | Nellymoser | Sbc => {}
             AptX | AptXHd | Qoa | Osq | Rka | WavArc | Bonk | Dfpwm | MsnSiren | Acm | Adpcm | Sdx2 | Cbd2 | Snd1
-            | Imc | Iac => {}
+            | Imc | Iac | Lc3 | Usac | Xll | Mpegh => {}
         }
         assert_eq!(crate::codec(c as u8), Some(c));
     }
@@ -1384,4 +1388,37 @@ fn long_picture_names() {
     }
     assert!(tested >= 47);
     println!("covers: {tested}")
+}
+
+#[test]
+fn companion_changes_invalidate_the_dependent_track() {
+    let c = Card::new(&[]);
+    let go = |old| finish(Scan::for_console(old, true), &c).unwrap();
+    let path = "/Music/Play.txtp";
+    let clip = "/Music/Clip.dfpwm";
+    let length = |l: &Library| l.ms(l.by_path(path).expect("playlist in the library"));
+    c.mem.put(path, b"Clip.dfpwm\n".to_vec());
+    c.mem.put(clip, vec![0x53; 120_000]);
+    c.mem.put("/Music/document.ott", b"PK\x03\x04document".to_vec());
+    c.mem.put("/Music/foreign.ftm", b"FamiTracker Module\x01".to_vec());
+    c.mem.put("/Music/only.wvc", b"wvpk".to_vec());
+    let first = go(empty());
+    assert_eq!((first.len(), length(&first), first.films().len()), (2, 20_000, 0));
+    c.opened();
+    let same = go(first.clone());
+    assert!(Arc::ptr_eq(&same, &first));
+    assert_eq!(c.opened(), 0);
+    c.mem.put(clip, vec![0x53; 150_000]);
+    let edited = go(first);
+    assert_eq!(length(&edited), 25_000);
+    assert!(c.opened() >= 3);
+    c.mem.put(path, b"Child/Clip.dfpwm\n".to_vec());
+    c.mem.put("/Music/Child/Clip.dfpwm", vec![0x53; 132_000]);
+    let child = go(edited);
+    assert_eq!(length(&child), 22_000);
+    c.mem.put("/Music/Child/Clip.dfpwm", vec![0x53; 168_000]);
+    let next = go(child);
+    assert_eq!(length(&next), 28_000);
+    c.mem.remove("/Music/Child/Clip.dfpwm").unwrap();
+    assert_eq!(length(&go(next)), 0);
 }

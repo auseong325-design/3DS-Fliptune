@@ -238,8 +238,7 @@ impl Screens {
             Above::Cover => crate::mat::draw(&mut p, self.theme.group(), &self.sleeve, self.louder),
             Above::Wheel => self.paint_way(&mut p),
             Above::Boxes => {
-                let dress = self.theme.rack();
-                if self.crates.draw(w, &dress, p.list, p.letters) {
+                if self.theme.album_shelf(&mut p, &mut self.crates) {
                     p.wait = 0.0;
                 }
             }
@@ -250,9 +249,7 @@ impl Screens {
                     // an empty box; the lower screen says what is missing
                     self.crates.draw_none(w, &dress, p.list, p.letters)
                 } else {
-                    let chosen = self.roll().chosen;
-                    // the way up is no record: the folder one is in
-                    let row = if chosen < rows.ups() { here(m, rows.shelf) } else { rows.get(m, p.words, chosen) };
+                    let row = preview_row(m, &rows, p.words, self.roll().chosen);
                     let (name, note) = row.map_or(("", String::new()), |r| match r.kind {
                         Kind::Song(_) | Kind::Album(_) => (r.name, r.note.into()),
                         Kind::Folder(_) if r.count == 0 => (r.name, String::new()),
@@ -360,7 +357,13 @@ impl Screens {
             self.drawer.bottom(w, p.list, p.letters);
         } else {
             let rtl = p.words.tongue.from_right();
-            let page = if self.page == Page::Equalizer { Page::Settings } else { p.page };
+            let page = if self.play_wheel() {
+                Page::Wheel
+            } else if self.page == Page::Equalizer {
+                Page::Settings
+            } else {
+                p.page
+            };
             let mut from = p.list.cmds.len();
             if let Some(strips) =
                 self.sheet.as_ref().and_then(|s| around_sheet(self.theme.group(), s.at, s.from, s.t, rtl))
@@ -453,6 +456,17 @@ impl Screens {
             now.title
         };
         let star = Feel { on: now.starred, off: none, ..self.feel(Thing::Star) };
+        if self.play_wheel() {
+            let (center, radius, hub) = at::WHEEL;
+            let feel = [0, 1, 2, 3, 4].map(|i| self.feel(Thing::Ring(i)));
+            self.theme.wheel(p, center, radius, hub, self.wheel.angle, feel);
+            let preview = self.wheel.scrub.filter(|(id, _)| *id == now.id).and_then(|(_, ms)| ms);
+            p.turned(GLASS, |p| {
+                self.theme.dial_track(p, now, star, preview);
+                self.stuck.draw_ear(p, self.feel(Thing::Slip));
+            });
+            return;
+        }
         // A sheet can leave just the beginning of the title beside it. End on a whole letter.
         if matches!(self.theme.group(), art::SHOP | art::BOOK | art::LAGOON) {
             p.end = self.sheet.as_ref().filter(|s| s.kind == Sheets::Menu && s.at.y < 55.0).map(|s| s.at.x - 7.0);
@@ -797,7 +811,11 @@ impl Screens {
                     let width = if songs.len() >= 1000 { 40.0 } else { 32.0 };
                     let slot = Rect::new(at.x, at.y + 1.0, width - 2.0, at.h - 2.0);
                     let mark = Feel { on: order.is_some(), down: feel.down, ..Feel::default() };
+                    let from = p.list.cmds.len();
                     self.theme.small(p, slot, label, None, mark);
+                    if matches!(self.theme.group(), art::SHOP | art::LAGOON) {
+                        crate::build::join(p.list, from);
+                    }
                     at.x += width;
                     at.w -= width;
                 }
@@ -1060,7 +1078,7 @@ impl Screens {
                 out.extend((first..first + ANSWERS).filter_map(|i| album_of(m, m.row(Shelf::Found, i)?.kind)));
             }
             Above::One => {
-                let row = self.rows(m).get(m, Self::words(m), self.roll().chosen);
+                let row = preview_row(m, &self.rows(m), Self::words(m), self.roll().chosen);
                 out.extend(row.and_then(|r| album_of(m, r.kind)));
                 if let Some(Kind::Song(i)) = row.map(|r| r.kind) {
                     track = Some(i);
@@ -1109,12 +1127,20 @@ fn paint_level(theme: &mut dyn skin::Theme, p: &mut Pen, minutes: u16, feel: Fee
 fn first_answer(chosen: u32, total: u32) -> u32 {
     chosen.saturating_sub(ANSWERS / 2).min(total.saturating_sub(ANSWERS))
 }
-/// The album whose cover stands for a row: its own, or that of the first song inside
+/// Drawing and prefetch must refer to the same folder on the way up.
+fn preview_row<'a>(m: &'a dyn Model, rows: &Rows, words: &'static Words, chosen: u32) -> Option<Row<'a>> {
+    if chosen < rows.ups() {
+        here(m, rows.shelf)
+    } else {
+        rows.get(m, words, chosen)
+    }
+}
 /// A folder as it stands in the one above it
 fn here(m: &dyn Model, s: Shelf) -> Option<Row<'_>> {
     let (Shelf::Folder(i), up) = (s, m.up(s)?) else { return None };
     m.row(up, m.find(up, Kind::Folder(i))?)
 }
+/// The album whose cover stands for a row: its own, or that of the first song inside
 fn album_of(m: &dyn Model, k: Kind) -> Option<u32> {
     let inside = |s| match m.row(s, 0)?.kind {
         k @ Kind::Song(_) => m.find(Shelf::Albums, k),
@@ -1125,7 +1151,7 @@ fn album_of(m: &dyn Model, k: Kind) -> Option<u32> {
         Kind::Song(_) => m.find(Shelf::Albums, k),
         Kind::Artist(i) => inside(Shelf::Artist(i)),
         Kind::Genre(i) => inside(Shelf::Genre(i)),
-        Kind::Folder(i) => inside(Shelf::Folder(i)),
+        Kind::Folder(i) => m.folder_album(i),
         Kind::List(i) => inside(Shelf::List(i)),
         Kind::Stars => inside(Shelf::Stars),
         Kind::Recent => inside(Shelf::Recent),

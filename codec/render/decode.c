@@ -53,11 +53,14 @@ static int kind_of(const char *name)
 {
     static const char *const kinds[] = {
         [RND_MIDI] = "mid midi rmi kar rcp r36 g36 g18 mus hmi hmp xmi", [RND_GME] = "nsf nsfe gbs spc hes ay sap kss",
-        [RND_VGM] = "vgm vgz gym mdx s98",
-        [RND_SID] = "sid psid rsid", [RND_SDAT] = "sdat sseq ncsf minincsf 2sf mini2sf", [RND_GSF] = "gsf minigsf",
-        [RND_PSF] = "psf minipsf", [RND_USF] = "usf miniusf"};
+        [RND_VGM] = "vgm vgz gym mdx s98 667 fmt",
+        [RND_SID] = "sid psid rsid", [RND_SDAT] = "sdat sseq ssar ncsf minincsf 2sf mini2sf", [RND_GSF] = "gsf minigsf",
+        [RND_PSF] = "psf minipsf", [RND_USF] = "usf miniusf",
+        [RND_ATARI] = "cmc cm3 cmr cms dmc dlt mpt mpd rmt tmc tm8 tm2 md1 md2",
+        [RND_QSF] = "qsf miniqsf", [RND_SSF] = "ssf minissf", [RND_DREAMCAST] = "dsf minidsf",
+        [RND_PSF2] = "psf2 minipsf2"};
     const char *dot = strrchr(name, '.');
-    for (int k = RND_MIDI; dot && k <= RND_USF; k++) {
+    for (int k = RND_MIDI; dot && k <= RND_PSF2; k++) {
         char list[64], *save;
         snprintf(list, sizeof(list), "%s", kinds[k] ? kinds[k] : "");
         for (char *w = strtok_r(list, " ", &save); w; w = strtok_r(NULL, " ", &save)) if (!strcasecmp(w, dot + 1)) return k;
@@ -86,8 +89,9 @@ static bool start_path(play_t *p, const char *path)
     uint32_t size = 0;
     int self = open_beside(&p->place, RND_SELF, &size);
     if (self < 0 || !size) return snprintf(p->error, sizeof(p->error), "No file"), false;
-    if (kind < RND_SDAT && size > MAX_INPUT) return snprintf(p->error, sizeof(p->error), "File too large"), false;
-    if (kind < RND_SDAT) {
+    bool buffered = kind < RND_SDAT || kind == RND_ATARI;
+    if (buffered && size > MAX_INPUT) return snprintf(p->error, sizeof(p->error), "File too large"), false;
+    if (buffered) {
         // Exactly as long as the file, so that reading beyond it is noticed
         p->bytes = malloc(size);
         if (!p->bytes || read_beside(&p->place, self, 0, p->bytes, size)) return false;

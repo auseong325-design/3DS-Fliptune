@@ -33,6 +33,7 @@
 #include "loader.h"
 #include "../period.h"
 
+#define MAGIC_SO31	MAGIC4('S','O','3','1')
 #define MAGIC_SONG	MAGIC4('S','O','N','G')
 
 static int sfx_test(HIO_HANDLE *, char *, const int);
@@ -53,7 +54,7 @@ static int sfx_test(HIO_HANDLE * f, char *t, const int start)
 	hio_seek(f, 4 * 15, SEEK_CUR);
 	b = hio_read32b(f);
 
-	if (a != MAGIC_SONG && b != MAGIC_SONG)
+	if (a != MAGIC_SONG && b != MAGIC_SONG && b != MAGIC_SO31)
 		return -1;
 
 	libxmp_read_title(f, t, 0);
@@ -146,7 +147,7 @@ static int sfx_13_20_load(struct module_data *m, HIO_HANDLE *f, const int nins,
 
 	hio_read(sfx.unknown, 14, 1, f);
 
-	if (sfx.magic != MAGIC_SONG)
+	if (sfx.magic != MAGIC_SONG && !(nins == 31 && sfx.magic == MAGIC_SO31))
 		return -1;
 
 	mod->chn = 4;
@@ -169,7 +170,7 @@ static int sfx_13_20_load(struct module_data *m, HIO_HANDLE *f, const int nins,
 		return -1;
 
 	mod->len = sfx2.len;
-	if (mod->len > 0x7f)
+	if (!mod->len || mod->len > 128)
 		return -1;
 
 	memcpy(mod->xxo, sfx2.order, mod->len);
@@ -179,6 +180,17 @@ static int sfx_13_20_load(struct module_data *m, HIO_HANDLE *f, const int nins,
 	mod->pat++;
 
 	mod->trk = mod->chn * mod->pat;
+	if (nins == 31) {
+		/* SoundFX 2 / MultiMedia Sound add a longword after the order list. */
+		if ((sfx.magic == MAGIC_SO31 && hio_seek(f, 4, SEEK_CUR) < 0) || mod->pat > 128) return -1;
+		long need = mod->pat * 1024L;
+		for (i = 0; i < nins; ++i) {
+			if (ins_size[i] < 0 || ins_size[i] > 131072 || ins[i].volume > 64) return -1;
+			need += ins_size[i];
+		}
+		if (need > hio_size(f) - hio_tell(f)) return -1;
+		if (sfx2.restart < mod->len) mod->rst = sfx2.restart;
+	}
 
 	if (mod->ins == 15) {
 		libxmp_set_type(m, "SoundFX 1.3");
@@ -238,6 +250,11 @@ static int sfx_13_20_load(struct module_data *m, HIO_HANDLE *f, const int nins,
 					return -1;
 				}
 
+				if (ev[0] == 0xff && ev[1] >= 0xfc) {
+					if (ev[1] == 0xfe) event->fxt = FX_VOLSET;
+					if (ev[1] == 0xfc) event->fxt = FX_BREAK;
+					continue;
+				}
 				event->note = libxmp_period_to_note((LSN(ev[0]) << 8) | ev[1]);
 				event->ins = (MSN(ev[0]) << 4) | MSN(ev[2]);
 
@@ -254,10 +271,13 @@ static int sfx_13_20_load(struct module_data *m, HIO_HANDLE *f, const int nins,
 	D_(D_INFO "Stored samples: %d", mod->smp);
 
 	for (i = 0; i < mod->ins; i++) {
-		if (mod->xxs[i].len <= 2)
+		if (mod->xxs[i].len <= (sfx.magic == MAGIC_SO31 ? 0 : 2))
 			continue;
 		if (libxmp_load_sample(m, f, 0, &mod->xxs[i], NULL) < 0)
 			return -1;
+		if (sfx.magic == MAGIC_SO31 && ins[i].loop_length <= 1 && ins[i].len &&
+		    2 * ins[i].len < mod->xxs[i].len)
+			mod->xxs[i].len = 2 * ins[i].len;
 	}
 
 	return 0;
@@ -265,8 +285,10 @@ static int sfx_13_20_load(struct module_data *m, HIO_HANDLE *f, const int nins,
 
 static int sfx_load(struct module_data *m, HIO_HANDLE *f, const int start)
 {
-	if (sfx_13_20_load(m, f, 15, start) < 0)
-		return sfx_13_20_load(m, f, 31, start);
-
-	return 0;
+	/* Choose before allocating. Retrying a failed 15-instrument load
+	 * would resume at the wrong offset with partially initialised data. */
+	if (hio_seek(f, start + 60, SEEK_SET) < 0) return -1;
+	uint32 sig = hio_read32b(f);
+	if (hio_seek(f, start, SEEK_SET) < 0) return -1;
+	return sfx_13_20_load(m, f, sig == MAGIC_SONG ? 15 : 31, start);
 }

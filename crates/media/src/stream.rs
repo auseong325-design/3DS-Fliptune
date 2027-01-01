@@ -13,6 +13,9 @@ mod console_tests;
 mod hps;
 mod nx;
 pub(crate) mod pair;
+#[cfg(test)]
+mod recording_tests;
+pub(crate) mod recordings;
 mod repeat;
 mod single;
 
@@ -52,6 +55,10 @@ enum Code {
     Dsp,
     Ima,
     DsIma,
+    // Continuous IMA with a full signed 16-bit range, high nibble first for DVI.
+    RawIma(bool),
+    Procyon,
+    Dtk,
     Adx(u8),
     Vag,
 }
@@ -68,7 +75,9 @@ impl Code {
             Self::Unsigned | Self::P8 => (1, 1),
             Self::P16 => (1, 2),
             Self::Dsp => (14, 8),
-            Self::Ima | Self::DsIma => (2, 1),
+            Self::Ima | Self::DsIma | Self::RawIma(_) => (2, 1),
+            Self::Procyon => (30, 16),
+            Self::Dtk => (28, 32),
             Self::Adx(_) => (32, 18),
             Self::Vag => (28, 16),
         }
@@ -97,6 +106,10 @@ struct Layout {
     spb: u32,
     pad: u32,
     gap: u32,
+    // Initial header or padding inside the first block of each channel, in frames.
+    skip: u32,
+    // Physical unit for sub-interleaved 8-byte DSP frames (1 or 4 bytes).
+    tile: u8,
 }
 impl Layout {
     fn slots(&mut self, slots: &[u8]) -> Res<()> {
@@ -119,9 +132,10 @@ impl Layout {
         if self.block == 0 {
             return Ok((ch.data, at, self.total - at));
         }
-        let k = at / self.spb;
-        let local = at % self.spb;
-        let last = k == (self.total - 1) / self.spb;
+        let pos = at + self.skip;
+        let k = pos / self.spb;
+        let local = pos % self.spb;
+        let last = k == (self.total - 1 + self.skip) / self.spb;
         let width = if last && self.pad != 0 { self.pad } else { self.block };
         let stride = self.block as u64 * self.inputs as u64 + self.gap as u64;
         let off = self.data.checked_add(stride.checked_mul(k as u64).ok_or(Error::TooBig)?).ok_or(Error::TooBig)?;
@@ -529,7 +543,33 @@ fn dsp(h: &mut Head, a: &mut Layout) -> Res<()> {
     }
     let ch = h.h(74)?;
     let step = h.h(76)? * 8;
+    let plane = a.total.div_ceil(14) * 8;
     let pair = h.w.len() > 192 && h.d(96)? == a.total && h.d(104)? == a.rate;
+    // A pair of complete files (DDSP) is sometimes given the mono ending.
+    // Only claim it when the channel boundaries and both headers agree.
+    let half = h.w.len() / 2;
+    if !pair
+        && h.w.len() % 2 == 0
+        && half >= 96 + plane as u64
+        && half - 96 - plane as u64 <= 0x800
+        && h.d(half)? == a.total
+        && h.d(half + 4)? == h.d(4)?
+        && h.d(half + 8)? == a.rate
+        && h.h(half + 12)? == h.h(12)?
+        && h.h(half + 14)? == 0
+        && h.h(half + 60)? == 0
+        && h.h(half + 62)? == h.b(half + 96)? as u32
+        && h.h(62)? == h.b(96)? as u32
+    {
+        a.inputs = 2;
+        a.all()?;
+        for c in &mut a.channels {
+            let head = c.slot as u64 * half;
+            h.coef(c, head + 28, true)?;
+            c.data = head + 96;
+        }
+        return Ok(());
+    }
     a.inputs = if pair {
         if (2..=8).contains(&ch) {
             ch
@@ -545,7 +585,6 @@ fn dsp(h: &mut Head, a: &mut Layout) -> Res<()> {
         a.block = step;
         a.spb = step / 8 * 14
     }
-    let plane = a.total.div_ceil(14) * 8;
     // the last blocks are as short as they need to be, or filled up
     if a.block > 0 && h.w.len() < a.data + (plane.next_multiple_of(step) * a.inputs) as u64 {
         a.pad = plane % step
@@ -623,7 +662,7 @@ fn finish(a: Layout, end: u64) -> Res<Track> {
         return Err(Error::Bad("stream dimensions"));
     }
     let (unit, width) = a.code.shape();
-    if a.block != 0 && (a.spb == 0 || a.spb > 1 << 26 || a.spb.div_ceil(unit) * width > a.block) {
+    if a.block != 0 && (a.spb == 0 || a.spb > 1 << 26 || a.skip >= a.spb || a.spb.div_ceil(unit) * width > a.block) {
         return Err(Error::Bad("stream geometry"));
     }
     for c in &a.channels {
@@ -650,7 +689,7 @@ fn game_stream(a: &Layout) -> Res<Stream> {
 impl Game {
     fn new(a: Layout) -> Self {
         let ch = a.channels.len();
-        let lanes = if a.block == 0 || a.block * ch as u32 >= 16384 { ch } else { 1 };
+        let lanes = if (a.block == 0 && a.code != Code::Dtk) || a.block * ch as u32 >= 16384 { ch } else { 1 };
         let mut hist = [Ima::default(); 8];
         for (v, c) in hist.iter_mut().zip(&a.channels) {
             *v = c.init;
@@ -670,7 +709,14 @@ impl Game {
         if p < *base || p + n as u64 > *base + *have as u64 {
             *have = 0;
             *base = p;
-            *have = s.read_at(p, cache)?;
+            // A read may cross a short backing extent even before EOF.
+            while *have < n {
+                let got = s.read_at(p + *have as u64, &mut cache[*have..])?;
+                if got == 0 {
+                    break;
+                }
+                *have += got;
+            }
         }
         if p + n as u64 > *base + *have as u64 {
             return Err(Error::Short);
@@ -695,11 +741,14 @@ impl Game {
         self.decode(s, out, n)?;
         packet(2 * n * ch, at as u64, n as u32)
     }
+    #[optimize(speed)]
     fn decode(&mut self, s: File, mut out: Option<&mut [u8]>, n: usize) -> Res<()> {
         let ch = self.a.channels.len();
         let code = self.a.code;
         let big = self.a.big;
         let (unit, width) = code.shape();
+        let tile = self.a.tile as usize;
+        let inputs = self.a.inputs as usize;
         let mut states = self.hist;
         for (c, state) in states.iter_mut().enumerate().take(ch) {
             let info = self.a.channels[c];
@@ -721,7 +770,23 @@ impl Game {
                 } else {
                     (first + m).div_ceil(unit) * width
                 };
-                let b = self.fetch(s, c, p + (k / unit) as u64 * width as u64, len as usize)?;
+                let mut frame = [0u8; 8];
+                let b: &[u8] = if tile != 0 {
+                    // G1L / NDP weave bytes inside the frame. Read the group into
+                    // the shared cache once, then gather just this channel.
+                    let base = p - info.slot as u64 * 8;
+                    let all = self.fetch(s, 0, base, inputs * 8)?;
+                    for (part, dst) in frame.chunks_exact_mut(tile).enumerate() {
+                        let off = (part * inputs + info.slot as usize) * tile;
+                        dst.copy_from_slice(&all[off..off + tile]);
+                    }
+                    &frame
+                } else {
+                    self.fetch(s, c, p + (k / unit) as u64 * width as u64, len as usize)?
+                };
+                if code == Code::Dtk && c == 0 && !b.chunks_exact(32).all(recordings::dtk_header) {
+                    return Err(Error::Bad("DTK predictor"));
+                }
                 for x in 0..m as usize {
                     let i = first as usize + x;
                     let value = match code {
@@ -745,6 +810,9 @@ impl Game {
                                 i16::from_le_bytes(v)
                             }
                         }
+                        Code::RawIma(high) => state.step(b[i / 2] >> ((i % 2 ^ high as usize) * 4), true),
+                        Code::Procyon => recordings::procyon(&b[i / 30 * 16..], i % 30, state),
+                        Code::Dtk => recordings::dtk(&b[i / 28 * 32..], i % 28, c, state),
                         Code::Ima | Code::DsIma => {
                             let v = state.step(b[i / 2] >> (i % 2 * 4), true).max(-32767);
                             state.value = v as i32;

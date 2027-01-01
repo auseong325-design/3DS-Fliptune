@@ -185,15 +185,44 @@ fn survives(data: Vec<u8>, name: &str, r: &mut Rng) {
         }
     }
     if let Ok(mut m) = open(Box::new(file.clone()), name) {
-        assert!(m.stream().packet_bytes < 1 << 17, "{:?}", m.stream());
+        // Large lossless blocks use the encoded byte ceiling of second::stream.
+        // Keep the smaller bound on the original fixtures and check actual allocations below.
+        let max_bytes = match m.stream().codec {
+            crate::Codec::WavPack | crate::Codec::Tta | crate::Codec::Ape => 2 << 20,
+            crate::Codec::Flac => 1 << 20,
+            crate::Codec::Mpc7 => 131_088,
+            crate::Codec::Mpc8 => 262_144,
+            // IMA and MS ADPCM unpack each byte to at most two 16-bit samples.
+            crate::Codec::Pcm if m.stream().bits == 16 => 4 * 65536,
+            _ => (1 << 17) - 1,
+        };
+        assert!((1..=max_bytes).contains(&m.stream().packet_bytes), "{name}: {:?}", m.stream());
         let mut buf = alloc::vec![0; m.stream().packet_bytes as usize];
         let mut last = None;
         for i in 0..4 + file.data.len() {
             match m.next(&mut buf) {
                 Ok(Some(p)) => {
                     assert!(p.len <= buf.len() && p.frames <= m.stream().packet_frames);
-                    assert!(last.is_none_or(|l| p.at > l), "{last:?} then {}", p.at);
-                    last = Some(p.at);
+                    // A zero count can prime overlap (Vorbis), or carry a partial block
+                    // with the same coarse timestamp (ASF). The loop bound still checks progress.
+                    // It may share the following packet's timestamp, never go backwards.
+                    assert!(
+                        last.is_none_or(|(at, frames)| p.at > at
+                            || (p.at == at
+                                && frames == 0
+                                && matches!(
+                                    m.stream().codec,
+                                    crate::Codec::Vorbis
+                                        | crate::Codec::Wma1
+                                        | crate::Codec::Wma2
+                                        | crate::Codec::WmaVoice
+                                        | crate::Codec::WmaPro
+                                        | crate::Codec::WmaLossless
+                                ))),
+                        "{name} {:?}: {last:?} then {p:?}",
+                        m.stream().codec
+                    );
+                    last = Some((p.at, p.frames));
                 }
                 Ok(None) => break,
                 Err(_) => {

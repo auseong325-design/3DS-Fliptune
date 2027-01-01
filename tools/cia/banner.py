@@ -251,7 +251,7 @@ R3 = "644191c0372d0d3e411a802971e12669c768f59b24dd8bad1851e71764921bc4"
 
 
 def model(d):
-    """Read either the recovery plate or compact animated R3."""
+    """Read the recovery plate, a legacy R3 or the R4 transport."""
     need(d[:4] == b"CGFX" and u(d, 4, "H") == 0xFEFF and u(d, 6, "H") == 0x14, "no CGFX")
     need(u(d, 12) == len(d) and len(d) % 0x80 == 0 and len(d) <= 0x80000, "CGFX with a wrong length")
     need(u(d, 16) == 2 and d[0x14:0x18] == b"DATA", "CGFX without its two parts")
@@ -267,6 +267,9 @@ def model(d):
     (name, cmdl), = lists[0]
     need(name == "COMMON" and d[cmdl + 4:cmdl + 8] == b"CMDL", "the HOME menu looks for a model called COMMON")
     if 9 in lists:
+        if [k for k, _ in lists.get(1, [])] == ['R4']:
+            from r4check import checked
+            return checked(d, lists, image)
         return motion(d, lists, image)
     need(sorted(lists) == [0, 1] and len(lists[1]) == 1, "more than one model and one picture")
     (name, t), = lists[1]
@@ -315,10 +318,14 @@ PLATE_SHA256 = "78aa5dd4e97a9b78dbaac23ad09b625e2325ff835c735208b2b73b283dbade2f
 
 
 def installed(data):
+    import r4check
     need(0x8C <= len(data) <= 0x80000 and data[:4] == b"CBMD", "installed banner extent")
-    need(u(data, 8) == 0x88 and u(data, 0x88) >> 8 in (71040, 0x3e880), "unapproved HOME model size")
+    need(u(data, 8) == 0x88 and u(data, 0x88) >> 8 in (71040, 0x3e880, r4check.MODEL_SIZE), "unapproved HOME model size")
     plate, end = unpack(data, 0x88)
     expected, size = (PLATE_SHA256, (256, 128)) if len(plate) == 71040 else (R3, (256, 256))
+    if len(plate) == r4check.MODEL_SIZE:
+        expected = r4check.MODEL
+        need(hashlib.sha256(data).hexdigest() == r4check.BNR, "R4 selection sound or model differs")
     need(hashlib.sha256(plate).hexdigest() == expected, "unexpected HOME model or picture")
     need(not any(data[end:u(data, 0x84)]), "padding after HOME model")
     image, seconds, waves = read(data)
@@ -335,6 +342,8 @@ def main():
     top = max(max(map(abs, w)) for w in waves)
     need(top < 32700 and all(abs(w[0]) < 64 and max(map(abs, w[-64:])) < 64 for w in waves), "sound begins or ends with a click")
     kind = "R3 loop, 62 meshes, 30 poses/s, 256x256" if picture.height == 256 else "recovery plate 256x128"
+    if u(data, 0x88) >> 8 not in (71040, 0x3e880):
+        kind = "R4, 9 rigid parts, 540 ticks, 256x256"
     print(f"banner: {len(data)} bytes, {kind}, {len(waves)} x {seconds:.2f} s, peak {top / 327.68:.0f} %")
 
 

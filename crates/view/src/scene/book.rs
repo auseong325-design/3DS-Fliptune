@@ -499,7 +499,9 @@ impl Book {
         let flag = (r.x + 25.0).max(map.x + 2.0);
         let flag_width = if row.pushed { p.letters.width(Font::Body, p.words.next) as f32 + 22.0 } else { 0.0 };
         let left = if row.pushed { flag + flag_width + 3.0 } else { (r.x + 34.0).max(map.x + 4.0) };
-        mark(p.list, &GRIP, r.x + r.w - 18.0, y, if row.past { Rgba::WHITE.fade(0.5) } else { Rgba::WHITE });
+        if p.shelf != Shelf::Queue || !row.playing {
+            mark(p.list, &GRIP, r.x + r.w - 18.0, y, if row.past { Rgba::WHITE.fade(0.5) } else { Rgba::WHITE });
+        }
 
         let (ink, pale, note) = match row {
             Row { broken: true, .. } | Row { past: true, .. } => (GONE, GONE, GONE),

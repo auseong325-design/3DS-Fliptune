@@ -95,6 +95,7 @@ impl History {
                     | art::TUBE
                     | art::CLEAR
                     | art::WHEEL
+                    | art::WHEELBLACK
                     | art::PULSE
                     | art::METRO
             )

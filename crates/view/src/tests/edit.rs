@@ -560,3 +560,115 @@ fn picking_from_an_existing_playlist_does_not_edit_that_playlist() {
     assert!(matches!(r.wishes().as_slice(), [Intent::PlayPicked(v)] if v.len() == 2));
     assert_eq!(r.demo.rows(Shelf::List(1)), original);
 }
+
+#[test]
+fn a_drop_on_the_played_part_of_the_queue_previews_the_actual_destination() {
+    let mut r = rig();
+    r.tap_on(at::TABS[2]);
+    let now = r.demo.at as u32;
+    let from = now + 2;
+    let pos = r.view.screens.row_place(&r.demo, from);
+    let start = (pos.x + pos.w - 10.0, pos.middle().1);
+    let y = r.view.screens.row_place(&r.demo, now - 1).middle().1;
+    let moving = r.demo.row(Shelf::Queue, from).unwrap().kind;
+    r.drag(start, (start.0, y), 320);
+    r.wait(450);
+    assert_eq!(r.wishes(), [Intent::Move(from, now + 1)]);
+    assert_eq!(r.view.screens.queue.chosen, now + 1);
+    assert_eq!(r.demo.row(Shelf::Queue, now + 1).unwrap().kind, moving);
+}
+
+#[test]
+fn a_drag_on_the_playing_row_never_queues_a_move() {
+    let mut r = rig();
+    r.tap_on(at::TABS[2]);
+    let now = r.demo.at as u32;
+    let pos = r.view.screens.row_place(&r.demo, now);
+    let start = (pos.x + pos.w - 10.0, pos.middle().1);
+    r.drag(start, (start.0, start.1 + pos.h * 1.25), 300);
+    assert!(r.view.screens.carried.is_none());
+    r.wait(360);
+    assert!(r.wishes().is_empty());
+    assert_eq!(r.demo.at as u32, now);
+}
+
+#[test]
+fn a_queue_change_under_a_held_handle_cannot_move_its_replacement() {
+    for ended in [false, true] {
+        let mut r = rig();
+        r.tap_on(at::TABS[2]);
+        let from = r.demo.at as u32 + 1;
+        let pos = r.view.screens.row_place(&r.demo, from);
+        let start = (pos.x + pos.w - 9.0, pos.middle().1);
+        let end = (start.0, start.1 + pos.h * 1.15);
+        let kind = r.demo.row(Shelf::Queue, from).unwrap().kind;
+        r.drag(start, end, 180);
+        assert!(r.view.screens.carried.is_some());
+        r.demo.obey(&if ended { Intent::Next } else { Intent::Remove(from) });
+        let new = r.demo.row(Shelf::Queue, from).unwrap();
+        assert!(new.playing || new.kind != kind);
+        r.hold(end.0, end.1, 80);
+        assert!(r.view.screens.carried.is_none());
+        r.wait(340);
+        assert!(r.wishes().is_empty());
+    }
+}
+
+#[test]
+fn a_song_held_at_the_edge_stays_whole_and_drops_on_the_visible_row() {
+    for large in [0, 1] {
+        let mut r = rig();
+        r.demo.settings[Setting::Letters as usize] = large;
+        r.tap_on(at::TABS[2]);
+        let from = r.demo.at as u32 + 1;
+        let pos = r.view.screens.row_place(&r.demo, from);
+        let start = (pos.x + pos.w - 9., pos.middle().1);
+        let (field, row, _) = r.view.screens.field(&r.demo);
+        let bottom = (start.0, field.y + field.h + 8.);
+        let first = r.view.screens.queue.top();
+        r.drag(start, bottom, 260);
+        for _ in 0..18 {
+            r.frame(Some(bottom));
+            let c = r.view.screens.carried.unwrap();
+            assert!(c.y >= 0. && c.y + row <= field.h, "y {} h {row} field {}", c.y, field.h);
+        }
+        assert!(r.view.screens.queue.top() > first);
+        r.drag(bottom, (start.0, field.y - 6.), 200);
+        for _ in 0..28 {
+            r.frame(Some((start.0, field.y - 6.)));
+            let c = r.view.screens.carried.unwrap();
+            assert!(c.y >= 0. && c.y + row <= field.h);
+        }
+        let c = r.view.screens.carried.unwrap();
+        assert!((c.gap - from as f32).abs() < 0.05);
+        assert_eq!(c.y, r.view.screens.queue.y(from));
+        r.wait(400);
+        assert!(r.wishes().is_empty());
+    }
+}
+
+#[test]
+fn another_scan_does_not_jump_to_the_first_copy_of_a_playlist_row() {
+    let mut r = rig();
+    let list = r.demo.rows(Shelf::Lists);
+    r.demo.obey(&Intent::SavePicked("Repeated".into(), (0..64).map(|i| i % 3).collect()));
+    let shelf = Shelf::List(list);
+    r.view.screens.show(&r.demo, shelf);
+    r.due = 0;
+    r.wait(500);
+    r.keep(Keys::DOWN, 1250);
+    r.wait(400);
+    let before = r.view.screens.place().unwrap();
+    assert!(before.1 > 6);
+    r.demo.obey(&Intent::NewList("Another".into(), false));
+    r.view.moved(&Some);
+    r.due = 0;
+    r.wait(500);
+    assert_eq!(r.view.screens.place(), Some(before));
+
+    r.demo.obey(&Intent::ListRemove(list, 0));
+    r.view.moved(&Some);
+    r.due = 0;
+    r.wait(500);
+    assert_eq!(r.view.screens.place(), Some((shelf, before.1 - 1, before.2 - 1)));
+}

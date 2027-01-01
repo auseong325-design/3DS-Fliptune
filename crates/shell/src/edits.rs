@@ -139,6 +139,9 @@ impl Ui {
         change(l);
         if *l != before {
             let put = Put::new(&m.lib, l, Some(&before));
+            // The worker may have to choose a different path, or roll back.
+            // Keep the old identity until its acknowledgement arrives.
+            l.mark = before.mark;
             self.tell_list(Change::List(Box::new(put)));
         }
     }
@@ -159,6 +162,7 @@ impl Ui {
         }
         let old = core::mem::replace(&mut self.shown.lists, lists);
         self.shown.listed = true;
+        self.shown.resume_list = None;
         let new = &self.shown.lists.all;
         let to: Vec<_> = old.all.iter().map(|o| new.iter().position(|l| l.mark == o.mark).map(|i| i as u32)).collect();
         if to.iter().zip(0..).any(|(to, i)| *to != Some(i)) {
@@ -169,7 +173,11 @@ impl Ui {
     /// A list is on the card. If the name of the file was taken it has a number.
     pub(crate) fn list_lies(&mut self, key: u32, path: String) {
         if let Some(l) = self.shown.lists.all.iter_mut().find(|l| l.key == key) {
-            (l.mark, l.path) = (mark(&path), path);
+            let new = mark(&path);
+            if self.shown.player.queue.renamed_list(l.mark, new) {
+                self.save_at = Some(0);
+            }
+            (l.mark, l.path) = (new, path);
             if key == self.shown.queue_save.0 {
                 self.shown.queue_save = (0, key);
                 self.shown.repaint();

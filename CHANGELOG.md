@@ -2,13 +2,19 @@
 
 ## 1.1.27 · 2027-01-01
 
-- 본체와 Windows 앱이 같은 버전 번호를 씁니다. 서랍에서 PC를 골라 여섯 자리를 입력하거나, X로 QR을 열고 두 카메라를 전환할 수 있습니다. 기존 등록 정보는 그대로 씁니다.
-- 새해 테마, 재생목록과 곡·앨범 표지 선택, 위 화면 표지와 물방울 시계를 포함합니다. Windows에서 표지가 없는 곡은 현재 테마의 그림을 표시합니다.
-- CIA 설치 번호를 1088로 올렸습니다. 화면에 표시되는 1.1.27과 설치 도구의 1.4.0은 같은 빌드입니다.
-- The console and Windows app now share version 1.1.27. Pair by scanning a QR code with either camera or by entering a six-digit code. Earlier pairings still work.
-- Includes New Year themes, playlists, track and album art, Cover view and the Water clock. The Windows companion now uses the selected theme for missing artwork.
-- The CIA uses title version 1088 (1.4.0) to update previous preview installations.
+- **재생**　구형 3DS·2DS에서 음악 확장자 374개, New 계열에서 383개를 인식합니다. New 전용 9개에는 USF와 miniUSF가 포함됩니다. [지원 형식과 제한](docs/FORMATS.md#한국어)
+- **보관함**　같은 제목의 곡이 여러 개일 때의 위치 복원, 긴 재생목록과 이름을 바꾼 목록의 이어듣기, 현재 폴더와 하위 폴더의 재생 범위를 고쳤습니다. 손상된 내장 표지를 건너뛰고 다음 그림을 확인합니다. 일부 Ogg 파일의 탐색과 구형 본체의 큰 TTA 블록 처리도 개선했습니다.
+- **화면**　테마 36종과 메뉴 언어 58개를 제공합니다. 위 화면에 표지, 스펙트로그램과 물방울 시계를 띄울 수 있습니다. 테마가 다르게 표시되면 설정에서 한 번 다시 선택하세요.
+- **Windows**　F5에서 QR / PIN을 열고 본체 서랍의 PC에서 X로 QR을 읽거나 PC를 선택하고 A로 여섯 자리를 입력합니다. 기존 등록은 유지됩니다. 원격 재생 목록이 배포판의 지원 확장자를 따릅니다.
+- **업데이트**　앱은 1.1.27, CIA 설치 번호는 1088(1.4.0)입니다. 아래 1.3.x와 1.2.x는 이전 미리보기판의 기록입니다.
 
+### English
+
+- **Playback**　The original 3DS and 2DS recognize 374 music extensions. New models recognize 383, including USF and miniUSF. See [formats and limits](docs/FORMATS.md#english).
+- **Library**　Returning to tracks with identical titles, resuming long or renamed playlists and remembering the scope of folder playback are more reliable. The player skips damaged embedded art when looking for a usable image. This release also improves seeking in some Ogg files and handles larger TTA blocks on older models.
+- **Display**　Choose from 36 themes and 58 menu languages. Cover view, the spectrogram and the Water clock use the upper screen. If a saved theme looks different, select it again once.
+- **Windows**　Choose QR / PIN under F5. In Drawer → PC, press X to scan or select the computer and press A to enter six digits. Existing registrations still work. Remote playback follows the formats supported by this release.
+- **Update**　The app displays 1.1.27 and the CIA uses installation version 1088 (1.4.0). The 1.3.x and 1.2.x entries below document earlier previews.
 
 ## 1.3.7 · 2026-12-30
 
@@ -17,11 +23,11 @@
 
 ## 1.3.6 · 표지 화면과 시계
 
-재생 중 **메뉴 → 위 화면 → 표지**를 고르면 위 화면 한가운데에 표지가 정사각형으로 표시됩니다. 28가지 테마마다 양옆에 그림을 새로 그렸습니다. 시각, 배터리, 음량은 표지 옆에 표시됩니다. 메트로 FM의 음반 진열대와 스펙트로그램에서 달이 겹쳐 보이던 문제와 여러 테마의 장식 배치를 고쳤습니다.
+재생 중 **메뉴 → 위 화면 → 표지**를 고르면 위 화면 한가운데에 표지가 정사각형으로 표시됩니다. 29가지 테마마다 양옆에 그림을 새로 그렸습니다. 시각, 배터리, 음량은 표지 옆에 표시됩니다. 메트로 FM의 음반 진열대와 스펙트로그램에서 달이 겹쳐 보이던 문제와 여러 테마의 장식 배치를 고쳤습니다.
 
 **설정 → 화면 → 화면 보호기 → 물방울 시계**는 자동 멈춤을 예약하지 않아도 작동합니다. 위쪽 물통은 매분 60 눈금에서 시작하고 1초에 한 방울씩 떨어집니다. 자동 멈춤을 예약하면 남은 시간을 보여주고, 예약이 끝나면 다시 시각을 알려 줍니다. 넘김 시계와 물방울 시계, 아날로그 시계의 숫자도 새로 그렸습니다.
 
-During playback choose **Menu → Upper screen → Cover**. The square cover sits in the centre. Each of the 28 themes has new illustrations on either side, with the time, battery and volume beside the cover. Metro FM now has a single moon over the shelves and spectrogram. Several other themes have clearer spacing around the decorations.
+During playback choose **Menu → Upper screen → Cover**. The square cover sits in the centre. Each of the 29 themes has new illustrations on either side, with the time, battery and volume beside the cover. Metro FM now has a single moon over the shelves and spectrogram. Several other themes have clearer spacing around the decorations.
 
 Choose **Settings → Screen → Screen saver → Water clock** with or without a sleep timer. The upper glass starts at 60 each minute and releases a drop every second. A sleep timer shows the remaining time. When it finishes the same water clock returns to the time of day. The flip clock, water clock and analogue clock have newly drawn numerals.
 
@@ -47,7 +53,7 @@ In **Menu → Upper screen → Spectrogram**, the right edge is now. Each divisi
 
 Existing theme IDs are unchanged. The two new IDs are appended to the library.
 
-## 1.3.3 preview
+## 1.3.3 Wheel Collection
 
 - 펼침책이 재생 시간에 맞춰 여섯 구간을 달립니다. 곡을 바꿀 때만 책장을 넘기고, 계절과 하늘이 다른 장면을 네 장 더했습니다.
 - 폴더 스카이의 객차 여섯 색이 양쪽으로 순환합니다. 기본 표지 네 가지와 테이프 덱의 릴, 유리창과 인쇄물을 다듬었습니다.
@@ -55,31 +61,34 @@ Existing theme IDs are unchanged. The two new IDs are appended to the library.
 - Pop-up Book follows a six-section route across eight scenes. Only a song change turns a page. Folder Sky cycles six cabin colours on two tracks and has four new cover prints.
 - Refined the cassette deck and ten other themes. Existing theme numbers, settings, pairing and library files are preserved.
 
-## 1.3.2 preview
+## 1.3.2 Wheel Collection
 
 - The PC remote shows confirmed volume and mute, and enables controls reported by the Windows app. Windows 1.2.1-preview can receive commands without sharing song details.
 - The HOME cassette opens, spins and rewinds at 30 distinct poses per second on the animation timeline. Install this CIA to update HOME.
 - PC 리모컨이 PC 앱의 음량과 음소거 상태를 표시하고 실제로 쓸 수 있는 버튼을 켭니다. Windows 1.2.1 미리보기부터 곡 정보를 공유하지 않아도 조작할 수 있습니다.
 - HOME에서 카세트가 열리고 음반이 돌다가 되감기는 동작을 초당 30장으로 구성했습니다. CIA를 설치해야 HOME에 반영됩니다.
 
-## 1.3.1 preview
+## 1.3.1 Wheel Collection
 
 - PC discovery, QR pairing and reconnect now handle a pending socket status that can persist after connection on Old and New 3DS. The worker verifies the peer before TLS. The log records the last failed network stage without addresses or pairing data.
 - A compact animated HOME banner replaces the still image. Install the new CIA to update HOME. The title ID and card files are unchanged.
 - PC 검색 후 연결, QR 등록 및 재접속 중 구형 및 New 3DS에서 연결이 끝나도 진행 중으로 남을 수 있는 상태를 처리합니다. PC를 확인한 뒤 TLS를 시작합니다. 실행 기록에는 주소와 등록 정보 없이 마지막으로 실패한 통신 단계가 남습니다.
 - HOME 메뉴에 가벼운 카세트와 음반 애니메이션을 적용했습니다. 새 CIA를 설치해 주세요. 타이틀 ID와 카드 자료는 그대로 유지됩니다.
 
-## 1.3.0 preview
+## 1.3.0 Wheel Collection
 
 - New Nintendo 3DS, New Nintendo 3DS XL and New Nintendo 2DS XL can play Nintendo 64 USF and miniUSF tracks. Keep the matching .usflib beside the tracks. Playback depends on the program and available memory.
 - New Nintendo 3DS·New Nintendo 3DS XL·New Nintendo 2DS XL에서 닌텐도 64의 USF와 miniUSF 곡을 재생합니다. miniUSF는 함께 제공된 .usflib 파일을 같은 폴더에 넣어 주세요. 일부 곡은 처리 속도나 메모리에 따라 재생이 어려울 수 있습니다.
 
-## 1.2.2 preview
+- Wheel Black sits next to Wheel Classic on the first page. Saved themes and PC link IDs stay the same.
+- 휠 블랙을 첫 페이지의 휠 클래식 바로 옆으로 옮겼습니다. 저장한 테마와 PC 연동 키는 그대로입니다.
+
+## 1.2.2 Wheel Collection
 
 - The Credits Room now has a full LP on a fixed turntable. Only the bus insert slides in from the side. The record spins at 33⅓ rpm while playing, holds its angle on pause and follows the reduced motion setting. The stylus follows playback and lifts on the way out.
 - 크레딧 룸의 턴테이블을 아래 화면 오른쪽에 고정했습니다. 버스와 속지가 왼쪽에서 들어올 때도 음반 전체가 보입니다. 재생 중에는 음반이 분당 33⅓회 돌고 바늘이 안쪽으로 이동합니다. 일시정지하면 그 자리에서 회전이 멈춥니다.
 
-## 1.2.1 preview
+## 1.2.1 Wheel Collection
 
 - HOME now uses a static cassette and record image. The animated model is excluded from the CIA. Both launchers use the same short English name in every language.
 - In Library or search results, choose **Select**, pick songs in order, then press **Play** or SELECT. The queue opens on the first song. **Save** keeps the order as a playlist. **Cancel** leaves the original queue in place.

@@ -65,7 +65,12 @@ static void divide(psx_t *p, u32 a, u32 b, bool is_signed)
     }
 }
 
-// One instruction that does not jump. Unknown ones do nothing.
+// The PSF2 adapter can reject instructions for unsupported devices.
+#ifndef PSX_UNKNOWN
+#define PSX_UNKNOWN(p) ((void)0)
+#endif
+
+// One instruction that does not jump.
 static inline __attribute__((always_inline)) void plain(psx_t *p, u32 w)
 {
     u32 *r = p->r, a = r[RS], b = r[RT], v;
@@ -98,7 +103,7 @@ static inline __attribute__((always_inline)) void plain(psx_t *p, u32 w)
         case 0x27: v = ~(a | b); break;
         case 0x2a: v = (s32)a < (s32)b; break;
         case 0x2b: v = a < b; break;
-        default: return;
+        default: PSX_UNKNOWN(p); return;
         }
         break;
     case 0x08: case 0x09: v = a + IMM; break;
@@ -123,6 +128,7 @@ static inline __attribute__((always_inline)) void plain(psx_t *p, u32 w)
         }
         break;
     case 0x12:                                              // The geometry unit is not here
+        PSX_UNKNOWN(p);
         if (RS & 0x10 || RS >= 4) return;
         v = 0;
         break;
@@ -158,7 +164,7 @@ static inline __attribute__((always_inline)) void plain(psx_t *p, u32 w)
         store(p, at & ~3u, n ? b << n | (x & ((1u << n) - 1)) : b, 4);
         return;
     }
-    default: return;
+    default: PSX_UNKNOWN(p); return;
     }
     if (to) r[to] = v;
 }

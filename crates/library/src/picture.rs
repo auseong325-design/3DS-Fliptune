@@ -94,9 +94,12 @@ pub fn key(lib: &Library, album: u32) -> u64 {
 }
 /// File identity matters. Equal-length covers in the same folder often belong to different tracks.
 pub fn inside_key(song: u64, place: Place) -> u64 {
+    // A repaired Base64 field can have the same start and encoded length
+    // as a previous miss. Use a separate cache key just for that wrapping.
+    let revision = if matches!(place.kind, ft_media::Wrapping::OggBase64) { 8 } else { 0 };
     song.rotate_left(19)
         ^ place.at.rotate_left(35)
-        ^ (place.kind as u64) << 60
+        ^ ((place.kind as u64 | revision) << 60)
         ^ (place.len as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15)
 }
 /// What `Covers` keeps of a picture that was read with `SIZE`
@@ -186,6 +189,21 @@ mod tests {
     use crate::fake;
     use ft_base::{crc32, Mem, Moody, Mortal};
     use std::sync::Arc;
+    #[test]
+    fn preflight_cover_upgrade_retries_wrapped_art_without_evicting_plain_art() {
+        use ft_media::Wrapping;
+        let previous = |p: Place| {
+            91u64.rotate_left(19)
+                ^ p.at.rotate_left(35)
+                ^ (p.kind as u64) << 60
+                ^ (p.len as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15)
+        };
+        for kind in [Wrapping::Plain, Wrapping::Unsync, Wrapping::OggBase64, Wrapping::Ogg, Wrapping::Member] {
+            let p = Place { at: 105, len: 5321, kind };
+            assert_eq!(inside_key(91, p) != previous(p), matches!(kind, Wrapping::OggBase64));
+        }
+    }
+
     #[test]
     fn the_right_picture_of_a_folder() {
         let scan = &["AlbumArtSmall.jpg", "AlbumArt_{0A-1B}_Large.jpg", "Folder.jpg", "back.png", "x.png"][..];

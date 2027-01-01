@@ -81,6 +81,9 @@ pub struct Cook {
     dec: Option<Box<dyn Decoder>>,
     /// The file that `dec` belongs to
     file: u32,
+    /// The start associated with the live predictor, independent of the
+    /// feeder's two mutable start slots. Never holds a second decoder.
+    history: Option<Arc<Start>>,
     song: Option<Song>,
     /// What the last packet became, and the part of it that still has to go on
     pcm: Vec<[i32; 2]>,
@@ -146,6 +149,7 @@ impl Cook {
             news,
             dec: None,
             file: 0,
+            history: None,
             song: None,
             pcm: Vec::new(),
             far: false,
@@ -301,6 +305,7 @@ impl Cook {
     /// Nothing to decode at the moment.
     fn idle(&mut self) -> Step {
         if self.song.is_none() && self.sh.stopped.load(Acquire) {
+            self.history = None;
             self.dec = None;
         }
         if self.tail.is_some() {
@@ -325,10 +330,11 @@ impl Cook {
         let Some(s) = self.starts.iter().flatten().find(|s| s.turn == rec.turn).cloned() else { return };
         self.sh.decoding.store(rec.turn, Relaxed);
         let made = match &s.stream {
-            Some(stream) => self.make(stream.clone(), s.file),
+            Some(stream) => self.make(stream, &s),
             None => {
                 // A failed jump has no stream. Free the previous decoder and never report
                 // its length as the length of the missing file.
+                self.history = None;
                 self.dec = None;
                 Ok(())
             }
@@ -365,11 +371,25 @@ impl Cook {
         self.wake.feeder();
         self.tell(rec.turn, News::Length((n as u128 * 1000 / rate as u128) as u32, true));
     }
-    fn make(&mut self, s: Arc<ft_media::Stream>, file: u32) -> Res<()> {
-        if self.file != file || self.dec.is_none() {
-            self.dec = None;
-            self.dec = Some(self.decoders.make(&s)?);
-            self.file = file;
+    fn make(&mut self, s: &ft_media::Stream, start: &Arc<Start>) -> Res<()> {
+        if self.file != start.file || self.dec.is_none() {
+            // A small MP4 fits entirely in the compressed ring. Feeder can
+            // already be reading its successor while this decoder is still
+            // working through the song. On a jump, match both the full path
+            // and configuration. USAC rechecks every skipped input packet
+            // before emitting output. Other codecs always open a fresh decoder.
+            let resume = start.jump
+                && self
+                    .history
+                    .as_ref()
+                    .is_some_and(|old| old.history_path == start.history_path && old.stream.as_deref() == Some(s));
+            if !resume || self.dec.is_none() {
+                self.history = None;
+                self.dec = None;
+                self.dec = Some(self.decoders.make(s)?);
+            }
+            self.history = start.history_path.as_ref().map(|_| start.clone());
+            self.file = start.file;
         }
         let piece = self.dec.as_ref().and_then(|d| d.piece());
         let want = piece.unwrap_or(s.packet_frames) as usize;
@@ -396,7 +416,7 @@ impl Cook {
     fn run(&mut self, rec: &Rec) {
         let mut end = u64::MAX;
         if let Some(d) = &mut self.dec {
-            d.flush();
+            d.restart(rec.at);
             end = d.frames().unwrap_or(end);
         }
         let Some(s) = &mut self.song else { return };
@@ -415,7 +435,15 @@ impl Cook {
         let data = self.packed.data(rec);
         let ready = if rest { Ok(true) } else { d.ready(data) };
         self.far = ready == Ok(false);
-        self.sh.way.store(if self.far { s.ms(d.reached()).min(HERE - 1) } else { HERE }, Relaxed);
+        let progress = if self.far {
+            s.ms(d.reached()).min(HERE - 1)
+        } else if rec.warm_up && s.s.stream.as_ref().is_some_and(|t| t.codec == ft_media::Codec::Usac) {
+            // A cold seek may have to rebuild a long prediction history.
+            s.ms(rec.at).min(HERE - 1)
+        } else {
+            HERE
+        };
+        self.sh.way.store(progress, Relaxed);
         let got = match ready {
             Ok(false) => return false,
             Ok(true) if end => d.end(&mut self.pcm).or(Ok(0)),
@@ -423,11 +451,16 @@ impl Cook {
             Ok(true) => d.decode(data, &mut self.pcm),
             Err(e) => Err(e),
         };
-        // A stopped or broken N64 program cannot recover at the next packet. Retrying
-        // would re-run it and could keep a large arena alive after a skip or a seek.
+        // Do not re-run a cancelled program, or conceal a failed lossless
+        // extension / prediction frame with silence, even during preroll.
         if let Err(why) = got {
-            if s.s.stream.as_ref().is_some_and(|stream| stream.new_only()) {
+            if s.s.stream.as_ref().is_some_and(|stream| {
+                stream.new_only()
+                    || matches!(stream.codec, ft_media::Codec::Lc3 | ft_media::Codec::Xll)
+                    || stream.codec == ft_media::Codec::WavPack && stream.extra.as_slice() == b"WVC"
+            }) {
                 let news = if s.begun { News::Breaks(why, s.ms(rec.at)) } else { News::Hopeless(why) };
+                self.history = None;
                 self.dec = None;
                 self.give_up(news);
                 return true;

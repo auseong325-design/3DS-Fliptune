@@ -256,6 +256,11 @@ pub trait Theme: Send {
         }
         d
     }
+    /// Album navigation, cover requests and input stay with the player.
+    /// A theme may present that selection differently on the upper display.
+    fn album_shelf(&mut self, p: &mut Pen, albums: &mut crate::scene::crates::Crates) -> bool {
+        albums.draw(p.m, &self.rack(), p.list, p.letters)
+    }
 
     /// Everything that lies still under the other things, for each page
     fn ground(&mut self, p: &mut Pen, page: Page);
@@ -453,6 +458,8 @@ pub trait Theme: Send {
     fn way(&self) -> Way {
         Way::Plain
     }
+    /// Extra controls on the playback dial. Other themes keep their transport keys.
+    fn dial_track(&mut self, _p: &mut Pen, _now: &Now, _star: Feel, _scrub: Option<u32>) {}
     /// Lower screen; angle clockwise in radians from top. MENU, next, play/pause, previous, centre.
     /// Centre on = seeking. See at::WHEEL.
     fn wheel(&mut self, p: &mut Pen, middle: (f32, f32), radius: f32, hub: f32, _angle: f32, feel: [Feel; 5]) {
@@ -595,8 +602,23 @@ pub fn theme(number: i32) -> Box<dyn Theme> {
 pub fn offers() -> Vec<(i32, [&'static str; 2])> {
     let first =
         [(SHOP, ["음반 가게", "Record Shop"]), (LAGOON, ["라군 CD", "Lagoon CD"]), (BOOK, ["펼침책", "Pop-up Book"])];
-    let more = themes::ALL.iter().zip(themes::FIRST..).filter(|(t, _)| (t.make)().is_some()).map(|(t, i)| (i, t.name));
-    first.into_iter().chain(more).collect()
+    // The catalogue and thumbnails use permanent settings IDs. Only the picker groups the two wheels.
+    let mut choices = Vec::with_capacity(first.len() + themes::ALL.len());
+    choices.extend(first);
+    let mut after_classic = None;
+    for (t, id) in themes::ALL.iter().zip(themes::FIRST..) {
+        if (t.make)().is_none() {
+            continue;
+        }
+        match (t.group, after_classic) {
+            (crate::art::WHEELBLACK, Some(at)) => choices.insert(at, (id, t.name)),
+            _ => choices.push((id, t.name)),
+        }
+        if t.group == crate::art::WHEEL {
+            after_classic = Some(choices.len());
+        }
+    }
+    choices
 }
 /// The small picture of a theme in the list to choose from: a print of its upper screen, made by `tools/thumbs.py`
 pub fn thumb(l: &mut List, number: i32, at: Rect, there: bool) {
@@ -606,10 +628,11 @@ pub fn thumb(l: &mut List, number: i32, at: Rect, there: bool) {
         false => l.rect(at, Rgba::hex(0xE9E4DA), 0.0),
     }
 }
-/// Where the print of a theme lies on the sheet with all of them: four in a row
+/// Where the print of a theme lies on the sheet with all of them: five in a row
 fn print(number: i32) -> Sprite {
-    let n = number.clamp(0, 31) as u16;
-    Sprite { tex: crate::art::thumbs::ALL, x: 64 * (n % 4), y: 32 * (n / 4), w: 51, h: 32, scale: 1 }
+    // Five nearest-filtered 51×32 cells per row fit the original 256² atlas.
+    let n = number.clamp(0, 39) as u16;
+    Sprite { tex: crate::art::thumbs::ALL, x: 51 * (n % 5), y: 32 * (n / 5), w: 51, h: 32, scale: 1 }
 }
 /// The bar of the volume while the slider moves, on the theme's label, between the clock and the battery where no theme shows
 /// anything; `signs`: where the signs left of the battery begin. `loud`: 0 to 63; `t`: how much of it is to be seen. All cells have the same size and distance, whatever the volume.
@@ -634,14 +657,35 @@ pub fn volume(l: &mut List, d: &Dress, signs: f32, loud: u8, t: f32) {
 mod tests {
     use super::*;
     #[test]
-    fn all_prints_have_room_and_the_new_pair_stays_together() {
+    fn both_wheels_share_a_row_without_renumbering_any_theme() {
+        let all = offers();
+        let numbers: Vec<_> = all.iter().map(|entry| entry.0).collect();
+        let expected: Vec<_> = (0..=3).chain([26]).chain(4..26).chain(27..36).collect();
+        assert_eq!(numbers, expected);
+        assert_eq!(all[3].1, ["휠 클래식", "Wheel Classic"]);
+        assert_eq!(all[4].1, ["휠 블랙", "Wheel Black"]);
+        assert_eq!(theme(3).group(), crate::art::WHEEL);
+        assert_eq!(theme(26).group(), crate::art::WHEELBLACK);
+    }
+    #[test]
+    fn all_prints_have_room_and_the_desktops_follow_the_new_year() {
         let list = offers();
-        let end = &list[list.len() - 2..];
+        let end = &list[list.len() - 9..];
         assert_eq!(theme(end[0].0).group(), crate::art::YEAR2027);
         assert_eq!(theme(end[1].0).group(), crate::art::YEAR2027N);
+        assert_eq!(theme(end[2].0).group(), crate::art::AERO);
+        assert_eq!(theme(end[3].0).group(), crate::art::LEOPARD);
+        assert_eq!(theme(end[4].0).group(), crate::art::SEVEN);
+        assert_eq!(theme(end[5].0).group(), crate::art::SNOWLEO);
+        assert_eq!(theme(end[6].0).group(), crate::art::CANYON);
+        assert_eq!(theme(end[7].0).group(), crate::art::KOI);
+        assert_eq!(theme(end[8].0).group(), crate::art::CATCHER);
+        assert!(crate::art::GROUPS.len() <= 64);
+        let mut occupied = std::collections::HashSet::new();
         for (id, _) in list {
             let thumb = print(id);
-            assert!((0..32).contains(&id));
+            assert!((0..40).contains(&id));
+            assert!(occupied.insert((thumb.x, thumb.y)));
             assert!(thumb.x + thumb.w <= 256 && thumb.y + thumb.h <= 256);
         }
     }

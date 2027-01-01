@@ -13,6 +13,8 @@ $(OUT)/usf/usf.c.o: $(usf_lib)
 libs = -lz -lm
 flags += $(FLAGS)
 ifeq ($(MODE),arm)
+# Cold module parsers share the small ARM11 instruction cache with the mixer.
+$(OUT)/xmp/libxmp/loaders/%.o: flags += -Os
 prefix = arm-none-eabi-
 usf_flags += -mword-relocations
 flags += -march=armv6k -mtune=mpcore -mfloat-abi=hard -mfpu=vfp -mtp=soft -marm -I/opt/devkitpro/portlibs/3ds/include

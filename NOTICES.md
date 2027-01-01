@@ -106,6 +106,10 @@ ft-pack implements RAR 4/5 from the format descriptions in libarchive, LH0 and L
 
 Disc images including CHD, archives, and recorded game banks (BCSAR, FSB, ACB/AWB, WEM/BNK and XWB) use project readers in ft-media and ft-pack, MIT. The older Wwise Vorbis reader uses the stream’s own codebooks. JPEG XL uses J40. AVIF uses dav1d including 10/12-bit templates. Recognizing HEIC does not include an HEVC decoder.
 
+## 1.1.27 additional audio sources
+
+The [source and license inventory](licenses/Codec-127.md) covers the ASAP player routines, Highly Theoretical and C68K, Z80, QSound HLE, the new tracker loaders and the full profile's liblc3, WavPack, libxaac and libmpegh. Keep all notices and source changes together. See also codec/rights-objects.txt. A matched inventory records inputs and does not establish distribution rights.
+
 ## Console libraries and packaging
 
 | Component and source | Holder and changes | Terms and text |
@@ -137,7 +141,8 @@ Groups below name folders in art. The drawing scripts supply the corresponding .
 | `art: book crates face lagoon matte savers shop things thumbs` | Themes, album sleeves, opening, savers, drawer pictures and previews. face supplies the music-box icons, hand-drawn wordmark, banner and original synthetic opening sound | MIT · Fliptune-MIT.txt |
 | `art: amp berry clear folder ion orbit pop prism pulse soda stride tube` | Twelve themes by Fliptune contributors. Procedural graphics and synthesized contacts from tools/strike.py | MIT · Fliptune-MIT.txt |
 | `art: booth diary flip note sticky` | Photo booth, picture diary, flipbook, notepad and sticky notes by Fliptune contributors. Drawn parts, plus synthetic effects for booth and flip | GPL-3.0-only · LICENSE, sound scripts MIT · Fliptune-MIT.txt |
-| `art: arcade crystal jukebox luna matrix metro silver studio tape wheel` | Theme artwork drawn by each group's make.py and local helpers. Each sounds.py synthesizes 14 control effects with tools/strike.py from tones and noise, without recorded samples | MIT · Fliptune-MIT.txt |
+| `art: aero canyon catcher koi leopard seven snowleo` | Fliptune Time Capsule theme art and synthetic controls. Each folder supplies its own make.py and sounds.py. | MIT · Fliptune-MIT.txt |
+| `art: arcade crystal jukebox luna matrix metro silver studio tape wheel wheelblack` | Theme artwork drawn by each group's make.py and local helpers. Each sounds.py synthesizes 14 control effects with tools/strike.py from tones and noise, without recorded samples | MIT · Fliptune-MIT.txt |
 | `art: records` | Original record racks, panel artwork and instrument markings by Fliptune contributors. Packed with each theme and in `panels: rack_shop rack_book rack_lagoon rack_year2027 rack_year2027n` for large themes. No additional sound | MIT · Fliptune-MIT.txt |
 | `art: year2027 year2027n` | Original sunrise postcard and winter railway prints, keys, glass and animation layers. Shared drawing helpers in tools/art/edition include paint.py from this project's DS edition. Separate paper and metal control effects synthesized by tools/strike.py, with no recordings | MIT · Fliptune-MIT.txt |
 | `art: camera capsule cassette cd floppy globe kaleido keys lying musicbox phone pinwheel rings spring tilt viewer` | Toy models, textures, controls and effects | MIT · Fliptune-MIT.txt |

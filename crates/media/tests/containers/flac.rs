@@ -271,7 +271,7 @@ fn tags() {
         block(6, &b)
     };
     let s = Song::new(CD, 30, 0, 1);
-    let image: Vec<u8> = (0..9000u32).map(|i| (i * 13) as u8).collect();
+    let image = cover_png(9000);
     let words = [
         "title=Paper Skies",
         "Artist=One",
@@ -295,7 +295,7 @@ fn tags() {
         "TITLE=Second",
     ];
     let blocks =
-        [s.info(576, s.total()), comment(&words), picture(4, &[1; 50]), picture(3, &image), picture(3, &[2; 9])];
+        [s.info(576, s.total()), comment(&words), picture(4, &cover_png(50)), picture(3, &[2; 9]), picture(3, &image), picture(3, &cover_png(9))];
     let f = file(&blocks, &s);
     let i = info(&f);
     assert_eq!([&i.title[..], &i.artist, &i.album, &i.album_artist], ["Paper Skies", "One, Two", "風の色", "Several"]);

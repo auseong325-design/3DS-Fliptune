@@ -114,6 +114,11 @@ static const decoder_ops_t *select_ops(int kind, const uint8_t *bytes, size_t le
         [RND_GSF] = &gsf_ops,
         [RND_PSF] = &psf_ops,
         [RND_USF] = &usf_ops,
+        [RND_ATARI] = &atari_ops,
+        [RND_QSF] = &qsf_ops,
+        [RND_SSF] = &ssf_ops,
+        [RND_DREAMCAST] = &dreamcast_ops,
+        [RND_PSF2] = &psf2_ops,
     };
     if (kind < 1 || (size_t)kind >= sizeof(ops)/sizeof(*ops)) return NULL;
     // Imago Orpheus and id Software use the same suffix.
@@ -241,12 +246,18 @@ static int render(rnd_t *r, int32_t *out, int frames)
     }
     return done;
 }
+static int program_failed(const rnd_t *r)
+{
+    return r->d.io_failed && (r->ops == &usf_ops || r->ops == &ssf_ops || r->ops == &dreamcast_ops ||
+                              r->ops == &qsf_ops || r->ops == &psf2_ops);
+}
+
 int rnd_read(rnd_t *r, int32_t *stereo, int frames)
 {
     if (!r || !stereo || frames < 0 || frames > INT32_MAX / 8 || !r->d.priv) return -1;
     active = r;
     int n = render(r, stereo, frames);
-    if (r->ops == &usf_ops && r->d.io_failed) n = -1;
+    if (program_failed(r)) n = -1;
     active = NULL;
     return n;
 }
@@ -262,7 +273,7 @@ static void land(rnd_t *r, uint64_t native)
 int rnd_approach(rnd_t *r, uint64_t frame, int work)
 {
     if (!r || !r->d.priv || frame > (uint64_t)r->rate * 86400) return -1;
-    if (r->ops == &usf_ops && r->d.io_failed) return -1;
+    if (program_failed(r)) return -1;
     if (r->info.frames && frame > r->info.frames) frame = r->info.frames;
     active = r;
     patience = work;

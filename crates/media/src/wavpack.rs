@@ -71,6 +71,13 @@ struct Wv {
     first: u64,
     pos: u64,
     end: u64,
+    /// Earliest sample following the last complete group. Seeking resets the timeline.
+    floor: u64,
+}
+impl Wv {
+    fn new(first: u64, end: u64) -> Self {
+        Self { first, pos: first, end, floor: 0 }
+    }
 }
 fn group(s: File, p: u64, end: u64) -> Res<(Block, u32)> {
     let mut b = header(s, p, end)?;
@@ -152,7 +159,7 @@ pub(super) fn parse(s: File, i: Option<&mut Info>) -> Res<Track> {
                 }
             }
             t.extra = [&b"wvpk"[..], &b.version.to_le_bytes(), &[strong]].concat();
-            return Ok((t, Box::new(Wv { first: p, pos: p, end })));
+            return Ok((t, Box::new(Wv::new(p, end))));
         }
         let mut t = stream(
             Codec::WavPack,
@@ -160,11 +167,14 @@ pub(super) fn parse(s: File, i: Option<&mut Info>) -> Res<Track> {
             ch,
             8 * ((b.flags & 3) as u8 + 1),
             (b.total != 0).then_some(b.total),
-            b.frames.max(rate),
+            // A second is only a sizing hint. Standard 192 kHz files use much smaller
+            // blocks. Never enlarge the request above the player limit just for the hint.
+            // Do not hide an actual oversized block, which the feeder must reject.
+            b.frames.max(rate.min(131_072)),
             b.len.max(4 * ch * rate.min(48000) + 4096),
         )?;
         t.extra = b.version.to_le_bytes().to_vec();
-        return Ok((t, Box::new(Wv { first: p, pos: p, end })));
+        return Ok((t, Box::new(Wv::new(p, end))));
     }
     Err(Error::Bad("WavPack metadata"))
 }
@@ -187,8 +197,15 @@ impl Reader for Wv {
                 Ok((b, ch))
                     if ch == t.channels as u32 && b.len as usize <= out.len() && b.frames <= t.packet_frames =>
                 {
+                    // A damaged index must never send playback back into a group we already emitted.
+                    // A bounded skip can still recover the next valid group after a bad one.
+                    if b.at < self.floor || t.frames.is_some_and(|end| b.at >= end) {
+                        self.pos += b.len as u64;
+                        continue;
+                    }
                     s.read_full(self.pos, &mut out[..b.len as usize])?;
                     self.pos += b.len as u64;
+                    self.floor = b.at + u64::from(b.frames);
                     return packet(b.len as usize, b.at, b.frames);
                 }
                 Err(e @ Error::Io(_)) => return Err(e),
@@ -214,6 +231,7 @@ impl Reader for Wv {
 }
 impl Wv {
     fn go(&mut self, s: File, t: &Stream, mut to: u64) -> Res<u64> {
+        self.floor = 0;
         let dsd = t.codec == Codec::DsdMsbf;
         // The last sound of DSD comes out behind its last byte.
         if t.frames.is_some_and(|n| to >= n + if dsd { t.start as u64 } else { 0 }) {
@@ -245,6 +263,44 @@ impl Wv {
         Ok(at)
     }
 }
+#[test]
+fn pcm_packet_capacity_depends_on_the_block_not_one_second_of_audio() {
+    for (index, rate, block, capacity) in [
+        (9, 44_100, 22_050, 44_100),
+        (13, 96_000, 48_000, 96_000),
+        (14, 192_000, 48_000, 131_072),
+        (14, 192_000, 160_000, 160_000),
+    ] {
+        let mut b = Vec::from(&b"wvpk"[..]);
+        for v in [24u32, 0x410, block, 0, block, (index << 23) | 0x1800 | 2, 0] {
+            b.extend(v.to_le_bytes());
+        }
+        let (t, mut reader) = parse(&mut &b[..], None).unwrap();
+        assert_eq!((t.rate, t.channels, t.bits, t.packet_frames), (rate, 2, 24, capacity));
+        assert_eq!(reader.next(&mut &b[..], &t, &mut [0; 32]).unwrap().unwrap().frames, block);
+    }
+}
+
+#[test]
+fn backwards_or_overlapping_groups_are_skipped_until_a_seek() {
+    let mut file = Vec::new();
+    for at in [0, 1000, 1000, 8, 1750, 4_000_000, 3000] {
+        file.extend(b"wvpk");
+        for v in [24u32, 0x410, 4000, at, 1000, (9 << 23) | 0x1802, 0] {
+            file.extend(v.to_le_bytes());
+        }
+    }
+    let mut src = &file[..];
+    let (t, mut reader) = parse(&mut src, None).unwrap();
+    let mut buf = [0; 32];
+    for at in [0, 1000, 3000] {
+        assert_eq!(reader.next(&mut src, &t, &mut buf).unwrap().unwrap().at, at);
+    }
+    assert!(reader.next(&mut src, &t, &mut buf).unwrap().is_none());
+    assert_eq!(reader.seek(&mut src, &t, 0).unwrap(), 0);
+    assert_eq!(reader.next(&mut src, &t, &mut buf).unwrap().unwrap().at, 0);
+}
+
 #[test]
 fn early_version() {
     let mut b = [0; 32];
@@ -286,5 +342,88 @@ fn dsd_blocks() {
             assert!(at % 8 == 0 && at <= to.saturating_sub(4096).max(4096), "{at} for {to}");
             assert_eq!(r.next(&mut f, &t, &mut out).unwrap().unwrap().at, at);
         }
+    }
+}
+
+/// An optional correction stream is consumed in lockstep with the WV, never listed on its own.
+/// No changes to ordinary lossless, uncorrected, float, multichannel or DSD paths.
+pub(super) fn open(mut src: Box<dyn Source>, name: &str, near: &dyn crate::render::Beside) -> Res<Box<dyn Demux>> {
+    let (mut t, reader) = parse(&mut *src, None)?;
+    if t.codec != Codec::WavPack || t.channels > 2 || !matches!(t.bits, 8 | 16 | 24 | 32) {
+        return Ok(crate::second::owned(src, t, reader));
+    }
+    let work = crate::work::correction_cost(t.rate, t.channels, t.bits);
+    if work > if near.new_console() { 242 } else { 83 } {
+        return Ok(crate::second::owned(src, t, reader));
+    }
+    let size = src.len();
+    let first = find(&mut *src, 0, size.min(1 << 20), size)?;
+    let Some((_, first)) = first else {
+        return Ok(crate::second::owned(src, t, reader));
+    };
+    if first.flags & 0x8000_1888 != 0x1808 {
+        return Ok(crate::second::owned(src, t, reader));
+    }
+    let base = name.rsplit('/').next().and_then(|p| p.rsplit_once('.')).ok_or(Error::Bad("WV name"))?.0;
+    let side = match near.open(&alloc::format!("{base}.wvc")) {
+        Err(Error::Missing) => near.open(&alloc::format!("{base}.WVC")),
+        other => other,
+    };
+    let mut side = match side {
+        Ok(f) => f,
+        Err(Error::Missing) => return Ok(crate::second::owned(src, t, reader)),
+        Err(e) => return Err(e),
+    };
+    let end = side.len();
+    let (at, h) = find(&mut *side, 0, end.min(1 << 20), end)?.ok_or(Error::Bad("missing WVC block"))?;
+    if !corresponds(&h, &first) || first.total != 0 && h.total != 0 && first.total != h.total {
+        return Err(Error::Bad("wrong WVC file"));
+    }
+    let capacity = (t.packet_bytes + 16384).max(first.len + h.len + 4);
+    if capacity > 2 << 20 {
+        return Err(Error::TooBig);
+    }
+    t.packet_bytes = capacity;
+    t.extra = b"WVC".to_vec();
+    let side = crate::second::cached(side);
+    let corrected = Corrected { reader, side, cursor: Wv::new(at, end) };
+    Ok(crate::second::owned(src, t, Box::new(corrected)))
+}
+fn corresponds(h: &Block, main: &Block) -> bool {
+    h.at == main.at && h.frames == main.frames && h.version == main.version && (h.flags ^ main.flags) & 0x87ff_ffff == 0
+}
+struct Corrected {
+    reader: Box<dyn Reader>,
+    side: Box<dyn Source>,
+    cursor: Wv,
+}
+impl Reader for Corrected {
+    fn next(&mut self, s: File, t: &Stream, out: &mut [u8]) -> Res<Option<Packet>> {
+        let Some(body) = out.get_mut(4..) else { return Err(Error::Short) };
+        let Some(p) = self.reader.next(s, t, body)? else {
+            return Ok(None);
+        };
+        let main = header(&mut &body[..p.len], 0, p.len as u64)?;
+        if main.len as usize != p.len || main.flags & 0x8000_1888 != 0x1808 {
+            return Err(Error::Bad("hybrid WV block"));
+        }
+        let h = header(&mut *self.side, self.cursor.pos, self.cursor.end)?;
+        if !corresponds(&h, &main) {
+            return Err(Error::Bad("WVC alignment"));
+        }
+        let len = p.len + h.len as usize;
+        let dest = body.get_mut(p.len..len).ok_or(Error::TooBig)?;
+        self.side.read_full(self.cursor.pos, dest)?;
+        self.cursor.pos += h.len as u64;
+        out[..4].copy_from_slice(&(p.len as u32).to_le_bytes());
+        packet(len + 4, p.at, p.frames)
+    }
+    fn seek(&mut self, s: File, t: &Stream, to: u64) -> Res<u64> {
+        let at = self.reader.seek(s, t, to)?;
+        let mark = self.cursor.go(&mut *self.side, t, at)?;
+        if mark != at {
+            return Err(Error::Bad("WVC seek"));
+        }
+        Ok(at)
     }
 }

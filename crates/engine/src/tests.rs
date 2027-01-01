@@ -86,6 +86,8 @@ impl Default for Tape {
 pub struct Card {
     pub tapes: Mutex<BTreeMap<u32, Tape>>,
     pub opened: AtomicU32,
+    pub as_usac: AtomicBool,
+    pub made: AtomicU32,
     /// So many calls more say that the card is not there
     pub away: AtomicU32,
     /// How often it was put in: files that were opened before cannot be read any more
@@ -111,7 +113,9 @@ impl Opener for Files {
             return Err(e);
         }
         let stream = Stream {
-            codec: if tape.computed.is_some() {
+            codec: if self.0.as_usac.load(Relaxed) {
+                Codec::Usac
+            } else if tape.computed.is_some() {
                 Codec::Render
             } else if tape.packet * 2 > LONGEST {
                 Codec::Ape
@@ -208,6 +212,7 @@ impl Demux for Reel {
 struct Machines(Arc<Card>);
 impl Decoders for Machines {
     fn make(&mut self, s: &Stream) -> Res<Box<dyn Decoder>> {
+        self.0.made.fetch_add(1, Relaxed);
         let code = core::str::from_utf8(&s.extra).unwrap().parse().unwrap();
         let tape = self.0.tapes.lock().unwrap()[&code].clone();
         if tape.no_decoder {
@@ -339,6 +344,38 @@ impl Wake for Bells {
         self.voice.store(true, SeqCst);
     }
 }
+#[test]
+fn usac_seek_retains_predictor_after_follow_prefetch() {
+    let tape = |frames| Tape { frames, ..Default::default() };
+    for usac in [false, true] {
+        let mut d = Desk::new([(1, tape(48_000 * 10)), (2, tape(48_000 * 10))]);
+        d.card.as_usac.store(usac, Relaxed);
+        d.e.control.play(track(1), 0, true);
+        d.e.control.follow(Some(track(2)));
+        d.run(500);
+        assert_eq!(d.card.opened.load(Relaxed), 2);
+        assert_eq!(d.card.made.load(Relaxed), 1);
+        d.e.control.seek(3000);
+        d.run(500);
+        assert!(d.card.opened.load(Relaxed) >= 3);
+        let made = if usac { 1 } else { 2 };
+        assert_eq!(d.card.made.load(Relaxed), made);
+        let (id, at) = code(*d.raw.last().unwrap());
+        assert_eq!(id, 1);
+        assert!(at >= 3 * 48_000);
+
+        // Even for the same path, a changed stream must not inherit a predictor.
+        d.card.tapes.lock().unwrap().get_mut(&1).unwrap().start += 7;
+        d.e.control.seek(5500);
+        d.run(500);
+        assert_eq!(d.card.made.load(Relaxed), made + 1);
+        d.e.control.play(track(2), 4000, true);
+        d.run(500);
+        assert_eq!(d.card.made.load(Relaxed), made + 2);
+        assert_eq!(code(*d.raw.last().unwrap()).0, 2);
+    }
+}
+
 pub fn track(code: u32) -> Track {
     Track { id: code, path: format!("/{code}").into(), part: None, gain: 1.0, measure: false }
 }

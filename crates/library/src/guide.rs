@@ -55,16 +55,29 @@ fn both_guides_match_the_scanner() {
     let films = films();
     let lists: Names = lists::ENDINGS.map(String::from).into();
     let (ko, en) = include_str!("../../../docs/FORMATS.md").split_once("## English").unwrap();
-    for (doc, songs, discs, index) in [
-        (ko, "| 종류 | 확장자 |", "| 한 파일이 앨범 | 확장자들 |", "| 그 밖의 파일 | 확장자 |"),
-        (en, "| Kind | Endings |", "| One file, one album | All endings |", "| Other files | Endings |"),
+    for (doc, songs, discs, index, added) in [
+        (
+            ko,
+            "| 종류 | 확장자 |",
+            "| 한 파일이 앨범 | 확장자들 |",
+            "| 그 밖의 파일 | 확장자 |",
+            "| 추가 음악 | 확장자 |",
+        ),
+        (
+            en,
+            "| Kind | Endings |",
+            "| One file, one album | All endings |",
+            "| Other files | Endings |",
+            "| Additional audio | Endings |",
+        ),
     ] {
         let mut rows = column(doc, index);
         let mut names = |n| rows.by_ref().take(n).flat_map(str::split_whitespace).map(String::from).collect::<Names>();
         let mut printed = names(2);
         printed.extend(column(doc, songs).flat_map(str::split_whitespace).map(String::from));
+        printed.extend(column(doc, added).flat_map(str::split_whitespace).map(String::from));
         if ft_media::ALL_CODECS {
-            printed.extend(["ec3", "eac3", "at9", "xma"].map(String::from));
+            printed.extend(["ec3", "eac3", "at9", "xma", "lc3", "lc3plus", "mha", "mhas"].map(String::from));
         }
         assert_eq!(audio, printed, "{songs}");
         assert!(doc.contains(&format!("**{}", audio.len())));

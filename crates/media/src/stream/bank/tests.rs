@@ -392,3 +392,33 @@ fn packages_by_header() {
         mutate(name, &b)
     }
 }
+
+#[test]
+fn repeated_sar_ids_use_first_nonempty_label_for_each_reference() {
+    let mut b = vec![0u8; 4096];
+    put(&mut b, 4, 64);
+    put(&mut b, 64, 40);
+    put(&mut b, 2052, 32);
+    put(&mut b, 2080, 40);
+    for row in 0..40 {
+        let item = 400 + row * 32;
+        put(&mut b, 72 + 8 * row, (item - 64) as u32);
+        put(&mut b, item, 42);
+        put(&mut b, item + 20, 1);
+        put(&mut b, item + 24, row as u32);
+        put(&mut b, 2088 + 12 * row, 600 + row as u32 * 8);
+        put(&mut b, 2092 + 12 * row, 8);
+        if row != 0 {
+            b[2680 + row * 8] = b'A' + row as u8;
+        }
+    }
+    let mut src = &b[..];
+    let mut h = Head { w: Window::new(&mut src, 512), big: false };
+    let mut names = sound_names(&mut h, 0, 2048, b.len() as u64, false).unwrap();
+    let mut list = List { info: Info::default(), first: None, want: 0, count: 0, other: None };
+    for i in 0..2 {
+        list.add(&h, Item { at: 0, len: 32, ..Default::default() }, String::new()).unwrap();
+        names.assign(&mut h, &mut list, i, 42);
+        assert_eq!(list.info.pieces[i].title, "B");
+    }
+}

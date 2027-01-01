@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 typedef struct rnd rnd_t;
-enum rnd_kind { RND_XMP = 1, RND_MIDI, RND_GME, RND_VGM, RND_SID, RND_STREAM, RND_SDAT, RND_GSF, RND_PSF, RND_USF };
+enum rnd_kind { RND_XMP = 1, RND_MIDI, RND_GME, RND_VGM, RND_SID, RND_STREAM, RND_SDAT, RND_GSF, RND_PSF, RND_USF, RND_ATARI, RND_QSF, RND_SSF, RND_DREAMCAST, RND_PSF2 };
 typedef struct {
     uint64_t frames;
     uint32_t songs, loops;

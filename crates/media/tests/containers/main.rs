@@ -373,3 +373,16 @@ fn edition_samples() {
         }
     }
 }
+
+/// The player's PNG with a correctly sized text chunk, large enough to span pages.
+fn cover_png(extra: usize) -> Vec<u8> {
+    let png = include_bytes!("../../../../app/icon-24.png");
+    let mut payload = b"tEXtNote\0".to_vec();
+    payload.resize(payload.len() + extra, b'a');
+    let mut img = png[..33].to_vec();
+    img.extend(((payload.len() - 4) as u32).to_be_bytes());
+    img.extend(&payload);
+    img.extend(ft_base::crc32(0, &payload).to_be_bytes());
+    img.extend(&png[33..]);
+    img
+}

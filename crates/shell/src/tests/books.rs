@@ -28,6 +28,22 @@ fn songs_come_and_go_while_one_plays() {
     assert_eq!(b.title(), "Song 2-1", "around");
 }
 #[test]
+fn a_quiet_refresh_and_an_explicit_rescan() {
+    let mut b = Bench::ready(music(1, 1, 30_000));
+    b.run(8_000);
+    let card = b.leave();
+    // The tag reader needs to refresh this entry, but the list of songs is the same.
+    card.put("/Music/Album 000/01 Song 0-1.au", song(36_000));
+    let mut b = Bench::ready(card);
+    assert_eq!(b.shown().lib.ms(0), 30_000);
+    b.until("metadata refresh", |b| b.shown().lib.ms(0) == 36_000);
+    b.run(1_000);
+    assert_eq!(b.shown().note(), None);
+    b.wish(Intent::Rescan);
+    b.until("rescan acknowledged", |b| b.shown().note() == Some(Note::Scanned(0, 0)));
+}
+
+#[test]
 fn another_language_sorts_anew() {
     let m = music(0, 0, 0);
     for name in ["Åsa", "Zara", "Ärla", "가을", "王菲", "Anna", "周杰伦"] {

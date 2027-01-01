@@ -6,7 +6,10 @@ use alloc::format;
 
 fn partner(name: &str) -> Option<(alloc::string::String, bool)> {
     let (base, ext) = name.rsplit('/').next()?.rsplit_once('.')?;
-    if !["dsp", "vag", "idsp", "adx", "bcwav", "brwav", "bfwav"].iter().any(|x| ext.eq_ignore_ascii_case(x)) {
+    if !["dsp", "vag", "idsp", "adx", "bcwav", "brwav", "bfwav", "mdsp", "csmp", "bms"]
+        .iter()
+        .any(|x| ext.eq_ignore_ascii_case(x))
+    {
         return None;
     }
     for (a, b) in [("_L", "_R"), ("_l", "_r"), ("(channel 0)", "(channel 1)")] {
@@ -24,7 +27,7 @@ fn other(t: &Stream, name: &str, beside: Option<&dyn Beside>) -> Option<(Box<dyn
     }
     let (next, left) = partner(name)?;
     let src = beside?.open(&next).ok()?;
-    let d = open_track(src, 0).ok()?;
+    let d = crate::second::open(src, &next).ok()?;
     let r = d.stream();
     (r.channels == 1 && r.rate == t.rate && r.length() == t.length() && r.loop_points() == t.loop_points())
         .then_some((d, left))
@@ -45,6 +48,21 @@ struct Pair {
     scratch: Vec<u8>,
 }
 impl Demux for Pair {
+    fn single_pass(&mut self) -> Res<()> {
+        if self.t.loop_points().is_none() {
+            return Ok(());
+        }
+        for side in &mut self.sides {
+            side.single_pass()?;
+        }
+        let t = self.sides[0].stream();
+        if t.length() != self.sides[1].stream().length() {
+            return Err(Error::Bad("stereo recording length"));
+        }
+        self.t.frames = t.frames;
+        self.t.extra[4..12].fill(0);
+        Ok(())
+    }
     fn stream(&self) -> &Stream {
         &self.t
     }
@@ -86,6 +104,9 @@ fn both_names() {
         v[3] = 14;
         v[7] = 16;
         v[10] = 0x7d;
+        v[13] = 1; // end one sample before the last one
+        v[19] = 5;
+        v[23] = 12;
         v[97] = x;
         Box::new(Arc::new(v))
     }
@@ -100,6 +121,10 @@ fn both_names() {
     }
     for name in ["a_l.dsp", "a_r.dsp"] {
         let mut d = crate::open_with(Folder.open(name).unwrap(), name, Some(Arc::new(Folder))).unwrap();
+        assert!(d.stream().loop_points().is_some());
+        d.single_pass().unwrap();
+        assert_eq!(d.stream().length(), 14);
+        assert_eq!(d.stream().loop_points(), None);
         let mut out = [0; 64];
         d.next(&mut out).unwrap();
         assert_eq!(out[..8], [1, 0, 3, 0, 2, 0, 4, 0]);

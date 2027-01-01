@@ -25,7 +25,7 @@ pub(super) fn bytes(s: File, at: u64, n: u64, limit: u32) -> Res<Vec<u8>> {
 }
 pub(super) fn stream(codec: Codec, rate: u32, ch: u32, bits: u8, frames: Option<u64>, pf: u32, pb: u32) -> Res<Stream> {
     codec.require()?;
-    if !(1..=8).contains(&ch) || !(1..=768000).contains(&rate) || pf == 0 || pb == 0 || frames == Some(0) {
+    if !(1..=8).contains(&ch) || !crate::valid_rate(codec, rate) || pf == 0 || pb == 0 || frames == Some(0) {
         return Err(Error::Bad("audio parameters"));
     }
     if pf > 1048576 || pb > 2 << 20 {
@@ -50,6 +50,9 @@ pub(super) fn packet(len: usize, at: u64, frames: u32) -> Res<Option<Packet>> {
     Ok(Some(Packet { len, at, frames, warm_up: false }))
 }
 pub(crate) trait Reader: Send {
+    fn single_pass(&mut self, _: &mut Stream) -> Res<()> {
+        Err(Error::Unsupported("single pass"))
+    }
     fn next(&mut self, s: File, t: &Stream, out: &mut [u8]) -> Res<Option<Packet>>;
     fn seek(&mut self, s: File, t: &Stream, to: u64) -> Res<u64>;
 }
@@ -70,6 +73,12 @@ impl Source for Cache {
 }
 struct Song(Box<dyn Source>, Stream, Box<dyn Reader>, u64);
 impl Demux for Song {
+    fn single_pass(&mut self) -> Res<()> {
+        if self.1.loop_points().is_some() {
+            self.2.single_pass(&mut self.1)?;
+        }
+        Ok(())
+    }
     fn stream(&self) -> &Stream {
         &self.1
     }
@@ -91,6 +100,10 @@ impl Demux for Song {
         Ok(at)
     }
 }
+pub(super) fn cached(s: Box<dyn Source>) -> Box<dyn Source> {
+    let size = s.len().clamp(64, 32768) as usize;
+    Box::new(Cache(ft_base::Window::new(s, size)))
+}
 pub(crate) fn owned(s: Box<dyn Source>, t: Stream, r: Box<dyn Reader>) -> Box<dyn Demux> {
     let s: Box<dyn Source> = if !t.extra.starts_with(b"GAME")
         && matches!(
@@ -108,9 +121,13 @@ pub(crate) fn owned(s: Box<dyn Source>, t: Stream, r: Box<dyn Reader>) -> Box<dy
                 | Codec::Pcm
         )
         || t.codec as u8 >= Codec::TrueHd as u8
+        // A 512x mono DSF can ask for 689 card transactions per second.
+        // Use the same 32 KiB reads as the card, leaving packet and plane
+        // boundaries intact. DST also reads a header and optional frame CRC.
+        || matches!(t.codec, Codec::DsdLsbfPlanar | Codec::DsdMsbfPlanar | Codec::DsdMsbf)
+            && (t.extra.starts_with(b"DST1") || t.rate > 705_600 && t.packet_bytes < 32_768)
     {
-        let size = s.len().clamp(64, 32768) as usize;
-        Box::new(Cache(ft_base::Window::new(s, size)))
+        cached(s)
     } else {
         s
     };
@@ -250,6 +267,7 @@ fn new(h: &[u8], name: &str) -> bool {
 }
 pub(crate) fn known(h: &[u8], name: &str) -> bool {
     game(h, name)
+        || crate::stream::recordings::known(h, name)
         || h.starts_with(b"TTA1")
         || matches!(h.get(..4), Some(b"caff" | b"riff" | b".snd" | b"Crea"))
         || matches!(h.get(..4), Some(b"0\x26\xb2u"))
@@ -379,6 +397,30 @@ pub(crate) fn playable(ext: &str) -> bool {
             | "hcom"
             | "aud"
             | "adp"
+            | "mdsp"
+            | "ste"
+            | "mpdsp"
+            | "ddsp"
+            | "dspw"
+            | "iadp"
+            | "csmp"
+            | "g1l"
+            | "dtk"
+            | "svag"
+            | "kwa"
+            | "itl"
+            | "lstm"
+            | "mcadpcm"
+            | "ndp"
+            | "adpcmx"
+            | "wsd"
+            | "was"
+            | "isws"
+            | "trk"
+            | "switch_audio"
+            | "sad"
+            | "sadl"
+            | "bms"
     )
 }
 fn arc(s: File) -> Res<bool> {
@@ -392,6 +434,9 @@ fn parse(s: File, name: &str, i: Option<&mut Info>) -> Res<Track> {
     }
     let mut h = [0; 132];
     let n = s.read_at(0, &mut h)?;
+    if crate::stream::recordings::known(&h[..n], name) {
+        return crate::stream::recordings::parse(s, name);
+    }
     if game(&h[..n], name) {
         return crate::stream::parse(s, i);
     }

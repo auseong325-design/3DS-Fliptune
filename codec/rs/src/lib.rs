@@ -10,9 +10,19 @@ use ft_media::{pcm, Codec, Stream};
 mod delta;
 mod disc;
 mod dsd;
+#[cfg(ft_extra)]
+mod dst;
+#[cfg(ft_extra)]
+mod extra;
+#[cfg(ft_extra)]
+mod mpegh;
 pub mod render;
+#[cfg(ft_extra)]
+mod usac;
 pub struct Libs;
 pub const NATIVE: bool = cfg!(ft_native);
+/// Conservative peak of USAC speech, preroll and transform state on ARM11.
+pub const LARGE_AUDIO_STACK: bool = cfg!(ft_extra);
 
 impl Decoders for Libs {
     fn make(&mut self, s: &Stream) -> Res<Box<dyn Decoder>> {
@@ -21,6 +31,27 @@ impl Decoders for Libs {
         }
         if matches!(s.codec, Codec::Sdx2 | Codec::Cbd2 | Codec::Snd1) {
             return delta::open(s);
+        }
+        #[cfg(ft_extra)]
+        if s.codec == Codec::Usac {
+            return usac::open(s);
+        }
+        #[cfg(ft_extra)]
+        if s.codec == Codec::Mpegh {
+            return mpegh::open(s);
+        }
+        #[cfg(ft_extra)]
+        if s.codec == Codec::Lc3 {
+            return extra::lc3(s);
+        }
+        #[cfg(ft_extra)]
+        if s.codec == Codec::WavPack && s.extra.as_slice() == b"WVC" {
+            return extra::corrected(s);
+        }
+        #[cfg(ft_extra)]
+        if s.codec == Codec::DsdMsbfPlanar && s.extra.starts_with(b"DST1") {
+            ft_base::room::ask(320 * 1024)?;
+            return dst::decoder(s);
         }
         if s.codec == Codec::Render {
             return render::decoder(s);
@@ -92,7 +123,7 @@ mod native {
 
     // FFmpeg's no-threads build lazily initializes shared tables. Cook is the
     // sole caller on console. Serialize independent instances in parallel tests.
-    fn serial<T>(call: impl FnOnce() -> T) -> T {
+    pub(super) fn serial<T>(call: impl FnOnce() -> T) -> T {
         static BUSY: AtomicBool = AtomicBool::new(false);
         while BUSY.compare_exchange_weak(false, true, Ordering::Acquire, Ordering::Relaxed).is_err() {
             core::hint::spin_loop();
@@ -123,7 +154,11 @@ mod native {
             Codec::Mpc7 | Codec::Mpc8 => 96 * K + packet,
             Codec::Ac3 | Codec::Eac3 | Codec::Tak | Codec::Wma1 | Codec::Wma2 => 304 * K + packet,
             Codec::Tta => 64 * K + packet + samples * if s.bits > 16 { 4 } else { 6 },
-            Codec::WavPack => 160 * K + packet + samples * 2,
+            Codec::WavPack if s.extra.as_slice() == b"WVC" => 96 * K + packet,
+            Codec::Lc3 => 128 * K,
+            Codec::Xll => (5 << 20) + 2 * packet + samples * 8,
+            // Native WavPack keeps 24-bit PCM and floating point in 32-bit planes.
+            Codec::WavPack => 160 * K + packet + samples * if s.bits > 16 { 4 } else { 2 },
             Codec::Ape => 192 * K + 2 * packet,
             Codec::WmaPro => 752 * K,
             Codec::WmaLossless => 928 * K,
@@ -157,7 +192,9 @@ mod native {
         let repeat = matches!(s.codec, Codec::Opus | Codec::Vorbis | Codec::Hca)
             && s.extra.starts_with(b"ft.loop\0")
             && s.extra.len() >= 16;
-        let extra = if repeat {
+        let extra = if s.codec == Codec::Xll {
+            &b"fXLL"[..]
+        } else if repeat {
             &s.extra[16..]
         } else if s.codec == Codec::Ape {
             if s.extra.len() != 6 || !matches!(s.bits, 8 | 16 | 24) {
@@ -174,7 +211,14 @@ mod native {
         let mut err = 0;
         // dec_open copies extra and never retains the error pointer.
         let p = serial(|| unsafe {
-            dec_open(s.codec as i32, s.rate as i32, s.channels.into(), extra.as_ptr(), len, &mut err)
+            dec_open(
+                if s.codec == Codec::Xll { Codec::Dts } else { s.codec } as i32,
+                s.rate as i32,
+                s.channels.into(),
+                extra.as_ptr(),
+                len,
+                &mut err,
+            )
         });
         let ptr = NonNull::new(p).ok_or(match err {
             -2 | -12 => Error::NoMemory,
@@ -825,10 +869,18 @@ mod tests {
         assert!(made(&packed(&song, song.len() as u32), "a.vgz", None).is_ok());
         assert!(matches!(why(&packed(&song, 1 << 30), "a.vgz"), Error::Bad(_)));
 
+        // Unsupported hardware is distinct from an unknown PSF version.
+        // A PSF header wins even when the original name is misleading.
+        for sign in [0x02, 0x11, 0x12, 0x21, 0x41] {
+            let bytes = [b"PSF", &[sign][..], &[0; 12]].concat();
+            let alone = Arc::new(Alone(bytes.clone(), Default::default()));
+            assert_eq!(made(&bytes, "a.psf", Some(alone.clone())).err(), Some(Error::TooHeavy));
+            assert!(alone.1.lock().unwrap().is_empty());
+        }
         // programs of other consoles, and such that want a library: named by somebody in Japan, in a folder below
         for (name, sign, wants) in [
-            ("a.psf", 2, false),
-            ("a.psf", 0x11, false),
+            ("a.psf", 3, false),
+            ("a.psf", 0x7e, false),
             ("a.minipsf", 1, true),
             ("a.minigsf", 0x22, true),
             ("a.mini2sf", 0x24, true),

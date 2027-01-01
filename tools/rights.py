@@ -40,6 +40,7 @@ SOURCES = ("art/savers/stars.py art/savers/hyg.csv crates/view/src/scene/saver/s
            "codec/small.sh codec/small.c codec/quiet.h codec/video/small.sh codec/video/room.h "
            "app/csrc/ndsp-waits.patch app/csrc/csnd-handles.patch app/csrc/first-black.patch tools/cia/get.sh tools/cia/makerom.patch "
            "crates/toys/c/pocket/LICENSE LICENSE app/icon-24.png app/icon-48.png app/banner.png app/banner.wav app/banner.cgfx "
+           "app/r4.cgfx app/r4.wav art/face/compact.py art/face/home_r4.py art/face/selection_r4.py art/face/transport.py "
            "art/face/brand/pressing.png art/face/brand/smoke90.png")
 TEXTS = """lazyusf2 lazyusf2-GPL-2.0 lazyusf2-CC0-1.0 Reading-OFL HYG-CC-BY-SA CC0 HivelyTracker Codec-notices FFmpeg-LGPL-2.1 Fliptune-MIT FusionPixel-OFL GCC-exception Galmuri-OFL MPL-2.0
 WTFPL WorldFonts-OFL Wuffs bannertool citro3d compiler-builtins libctru libm libogg libxmp makerom newlib opusfile
@@ -68,7 +69,31 @@ def private_example(name, data):
     return hashlib.sha256(name.encode() + bytes(1) + hashlib.sha256(data).digest()).hexdigest() in PRIVATE_EXAMPLES
 
 
+AUDIO_NOTICES = {
+    "render/qsf/LICENSE.qsound": "QSound-BSD3.txt",
+    "render/qsf/LICENSE.z80": "Z80-MIT.txt",
+    "render/atari/upstream/COPYING": "ASAP-GPL2.txt",
+    "render/sega/core/COPYING.txt": "Highly-Theoretical-GPL3.txt",
+    "extras/liblc3/LICENSE": "liblc3-Apache2.txt",
+    "extras/libxaac/LICENSE": "libxaac-Apache2.txt",
+    "extras/libxaac/NOTICE": "libxaac-NOTICE.txt",
+    "extras/wavpack/license.txt": "WavPack-BSD3.txt",
+    "extras/libmpegh/LICENSE": "libmpegh-LICENSE.txt",
+    "extras/libmpegh/LICENSE2": "libmpegh-LICENSE2.txt",
+    "extras/libmpegh/README.md": "libmpegh-README.txt",
+    "extras/libmpegh/NOTICE.md": "libmpegh-NOTICE.txt"
+}
+
+
 def inventory(root, notices):
+    manifest = root / "licenses/Codec-127.md"
+    index = read(manifest) if manifest.is_file() else ""
+    if not index or "licenses/Codec-127.md" not in notices:
+        yield "missing licence or reference Codec-127.md"
+    for source, name in AUDIO_NOTICES.items():
+        src, dest = root / "codec" / source, root / "licenses" / name
+        if name not in index or not src.is_file() or not dest.is_file() or src.read_bytes() != dest.read_bytes():
+            yield "check additional audio notice " + name
     for file in SOURCES.split():
         if not (root / file).is_file():
             yield "missing input " + file
@@ -76,7 +101,8 @@ def inventory(root, notices):
     for required in ("port.patch", "core.c", "fliptune.h", "limits.h.in", "build.sh", "NOTICE.txt"):
         if not (usf / required).is_file():
             yield "missing lazyusf2 source or input " + required
-    if read(usf / "NOTICE.txt") != read(root / "licenses/lazyusf2.txt"):
+    notice, copy = usf / "NOTICE.txt", root / "licenses/lazyusf2.txt"
+    if notice.is_file() and copy.is_file() and notice.read_bytes() != copy.read_bytes():
         yield "lazyusf2 notice differs from the source"
     notice = root / "codec/render/hively/LICENSE"
     copy = root / "licenses/HivelyTracker.txt"
@@ -89,7 +115,8 @@ def inventory(root, notices):
     settings = read(root / "crates/view/src/sheets.rs")
     for key in ("Hai Nguyen", "Mechvibes", "CC BY 4.0", "LGPL-2.1+", "Nintendo", "GPL-3.0-only", "CLDR", "HYG 4.4", "AdPlug", "dav1d", "HivelyTracker", "emu68", "OpenJPEG", "J40",
                 "FFmpeg", "APE", "Opus", "libxmp", "Game_Music_Emu", "ymfm", "jsSID", "MuseScore_General",
-                "Pete Gordon", "AHX", "HVL", "SAP", "ASAP", "MDX", "S98", "lazyusf2", "Mupen64Plus", "XMI", "KTSS", "IDSP", "vgmstream"):
+                "Pete Gordon", "AHX", "HVL", "SAP", "ASAP", "MDX", "S98", "lazyusf2", "Mupen64Plus", "XMI", "KTSS", "IDSP", "vgmstream",
+                "C68K", "Highly Theoretical", "Z80", "QSound HLE", "liblc3", "WavPack", "libxaac", "libmpegh"):
         if key not in notices or key not in settings:
             yield "credit missing in notices or settings for " + key
     for lock in (root / "Cargo.lock", root / "tools/clips/Cargo.lock"):
@@ -179,10 +206,13 @@ def link(root, notices, path):
     data = read(path)
     loads = {Path(x.strip()).name for x in re.findall(r"^LOAD (.+)$", data, re.M)} - {"linker stubs"}
     # Older maps use the unmodified libctru drivers.
-    for name in sorted((loads - {"csnd_handles.o", "first_black.o"}) ^ LOADS):
+    full = os.environ.get("FT_CODECS", "free") == "all"
+    inputs = LOADS | ({"libextra.a", "libxaac.a", "libmpegh.a"} if full else set())
+    for name in sorted((loads - {"csnd_handles.o", "first_black.o"}) ^ inputs):
         yield "check linker input " + name
     reviewed = set()
-    for row in read(root / "tools/rights-objects.txt").splitlines():
+    members = read(root / "tools/rights-objects.txt") + "\n" + read(root / "codec/rights-objects.txt")
+    for row in members.splitlines():
         if row and not row.startswith("#"):
             if row.endswith(".a"):
                 archive = row
@@ -208,6 +238,14 @@ def link(root, notices, path):
     helpers |= {"opj_j2k_setup_decoder", "opj_jp2_setup_decoder", "opj_setup_decoder"}
     helpers |= {"ftv_av_codec_is_decoder", "ftv_avcodec_find_decoder"}
     helpers |= {f"wuffs_{s}__decoder__func_ptrs_for__wuffs_base__image_decoder" for s in ("webp", "png", "vp8", "gif")}
+    if full:
+        helpers.add("lc3_hr_setup_decoder")
+    mapped = set(re.findall(r"^\s*0x[\da-fA-F]+\s+(\w+)\s*$", data, re.M))
+    for symbol in sorted({"atari_ops", "qsf_ops", "ssf_ops", "dreamcast_ops", "psf2_ops"} - mapped):
+        yield "check additional renderer " + symbol
+    for symbol in ("ft_lc3_decode", "ft_wvc_decode", "ft_xaac_frame", "ft_mpegh_frame", "ft_dst_unpack"):
+        if (symbol in mapped) != full:
+            yield "check full-profile audio input " + symbol
     for symbol in sorted((symbols - helpers) ^ expected):
         yield "check decoder " + symbol
     if re.search(r"(?i)\b(?:helix|rpsl|libfdk)|\b(?:MP3InitDecoder|AACInitDecoder)\b", data):

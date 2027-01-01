@@ -587,7 +587,6 @@ impl Ui {
             Happened::Awake => Fact::Awake,
             Happened::Closing => {
                 self.ask(now, Ask::Pause);
-                self.save();
                 Fact::Tick
             }
         };
@@ -620,6 +619,8 @@ impl Ui {
         self.look();
         self.hand_over();
         if h == Happened::Closing {
+            // Include anything the view handed in on the way out.
+            self.save_state(true);
             // nobody waits for a song that is still being unpacked
             self.control.stop();
         }
@@ -908,6 +909,10 @@ impl Ui {
         if n.len_ms > 0 {
             self.shown.len_ms = n.len_ms;
         }
+        if self.present == id && song::active_format(&mut self.shown.format, n.audio) {
+            self.shown.last.format.clone_from(&self.shown.format);
+            self.shown.repaint();
+        }
         // only the open file says how strongly an APE was packed; after a gap nobody believes in estimates any more
         if let Some(work) = n.work.filter(|&w| self.cost < u8::MAX && self.cost != w) {
             (self.cost, self.shown.last.cost) = (work, work);
@@ -1082,8 +1087,17 @@ impl Ui {
     /// There was a gap in the sound.
     fn dry(&mut self, ms: u32) {
         self.os.log(&format!("gap in the sound: {ms} ms, {}", self.shown.format));
-        if self.control.now().safe_ms < LITTLE {
-            return; // the card was late
+        let n = self.control.now();
+        if n.safe_ms < LITTLE
+            && !(n.resident
+                && self.began
+                && self.tag == n.id
+                && n.ms >= 1_000
+                && n.way.is_none()
+                && n.opened.is_none()
+                && self.shown.player.playing())
+        {
+            return; // a slow card or a program that is still starting or seeking
         }
         // It takes longer to decode than to listen to, whatever `song::cost` thought: from now on with the fast clock.
         (self.cost, self.shown.last.cost) = (u8::MAX, u8::MAX);
@@ -1746,6 +1760,7 @@ impl Ui {
         let first = !core::mem::replace(&mut self.shown.loaded, true);
         let m = &mut self.shown;
         let was = core::mem::replace(&mut m.lib, p.lib);
+        m.resume_list = p.resume_list;
         (m.heads, m.ms, m.left_out) = (p.heads, p.ms, p.left_out);
         m.status.left_out = m.left_out.iter().map(|l| l.1).sum();
         m.arrived();
@@ -1872,6 +1887,9 @@ impl Ui {
     }
     /// Gives the state of everything to the worker, to be written when there is time.
     fn save(&mut self) {
+        self.save_state(false);
+    }
+    fn save_state(&mut self, closing: bool) {
         self.save_at = None;
         self.look();
         self.state.settings.clone_from(&self.shown.settings);
@@ -1884,6 +1902,13 @@ impl Ui {
             self.state.place = view.save();
         }
         self.late.retain(|o| !matches!(o, Order::Save(_)));
+        if closing {
+            let keys: Vec<_> = self.shown.lists.all.iter().filter(|l| l.key != 0).map(|l| (l.key, l.mark)).collect();
+            if !keys.is_empty() {
+                let last = crate::trade::FinalSave { state: self.state.clone(), keys };
+                return self.send(Order::AfterLists(Box::new(last)));
+            }
+        }
         self.send(Order::Save(self.state.write()));
     }
     pub(crate) fn send(&mut self, o: Order) {

@@ -25,13 +25,16 @@ TONGUES = {"ja": (0, 0), "en": (1, 1), "fr": (2, 2), "de": (3, 2), "it": (4, 2),
 MODELS = ("3ds", "3dsxl", "new3ds", "2ds", "new3dsxl", "new2dsxl")
 
 
-def config(raw, sd, new, language, depth, dsp, sees=None):
+def config(raw, sd, new, language, depth, dsp, sees=None, *, nand):
+    # A relocated portable copy may still point at the original copy's NAND.
+    # Apply the model and language to the very same storage the process reads.
     settings = dict(output_type=1, output_format="matroska", video_encoder="mpeg4",
                     video_encoder_options="", audio_encoder="pcm_s16le",
                     enable_rpc_server=True, instant_debug_log=True,
                     firstStart=False, confirmClose=False, pauseWhenInBackground=False,
                     check_for_update_on_start=False, is_new_3ds=new,
                     region_value=TONGUES[language][1], use_custom_storage=True,
+                    nand_directory=nand.resolve().as_posix() + "/",
                     sdmc_directory=sd.as_posix() + "/", resolution_factor=1,
                     filter_mode=False, layout_option=0, screen_gap=0, swap_screen=False,
                     render_3d=1 if depth else 0, factor_3d=depth, swap_eyes_3d=False,
@@ -261,7 +264,7 @@ def started(folder, app, card, out, film, new, language, depth, load, dsp, sees,
         original, nand = ini.read_bytes(), cfg.read_bytes()
         proc = rpc = None
         try:
-            ini.write_bytes(config(original, sd, new, language, depth, dsp, sees))
+            ini.write_bytes(config(original, sd, new, language, depth, dsp, sees, nand=user / "nand"))
             cfg.write_bytes(localize(nand, language, model))
             if load:
                 saved = load.parent / "saved"

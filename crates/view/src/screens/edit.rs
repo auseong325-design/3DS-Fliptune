@@ -87,7 +87,22 @@ impl Screens {
         Some(Swiped { row, kind, dx: 0.0, pull: Pull::Held })
     }
     /// A pending edit or a change of song may have replaced the row under the finger.
-    pub(super) fn check_swipe(&mut self, m: &dyn Model) {
+    pub(super) fn check_dragged_rows(&mut self, m: &dyn Model) {
+        if let Some(c) = self.carried {
+            if let Some(wait) = c.down {
+                // The player has applied the move. Don't draw the new occupant
+                // of the old slot as if the hand were still carrying it.
+                if wait.stamp != m.stamp() {
+                    self.carried = None;
+                }
+            } else if self.takes_out(m, c.from).is_none_or(|(kind, _)| kind != c.kind) {
+                if self.hand.finger.is_down() {
+                    self.hand.ignore(0);
+                }
+                self.drop_it();
+                self.carried = None;
+            }
+        }
         let Some(s) = self.swiped.filter(|s| !matches!(s.pull, Pull::Gone(_))) else { return };
         if self.takes_out(m, s.row).is_none_or(|(kind, _)| kind != s.kind) {
             if self.hand.finger.is_down() {
@@ -97,7 +112,7 @@ impl Screens {
             self.swiped = None;
         }
     }
-    fn takes_out(&self, m: &dyn Model, row: u32) -> Option<(Kind, Intent)> {
+    pub(super) fn takes_out(&self, m: &dyn Model, row: u32) -> Option<(Kind, Intent)> {
         if self.page == Page::Queue {
             let r = m.row(Shelf::Queue, row)?;
             return (!r.playing).then_some((r.kind, Intent::Remove(row)));
@@ -155,13 +170,10 @@ impl Screens {
             self.remove_row(m, from);
         } else if way != 0 {
             let mut to = from.saturating_add_signed(way);
-            if let Some(now) = m.find(Shelf::Queue, Kind::Song(m.now().id)).filter(|_| list.is_none()) {
-                // The player only moves songs into the unplayed part of the queue.
-                if from == now || way < 0 && to <= now {
-                    to = from;
-                } else if from < now {
-                    to = now;
-                }
+            if list.is_none() {
+                let target = m.queue_target(from, to).unwrap_or(from);
+                // At the boundary, an upward key must not send a past song forward.
+                to = if way < 0 && target > from { from } else { target };
             }
             let roll = self.roll_mut();
             if to != from && to < roll.n {

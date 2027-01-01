@@ -203,6 +203,8 @@ pub struct Library {
     /// 0, 1, 2…
     ids: Vec<u32>,
     marks: Vec<u64>,
+    /// Bare file name to first song, only when a sheet starts that file after track 1.
+    later: Vec<(u64, u32)>,
     /// Where a song is in `by_title`, or `NONE`
     rows: Vec<u16>,
     /// Folded names of all albums, artists, songs by title, and where each begins
@@ -345,6 +347,10 @@ impl Library {
     pub fn songs(&self) -> &[u32] {
         &self.by_title
     }
+    /// The same sequence as taking each displayed album in turn, in disc and track order.
+    pub fn songs_by_album(&self) -> &[u32] {
+        &self.album_songs
+    }
     /// Where a song is in `songs()`
     pub fn row(&self, id: u32) -> Option<u32> {
         self.rows.get(id as usize).filter(|&&r| r != NONE).map(|&r| r as u32)
@@ -437,19 +443,25 @@ impl Library {
     /// Of a file with several songs the first one, unless `path` has a number like `Song::address`. With a number for a
     /// file that is one song here, that one
     pub fn by_path(&self, path: &str) -> Option<u32> {
-        let is = |path| self.by_mark(mark(path));
-        is(path).or_else(|| match lists::numbered(path) {
-            (_, 0) => self.by_mark(part_mark(mark(path), 1)),
-            (file, _) => is(file),
+        let key = mark(path);
+        self.by_mark(key).or_else(|| match lists::numbered(path) {
+            (_, 0) => self.by_mark(part_mark(key, 1)).or_else(|| {
+                let i = self.later.binary_search_by_key(&key, |r| r.0).ok()?;
+                Some(self.later[i].1)
+            }),
+            (file, _) => self.by_mark(mark(file)),
         })
+    }
+    fn same_file(&self, id: u32, other: u32) -> bool {
+        let (a, b) = (self.rec(id), self.rec(other));
+        a.is_part() && b.is_part() && a.folder == b.folder && self.file(id) == self.file(other)
+    }
+    fn first_in_file(&self, id: u32) -> bool {
+        id == 0 || !self.same_file(id, id - 1)
     }
     /// All songs of the file that song `id` is in, most often just that one
     pub fn beside_it(&self, id: u32) -> &[u32] {
-        let r = self.rec(id);
-        let of_it = |i: u32| {
-            let other = self.rec(i);
-            r.is_part() && other.is_part() && other.folder == r.folder && self.file(i) == self.file(id)
-        };
+        let of_it = |i| self.same_file(id, i);
         let (mut from, mut to) = (id, id + 1);
         while from > 0 && of_it(from - 1) {
             from -= 1;
@@ -558,10 +570,16 @@ impl Library {
             + genres
             + of(&self.sides)
             + of(&self.marks)
+            + of(&self.later)
             + of(&self.rows)
             + self.text.capacity()
             + self.folds.capacity()
     }
+}
+/// Cached non-song entries share the film table but must not be listed as videos.
+fn hidden_input(name: &str) -> bool {
+    let ext = ft_base::files::ext(name);
+    matches!(ext.as_str(), "cue" | "ott" | "ftm" | "dsf") || ft_media::holds(&ext)
 }
 /// Does this file hold songs, or nothing, rather than being one?
 fn holds(name: &str) -> bool {

@@ -3,7 +3,7 @@ use crate::second::*;
 #[derive(Clone, Copy)]
 pub(crate) struct Frame {
     pub codec: Codec,
-    rate: u32,
+    pub(super) rate: u32,
     ch: u32,
     pub len: u32,
     /// From here to the next one
@@ -188,7 +188,11 @@ struct Raw {
     marks: Vec<(u64, u64)>,
 }
 pub(super) fn parse(s: File, _: Option<&mut Info>) -> Res<Track> {
-    let (pos, mode) = match &read::<6>(s, 0)? {
+    let head = read::<6>(s, 0)?;
+    if crate::ALL_CODECS && crate::xll::candidate(&head) {
+        return crate::xll::track(s, None);
+    }
+    let (pos, mode) = match &head {
         b"#!AMR\n" => (6, Some(Codec::AmrNb)),
         b"#!AMR-" if &read::<3>(s, 6)? == b"WB\n" => (9, Some(Codec::AmrWb)),
         [0x9C | 0xAD, ..] => (0, Some(Codec::Sbc)),
@@ -200,8 +204,15 @@ pub(super) fn parse(s: File, _: Option<&mut Info>) -> Res<Track> {
     let end = s.len();
     within(s, pos, end, mode)
 }
-/// The boxes of DTS-HD's own files
 fn packed_dts(s: File) -> Res<Track> {
+    let (p, end) = dts_bounds(s)?;
+    if read::<4>(s, p)? == *b"dX %" {
+        return Err(Error::Unsupported("DTS without its old part"));
+    }
+    within(s, p, end, None)
+}
+/// The boxes of DTS-HD's own files
+pub(super) fn dts_bounds(s: File) -> Res<(u64, u64)> {
     let mut p = 0;
     for _ in 0..64 {
         let h = read::<16>(s, p)?;
@@ -209,10 +220,7 @@ fn packed_dts(s: File) -> Res<Track> {
         p += 16;
         if &h[..8] == b"STRMDATA" {
             let end = p.saturating_add(n).min(s.len());
-            if read::<4>(s, p)? == [0x64, 0x58, 0x20, 0x25] {
-                return Err(Error::Unsupported("DTS without its old part"));
-            }
-            return within(s, p, end, None);
+            return Ok((p, end));
         }
         p = p.checked_add(n).ok_or(Error::Short)?;
     }
@@ -296,7 +304,16 @@ fn frame(s: File, pos: u64, (end, wide): Area, t: &Stream) -> Res<Option<Frame>>
         Err(e @ Error::Io(_)) => Err(e),
         Ok(mut f) if f.codec == t.codec && (f.rate == t.rate || !f.sync) && f.ch == t.channels as u32 => {
             if f.codec == Codec::Dts {
-                f.whole += finer(s, pos + f.whole)?;
+                let extension = finer(s, pos + f.whole)?;
+                if extension == 0 && !f.whole.is_multiple_of(4) {
+                    let aligned = f.whole.next_multiple_of(4);
+                    let following = finer(s, pos + aligned)?;
+                    if following != 0 {
+                        f.whole = aligned + following;
+                    }
+                } else {
+                    f.whole += extension;
+                }
             }
             if !f.sync {
                 f.frames = unit(t.rate);

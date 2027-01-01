@@ -201,6 +201,7 @@ pub struct Worker {
     large: Large,
     words: Words,
     paper: Paper,
+    after_lists: Option<alloc::boxed::Box<crate::trade::FinalSave>>,
     kept: Kept,
     search: Search,
     small: Small,
@@ -264,6 +265,7 @@ impl Worker {
             large: Large::new(new),
             words: Words::default(),
             paper,
+            after_lists: None,
             kept: Kept::default(),
             search: Search::default(),
             small: Small::new(new),
@@ -369,6 +371,7 @@ impl Worker {
             Order::Loud(song, loud) => self.books.marks.measured(song, loud),
             Order::Jacket(request) => self.drawings.jackets.ask(request),
             Order::Save(state) => self.paper.state = Some(state),
+            Order::AfterLists(last) => self.after_lists = Some(last),
             Order::Playing => self.paper.playing = true,
             Order::Find(question, text) => {
                 self.typing = now + TYPING;
@@ -401,6 +404,16 @@ impl Worker {
         // A very early exit can precede the first opportunity to make the folder.
         _ = self.paper.folder(self.os.card(), &|| true);
         self.books.finish_changes(&*self.os);
+        if let Some(last) = self.after_lists.take() {
+            let crate::trade::FinalSave { mut state, keys } = *last;
+            let moved =
+                |old| keys.iter().find(|k| k.1 == old).map_or(old, |&(key, _)| self.books.changes.final_mark(key, old));
+            let mut saved = ft_play::Saved { data: state.queue };
+            saved.follow_list(&moved);
+            state.queue = saved.data;
+            ft_view::follow_lists(&mut state.place, &moved);
+            self.paper.state = Some(state.write());
+        }
         if let Err(e) = self.drawings.jackets.finish(self.os.card(), &self.books.lib, self.os.console().new) {
             self.os.log(&alloc::format!("cover choice: {e}"));
         }

@@ -6,27 +6,47 @@ use ft_text::charset::{decode, Charset};
 /// N64 programs have a dedicated memory budget and require the New family. Keep this
 /// number in step with RND_USF. Shared .usflib data must never count as another song.
 pub const USF: u8 = 10;
+pub const ATARI: u8 = 11;
+pub const QSF: u8 = 12;
+pub const SSF: u8 = 13;
+pub const DREAMCAST: u8 = 14;
+pub const PSF2: u8 = 15;
+pub fn new_kind(kind: u8) -> bool {
+    matches!(kind, USF | QSF | SSF | DREAMCAST | PSF2)
+}
+pub fn new_ending(ext: &str) -> bool {
+    // A .dsf may also be a DSD recording on either generation.
+    usf_ending(ext)
+        || ["qsf", "miniqsf", "ssf", "minissf", "minidsf", "psf2", "minipsf2"]
+            .iter()
+            .any(|e| ext.eq_ignore_ascii_case(e))
+}
 pub fn usf_ending(ext: &str) -> bool {
     ext.eq_ignore_ascii_case("usf") || ext.eq_ignore_ascii_case("miniusf")
 }
 
 /// Endings as numbers: thousands of files are asked for theirs at each look through the card.
-const TYPES: [[u64; 56]; USF as usize] = [
-    keys(b"mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd nst wow psm mdl umx rtm liq mmd0 mmd1 mmd2 mmd3 sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx"),
+const TYPES: [[u64; 80]; PSF2 as usize] = [
+    keys(b"mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd nst wow psm mdl umx rtm liq mmd0 mmd1 mmd2 mmd3 sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx oxm m15 stk ice st26 sfx2 mms pt36 mmcmp pp pp20 xpk cba etx gmc xmf gtk dsym itp puma ftm"),
     keys(b"mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp"),
     keys(b"nsf nsfe gbs spc hes ay sap kss"),
-    keys(b"vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 ts psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf"),
+    keys(b"667 fmt vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 ts psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf"),
     keys(b"sid psid rsid"),
     // 6 is not used: streams are not computed
     keys(b""),
-    keys(b"sdat sseq ncsf minincsf 2sf mini2sf"),
+    keys(b"sdat sseq ssar ncsf minincsf 2sf mini2sf"),
     keys(b"gsf minigsf"),
     keys(b"psf minipsf"),
     keys(b"usf miniusf"),
+    keys(b"cmc cm3 cmr cms dmc dlt mpt mpd rmt tmc tm8 tm2 md1 md2"),
+    keys(b"qsf miniqsf"),
+    keys(b"ssf minissf"),
+    keys(b"minidsf"),
+    keys(b"psf2 minipsf2"),
 ];
 /// The unused places at the end are 0, which no ending is.
-const fn keys(list: &[u8]) -> [u64; 56] {
-    let (mut all, mut n, mut i) = ([0; 56], 0, 0);
+const fn keys(list: &[u8]) -> [u64; 80] {
+    let (mut all, mut n, mut i) = ([0; 80], 0, 0);
     while i < list.len() {
         if list[i] == b' ' {
             n += 1
@@ -60,8 +80,22 @@ pub fn split(name: &str) -> Option<(&str, u16)> {
 /// files come with wrong endings. The ending decides for the kinds that do not say who they are.
 pub fn identify(name: &str, head: &[u8]) -> Option<(u8, u16)> {
     let (path, song) = split(name)?;
-    if path.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("usflib")) {
+    if path.rsplit_once('.').is_some_and(|(_, e)| {
+        ["usflib", "qsflib", "ssflib", "dsflib", "psf2lib"].iter().any(|lib| e.eq_ignore_ascii_case(lib))
+    }) {
         return None;
+    }
+    if path.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("ftm")) {
+        return (head.starts_with(b"FTMN\x03") && head.get(13).is_some_and(|v| v & !2 == 1)).then_some((1, song));
+    }
+    if path.rsplit_once('.').is_some_and(|(_, e)| e == "667") {
+        return head.starts_with(b"gf").then_some((4, song));
+    }
+    // Binary Atari modules begin with a load range. FF FF can look like MPEG audio.
+    if matches!(head, [0xFF, 0xFF, _, _, _, _, ..] | [0, 0, _, _, _, _, ..])
+        && path.rsplit_once('.').and_then(|(_, ext)| kind(ext)) == Some(ATARI)
+    {
+        return Some((ATARI, song));
     }
     // A gzip wrapper can also carry an XMIDI sequence. The player unpacks it on open.
     if head.starts_with(b"\x1f\x8b\x08") && path.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("xmi")) {
@@ -84,8 +118,8 @@ pub fn identify(name: &str, head: &[u8]) -> Option<(u8, u16)> {
         }
         kind(ext).filter(|_| {
             ![
-                "fc", "fc13", "fc14", "smod", "hip", "hipc", "sndh", "sc68", "mdat", "tfx", "dmf", "ams", "rad", "mad",
-                "amd", "a2m", "dfm", "mkj", "xad", "ts",
+                "fmt", "fc", "fc13", "fc14", "smod", "hip", "hipc", "sndh", "sc68", "mdat", "tfx", "dmf", "ams", "rad",
+                "mad", "amd", "a2m", "dfm", "mkj", "xad", "ts",
             ]
             .iter()
             .any(|e| ext.eq_ignore_ascii_case(e))
@@ -102,7 +136,8 @@ pub(crate) fn head_amd(h: &[u8]) -> bool {
 }
 
 fn signed(h: &[u8]) -> Option<u8> {
-    const SIGNS: [(&[u8], u8); 64] = [
+    const SIGNS: [(&[u8], u8); 70] = [
+        (b"FMTracker\x01\x01", 4),
         (b"TFMX-SONG", 1),
         (b"TFMX ", 1),
         (b"TFMX-MOD", 1),
@@ -162,12 +197,24 @@ fn signed(h: &[u8]) -> Option<u8> {
         (b"RSID\0", 5),
         (b"SDAT\xFF\xFE", 7),
         (b"SSEQ\xFF\xFE", 7),
+        (b"SSAR\xFF\xFE", 7),
         (b"PSF\x24", 7),
         (b"PSF\x25", 7),
         (b"PSF\x22", 8),
         (b"PSF\x01", 9),
         (b"PSF\x21", USF),
+        (b"PSF\x41", QSF),
+        (b"PSF\x11", SSF),
+        (b"PSF\x12", DREAMCAST),
+        (b"PSF\x02", PSF2),
     ];
+    if h.starts_with(b"ziRCONia")
+        || h.starts_with(b"PP20")
+        || h.starts_with(b"XPKF") && h.get(8..12) == Some(b"SQSH")
+        || matches!(h.get(..4), Some(b"Ice!" | b"ICE!")) && h.len() >= 12
+    {
+        return Some(1);
+    }
     if head_amd(h.get(1062..1071).unwrap_or_default()) {
         return Some(4);
     }
@@ -282,14 +329,16 @@ impl core::fmt::Debug for Whole {
 /// Frames in a second: what the chips of the kind make, so that only the player itself changes the rate.
 pub(crate) fn rate(kind: u8, ending: &str) -> u32 {
     match kind {
-        9 => 44_100,
+        9 | ATARI | SSF | DREAMCAST => 44_100,
+        QSF => 24_038,
+        PSF2 => 48_000,
         3 if ending.eq_ignore_ascii_case("spc") => 32_000,
         _ => 32_728,
     }
 }
 /// A larger song is not kept in memory: the old console has about 15 MB left for all that comes and goes.
 pub(crate) const LARGEST: u64 = 8 << 20;
-/// Kinds from here on read their file themselves.
+/// SDAT and PSF-family renderers can read a large file progressively.
 pub(crate) const ARCHIVE: u8 = 7;
 /// Frames in a packet
 const PACKET: u32 = 1024;
@@ -306,7 +355,7 @@ impl RenderDemux {
         name: &str,
         beside: Option<Arc<dyn Beside>>,
     ) -> Res<Self> {
-        if kind == USF && beside.as_deref().is_some_and(|b| !b.new_console()) {
+        if new_kind(kind) && beside.as_deref().is_some_and(|b| !b.new_console()) {
             return Err(Error::TooHeavy);
         }
         let len = src.len();
@@ -314,7 +363,10 @@ impl RenderDemux {
             return Err(Error::Short);
         }
         let mut bytes = Vec::new();
-        if kind < ARCHIVE || beside.is_none() {
+        if !(ARCHIVE..=9).contains(&kind) && !new_kind(kind) || beside.is_none() {
+            if kind == ATARI && len > 65_000 {
+                return Err(Error::TooBig);
+            }
             if len > LARGEST {
                 return Err(Error::TooBig);
             }
@@ -396,6 +448,9 @@ mod tests {
             ("miniNCSF", 7),
             ("UsF", USF),
             ("miniUSF", USF),
+            ("miniSSF", SSF),
+            ("miniDSF", DREAMCAST),
+            ("miniPSF2", PSF2),
             ("2sf", 7),
         ] {
             assert_eq!(kind(ext), Some(n), "{ext}");
@@ -405,7 +460,10 @@ mod tests {
             assert_eq!(kind(ext), None, "{ext}");
         }
         assert!(crate::playable("flac") && crate::playable("adx") && !crate::playable("jpg") && !crate::playable(""));
-        assert_eq!(TYPES.map(|t| t.iter().filter(|&&k| k != 0).count()), [56, 12, 8, 39, 3, 0, 6, 2, 2, 2]);
+        assert_eq!(
+            TYPES.map(|t| t.iter().filter(|&&k| k != 0).count()),
+            [77, 12, 8, 41, 3, 0, 7, 2, 2, 2, 14, 2, 2, 1, 2]
+        );
     }
     // Snapshot of the expanded DS and DSi registry. Include the bank formats
     // listed separately in the two guides, even in the public edition.
@@ -502,6 +560,10 @@ mod tests {
             (b"PSF\x22", 8),
             (b"PSF\x01", 9),
             (b"PSF\x21", USF),
+            (b"PSF\x41", QSF),
+            (b"PSF\x11", SSF),
+            (b"PSF\x12", DREAMCAST),
+            (b"PSF\x02", PSF2),
         ] {
             assert_eq!(kind("a.mp3", head), Some(n), "{head:?}");
             assert_eq!(kind("no ending", head), Some(n), "{head:?}");
@@ -551,6 +613,12 @@ mod tests {
                 self.0
             }
         }
+        assert_eq!(identify("recording.dsf", b"DSD "), None);
+        assert_eq!(identify("music.dsf", b"PSF\x12"), Some((DREAMCAST, 0)));
+        assert_eq!(identify("music.minidsf", b"PSF\x12"), Some((DREAMCAST, 0)));
+        assert_eq!(identify("tune.ssf", b"PSF\x11"), Some((SSF, 0)));
+        assert_eq!(identify("bank.dsflib", b"PSF\x12"), None);
+        assert_eq!(identify("bank.ssflib", b"PSF\x11"), None);
         assert_eq!(identify("score.USFLIB", b"PSF\x21"), None);
         assert!(!crate::song_ending("usflib"));
         assert_eq!(identify("song.miniusf", b"PSF\x21"), Some((USF, 0)));

@@ -11,6 +11,9 @@ use alloc::{boxed::Box, string::String, vec::Vec};
 use ft_base::{Error, Rd, Res, Source, Window};
 use ft_text::{charset, Charset};
 
+#[path = "mhas/iso.rs"]
+mod mpegh;
+
 /// FFmpeg's decoder puts out the high band later than the low one, and encoders do not count that delay (iTunes, fdkaac).
 pub(crate) const SBR_DELAY: u32 = 962;
 pub(crate) fn core_start(start: u64) -> u64 {
@@ -200,6 +203,7 @@ struct Track {
     chapters: u32,
     /// The index counts frames, not packets.
     old: Option<Old>,
+    mh: mpegh::State,
 }
 impl Track {
     /// Reads one box of the track.
@@ -229,6 +233,13 @@ impl Track {
             b"stsd" => {
                 let mut at = a.at + 8;
                 while let Some(e) = atom(w, at, a.end)?.filter(|_| !matches!(self.stream, Some(Ok(_)))) {
+                    if crate::ALL_CODECS
+                        && matches!(&e.kind, b"mha1" | b"mhm1")
+                        && (at != a.at + 8 || e.end != a.end || number(w, a.at + 4, 4)? != 1)
+                    {
+                        self.stream = Some(Err(Error::Unsupported("multiple MPEG-H sample descriptions")));
+                        break;
+                    }
                     self.stream = Some(self.entry(w, e).and_then(|s| {
                         s.codec.require()?;
                         Ok(s)
@@ -271,6 +282,9 @@ impl Track {
                 self.roll = back.saturating_neg().clamp(0, 64) as u32;
             }
             _ => {}
+        }
+        if crate::ALL_CODECS {
+            self.mpeg_bound(a);
         }
         Ok(())
     }
@@ -320,6 +334,37 @@ impl Track {
         Some(((b[4] as u32 & 1) << 6 | b[5] as u32 >> 2) * 32 + 32)
     }
 
+    // The sample entry may name a DTS-HD stream whose extension is lossy.
+    // Only select XLL if a validated access unit fills a whole MP4 sample.
+    fn lossless(&mut self, src: &mut dyn Source, new: bool) -> Res<Option<crate::xll::Frame>> {
+        if !crate::ALL_CODECS || self.packets == 0 {
+            return Ok(None);
+        }
+        let mut row = self.places.row(src, 0)?;
+        let pos = if row.data.len() == 8 { row.u64be()? } else { u64::from(row.u32be()?) };
+        let size = self.size(src, 0)?;
+        let end = pos.checked_add(u64::from(size)).filter(|&n| n <= src.len()).ok_or(Error::Short)?;
+        let core = self.every != 0;
+        // A legacy core sample can be packetized by the container. Do not
+        // require a complete standalone DTS header unless this sample could
+        // also carry EXSS (at least a 96-byte core and a 12-byte header).
+        if core && size <= 96 + 12 {
+            return Ok(None);
+        }
+        let first = match crate::xll::inspect(src, pos, end) {
+            Ok(Some(x)) => x,
+            Ok(None) => return Ok(None),
+            Err(Error::Unsupported(_) | Error::Bad("DTS-HD checksum")) if core => return Ok(None),
+            Err(e) => return Err(e),
+        };
+        if first.len != size {
+            return if core { Ok(None) } else { Err(Error::Unsupported("packed XLL samples")) };
+        }
+        if first.core_len != 0 && crate::work::xll_cost(first.rate, first.channels) > if new { 245 } else { 85 } {
+            return Ok(None);
+        }
+        Ok(Some(first))
+    }
     /// Sound that needs no description: each packet tells all.
     fn bare(&mut self, codec: Codec, s: &mut Stream) -> Res<()> {
         s.codec = codec;
@@ -345,6 +390,7 @@ impl Track {
         match &e.kind {
             b"dtsc" | b"dtsh" | b"dtsl" | b"DTS " | b"mlpa" | b"sqcp" | b"sevc" | b".mp2" => {}
             b"mp4a" | b"alac" | b"Opus" | b"fLaC" | b".mp3" | b"ms\0U" | b"samr" | b"sawb" | b"ac-3" | b"ec-3" => {}
+            b"mha1" | b"mhm1" if crate::ALL_CODECS => {}
             b"drms" | b"enca" => return Err(Error::Unsupported("protected music")),
             _ => return Err(Error::Unsupported("this kind of sound in MP4")),
         }
@@ -368,6 +414,9 @@ impl Track {
             pcm: None,
             whole: None,
         };
+        if crate::ALL_CODECS && matches!(&e.kind, b"mha1" | b"mhm1") {
+            return self.mpeg_entry(w, e, version, channels, s);
+        }
         if matches!(&e.kind, b".mp3" | b".mp2" | b"ms\0U") {
             self.mp3(&mut s)?;
             return Ok(s);
@@ -445,8 +494,7 @@ impl Track {
                     });
                 }
                 b"dfLa" if long >= 42 => {
-                    let mut h = flac::Head::read(w.get(a.at + 8, 34)?)?;
-                    h.block = if h.block == 0 { 65535 } else { h.block };
+                    let h = flac::Head::in_container(w.get(a.at + 8, 34)?)?;
                     return Ok(h.stream());
                 }
                 _ => {}
@@ -571,6 +619,14 @@ impl Track {
                     if let Some(a) = Als::read(&s.extra) {
                         return self.als(a?, s);
                     }
+                    if crate::usac::matches(&s.extra) {
+                        let c = crate::usac::read(&s.extra)?;
+                        self.every = c.frame;
+                        self.sbr = false;
+                        (s.codec, s.rate, s.channels, s.packet_frames, s.packet_bytes) =
+                            (Codec::Usac, c.rate, c.channels, c.frame, 8192);
+                        return Ok(());
+                    }
                     let a = Aac::read(&s.extra)?;
                     self.sbr = a.sbr;
                     self.every = a.frame << (a.sbr && crate::EXTENDED_AUDIO) as u32;
@@ -647,7 +703,7 @@ pub(crate) fn warm(s: &Stream, every: u32, sbr: bool) -> u32 {
         // A packet uses up to 511 bytes of those before it: enough for 32 kbit/s
         Codec::Mp3 => 9 * every,
         Codec::Opus => 3840,
-        Codec::Ac3 | Codec::Eac3 | Codec::Dts => 4096,
+        Codec::Ac3 | Codec::Eac3 | Codec::Dts | Codec::Xll => 4096,
         Codec::AmrNb | Codec::AmrWb | Codec::Qcelp | Codec::Evrc => s.rate / 2,
         Codec::TrueHd | Codec::Mlp => 128 * every,
         _ => 0,
@@ -1087,6 +1143,7 @@ struct Mp4<S: Source> {
     w: Window<S>,
     stream: Stream,
     t: Track,
+    xll: Option<crate::xll::Frame>,
     /// Decoded frames of all packets in the index
     end: u64,
     /// The next packet, its place, and how many follow without a gap, itself included
@@ -1106,19 +1163,50 @@ struct Mp4<S: Source> {
 }
 impl<S: Source> Mp4<S> {
     /// Also returns how many bytes of sound there are.
-    fn new(mut src: S, mut m: Movie) -> Res<(Self, u64)> {
+    fn new(mut src: S, mut m: Movie, new: bool) -> Res<(Self, u64)> {
         let mut stream = m.track.stream.take().ok_or(Error::Bad("no description of the sound"))??;
+        let mut xll = None;
         if stream.codec == Codec::Dts {
             m.track.every = m.track.dts(&mut src).unwrap_or(0);
+            if m.fragments.is_none() {
+                xll = m.track.lossless(&mut src, new)?;
+                if let Some(f) = xll {
+                    (stream.codec, stream.rate, stream.channels, stream.bits) =
+                        (Codec::Xll, f.rate, f.channels, f.bits);
+                    m.track.every = f.frames;
+                    stream.packet_frames = f.frames;
+                    stream.packet_bytes = 128 * 1024;
+                    if f.core_len == 0 {
+                        stream.extra.extend_from_slice(b"XLL0");
+                    }
+                }
+            }
         }
-        let end = m.lengths(&mut src, &mut stream)?;
+        if stream.codec == Codec::Usac && m.fragments.is_some() {
+            return Err(Error::Unsupported("fragmented USAC"));
+        }
+        let end = if crate::ALL_CODECS && stream.codec == Codec::Mpegh {
+            if !new {
+                return Err(Error::TooHeavy);
+            }
+            if m.fragments.is_some() {
+                return Err(Error::Unsupported("fragmented MPEG-H"));
+            }
+            m.track.mpeg_tables(&mut src)?
+        } else {
+            m.lengths(&mut src, &mut stream)?
+        };
         let t = m.track;
         let warm = warm(&stream, t.every.max(1), t.sbr).max(t.roll * t.every);
         let first = m.fragments.unwrap_or(src.len());
         let f = Fragments { first, next: first, at: end, ..Default::default() };
         let w = Window::new(src, READ);
         let (usual, sums) = (m.usual, Vec::new());
-        let mut s = Mp4 { w, stream, t, end, next: 0, place: 0, left: 0, due: None, sums, f, usual, warm, target: 0 };
+        let mut s =
+            Mp4 { w, stream, t, xll, end, next: 0, place: 0, left: 0, due: None, sums, f, usual, warm, target: 0 };
+        if crate::ALL_CODECS && s.stream.codec == Codec::Mpegh {
+            s.mpeg_prepare(m.scale)?;
+        }
         s.survey(m.long.saturating_mul(s.stream.rate as u64) / m.scale.max(1) as u64)?;
         let bytes = match s.t.speed {
             0 => m.bytes,
@@ -1149,6 +1237,9 @@ impl<S: Source> Mp4<S> {
         if self.stream.codec == Codec::Als && self.target > 0 && at + frames as u64 > self.stream.length() {
             // The decoder counts packets to know that this one is short. After a jump it does not, and it would make noise.
             return Ok(None);
+        }
+        if crate::ALL_CODECS && self.stream.codec == Codec::Mpegh && !self.t.mh.contains(self.place, size) {
+            return Err(Error::Short);
         }
         let s = Sample { place: self.place, size, at, frames };
         self.place += size as u64;
@@ -1392,24 +1483,38 @@ impl<S: Source> Demux for Mp4<S> {
         &self.stream
     }
     fn next(&mut self, out: &mut [u8]) -> Res<Option<Packet>> {
+        if crate::ALL_CODECS && self.stream.codec == Codec::Mpegh {
+            return self.mpeg_next(out);
+        }
         for _ in 0..1000 {
+            let strict = self.xll.is_some() || self.stream.codec == Codec::Usac;
             let s = match self.due.take().map_or_else(|| self.sample(), |s| Ok(Some(s))) {
                 Ok(Some(s)) => s,
                 // The file is cut off.
+                Err(Error::Short) if strict => return Err(Error::Short),
                 Ok(None) | Err(Error::Short) => return Ok(None),
                 Err(e) => return Err(e),
             };
             let len = s.size as usize;
             if len == 0 || len > out.len() || s.frames > self.stream.packet_frames {
+                if strict {
+                    return Err(Error::Bad("MP4 audio packet"));
+                }
                 continue;
             }
             match self.w.copy(s.place, &mut out[..len]) {
-                Err(Error::Short) => return Ok(None),
+                Err(Error::Short) if !strict => return Ok(None),
                 Err(e) => {
                     self.due = Some(s);
                     return Err(e);
                 }
                 Ok(()) => {}
+            }
+            if let Some(first) = self.xll {
+                let f = crate::xll::packet(&out[..len])?;
+                if !first.compatible(f) {
+                    return Err(Error::Bad("changed XLL layout"));
+                }
             }
             // The last packet often has the time of its real part only.
             let frames =
@@ -1419,12 +1524,20 @@ impl<S: Source> Demux for Mp4<S> {
         Err(Error::Bad("nothing but broken packets"))
     }
     fn seek(&mut self, to: u64) -> Res<u64> {
+        if crate::ALL_CODECS && self.stream.codec == Codec::Mpegh {
+            return self.mpeg_seek(to);
+        }
         let need = to.saturating_sub(self.warm as u64);
         self.target = to;
         self.next = self.t.packets;
         (self.left, self.due) = (0, None);
         if need < self.end && (to < self.end || self.f.first < self.w.len()) {
             let found = match self.t.every {
+                // Some encoders carry AudioPreRoll data which does not
+                // reproduce the speech / eSBR history of continuous playback.
+                // Feed the complete history, muted, and leave cancellation
+                // and progress to the engine between individual packets.
+                _ if self.stream.codec == Codec::Usac => Some(0),
                 0 => {
                     let time = need * self.t.scale as u64 / self.stream.rate as u64;
                     let run = self.t.times.find(&mut self.w.src, 1, time)?;
@@ -1511,7 +1624,7 @@ impl<S: Source> Source for Unpacked<S> {
         Ok(n)
     }
 }
-pub fn open(mut src: Box<dyn Source>, _name: &str) -> Res<Box<dyn Demux>> {
+pub fn open(mut src: Box<dyn Source>, new: bool) -> Res<Box<dyn Demux>> {
     let mut m = match movie(&mut Window::new(&mut src, 8192), &mut Tags::default()) {
         Err(PACKED) => {
             let (packed, index) = index(&mut src)?;
@@ -1523,7 +1636,7 @@ pub fn open(mut src: Box<dyn Source>, _name: &str) -> Res<Box<dyn Demux>> {
     if let Some(t) = ancient(&mut src, &mut m)? {
         return Ok(second::owned(src, t.0, t.1));
     }
-    Ok(Box::new(Mp4::new(src, m)?.0))
+    Ok(Box::new(Mp4::new(src, m, new)?.0))
 }
 fn ancient(src: &mut dyn Source, m: &mut Movie) -> Res<Option<second::Track>> {
     let (Some(old), Some(Ok(s))) = (m.track.old.take(), m.track.stream.clone()) else { return Ok(None) };
@@ -1544,7 +1657,7 @@ fn look(src: &mut dyn Source) -> Res<Info> {
                 / if pcm > 0 { 1 } else { t.packet_frames as u64 };
             return Ok(Err((t, bytes)));
         }
-        Mp4::new(src, m).map(|m| Ok((m.0.stream, m.1)))
+        Mp4::new(src, m, true).map(|m| Ok((m.0.stream, m.1)))
     });
     match m.map(|m| m.unwrap_or_else(|old| old)) {
         Ok((s, bytes)) => Ok(tags.finish(&s, bytes)),

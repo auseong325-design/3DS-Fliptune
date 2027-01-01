@@ -17,7 +17,7 @@ fn heights(l: &List) -> Vec<i16> {
     all
 }
 /// The highest letter that `name` as the title of the song brings to the upper and the lower play page
-fn title(theme: i32, large: i32, name: &str) -> [i16; 2] {
+fn title(theme: i32, large: i32, name: &str, controls: bool) -> [i16; 2] {
     let pages = |name: &str| {
         let mut r = rig();
         r.view = View::with(fonts(), skin::theme).unwrap();
@@ -26,6 +26,11 @@ fn title(theme: i32, large: i32, name: &str) -> [i16; 2] {
         }
         r.demo.songs.iter_mut().for_each(|s| s.name = name.into());
         r.wait(2500);
+        if controls && r.view.screens.play_wheel() {
+            r.tap(160., 115.);
+            r.wait(1000);
+            assert!(r.view.screens.wheel.controls);
+        }
         r.view.again();
         r.due = 0;
         r.frame(None);
@@ -47,10 +52,19 @@ fn title(theme: i32, large: i32, name: &str) -> [i16; 2] {
 fn the_title_is_larger_in_every_theme() {
     for (theme, _) in skin::offers() {
         let name = "HHHHHHH HHHHHHH";
-        let (small, large) = (title(theme, 0, name), title(theme, 1, name));
+        let (small, large) = (title(theme, 0, name, true), title(theme, 1, name, true));
         for (side, i) in [("above", 0), ("below", 1)] {
             assert!(small[i] > 0, "theme {theme}, {side}: no title");
             assert!(large[i] > small[i], "theme {theme}, {side}: {} against {}", large[i], small[i]);
         }
+    }
+}
+
+#[test]
+fn a_full_size_dial_keeps_the_title_on_the_upper_display() {
+    for id in [3, 26] {
+        let (small, large) = (title(id, 0, "Wheel", false), title(id, 1, "Wheel", false));
+        assert!(small[0] > 0 && large[0] > small[0]);
+        assert_eq!((small[1], large[1]), (0, 0), "no lettering on top of the dial");
     }
 }

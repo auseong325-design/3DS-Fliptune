@@ -111,7 +111,12 @@ pub trait Decoder: Send {
     fn frames(&self) -> Option<u64> {
         None
     }
-    /// After a jump: forget what came before.
+    /// Reposition within the same open stream. The demuxer will still supply
+    /// every preroll packet required before the target in stream frames.
+    fn restart(&mut self, _target: u64) {
+        self.flush();
+    }
+    /// Discard all history, including seek checkpoints.
     fn flush(&mut self);
 }
 pub trait Decoders: Send {
@@ -173,11 +178,25 @@ pub fn engine(c: &Config, o: Box<dyn Opener>, d: Box<dyn Decoders>, w: Arc<dyn W
     })
 }
 
+/// Which decoding path is actually active. A scan cannot predict every
+/// companion file or the CPU budget of the console that reads its index.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum AudioPath {
+    #[default]
+    Usual,
+    Wv,
+    Corrected,
+    Xll,
+    DtsCore,
+    Dst,
+    Lc3Hr,
+}
+
 /// What Feeder and Cook have to tell about a turn
 pub(crate) enum News {
     /// Its length, and whether that is certain
     Length(u32, bool),
-    Work(u8),
+    Work(Option<u8>, bool, AudioPath),
     /// It is so many milliseconds further than Cook and Voice think
     Moved(i32),
     /// Nothing of it will be heard, known before its time comes
@@ -226,6 +245,9 @@ pub struct Now {
     pub opened: Option<u8>,
     /// See `ft_media::Stream::work`
     pub work: Option<u8>,
+    /// This program has loaded its banks. An empty packet queue is normal.
+    pub resident: bool,
+    pub audio: AudioPath,
 }
 
 /// Small sounds of buttons and toys, already at the rate of the output or not.

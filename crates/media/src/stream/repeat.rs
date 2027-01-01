@@ -4,13 +4,15 @@ use super::*;
 
 pub(super) fn wrap(mut t: Stream, inner: Box<dyn Reader>) -> Track {
     let Some((from, to)) = t.loop_points() else { return (t, inner) };
+    let original = t.length();
     let period = to - from;
     let fade = to + period;
     t.frames = Some(fade + 8 * t.rate as u64);
-    (t, Box::new(Repeat { inner, period, to, at: 0, source: 0, fade }))
+    (t, Box::new(Repeat { inner, original, period, to, at: 0, source: 0, fade }))
 }
 struct Repeat {
     inner: Box<dyn Reader>,
+    original: u64,
     period: u64,
     to: u64,
     at: u64,
@@ -18,6 +20,18 @@ struct Repeat {
     fade: u64,
 }
 impl Reader for Repeat {
+    fn single_pass(&mut self, t: &mut Stream) -> Res<()> {
+        if self.at != 0 || self.source != 0 {
+            return Err(Error::Bad("single pass after first read"));
+        }
+        t.frames = Some(self.original);
+        t.extra[4..12].fill(0); // GAME loop points. Leave the track count intact.
+                                // Keep the alignment adapter for inner readers that seek to an earlier block.
+                                // Neither the repeat nor the fade is reachable at the exclusive end.
+        self.to = self.original;
+        self.fade = self.original;
+        Ok(())
+    }
     fn seek(&mut self, _: File, t: &Stream, to: u64) -> Res<u64> {
         self.at = to.min(t.length());
         self.source = u64::MAX;

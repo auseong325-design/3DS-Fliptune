@@ -97,10 +97,26 @@ pub mod viewer;
 pub mod viewer_snd;
 pub mod wheel;
 pub mod wheel_snd;
+pub mod wheelblack;
+pub mod wheelblack_snd;
 pub mod year2027;
 pub mod year2027_snd;
 pub mod year2027n;
 pub mod year2027n_snd;
+pub mod aero;
+pub mod aero_snd;
+pub mod leopard;
+pub mod leopard_snd;
+pub mod seven;
+pub mod seven_snd;
+pub mod snowleo;
+pub mod snowleo_snd;
+pub mod canyon;
+pub mod canyon_snd;
+pub mod koi;
+pub mod koi_snd;
+pub mod catcher;
+pub mod catcher_snd;
 
 /// Groups by number: `assets/<name>.ftg`
 #[rustfmt::skip]
@@ -115,10 +131,12 @@ pub const GROUPS: &[&str] = &[
     // things in the drawer
     "globe", "phone", "lying", "keys", "capsule", "camera", "musicbox", "pinwheel", "floppy", "cd", "rings", "spring", "viewer", "kaleido", "tilt",
     // themes that the DSi edition does not have
-    "tube", "clear", "encore",
+    "tube", "clear", "encore", "wheelblack",
     "year2027", "year2027n",
     // Companion textures for themes already at the per-pack upload limit. See records::bundle.
     "rack_shop", "rack_book", "rack_lagoon", "rack_year2027", "rack_year2027n",
+    "aero", "leopard", "seven", "snowleo",
+    "canyon", "koi", "catcher",
 ];
 pub const UI: u16 = 0;
 pub const SHOP: u16 = 1;
@@ -172,5 +190,13 @@ pub const TUBE: u16 = 46;
 pub const CLEAR: u16 = 47;
 /// Credits Room. Unlike opening art it is loaded only when requested.
 pub const ENCORE: u16 = 48;
-pub const YEAR2027: u16 = 49;
-pub const YEAR2027N: u16 = 50;
+pub const WHEELBLACK: u16 = 49;
+pub const YEAR2027: u16 = 50;
+pub const YEAR2027N: u16 = 51;
+pub const AERO: u16 = 57;
+pub const LEOPARD: u16 = 58;
+pub const SEVEN: u16 = 59;
+pub const SNOWLEO: u16 = 60;
+pub const CANYON: u16 = 61;
+pub const KOI: u16 = 62;
+pub const CATCHER: u16 = 63;

@@ -13,6 +13,10 @@ import re,os,sys,struct,zlib
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 import pack
+sys.path[:0] = [str(ROOT / "art"), str(ROOT / "tools/art")]
+from edition.desktop import collection
+from edition import period07, period09, pocket3
+DESKTOPS = period07.NAMES + period09.NAMES
 from shelf import shopfront, SETS, np
 from panel import instrument, profile
 from margins import margins, INKS
@@ -38,8 +42,14 @@ def payloads(t):
 
 def build(t):
     pixels=np.empty((512,512,4),np.uint8)
-    left,right=margins(t)
-    for base,image,strip in ((0,shopfront(t),left),(256,instrument(t),right)):
+    if t in pocket3.NAMES:
+        shop,left,right=pocket3.collection(t)
+    elif t in DESKTOPS:
+        shop,left,right=collection(t)
+    else:
+        left,right=margins(t)
+        shop=shopfront(t)
+    for base,image,strip in ((0,shop,left),(256,instrument(t),right)):
         assert image.shape==(240,416,3) and strip.shape==(240,80,3)
         pixels[base:base+256,:428,:3]=np.pad(image,((8,8),(8,4),(0,0)),mode='edge')
         pixels[base:base+256,428:,:3]=np.pad(strip,((8,8),(0,4),(0,0)),mode='edge')
@@ -49,7 +59,7 @@ def build(t):
 def assemble(root=ROOT, ready=None):
     """ready may contain precompiled raw atlases from this same revision of the drawing code."""
     kinds=['shop','book','lagoon']+re.findall(r'id: "(\w+)"',(VIEW/'themes/mod.rs').read_text(encoding='utf8'))
-    assert len(kinds)==len(set(kinds)) and set(kinds)<=SETS.keys()
+    assert len(kinds)==len(set(kinds)) and set(kinds)<=SETS.keys() | set(DESKTOPS) | set(pocket3.NAMES)
     previous=MANIFEST.read_text('utf-8') if MANIFEST.is_file() else ''
     mapping=[]
     for kind in kinds:

@@ -4,7 +4,13 @@
 
 **1.1.27** · [다운로드](https://github.com/auseong325-design/3DS-Fliptune/releases) · [사용법](docs/GUIDE.ko.md) · [변경 내역](CHANGELOG.md) · [English](README.en.md)
 
-닌텐도 3DS에서 SD 카드의 음악을 듣는 홈브루 앱입니다. 이어폰을 꽂으면 본체를 덮은 채로도 듣고, 서랍에는 노래를 틀어 두고 만지는 장난감과 사진·책·동영상이 들어 있습니다. 테마는 28종이고, 화면에 나오는 말은 58개 언어에서 고릅니다.
+닌텐도 3DS에서 SD 카드의 음악을 듣는 홈브루 앱입니다. 이어폰을 꽂으면 본체를 덮은 채로도 듣고, 서랍에는 노래를 틀어 두고 만지는 장난감과 사진·책·동영상이 들어 있습니다. 테마는 36종이고, 화면에 나오는 말은 58개 언어에서 고릅니다.
+
+## 내 기기에 맞는 파일
+
+[배포 파일](https://github.com/auseong325-design/3DS-Fliptune/releases)에서 **`fliptune-3ds-1.1.27.zip`**을 받으세요. 3DS·3DS XL·2DS는 음악 확장자 **374개**, New 3DS·New 3DS XL·New 2DS XL은 **383개**를 인식합니다. [형식별 재생 조건](docs/FORMATS.md#한국어)에서 필요한 동반 파일도 확인할 수 있습니다.
+
+Windows x64 앱은 **`fliptune-3ds-windows-1.1.27-x64.zip`**에 있습니다. 폴더 전체를 풀고 `Fliptune-3DS.exe`를 여세요. 본체만 사용한다면 PC 앱을 설치할 필요가 없습니다.
 
 ![위 화면에는 앨범 표지, 아래 화면에는 곡 이름과 재생 단추](docs/images/ko/play.png)
 
@@ -25,7 +31,7 @@
 
 ## 표지 화면과 시계
 
-재생 중 **메뉴 → 위 화면 → 표지**를 고르면 위 화면 한가운데에 표지가 정사각형으로 표시됩니다. 28가지 테마마다 양옆에 그림을 새로 그렸습니다. 시각, 배터리, 음량은 표지 옆에 표시됩니다. 메트로 FM의 음반 진열대와 스펙트로그램에서 달이 겹쳐 보이던 문제와 여러 테마의 장식 배치를 고쳤습니다.
+재생 중 **메뉴 → 위 화면 → 표지**를 고르면 위 화면 한가운데에 표지가 정사각형으로 표시됩니다. 36가지 테마마다 양옆에 그림을 새로 그렸습니다. 시각, 배터리, 음량은 표지 옆에 표시됩니다. 메트로 FM의 음반 진열대와 스펙트로그램에서 달이 겹쳐 보이던 문제와 여러 테마의 장식 배치를 고쳤습니다.
 
 **설정 → 화면 → 화면 보호기 → 물방울 시계**는 자동 멈춤을 예약하지 않아도 작동합니다. 위쪽 물통은 매분 60 눈금에서 시작하고 1초에 한 방울씩 떨어집니다. 자동 멈춤을 예약하면 남은 시간을 보여주고, 예약이 끝나면 다시 시각을 알려 줍니다. 넘김 시계와 물방울 시계, 아날로그 시계의 숫자도 새로 그렸습니다.
 
@@ -50,7 +56,7 @@
 
 찾는 확장자와 변환이 필요한 파일은 [사용법 끝](docs/GUIDE.ko.md#열리는-파일)에 적었습니다. 무거운 파일은 구형 3DS에서 끊기거나 재생하지 못합니다. 재생하지 못하면 까닭을 띄우고 다음 곡으로 넘어갑니다.
 
-공개판은 New 기종에서 음악 확장자 289종, 구형에서 287종을 엽니다. 특허 문제로 일부 디코더를 뺐습니다. HE-AAC는 재생되지만 높은 소리가 빠져 둔하게 들리고, H.264 영상은 New 기종에서만 볼 수 있습니다. 빠진 형식은 [형식별 차이](docs/FORMATS.md#공개판과-전체판)에 적었습니다. 개인용 `FT_CODECS=audio`는 HE-AAC v1·v2의 고음과 스테레오, WMA Pro·Lossless를 추가합니다. 모든 디코더를 넣으려면 `FT_CODECS=all bash build-app.sh`로 직접 빌드합니다.
+배포판은 HE-AAC에서 AAC-LC 부분만 재생합니다. 고음이 줄어들며 HE-AAC v2는 모노로 들릴 수 있습니다. H.264는 New 기종의 영상 칩이 지원하는 파일만 재생합니다. [3DS 추가 음악 형식](docs/FORMATS.md#3ds-추가-음악-형식)에서 필요한 본체와 동반 파일을 확인하세요.
 
 ## 서랍
 
@@ -62,6 +68,8 @@
 
 ## 설치
 
+휠 클래식·휠 블랙, 첫빛 2027·눈밤 2027, 에어로 비스타·아쿠아 레퍼드·에어로 7·스노 레퍼드, 캐니언 트레일·비단 연못·스타 캐처를 포함한 36종입니다. 본체는 설정 → 화면 → 테마, Windows는 F6에서 고릅니다. 이전 버전에서 저장한 테마가 다르게 표시되면 한 번 다시 선택하세요.
+
 [Luma3DS](https://github.com/LumaTeam/Luma3DS)가 설치된 본체에서 씁니다. 둘 중 하나만 넣으면 됩니다.
 
 - **Homebrew Launcher**에서 열려면 `fliptune.3dsx`를 카드의 `/3ds/fliptune/`에 넣습니다.
@@ -69,22 +77,15 @@
 
 카드 맨 위에 `Music` 폴더를 만들고 앨범 하나를 넣어 보세요. **목록 → 앨범**에서 표지와 곡을 고르고 A를 누릅니다. 새 판을 넣을 때는 설정과 서랍이 든 `/3ds/Fliptune` 폴더를 지우지 마세요. DSP 펌웨어(`dspfirm.cdc`)는 필요 없습니다.
 
-2026년 12월 26일에 구형 3DS XL과 New 3DS XL에서 시험판을 실행했습니다. 완성판은 PC와 Azahar에서만 시험했습니다. 2DS 계열은 아직 시험하지 않았고, `.cia`는 에뮬레이터에서만 확인했습니다. 설치하기 전에 카드의 중요한 파일을 PC에 복사해 두세요.
+구형 3DS XL과 New 3DS XL의 실기 시험은 이전 시험판에서 진행했습니다. 이번 통합판은 아직 실기에서 확인하지 않았습니다.
 
 설치 파일의 버전 번호는 **1088(1.4.0)** 입니다. 기존 미리보기판에도 같은 타이틀을 업데이트할 수 있도록 정한 번호입니다. 앱에 표시되는 버전은 **1.1.27**입니다.
 
 ## 만들기
 
-WSL이나 Linux의 리눅스 파일 시스템에서 만듭니다. 처음 복제했다면 최상위 폴더의 `BUILD.md`에서 도구 버전과 준비 명령을 확인하세요. devkitARM, libctru 2.7.0, citro3d, 3DS용 zlib, [rust-toolchain.toml](rust-toolchain.toml)에 적힌 Rust가 필요합니다. [libctru](https://github.com/devkitPro/libctru) 2.7.0 소스도 `~/ctr/libctru`에 둡니다. `~/ctr/libctru/libctru/source/services/csnd.c`를 빌드에 씁니다. [OpenDSP](https://github.com/Cellenseres/OpenDSP)는 커밋 `7302b7a`를 `~/ctr/opendsp`에 받아 `library` 폴더에서 `make`를 한 번 돌려 둡니다.
+[릴리스](https://github.com/auseong325-design/3DS-Fliptune/releases)에 있는 **`fliptune-3ds-1.1.27-source.zip`**에는 본체용 빌드 입력이 들어 있습니다. Linux 또는 WSL에서 압축을 모두 풀고 최상위 `BUILD.md`에 따라 개발 도구를 준비하세요. `w/fliptune/`으로 이동해 `FT_CODECS=free bash tools/rebuild.sh`를 실행합니다. 결과는 `dist/fliptune.3dsx`와 `dist/fliptune.cia`입니다.
 
-```sh
-bash codec/fetch.sh        # 디코더 소스
-./build-app.sh             # dist/fliptune.3dsx
-bash tools/cia/get.sh      # .cia를 묶는 프로그램. 처음 한 번
-./build-app.sh cia         # dist/fliptune.cia까지
-```
-
-`cargo test`는 PC에서 돌아갑니다. 소스의 짜임은 [ARCHITECTURE.md](docs/ARCHITECTURE.md), 에뮬레이터로 돌리는 법은 [tools/emu](tools/emu/README.md)에 있습니다. [probe](probe/README.md)는 플레이어를 만들기 전에 기기에서 무엇이 되는지 재던 앱입니다.
+저장소를 복제했다면 저장소 루트의 `BUILD.md`를 참고하세요. Windows 앱 소스는 **`fliptune-3ds-windows-1.1.27-source.zip`**입니다. [구조](docs/ARCHITECTURE.md)와 [에뮬레이터 안내](tools/emu/README.md)도 함께 볼 수 있습니다.
 
 ## 라이선스
 

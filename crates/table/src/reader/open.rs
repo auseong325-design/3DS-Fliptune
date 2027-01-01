@@ -346,7 +346,8 @@ impl Stream {
         let leaf = Leaf { chapter, ..Leaf::default() };
         let mut all = Gather { book: book.clone(), leaf, out: ready.clone() };
         let task = Box::pin(async move {
-            let read = book.chapter(&mut src, chapter as usize, |p| all.add(p)).await;
+            let append: &mut ft_books::PieceSink<'_> = &mut |p| all.add(p);
+            let read = book.chapter(&mut src, chapter as usize, append).await;
             // the other chapters may be sound
             match read {
                 Err(e @ (Error::Io(_) | Error::NoMemory)) => return Err(e),

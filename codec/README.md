@@ -53,7 +53,11 @@ ffprobe로 꺼내 잰 값이다. 준비는 세 패킷 뒤 1/3 지점까지 건�
 - 손상 시 음수가 오거나 일부를 복구해 정상 길이가 올 수 있다. 0은 준비 중에도
   나온다. 실패한 패킷은 다시 보내지 않는다. C가 FFmpeg 입력과 부가 자료를
   복사하고 AV_INPUT_BUFFER_PADDING_SIZE만큼 0을 붙인다. 패킷 2 MiB, 부가 자료 1 MiB,
-  FFmpeg 출력 채널 합산 131072샘플까지다. 헤더와 8채널까지의 배치를 확인한다.
+  FFmpeg의 기본 출력 한도는 채널 합산 131072샘플이다. 최대 192 kHz 모노·스테레오에서
+  TTA는 고정 블록 하나(최대 채널당 200620샘플), WavPack PCM은 채널당 최대
+  131072샘플까지 허용한다. 실제로는 파일의 주파수와 채널 수에 맞춰 제한한다.
+  헤더와 8채널까지의 배치를 확인한다. 압축 블록이 본체의 읽기 버퍼 한도를 넘으면
+  재생을 시작하지 않는다.
   중앙과 서라운드는 0.7071, LFE는 0, 큰 쪽 가중치 합으로 양쪽을 나눈다.
   `dec_clipped`는 float에서 i32로 바꿀 때 포화된 샘플의 누계다.
 - 열 때 문맥과 부가 자료, 첫 패킷에서 출력 풀, 더 큰 패킷에서 입력 버퍼,
@@ -272,7 +276,7 @@ bash test.sh --verify
 bash link.sh
 ```
 
-Omit `--clips` to skip host encoder downloads. To regenerate the clips and expected.txt, run `bash test.sh` with host ffmpeg and ffprobe installed. Set QEMU_ARM if qemu-arm is outside PATH and ~/qemu/root/usr/bin. build.sh prints the folder it made or found: lib, include, licenses, and ff, the build of FFmpeg before our changes. Folders unused for four days are removed. SHA256SUMS records the stage 0 build only.
+Omit `--clips` to skip host encoder downloads. Use `bash test.sh --verify` for this distribution. The two HE-AAC packs are checked against the AAC-LC core at 22.05 kHz in `free`, with independent output lengths and CRCs in verify.py. The full-band numbers in expected.txt apply to an extended build. Regenerating the original full-band reference packs with `FT_CODECS=audio bash test.sh` requires the extended development tree with host encoders and ffprobe installed. Set QEMU_ARM if qemu-arm is outside PATH and ~/qemu/root/usr/bin. build.sh prints the folder it made or found: lib, include, licenses, and ff, the build of FFmpeg before our changes. Folders unused for four days are removed. SHA256SUMS records the stage 0 build only.
 
 ## Integration
 

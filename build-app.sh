@@ -28,7 +28,7 @@ VERSION=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
 mkdir -p "$B" "$OUT"
 
 # No names of folders of this computer in the result, so that every computer makes the same bytes.
-SAME="-ffile-prefix-map=$ROOT=. -ffile-prefix-map=$B=. -ffile-prefix-map=$HOME=~"
+SAME="-ffile-prefix-map=$ROOT=. -ffile-prefix-map=$B=. -ffile-prefix-map=$HOME=~ -ffile-prefix-map=$OPENDSP=opendsp"
 export RUSTFLAGS="--remap-path-prefix=$ROOT=. --remap-path-prefix=$HOME=~"
 # A staged build can have its own HOME while using the machine's toolchain.
 # Apply the same prefix mapping as the offline source build, including core/alloc.
@@ -103,7 +103,10 @@ OUT=$B/render FLAGS="$SAME -mword-relocations -D__3DS__" bash codec/render/build
 export FT_RENDER_LIB=$B/render
 
 echo "== Rust"
-cargo build -q -p fliptune-app "${features[@]}" --profile "$KIND" --target armv6k-nintendo-3ds -Z build-std=core,alloc
+# Compact core/alloc keeps the ARMv6K image within the original cap without
+# changing the hot codec profiles. Forced LLVM machine outlining stalled on
+# startup, before the first framebuffer, in both console modes.
+cargo build -q -p fliptune-app "${features[@]}" --profile "$KIND" --target armv6k-nintendo-3ds -Z build-std=core,alloc -Z build-std-features=optimize_for_size
 
 echo "== together"
 rm -rf "$B/romfs"
@@ -120,9 +123,11 @@ WRAP=$WRAP,--wrap=y2rInit,--wrap=y2rExit              # camera and film share a 
 WRAP=$WRAP,--wrap=gspWaitForEvent,--wrap=gspSetEventCallback,--wrap=gxCmdQueueWait   # every wait has an end: chapter 14 of docs/HARDWARE.md
 # with checks: is it the memory of the chips that gsp, dsp and csnd are to clean?
 [ "$KIND" = careful ] && WRAP=$WRAP,--wrap=GSPGPU_FlushDataCache,--wrap=DSP_FlushDataCache,--wrap=CSND_FlushDataCache
+AUDIO_LIBS=()
+if [[ $FT_CODECS == all ]]; then AUDIO_LIBS+=(-lextra -lxaac -lmpegh); fi
 arm-none-eabi-gcc -specs=3dsx.specs -g $ARCH -Wl,--gc-sections,-Map,"$B/app.map" $WRAP -o "$B/app.elf" \
   "$B"/{sys,ear,eye,card,out,gfx,gfx_shbin,first_black,csnd_handles,ndsp_waits}.o "${near[@]}" "$CARGO_TARGET_DIR/armv6k-nintendo-3ds/$KIND/libfliptune_app.a" \
-  -L"$CARGO_TARGET_DIR/link-arm" -lftlink -L"$FT_VIDEO_LIB" -lftvideo -L"$FT_CODEC_LIB" -ldec -lavcodec -lavutil -lopus -L"$FT_RENDER_LIB" -lrender -L"$DEVKITPRO/portlibs/3ds/lib" -lz -L"$OPENDSP/lib" -lopendsp -L"$DEVKITPRO/libctru/lib" -lcitro3d -lctru -lm
+  -L"$CARGO_TARGET_DIR/link-arm" -lftlink -L"$FT_VIDEO_LIB" -lftvideo -L"$FT_CODEC_LIB" -ldec -lavcodec -lavutil -lopus "${AUDIO_LIBS[@]}" -L"$FT_RENDER_LIB" -lrender -L"$DEVKITPRO/portlibs/3ds/lib" -lz -L"$OPENDSP/lib" -lopendsp -L"$DEVKITPRO/libctru/lib" -lcitro3d -lctru -lm
 python3 tools/build_paths.py "$B/app.elf"
 python3 tools/stamp.py "$B/app.elf"                     # its name in the logs
 python3 tools/waits/check.py "$B/app.elf"               # ... and all that was linked together
@@ -157,10 +162,10 @@ for t in makerom bannertool ctrtool; do command -v $t > /dev/null || { echo "fir
 # The public release label and the 6/6/4-bit HOME title fields have different ranges.
 TITLE_FIELDS=$(python3 tools/cia/title_version.py "$VERSION")
 read -r MAJOR MINOR MICRO <<< "$TITLE_FIELDS"
-# The previous R1 has no installation path. Recovery keeps the verified
-# single plate and uses exactly the same program, title ID and selection cue.
+# R4 is the HOME transport. Recovery retains the original plate and its
+# original cue, with the same executable and production title ID.
 case "${FT_STATIC_BANNER:-0}" in
-  0) bannertool makebanner -ci app/banner.cgfx -a app/banner.wav -o "$B/app.bnr" > /dev/null ;;
+  0) bannertool makebanner -ci app/r4.cgfx -a app/r4.wav -o "$B/app.bnr" > /dev/null ;;
   1) bannertool makebanner -i app/banner.png -a app/banner.wav -o "$B/app.bnr" > /dev/null ;;
   *) echo "FT_STATIC_BANNER must be 0 or 1" >&2; exit 2 ;;
 esac

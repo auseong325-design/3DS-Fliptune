@@ -247,7 +247,9 @@ impl Voice {
 impl Music {
     /// Returns false when it is silent and nothing will come by itself.
     fn fill(&mut self, x: &mut [Frame]) -> bool {
-        let mut i = 0;
+        self.fill_from(x, 0)
+    }
+    fn fill_from(&mut self, x: &mut [Frame], mut i: usize) -> bool {
         while i < x.len() {
             let (turn, mode) = self.sh.wish();
             let room = (x.len() - i) as u32;
@@ -265,7 +267,11 @@ impl Music {
                     // Of the song before, if this one waits for more sound. And what follows may be named only after the end:
                     // nobody rings when its sound is there.
                     let ended = s.ended && s.turn == turn.max(self.turn) && !self.sh.follows();
-                    return self.silence(&mut x[i..]) || mode == Mode::Run && !ended;
+                    // A cut can arrive after play() committed a short prefix.
+                    // Clear the rest immediately, but never tell the device or
+                    // the tap that this entire block was silent.
+                    let falling = self.silence(&mut x[i..]);
+                    return i != 0 || falling || mode == Mode::Run && !ended;
                 }
                 Flow::Plays if turn > self.claimed || mode != Mode::Run => {
                     let n = self.look(self.fade).0;
@@ -544,6 +550,28 @@ impl Scene {
 #[cfg(test)]
 mod tests {
     use crate::tests::{all_of, track, Desk, Tape};
+    #[test]
+    fn hard_cut_partway_through_a_block_preserves_its_audible_prefix() {
+        // Repeat precisely the timing of a cut arriving between two trips
+        // around the render loop. The first track ends 130 frames into the block.
+        const END: usize = 130;
+        let mut d = Desk::new([(1, Tape { frames: END as u64, start: 0, ..Default::default() })]);
+        d.e.control.play(track(1), 0, true);
+        d.work();
+        let mut x = [[0.0; 2]; super::BLOCK];
+        assert!(d.e.voice.music.fill(&mut x[..END]));
+        assert_eq!(crate::tests::code(x[END - 1]), (1, END as u64 - 1));
+        d.e.control.cut();
+        let busy = d.e.voice.music.fill_from(&mut x, END);
+        d.e.voice.publish(busy);
+        assert!(busy, "a block containing music cannot be discarded as silence");
+        let mut heard = [[0.0; 2]; super::BLOCK];
+        assert_eq!(d.e.control.heard(&mut heard), super::BLOCK);
+        assert_eq!(crate::tests::code(heard[END - 1]), (1, END as u64 - 1));
+        assert!(heard[END..].iter().all(|&frame| frame == [0.0; 2]));
+        assert!(!d.e.voice.fill(&mut [[0; 2]; super::BLOCK]));
+    }
+
     #[test]
     fn listening_follows_the_output_across_tracks_and_ignores_silence_and_seeks() {
         let tapes =

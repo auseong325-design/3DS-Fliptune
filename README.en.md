@@ -4,7 +4,13 @@
 
 **1.1.27** · [Downloads](https://github.com/auseong325-design/3DS-Fliptune/releases) · [Guide](docs/GUIDE.en.md) · [Changes](CHANGELOG.md) · [한국어](README.md)
 
-A homebrew music player for the Nintendo 3DS that plays the songs on your SD card and keeps playing with the lid closed when headphones are in. The drawer holds toys to play with while you listen, along with photos, books and films. There are 28 themes, and the menus come in 58 languages.
+A homebrew music player for the Nintendo 3DS that plays the songs on your SD card and keeps playing with the lid closed when headphones are in. The drawer holds toys to play with while you listen, along with photos, books and films. The player has 36 themes, and the menus come in 58 languages.
+
+## Choose a download
+
+Get **`fliptune-3ds-1.1.27.zip`** from [Releases](https://github.com/auseong325-design/3DS-Fliptune/releases). The original 3DS, 3DS XL and 2DS recognize **374 music extensions**. New 3DS, New 3DS XL and New 2DS XL recognize **383**. See [formats and limits](docs/FORMATS.md#english) for companion files and playback conditions.
+
+For the optional Windows x64 app, extract all of **`fliptune-3ds-windows-1.1.27-x64.zip`** and open `Fliptune-3DS.exe`. Keep the `Support/` folder beside it.
 
 ![The cover on the upper screen, the song and its controls on the lower one](docs/images/en/play.png)
 
@@ -25,7 +31,7 @@ Under **Settings → Controls**, choose what happens when you unplug your headph
 
 ## Cover view and clocks
 
-During playback choose **Menu → Upper screen → Cover**. The square cover sits in the centre. Each of the 28 themes has new illustrations on either side, with the time, battery and volume beside the cover. Metro FM now has a single moon over the shelves and spectrogram. Several other themes have clearer spacing around the decorations.
+During playback choose **Menu → Upper screen → Cover**. The square cover sits in the centre. Each of the 36 themes has new illustrations on either side, with the time, battery and volume beside the cover. Metro FM now has a single moon over the shelves and spectrogram. Several other themes have clearer spacing around the decorations.
 
 Choose **Settings → Screen → Screen saver → Water clock** with or without a sleep timer. The upper glass starts at 60 each minute and releases a drop every second. A sleep timer shows the remaining time. When it finishes the same water clock returns to the time of day. The flip clock, water clock and analogue clock have newly drawn numerals.
 
@@ -50,7 +56,7 @@ In **Menu → Upper screen → Spectrogram**, the right edge is now. Each divisi
 
 See [the end of the guide](docs/GUIDE.en.md#files-it-opens) for extensions and files that need conversion. Some heavy files skip on an old 3DS or won't play there. When a file won't play, the app says why and goes on to the next song.
 
-The public build supports 289 audio extensions on New models and 287 on older models. For patent reasons, this build leaves out some decoders. HE-AAC files play but sound dull, because the treble is left out, and H.264 films play only on New models. [Formats](docs/FORMATS.md#public-and-full-builds) lists everything that is missing. The local `FT_CODECS=audio` option adds HE-AAC SBR and PS, WMA Pro and WMA Lossless. To build with every decoder, run `FT_CODECS=all bash build-app.sh`.
+The distribution plays the AAC-LC core of HE-AAC. High frequencies are reduced and HE-AAC v2 can sound mono. H.264 playback requires a compatible file and the video hardware of a New model. See [additional audio formats](docs/FORMATS.md#additional-3ds-audio-formats) for model and companion file requirements.
 
 ## The drawer
 
@@ -62,6 +68,8 @@ Tap **Drawer** at the top of the lower screen and a wooden drawer opens. In it a
 
 ## Installing
 
+All 36 themes are included. Choose Settings → Screen → Theme on the console or F6 on Windows. If an old setting opens a different theme, select it again once.
+
 You need a console with [Luma3DS](https://github.com/LumaTeam/Luma3DS). Pick one of the two files.
 
 - **To start it from the Homebrew Launcher**, copy `fliptune.3dsx` to `/3ds/fliptune/` on the card.
@@ -69,22 +77,15 @@ You need a console with [Luma3DS](https://github.com/LumaTeam/Luma3DS). Pick one
 
 Put an album in `Music` at the top of the card. Choose the cover and a song in **Library → Albums** and press A. When updating, keep the `/3ds/Fliptune` folder with your settings and drawer. The app doesn't need a DSP firmware dump (`dspfirm.cdc`).
 
-A preview ran on an original 3DS XL and a New 3DS XL on 26 December 2026. The final builds have only been tested on PC and in Azahar. The 2DS family is untested, and the `.cia` has only been tried in the emulator. Copy anything important from the card to a PC first.
+Earlier previews ran on an original 3DS XL and a New 3DS XL. This unified build has not yet been tested on hardware.
 
 Some installers show **1088 (1.4.0)** for the CIA. This keeps the update newer than earlier previews with the same title ID. The application displays **1.1.27**.
 
 ## Building
 
-Build on a Linux filesystem, including under WSL. For a fresh clone, follow `BUILD.md` from the root for the exact versions and setup commands. You need devkitARM, libctru 2.7.0, citro3d, zlib for 3DS and the Rust version named in [rust-toolchain.toml](rust-toolchain.toml). Also check out the [libctru](https://github.com/devkitPro/libctru) 2.7.0 source in `~/ctr/libctru`. The build reads `~/ctr/libctru/libctru/source/services/csnd.c`. Check out [OpenDSP](https://github.com/Cellenseres/OpenDSP) at commit `7302b7a` into `~/ctr/opendsp` and run `make` once in its `library` folder.
+Use **`fliptune-3ds-1.1.27-source.zip`** from [Releases](https://github.com/auseong325-design/3DS-Fliptune/releases) for the console build with its offline inputs. Extract the complete ZIP on a Linux filesystem, including under WSL. Follow the top-level `BUILD.md` to prepare the toolchain. In `w/fliptune/` run `FT_CODECS=free bash tools/rebuild.sh`. It writes `dist/fliptune.3dsx` and `dist/fliptune.cia`.
 
-```sh
-bash codec/fetch.sh        # sources of the decoders
-./build-app.sh             # dist/fliptune.3dsx
-bash tools/cia/get.sh      # the programs that pack a .cia, once
-./build-app.sh cia         # dist/fliptune.cia as well
-```
-
-`cargo test` runs on the PC. Most developer documents are in Korean, including [ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the sources fit together, and [tools/emu](tools/emu/README.md) how to run the app in an emulator. [probe](probe/README.md) is the small app that measured what the consoles can do before the player was written.
+For a Git clone, use `BUILD.md` at the repository root. The Windows app has a separate **`fliptune-3ds-windows-1.1.27-source.zip`**. See also the [architecture](docs/ARCHITECTURE.md) and [emulator guide](tools/emu/README.md).
 
 ## License
 

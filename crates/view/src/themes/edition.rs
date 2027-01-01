@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Shared typesetting and controls for the two 2027 editions. The plates,
+// Shared typesetting and controls for the keepsakes and desktop editions. The plates,
 // moving subjects and type placement live in their respective modules.
 use crate::{
     art,
@@ -19,6 +19,18 @@ pub fn make() -> Option<Box<dyn Theme>> {
 }
 
 const PALE: Rgba = Rgba::hex(0xfff9e8);
+// Tab lettering is chosen for a textured button. Flat badges and the
+// alphabet strip have their own background, sometimes the opposite tone.
+const fn on_solid(bg: Rgba) -> Rgba {
+    let [r, g, b, _] = bg.0;
+    if 299 * r as u32 + 587 * g as u32 + 114 * b as u32 >= 145_000 {
+        Rgba::hex(0x122338)
+    } else {
+        Rgba::hex(0xffffff)
+    }
+}
+// These three palettes invert the paper when a row is selected.
+const INVERT_ROW: bool = matches!(GROUP, art::CANYON | art::KOI | art::CATCHER);
 const RIM: Rim = [0.0; 4];
 
 const PLACES: Places = Places {
@@ -93,7 +105,7 @@ impl Keepsake {
             Front::Kind(Kind::Song(_)) => &a::DOT,
             Front::Kind(_) => &a::K_FOLDER,
         };
-        put(p.list, s, x, y, if f == Front::Plays { LIVE } else { c });
+        put(p.list, s, x, y, c);
     }
 }
 
@@ -125,12 +137,18 @@ impl Theme for Keepsake {
     }
     fn tabs(&mut self, p: &mut Pen, names: [&str; 5], now: usize, feel: [Feel; 5]) {
         for (i, r) in at::TABS.iter().enumerate() {
-            let (s, c) = match (i == now, feel[i].down) {
-                (true, _) => (&a::TAB_ON, SELECTED),
-                (_, true) => (&a::TAB_DOWN, NOTE),
-                _ => (&a::TAB, NOTE),
+            let s = if i == now {
+                &a::TAB_ON
+            } else if feel[i].down {
+                &a::TAB_DOWN
+            } else {
+                &a::TAB
             };
             p.list.sprite(s, r.x, 0.0, Rgba::WHITE, 0.0);
+        }
+        // The five labels stay inside their own tabs, so the backgrounds can share one draw.
+        for (i, r) in at::TABS.iter().enumerate() {
+            let c = if i == now { SELECTED } else { NOTE };
             let fonts: &[Font] =
                 if i == now { &[Font::Bold, Font::Body, Font::Small] } else { &[Font::Body, Font::Small] };
             kit::tab(p.list, p.letters, fonts, Rect::new(r.x + 3.0, 4.0, 58.0, 22.0), c, names[i]);
@@ -176,7 +194,8 @@ impl Theme for Keepsake {
             put(p.list, button, x, y, Rgba::WHITE);
             // a triangle looks right a little further to its point
             let x = if sign == &a::S_PLAY { x + 2.0 } else { x };
-            put(p.list, sign, x, y + f.down as u32 as f32, if f.off { PALE.fade(0.44) } else { PALE });
+            let ink = if GROUP == art::SEVEN && i != 1 { Rgba::hex(0x19528c) } else { SYMBOL };
+            put(p.list, sign, x, y + f.down as u32 as f32, if f.off { ink.fade(0.44) } else { ink });
         }
     }
     fn small(&mut self, p: &mut Pen, at: Rect, text: &str, value: Option<&str>, feel: Feel) {
@@ -220,30 +239,47 @@ impl Theme for Keepsake {
         let carried = p.page == Page::Queue && feel.down && feel.t > 0.0;
         let r = Rect { h: at.h - 1.0, ..at };
         bar(p.list, Rect::new(at.x + 4.0, at.y + at.h - 1.0, at.w - 8.0, 1.0), RULE);
-        if feel.chosen || carried {
-            bar(p.list, r, FOCUS.fade(0.70 + 0.3 * ease(feel.t)));
-            bar(p.list, Rect::new(r.x, r.y, 2.0, r.h), LIVE);
+        let focused = feel.chosen || carried;
+        let inverse = focused && INVERT_ROW;
+        let accent = if !inverse {
+            LIVE
+        } else if GROUP == art::CANYON {
+            Rgba::hex(0x7a301b)
+        } else {
+            Rgba::hex(0xffe494)
+        };
+        if focused {
+            let opacity = if inverse { 0.96 + 0.04 * ease(feel.t) } else { 0.70 + 0.30 * ease(feel.t) };
+            bar(p.list, r, FOCUS.fade(opacity));
+            bar(p.list, Rect::new(r.x, r.y, 2.0, r.h), accent);
         } else if feel.down {
             bar(p.list, r, RULE);
         }
         let x = build::row(p, at, row, push, &SHAPE);
         let faint = row.broken || row.past;
-        let (c, note) = if faint { (FAINT, FAINT) } else { (INK, NOTE) };
-        self.sign(p, x.front, x.sign, note);
+        let (c, note) = if inverse {
+            (SELECTED, SELECTED)
+        } else if faint && !focused {
+            (FAINT, FAINT)
+        } else {
+            (INK, NOTE)
+        };
+        self.sign(p, x.front, x.sign, if x.front == Front::Plays { accent } else { note });
         name(p, x.font, x.name, Align::Left, c, x.text);
         if let Some(r) = x.note {
-            label(p, Font::Body, r, Align::Left, if faint { FAINT } else { NOTE }, row.note);
+            label(p, Font::Body, r, Align::Left, note, row.note);
         }
         label(p, x.font, x.tail, Align::Left, note, &x.right);
         if let Some((x, y)) = x.star {
-            put(p.list, &a::STAR_ROW, x, y, LIVE);
+            put(p.list, &a::STAR_ROW, x, y, accent);
         }
         if let Some(r) = x.next {
-            bar(p.list, r, INK);
-            label(p, Font::Body, r, Align::Middle, PALE, p.words.next);
+            let badge = if inverse { SELECTED } else { INK };
+            bar(p.list, r, badge);
+            label(p, Font::Body, r, Align::Middle, on_solid(badge), p.words.next);
         }
         if let Some((x, y)) = x.grip {
-            put(p.list, &a::GRIP, x, y, NOTE);
+            put(p.list, &a::GRIP, x, y, note);
         }
         if let Some(t) = push {
             let text = if t.feel.on { p.words.pushed } else { p.words.push };
@@ -271,7 +307,7 @@ impl Theme for Keepsake {
                 bar(p.list, Rect::new(r.x, y - 5.0, r.w, 10.0), LIVE);
             }
             let line = Rect::new(r.x, y - 5.0, r.w, 10.0);
-            label(p, Font::Small, line, Align::Middle, if here { SELECTED } else { INK }, s);
+            label(p, Font::Small, line, Align::Middle, if here { on_solid(LIVE) } else { INK }, s);
         }
         join(p.list, from);
     }
@@ -429,11 +465,12 @@ impl Theme for Keepsake {
         join(p.list, from);
     }
     fn fact(&mut self, p: &mut Pen, at: Rect, text: &str, value: &str) {
-        let f = p.font();
+        let (from, f) = (p.list.cmds.len(), p.font());
         bar(p.list, Rect::new(at.x + 4.0, at.y + at.h - 1.0, at.w - 8.0, 1.0), RULE);
         let w = (p.letters.width(f, text) as f32 + 1.0).min(at.w * 0.45);
         label(p, f, Rect::new(at.x + 8.0, at.y, w, at.h), Align::Left, NOTE, text);
         name(p, f, Rect::new(at.x + 18.0 + w, at.y, at.w - 26.0 - w, at.h), Align::Right, INK, value);
+        join(p.list, from);
     }
     fn note(&mut self, p: &mut Pen, text: &str, t: f32) {
         let (r, clip) = build::note(p, text, 23.0, t);
@@ -445,13 +482,13 @@ impl Theme for Keepsake {
     fn status(&mut self, p: &mut Pen, s: &Status) {
         let c = build::status(p, s, Font::Body, 390.0, &SIGNS);
         let line = |x: f32, w: f32| Rect::new(x, 5.0, w, 16.0);
-        label(p, Font::Body, line(10.0, 50.0), Align::Left, PALE, &c.clock);
+        label(p, Font::Body, line(10.0, 50.0), Align::Left, STATUS, &c.clock);
         if let Some(s) = &c.reading {
-            label(p, Font::Body, line(56.0, 150.0), Align::Left, PALE, s);
+            label(p, Font::Body, line(56.0, 150.0), Align::Left, STATUS, s);
         }
         let mut sign = |s, x: Option<f32>| {
             if let Some(x) = x {
-                p.list.sprite(s, x, 8.0, PALE, 0.0);
+                p.list.sprite(s, x, 8.0, STATUS, 0.0);
             }
         };
         sign(&a::BATTERY, Some(c.battery));
@@ -462,11 +499,11 @@ impl Theme for Keepsake {
             bar(
                 p.list,
                 Rect::new(c.battery + 2.0 + 3.0 * i as f32, 10.0, 2.0, 5.0),
-                if c.low { Rgba::hex(0xff916d) } else { PALE },
+                if c.low { Rgba::hex(0xff916d) } else { STATUS },
             );
         }
         let w = p.letters.width(Font::Body, &c.minutes.1) as f32 + 1.0;
-        label(p, Font::Body, line(c.minutes.0, w), Align::Left, PALE, &c.minutes.1);
+        label(p, Font::Body, line(c.minutes.0, w), Align::Left, STATUS, &c.minutes.1);
     }
     fn lyrics(&mut self, p: &mut Pen, lines: [&str; 3], t: f32) {
         let r = Rect::new(6.0, 162.0, 388.0, 74.0);
@@ -584,7 +621,7 @@ impl Keepsake {
 /// The upper screen while a song plays: the cover in a frame, the names beside it, and a light that follows the loudness.
 
 /// All travel is integrated from the audio UI's time step. A seek, a low
-/// update rate or a change of song cannot teleport a boat or the train.
+/// update rate or a change of song cannot teleport the moving highlights.
 /// The period is exactly divisible by every animation loop.
 #[derive(Default)]
 struct Above {
@@ -607,7 +644,14 @@ impl Scene for Above {
 
     fn draw(&mut self, m: &Moment, l: &mut List, t: &mut Type) {
         l.blend(Blend::Solid);
-        l.sprite(&a::WALL, -8.0, 0.0, Rgba::WHITE, 1.0);
+        // Each eye samples at most 3.5 px into the eight-point bleed.
+        let depth = match GROUP {
+            art::CANYON => 7.0,
+            art::KOI => 5.0,
+            art::CATCHER => 6.0,
+            _ => 1.0,
+        };
+        l.sprite(&a::WALL, -8.0, 0.0, Rgba::WHITE, depth);
         l.blend(Blend::Alpha);
         landscape(l, self.seconds);
         let stage = &mut self.stage;

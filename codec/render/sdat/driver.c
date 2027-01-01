@@ -175,7 +175,7 @@ void nds_start(nds_player_t *p, const nds_song_t *song)
     nds_state_t *s = &p->s;
     memset(s, 0, sizeof(*s));
     p->song = song;
-    p->waits = false;
+    p->waits = p->missing = p->sounded = p->truncated = false;
     p->work = 0;
     s->random = 0x12345678;
     s->tempo = 120;
@@ -183,12 +183,13 @@ void nds_start(nds_player_t *p, const nds_song_t *song)
     s->volume = 127;
     for (int i = 0; i < 32; i++) s->vars[i] = -1;
     for (int i = 0; i < NDS_VOICES; i++) s->voice[i].track = -1, s->voice[i].level = -32768;
-    open_track(s, 0, 0);
+    open_track(s, 0, song->entry);
 }
 
 static unsigned byte(nds_player_t *p, nds_track_t *t)
 {
     if (t->pos < p->song->seq_size) return p->song->seq[t->pos++];
+    p->truncated = true;
     t->active = false;      // Closed by run_track
     return 0;
 }
@@ -234,9 +235,14 @@ static void note(nds_player_t *p, nds_track_t *t, int key, unsigned velocity, in
         nds_region_t r;
         if (!nds_region(p->song, t->program, key, &r)) return;
         const nds_waves_t *from = r.type == NDS_WAVE ? &p->song->waves[r.archive & 3] : NULL;
-        if (from && r.wave >= from->count) return;
+        if (from && r.wave >= from->count)
+        {
+            if (p->dry) p->missing = true;
+            return;
+        }
         if (p->dry)
         {
+            p->sounded = true;
             if (from) from->used[r.wave >> 3] |= 1 << (r.wave & 7);
             return;
         }

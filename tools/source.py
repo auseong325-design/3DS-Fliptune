@@ -44,9 +44,9 @@ def project(path):
             return False
         # Keep workspace members, build gates, data generators and licence records.
         return (len(path.parts) == 2 and path.suffix in {".py", ".sh", ".tsv", ".txt"} or
-                leaf in "art soft desk hostile ears songs chip pages cia waits emu".split()
+                leaf in "art soft desk hostile ears songs chip pages cia waits emu codecs".split()
                 or name == "tools/clips/Cargo.lock")
-    if name in {"crates/video/tests/made/mod.rs", "crates/books/tests/data/hwp-copy.hwp",
+    if name in {"crates/media/src/stream/bank/nw/tests/jaudio.rs", "crates/video/tests/made/mod.rs", "crates/books/tests/data/hwp-copy.hwp",
                 "crates/books/tests/data/hwp-password.hwp"}:
         return True
     if group == "crates":

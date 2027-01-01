@@ -16,21 +16,29 @@ pub mod adts;
 mod ape;
 pub mod apev2;
 pub mod asf;
+mod atari;
 mod chapters;
 mod chips;
 pub mod cue;
 pub mod disc;
+mod dosfm;
 mod dsd;
+mod dst;
 mod even;
 pub mod field;
 pub mod film;
 pub mod flac;
 mod flow;
+mod framed;
 mod frames;
 pub mod id3;
+mod latm;
+mod lc3;
 #[cfg(test)]
 mod made;
+mod mhas;
 pub mod mka;
+mod mobilescore;
 mod more;
 pub mod mp3;
 pub mod mp4;
@@ -41,22 +49,27 @@ mod old;
 pub mod packed;
 pub mod pcm;
 mod phone;
+mod portable;
 mod quick;
 #[cfg(test)]
 mod rare;
 mod real;
 pub mod render;
+mod ring;
 mod sdat;
 mod second;
 mod sony;
 pub mod stream;
 mod tak;
 mod tta;
+mod txtp;
 mod umx;
+mod usac;
 pub mod vorbis_comment;
 pub mod wav;
 mod wavpack;
 mod work;
+mod xll;
 mod xma;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -154,6 +167,11 @@ pub enum Codec {
     Snd1,
     Imc,
     Iac,
+    /// Length-prefixed LC3 or LC3plus frames. Existing identifiers stay unchanged.
+    Lc3 = 84,
+    Usac = 85,
+    Xll = 86,
+    Mpegh = 87,
 }
 pub const ALL_CODECS: bool = cfg!(ft_all_codecs);
 /// HE-AAC (including Parametric Stereo) and WMA Pro/Lossless in the two local editions.
@@ -165,7 +183,7 @@ impl Codec {
         use Codec::*;
         match self {
             WmaPro | WmaLossless => EXTENDED_AUDIO,
-            Eac3 | Atrac9 | Xma1 | Xma2 | Als => ALL_CODECS,
+            Eac3 | Atrac9 | Xma1 | Xma2 | Als | Lc3 | Usac | Xll | Mpegh => ALL_CODECS,
             _ => true,
         }
     }
@@ -175,7 +193,7 @@ impl Codec {
     }
 
     /// All of them, so that a number kept in a file finds its codec again. New ones belong here too.
-    pub const ALL: [Codec; 81] = {
+    pub const ALL: [Codec; 85] = {
         use Codec::*;
         [
             Mp3,
@@ -259,6 +277,10 @@ impl Codec {
             Snd1,
             Imc,
             Iac,
+            Lc3,
+            Usac,
+            Xll,
+            Mpegh,
         ]
     };
 }
@@ -323,6 +345,13 @@ pub struct Study {
 /// Packets of one song, in order.
 pub trait Demux: Send {
     fn stream(&self) -> &Stream;
+    /// Before the first read, use the complete original recording without the automatic repeat or fade.
+    fn single_pass(&mut self) -> Res<()> {
+        if self.stream().loop_points().is_some() {
+            return Err(Error::Unsupported("single pass"));
+        }
+        Ok(())
+    }
     /// The next packet into `out`, which has room for `packet_bytes`. `None` at the end. Damaged places are stepped over
     /// where the format allows it; `at` of the next packet tells how much is missing.
     fn next(&mut self, out: &mut [u8]) -> Res<Option<Packet>>;
@@ -346,6 +375,14 @@ pub fn open(src: Box<dyn Source>, name: &str) -> Res<Box<dyn Demux>> {
 }
 /// The same for somebody who can also open the files that lie beside the song: some computed music wants them.
 pub fn open_with(src: Box<dyn Source>, name: &str, beside: Option<Arc<dyn render::Beside>>) -> Res<Box<dyn Demux>> {
+    if let Some((path, n)) = render::split(name) {
+        if txtp::known(path) {
+            if n > 1 {
+                return Err(Error::Bad("song number"));
+            }
+            return txtp::open(src, path, beside);
+        }
+    }
     let song = demux(src, name, beside)?;
     song.stream().codec.require()?;
     Ok(song)
@@ -359,6 +396,47 @@ fn demux(mut src: Box<dyn Source>, name: &str, beside: Option<Arc<dyn render::Be
     let n = src.read_at(0, &mut head)?;
     let head = &head[..n];
     if let Some((path, num)) = render::split(name) {
+        if path.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("wvc")) {
+            return Err(Error::Unsupported("WVC companion"));
+        }
+        if ring::known(path) {
+            if num > 1 {
+                return Err(Error::Bad("song number"));
+            }
+            return ring::open(src, path);
+        }
+        if mhas::known(path) {
+            Codec::Mpegh.require()?;
+            if num > 1 {
+                return Err(Error::Bad("song number"));
+            }
+            return mhas::open(src, beside);
+        }
+        if lc3::known(path) {
+            if num > 1 {
+                return Err(Error::Bad("song number"));
+            }
+            return lc3::open(src, beside);
+        }
+        if latm::known(path, head) {
+            if num > 1 {
+                return Err(Error::Bad("song number"));
+            }
+            return latm::open(src, beside);
+        }
+        if mobilescore::known(&mut *src, path)? {
+            if num > 1 {
+                return Err(Error::Bad("song number"));
+            }
+            return mobilescore::open(src, path, beside);
+        }
+        if let Some(form) = portable::detect(path, head) {
+            if num > 1 {
+                return Err(Error::Bad("song number"));
+            }
+            let (t, reader) = form.track(&mut *src, None)?;
+            return Ok(second::owned(src, t, reader));
+        }
         if stream::bank::known(head, path) {
             return stream::bank::open(src, path, num, beside.as_deref());
         }
@@ -385,6 +463,9 @@ fn demux(mut src: Box<dyn Source>, name: &str, beside: Option<Arc<dyn render::Be
         if kind == render::ARCHIVE {
             let songs = sdat::Songs::read(&mut *src, false)?;
             let one = songs.as_ref().and_then(|s| s.all.get(song.max(1) as usize - 1));
+            if songs.is_some() && one.is_none() {
+                return Err(Error::Missing);
+            }
             if let Some((at, len)) = one.and_then(|s| s.stream) {
                 return stream::open_track(Box::new(sdat::Part { src, at, len }), 0);
             }
@@ -402,13 +483,24 @@ fn demux(mut src: Box<dyn Source>, name: &str, beside: Option<Arc<dyn render::Be
     if piece > 1 {
         return stream::open_track(src, u8::try_from(piece - 1).map_err(|_| Error::Bad("song number"))?);
     }
+    if ALL_CODECS
+        && head.starts_with(b"wvpk")
+        && name.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("wv"))
+    {
+        if let Some(b) = beside.as_deref() {
+            return wavpack::open(src, name, b);
+        }
+    }
+    if ALL_CODECS && xll::candidate(head) {
+        return xll::open(src, beside.as_deref());
+    }
     if second::known(head, name) {
         return Ok(stream::pair::join(second::open(src, name)?, name, beside.as_deref()));
     }
     match sniff(head) {
         Some(Form::Flac) => flac::open(src, name),
         Some(Form::Ogg) => ogg::open(src, name),
-        Some(Form::Mp4) => mp4::open(src, name),
+        Some(Form::Mp4) => mp4::open(src, beside.as_deref().is_none_or(|b| b.new_console())),
         Some(Form::Wav) => wav::open(src, name),
         Some(Form::Mka) => mka::open(src, name),
         None => frames::open(src, name),
@@ -433,7 +525,37 @@ pub fn probe_with(
     if packed::is(name) {
         return packed::probe(src, name);
     }
+    let (plain, number) = render::split(name).unwrap_or((name, 0));
+    if txtp::known(plain) {
+        if number > 1 {
+            return Err(Error::Bad("song number"));
+        }
+        return txtp::probe(src, plain, nearby, beside);
+    }
     let mut src = Kept::new(src)?;
+    if plain.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("wvc")) {
+        return Err(Error::Unsupported("WVC companion"));
+    }
+    if ring::known(plain) {
+        return ring::probe(&mut src, plain);
+    }
+    if ALL_CODECS && mhas::known(plain) {
+        return mhas::probe(&mut src);
+    }
+    if lc3::known(plain) {
+        return lc3::probe(&mut src);
+    }
+    if latm::known(plain, &src.head) {
+        return latm::probe(&mut src);
+    }
+    if mobilescore::known(&mut src, plain)? {
+        return mobilescore::probe(&mut src, plain);
+    }
+    if let Some(form) = portable::detect(plain, &src.head) {
+        let mut info = Info::default();
+        let (t, _) = form.track(&mut src, Some(&mut info))?;
+        return Ok(second::told(&t, src.len(), info));
+    }
     if stream::bank::known(&src.head, name) {
         return stream::bank::probe(&mut src, name, beside);
     }
@@ -478,14 +600,28 @@ pub fn playable(ext: &str) -> bool {
     !omitted(ext) && song_ending(ext)
 }
 fn omitted(ext: &str) -> bool {
-    !ALL_CODECS && matches!(ext, "at9" | "xma" | "eac3" | "ec3")
+    !ALL_CODECS && matches!(ext, "at9" | "xma" | "eac3" | "ec3" | "lc3" | "lc3plus" | "mhas" | "mha")
+}
+/// A New-only ending is distinct from a New-only profile of a common format.
+pub fn new_ending(ext: &str) -> bool {
+    render::new_ending(ext) || ext.eq_ignore_ascii_case("mhas") || ext.eq_ignore_ascii_case("mha")
+}
+/// Short files in these formats are often complete tracks, including untagged
+/// phone recordings and ringtones. Do not treat their directory as game assets.
+pub fn short_track(ext: &str) -> bool {
+    new_ending(ext)
+        || ring::ending(ext)
+        || ["mmf", "mld", "mfi", "lc3", "lc3plus", "3gp", "3ga", "3g2", "txtp"]
+            .iter()
+            .any(|e| ext.eq_ignore_ascii_case(e))
 }
 /// Keep addresses, including the numbers inside archives, the same in both builds.
 #[rustfmt::skip]
 pub fn song_ending(ext: &str) -> bool {
     matches!(
         ext,
-        "mp3" | "mp2" | "mp1" | "mpa" | "m2a" | "m1a" | "aac" | "adts" | "alac" | "m4a" | "m4b" | "m4r" | "mp4" | "mov"
+        "mp3" | "mp2" | "mp1" | "mpa" | "m2a" | "m1a" | "aac" | "adts" | "alac" | "m4a" | "m4b" | "m4r" | "mp4" | "mov" | "3ga" | "3gp" | "3g2" | "dfpwm" | "txtp" | "mmf" | "mld" | "mfi" | "latm" | "loas" | "lc3" | "lc3plus" | "mhas" | "mha"
+            | "rtttl" | "rttl" | "rtx" | "imy" | "imelody" | "emy" | "ott"
             | "flac" | "ogg" | "oga" | "opus" | "wav" | "wave" | "aif" | "aiff" | "aifc" | "mka" | "mkv" | "webm" | "weba"
     )
         || second::playable(ext) || stream::bank::playable(ext)
@@ -666,6 +802,13 @@ pub struct Piece {
 
 /// The filter of the player that turns DSD into PCM is late by so many frames of 88.2 kHz: `Stream::start` of such a file.
 pub const DSD_DELAY: u32 = 6;
+/// DSD time is counted in bytes per channel, not in output PCM frames.
+pub fn valid_rate(codec: Codec, rate: u32) -> bool {
+    (1..=768_000).contains(&rate)
+        || ALL_CODECS
+            && matches!(codec, Codec::DsdLsbfPlanar | Codec::DsdMsbfPlanar | Codec::DsdMsbf)
+            && matches!(rate, 1_411_200 | 2_822_400)
+}
 
 /// One complete MPEG audio or ADTS frame in a video stream.
 /// Returns codec, byte count, sampling rate, channel count and decoded frame count.

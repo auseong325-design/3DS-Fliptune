@@ -5,6 +5,13 @@ from shelf import *
 
 # Chassis, trim, shadow, plated edge, field, grille, channel A, B, over, legends
 PROFILES = {
+ 'canyon':     '0 204848 122F30 E9BC6A 143132 395950 90C9A0 FFB954 F37732 FFF0CB',
+ 'koi':        '1 EEECD5 3B6758 D5B979 FFF8E5 D4DFC3 137462 A03E2F C18026 143E3C',
+ 'catcher':    '0 BCB9F2 534875 FFF5FF F9F3FF C5C2EB 373BB1 C52D69 DC783F 3B335F',
+ 'seven':      '1 D9EEFC 42729E FFFFFF F5FBFF B5CFE6 245C92 03955D F0A732 143D63',
+ 'snowleo':    '0 2B2B34 090911 9898A9 101018 2E3444 62AEFF B99AF4 FFF8FA DFEFF9',
+ 'aero':       '0 103859 021532 A4E5FF 061A2F 164675 16C7ED 85DD42 FBCA4D E7FAFF',
+ 'leopard':    '1 C3CAD2 535C69 FFFFFF EAF0F9 BFCFDF 283E5A 1A72C9 D34539 21344A',
  'shop':       '0 C68C51 452511 FFE3AC 1E1714 463428 FCB344 F68C28 FAE7AE FFDA94',
  'lagoon':     '2 B5E3E7 16628C FFFFFB E3F9F9 B3DEDD 136A98 189389 F6903D 154D71',
  'book':       '2 E7DBC0 835941 FFFBE2 F9F0D8 DCCFAD 25686C AD4C35 E19B33 583C32',
@@ -43,8 +50,8 @@ def instrument(t):
     kind,(body,dark,rim,field,grid,a,b,hi,ink)=profile(t)
     p=Print(sum(ord(x)*(i+2) for i,x in enumerate(t))+216)
     p.grad(-8,0,416,240,[dark,tint(body,rim,.34),body,tint(body,dark,.14),body,tint(body,dark,.37)])
-    metal=t in ('silver','studio','ion','wheel','wheelblack','matrix','tape','amp')
-    clean=t in ('wheel','wheelblack','matte','luna')
+    metal=t in ('leopard','silver','studio','ion','wheel','wheelblack','matrix','tape','amp')
+    clean=t in ('canyon','koi','catcher','aero','leopard','seven','snowleo','wheel','wheelblack','matte','luna')
     grain=(1.5,1.75 if metal else 0,0)
     accent=tint(dark,rim,.48)
     def groove(x,y,w,h,r=3):
@@ -114,6 +121,69 @@ def instrument(t):
         p.edge(9,29,382,200,dark,accent,rim,6)
         p.rect(13,32,374,195,field,4)
         p.rail(233,[accent,body,rim],7)
+    elif t=='canyon':
+        p.edge(7,26,386,202,dark,body,rim,9)
+        pins(13,33,373,187)
+        for j in range(18):
+            x=28+j*20
+            p.poly([(x,154),(x+5,158),(x,162),(x-5,158)],0xBC844C)
+        p.rail(231,[dark,0xBE5D31,0xF3AB51,dark],9)
+    elif t=='koi':
+        p.grad(-8,23,416,217,[0x155859,0x268F7E,0x11434B])
+        p.edge(9,27,382,196,dark,body,rim,11)
+        p.seam(95,0xC3B487,rim)
+        for x in range(4,421,37):
+            p.arc(x,237,17,6,190,342,0x79B594,1)
+            p.arc(x+4,237,24,9,182,351,0x7ED4AE,.7)
+    elif t=='catcher':
+        p.grad(-8,23,416,217,[0x8773CD,0xAF8BE0,0x955CCD])
+        p.edge(7,26,386,199,dark,body,rim,13)
+        p.seam(157,0x927CBD,0xEDDBFF)
+        for i in range(25):
+            x=7+i*16
+            p.dot(x,232,4,0x554079)
+            p.dot(x,232,3,[0xFFFF99,0xFF91BD,0x72F6FE][i%3])
+    elif t=='seven':
+        p.grad(-8,24,416,216,[0xA8D9FD,0x8DC3E5,0x649FCE,0x2367A7])
+        p.edge(8,27,384,194,0x325F8D,0xF2F9FF,0xD4F5FF,7)
+        p.seam(95,0xC2D5E8,rim)
+        p.rail(223,[0xD7E8F7,0x639DCF,0x326C9C,0x12548B],17)
+        for i in range(4):
+            x=30+19*i
+            p.rect(x,224,17,15,0x8BB4CD,2)
+            p.dot(x+8,231,5,[0x05A8F3,0xFCD75A,0xF18921,0x294D91][i])
+        p.dot(14,231,7,0x0E5192)
+        p.light(14,234,6,0x7AE3FD,230)
+    elif t=='snowleo':
+        p.fill(0x140C2C,0x603872,0x28215D)
+        p.stars(124,25,238,0xF2F0FF)
+        p.edge(6,26,388,198,dark,body,rim,10)
+        p.seam(156,dark,rim)
+        for x,col in [(23,0xFF4232),(33,0xFFBC21),(43,0x79C641)]:
+            p.dot(x,156,3.9,0x101016)
+            p.dot(x,156,3.3,col)
+            p.dot(x,155,1.5,0xF8F4FF)
+    elif t=='aero':
+        p.fill(0x114B62,0x4AAB97,0x082E56)
+        p.edge(6,26,388,197,dark,body,rim,7)
+        p.rail(152,[0x081C2F,0x9FDDF8,0x317DAE,0x174267,0x061E37],10)
+        p.rail(225,[0x627E8B,0x243849,0x04172B,0x213849],15)
+        for x in (29,64,99):
+            p.rect(x,227,30,11,0x46759A,2)
+            p.rect(x+1,228,28,4,0x88C6DA,1)
+        p.dot(12,231,9,0x194375)
+        p.light(12,235,6,0x2BD5F2,150)
+    elif t=='leopard':
+        p.grad(-8,23,416,217,[0xCCCACD,0xAAAEB5,0xE8EBED,0xA6A7AD,0x93969B])
+        p.edge(9,29,382,193,0x585C64,0xD2D5DA,0xF6FAFF,5)
+        p.seam(95,dark,rim)
+        for x,col in [(16,0xEE4536),(29,0xFFBD26),(42,0x65BE45)]:
+            p.dot(x,231,5,0x48474D)
+            p.dot(x,231,4.3,col)
+            p.dot(x,229,2.1,0xFFF0DF)
+        p.slot(310,228,75,6,0x7B8392,dark,rim,3)
+        p.rect(311,229,50,3,0x3B93F6,1)
+        p.dot(361,231,4,0xF4F8FF)
     elif t=='jukebox':
         SETS[t](p)
         p.rect(4,31,392,199,0x561D27,9)

@@ -510,8 +510,7 @@ fn head<S: Source>(p: &mut Packets<S>, mut at: u64, tags: &mut Tags) -> Res<Head
             vorbis(&id, &setup, &mut stream)?
         }
         0x7F if id.len() >= 51 && id[9..13] == *b"fLaC" => {
-            let mut h = flac::Head::read(&id[17..])?;
-            h.block = if h.block == 0 { 65535 } else { h.block };
+            let h = flac::Head::in_container(&id[17..])?;
             stream = Stream { frames: None, ..h.stream() };
             loop {
                 // Headers go on until the last one says so.
@@ -519,7 +518,14 @@ fn head<S: Source>(p: &mut Packets<S>, mut at: u64, tags: &mut Tags) -> Res<Head
                 p.read(&mut b)?;
                 match b[0] & 0x7F {
                     4 => _ = vorbis_comment::read(p, tags),
-                    6 => picture(p, tags)?,
+                    6 => {
+                        let length = u32::from_be_bytes([0, b[1], b[2], b[3]]);
+                        // An invalid picture is local to this packet. Let the next
+                        // tag, or the audio after the last header, remain usable.
+                        if let Err(e @ Error::Io(_)) = picture(p, length, tags) {
+                            return Err(e);
+                        }
+                    }
                     _ => {}
                 }
                 if b[0] & 0x80 != 0 {
@@ -541,19 +547,20 @@ fn head<S: Source>(p: &mut Packets<S>, mut at: u64, tags: &mut Tags) -> Res<Head
     Ok(Head { kind, stream, group })
 }
 /// A FLAC picture block inside the pages.
-fn picture<S: Source>(p: &mut Packets<S>, tags: &mut Tags) -> Res<()> {
-    let mut number = |skip: u32| {
-        let mut b = [0; 4];
-        p.skip(skip)?;
-        p.read(&mut b)?;
-        Ok(u32::from_be_bytes(b))
-    };
-    let kind = number(0)?;
-    let text = number(0)?;
-    let text = number(text)?;
-    let len = number(text.saturating_add(16))?;
-    if len > 0 {
-        let at = p.here()?;
+fn picture<S: Source>(p: &mut Packets<S>, length: u32, tags: &mut Tags) -> Res<()> {
+    let mut cursor = 0;
+    let (kind, _, len) = vorbis_comment::picture_header(0, length as u64, |offset, out| {
+        p.skip(offset.checked_sub(cursor).ok_or(Error::Short)? as u32)?;
+        p.read(out)?;
+        cursor = offset + out.len() as u64;
+        Ok(())
+    })?;
+    let at = p.here()?;
+    let mut signature = [0; 8];
+    p.read(&mut signature)?;
+    if vorbis_comment::looks_like_art(&signature) {
+        // Check the packet really has the advertised bytes before ranking it.
+        p.skip(len - 8)?;
         tags.picture(Place { at, len, kind: Wrapping::Ogg }, kind);
     }
     Ok(())
@@ -672,7 +679,8 @@ impl<S: Source> Ogg<S> {
         // Vorbis may begin before 0. What lies there is not meant to be heard.
         let skip = if matches!(self.kind, Kind::Vorbis { .. }) { (-zero).max(0) } else { skip as i64 };
         let from = self.links.last().map_or(skip, |l| l.to);
-        let (base, shift) = (from - skip, from - skip - zero);
+        let base = from - skip;
+        let shift = base.checked_sub(zero).ok_or(Error::Bad("Ogg position"))?;
         let to = granule.map_or(i64::MAX, |g| g.saturating_add(shift).max(from));
         self.links.push(Link { serial: self.p.serial, page, lace, end: self.p.end, base, from, to, shift });
         Ok(chained && to < i64::MAX)
@@ -737,11 +745,14 @@ impl<S: Source> Ogg<S> {
                 let (mut sum, mut before) = (n as i64, self.before);
                 let kind = &self.kind;
                 self.p.rest(|b| sum += kind.frames(b, &mut before).unwrap_or(0) as i64)?;
-                self.at = self.at.max(g.saturating_add(shift) - sum);
+                self.at = self.at.max(g.saturating_add(shift).saturating_sub(sum));
                 self.known = true;
             }
             let at = self.at;
-            self.at = self.p.granule().map_or(at + n as i64, |g| g.saturating_add(shift)).max(at);
+            // A stale page timestamp must not replay already returned samples.
+            // Link::to handles a legitimate cut in the last packet independently.
+            let end = at.saturating_add(n as i64);
+            self.at = self.p.granule().map_or(end, |g| g.saturating_add(shift).max(end));
             return Ok(Some((len, at, n)));
         }
         Ok(None)
@@ -766,14 +777,14 @@ impl<S: Source> Ogg<S> {
             let Some(g) = p.granule.filter(|_| p.serial == l.serial && ends > p.is(CONTINUED) as usize) else {
                 continue;
             };
-            return Ok(Some((p, (g.saturating_add(l.shift) - l.base).max(0) as u64)));
+            return Ok(Some((p, g.saturating_add(l.shift).saturating_sub(l.base).max(0) as u64)));
         }
         Ok(None)
     }
     /// The last page of a stream that ends at `need` or before.
     fn page_before(&mut self, l: &Link, need: u64) -> Res<Option<Page>> {
         let near = (PAGE as u64, self.stream.rate as u64);
-        let (lo, hi) = ((l.page.at, 0), (l.end, (l.to - l.base) as u64));
+        let (lo, hi) = ((l.page.at, 0), (l.end, l.to.saturating_sub(l.base) as u64));
         let (mut at, _) = approach(lo, hi, need, near, 4 * PAGE as u64, |mid, end| {
             Ok(self.landmark(l, mid, end)?.map(|(p, at)| (p.at, at)))
         })?;
@@ -803,7 +814,7 @@ impl<S: Source> Demux for Ogg<S> {
             if at >= l.to || len > out.len() || n > self.stream.packet_frames {
                 continue;
             }
-            let end = at + n as i64;
+            let end = at.saturating_add(n as i64);
             // The first block of Vorbis, the way to a jump, and what a following stream has in front of its real sound
             let warm_up = n == 0 || end <= self.warm || self.link > 0 && end <= l.from;
             return Ok(Some(Packet { len, at: at.max(0) as u64, frames: n, warm_up }));
@@ -827,7 +838,7 @@ impl<S: Source> Demux for Ogg<S> {
             Kind::Speex(_) => (8000, 8000),
         };
         if to - back > l.base {
-            if let Some(page) = self.page_before(&l, (to - back - l.base) as u64)? {
+            if let Some(page) = self.page_before(&l, (to - back).saturating_sub(l.base) as u64)? {
                 self.go(Spot { page, lace: 0, at: l.base, known: false, before: 0 });
             } else {
                 self.enter(self.link);
@@ -838,7 +849,7 @@ impl<S: Source> Demux for Ogg<S> {
         loop {
             let here = self.spot();
             match self.step(&mut b)? {
-                Some((_, at, n)) if at + n as i64 > to - warm => {
+                Some((_, at, n)) if at.saturating_add(n as i64) > to - warm => {
                     // Vorbis: one block alone is no sound.
                     self.go(if back > warm { last } else { Spot { at, known: true, ..here } });
                     return Ok(self.at.clamp(0, to) as u64);

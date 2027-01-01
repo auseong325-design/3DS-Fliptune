@@ -29,7 +29,9 @@ const MAGIC: u32 = u32::from_le_bytes(if ft_media::ALL_CODECS {
 /// 7: how names are read, 8: films of Windows Media and RealMedia told from their music, 9: more kinds of packed files, and
 /// covers and sheets inside of them, 10: revised game tracks, loops, tags and legacy APE.
 /// 11: the footer records which set of packed tracks the current console can read.
-const VERSION: u32 = 12;
+/// 12: covers. 13: audio in phone containers, new archive members and SDAT subtracks.
+/// 14: retry Ogg FLAC picture packets without disturbing plain FLAC or Vorbis.
+const VERSION: u32 = 14;
 const OLDEST: u32 = 3;
 const READ: usize = 32 << 10;
 const WRITE: usize = 16 << 10;
@@ -238,7 +240,7 @@ impl Load {
                 Stage::Read => 0,
                 Stage::Check if self.list == LISTS => {
                     let lib = &mut self.lib;
-                    lib.real = lib.films.partition_point(|f| !crate::holds(f.path.of(&lib.text)));
+                    lib.real = lib.films.partition_point(|f| !crate::hidden_input(f.path.of(&lib.text)));
                     self.stage = Stage::Finish;
                     0
                 }
@@ -406,8 +408,23 @@ fn upgrade(lib: &mut Library, i: usize, version: u32) {
                     | "mac"
             ));
     // Keep bookmarks and lists. Only these entries need their picture locations re-read.
-    let pictures = version < 12 && matches!(&ext[..], "flac" | "ogg" | "oga" | "opus");
-    if film || several || read || expanded || pictures {
+    let ogg = matches!(&ext[..], "ogg" | "oga" | "opus");
+    let ogg_flac = s.kinds & 15 == ft_media::Wrapping::Ogg as u8
+        || ogg && s.codec == ft_media::Codec::Flac as u8
+        || (ogg || ext == "flac") && s.flags & BROKEN != 0;
+    let pictures = version < 12 && (ogg || ext == "flac") || version < 14 && ogg_flac;
+    // Do not reopen a whole AAC library when only previously unreadable
+    // tracks and DTS cores can acquire a different decoder.
+    let mp4 = matches!(&ext[..], "m4a" | "m4b" | "m4r" | "mp4" | "mov" | "alac")
+        && (s.flags & (UNREAD | BROKEN) != 0 || s.codec == 0 || s.codec == ft_media::Codec::Dts as u8);
+    let codecs = version < 13
+        && (mp4
+            || ft_media::packed::known(&ext)
+            || matches!(
+                &ext[..],
+                "sdat" | "bcsar" | "bfsar" | "brsar" | "dsf" | "dff" | "dts" | "dtshd" | "3ga" | "3gp" | "3g2"
+            ));
+    if film || several || read || expanded || pictures || codecs {
         // with another size it is a file that has changed
         s.size = !s.size;
     }
@@ -415,7 +432,8 @@ fn upgrade(lib: &mut Library, i: usize, version: u32) {
 /// The same for a film, or a packed file in which no music was found
 fn upgrade_film(lib: &mut Library, i: usize, version: u32) {
     let f = &mut lib.films[i];
-    if version < 10 && ft_media::packed::known(&ft_base::files::ext(f.path.of(&lib.text))) {
+    let ext = ft_base::files::ext(f.path.of(&lib.text));
+    if version < 13 && (ft_media::packed::known(&ext) || matches!(&ext[..], "3ga" | "3gp" | "3g2")) {
         f.size = f.size.map(|n| !n);
     }
 }
@@ -676,4 +694,49 @@ pub fn seal(file: &mut [u8]) {
     }
     let sum = crc32(0, &end[..END - 4]);
     end[END - 4..].copy_from_slice(&sum.to_le_bytes());
+}
+
+#[test]
+fn preflight_cover_upgrade_reopens_only_ogg_flac_and_only_once() {
+    use crate::fake::{scan, Card, Tag};
+    use crate::tests::{empty, load, store};
+    use ft_base::Mem;
+    use ft_media::{Codec, Wrapping};
+
+    let card = Card::new(&[
+        ("/Music/old.ogg", Tag { title: "Recheck", ..Tag::default() }),
+        ("/Music/vorbis.ogg", Tag { title: "Vorbis", ..Tag::default() }),
+        ("/Music/plain.flac", Tag { title: "Plain", ..Tag::default() }),
+        ("/Music/other.mp3", Tag { title: "Other", ..Tag::default() }),
+    ]);
+    let mut old = scan(&card, &empty());
+    let id = old.by_path("/Music/old.ogg").unwrap();
+    let plain = old.by_path("/Music/plain.flac").unwrap();
+    let vorbis = old.by_path("/Music/vorbis.ogg").unwrap();
+    let songs = &mut Arc::get_mut(&mut old).unwrap().songs;
+    songs[id as usize].codec = Codec::Flac as u8;
+    songs[id as usize].cover = [29, 3];
+    songs[id as usize].kinds = Wrapping::Ogg as u8;
+    songs[plain as usize].codec = Codec::Flac as u8;
+    songs[vorbis as usize].codec = Codec::Vorbis as u8;
+    songs[vorbis as usize].kinds = Wrapping::OggBase64 as u8;
+    let m = Mem::new();
+    store(&m, &old).unwrap();
+    let file = join(HOME, FILE);
+    let mut b = m.read(&file, usize::MAX).unwrap();
+    let v = b.len() - END + 4;
+    b[v..v + 4].copy_from_slice(&13u32.to_le_bytes());
+    seal(&mut b);
+    m.put(&file, b);
+    let saved = Arc::new(load(&m).unwrap());
+    card.opened();
+    let new = scan(&card, &saved);
+    assert_eq!(card.opened(), 1);
+    let fixed = new.by_mark(old.mark(id)).unwrap();
+    assert_eq!(new.song(fixed).cover.at, 128);
+    assert_eq!(new.mark(fixed), old.mark(id));
+    store(&m, &new).unwrap();
+    let saved = Arc::new(load(&m).unwrap());
+    let _ = scan(&card, &saved);
+    assert_eq!(card.opened(), 0);
 }

@@ -25,6 +25,8 @@
 #include "extras.h"
 #include "med_extras.h"
 #include "far_extras.h"
+#include "puma_extras.h"
+#include "ftm_extra.h"
 
 /*
  * Module extras
@@ -38,6 +40,15 @@ void libxmp_release_module_extras(struct context_data *ctx)
 		libxmp_med_release_module_extras(m);
 	else if (HAS_FAR_MODULE_EXTRAS(*m))
 		libxmp_far_release_module_extras(m);
+	else if (HAS_FTM(*m)) {
+		struct ftm_extra *ftm = m->extra;
+		for (int p = 0; p < 256; ++p) free(ftm->pitch[p]);
+		free(m->extra);
+		m->extra = NULL;
+	} else if (HAS_PUMA(*m)) {
+		free(m->extra);
+		m->extra = NULL;
+	}
 }
 
 /*
@@ -54,6 +65,10 @@ int libxmp_new_channel_extras(struct context_data *ctx, struct channel_data *xc)
 	} else if (HAS_FAR_MODULE_EXTRAS(*m)) {
 		if (libxmp_far_new_channel_extras(xc) < 0)
 			return -1;
+	} else if (HAS_PUMA(*m)) {
+		xc->extra = calloc(1, sizeof(struct puma_channel));
+		if (!xc->extra) return -1;
+		PUMA_CHAN(xc)->magic = PUMA_EXTRAS_MAGIC;
 	}
 
 	return 0;
@@ -67,6 +82,10 @@ void libxmp_release_channel_extras(struct context_data *ctx, struct channel_data
 		libxmp_med_release_channel_extras(xc);
 	else if (HAS_FAR_CHANNEL_EXTRAS(*m))
 		libxmp_far_release_channel_extras(xc);
+	else if (HAS_PUMA(*m)) {
+		free(xc->extra);
+		xc->extra = NULL;
+	}
 }
 
 void libxmp_reset_channel_extras(struct context_data *ctx, struct channel_data *xc)
@@ -77,6 +96,8 @@ void libxmp_reset_channel_extras(struct context_data *ctx, struct channel_data *
 		libxmp_med_reset_channel_extras(xc);
 	else if (HAS_FAR_CHANNEL_EXTRAS(*m))
 		libxmp_far_reset_channel_extras(xc);
+	else if (HAS_PUMA(*m) && xc->extra)
+		*PUMA_CHAN(xc) = (struct puma_channel){.magic = PUMA_EXTRAS_MAGIC, .level = 64};
 }
 
 /*
@@ -89,6 +110,10 @@ void libxmp_play_extras(struct context_data *ctx, struct channel_data *xc, int c
 
 	if (HAS_FAR_CHANNEL_EXTRAS(*xc))
 		libxmp_far_play_extras(ctx, xc, chn);
+	else if (HAS_PUMA(*m)) {
+		ft_puma_tick(ctx, xc, chn);
+		return;
+	}
 
 	if (xc->ins >= m->mod.ins)	/* SFX instruments have no extras */
 		return;
@@ -104,6 +129,8 @@ int libxmp_extras_get_volume(struct context_data *ctx, struct channel_data *xc)
 
 	if (xc->ins >= m->mod.ins)
 		vol = xc->volume;
+	else if (HAS_PUMA(*xc))
+		vol = MAX(0, xc->volume + PUMA_CHAN(xc)->level - 64);
 	else if (HAS_MED_INSTRUMENT_EXTRAS(m->mod.xxi[xc->ins]))
 		vol = MED_CHANNEL_EXTRAS(*xc)->volume * xc->volume / 64;
 	else
@@ -118,6 +145,7 @@ int libxmp_extras_get_period(struct context_data *ctx, struct channel_data *xc)
 
 	if (HAS_MED_CHANNEL_EXTRAS(*xc))
 		period = libxmp_med_change_period(ctx, xc);
+	else if (HAS_PUMA(*xc)) period = PUMA_CHAN(xc)->period;
 	else period = 0;
 
 	return period;
@@ -129,6 +157,15 @@ int libxmp_extras_get_linear_bend(struct context_data *ctx, struct channel_data 
 
 	if (HAS_MED_CHANNEL_EXTRAS(*xc))
 		linear_bend = libxmp_med_linear_bend(ctx, xc);
+	else if (HAS_PUMA(*xc)) linear_bend = PUMA_CHAN(xc)->bend;
+	else if (HAS_FTM(ctx->m)) {
+		const struct ftm_extra *ftm = ctx->m.extra;
+		const struct xmp_module *mod = &ctx->m.mod;
+		unsigned p = ctx->p.ord, r = ctx->p.row, c = xc - ctx->p.xc_data;
+		linear_bend = (p < (unsigned)mod->pat && ftm->pitch[p] &&
+			r < (unsigned)mod->xxp[p]->rows && c < 8)
+			? ftm->pitch[p][8 * r + c] * 200 : 0;
+	}
 	else
 		linear_bend = 0;
 

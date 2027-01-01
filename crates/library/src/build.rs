@@ -561,7 +561,7 @@ impl Build {
             push(&mut lib.films, Film::new(path, f.size()))?;
         }
         let text = &lib.text;
-        let order = |f: &Film| crate::holds(f.path.of(text));
+        let order = |f: &Film| crate::hidden_input(f.path.of(text));
         lib.films.sort_unstable_by(|a, b| {
             order(a).cmp(&order(b)).then_with(|| film_order(a.path.of(text), b.path.of(text)))
         });
@@ -737,7 +737,7 @@ impl Build {
         let n = self.sounds[r.folder as usize];
         if n == NONE {
             let name = r.file.of(&self.lib.text);
-            return !name.rsplit_once('.').is_some_and(|(_, ext)| ft_media::render::usf_ending(ext));
+            return !name.rsplit_once('.').is_some_and(|(_, ext)| ft_media::short_track(ext));
         }
         r.flags & SOUND != 0 && 2 * n > self.lib.dirs[r.folder as usize].here
     }
@@ -1278,6 +1278,7 @@ pub struct Finish {
     bytes: usize,
     /// The folder of the last song, and the mark of its path with a `/`
     folder: Option<(u16, u64)>,
+    later: Option<Sort<(u64, u32)>>,
 }
 impl Finish {
     /// Does one small thing and says what it cost, about. `None` when all is done.
@@ -1337,7 +1338,19 @@ impl Finish {
             lib.fold_at.push(lib.folds.len() as u32);
             return Ok(Some(fold_cost(name.len as usize + read)));
         }
-        let Some(song) = lib.songs.get(i - names - songs) else { return Ok(None) };
+        let id = i - names - songs;
+        let Some(song) = lib.songs.get(id) else {
+            // A multi-file sheet can number tracks across file boundaries.
+            if lib.later.len() > 1 && self.later.is_none() {
+                self.later = Some(Sort::new(mem::take(&mut lib.later))?);
+            }
+            if let Some(sort) = &mut self.later {
+                let Some(rows) = sort.step(128, |a, b| a.0 < b.0) else { return Ok(Some(12800)) };
+                lib.later = rows;
+                self.later = None;
+            }
+            return Ok(None);
+        };
         let start = match self.folder {
             Some((folder, start)) if folder == song.folder => start,
             _ => {
@@ -1347,6 +1360,9 @@ impl Finish {
             }
         };
         let file = more(start, song.file.of(&lib.text));
+        if song.is_part() && song.track != 1 && lib.first_in_file(id as u32) {
+            push(&mut lib.later, (file, id as u32))?;
+        }
         lib.marks.push(if song.is_part() { part_mark(file, song.track) } else { file });
         Ok(Some(100 + 12 * song.file.len as i32))
     }

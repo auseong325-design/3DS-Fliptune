@@ -1217,6 +1217,7 @@ pub fn notes() -> Vec<Note> {
         Note::NotAll(5_000),
         Note::Rings(Clock::Timer),
         Note::Rings(Clock::Alarm),
+        Note::Scanned(0, 0),
     ]
 }
 

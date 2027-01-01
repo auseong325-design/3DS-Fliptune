@@ -55,7 +55,8 @@ typedef struct {
 
 typedef struct {
     uint8_t *file, *seq;    // The SSEQ and the commands in it
-    uint32_t seq_size;
+    uint32_t seq_size, entry; // SSAR entry positions are relative to the full command area
+    bool shared;            // An SSAR needs its actual bank and sampled waves
     uint8_t *bank;          // The SBNK. NULL: plain square waves
     uint32_t bank_size;
     nds_waves_t waves[4];
@@ -64,7 +65,7 @@ typedef struct {
     uint8_t volume, priority;
 } nds_song_t;
 
-enum { NDS_SEQ, NDS_BANK = 2, NDS_WAVES, NDS_PLAYER, NDS_STREAM = 7 };
+enum { NDS_SEQ, NDS_SSAR, NDS_BANK, NDS_WAVES, NDS_PLAYER, NDS_STREAM = 7 };
 
 typedef struct {
     nds_source_t *src;
@@ -83,6 +84,15 @@ bool nds_archive_name(const nds_archive_t *a, unsigned group, unsigned i, char *
 // Sequence, bank and the places of the wave archives. Then nds_load_waves()
 // after a dry run, with the most bytes to use. False with a message in why.
 bool nds_load(nds_song_t *s, const nds_archive_t *a, unsigned sequence, const char **why);
+// SSAR entries follow SSEQ and STRM numbers. The detached form has no archive.
+typedef struct {
+    uint32_t at, size, entry;
+    uint16_t bank;
+    uint8_t player, volume, priority;
+    bool several_banks;
+} nds_ssar_t;
+bool nds_ssar_find(nds_ssar_t *sel, nds_source_t *src, const nds_archive_t *a, unsigned want, unsigned *songs);
+bool nds_ssar_bank(nds_song_t *s, const nds_archive_t *a, const nds_ssar_t *sel, const char **why);
 bool nds_set_sequence(nds_song_t *s, uint8_t *file, uint32_t size);
 bool nds_set_bank(nds_song_t *s, uint8_t *file, uint32_t size);
 // False when a wave is not all there.
@@ -155,6 +165,9 @@ typedef struct {
     nds_loops_t *loops;     // One per track to look for loops, or NULL
     bool dry;               // No voices, notes only mark their waves
     bool waits;             // A dry run met a note without a length
+    bool missing;           // A required sample was outside all supplied wave archives
+    bool sounded;           // A note had a usable instrument
+    bool truncated;         // A command read ran past the sequence
     uint32_t work;          // Commands done
 } nds_player_t;
 

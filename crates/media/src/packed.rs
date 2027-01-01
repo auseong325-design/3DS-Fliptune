@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-//! A packed file is an album. Songs are ordered by name, with New-only USF tracks following the others in the same order.
+//! A packed file is an album. Keep old addresses, adding New-only programs last.
 //! Stored members play in place. The rest are unpacked during playback. `a.zip*3` is the third song.
 //!
 //! Where many songs were packed as one piece, the next one goes on where the last one stopped (`Left`). Whoever begins with
@@ -64,7 +64,84 @@ pub(crate) fn is(name: &str) -> bool {
 }
 /// Is it music here? Films are not, and what is packed twice is not looked for.
 fn song(ext: &str) -> bool {
-    crate::song_ending(ext) && !matches!(ext, "mp4" | "mov" | "mkv" | "webm" | "wmv" | "asf")
+    crate::song_ending(ext) && !matches!(ext, "txtp" | "mp4" | "mov" | "3gp" | "3g2" | "mkv" | "webm" | "wmv" | "asf")
+}
+fn added(ext: &str) -> bool {
+    matches!(
+        ext,
+        "3ga"
+            | "dfpwm"
+            | "mld"
+            | "mfi"
+            | "mmf"
+            | "rtttl"
+            | "rttl"
+            | "rtx"
+            | "imy"
+            | "imelody"
+            | "emy"
+            | "ott"
+            | "lc3"
+            | "lc3plus"
+            | "latm"
+            | "loas"
+            | "ssar"
+            | "bcseq"
+            | "cseq"
+            | "bfseq"
+            | "fseq"
+            | "brseq"
+            | "rseq"
+            | "bcwsd"
+            | "cwsd"
+            | "mdsp"
+            | "ste"
+            | "mpdsp"
+            | "ddsp"
+            | "dspw"
+            | "iadp"
+            | "csmp"
+            | "g1l"
+            | "dtk"
+            | "svag"
+            | "kwa"
+            | "itl"
+            | "lstm"
+            | "mcadpcm"
+            | "ndp"
+            | "adpcmx"
+            | "wsd"
+            | "was"
+            | "isws"
+            | "trk"
+            | "switch_audio"
+            | "sad"
+            | "sadl"
+            | "bms"
+            | "oxm"
+            | "m15"
+            | "stk"
+            | "ice"
+            | "st26"
+            | "sfx2"
+            | "mms"
+            | "pt36"
+            | "mmcmp"
+            | "pp"
+            | "pp20"
+            | "xpk"
+            | "cba"
+            | "etx"
+            | "gmc"
+            | "xmf"
+            | "gtk"
+            | "dsym"
+            | "itp"
+            | "puma"
+            | "ftm"
+            | "667"
+            | "fmt"
+    ) || render::kind(ext) == Some(render::ATARI)
 }
 /// What lies beside songs and says nothing about what the whole is for
 fn beside_songs(ext: &str) -> bool {
@@ -93,6 +170,18 @@ fn beside_songs(ext: &str) -> bool {
                 | "db"
                 | "lrc"
                 | "cdg"
+                | "txtp"
+                | "ibnk"
+                | "wsys"
+                | "aw"
+                | "bcbnk"
+                | "bfbnk"
+                | "brbnk"
+                | "sbnk"
+                | "swar"
+                | "d15"
+                | "d8"
+                | "wvc"
                 | "sf2"
                 | "sf3"
                 | "doc"
@@ -127,8 +216,10 @@ fn place(name: &str) -> Vec<u8> {
 }
 /// Kinds of which one file may have several songs
 fn several(ext: &str) -> bool {
-    matches!(ext, "nsf" | "nsfe" | "gbs" | "ay" | "sap" | "kss" | "hes" | "sid" | "psid" | "rsid" | "sdat" | "ncsf")
-        || crate::stream::bank::playable(ext)
+    matches!(
+        ext,
+        "nsf" | "nsfe" | "gbs" | "ay" | "sap" | "kss" | "hes" | "sid" | "psid" | "rsid" | "sdat" | "ssar" | "ncsf"
+    ) || crate::stream::bank::playable(ext)
 }
 
 /// One file, read at several places by one thread
@@ -484,7 +575,7 @@ impl Set {
                 continue;
             }
             let ext_here = files::ext(name);
-            if !new && render::usf_ending(&ext_here) {
+            if !new && crate::new_ending(&ext_here) {
                 continue;
             }
             let mut name = name.clone();
@@ -509,17 +600,64 @@ impl Set {
         if songs.len() < others || (pictures > 9 && songs.len() * 9 < pictures) {
             return Err(NOTHING);
         }
-        // A playlist saved before USF support or on an old model still names the same songs.
+        // The Dreamcast and Direct Stream Digital share .dsf. Inspect only a
+        // bounded prefix. Do this on *both* models so recording numbers match.
+        let mut set = Set { archive: Arc::new(archive), songs: Vec::new(), names, block: None };
+        let mut dreamcast = Vec::new();
+        if songs.iter().any(|s| files::ext(&s.name) == "dsf") {
+            let shared = Shared::new(Box::new(&mut *src));
+            let mut budget = LOOKS;
+            for s in songs.iter().take(SONGS).filter(|s| files::ext(&s.name) == "dsf") {
+                let m = &set.archive.members[s.member];
+                if m.size < 4 {
+                    continue;
+                }
+                let how = set.archive.place(&mut shared.clone(), m.how)?;
+                let bytes = match how {
+                    How::Stored { .. } => 0,
+                    How::Block { skip, .. } => skip.saturating_add(LEAST),
+                    _ => LEAST,
+                };
+                if bytes > budget {
+                    continue;
+                }
+                budget -= bytes;
+                let mut head = [0; 4];
+                let read = set
+                    .open_prefix(s.member, &shared, &Ways { most: 4, ..Ways::default() }, true)
+                    .and_then(|mut file| file.read_full(0, &mut head));
+                match read {
+                    Ok(()) if &head == b"PSF\x12" => dreamcast.push(s.member),
+                    Err(e @ (Error::Io(_) | Error::NoMemory)) => return Err(e),
+                    _ => {}
+                }
+            }
+            if !new {
+                songs.retain(|s| dreamcast.binary_search(&s.member).is_err());
+            }
+            if songs.is_empty() {
+                return Err(NOTHING);
+            }
+        }
+        // Preserve the existing common tracks, then additions. Put New-only
+        // programs last so moving a card never renumbers a common track.
         songs.sort_by_cached_key(|s| {
-            let usf = s.name.rsplit_once('.').is_some_and(|(_, ext)| render::usf_ending(ext));
-            (usf, place(&s.name))
+            let ext = files::ext(&s.name);
+            let group = if render::usf_ending(&ext) {
+                2
+            } else if crate::new_ending(&ext) || dreamcast.binary_search(&s.member).is_ok() {
+                3
+            } else {
+                added(&ext) as u8
+            };
+            (group, place(&s.name))
         });
         songs.truncate(SONGS);
         for s in &mut songs {
             // the sign for a number behind a name
             s.name = s.name.replace('*', "_");
         }
-        let mut set = Set { archive: Arc::new(archive), songs, names, block: None };
+        set.songs = songs;
         set.sheets(src);
         Ok(set)
     }
@@ -565,6 +703,15 @@ impl Set {
     }
     /// A member as a file of its own
     fn open<'a>(&mut self, i: usize, src: &Shared<'a>, ways: &Ways<'a>) -> Res<Box<dyn Source + 'a>> {
+        self.open_prefix(i, src, ways, false)
+    }
+    fn open_prefix<'a>(
+        &mut self,
+        i: usize,
+        src: &Shared<'a>,
+        ways: &Ways<'a>,
+        head_only: bool,
+    ) -> Res<Box<dyn Source + 'a>> {
         let m = &self.archive.members[i];
         let (size, mut src) = (m.size, src.clone());
         let how = self.archive.place(&mut src, m.how)?;
@@ -587,6 +734,9 @@ impl Set {
             f.begin()?;
             Ok(f)
         };
+        if head_only {
+            return Ok(Box::new(flow(how, size, ways.most)?));
+        }
         let whole = |how, size: u64| -> Res<Arc<Vec<u8>>> {
             let mut all = room::zeros(size as usize)?;
             let mut f = flow(how, size, u64::MAX)?;
@@ -1177,6 +1327,30 @@ mod tests {
         let n = pcm.len() as u32;
         let head = b"WAVEfmt \x10\0\0\0\x01\0\x02\0\x44\xac\0\0\x10\xb1\x02\0\x04\0\x10\0data";
         [b"RIFF", &(36 + n).to_le_bytes()[..], head, &n.to_le_bytes(), pcm].concat()
+    }
+    #[test]
+    fn recorded_and_computed_dsf_have_distinct_headers() {
+        let z = zip(&[
+            ("a.dsf", b"PSF\x12\0\0\0\0\0\0\0\0\0\0\0\0"),
+            ("b.minidsf", b"PSF\x12"),
+            ("c.ssf", b"PSF\x11"),
+            ("d.dsflib", b"PSF\x12"),
+            ("e.ssflib", b"PSF\x11"),
+            ("z.dsf", b"DSD \x1c\0\0\0"),
+            ("y.wav", &wav(&[0; 128])),
+        ]);
+        let entries = |new| {
+            Set::for_console(&mut z.clone(), "both.zip", new)
+                .unwrap()
+                .songs
+                .into_iter()
+                .map(|s| s.name)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(entries(false), ["y.wav", "z.dsf"]);
+        assert_eq!(entries(true), ["y.wav", "z.dsf", "a.dsf", "b.minidsf", "c.ssf"]);
+        let only = zip(&[("only.dsf", b"PSF\x12")]);
+        assert!(matches!(Set::for_console(&mut only.clone(), "one.zip", false), Err(NOTHING)));
     }
     struct New(Arc<Vec<u8>>, AtomicBool);
     impl Beside for New {

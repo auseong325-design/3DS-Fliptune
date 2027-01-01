@@ -176,7 +176,9 @@ pub fn stem(name: &str) -> &str {
 pub fn ext(path: &str) -> String {
     let n = name(path);
     match n.rfind('.') {
-        Some(i) if i > 0 && n.len() - i <= 9 => n[i + 1..].to_ascii_lowercase(),
+        Some(i) if i > 0 && (n.len() - i <= 9 || n[i + 1..].eq_ignore_ascii_case("switch_audio")) => {
+            n[i + 1..].to_ascii_lowercase()
+        }
         _ => String::new(),
     }
 }

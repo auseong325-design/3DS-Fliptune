@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 //! Recorded tracks, numbered in directory order. Only the selected description survives opening.
 use super::*;
+mod g1l;
+mod nw;
 mod utf;
 mod ww;
 use crate::{even, render::Beside, Part, Piece};
@@ -10,26 +12,31 @@ const LIMIT: u64 = 10000;
 const BAD: Error = Error::Bad("sound bank");
 pub(crate) fn known(h: &[u8], name: &str) -> bool {
     let ext = name.rsplit('.').next().unwrap_or("");
-    matches!(
-        h.get(..4),
-        Some(
-            b"FSB3"
-                | b"FSB4"
-                | b"FSB5"
-                | b"AFS2"
-                | b"RWAR"
-                | b"CWAR"
-                | b"FWAR"
-                | b"CSAR"
-                | b"FSAR"
-                | b"RSAR"
-                | b"WBND"
-                | b"DNBW"
-                | b"SGXD"
-                | b"BKHD"
-                | b"AKPK"
+    nw::known(h)
+        || nw::jaudio::known(h, name)
+        || matches!(
+            h.get(..4),
+            Some(
+                b"FSB3"
+                    | b"G1L_"
+                    | b"_L1G"
+                    | b"FSB4"
+                    | b"FSB5"
+                    | b"AFS2"
+                    | b"RWAR"
+                    | b"CWAR"
+                    | b"FWAR"
+                    | b"CSAR"
+                    | b"FSAR"
+                    | b"RSAR"
+                    | b"WBND"
+                    | b"DNBW"
+                    | b"SGXD"
+                    | b"BKHD"
+                    | b"AKPK"
+            )
         )
-    ) || h.starts_with(b"NUS3") && h.get(8..12) == Some(b"BANK")
+        || h.starts_with(b"NUS3") && h.get(8..12) == Some(b"BANK")
         || ext.eq_ignore_ascii_case("sgb")
         || h.starts_with(b"KOVS") && ext.eq_ignore_ascii_case("kvs")
         || h.starts_with(b"RIFF") && h.get(8..12) == Some(b"FEV ")
@@ -48,6 +55,14 @@ pub(crate) fn playable(e: &str) -> bool {
             | "afs"
             | "aax"
             | "acb"
+            | "bcseq"
+            | "cseq"
+            | "bfseq"
+            | "fseq"
+            | "brseq"
+            | "rseq"
+            | "bcwsd"
+            | "cwsd"
             | "bcsar"
             | "bfsar"
             | "brsar"
@@ -71,6 +86,7 @@ pub(crate) fn playable(e: &str) -> bool {
 enum Sound {
     #[default]
     File,
+    Ware(u32),
     Mpeg,
     Pcm(u8, bool),
     Xbox,
@@ -174,6 +190,7 @@ fn list(s: File, name: &str, want: usize, beside: Option<&dyn Beside>) -> Res<Li
     let mut l = List { info: Info::default(), first: None, want, count: 0, other: None };
     let key = h.id(0)?;
     match &key {
+        b"G1L_" | b"_L1G" => g1l::read(&mut h, &mut l, key == *b"G1L_")?,
         b"FSB5" => fsb5(&mut h, &mut l, 0, end)?,
         b"FSB3" | b"FSB4" => fsb_old(&mut h, &mut l, key[3] == b'4')?,
         b"RIFF" if h.id(8)? == *b"FEV " => fev(&mut h, &mut l)?,
@@ -215,6 +232,14 @@ fn list(s: File, name: &str, want: usize, beside: Option<&dyn Beside>) -> Res<Li
     Ok(l)
 }
 pub(crate) fn probe(s: File, name: &str, beside: Option<&dyn Beside>) -> Res<Info> {
+    let head = read::<4>(s, 0)?;
+    if nw::known(&head) {
+        return nw::probe(s, name, beside);
+    }
+    if nw::jaudio::known(&head, name) {
+        let t = nw::jaudio::inspect(s, name, beside)?;
+        return Ok(crate::second::told(&t, s.len(), Info::default()));
+    }
     let mut list = list(s, name, 0, beside)?;
     let x = list.first.ok_or(BAD)?;
     let src: File = match list.other.as_mut() {
@@ -222,6 +247,7 @@ pub(crate) fn probe(s: File, name: &str, beside: Option<&dyn Beside>) -> Res<Inf
         None => s,
     };
     let i = match x.sound {
+        Sound::Ware(i) => nw::archive::inspect(src, i, beside).map(|t| crate::second::told(&t, x.len, Info::default())),
         Sound::Mpeg => crate::frames::probe(&mut Part { src, at: x.at, len: x.len }, "a.mp3"),
         Sound::File => {
             let mut f = Part { src, at: x.at, len: x.len };
@@ -256,10 +282,26 @@ pub(crate) fn probe(s: File, name: &str, beside: Option<&dyn Beside>) -> Res<Inf
     Ok(i)
 }
 pub(crate) fn open(mut s: Box<dyn Source>, name: &str, num: u16, beside: Option<&dyn Beside>) -> Res<Box<dyn Demux>> {
+    let head = read::<4>(&mut s, 0)?;
+    if nw::jaudio::known(&head, name) {
+        if num > 1 {
+            return Err(Error::Missing);
+        }
+        let (t, r) = nw::jaudio::open(&mut s, name, beside)?;
+        return Ok(crate::second::owned(s, t, r));
+    }
+    if nw::known(&head) {
+        let (t, r) = nw::open(&mut s, name, num, beside)?;
+        return Ok(crate::second::owned(s, t, r));
+    }
     let l = list(&mut s, name, num.max(1) as usize, beside)?;
     let x = l.first.ok_or(BAD)?;
     if let Some(other) = l.other {
         s = other
+    }
+    if let Sound::Ware(i) = x.sound {
+        let (t, r) = nw::archive::open(&mut s, i, beside)?;
+        return Ok(crate::second::owned(s, t, r));
     }
     if matches!(x.sound, Sound::File | Sound::Mpeg) {
         let mut f = Box::new(Part { src: s, at: x.at, len: x.len });
@@ -822,7 +864,8 @@ fn nintendo_bank(h: &mut Head, l: &mut List, base: u64, end: u64, depth: u8) -> 
     if depth > 0 {
         return Err(BAD);
     }
-    let mut names = if l.want == 0 { sound_names(h, dir, strings, end, rev).unwrap_or_default() } else { Vec::new() };
+    let mut names =
+        if l.want == 0 { sound_names(h, dir, strings, end, rev).unwrap_or_default() } else { Names::default() };
     // Revolution stores groups with separate headers and wave bodies.
     if rev {
         let mut budget = LIMIT;
@@ -843,7 +886,8 @@ fn nintendo_bank(h: &mut Head, l: &mut List, base: u64, end: u64, depth: u8) -> 
                         let start = l.count;
                         member(h, l, at, len)?;
                         h.big = big;
-                        assign(&mut names, l, start, h.d(f)?)
+                        let id = h.d(f)?;
+                        names.assign(h, l, start, id)
                     }
                 }
             }
@@ -871,8 +915,15 @@ fn nintendo_bank(h: &mut Head, l: &mut List, base: u64, end: u64, depth: u8) -> 
                 let start = l.count;
                 member(h, l, at, len)?;
                 h.big = big;
-                assign(&mut names, l, start, i as u32)
+                names.assign(h, l, start, i as u32)
             }
+        }
+    }
+    drop(names);
+    // A malformed optional sequence list must not hide previously supported recordings.
+    if let Err(e) = nw::archive::append(h, l, dir, strings, data, stop, id[0]) {
+        if l.first.is_none() || e == Error::NoMemory {
+            return Err(e);
         }
     }
     Ok(())
@@ -1072,11 +1123,24 @@ fn xsb(l: &mut List, s: File) -> Res<()> {
 mod tests;
 
 // The sound table names a file by number. A sequence or player can occur between two streams.
-fn sound_names(h: &mut Head, dir: u64, strings: u64, end: u64, rev: bool) -> Res<Vec<(u32, String)>> {
+// The file number alone need not be unique. Store bounded references, not one
+// decoded String per alias, and use the earliest nonempty row in the sound table.
+struct NameRef {
+    at: u64,
+    file: u32,
+    order: u16,
+    len: u8,
+}
+#[derive(Default)]
+struct Names {
+    refs: Vec<NameRef>,
+    pane: ft_base::Pane,
+}
+fn sound_names(h: &mut Head, dir: u64, strings: u64, end: u64, rev: bool) -> Res<Names> {
+    let mut names = Names::default();
     if strings == 0 {
-        return Ok(Vec::new());
+        return Ok(names);
     }
-    let mut names = Vec::new();
     let voices = dir + h.off(dir + 4)?;
     let n = h.count(voices)?;
     if voices + 4 + 8 * n > end {
@@ -1084,8 +1148,7 @@ fn sound_names(h: &mut Head, dir: u64, strings: u64, end: u64, rev: bool) -> Res
     }
     let table = strings + h.off(strings + if rev { 0 } else { 4 })?;
     let labels = h.count(table)?;
-    let mut pane = ft_base::Pane::default();
-    names.try_reserve_exact(n as usize).map_err(|_| Error::NoMemory)?;
+    names.refs.try_reserve_exact(n as usize).map_err(|_| Error::NoMemory)?;
     for i in 0..n {
         let p = (if rev { dir } else { voices }) + h.off(voices + 8 + 8 * i)?;
         if p + 28 > end {
@@ -1102,25 +1165,33 @@ fn sound_names(h: &mut Head, dir: u64, strings: u64, end: u64, rev: bool) -> Res
         if key >= labels {
             continue;
         }
-        h.w.exchange(&mut pane);
+        h.w.exchange(&mut names.pane);
         let (at, len) = if rev {
             (strings + h.off(table + 4 + key * 4)?, 128)
         } else {
             let item = table + 4 + key * 12;
             (table + h.off(item + 4)?, h.off(item + 8)?)
         };
-        if at < end {
-            names.push((file, h.label(at, len.min(end - at))?))
+        let len = len.min(end.saturating_sub(at)).min(128) as u8;
+        if len > 0 && h.b(at)? != 0 {
+            names.refs.push(NameRef { at, file, order: i as u16, len });
         }
-        h.w.exchange(&mut pane);
+        h.w.exchange(&mut names.pane);
     }
-    names.sort_unstable_by_key(|v| v.0);
+    names.refs.sort_unstable_by_key(|n| (n.file, n.order));
     Ok(names)
 }
-fn assign(names: &mut [(u32, String)], l: &mut List, start: usize, id: u32) {
-    if l.want == 0 && l.count == start + 1 {
-        if let Ok(i) = names.binary_search_by_key(&id, |v| v.0) {
-            l.info.pieces[start].title = core::mem::take(&mut names[i].1)
+impl Names {
+    fn assign(&mut self, h: &mut Head, l: &mut List, start: usize, id: u32) {
+        if l.want == 0 && l.count == start + 1 {
+            let i = self.refs.partition_point(|n| n.file < id);
+            if let Some(n) = self.refs.get(i).filter(|n| n.file == id) {
+                h.w.exchange(&mut self.pane);
+                if let Ok(title) = h.label(n.at, n.len as u64) {
+                    l.info.pieces[start].title = title;
+                }
+                h.w.exchange(&mut self.pane);
+            }
         }
     }
 }

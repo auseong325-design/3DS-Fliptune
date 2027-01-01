@@ -10,6 +10,9 @@ from ornaments import OBJECTS
 
 # Ground and ink for the clock and the small signs on the opposite side.
 INKS = {
+    'canyon': (0x122F30,0xFFF1C8), 'koi': (0x153A3A,0xFFFDE9), 'catcher': (0xF3ECFF,0x3B335F),
+    'seven':     (0xABD8FA,0x113254), 'snowleo':  (0x12121A,0xF1F2F8),
+    'aero':      (0x122B42,0xF8FCFF), 'leopard':  (0xDCE0E6,0x1A2634),
     'shop':      (0x452414,0xFFF1CA), 'lagoon':    (0x065070,0xEFFFFB),
     'book':      (0xF5E9D0,0x543327), 'wheel':     (0x495D74,0xFFFFFF),
     'wheelblack':(0x101923,0xF1F8FF), 'jukebox':   (0x841B2C,0xFFF3CD),

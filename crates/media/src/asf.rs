@@ -257,6 +257,8 @@ struct Asf {
     parts: Vec<Part>,
     cursor: usize,
     clock: Option<u64>,
+    /// End of the last packet, or its start if only the decoder knows its length.
+    floor: u64,
 }
 /// A piece of a block of sound, or of a picture
 pub struct Part {
@@ -556,7 +558,18 @@ impl Reader for Asf {
                     (done / align) as u32
                 };
                 let frames = if done.is_multiple_of(align) { self.unit.saturating_mul(blocks) } else { 0 };
-                self.clock = (frames != 0).then_some(at + frames as u64);
+                // A corrupt timestamp after a missing or partial object must not
+                // rewind playback, or make a short recording appear hours long.
+                // Duration is approximate. Allow one second beyond its end,
+                // and never change a clock from known blocks.
+                if self.clock.is_none() {
+                    let limit = t.guess.max(self.floor).saturating_add(t.rate as u64);
+                    if at < self.floor || t.guess != 0 && at > limit {
+                        at = self.floor;
+                    }
+                }
+                self.floor = at + frames as u64;
+                self.clock = (frames != 0).then_some(self.floor);
                 return packet(done, at, frames);
             }
         }
@@ -601,11 +614,12 @@ impl Reader for Asf {
                     v.offset == 0 && self.position(v.ms, t) <= to && (opens || self.buf[v.p] & 8 != 0)
                 }) {
                     self.cursor = k;
-                    return Ok(self.position(self.parts[k].ms, t));
+                    self.floor = self.position(self.parts[k].ms, t);
+                    return Ok(self.floor);
                 }
             }
         }
-        (self.index, self.cursor, self.clock) = (0, 0, None);
+        (self.index, self.cursor, self.clock, self.floor) = (0, 0, None, 0);
         self.parts.clear();
         Ok(0)
     }
@@ -665,6 +679,23 @@ fn made(blocks: &[(u8, u32)]) -> (Vec<u8>, Asf) {
     (data, Asf { id: 1, count: blocks.len() as u64, stride: 26, ..Default::default() })
 }
 
+#[test]
+fn partial_objects_do_not_rewind_or_jump_beyond_the_recording() {
+    let (data, a) = made(&[(0, 0), (0, 32), (0, u32::MAX), (0, 0), (0, 64)]);
+    let mut a = Asf { unit: 512, frame: 512, ..a };
+    let mut t = stream(Codec::Wma2, 16000, 1, 0, None, 512, 6).unwrap();
+    t.extra = alloc::vec![4, 0]; // A six-byte object cannot predict the next timestamp.
+    t.guess = 16000;
+    let mut buf = [0; 6];
+    let mut file = &data[..];
+    for expected in [0, 512, 512, 512, 1024] {
+        let p = a.next(&mut file, &t, &mut buf).unwrap().unwrap();
+        assert_eq!((p.at, p.frames), (expected, 0));
+    }
+    assert_eq!(a.seek(&mut file, &t, 0).unwrap(), 0);
+    assert_eq!(a.next(&mut file, &t, &mut buf).unwrap().unwrap().at, 0);
+}
+
 /// What the decoder in Windows cuts off, too
 #[test]
 fn before_the_song() {
@@ -721,7 +752,7 @@ fn borrowed_bits() {
     let mut next = |a: &mut Asf| a.next(&mut &data[..], &t, &mut b).unwrap().map(|p| (p.at, p.frames));
     assert_eq!([next(&mut a), next(&mut a), next(&mut a)], [Some((0, 512)), Some((512, 1536)), Some((2048, 2048))]);
     // In the middle nobody knows the block that began before.
-    (a.index, a.clock) = (2, None);
+    (a.index, a.clock, a.floor) = (2, None, 0);
     a.parts.clear();
     assert_eq!([next(&mut a), next(&mut a)], [Some((2048 + 1024, 1536)), Some((4608, 1024))]);
     assert_eq!(next(&mut a), None);

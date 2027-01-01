@@ -349,27 +349,14 @@ err:
 #ifndef LIBXMP_CORE_PLAYER
 #define MAGIC_OGGS	0x4f676753
 
-static int is_ogg_sample(HIO_HANDLE *f, struct xmp_sample *xxs)
+int libxmp_oxm_sample(struct module_data *, HIO_HANDLE *, struct xmp_sample *, unsigned);
+
+static int is_ogg_sample(HIO_HANDLE *f, unsigned bytes)
 {
-	/* uint32 size; */
-	uint32 id;
-
-	/* Sample must be at least 4 bytes long to be an OGG sample.
-	 * Bonnie's Bookstore music.oxm contains zero length samples
-	 * followed immediately by OGG samples. */
-	if (xxs->len < 4)
-		return 0;
-
-	/* size = */ hio_read32l(f);
-	id = hio_read32b(f);
-	if (hio_error(f) != 0 || hio_seek(f, -8, SEEK_CUR) < 0)
-		return 0;
-
-	if (id != MAGIC_OGGS) {		/* copy input data if not Ogg file */
-		return 0;
-	}
-
-	return 1;
+	if (bytes < 8 || hio_size(f) - hio_tell(f) < 8) return 0;
+	hio_read32l(f);
+	uint32 id = hio_read32b(f);
+	return !hio_seek(f, -8, SEEK_CUR) && id == MAGIC_OGGS;
 }
 
 #endif
@@ -662,9 +649,10 @@ static int load_instruments(struct module_data *m, int version,
 			        D_(D_INFO "  read sample: index:%d sample id:%d", j, sub->sid);
 
 #ifndef LIBXMP_CORE_PLAYER
-				if (is_ogg_sample(f, xxs)) {
-					/* OXM is not supported. */
-					return -1;
+				if (is_ogg_sample(f, xsh[j].length)) {
+					if (libxmp_oxm_sample(m, f, xxs, xsh[j].length) < 0) return -1;
+					total_sample_size += xsh[j].length;
+					continue;
 				}
 #endif
 

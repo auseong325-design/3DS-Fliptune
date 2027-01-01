@@ -558,3 +558,133 @@ fn easy_on_the_eyes() {
     let deep = project(&c, place(chosen).point([0.0, 0.6, 0.015])).2;
     assert!((0.0..4.0).contains(&deep), "{deep}");
 }
+
+impl Bench {
+    fn preview(&mut self, t: &mut Type, a: Option<u32>, track: Option<Tex>, dt: f32) -> bool {
+        self.time += dt as f64;
+        let m = Moment { model: &self.demo, dt, time: self.time, tilt: (0.0, 0.0), depth: 1.0 };
+        let mut l = List::default();
+        t.begin();
+        self.crates.draw_one(&m, &DRESS, a, track, "row", "", &mut l, t)
+    }
+    fn preview_until_still(&mut self, t: &mut Type, a: u32) -> usize {
+        for frame in 0..40 {
+            let rack = &self.crates;
+            if frame > 0 && (rack.row.at - rack.row_aim as f32).abs() < 0.01 {
+                for side in -1..=1 {
+                    assert_eq!(rack.box_at(rack.row_aim + side), rack.box_of(a as i32) + side);
+                }
+            }
+            if !self.preview(t, Some(a), None, FRAME) {
+                assert!(self.crates.calm);
+                assert_eq!(self.crates.album as u32, a);
+                assert_eq!(self.crates.row.at, self.crates.box_of(a as i32) as f32);
+                assert_eq!(self.crates.seen.iter().filter(|s| s.album == a && s.x == 0.0).count(), 1);
+                let mut out = vec![a];
+                self.crates.wants(&mut out);
+                assert_eq!(out.iter().filter(|&&i| i == a).count(), 1);
+                assert!(self.crates.seen.iter().all(|s| out.contains(&s.album)));
+                return frame;
+            }
+        }
+        panic!("preview did not settle at {a}");
+    }
+}
+
+#[test]
+fn list_rows_reach_the_real_record_on_both_card_layouts() {
+    // Album indices in the same 26-row folder of two different libraries.
+    for (count, bookmark, expected, tracks) in [
+        (
+            69,
+            27,
+            16,
+            [7, 8, 9, 36, 31, 34, 34, 34, 34, 58, 34, 34, 29, 54, 53, 22, 38, 41, 23, 37, 59, 18, 49, 30, 16, 51],
+        ),
+        (
+            67,
+            10,
+            15,
+            [6, 7, 8, 39, 30, 34, 34, 34, 34, 58, 34, 34, 28, 54, 53, 21, 41, 44, 22, 40, 59, 17, 49, 29, 15, 51],
+        ),
+    ] {
+        let mut b = Bench::new(count, bookmark);
+        let mut t = letters();
+        let mut visited = [false; 7];
+        let mut crossings = 0;
+        for (k, a) in tracks.into_iter().enumerate() {
+            let from = b.crates.row.at;
+            let to = b.crates.box_of(a as i32);
+            visited[to as usize] = true;
+            if k != 0 && from != to as f32 {
+                crossings += 1;
+                assert!(b.preview(&mut t, Some(a), None, FRAME));
+                let motion = b.crates.row.at - from;
+                assert!(motion * (to as f32 - from) > 0.0 && motion.abs() < 1.0);
+            }
+            let frames = b.preview_until_still(&mut t, a);
+            if k == 0 || tracks[k - 1] == a {
+                assert_eq!(frames, 0);
+            }
+            assert_eq!(b.crates.front(), bookmark);
+            // Same records, horizontal offsets, height and lean as opening Albums there.
+            let at = Bench::new(count, a);
+            let shape = |s: &Seen| (s.album, s.x, s.pose);
+            assert!(at.crates.seen.iter().map(shape).eq(b.crates.seen.iter().map(shape)));
+        }
+        assert!(visited.into_iter().all(|v| v));
+        assert_eq!(crossings, expected);
+        assert_eq!(b.step(FRAME).0, 0);
+        assert_eq!(b.crates.seen, Bench::new(count, bookmark).crates.seen);
+    }
+}
+#[test]
+fn list_skips_reversals_and_reindex_have_no_backlog() {
+    let mut t = letters();
+    let mut b = Bench::new(12000, 203);
+    let mut rng = Rng::new(55);
+    for i in 0..350 {
+        let a = match i % 5 {
+            0 => 0,
+            1 => 11999,
+            _ => rng.below(12000),
+        };
+        b.preview(&mut t, Some(a), None, [FRAME, 2.0 * FRAME, 0.0, 4.0 * FRAME][i % 4]);
+        assert!((b.crates.aim - b.crates.hand).abs() <= 18);
+        assert!((b.crates.row_aim as f32 - b.crates.row.at).abs() <= 4.0);
+        assert_eq!(b.crates.front(), 203);
+        assert!(b.crates.seen.iter().all(|s| s.album < 12000 && s.x.is_finite()));
+    }
+    b.preview_until_still(&mut t, 67);
+    b.preview(&mut t, Some(11999), None, FRAME);
+    b.demo = Demo::crowd(2);
+    b.preview(&mut t, Some(11999), None, FRAME);
+    assert_eq!(b.crates.one.up.album, NO_ALBUM);
+    assert_eq!(b.crates.front(), 1);
+    b.preview_until_still(&mut t, 0);
+    b.demo = Demo::crowd(0);
+    b.preview(&mut t, None, None, FRAME);
+    assert!(b.crates.seen.is_empty());
+    b.demo = Demo::crowd(140);
+    b.crates.put(12);
+    b.preview_until_still(&mut t, 121);
+    b.crates.hidden();
+    b.step(FRAME);
+    assert_eq!(b.crates.seen, Bench::new(140, 12).crates.seen);
+}
+#[test]
+fn a_different_track_jacket_does_not_move_the_record_or_leak_into_albums() {
+    let mut b = Bench::new(69, 34);
+    let mut t = letters();
+    let before = b.crates.seen.clone();
+    for tex in [art::demo::WOOD, art::demo::PAGE] {
+        b.preview(&mut t, Some(34), Some(tex), FRAME);
+        for (now, old) in b.crates.seen.iter().zip(&before) {
+            assert_eq!((now.album, now.x, now.pose), (old.album, old.x, old.pose));
+            assert_eq!(now.cover, if now.album == 34 { Some(tex) } else { old.cover });
+        }
+        assert!(b.crates.calm);
+    }
+    b.settle();
+    assert_eq!(b.crates.seen, before);
+}

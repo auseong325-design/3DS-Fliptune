@@ -21,7 +21,8 @@ class Release(unittest.TestCase):
                      "tools/desk/drawer/voice.wav", "crates/books/Resume.md", "dist/fliptune.elf"):
             self.assertFalse(source.project(Path(name)), name)
         for name in ("crates/photo/native/wuffs.inc", "codec/arm.sh", "codec/render/gme/LICENSE",
-                     "art/keys/sounds.py", "docs/GUIDE.ko.md", "lang/ja.tsv", "tools/chip/build.rs"):
+                     "art/keys/sounds.py", "docs/GUIDE.ko.md", "lang/ja.tsv", "tools/chip/build.rs",
+                     "tools/codecs/psf2_vectors.py", "tools/codecs/bench.c", "crates/media/src/stream/bank/nw/tests/jaudio.rs"):
             self.assertTrue(source.project(Path(name)), name)
 
     def test_reproducible_zip_and_fat_names(self):
@@ -66,7 +67,8 @@ class Release(unittest.TestCase):
             return [row.split("|")[2].split() for row in rows[:rows.index("")]]
 
         rest = column("| Other files | Endings |")
-        music = set(sum(column("| Kind | Endings |") + rest[:2], []))
+        additions = column("| Additional audio | Endings |")
+        music = set(sum(column("| Kind | Endings |") + rest[:2] + additions, []))
         movies = set(rest[3])
         for code, readme in [("ko", "README.md"), ("en", "README.en.md")]:
             guide = Path(f"docs/GUIDE.{code}.md").read_text(encoding="utf-8")
@@ -128,6 +130,10 @@ class Release(unittest.TestCase):
                 opening.load()
             self.assertIn("tools/usf/README.md", files)
             self.assertIn("codec/render/hively/README.md", files)
+            for engine in ("atari", "psf2", "sega", "qsf"):
+                self.assertIn(f"codec/render/{engine}/README.md", files)
+            for upstream, name in rights.AUDIO_NOTICES.items():
+                self.assertEqual(files["licenses/" + name].read_bytes(), (Path("codec") / upstream).read_bytes())
             self.assertEqual(files["licenses/HivelyTracker.txt"].read_bytes(),
                              Path("codec/render/hively/LICENSE").read_bytes())
 

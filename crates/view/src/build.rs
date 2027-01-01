@@ -260,7 +260,7 @@ pub fn row<'a>(p: &Pen, r: Rect, row: &Row<'a>, push: Option<Push>, s: &RowShape
         }
         Rect { x, w, ..r }
     });
-    let grip = queue.then_some((r.x + r.w - 15.0, y));
+    let grip = (queue && (p.shelf != Shelf::Queue || !row.playing)).then_some((r.x + r.w - 15.0, y));
     let sign = (r.x + s.sign, y);
     RowPlan { front, sign, inside, name: Rect { x, w: room, ..r }, text, note, star, right, tail, next, grip, font: f }
 }

@@ -545,3 +545,375 @@ fn saving_the_picked_queue_keeps_its_exact_order_across_a_restart() {
     b.wish(Intent::Next);
     assert_eq!(b.title(), names[1]);
 }
+
+#[test]
+fn folder_album_uses_the_index_even_with_only_subfolders() {
+    let mut b = Bench::ready(music(3, 2, 1000));
+    let m = &mut b.p.ui.shown;
+    assert!(matches!(m.row(Shelf::Folder(0), 0).unwrap().kind, Kind::Folder(_)));
+    let ids = m.lib.inside(0);
+    assert_eq!(ids.len(), 6);
+    for &id in ids {
+        assert_eq!(m.folder_album(0), m.find(Shelf::Albums, Kind::Song(id)));
+        m.leaving.push(id);
+    }
+    assert_eq!(m.folder_album(0), None);
+    assert_eq!(m.folder_album(u32::MAX), None);
+}
+
+fn view_with_location(b: &mut Bench, previous: &[u8]) -> ft_view::View {
+    // Exercise the real view with the same model the console uses.
+    let m = &mut b.p.ui.shown;
+    m.settings.set(ft_view::Setting::Opening, 0);
+    m.letters = true;
+    m.groups = (0..ft_view::art::GROUPS.len() as u16).map(|g| (g, 1)).collect();
+    let mut v = ft_view::View::new(Vec::new()).unwrap();
+    v.restore(previous);
+    for frame in 1..=5 {
+        let i = Input { dt: 16, now: frame * 16, ..Input::default() };
+        v.frame(m, &i, &mut vec![]);
+    }
+    v
+}
+
+#[test]
+fn returning_to_the_same_folder_after_a_new_index() {
+    for ms in [2500, 30_000] {
+        check_folder_restart(ms);
+    }
+}
+fn check_folder_restart(ms: usize) {
+    let make = |dirs: &[&str]| {
+        let mem = Mem::new();
+        for d in dirs {
+            mem.put(&format!("/Music/{d}/01 Song.au"), song(ms));
+        }
+        Bench::ready(mem)
+    };
+    let mut before = make(&["Middle", "Zulu"]);
+    let path = "/Music/Middle/01 Song.au";
+    let old = before.shown().lib.by_path(path).unwrap();
+    let folder = before.shown().lib.song(old).folder;
+    // v1 place saved by earlier releases, at the first song after the up row.
+    let mut w = ft_base::Wr::new();
+    w.u8(1).u8(1).u8(3).u32(folder + 1).u32(1).u32(0).u32(0);
+    w.u32(0).u32(0).u32(0).u8(0).u8(0).u8(255).str("").u8(1);
+    let view = view_with_location(&mut before, &w.data);
+    assert_eq!(view.lifted(), Some(old));
+    let saved = view.save();
+    // Another folder sorts into the old slot. Both files have identical names.
+    let mut after = make(&["Alpha", "Middle", "Zulu"]);
+    let wanted = after.shown().lib.by_path(path).unwrap();
+    assert_ne!(after.shown().lib.song(wanted).folder, folder);
+    let restored = view_with_location(&mut after, &saved);
+    assert_eq!(restored.lifted(), Some(wanted), "the saved folder changed");
+    // Missing directories must return to the root, not an unrelated sibling.
+    let mut gone = make(&["Alpha", "Zulu"]);
+    let fallback = view_with_location(&mut gone, &saved);
+    assert_eq!(fallback.lifted(), None);
+    assert_eq!(&fallback.save()[3..7], &1_u32.to_le_bytes());
+}
+
+#[test]
+fn a_song_with_an_identical_caption_keeps_its_path_after_a_restart() {
+    fn with(dirs: &[&str]) -> Bench {
+        let m = Mem::new();
+        for d in dirs {
+            // Same displayed title and artist, different recordings. An exact
+            // duplicate deliberately appears only in Folders.
+            let length = 20_000 + (d.as_bytes()[0] as usize - b'A' as usize) * 500;
+            m.put(&format!("/Music/{d}/01 Song.au"), song(length));
+        }
+        Bench::ready(m)
+    }
+    let path = "/Music/Tango/01 Song.au";
+    let mut first = with(&["Tango", "Zulu"]);
+    let id = first.shown().lib.by_path(path).unwrap();
+    let row = first.shown().find(Shelf::Songs, Kind::Song(id)).unwrap();
+    let mut old = ft_base::Wr::new();
+    old.u8(1).u8(1).u8(1).u32(0).u32(row).u32(0).u32(0);
+    old.u32(0).u32(0).u32(0).u8(0).u8(0).u8(255).str("");
+    let saved = view_with_location(&mut first, &old.data).save();
+    let mut after = with(&["Alpha", "Tango", "Zulu"]);
+    let wanted = after.shown().lib.by_path(path).unwrap();
+    let actual = after.shown().find(Shelf::Songs, Kind::Song(wanted)).unwrap();
+    assert_ne!(actual, row);
+    let caption = |at| {
+        let r = after.shown().row(Shelf::Songs, at).unwrap();
+        (r.name, r.note)
+    };
+    assert_eq!(caption(actual), caption(row));
+    let mut restored = view_with_location(&mut after, &saved);
+    assert_eq!(restored.lifted(), Some(wanted));
+    let mut actions = vec![];
+    restored.frame(after.shown(), &Input { now: 120, dt: 40, keys: Keys::A, ..Input::default() }, &mut actions);
+    let at = actions
+        .iter()
+        .find_map(|intent| if let Intent::Play(Shelf::Songs, i) = intent { Some(*i) } else { None })
+        .unwrap();
+    assert_eq!(after.shown().row(Shelf::Songs, at).unwrap().kind, Kind::Song(wanted));
+}
+
+#[test]
+fn a_long_playlist_survives_loading_the_song_index_before_the_lists() {
+    let mut b = Bench::ready(music(1, 3, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    b.wish(Intent::NewList("Long".into(), false));
+    let songs = (0..2500u32).map(|i| i % 3).collect();
+    b.wish(Intent::ListAdd(0, songs));
+    calm(&mut b);
+    let mut b = again(b);
+    assert_eq!(b.shown().rows(Shelf::List(0)), 2500);
+    b.wish(Intent::Play(Shelf::List(0), 1712));
+    b.run(3000);
+    let now = b.shown().player.queue.now();
+    let before = titles(&b, Shelf::Queue);
+    assert_eq!(before.len(), 2500);
+    assert_eq!(b.shown().player.queue.now_row(), Some(1712));
+    let b = again(b);
+    assert_eq!(b.shown().player.queue.len(), 2500);
+    assert_eq!(b.shown().player.queue.now(), now);
+    assert_eq!(b.shown().player.queue.now_row(), Some(1712));
+    assert_eq!(titles(&b, Shelf::Queue), before);
+    assert!(b.shown().now().ms > 1000);
+}
+
+fn long_list_card(mixed: bool, pushed: bool) -> Bench {
+    let mut b = Bench::ready(music(1, 5, 60_000));
+    b.until("lists", |b| b.shown().listed);
+    for name in ["A", "Z"] {
+        b.wish(Intent::NewList(name.into(), false));
+        let songs = (0..5_000u32).map(|i| (i / 2 + i / 5 + i % 7) % 4).collect();
+        b.wish(Intent::ListAdd(list(&b, name), songs));
+        calm(&mut b);
+    }
+    let mut b = again(b);
+    b.wish(Intent::Shuffle(mixed));
+    b.wish(Intent::Play(Shelf::List(list(&b, "Z")), 3271));
+    if pushed {
+        b.wish(Intent::Push(4, true));
+        b.wish(Intent::Next);
+        b.wish(Intent::Push(1, true));
+    }
+    b.run(2100);
+    b
+}
+
+#[test]
+fn a_referenced_list_is_not_shortened_when_closing_before_the_other_lists_arrive() {
+    for mixed in [false, true] {
+        for pushed in [false, true] {
+            let b = long_list_card(mixed, pushed);
+            let q = &b.shown().player.queue;
+            let before = (q.now(), q.next(), q.now_row(), q.shuffle(), titles(&b, Shelf::Queue));
+            let mut b = Bench::on(b.leave());
+            b.until("first index", |b| b.shown().loaded);
+            assert!(!b.shown().listed);
+            let q = &b.shown().player.queue;
+            assert_eq!(q.len(), before.4.len());
+            assert_eq!((q.now(), q.next(), q.now_row(), q.shuffle()), (before.0, before.1, before.2, before.3));
+            let b = again(b);
+            let q = &b.shown().player.queue;
+            assert_eq!(q.len(), before.4.len());
+            assert_eq!((q.now(), q.next(), q.now_row(), q.shuffle()), (before.0, before.1, before.2, before.3));
+            assert!(titles(&b, Shelf::Queue) == before.4);
+            assert_eq!(titles(&b, Shelf::Lists), ["A", "Z"]);
+            assert!(b.shown().resume_list.is_none());
+        }
+    }
+}
+
+#[test]
+fn a_referenced_list_also_restores_after_a_complete_index_rebuild() {
+    for mixed in [false, true] {
+        let b = long_list_card(mixed, mixed);
+        let q = &b.shown().player.queue;
+        let before = (q.now(), q.next(), q.now_row(), q.shuffle(), titles(&b, Shelf::Queue));
+        let card = b.leave();
+        card.remove("/3ds/Fliptune/library.ftl").unwrap();
+        let mut b = Bench::ready(card);
+        b.until("lists", |b| b.shown().listed);
+        let q = &b.shown().player.queue;
+        assert_eq!(q.len(), before.4.len());
+        assert_eq!((q.now(), q.next(), q.now_row(), q.shuffle()), (before.0, before.1, before.2, before.3));
+        assert!(titles(&b, Shelf::Queue) == before.4);
+        assert!(b.shown().now().ms > 1_000);
+    }
+}
+
+#[test]
+fn a_referenced_list_that_went_away_keeps_the_current_song_and_position() {
+    let b = long_list_card(false, false);
+    let title = b.title();
+    let path = b.shown().lists.all[1].path.clone();
+    let card = b.leave();
+    card.remove(&path).unwrap();
+    let mut b = Bench::ready(card);
+    b.until("lists", |b| b.shown().listed);
+    assert_eq!(b.title(), title);
+    assert!(b.shown().now().ms > 1_000);
+    assert_eq!(b.shown().player.queue.len(), 1);
+    assert_eq!(titles(&b, Shelf::Lists), ["A"]);
+}
+
+#[test]
+fn a_referenced_list_with_a_new_length_keeps_the_nearest_duplicate() {
+    let b = long_list_card(false, false);
+    let title = b.title();
+    let path = b.shown().lists.all[1].path.clone();
+    let card = b.leave();
+    let mut data = card.read(&path, 2 << 20).unwrap();
+    while data.ends_with(b"\n") {
+        data.pop();
+    }
+    data.truncate(data.iter().rposition(|&c| c == b'\n').unwrap() + 1);
+    card.put(&path, data);
+    let mut b = Bench::ready(card);
+    b.until("lists", |b| b.shown().listed);
+    assert_eq!(b.shown().player.queue.len(), 4999);
+    assert_eq!(b.title(), title);
+    assert_eq!(b.shown().player.queue.now_row(), Some(3271));
+}
+
+#[test]
+fn a_referenced_list_follows_its_confirmed_rename() {
+    let mut b = long_list_card(false, false);
+    let row = b.shown().player.queue.now_row();
+    let old = b.shown().player.queue.origin();
+    b.wish(Intent::ListName(list(&b, "Z"), "Renamed".into()));
+    calm(&mut b);
+    assert_ne!(b.shown().player.queue.origin(), old);
+    let b = again(b);
+    assert_eq!(titles(&b, Shelf::Lists), ["A", "Renamed"]);
+    assert_eq!(b.shown().player.queue.len(), 5_000);
+    assert_eq!(b.shown().player.queue.now_row(), row);
+}
+
+#[test]
+fn leaving_during_a_playlist_rename_still_restores_the_entire_round() {
+    for delay in [0, 20, 100, 250, 400] {
+        let mut b = long_list_card(false, false);
+        let row = b.shown().player.queue.now_row();
+        b.wish(Intent::ListName(list(&b, "Z"), "Zed".into()));
+        b.run(delay);
+        let b = again(b);
+        assert_eq!(b.shown().player.queue.len(), 5_000, "delay {delay}, {:?}", titles(&b, Shelf::Lists));
+        assert_eq!(b.shown().player.queue.now_row(), row);
+    }
+}
+
+#[test]
+fn the_last_save_follows_the_path_the_card_accepted_in_both_views() {
+    let mut b = long_list_card(true, true);
+    let index = list(&b, "Z");
+    let prior = b.shown().lists.all[index as usize].mark;
+    let row = 3271;
+    let id = b.shown().lists.all[index as usize].songs[row];
+    let mut w = ft_base::Wr::new();
+    w.u8(1).u8(1).u8(4).u32(index + 1).u32(row as u32).u32(row as u32 - 2).u32(0);
+    w.u32(0).u32(0).u32(0).u8(0).u8(0).u8(255).str("이전 검색").u8(1);
+    w.u8(1).u8(0).u8(6).u64(prior).u8(1).u64(b.shown().lib.mark(id));
+    let v = view_with_location(&mut b, &w.data);
+    assert_eq!(v.lifted(), Some(id));
+    b.view().unwrap().restore(&v.save());
+    let other = format!("{LIST}taken.m3u8");
+    b.fake.mem.put(&other, *b"#PLAYLIST:Other\n");
+    let before = titles(&b, Shelf::Queue);
+    b.wish(Intent::ListName(index, "taken".into()));
+    let card = b.leave();
+    assert_eq!(card.read(&other, 100).unwrap(), b"#PLAYLIST:Other\n");
+    let saved = crate::state::State::load(&*card).0.place;
+    let mut next = Bench::ready(card);
+    next.until("lists", |b| b.shown().listed);
+    let actual = list(&next, "taken");
+    let v = view_with_location(&mut next, &saved);
+    assert_eq!(v.lifted(), Some(id));
+    assert_eq!(&v.save()[3..7], &(actual + 1).to_le_bytes());
+    assert_eq!(&v.save()[7..11], &(row as u32).to_le_bytes());
+    assert!(titles(&next, Shelf::Queue) == before);
+    assert!(next.shown().player.queue.shuffle());
+}
+
+#[test]
+fn folder_rows_and_play_all_keep_their_own_scope_on_restart() {
+    let m = Mem::new();
+    for i in 0..2060 {
+        m.put(&format!("/Music/mixed/{i:04}.au"), if matches!(i, 1712 | 0) { song(10_000) } else { small() });
+    }
+    m.put("/Music/mixed/sub/child.au", small());
+    m.put("/Music/other.au", small());
+    let mut b = Bench::ready(m);
+    b.until("lists", |b| b.shown().listed);
+    let folder = b.shown().lib.folder_by_mark(ft_library::mark("/Music/mixed")).unwrap();
+    let shelf = Shelf::Folder(folder);
+    let parent = b.shown().lib.folder(folder).parent.unwrap();
+    assert_eq!(b.shown().rows(shelf), 2061);
+    let (children, start, scope) = b.shown().play(Shelf::Folder(parent), 0);
+    assert_eq!(children.len(), 2061);
+    assert_eq!(start, 0);
+    assert_eq!((children, scope), b.shown().all(shelf));
+    b.wish(Intent::Play(shelf, 1713));
+    b.run(900);
+    assert_eq!(b.shown().player.queue.len(), 2060);
+    assert_eq!(b.shown().player.queue.now_row(), Some(1712));
+    let before = titles(&b, Shelf::Queue);
+    let mut b = again(b);
+    assert_eq!(b.shown().player.queue.len(), 2060);
+    assert_eq!(b.shown().player.queue.now_row(), Some(1712));
+    assert_eq!(titles(&b, Shelf::Queue), before);
+    b.wish(Intent::PlayAll(shelf, false));
+    b.run(900);
+    assert_eq!(b.shown().player.queue.len(), 2061);
+    let all = titles(&b, Shelf::Queue);
+    let b = again(b);
+    assert_eq!(titles(&b, Shelf::Queue), all);
+}
+
+#[test]
+fn playing_all_albums_preserves_the_displayed_order() {
+    use crate::model::Real;
+    use ft_play::Queue;
+
+    let m = Mem::new();
+    for i in 0..2060 {
+        let folder = if i % 2 == 0 { "a" } else { "b" };
+        m.put(&format!("/Music/{folder}/Song {i:04}.au"), small());
+    }
+    let b = Bench::ready(m);
+    let names = Real(b.shown());
+    let (albums, from) = b.shown().all(Shelf::Albums);
+    let expected: Vec<_> =
+        (0..b.shown().lib.albums() as u32).flat_map(|i| b.shown().lib.album(i).songs.iter().copied()).collect();
+    assert_eq!(albums.len(), 2060);
+    assert_eq!(albums, expected);
+    assert!(albums != b.shown().lib.songs());
+    for mixed in [false, true] {
+        let mut q = Queue::new(1234);
+        q.set_shuffle(mixed);
+        q.start(albums.clone(), 1731, from);
+        let mut data = Vec::new();
+        q.save(&names, &mut data);
+        let after = Queue::load(&data, &names).unwrap();
+        assert_eq!(after.len(), q.len());
+        assert_eq!(after.now_row(), q.now_row());
+        assert!((0..q.len()).all(|k| q.row(k) == after.row(k)));
+    }
+}
+
+#[test]
+fn a_playlist_played_from_its_parent_remains_the_same_queue() {
+    let mut b = long_list_card(false, false);
+    let i = list(&b, "Z");
+    let expected = b.shown().all(Shelf::List(i));
+    assert_eq!(expected.0.len(), 5000);
+    let (songs, at, origin) = b.shown().play(Shelf::Lists, i);
+    assert_eq!(at, 0);
+    assert_eq!((songs, origin), expected);
+    b.wish(Intent::Play(Shelf::Lists, i));
+    b.run(900);
+    let before = titles(&b, Shelf::Queue);
+    assert_eq!(before.len(), 5000);
+    let b = again(b);
+    assert_eq!(b.shown().player.queue.len(), 5000);
+    assert_eq!(titles(&b, Shelf::Queue), before);
+}

@@ -45,3 +45,7 @@
 /lang/words.tsv linguist-generated
 # Unified-diff context includes a mandatory space on empty source lines.
 codec/render/usf/core/port.patch whitespace=-blank-at-eol,-space-before-tab
+# Keep upstream licensing files byte-for-byte, including their original spacing.
+/codec/extras/libmpegh/LICENSE* -text -whitespace
+/codec/extras/libmpegh/README.md -text -whitespace
+/licenses/libmpegh-*.txt -text -whitespace

@@ -13,6 +13,12 @@
 |7|`sdat/`|sdat sseq ncsf minincsf 2sf mini2sf|닌텐도 DS|
 |8|`gsf/`|gsf minigsf|게임보이 어드밴스|
 |9|`psf/`|psf minipsf|플레이스테이션 1|
+|10|`usf/`|usf miniusf|New 3DS 전용, 닌텐도 64|
+|11|[`atari/`](atari/README.md)|cmc cm3 cmr cms dmc dlt mpt mpd md1 md2 rmt tmc tm8 tm2|Atari 8비트|
+|12|[`qsf/`](qsf/README.md)|qsf miniqsf|New 3DS 전용, Z80·SMP 구획만 사용|
+|13|[`sega/`](sega/README.md)|ssf minissf|New 3DS 전용, 세가 새턴|
+|14|[`sega/`](sega/README.md)|dsf minidsf|New 3DS 전용, 드림캐스트의 PSF 0x12|
+|15|[`psf2/`](psf2/README.md)|psf2 minipsf2|New 3DS 전용, IOP·SPU2 일부 지원|
 
 ## DS·DSi판과 공유하는 시험
 
@@ -41,7 +47,7 @@ python3 -B tools/test_console_streams.py --ds-formats "$ds" --fixtures-only
 둘 이상 함께 열어도 서로 섞이지 않는다.
 
 - 곡이 여럿인 파일은 `song`이 1부터의 번호다. 0이면 파일이 정한 첫 곡이고, 경로에는 `곡.nsf*3`으로 적는다.
-- `rate`는 8000–96000. 칩이 내는 그대로 받으려면 32728이다. SPC는 32000, PSF는 44100. 다르면 두 점 사이를 곧게 이어
+- `rate`는 8000–96000. 칩이 내는 그대로 받으려면 32728이다. SPC는 32000, PSF는 44100, PSF2는 48000. 다르면 두 점 사이를 곧게 이어
   맞춘다.
 - `budget`은 곡 하나가 쓰는 메모리의 한도다. 기본 32 MB. 넘으면 `RND_MEMORY`로 열리지 않는다.
 - `why`에 열지 못한 까닭이 온다. 상함, 메모리 모자람, 옆 파일 없음, 지원하지 않음(칩이나 프로그램의 종류).
@@ -62,7 +68,7 @@ python3 -B tools/test_console_streams.py --ds-formats "$ds" --fixtures-only
 |NSF, HES, KSS 등|`곡.m3u`: 제목과 길이|
 |SID|`Songlengths.md5`: 길이. 앱은 곡의 폴더부터 위로 올라가며 폴더와 그 안의 `DOCUMENTS`를 본다|
 |SSEQ|`곡.sbnk`와 `곡.swar`, 아니면 `곡.sdat`, 아니면 이 악보가 든 폴더의 SDAT(`*0.sdat`–`*3.sdat`: 앞의 네 개)|
-|2SF, NCSF, GSF, PSF, USF|`_lib`, `_lib2` …에 적힌 이름|
+|2SF, NCSF, GSF, PSF, PSF2, USF, SSF, DSF, QSF|`_lib`, `_lib2` …에 적힌 이름|
 
 ### 길이
 
@@ -104,7 +110,8 @@ New 모델은 클록이 세 배이고 앱이 끊김을 보면 빠른 클록으�
 
 ### 빠진 것
 
-- PSF2, 압축된 S98과 일부 v2 변형, HES 외부 CD-DA 트랙, AY의 ZXAYEMUL이 아닌 파일
+- [PSF2](psf2/README.md)의 전체 시스템 환경, EE 소프트웨어 합성, 블록 스트리밍, 일부 IOP 기능과 효과 설정
+- 압축된 S98과 일부 v2 변형, HES 외부 CD-DA 트랙, AY의 ZXAYEMUL이 아닌 파일
 - 14 MB가 넘는 GSF
 - SID의 BASIC 곡, 6581 필터의 일그러짐
 - VGM의 YM2608 리듬 음은 저작물이라 우리가 만든 소리로 대신한다
@@ -236,4 +243,4 @@ PSF 0x21의 음악 프로그램을 본체에서 실행한다. miniUSF 파일이 
 실제 재생에 필요한 시간은 최초 초기화, 오디오 명령의 종류와 호출 빈도, 출력 주파수에 따라 다르다.
 [재현 시험](../../tools/usf/README.md)은 직접 만든 신호로 ARM과 호스트의 재생, 탐색, 취소와 오류 복구를 검사한다.
 개발용 호스트 라이브러리는 `bash codec/render/build.sh share`로 만든다. 콜백 구조가 달라져
-`~/ctr/codec/host/render-usf-v1/`에 설치한다. 개인 빌드의 `FT_RENDER_LIB`에는 같은 소스에서 만든 라이브러리를 지정한다.
+`~/ctr/codec/host/render-127-v2/`에 설치한다. 개인 빌드의 `FT_RENDER_LIB`에는 같은 소스에서 만든 라이브러리를 지정한다.

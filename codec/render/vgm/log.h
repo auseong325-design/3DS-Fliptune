@@ -36,6 +36,7 @@ bool spectrum(log_t *l, track_info_t *info, const uint8_t *p, unsigned n);
 bool atari(log_t *, track_info_t *, const uint8_t *, unsigned, unsigned);
 bool ym(log_t *l, track_info_t *info, const uint8_t *p, unsigned n);
 bool cmf(log_t *l, track_info_t *info, const uint8_t *p, unsigned n);
+bool dosfm(log_t *, track_info_t *, const uint8_t *, unsigned);
 bool dro(log_t *l, track_info_t *info, const uint8_t *p, unsigned n);
 bool rix(log_t *, track_info_t *, const uint8_t *, unsigned, unsigned);
 bool d00(log_t *, track_info_t *, const uint8_t *, unsigned, unsigned);

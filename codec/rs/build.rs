@@ -11,6 +11,7 @@ fn built(kind: &str) -> Option<PathBuf> {
     for file in std::fs::read_dir(&here).unwrap().flatten().filter(|f| f.path().is_file()) {
         println!("cargo:rerun-if-changed={}", file.path().display());
     }
+    println!("cargo:rerun-if-changed={}", here.join("extras").display());
     let sources = PathBuf::from(env::var_os("HOME")?).join("ctr/codec/ffmpeg-9.1");
     if !cfg!(target_os = "linux") || !sources.is_dir() {
         return None;
@@ -27,7 +28,7 @@ fn main() {
     // codec/render/build.sh makes it: build-app.sh for the console, `share` for all copies on a PC
     let ctr = env::var("TARGET").unwrap().starts_with("armv6k-nintendo-3ds");
     let shared = || {
-        let dir = PathBuf::from(env::var_os("HOME")?).join("ctr/codec/host/render-usf-v1");
+        let dir = PathBuf::from(env::var_os("HOME")?).join("ctr/codec/host/render-127-v2");
         println!("cargo:rerun-if-changed={}", dir.join("librender.a").display());
         (cfg!(target_os = "linux") && env::var("TARGET") == env::var("HOST") && dir.join("librender.a").is_file())
             .then_some(dir)
@@ -43,6 +44,7 @@ fn main() {
         println!("cargo:rustc-cfg=ft_render");
     }
     println!("cargo:rustc-check-cfg=cfg(ft_native)");
+    println!("cargo:rustc-check-cfg=cfg(ft_extra)");
     println!("cargo:rerun-if-env-changed=FT_CODEC_LIB");
     let given = env::var_os("FT_CODEC_LIB").map(PathBuf::from);
     let Some(dir) = given.or_else(|| match ctr {
@@ -67,6 +69,21 @@ fn main() {
     println!("cargo:rustc-link-search=native={}", dir.display());
     for lib in libs {
         println!("cargo:rustc-link-lib=static={lib}");
+    }
+    if choice == "all" {
+        let extra = dir.join("libextra.a");
+        assert!(extra.is_file(), "rebuild the full native library including libextra.a");
+        println!("cargo:rerun-if-changed={}", extra.display());
+        println!("cargo:rustc-link-lib=static=extra");
+        let xaac = dir.join("libxaac.a");
+        assert!(xaac.is_file(), "rebuild the personal audio library with libxaac");
+        println!("cargo:rerun-if-changed={}", xaac.display());
+        println!("cargo:rustc-link-lib=static=xaac");
+        let mpegh = dir.join("libmpegh.a");
+        assert!(mpegh.is_file(), "rebuild the personal audio library with libmpegh");
+        println!("cargo:rerun-if-changed={}", mpegh.display());
+        println!("cargo:rustc-link-lib=static=mpegh");
+        println!("cargo:rustc-cfg=ft_extra");
     }
     println!("cargo:rustc-link-lib=m");
     println!("cargo:rustc-cfg=ft_native");

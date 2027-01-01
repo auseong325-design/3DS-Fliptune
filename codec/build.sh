@@ -20,6 +20,9 @@ decoders=${decoders%,}
 [[ $FT_CODECS == free ]] || decoders+=,wmapro,wmalossless
 [[ $FT_CODECS != all ]] || decoders+=,eac3,atrac9,xma1,xma2,als,fastaudio
 parts=(build.sh choice.sh free.py fetch.sh opus-exact.sed quiet.h small.sh small.c more.sh room.h sound_room.h rare.h rare.S rare.patch wma.sh wma.patch arm.sh qmf.S taps.S dec.c dec.h)
+if [[ $FT_CODECS == all ]]; then
+  while IFS= read -r name; do parts+=("$name"); done < <(cd "$d" && find extras -type f | LC_ALL=C sort)
+fi
 sum() { sha256sum | cut -c1-12; }
 to=$root/lib/$mode-$FT_CODECS-$(cd "$d" && cat "${parts[@]}" | sum)
 if [[ -f $to/done ]]; then touch "$to"; echo "$to"; exit; fi
@@ -40,6 +43,8 @@ arm)
   flags+=" -fno-strict-aliasing -Wno-error=incompatible-pointer-types -march=armv6k -mtune=mpcore -mfloat-abi=hard -mfpu=vfp -mtp=soft -marm"
   ld="$flags -specs=nosys.specs"
   ff=(--enable-cross-compile --target-os=none --arch=arm --cross-prefix=arm-none-eabi- --disable-neon --disable-vfpv3 --disable-armv6t2 --disable-armv8)
+  # Keep the 16 KiB instruction cache for active loops. arm.sh overrides the critical kernels.
+  if [[ $FT_CODECS == all ]]; then ff+=(--optflags=-Os); fi
   op=(--host=arm-none-eabi)
   ;;
 asan) flags+=" -g -fsanitize=address -fno-omit-frame-pointer"; ld="-fsanitize=address";;
@@ -80,6 +85,7 @@ finish() {
   $cc $flags -Wall -Wextra -Wcast-align=strict -Werror -Iinclude -c "$d/dec.c" -o ft/dec.o
   $ar rcs lib/libdec.a ft/dec.o
   cp "$d/dec.h" include/
+  if [[ $FT_CODECS == all ]]; then source "$d/extras/build.sh"; fi
   if [[ $mode == arm ]]; then source "$d/arm.sh"; fi
   cp "$root/ffmpeg-9.1/"COPYING.{LGPLv2.1,GPLv3} licenses/
   cp "$root/ffmpeg-9.1/LICENSE.md" licenses/FFmpeg.md
@@ -89,7 +95,10 @@ finish() {
 }
 
 mkdir -p "$root/lib"
-cp "$d/quiet.h" "$quiet"
+if [[ ! -s $quiet ]]; then
+  cp "$d/quiet.h" "$quiet.$$"
+  mv -f "$quiet.$$" "$quiet"
+fi
 log=$root/lib/$mode.log
 exec 8>"$root/lib/$mode.lock"; flock 8
 if [[ ! -f $to/done ]]; then

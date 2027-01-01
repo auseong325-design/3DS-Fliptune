@@ -61,6 +61,10 @@ def documents(scratch):
                docs/FORMATS-engine.txt docs/FONTS.md docs/HARDWARE.md probe/README.md tools/emu/README.md
                rust-toolchain.toml codec/README.md codec/render/README.md codec/render/hively/README.md
                codec/SOURCES.md codec/render/SOURCES.md
+               codec/render/atari/README.md codec/render/atari/upstream/README.md codec/render/atari/upstream/COPYING
+               codec/render/qsf/README.md codec/render/qsf/LICENSE.z80 codec/render/qsf/LICENSE.qsound
+               codec/render/sega/README.md codec/render/sega/core/COPYING.txt codec/render/psf2/README.md
+               codec/render/xmp/README.retro.md codec/render/xmp/libxmp/LICENSE codec/render/xmp/libxmp/LICENSE.openmpt
                codec/clips/expected.txt crates/table/tests/formats.rs app/app.rsf
                tools/new-only/README.md tools/count/README.md tools/usf/README.md""".split()
     files = {name: Path(name) for name in named}

@@ -1,8 +1,10 @@
 # 3DS Fliptune 사용법
 
+휠 클래식·휠 블랙, 첫빛 2027·눈밤 2027, 에어로 비스타·아쿠아 레퍼드·에어로 7·스노 레퍼드, 캐니언 트레일·비단 연못·스타 캐처를 포함한 36종입니다. 본체는 설정 → 화면 → 테마, Windows는 F6에서 고릅니다. 이전 버전에서 저장한 테마가 다르게 표시되면 한 번 다시 선택하세요.
+
 ## 표지 화면과 시계
 
-재생 중 **메뉴 → 위 화면 → 표지**를 고르면 위 화면 한가운데에 표지가 정사각형으로 표시됩니다. 28가지 테마마다 양옆에 그림을 새로 그렸습니다. 시각, 배터리, 음량은 표지 옆에 표시됩니다. 메트로 FM의 음반 진열대와 스펙트로그램에서 달이 겹쳐 보이던 문제와 여러 테마의 장식 배치를 고쳤습니다.
+재생 중 **메뉴 → 위 화면 → 표지**를 고르면 위 화면 한가운데에 표지가 정사각형으로 표시됩니다. 36가지 테마마다 양옆에 그림을 새로 그렸습니다. 시각, 배터리, 음량은 표지 옆에 표시됩니다. 메트로 FM의 음반 진열대와 스펙트로그램에서 달이 겹쳐 보이던 문제와 여러 테마의 장식 배치를 고쳤습니다.
 
 **설정 → 화면 → 화면 보호기 → 물방울 시계**는 자동 멈춤을 예약하지 않아도 작동합니다. 위쪽 물통은 매분 60 눈금에서 시작하고 1초에 한 방울씩 떨어집니다. 자동 멈춤을 예약하면 남은 시간을 보여주고, 예약이 끝나면 다시 시각을 알려 줍니다. 넘김 시계와 물방울 시계, 아날로그 시계의 숫자도 새로 그렸습니다.
 
@@ -22,6 +24,8 @@
 
 ## 설치
 
+[배포 파일](https://github.com/auseong325-design/3DS-Fliptune/releases)에서 `fliptune-3ds-1.1.27.zip`을 받는다. 업데이트 전에 카드를 백업하고 `/3ds/Fliptune/`의 설정과 서랍을 보존한다. 앱 버전은 **1.1.27**이고 CIA 설치 번호는 **1088(1.4.0)**이다. Windows 동기화는 `fliptune-3ds-windows-1.1.27-x64.zip` 전체를 푼 뒤 `Fliptune-3DS.exe`를 연다.
+
 Luma3DS가 있는 본체에서 쓴다. 파일은 두 가지이고 하나만 있으면 된다.
 
 | | `fliptune.3dsx` | `fliptune.cia` |
@@ -33,9 +37,9 @@ Luma3DS가 있는 본체에서 쓴다. 파일은 두 가지이고 하나만 있�
 
 기능은 같다. 설정과 즐겨찾기, 서랍도 `/3ds/Fliptune` 한 곳에 저장하므로 둘을 바꿔 써도 이어진다. 설치한 `.cia` 파일은 카드에서 지워도 된다.
 
-3DS는 폴더 이름의 대문자와 소문자를 구별하지 않는다. `/3ds/fliptune`과 `/3ds/Fliptune`은 같은 폴더다. **새 판을 넣을 때 폴더째 지우면 설정과 서랍도 사라진다.** Homebrew Launcher용은 `fliptune.3dsx`만 바꾼다.
+업데이트 전에 `/3ds/Fliptune/`을 백업하고 이 폴더를 지우지 않는다. Homebrew Launcher용 실행 파일은 `/3ds/fliptune/fliptune.3dsx`다.
 
-구형 3DS XL과 New 3DS XL에서 써 봤다. 다른 3DS와 2DS에서는 아직 시험하지 않았다. `.cia`는 에뮬레이터에서만 확인했다.
+구형 3DS XL과 New 3DS XL의 실기 시험은 이전 시험판에서 진행했습니다. 이번 통합판은 아직 실기에서 확인하지 않았습니다.
 
 ## 카드에 넣기
 
@@ -154,10 +158,11 @@ CD+G는 `노래.mp3` 옆에 `노래.cdg`를 둔다. ZIP 안에서도 같은 폴�
 
 ![테마 고르기](images/ko/themes.png)
 
-**설정 → 화면 → 테마**에서 28가지 중 하나를 고른다. 테마에 따라 곡을 고르는 법도 달라진다.
+**설정 → 화면 → 테마**에서 36가지 중 하나를 고른다. 테마에 따라 곡을 고르는 법도 달라진다.
 
 - **음반 가게**로 시작한다. 상자 속 음반을 한 장씩 넘긴다.
-- **휠 클래식**에서는 아래 화면의 바퀴를 펜으로 돌리고 가운데를 눌러 연다.
+- 설정 → 화면 → 테마의 첫 페이지 둘째 줄에서 **휠 클래식** 바로 다음에 **휠 블랙**을 고를 수 있다. 두 휠에서는 목록을 돌려 고르고 가운데를 눌러 연다. 재생 화면에서는 한 칸에 5초씩 미리 보고 손을 놓아 이동한다. 가운데를 누르면 긴 탐색 막대와 재생 버튼이 나오며, 재생 탭을 다시 누르면 휠로 돌아간다. MENU는 목록을 연다.
+- **실버믹스 7**에서 앨범을 열면 위 화면에 표지가 펼쳐진다. 좌우 버튼이나 슬라이드 패드로 고른 뒤 아래 화면에서 곡을 고른다.
 - **다이너 45**에서는 글자와 숫자를 하나씩 누른다. A1부터 K9까지 고르고 A로 듣는다.
 
 **메뉴 → 위 화면**에서 **장면·표지·파형·스펙트로그램** 중 하나를 누르거나 골라서 A를 누른다. 가사가 있는 곡은 같은 목록에서 **가사**를 열 수 있다. B를 누르면 원래 화면으로 돌아간다. 입체로 보려면 본체의 3D 슬라이더를 올린다.
@@ -318,31 +323,33 @@ PC에서 **대기 시작**을 누른다. 3DS의 **서랍**에서 공유기를 �
 
 ## 열리는 파일
 
-공개판은 New 기종에서 음악 확장자 289종, 구형에서 287종을 연다. 영상 확장자는 54종이다. 특허 문제로 일부 디코더를 뺐다. HE-AAC는 재생되지만 높은 소리가 빠져 둔하게 들린다. H.264 영상은 New 기종의 영상 칩이 받는 파일만 볼 수 있다. 칩이 받지 않으면 위의 MPEG-4 설정으로 바꾼다. 영상에 든 소리만 지원하지 않으면 그림은 그대로 나온다. [판별 차이](FORMATS.md#공개판과-전체판)를 참고한다.
+공개판은 New 기종에서 음악 확장자 383종, 구형에서 374종을 연다. 영상 확장자는 55종이다. HE-AAC는 재생되지만 높은 소리가 빠져 둔하게 들린다. H.264 영상은 New 기종의 영상 칩이 받는 파일만 볼 수 있다. 칩이 받지 않으면 위의 MPEG-4 설정으로 바꾼다. 영상에 든 소리만 지원하지 않으면 그림은 그대로 나온다. [판별 차이](FORMATS.md#공개판과-전체판)를 참고한다.
 
 확장자가 같아도 안에 든 방식에 따라 열리지 않을 수 있다. [형식별 안내](FORMATS.md)에 자세히 적었다. 드문 형식 중에는 시험용 파일로만 확인한 것도 있다.
 
 - 복사 방지나 암호가 걸린 파일, 여러 조각으로 나눈 압축 파일은 열지 못한다. 재생목록의 인터넷 주소는 건너뛴다.
 - 구형에서는 APE Extra High와 24비트 192 kHz의 ALAC·WavPack이 끊길 수 있다. FLAC은 24비트 192 kHz까지 읽는다. APE Insane은 두 기종 모두 열지 못한다.
-- DSD64와 DSD128을 읽는다. WavPack에 든 DSD는 New에서만 시도한다. DST로 압축한 DFF는 열지 못한다.
+- DSD64와 DSD128을 읽는다. WavPack에 든 DSD는 New에서만 시도한다.
+- 정수 하이브리드 WavPack은 같은 이름의 `.wv`와 `.wvc`를 함께 둔다. DTS-HD의 호환 코어만 재생할 때는 `DTS core`로 표시한다.
+- 아래 기본 목록에 더해 [3DS 추가 음악 형식](FORMATS.md#3ds-추가-음악-형식)에서 새 트래커·휴대폰·게임 음악과 필요한 동반 파일을 확인할 수 있다.
 - `앨범.flac` 옆에 `앨범.cue`를 두면 곡별로 나뉜다. CD의 `.bin`, `.img`, `.raw`는 곡 순서를 담은 파일과 함께 둔다. 2SF·NCSF·GSF·PSF의 `_lib` 파일, SSEQ의 `.sbnk`와 `.swar`도 곡 옆에 둔다.
 - 아래에서 변환이 필요한 사진은 PC에서 JPG로, RAR·7z 만화는 CBZ로 바꾼다.
 
-**녹음된 음악** mp3 mp2 mp1 mpa m2a m1a aac adts m4a m4b m4r mp4 mov alac flac ogg oga opus spx wma asf wmv wav wave w64 aif aiff aifc au snd voc caf 8svx svx 16sv ircam htk avr hcom nist sph pvf paf fap wve mka mkv webm weba
+**녹음된 음악** mp3 mp2 mp1 mpa m2a m1a aac adts m4a m4b m4r mp4 mov alac flac ogg oga opus spx wma asf wmv wav wave w64 aif aiff aifc au snd voc caf 8svx svx 16sv ircam htk avr hcom nist sph pvf paf fap wve mka mkv webm weba dfpwm 3ga 3gp 3g2 latm loas
 
 **무손실·Musepack·DSD** tta wv ape mac tak shn osq rka wa bonk mpc mp+ mpp dsf dff
 
 **영화의 소리** ac3 dts dtshd thd truehd mlp ra rm rmvb
 
-**전화기·미니디스크·녹음기** amr awb qcp gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc oma aa3 at3 aea dss acm vqf qoa sbc msbc aptx aptxhd
+**전화기·미니디스크·녹음기** amr awb qcp gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc oma aa3 at3 aea dss acm vqf qoa sbc msbc aptx aptxhd mmf mld mfi rtttl rttl rtx imy imelody emy ott
 
-**게임에 녹음된 소리** brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast hca xwma xwm iss xa xai aud adp lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp
+**게임에 녹음된 소리** brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast hca xwma xwm iss xa xai aud adp lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp sadl sad mdsp ste mpdsp ddsp dspw iadp csmp g1l dtk svag kwa itl lstm mcadpcm ndp adpcmx wsd was isws trk switch_audio bms txtp
 
-**트래커** mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx
+**트래커** mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx oxm m15 stk gtk ice st26 dsym 667 fmt sfx2 mms pt36 puma xmf itp cba etx ftm gmc mmcmp pp pp20 xpk
 
 **MIDI** mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp
 
-**게임기와 컴퓨터의 음악** nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr ts rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf usf miniusf
+**게임기와 컴퓨터의 음악** nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr ts rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf usf miniusf bcseq cseq brseq rseq bfseq fseq bcwsd cwsd ssar cmc cm3 cmr cms dmc dlt mpt mpd rmt tmc tm8 tm2 md1 md2 ssf minissf minidsf psf2 minipsf2 qsf miniqsf
 
 **CD 이미지** chd cue ccd nrg mds toc cdi gdi
 
@@ -364,7 +371,7 @@ PC에서 **대기 시작**을 누른다. 3DS의 **서랍**에서 공유기를 �
 
 **변환할 사진** heic heif hif icns exr jxr wdp hdp djvu djv
 
-**동영상** mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv
+**동영상** mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3ga 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv
 
 Interplay MVE, Westwood VQA, Sierra VMD, 4XM, RPL의 Escape 124·130, Delphine CIN, Deluxe Paint ANM, EA의 CMV·MAD·TGQ·TGV·TQI와 AVI의 TrueMotion 1·2, Wing Commander IV Xan 영상을 읽는다. 처음부터 색이나 그림 조각을 쌓는 영상은 탐색이 오래 걸릴 수 있다.
 

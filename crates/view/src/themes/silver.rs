@@ -24,6 +24,8 @@ use alloc::boxed::Box;
 use core::ops::Range;
 use ft_draw::{Align, Blend, Font, List, Rect, Rgba, Type};
 
+mod flow;
+
 const READY: bool = true;
 pub fn make() -> Option<Box<dyn Theme>> {
     (READY || super::drafts()).then(|| Box::<Silver>::default() as _)
@@ -74,6 +76,7 @@ const DRESS: Dress = Dress {
 #[derive(Default)]
 pub struct Silver {
     scene: Above,
+    flow: flow::Gallery,
     base: Option<usize>,
 }
 
@@ -180,6 +183,9 @@ impl Theme for Silver {
     }
     fn dress(&self) -> &Dress {
         &DRESS
+    }
+    fn album_shelf(&mut self, p: &mut Pen, albums: &mut crate::scene::crates::Crates) -> bool {
+        self.flow.draw(p, albums.front())
     }
 
     fn ground(&mut self, p: &mut Pen, page: Page) {

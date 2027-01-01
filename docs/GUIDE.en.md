@@ -1,8 +1,10 @@
 # 3DS Fliptune guide
 
+All 36 themes are included. Choose Settings → Screen → Theme on the console or F6 on Windows. If an old setting opens a different theme, select it again once.
+
 ## Cover view and clocks
 
-During playback choose **Menu → Upper screen → Cover**. The square cover sits in the centre. Each of the 28 themes has new illustrations on either side, with the time, battery and volume beside the cover. Metro FM now has a single moon over the shelves and spectrogram. Several other themes have clearer spacing around the decorations.
+During playback choose **Menu → Upper screen → Cover**. The square cover sits in the centre. Each of the 36 themes has new illustrations on either side, with the time, battery and volume beside the cover. Metro FM now has a single moon over the shelves and spectrogram. Several other themes have clearer spacing around the decorations.
 
 Choose **Settings → Screen → Screen saver → Water clock** with or without a sleep timer. The upper glass starts at 60 each minute and releases a drop every second. A sleep timer shows the remaining time. When it finishes the same water clock returns to the time of day. The flip clock, water clock and analogue clock have newly drawn numerals.
 
@@ -22,6 +24,8 @@ In **Menu → Upper screen → Spectrogram**, the right edge is now. Each divisi
 
 ## Installing
 
+Download `fliptune-3ds-1.1.27.zip` from [Releases](https://github.com/auseong325-design/3DS-Fliptune/releases). Back up the card before updating and keep your settings and drawer in `/3ds/Fliptune/`. The app shows **1.1.27** and the CIA installer can show **1088 (1.4.0)**. For Windows sync, extract all of `fliptune-3ds-windows-1.1.27-x64.zip` and open `Fliptune-3DS.exe`.
+
 The console needs Luma3DS. There are two files, and one of them is enough.
 
 | | `fliptune.3dsx` | `fliptune.cia` |
@@ -33,9 +37,9 @@ The console needs Luma3DS. There are two files, and one of them is enough.
 
 Both are the same player. They share the folder `/3ds/Fliptune`, so your settings, favorites and drawer are there whichever one you start. Once it is installed, the `.cia` file itself can go.
 
-The 3DS doesn't tell capital letters from small ones in folder names. `/3ds/fliptune` and `/3ds/Fliptune` are one folder. **Don't delete that folder when you update, or your settings and your drawer go with it.** For the Homebrew Launcher version, replace only `fliptune.3dsx`.
+Back up `/3ds/Fliptune/` before installing. Keep that folder when updating. Replace only the file `/3ds/fliptune/fliptune.3dsx` for the Homebrew Launcher edition.
 
-It has been used on an old 3DS XL and a New 3DS XL. The other models, the 2DS family included, are untested. The `.cia` has only been tried in an emulator.
+Earlier previews ran on an original 3DS XL and a New 3DS XL. This unified build has not yet been tested on hardware.
 
 ## Files on the card
 
@@ -154,10 +158,11 @@ For CD+G, put `song.cdg` next to `song.mp3` or put both in the same folder insid
 
 ![Choosing a theme](images/en/themes.png)
 
-Choose from 28 themes in **Settings → Screen → Theme**. Some change how you pick songs.
+Choose from 36 themes in **Settings → Screen → Theme**. Some change how you pick songs.
 
 - You start in **Record Shop**. Flip through the sleeves in the crate.
-- In **Wheel Classic**, turn the wheel on the lower screen with the stylus. Press the middle to open.
+- In Settings → Screen → Theme, **Wheel Black** is next to **Wheel Classic** in the second row on the first page. On either wheel, turn the wheel to browse and press the center to open. On the player, turn to preview five seconds per notch and lift to seek. The center reveals the wide timeline and playback keys. Tap the playback tab again to restore the wheel. MENU opens the browser.
+- Open Albums in **SilverMix 7** to browse a row of reflected covers. Use Left/Right or the Circle Pad, then pick a track on the touch screen.
 - In **Diner 45**, press a letter and a number from A1 to K9, then A to play.
 
 Under **Menu → Upper screen**, choose **Scene, Cover, Spectrum** or **Spectrogram** by tapping a line or pressing A. For a song with lyrics, choose **Lyrics** from the same list. B brings back your picture. Raise the 3D slider for depth.
@@ -318,31 +323,33 @@ When reporting a problem, include your console model, app version, what you did 
 
 ## Files it opens
 
-The public build opens 289 audio extensions on New models and 287 on older models. It also opens 54 film extensions. For patent reasons, this build leaves out some decoders. HE-AAC files play but sound dull, because the treble is left out. H.264 films play only if the video chip of a New model accepts them. If it refuses one, convert it with the MPEG-4 settings above. If only the sound is unsupported, the picture still plays. See [build differences](FORMATS.md#public-and-full-builds).
+The public build opens 383 audio extensions on New models and 374 on older models. It also opens 55 film extensions. HE-AAC files play but sound dull, because the treble is left out. H.264 films play only if the video chip of a New model accepts them. If it refuses one, convert it with the MPEG-4 settings above. If only the sound is unsupported, the picture still plays. See [build differences](FORMATS.md#public-and-full-builds).
 
 Files with the same extension can use different formats inside. See [FORMATS.md](FORMATS.md#english) for details. Some rare formats have only been tried with made-up samples.
 
 - Copy-protected files, password-protected files and split archives won't open. Playlists skip web addresses.
 - APE Extra High and 24-bit 192 kHz ALAC or WavPack may skip on an old 3DS. FLAC works up to 24-bit 192 kHz. Neither model opens APE Insane.
-- The player reads DSD64 and DSD128. DSD packed in WavPack is for New only. DFF compressed with DST won't play.
+- The player reads DSD64 and DSD128. DSD packed in WavPack requires a New model.
+- Keep an integer hybrid WavPack file and its matching `.wvc` together. For DTS-HD it shows `DTS core` when playing only the compatible core.
+- For additions to the basic list below, see [additional 3DS audio formats](FORMATS.md#additional-3ds-audio-formats). It covers new modules, mobile and game music and their companion files.
 - Put `album.cue` beside `album.flac` to see individual tracks. Keep `.bin`, `.img` or `.raw` CD data beside the sheet that describes it. Keep `_lib` files with 2SF, NCSF, GSF and PSF songs, and `.sbnk` and `.swar` with SSEQ.
 - On a PC, convert the pictures marked below to JPG and RAR or 7z comics to CBZ.
 
-**Recorded music** mp3 mp2 mp1 mpa m2a m1a aac adts m4a m4b m4r mp4 mov alac flac ogg oga opus spx wma asf wmv wav wave w64 aif aiff aifc au snd voc caf 8svx svx 16sv ircam htk avr hcom nist sph pvf paf fap wve mka mkv webm weba
+**Recorded music** mp3 mp2 mp1 mpa m2a m1a aac adts m4a m4b m4r mp4 mov alac flac ogg oga opus spx wma asf wmv wav wave w64 aif aiff aifc au snd voc caf 8svx svx 16sv ircam htk avr hcom nist sph pvf paf fap wve mka mkv webm weba dfpwm 3ga 3gp 3g2 latm loas
 
 **Lossless, Musepack and DSD** tta wv ape mac tak shn osq rka wa bonk mpc mp+ mpp dsf dff
 
 **Sound of films** ac3 dts dtshd thd truehd mlp ra rm rmvb
 
-**Phones, MiniDisc, recorders** amr awb qcp gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc oma aa3 at3 aea dss acm vqf qoa sbc msbc aptx aptxhd
+**Phones, MiniDisc, recorders** amr awb qcp gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc oma aa3 at3 aea dss acm vqf qoa sbc msbc aptx aptxhd mmf mld mfi rtttl rttl rtx imy imelody emy ott
 
-**Recordings from games** brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast hca xwma xwm iss xa xai aud adp lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp
+**Recordings from games** brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast hca xwma xwm iss xa xai aud adp lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp sadl sad mdsp ste mpdsp ddsp dspw iadp csmp g1l dtk svag kwa itl lstm mcadpcm ndp adpcmx wsd was isws trk switch_audio bms txtp
 
-**Tracker modules** mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx
+**Tracker modules** mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx oxm m15 stk gtk ice st26 dsym 667 fmt sfx2 mms pt36 puma xmf itp cba etx ftm gmc mmcmp pp pp20 xpk
 
 **MIDI** mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp
 
-**Music of consoles and computers** nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr ts rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf usf miniusf
+**Music of consoles and computers** nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr ts rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf usf miniusf bcseq cseq brseq rseq bfseq fseq bcwsd cwsd ssar cmc cm3 cmr cms dmc dlt mpt mpd rmt tmc tm8 tm2 md1 md2 ssf minissf minidsf psf2 minipsf2 qsf miniqsf
 
 **CD images** chd cue ccd nrg mds toc cdi gdi
 
@@ -364,7 +371,7 @@ Files with the same extension can use different formats inside. See [FORMATS.md]
 
 **Pictures needing conversion** heic heif hif icns exr jxr wdp hdp djvu djv
 
-**Films** mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv
+**Films** mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3ga 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv
 
 Game movies include Interplay MVE, Westwood VQA, Sierra VMD, 4XM, Escape 124 and 130 in RPL, Delphine CIN, Deluxe Paint ANM, EA CMV, MAD, TGQ, TGV and TQI, and AVI with TrueMotion 1 or 2 or Wing Commander IV Xan. Movies with a single starting palette or codebook can take longer to seek.
 

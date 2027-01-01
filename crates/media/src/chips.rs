@@ -36,11 +36,14 @@ fn psf(src: &mut dyn Source, h: &[u8], i: &mut Info) -> Res<()> {
     src.read_full(at, &mut b)?;
     let b = b.strip_prefix(b"[TAG]").unwrap_or(&[]);
     let coding = if b.windows(5).any(|w| w.eq_ignore_ascii_case(b"utf8=")) { None } else { Some(charset::guess(b)) };
-    let usf = h[3] == 0x21;
+    if matches!(h[3], 0x11 | 0x12 | 0x41) && more != 0 {
+        return Err(Error::Unsupported("PSF reserved data"));
+    }
+    let day_limit = matches!(h[3], 0x02 | 0x11 | 0x12 | 0x21 | 0x41);
     let (mut long, mut fade) = (0, None);
     let duration = |value: &str| {
-        if usf {
-            // The USF player ignores a time outside a day and caps fade at two minutes.
+        if day_limit {
+            // The PSF engine ignores a time outside a day and caps fade at two minutes.
             let ms = parsed_time(value);
             (ms <= 86_400_000).then_some(ms)
         } else {
@@ -62,7 +65,7 @@ fn psf(src: &mut dyn Source, h: &[u8], i: &mut Info) -> Res<()> {
         }
     }
     let unknown = if matches!(h[3], 0x24 | 0x25) { 0 } else { UNKNOWN };
-    i.ms = if usf {
+    i.ms = if day_limit {
         let end = fade.unwrap_or(if long == 0 { FADE } else { 0 }).min(120_000);
         (if long == 0 { UNKNOWN - FADE } else { long }) + end
     } else if long > 0 {
@@ -82,7 +85,7 @@ fn psf(src: &mut dyn Source, h: &[u8], i: &mut Info) -> Res<()> {
             at: 0,
             src: &mut part,
         };
-        i.pieces = sdat::Songs::read(&mut whole, false)?
+        i.pieces = sdat::Songs::packed(&mut whole)?
             .map_or(Vec::new(), |s| alike(s.all.iter().filter(|s| s.stream.is_none()).count(), 0));
     }
     Ok(())
@@ -247,9 +250,20 @@ pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
     if len > render::LARGEST && kind < render::ARCHIVE {
         return Err(Error::TooBig);
     }
+    let mut i = Info { codec: Some(Codec::Render), rate: render::rate(kind, ext), channels: 2, ..Info::default() };
+    if kind == 4 {
+        let mut magic = [0; 11];
+        if ext == "667" || src.read_at(0, &mut magic)? == magic.len() && magic == *b"FMTracker\x01\x01" {
+            dosfm::probe(src, name, &mut i)?;
+            return Ok(i);
+        }
+    }
+    if kind == render::ATARI {
+        atari::probe(src, name, &mut i)?;
+        return Ok(collapse(i));
+    }
     let mut h = alloc::vec![0; len.min(HEAD as u64) as usize];
     src.read_full(0, &mut h)?;
-    let mut i = Info { codec: Some(Codec::Render), rate: render::rate(kind, ext), channels: 2, ..Info::default() };
     match &h[..] {
         _ if ext.eq_ignore_ascii_case("mdx") && h.get(2..5) == Some(b"-lh") => {}
         _ if ext.eq_ignore_ascii_case("mdx") => {
@@ -401,7 +415,7 @@ pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
             (i.album, i.artist) = (field(&h, 0x16, 32), field(&h, 0x36, 32));
             i.year = core::str::from_utf8(&h[0x56..0x5A]).ok().and_then(|y| y.parse().ok()).unwrap_or(0);
         }
-        [b'S', b'D', b'A', b'T', ..] => {
+        [b'S', b'D', b'A', b'T', ..] | [b'S', b'S', b'A', b'R', ..] => {
             let songs = sdat::Songs::read(src, true)?.ok_or(Error::Short)?;
             i.pieces = archive(src, &songs);
         }
@@ -573,6 +587,10 @@ pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
         _ if kind == 2 => midi(&h, &mut i),
         _ => return Err(Error::Bad("game music")),
     }
+    Ok(collapse(i))
+}
+
+fn collapse(mut i: Info) -> Info {
     if let [one] = &mut i.pieces[..] {
         (i.title, i.ms) = (core::mem::take(&mut one.title), one.ms);
         i.pieces.clear();
@@ -580,7 +598,7 @@ pub(crate) fn probe(src: &mut dyn Source, kind: u8, name: &str) -> Res<Info> {
             i.title.clone_from(&i.album);
         }
     }
-    Ok(i)
+    i
 }
 
 /// NSFe: songs with names and lengths, in the order of a list. Behind an NSF the number of songs is known already.

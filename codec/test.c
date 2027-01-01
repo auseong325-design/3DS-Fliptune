@@ -39,7 +39,9 @@ static void transfer(int fd, void *p, unsigned n) {
     }
 }
 
-enum { CAP = 65536 };
+// The 192 kHz TTA test needs one full 256/245 second block per channel.
+// This is the standalone test executable, not the player output buffer.
+enum { CAP = 192000 * 256 / 245 };
 static int32_t out[2*CAP + 1];
 static uint8_t buf[1<<20];
 static uint32_t h[8];
@@ -67,8 +69,12 @@ static int exercise(void) {
 #ifdef MUTATE
         if (!i) {
             if (aac) {
-                Dec *core = dec_open(h[1],h[2]/2,2,extra,h[7],&err);
-                if (!core || dec_packet(core,buf,n,out,CAP,&rate) != 2048 || rate != (int)h[2]) abort();
+                // These HE-AAC clips have a 22.05 kHz AAC-LC core.
+                const char *profile = getenv("FT_CODECS");
+                const int core_only = !profile || !strcmp(profile, "free");
+                int expected = core_only ? 1024 : 2048;
+                Dec *core = dec_open(h[1],h[2]/(core_only ? 1 : 2),h[3],extra,h[7],&err);
+                if (!core || dec_packet(core,buf,n,out,CAP,&rate) != expected || rate != (int)h[2]) abort();
                 dec_close(core);
             }
             memset(out, 0x55, sizeof out);

@@ -39,6 +39,7 @@ pub mod work;
 
 pub use input::{Input, Keys};
 pub use model::{Intent, Model, Now, Setting, Shelf};
+pub use place::follow_lists;
 
 use idle::{Guard, Times};
 use kit::Print;

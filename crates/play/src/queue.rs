@@ -28,11 +28,16 @@ pub enum Repeat {
 pub enum Origin {
     #[default]
     Songs,
+    /// All albums in display order, each in disc and track order.
+    Albums,
     /// Mark of the album, artist, genre, folder or list
     Album(u64),
     Artist(u64),
     Genre(u64),
+    /// Play All includes the descendants of the folder.
     Folder(u64),
+    /// Starting on a song row plays just the files in this folder.
+    FolderRows(u64),
     List(u64),
     Favourites,
     Recent,
@@ -198,6 +203,14 @@ impl Queue {
     pub fn origin(&self) -> Origin {
         self.from
     }
+    /// Follow the playlist file only after its new path is known on the card.
+    pub fn renamed_list(&mut self, old: u64, new: u64) -> bool {
+        if old == new || self.from != Origin::List(old) {
+            return false;
+        }
+        self.from = Origin::List(new);
+        true
+    }
 
     /// The row of the list that stands in this row of the round.
     fn at(&self, r: usize) -> usize {
@@ -317,6 +330,14 @@ impl Queue {
     pub fn back(&mut self) -> Option<Id> {
         self.now()?;
         let here = if let Now::Row(r) = self.now { r } else { self.head };
+        // Going back puts a guest at the front of Play Next. Keep the
+        // history and the current song untouched if there is no room.
+        if let Now::Guest(id) = self.now {
+            if !self.is_pushed(id) && self.pushed.try_reserve(1).is_err() {
+                self.refused = true;
+                return None;
+            }
+        }
         let to = match self.heard.pop() {
             Some((id, true)) => Now::Guest(id),
             Some((id, false)) => self.find(id, here).map_or(Now::Guest(id), Now::Row),
@@ -341,7 +362,11 @@ impl Queue {
         if self.now == Now::Nothing {
             self.append(&[id]);
         } else if !self.is_pushed(id) {
-            self.pushed.push(id);
+            if self.pushed.try_reserve(1).is_ok() {
+                self.pushed.push(id);
+            } else {
+                self.refused = true;
+            }
         }
     }
     pub fn unpush(&mut self, id: Id) {
@@ -471,8 +496,21 @@ impl Queue {
         self.land();
     }
     fn take_out(&mut self, r: usize) {
+        // A single deletion needs no temporary renumbering table, even for
+        // a full card. Only the row and the list index beyond it move by one.
         let gone = self.at(r);
-        self.keep(|k, id| (k != gone).then_some(id));
+        self.list.remove(gone);
+        if self.shuffle {
+            self.order.remove(r);
+            for k in &mut self.order {
+                *k -= (*k as usize > gone) as u32;
+            }
+        }
+        self.mixed = None;
+        self.head -= (r < self.head) as usize;
+        if let Now::Row(i) = self.now {
+            self.now = if r == i { Now::Nothing } else { Now::Row(i - (r < i) as usize) };
+        }
     }
     /// If the present song is gone, another one has to take its place.
     fn land(&mut self) {
@@ -482,61 +520,121 @@ impl Queue {
     }
     /// Takes rows out of the list or gives them other songs: `f` gets the row and its song.
     fn keep(&mut self, f: impl Fn(usize, Id) -> Option<Id>) {
-        // For 32 places of the list each: how many before them stay, and which of them do. A number for every place would be
-        // 80 KB, which can be refused.
-        let mut stay = Vec::with_capacity(self.list.len() / 32 + 1);
-        let (mut k, mut left) = (0, 0u32);
+        let (old_head, old_now) = (self.head, self.now);
+        let (mut head, mut now) = (0, self.now);
+        let mut visit = |row: usize, stays: bool| {
+            if old_now == Now::Row(row) {
+                now = if stays { Now::Row(head) } else { Now::Nothing };
+            }
+            head += (stays && row < old_head) as usize;
+            stays
+        };
         let all = self.list.len();
-        self.list.retain_mut(|id| {
-            if k % 32 == 0 {
-                stay.push((left, 0u32));
-            }
-            let new = f(k, *id);
-            if let (Some(new), Some(s)) = (new, stay.last_mut()) {
-                (*id, s.1, left) = (new, s.1 | 1 << (k % 32), left + 1);
-            }
-            k += 1;
-            new.is_some()
-        });
-        // the new place, if there is one
-        let to = |k: usize| {
-            let (before, these) = *stay.get(k / 32)?;
-            let bit = 1 << (k % 32);
-            (these & bit != 0).then(|| before + (these & (bit - 1)).count_ones())
-        };
-        let stays = |r: &usize| to(self.at(*r)).is_some();
-        let before = |r: usize| (0..r).filter(stays).count();
-        let head = before(self.head);
-        self.now = match self.now {
-            Now::Row(r) if stays(&r) => Now::Row(before(r)),
-            Now::Row(_) => Now::Nothing,
-            other => other,
-        };
-        self.head = head;
-        self.order.retain_mut(|k| to(*k as usize).map(|new| *k = new).is_some());
+        if self.order.is_empty() {
+            let mut row = 0;
+            self.list.retain_mut(|id| {
+                let new = f(row, *id);
+                let keep = visit(row, new.is_some());
+                row += 1;
+                if let Some(song) = new {
+                    *id = song;
+                }
+                keep
+            });
+        } else {
+            self.keep_mixed(f);
+            let mut row = 0;
+            self.order.retain(|&id| {
+                let keep = visit(row, id != u32::MAX);
+                row += 1;
+                keep
+            });
+        }
+        (self.head, self.now) = (head, now);
         if self.list.len() != all {
             self.mixed = None;
         }
     }
+    /// Reindex a shuffled round without allocating a second table. For each
+    /// group of 32 songs, remember how many earlier ones survived, and which
+    /// of the 32 survived. One KiB covers 4096 songs, at most five passes on
+    /// a full card. A new index can only be smaller, never in a later block.
+    fn keep_mixed(&mut self, f: impl Fn(usize, Id) -> Option<Id>) {
+        const BLOCK: usize = 4096;
+        let mut stay = [(0u32, 0u32); BLOCK / 32];
+        let mut left = 0;
+        for start in (0..self.list.len()).step_by(BLOCK) {
+            let end = self.list.len().min(start + BLOCK);
+            for k in start..end {
+                let group = &mut stay[(k - start) / 32];
+                if k % 32 == 0 {
+                    *group = (left as u32, 0);
+                }
+                if let Some(id) = f(k, self.list[k]) {
+                    group.1 |= 1 << (k % 32);
+                    self.list[left] = id;
+                    left += 1;
+                }
+            }
+            for index in &mut self.order {
+                let k = *index as usize;
+                if (start..end).contains(&k) {
+                    let (before, these) = stay[(k - start) / 32];
+                    let bit = 1 << (k % 32);
+                    *index = if these & bit == 0 { u32::MAX } else { before + (these & (bit - 1)).count_ones() };
+                }
+            }
+        }
+        self.list.truncate(left);
+    }
+    /// Final row for the move, with the same numbering as row(). Past songs
+    /// can only return after the current one, including skipped tracks. A
+    /// duplicate of an existing Play Next cannot itself be a second push.
+    pub fn move_target(&self, from: usize, to: usize) -> Option<usize> {
+        let place = self.place(from)?;
+        if self.now_row() == Some(from) {
+            return None;
+        }
+        let head = self.head + self.guest() as usize - (from < self.head) as usize;
+        let mut to = to.min(self.len() - 1).max(head);
+        if let Place::Round(r) = place {
+            let end = head + self.pushed.len();
+            if to < end && self.is_pushed(self.id(r)) {
+                to = end;
+            }
+        }
+        Some(to)
+    }
     /// Moves a row, so that it is row `to` afterwards. Rows can only be put behind the present song, which does not move itself.
     /// A song of the list that is put among the pushed ones is pushed, a pushed one put behind them belongs to the list.
     pub fn shift(&mut self, from: usize, to: usize) {
-        let Some(place) = self.place(from).filter(|_| self.now_row() != Some(from)) else { return };
+        let Some(to) = self.move_target(from, to).filter(|&to| to != from) else { return };
+        let Some(place) = self.place(from) else { return };
         // row numbers from here on: without the row that moves, counted from the first one behind the present song
         let past = from < self.head;
         let head = self.head - past as usize;
-        let to = to.min(self.len() - 1).saturating_sub(head + self.guest() as usize);
+        let to = to - (head + self.guest() as usize);
         match place {
             Place::Pushed(k) => {
+                // Reserve the round before unpinning the song. On a low-memory
+                // console even the old "next" row must survive a failed move.
+                let behind = to.checked_sub(self.pushed.len());
+                if behind.is_some() && !self.room(1) {
+                    return;
+                }
                 let id = self.pushed.remove(k);
-                match to.checked_sub(self.pushed.len() + 1) {
+                match behind {
                     None => self.pushed.insert(to, id),
-                    Some(behind) => self.insert(head + 1 + behind, id),
+                    Some(n) => self.insert(head + 1 + n, id),
                 }
             }
             Place::Round(r) => {
                 let id = self.id(r);
-                if to < self.pushed.len() && !self.is_pushed(id) {
+                if to < self.pushed.len() {
+                    if self.pushed.try_reserve(1).is_err() {
+                        self.refused = true;
+                        return;
+                    }
                     self.take_out(r);
                     self.pushed.insert(to, id);
                     return;
@@ -556,11 +654,8 @@ impl Queue {
             Place::Guest => {}
         }
     }
-    /// A new row of the round, still to come
+    /// A new row of the round, still to come. The caller has reserved one slot.
     fn insert(&mut self, r: usize, id: Id) {
-        if !self.room(1) {
-            return;
-        }
         if self.shuffle {
             self.order.insert(r, self.list.len() as u32);
             self.list.push(id);
@@ -627,8 +722,15 @@ impl Queue {
     /// there takes its place.
     pub fn renumber(&mut self, new: &dyn Fn(Id) -> Option<Id>) {
         self.keep(|_, id| new(id));
-        self.pushed = self.pushed.iter().filter_map(|&id| new(id)).collect();
-        self.heard = self.heard.iter().filter_map(|&(id, guest)| Some((new(id)?, guest))).collect();
+        let update = |id: &mut Id| match new(*id) {
+            Some(song) => {
+                *id = song;
+                true
+            }
+            None => false,
+        };
+        self.pushed.retain_mut(update);
+        self.heard.retain_mut(|(id, _)| update(id));
         if let Now::Guest(id) = self.now {
             self.now = new(id).map_or(Now::Nothing, Now::Guest);
         }

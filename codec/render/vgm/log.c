@@ -251,6 +251,8 @@ bool transcribe(decoder_t *d, track_info_t *info, uint8_t **file, uint32_t *size
     unsigned n = *size;
     const char *ext = d->path ? strrchr(d->path,'.') : NULL;
     bool is_mdx = ext && !strcasecmp(ext,".mdx");
+    bool fm_score = (n >= 11 && !memcmp(p,"FMTracker\1\1",11)) ||
+        (n >= 2 && !memcmp(p,"gf",2) && ext && !strcasecmp(ext,".667"));
     if (n < 4 || (!is_mdx && (!memcmp(p,"Vgm ",4) || !memcmp(p,"GYMX",4)))) return true;
     bool zx = !memcmp(p,"PSG\x1a",4) || (n >= 17 && (!memcmp(p,"ProTracker 3.",13) || !memcmp(p,"Vortex Tracker II",17)));
     bool sharp = is_mdx;
@@ -273,7 +275,7 @@ bool transcribe(decoder_t *d, track_info_t *info, uint8_t **file, uint32_t *size
     bool ay = !memcmp(p,"YM",2) || !memcmp(p,"ym",2) || !memcmp(p,"ay",2);
     for (unsigned i = 0; !sharp && i+3 <= n && i < 4096; i++)
         if (!memcmp(p+i,"\r\n\x1a",3)) { sharp = true; break; }
-    bool adlib = softstar || edlib || visual_composer || reality || silverman || wrapper || jam || mod || loud || hs || wolf || id || creative || dos;
+    bool adlib = fm_score || softstar || edlib || visual_composer || reality || silverman || wrapper || jam || mod || loud || hs || wolf || id || creative || dos;
     bool st = (n>=16 && !memcmp(p+12,"SNDH",4)) || !memcmp(p,"SC68",4);
     if (!st && !adlib && !tracker && !zx && !ay && !sharp && memcmp(p,"S98",3)) return true;
     if (!adlib && !tracker && sharp && p[0] <= 3 && (!ext || strcasecmp(ext,".mdx"))) return true;
@@ -285,7 +287,8 @@ bool transcribe(decoder_t *d, track_info_t *info, uint8_t **file, uint32_t *size
     put32(l.data+0x34, 256-0x34);
     l.used = 256;
     bool ok;
-    if (is_mdx) ok = mdx(&l,info,p,n);
+    if (fm_score) ok = dosfm(&l,info,p,n);
+    else if (is_mdx) ok = mdx(&l,info,p,n);
     else if (!memcmp(p,"S98",3)) ok = s98(&l,info,p,n,setup);
     else if (st) ok = atari(&l,info,p,n,d->song);
     else if (softstar) ok = rix(&l,info,p,n,d->song);
@@ -308,7 +311,7 @@ bool transcribe(decoder_t *d, track_info_t *info, uint8_t **file, uint32_t *size
     put32(l.data+0x18, l.ticks);
     // Nonzero enables loop handling. The scanner counts actual ticks at that offset.
     if (le32(l.data+0x1c) && !le32(l.data+0x20)) put32(l.data+0x20, 1);
-    if (is_mdx || setup->count) strcpy(info->codec, is_mdx ? "MDX" : "S98");
+    if (!fm_score && (is_mdx || setup->count)) strcpy(info->codec, is_mdx ? "MDX" : "S98");
     free(*file);
     *file = l.data;
     *size = l.used;

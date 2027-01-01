@@ -5,7 +5,7 @@
     <python with numpy and Pillow> tools/thumbs.py <theme> ...          # takes shots/tour/<theme>-play-u.png
     <python> tools/thumbs.py                                            # only packs what is in art/thumbs again
 
-A print is the upper screen of the play page, 51x32 points. All of them lie on one picture, four in a row, by the number of the theme.
+A print is the upper screen of the play page, 51x32 points. All of them lie on one picture, five in a row, by the number of the theme.
 """
 import re, sys
 from pathlib import Path
@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import pack
 
 ROOT = Path(__file__).resolve().parent.parent
-W, H, CELL = 51, 32, (64, 32)
+W, H, CELL = 51, 32, (51, 32)
 
 
 def number(theme):
@@ -55,8 +55,8 @@ def main():
     sheet = np.full((256, 256, 3), .9, np.float32)
     for p in sorted(folder.glob('[0-9][0-9].png')):
         n = int(p.stem)
-        assert n < 32, "thumbs sheet full"
-        x, y = CELL[0] * (n % 4), CELL[1] * (n // 4)
+        assert n < 40, "thumbs sheet full"
+        x, y = CELL[0] * (n % 5), CELL[1] * (n // 5)
         sheet[y:y + H, x:x + W] = np.asarray(Image.open(p).convert('RGB'), np.float32) / 255
     g = pack.Group('thumbs')
     g.texture('ALL', sheet, fmt='rgb565', smooth=False)

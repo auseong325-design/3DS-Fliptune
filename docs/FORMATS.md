@@ -4,19 +4,30 @@
 
 ## 한국어
 
-3DS Fliptune은 New 기종에서 음악 확장자 **289종**, 구형에서 **287종**을 지원한다. DSi판의 110종이 모두 들어 있다. 일반 음악 폴더에 넣으면 된다. 시스템 폴더와 일부 앱 폴더는 검색에서 제외한다.
+3DS Fliptune은 New 기종에서 음악 확장자 **383종**, 구형에서 **374종**을 지원한다. DSi Fliptune 1.1.1과 1.1.27의 음악 확장자 176개는 구형에서도 모두 인식한다. 일반 음악 폴더에 넣으면 된다. 시스템 폴더와 일부 앱 폴더는 검색에서 제외한다.
 
 기존 합성 카드로 **106종**을 PC 엔진에서 끝까지 재생하고 각각 한 번씩 탐색했다. 그 뒤에 더한 형식은 [드문 파일](#드문-파일)에 따로 적었다. 구형·New 열은 이전 설치판을 에뮬레이터로 실행한 기록이다. 두 설정에서 각각 105곡이 시작됐다. 실제 기기와 최신 통합판의 결과는 아직 없다.
 
 ### 공개판과 전체판
 
-기본값인 공개판(`free`)은 New 기종에서 음악 확장자 **289종**, 구형에서 **287종**, 영상 확장자 **54종**을 지원한다. AAC Main·LC·LTP를 재생한다. HE-AAC와 HE-AAC v2는 LC 부분만 원래 길이로 나온다. 고음 확장은 빠지고 v2는 모노로 들릴 수 있다. H.264는 New의 영상 칩이 받는 파일만 볼 수 있다. 소리만 지원하지 않는 영상은 무음으로 재생한다.
+**1.1.27 배포판의 집계 기준**
 
-개인용 오디오 확장판(`FT_CODECS=audio`)은 공개판에 HE-AAC의 SBR, HE-AAC v2의 PS, WMA Pro와 Lossless만 더한다. 같은 확장자를 사용하며 영상 구성도 공개판과 같다.
+음악 파일의 확장자를 중복 없이 센 수치다. 하나의 디코더가 여러 확장자를 처리할 수 있고 같은 확장자라도 파일 안의 코덱에 따라 재생 여부가 달라진다. `.m4a`에는 AAC와 ALAC가 모두 쓰인다. 영상 55종, 앨범·디스크, 재생목록, 가사·악기·라이브러리 파일은 이 수에 더하지 않는다.
 
-전체판(`FT_CODECS=all`)은 New 기종에서 음악 **293종**, 구형에서 **291종**, 영상 **56종**을 찾는다. 오디오 확장판에 E-AC-3, ATRAC9, XMA 1·2, MPEG-4 ALS, FastAudio, AAC-LD·ELD, 소프트웨어 H.264, WMV 9·VC-1, Mobiclip이 더해진다. 공개판도 `ec3 eac3 at9 xma`와 `moflex mods`를 목록에 남겨 둔다. 재생할 수 없는 곡도 재생목록에서 빠지거나 압축 파일 안의 곡 번호가 바뀌지 않는다. xWMA는 WMA 2를 담을 수 있어 세 판 모두 찾는다. 판을 바꾸면 색인을 새로 만든다. 외부 배포는 공개판으로 제한한다.
+| 본체 | 음악 확장자 | 지원 범위 |
+|---|---:|---|
+| 3DS · 3DS XL/LL · 2DS | 374개 | 두 세대 공통 |
+| New 3DS · New 3DS XL/LL · New 2DS XL/LL | 383개 | 공통 374개와 New 전용 9개 |
 
-아래 확장자 목록은 공개판 기준이다. 기존 재생·탐색·부하 시험 수치와 드문 파일 및 게임 녹음의 비교 결과는 이전 전체판 기준이다. 12월 28일의 코덱 확장은 소스에 반영한 범위다. 새 실행 파일에서의 재생·부하 시험은 남아 있다.
+New 전용 확장자는 `usf miniusf ssf minissf minidsf psf2 minipsf2 qsf miniqsf`다. mini 파일이 참조하는 라이브러리와 폴더 구조를 유지한다. Windows의 전송 목록에는 음악 외의 동반 파일과 전송 전용 확장자도 보인다.
+
+기본값인 공개판(`free`)은 New 기종에서 음악 확장자 **383종**, 구형에서 **374종**, 영상 확장자 **55종**을 지원한다. AAC Main·LC·LTP를 재생한다. HE-AAC와 HE-AAC v2는 LC 부분만 원래 길이로 나온다. 고음 확장은 빠지고 v2는 모노로 들릴 수 있다. H.264는 New의 영상 칩이 받는 파일만 볼 수 있다. 소리만 지원하지 않는 영상은 무음으로 재생한다.
+
+배포 파일과 동봉 소스는 `free` 구성만 제공한다. 아래의 이전 전체판 수치는 과거 호환성 시험 기록이다.
+
+`ec3 eac3 at9 xma lc3 lc3plus mha mhas`는 전송할 수 있으나 이 배포판에서는 재생할 수 없다. `moflex mods`도 재생 대상에서 제외한다. 목록에 일부 파일이 남아 있어도 재생 가능하다는 의미는 아니다.
+
+아래 확장자 목록은 공개판 기준이다. 기존 재생·탐색·부하 시험 수치와 드문 파일 및 게임 녹음의 비교 결과는 이전 전체판 기준이다. 추가 형식은 합성 입력과 호스트·ARM11 명령어 시험으로 검증했다. 실기에서의 재생과 부하 측정은 남아 있다.
 
 ### 한눈에 보기
 
@@ -76,6 +87,33 @@
 
 잘못 붙은 확장자도 파일 머리에서 형식을 알아내면 열 수 있다. 검색 대상인 이름이어야 하며, 표시가 없는 DSP와 일부 트래커는 올바른 확장자가 필요하다. 연주하는 음악은 먼 곳을 찾을 때 앞에서부터 계산하므로 기다릴 수 있다.
 
+### 3DS 추가 음악 형식
+
+같은 확장자에서도 내부 형식과 연산량에 따라 재생 가능 여부가 달라진다. 아래 표는 3DS용 개발판의 목록이다. 실제 본체 재생 시험은 남아 있다.
+
+| 추가 음악 | 확장자 | 범위 |
+|---|---|---|
+| 닌텐도 시퀀스 | bcseq cseq brseq rseq bfseq fseq bcwsd cwsd ssar | 필요한 악기·파형을 함께 둔다. 일부 명령과 뱅크 구조만 지원한다. |
+| 게임 녹음 | sadl sad mdsp ste mpdsp ddsp dspw iadp csmp g1l dtk svag kwa itl lstm mcadpcm ndp adpcmx wsd was isws trk switch_audio | 확인된 헤더, 블록 구조와 채널 배치만 재생한다. |
+| 게임 악보와 재생 지시 | bms txtp | TXTP는 같은 폴더와 하위 폴더에서 한 음원과 곡 번호를 읽는다. PCM 일부 편집과 원래의 반복 해제도 가능하다. 빈 파일이면 이름에서 대상을 읽는다. |
+| Atari 8비트 | cmc cm3 cmr cms dmc dlt mpt mpd rmt tmc tm8 tm2 md1 md2 | POKEY 모듈이며 다른 형식의 동명 확장자는 제외한다. |
+| 트래커 | oxm m15 stk gtk ice st26 dsym 667 fmt sfx2 mms pt36 puma xmf itp cba etx ftm gmc | FMT는 FMTracker 1.1이다. FTM은 FTMN 계열이며 FamiTracker 프로젝트는 열지 않는다. |
+| 트래커 압축 | mmcmp pp pp20 xpk | 압축을 푼 뒤 모듈 형식을 검사한다. XPK는 SQSH를 지원한다. |
+| 휴대폰 | mmf mld mfi rtttl rttl rtx imy imelody emy ott | MMF 단일 ATR 및 MTR 일부, MFi 공통 악보, 단음 벨소리. 기기 효과는 실행하지 않는다. MFi·MTR 탐색 직후에는 잔향이 달라질 수 있다. |
+| 음성·전송 형식 | dfpwm 3ga 3gp 3g2 latm loas | DFPWM은 48 kHz 모노다. 3GPP 계열은 내부 트랙을 확인한다. LATM은 단일 프로그램·레이어·서브프레임이다. |
+| New 전용 | ssf minissf minidsf | 새턴과 드림캐스트 음악. 일반 DSF는 파일 앞부분으로 DSD 녹음과 구별한다. 참조하는 .ssflib와 .dsflib를 함께 둔다. |
+| New 전용 | psf2 minipsf2 | PS2 BIOS를 쓰지 않는 IRX·SPU2 부분 구현이다. 참조하는 .psf2lib도 필요하다. 지원하는 모듈과 효과만 재생한다. |
+| New 전용 | qsf miniqsf | Z80·SMP만 들어 있는 지원 형식에 한정한다. 참조하는 .qsflib를 함께 둔다. |
+
+같은 폴더에 두는 파일의 예시는 다음과 같다. 번호는 악보가 지정한 슬롯·파형 ID에 맞춘다.
+
+- `stage.bcseq`는 `stage.bcbnk`와 `stage.bcwar`를 사용한다. 악기 은행의 0번 슬롯은 번호를 생략할 수 있다. 2번 파형 묶음은 `stage.2.bcwar`이다. R·F 계열도 해당 접두어를 쓴다. 한 파형만 참조하면 대응 WAV 계열의 게임 파형을 따로 둘 수 있다.
+- `stage.ssar`에는 대응하는 `stage.sdat`를 둔다. 한 은행만 쓰는 경우 `stage.sbnk`와 필요한 경우 0번 슬롯의 `stage.swar`도 쓸 수 있다. SDAT의 기존 SSEQ·STRM 순서를 유지하고 SSAR 곡을 이어서 나열한다.
+- JAudio 2의 `stage.bms`에는 `stage.wsys`, `stage.ibnk` 또는 `stage.0.ibnk`, 참조하는 `stage.0.aw` 등을 둔다. 한 파형 묶음에서는 `stage.aw`도 쓸 수 있다. 리듬 게임용 텍스트 BMS는 지원하지 않는다.
+- Atari MD1에는 같은 이름의 D15 또는 D8 뱅크를, MD2에는 D8 뱅크를 둔다. mini 파일은 참조된 라이브러리의 이름과 상대 경로를 유지한다.
+
+전체판은 헤더가 있는 `lc3 lc3plus`와 정수 하이브리드 WavPack의 같은 이름 `.wvc` 보정 파일도 읽는다. 목록에는 `.wv`만 나온다. 보정 파일이 없거나 기기의 연산 예산을 넘으면 기본 음원을 재생한다. 잘못 짝지은 파일은 보정 재생을 중지한다. 재생 화면의 `WV+WVC`는 보정 적용, `DTS core`는 호환 코어 재생을 뜻한다.
+
 ### 확장자 찾아보기
 
 위 표에 없는 음악과 서랍에서 찾는 파일이다. 디스크와 묶음 파일은 [별도 표](#디스크와-묶음-파일)에 있다. 목록에 보여도 파일 안의 형식에 따라 변환이 필요할 수 있다. 변환한 사진은 같은 이름의 `dspg` 파일을 옆에 둔다. 책 폴더의 예는 `/Books/`다. 동영상 자막은 `srt smi vtt ass ssa`, 디스크 설명서가 가리키는 파일은 `bin img raw`도 읽는다.
@@ -85,7 +123,7 @@
 | 그 밖의 음악 | dts dtshd thd truehd mlp oma aa3 at3 aea hca xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr hcom aud adp |
 | 게임 녹음 | lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp |
 | 재생 목록 | m3u m3u8 wpl asx pls xspf jspf b4s zpl aimppl4 |
-| 동영상 | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv |
+| 동영상 | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3ga 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv |
 | 사진 | jpg jpeg jpe jfif mpo jps png apng gif webp bmp dib tif tiff dspg qoi wbmp ico cur tga icb vda vst pcx psd dds ppm pgm pbm pnm xbm xpm sgi rgb rgba bw sun ras dng arw sr2 cr2 nef nrw pef srw rw2 orf raf cr3 kra ora xcf jp2 j2k j2c jpc jpf jpx ilbm lbm iff pict pct mac macp pntg xwd ani hdr rgbe pfm fits fit fts dpx pcd ktx jls avif avifs jxl |
 | 변환이 필요한 사진 | heic heif hif icns exr jxr wdp hdp djvu djv |
 | 책과 만화 | epub kepub fb2 fbz mobi azw azw3 kf8 prc pdb pdf hwp hwt hwpx hml docx odt fodt rtf tcr pptx pptm ppsx xlsx xlsm cbz cbt cbr cb7 dspg |
@@ -97,21 +135,21 @@
 | 형식 | 되는 것 | 안 되는 것 |
 |---|---|---|
 | MPEG | 1·2·2.5, 층 1–3, 고정·가변 비트 | 비트율이 적히지 않은 free format |
-| AAC | AAC-LC, 5.1 | xHE-AAC, 구매 보호가 걸린 파일 |
+| AAC | AAC-LC, 5.1, 전체판 New의 MP4 xHE-AAC | 구매 보호가 걸린 파일 |
 | MP4 | AAC, ALAC, MP3, Opus, FLAC, AC-3 | 소리 없는 파일 |
 | Ogg | Vorbis, Opus, FLAC, Speex | Theora 영상만 있는 파일 |
 | WMA | 1·2, Voice | Pro, Lossless, DRM |
 | FLAC · ALAC · WavPack · TTA | 24비트, 192 kHz까지. WavPack은 하이브리드와 부동소수점도 | WavPack 3 이전, 암호가 걸린 TTA |
 | APE | Fast·Normal·High·Extra High, 3.93부터 | Insane은 어느 본체에서도 거절한다. 3.93보다 오래된 파일 |
-| DSD | 2.8 MHz(DSD64), 5.6 MHz(DSD128). New에서는 WavPack으로 묶은 것도 | 11.2 MHz부터, 48 kHz 계열, DST로 압축한 dff |
+| DSD | DSD64·128, New에서 WavPack DSD. 전체판의 New에서는 DSF·DFF DSD256 모노·스테레오와 DSD512 모노, DST 압축 DFF의 DSD64 모노·스테레오 | DSD512 스테레오, 48 kHz 계열, 복잡한 DST 프레임 |
 | Matroska · WebM | 첫 소리 트랙 | 통째로 압축된 파일 |
-| DTS · TrueHD · MLP | DTS는 core, TrueHD·MLP는 스테레오로 든 부분 | DTS의 무손실 부분(XLL)과 DTS Express, Atmos 정보 |
-| AAC의 다른 갈래 | Main, LTP | xHE-AAC |
+| DTS · TrueHD · MLP | DTS 코어, 전체판의 부하 범위 내 XLL, TrueHD·MLP의 스테레오 부분 | DTS Express, Atmos 정보 |
+| AAC의 다른 갈래 | Main, LTP | LATM 안의 xHE-AAC |
 | 게임기의 녹음 | 스테레오 두 채널, 반복 구간, 모노 파일 짝 | 암호가 걸린 ADX |
 | MIDI | SMF 0·1·2, 레코포저, SoundFont 2, SF3, XMI의 FORM·CAT XMID와 FOR·NEXT | 다채널 Vorbis 샘플, XMI 무한 반복 중첩 |
 | NSF · KSS · VGM · S98 | S98 v1·v3와 비압축 v2 일부, SN76489, 같은 종류의 칩 두 개에 독립 클록·채널 지정 | 압축 S98, 같은 종류의 칩 세 개 이상 |
 | SAP · SID | SAP B·C·D·M·R·S, COVOX D600, 빈 줄 또는 FF FF로 헤더를 구분하는 R | 압축·다곡 R, BASIC으로 된 SID |
-| GSF · PSF | GBA, PlayStation 1 | PSF2, 14 MB보다 큰 GSF |
+| GSF · PSF | GBA, PlayStation 1, New에서 PSF2 일부 | PSF2의 미구현 모듈, 14 MB보다 큰 GSF |
 
 스테레오보다 채널이 많은 파일은 스테레오로 섞는다. 48 kHz든 192 kHz든 3DS가 내는 32.7 kHz로 바꿔서 나온다.
 
@@ -121,17 +159,15 @@ New Nintendo 3DS·New Nintendo 3DS XL·New Nintendo 2DS XL에서 USF를 직접 �
 
 길이 표시가 없으면 기본 2분 30초에 8초 동안 소리가 작아진다. 먼 곳을 찾을 때는 원래 프로그램이 그 위치까지 소리를 계산하므로 시간이 걸린다. 디코더의 동시 할당 한도는 48 MiB이고, 남은 메모리가 부족하면 파일을 건너뛴다. 파일과 음원 처리 방식에 따라 느리거나 지원하지 않는 곡이 있다. [시험 기록](../tools/new-only/README.md)의 첫 성능 추정은 단순한 신호에 한정된다.
 
+구형에서는 확장자만으로 구분할 수 있는 New 전용 파일을 검색에서 제외한다. MP4·M4A·DSF·DFF 등 내부 코덱과 표본률에 따라 지원이 갈리는 파일은 목록에 남을 수 있다. 직접 재생할 때 부하 한도를 넘으면 그 이유를 알리고 건너뛴다.
+
+전체판의 New에서 채널 기반 MPEG-H LC를 읽는다. 동기 정보가 있는 `mhas mha`와 한 가지 구성을 쓰는 비분할 MP4·M4A의 `mha1 mhm1`을 지원한다. 44.1·48 kHz의 1·2·6채널을 스테레오로 출력한다. 주파수 영역 코어만 지원하며 객체, HOA, 외부 공간음향 정보는 지원하지 않는다.
+
+전체판의 New는 일반 MP4·M4A의 xHE-AAC 단일 채널과 스테레오를 48 kHz까지 재생한다. 현재 디코더는 최대 여섯 지점의 상태를 보관한다. 다음 곡 파일을 미리 연 뒤에도 원래 곡의 경로와 구성, 건너뛸 프레임까지의 입력이 같으면 그 상태를 재사용한다. 아직 지나지 않은 먼 곳을 처음 찾을 때는 앞부분부터 복원하므로 시간이 걸릴 수 있다. 일반 DTS-HD MA와 MP4에 들어 있는 XLL은 헤더를 확인한다. 허용 부하를 넘으면 호환 코어가 있는 경우 DTS로 재생한다. 곡 정보에 실제로 선택한 형식이 표시된다. 출력은 스테레오다.
+
 ### New에서도 빠진 형식
 
-- QSF·miniQSF — [Highly Quixotic](https://github.com/kode54/Highly_Quixotic/blob/1150a17696dbd044f215f823166a5f2b6519cd5f/Core/Readme.txt)(2018, GPLv3)의 Z80은 옛 MAME에서 왔다. 2012년판 코드의 재허가를 확인하지 못해 속도 시험 전에 제외했다.
-
-- 새턴 SSF·miniSSF — [합성곡 3개의 ARM11 명령 수](../tools/new-only/README.md)로 추정한 New 한 코어 부하가 중앙값 74.1%, 최고 130.0%라 기준(60%, 85%)을 넘었다.
-
-- 드림캐스트 DSF·miniDSF — [같은 시험](../tools/new-only/README.md)에서 New 한 코어 부하가 중앙값 112.1%, 최고 165.0%로 추정돼 제외했다. DSD 녹음인 `.dsf`는 재생한다.
-
 - VP9 — [400×240, 초당 24장 시험](../tools/new-only/README.md)에서 잡음을 넣은 영상은 New 두 코어가 일을 똑같이 나눠도 156.4%, ARMv6 필터를 써도 134.2%가 필요한 것으로 추정됐다.
-
-- PSF2·miniPSF2 — [Highly Experimental](https://gitlab.com/kode54/highly_experimental/-/blob/0fa96d186e3c0437951732d0c50bf1da4e32970e/Core/Readme.txt)(2022, GPLv3)은 소니 PS2 BIOS의 일부를 사용하므로 속도 시험 전에 제외했다.
 
 ### 드문 파일
 
@@ -161,7 +197,7 @@ New Nintendo 3DS·New Nintendo 3DS XL·New Nintendo 2DS XL에서 USF를 직접 �
 | 게임의 ADPCM | aud iss xa adp, voc·wav 안 | Westwood, ISS, Maxis XA, CD-ROM XA, DTK, Creative, OKI, Yamaha, Sanyo, Xbox, DK3, DK4, Rhetorex, Citrix 같음 | 1–7 % | XA는 4비트 채널별 |
 | 작업용 · 아미가 | nist sph pvf paf fap ircam htk avr 8svx 16sv svx wve | 같음. htk는 SoX와 비교 | 1 % | Shorten으로 묶은 NIST. 압축된 8SVX는 앞의 네 비트를 먼저 푼다(FFmpeg는 순서가 반대) |
 
-DST로 묶은 dff는 New에서도 제때 풀 수 없다고 보아(한 비트마다 약 100명령) 거절한다. LDAC은 자유로운 디코더가 없다. Audible aa는 넣지 않았다.
+LDAC은 자유로운 디코더가 없다. Audible aa는 넣지 않았다.
 
 ### 게임에 쓰인 녹음
 
@@ -169,7 +205,7 @@ DST로 묶은 dff는 New에서도 제때 풀 수 없다고 보아(한 비트마�
 
 | 파일 | 읽는 내용 | 한계 |
 |---|---|---|
-| bcsar bfsar brsar bcwar bfwar rwar | 안에 든 스트림과 파형, 파일에 직접 연결된 곡명 | 시퀀스, 외부 스트림과 본체가 따로 있는 파형은 제외. 여러 파형을 조합한 소리에는 곡명이 없을 수 있음 |
+| bcsar bfsar brsar bcwar bfwar rwar | 안에 든 스트림과 파형, 파일에 직접 연결된 곡명, 지원 SAR의 일부 시퀀스·파형 이벤트 | 외부 스트림 및 지원하지 않는 뱅크·명령은 제외. 여러 파형을 조합한 소리에는 곡명이 없을 수 있음 |
 | fsb 3/4/5, fev bank | 이름이 붙은 표본, PCM과 일부 IMA·DSP·PS ADPCM·XMA·ATRAC9 | CELT, FMOD Vorbis와 암호화 파일은 제외. FEV 안에 뱅크가 있어야 함 |
 | acb awb afs aax | 내장 AWB 또는 이름이 같은 옆 파일, 직접 연결되거나 신시사이저 한 단계를 거치는 큐 이름, AFS 파일과 AAX 구간별 재생 | 복잡한 큐 연결과 AAX 구간을 끊김 없이 잇는 기능은 없음 |
 | xwb xsb nus3bank sgd sgxd sgh sgb | XACT 35–46, 같은 이름의 최신 XSB에서 단순 큐 이름, NUS3 음색과 SGXD 파형 | 일부 부호화 방식, 큐 명령과 뱅크 버전은 제외 |
@@ -241,7 +277,7 @@ DST로 묶은 dff는 New에서도 제때 풀 수 없다고 보아(한 비트마�
 - 가사는 `노래.lrc`나 파일의 태그에서 읽는다. 시간이 적혀 있으면 노래를 따라간다.
 - CD+G는 MP3·WAV·FLAC·OGG 또는 ZIP 속 곡 옆의 같은 이름 `.cdg`를 읽는다. 300×216, 16색, 초당 75섹터다. 다섯 초마다 화면을 저장해 이동한다. 최대 10분이며 저장 화면이 256개나 3 MiB를 넘으면 그림만 생략한다. CUE로 나눈 곡은 제외한다. 합성 CD+G로 ARM11 명령을 세어 추정한 첫 화면 준비는 구형 7.05 ms, New 2.35 ms였다. 한두 칸의 강조는 0.04~0.06 ms와 0.01~0.02 ms, 뒤로 이동은 1.19 ms와 0.40 ms였다. 파일 읽기와 기기의 화면 전송 시간은 빠져 있다.
 - NSF, GBS, SAP, SID, SDAT 같은 파일은 안에 든 곡이 앨범처럼 펼쳐진다. 재생 목록에는 `game.nsf*3`처럼 적는다.
-- 옆에 두는 `_lib` 파일(2SF, NCSF, GSF, PSF, miniUSF)과 `노래.sbnk`·`노래.swar`(SSEQ)는 곡과 같은 폴더에 있어야 한다.
+- 옆에 두는 `_lib` 파일(2SF, NCSF, GSF, PSF, miniUSF, miniQSF, miniSSF, miniDSF, miniPSF2)과 `노래.sbnk`·`노래.swar`(SSEQ)는 곡과 같은 폴더에 있어야 한다.
 
 ### MIDI의 악기
 
@@ -256,7 +292,7 @@ PC에서 같은 MIDI의 출력을 비교했다. 전용 SF2는 공통 파일이 �
 
 ### 동영상
 
-영화 보관함이 찾는 확장자는 mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf, 그리고 wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv다. wmv·asf·rm·rmvb·ts·mp4·mov·mkv·webm은 안을 보고 그림이 없으면 음악에 넣는다.
+영화 보관함이 찾는 확장자는 mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3ga 3gp 3g2 dpg flv f4v ivf, 그리고 wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv다. wmv·asf·rm·rmvb·ts·mp4·mov·mkv·webm은 안을 보고 그림이 없으면 음악에 넣는다.
 
 | 무엇 | 되는 것 | 넣지 않은 것 |
 |---|---|---|
@@ -298,19 +334,30 @@ PC에서 같은 MIDI의 출력을 비교했다. 전용 SF2는 공통 파일이 �
 
 ## English
 
-3DS Fliptune supports **289 audio extensions** on New models and **287** on older models, including all 110 recognized by the DSi edition. Use a regular music folder. The scanner skips system folders and some application folders.
+3DS Fliptune supports **383 audio extensions** on New models and **374** on older models, including all 176 music extensions recognized by DSi Fliptune 1.1.1 and 1.1.27. Use a regular music folder. The scanner skips system folders and some application folders.
 
 The PC engine played **106 synthetic files** to the end and sought once in each. Later additions are listed under [rare files](#rare-files). The Old and New columns refer to an earlier installed build in the emulator, with 105 starts on each model. No physical console or current integrated build was tested here.
 
 ### Public and full builds
 
-The default public build (`free`) supports **289 audio extensions** on New models and **287** on older models and **54 film extensions**. It plays AAC Main, LC and LTP. HE-AAC and HE-AAC v2 play at their original speed and duration using the LC core. The extra high frequencies are absent and v2 may sound mono. H.264 requires the video chip on a New model. A film with unsupported sound plays silently.
+**What 1.1.27 counts**
 
-The local audio edition (`FT_CODECS=audio`) adds SBR and Parametric Stereo for HE-AAC and HE-AAC v2, plus WMA Pro and Lossless. It uses the same extensions and video decoders as the public build.
+The totals count distinct music file extensions. One decoder can handle several extensions, and a single extension such as `.m4a` can carry AAC or ALAC. The totals exclude the 55 video extensions, albums and discs, playlists, lyrics, instruments and supporting libraries.
 
-The full build (`FT_CODECS=all`) scans **293 audio extensions** on New models and **291** on older models and **56 film extensions**. It also includes E-AC-3, ATRAC9, XMA 1 and 2, MPEG-4 ALS, FastAudio, AAC-LD and ELD, software H.264, WMV 9, VC-1 and Mobiclip. The public build also lists `ec3 eac3 at9 xma` and `moflex mods`. Unplayable songs keep their places in playlists and their numbers in archives. All three editions scan xWMA because it can carry WMA 2. Switching editions triggers a new scan. Releases use only the public edition.
+| Console | Music extensions | Availability |
+|---|---:|---|
+| 3DS · 3DS XL/LL · 2DS | 374 | Common to both generations |
+| New 3DS · New 3DS XL/LL · New 2DS XL/LL | 383 | The same 374 plus nine for New models |
 
-The extension lists below describe the public build. Playback, seeking, load and recording comparisons refer to the earlier full build. The 28 December additions describe source changes. Playback and performance checks of a new executable are pending.
+The nine New-only extensions are `usf miniusf ssf minissf minidsf psf2 minipsf2 qsf miniqsf`. Keep mini files with the libraries they reference and preserve their relative paths. The Windows transfer dialog also lists companion files and extensions that can only be copied.
+
+The default public build (`free`) supports **383 audio extensions** on New models and **374** on older models and **55 film extensions**. It plays AAC Main, LC and LTP. HE-AAC and HE-AAC v2 play at their original speed and duration using the LC core. The extra high frequencies are absent and v2 may sound mono. H.264 requires the video chip on a New model. A film with unsupported sound plays silently.
+
+The downloadable player and source contain only the `free` profile. References below to earlier full builds describe past compatibility tests.
+
+Files ending in `ec3 eac3 at9 xma lc3 lc3plus mha mhas` can be transferred, but this release cannot play them. The player also excludes `moflex mods` from video playback. Some unavailable files can still appear in lists.
+
+The extension lists below describe the public build. Playback, seeking, load and recording comparisons refer to the earlier full build. Additional formats were checked with synthetic inputs, host tests and ARM11 instruction counts. Console playback and hardware measurements are pending.
 
 ### At a glance
 
@@ -370,6 +417,33 @@ In the [106 engine results](FORMATS-engine.txt), “exact” means the PC engine
 
 The scanner looks for known extensions. File signatures can override a wrong one. Headerless DSP and some trackers need the right extension. Long seeks in rendered music can take time because the player may need to work forward from the beginning.
 
+### Additional 3DS audio formats
+
+Playback depends on the contents and processing cost within each extension. This table describes the 3DS development build. Hardware verification is pending.
+
+| Additional audio | Endings | Scope |
+|---|---|---|
+| Nintendo sequences | bcseq cseq brseq rseq bfseq fseq bcwsd cwsd ssar | Keep the instrument and wave data together. Only supported event and bank layouts play. |
+| Game recordings | sadl sad mdsp ste mpdsp ddsp dspw iadp csmp g1l dtk svag kwa itl lstm mcadpcm ndp adpcmx wsd was isws trk switch_audio | Only recognized headers, block layouts and channel arrangements play. |
+| Game scores and playback instructions | bms txtp | TXTP selects one file in this folder or a subfolder and an optional subsong. Selected edits including loop removal work on supported PCM streams. An empty file uses its name as the directive. |
+| Atari 8-bit | cmc cm3 cmr cms dmc dlt mpt mpd rmt tmc tm8 tm2 md1 md2 | POKEY modules only. Unrelated formats with the same ending are excluded. |
+| Trackers | oxm m15 stk gtk ice st26 dsym 667 fmt sfx2 mms pt36 puma xmf itp cba etx ftm gmc | FMT is FMTracker 1.1. FTM is the FTMN family. FamiTracker projects are excluded. |
+| Packed modules | mmcmp pp pp20 xpk | The unpacked module must also be supported. XPK uses SQSH. |
+| Phone music | mmf mld mfi rtttl rttl rtx imy imelody emy ott | Single ATR and selected MTR types in MMF, common MFi scores and monophonic ringtones. Device actions are ignored. MFi and MTR reverb may differ briefly after a seek. |
+| Recorded audio and transports | dfpwm 3ga 3gp 3g2 latm loas | Raw DFPWM uses 48 kHz mono. Actual tracks decide 3GPP playback. LATM is limited to one program, layer and subframe. |
+| New only | ssf minissf minidsf | Saturn and Dreamcast. The header distinguishes Dreamcast .dsf from DSD recordings. Keep referenced .ssflib and .dsflib files. |
+| New only | psf2 minipsf2 | A subset of IRX and SPU2 without a console BIOS. Keep referenced .psf2lib files. Only supported modules and effects play. |
+| New only | qsf miniqsf | Only supported programs using Z80 and SMP sections. Keep referenced .qsflib files with the song. |
+
+Keep companions in the same directory as the score. Numbers follow the slot or wave ID selected by the score.
+
+- `stage.bcseq` can use `stage.bcbnk` and `stage.bcwar`. Bank slot zero can omit the number. Wave archive 2 is `stage.2.bcwar`. R and F families use their corresponding prefixes. A score using just one wave may use a single matching NintendoWare wave.
+- Keep `stage.ssar` with its `stage.sdat`. Scores sharing one bank can also use `stage.sbnk` and, when required, `stage.swar` for slot zero. The player appends SSAR songs after the existing SSEQ and STRM entries of an SDAT.
+- JAudio 2 `stage.bms` can use `stage.wsys`, `stage.ibnk` or `stage.0.ibnk` and referenced files such as `stage.0.aw`. A single archive may use `stage.aw`. Text BMS charts for rhythm games are unsupported.
+- Atari MD1 needs a matching D15 or D8 bank. MD2 needs D8. For mini files keep the original names and relative paths of the referenced libraries.
+
+The full build also reads framed `lc3 lc3plus` and a matching `.wvc` correction file for integer hybrid WavPack. Only the `.wv` appears as a song. An absent correction or one outside the console budget leaves the original audio playable. A mismatched pair stops correction playback. The playing screen shows `WV+WVC` during correction and `DTS core` for core-only playback.
+
 ### Extension index
 
 These are the remaining audio endings and files listed in the drawer. [Discs and packed files](#discs-and-packed-files) have their own table. A listed file may need conversion depending on its contents. Put a converted picture beside the original with the same name and the ending `dspg`. A folder such as `/Books/` counts as a book folder. Film subtitles can end in `srt smi vtt ass ssa`. Disc sheets can also refer to `bin img raw` files.
@@ -379,7 +453,7 @@ These are the remaining audio endings and files listed in the drawer. [Discs and
 | Other audio | dts dtshd thd truehd mlp oma aa3 at3 aea hca xwma xwm shn osq rka wa bonk acm vqf qoa sbc msbc ra rm rmvb gsm g722 g723 g723_1 tco rco g728 g729 vox lbc ilbc qcp dss aptx aptxhd nist sph pvf paf fap wve iss xa xai 8svx svx 16sv ircam htk avr hcom aud adp |
 | Game recordings | lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem thp |
 | Playlists | m3u m3u8 wpl asx pls xspf jspf b4s zpl aimppl4 |
-| Films | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv |
+| Films | mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3ga 3gp 3g2 dpg flv f4v ivf wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv |
 | Pictures | jpg jpeg jpe jfif mpo jps png apng gif webp bmp dib tif tiff dspg qoi wbmp ico cur tga icb vda vst pcx psd dds ppm pgm pbm pnm xbm xpm sgi rgb rgba bw sun ras dng arw sr2 cr2 nef nrw pef srw rw2 orf raf cr3 kra ora xcf jp2 j2k j2c jpc jpf jpx ilbm lbm iff pict pct mac macp pntg xwd ani hdr rgbe pfm fits fit fts dpx pcd ktx jls avif avifs jxl |
 | Pictures needing conversion | heic heif hif icns exr jxr wdp hdp djvu djv |
 | Books and comics | epub kepub fb2 fbz mobi azw azw3 kf8 prc pdb pdf hwp hwt hwpx hml docx odt fodt rtf tcr pptx pptm ppsx xlsx xlsm cbz cbt cbr cb7 dspg |
@@ -391,21 +465,21 @@ These are the remaining audio endings and files listed in the drawer. [Discs and
 | Format | Works | Does not |
 |---|---|---|
 | MPEG | 1, 2, 2.5, layers 1–3, constant and variable | free format |
-| AAC | AAC-LC, 5.1 | xHE-AAC, protected purchases |
+| AAC | AAC-LC, 5.1, MP4 xHE-AAC on New with the full build | protected purchases |
 | MP4 | AAC, ALAC, MP3, Opus, FLAC, AC-3 | files without sound |
 | Ogg | Vorbis, Opus, FLAC, Speex | files with nothing but Theora |
 | WMA | 1, 2, Voice | Pro, Lossless, DRM |
 | FLAC · ALAC · WavPack · TTA | 24 bits, up to 192 kHz; hybrid and float WavPack | WavPack before 4, TTA with a password |
 | APE | Fast, Normal, High, Extra High, from 3.93 on | Insane is refused on every console. Files older than 3.93 |
-| DSD | 2.8 MHz (DSD64), 5.6 MHz (DSD128); on New also packed in WavPack | 11.2 MHz and above, multiples of 48 kHz, dff packed with DST |
+| DSD | DSD64 and 128, also in WavPack on New. The full build on New adds raw DSF and DFF at DSD256 mono/stereo and DSD512 mono, plus mono/stereo DSD64 in DST-compressed DFF | DSD512 stereo, multiples of 48 kHz, over-budget DST frames |
 | Matroska · WebM | the first track with sound | files that are packed as a whole |
-| DTS · TrueHD · MLP | the core of DTS, the stereo part of TrueHD and MLP | the lossless part of DTS (XLL), DTS Express, Atmos data |
-| Other kinds of AAC | Main, LTP | xHE-AAC |
+| DTS · TrueHD · MLP | DTS core, XLL within the full build's budget, the stereo part of TrueHD and MLP | DTS Express, Atmos data |
+| Other kinds of AAC | Main, LTP | xHE-AAC inside LATM |
 | Recordings of consoles | two sides, loops, matching mono files | encrypted ADX |
 | MIDI | SMF 0, 1, 2, Recomposer, SoundFont 2, SF3, XMI FORM or CAT XMID and FOR/NEXT | Multichannel Vorbis samples, nested infinite XMI loops |
 | NSF · KSS · VGM · S98 | S98 v1, v3 and some uncompressed v2 logs, SN76489, two chips per type with separate clocks and channel masks | Compressed S98, three or more chips of one type |
 | SAP · SID | SAP B, C, D, M, R, S, COVOX D600, blank-line or FF FF separators for R | Compressed or multi-song R, SID tunes in BASIC |
-| GSF · PSF | GBA, PlayStation 1 | PSF2, GSF above 14 MB |
+| GSF · PSF | GBA, PlayStation 1, a PSF2 subset on New | unsupported PSF2 modules, GSF above 14 MB |
 
 More than two channels are mixed down to two. Whatever the rate of a file is, 48 or 192 kHz, it comes out at the 32.7 kHz of the 3DS.
 
@@ -415,17 +489,15 @@ USF playback is available on New Nintendo 3DS, New Nintendo 3DS XL and New Ninte
 
 A track without a length tag plays for 2 minutes 30 seconds and fades for 8 seconds by default. Seeking far ahead can take time because the original program must run to that point. The decoder has a 48 MiB allocation ceiling and skips files when memory runs short. Some programs may be too demanding or incompatible. The [initial estimates](../tools/new-only/README.md) used simple generated signals.
 
+On older models, a New-only extension is skipped during scanning. Shared containers such as MP4, M4A, DSF and DFF can still appear in the library. When a track exceeds the performance limit, the player gives the reason and skips it.
+
+On New, the full build reads channel-based MPEG-H LC in synchronized `mhas mha` streams and single-configuration `mha1 mhm1` tracks in unfragmented MP4 and M4A. Supported sources have one, two or six channels at 44.1 or 48 kHz. Playback is stereo. Only frequency-domain core frames are supported. Objects, HOA and external spatial metadata are unsupported.
+
+On New, the full build plays mono and stereo xHE-AAC up to 48 kHz in unfragmented MP4/M4A. The active decoder keeps up to six seek states. After prefetching another file, seeking back in the current track can reuse a state if the path, configuration and preceding packet history match. A first jump to a distant position may need to rebuild prediction history from the start. Standalone DTS-HD MA and MP4 samples are checked for XLL. A stream above the CPU budget can play its compatible DTS core when present. The player shows the selected codec. Audio output is stereo.
+
 ### Left out even on New
 
-- QSF and miniQSF — [Highly Quixotic](https://github.com/kode54/Highly_Quixotic/blob/1150a17696dbd044f215f823166a5f2b6519cd5f/Core/Readme.txt) (2018, GPLv3) uses a Z80 core from old MAME. We could not verify relicensing of this [2012 code](https://github.com/kode54/Highly_Quixotic/commits/1150a17696dbd044f215f823166a5f2b6519cd5f/Core/z80.c) after [MAME changed licences](https://www.mamedev.org/?p=422), so we stopped before timing.
-
-- Saturn SSF and miniSSF — [ARM11 counts on three generated tracks](../tools/new-only/README.md) put the estimated load at 74.1% median and 130.0% peak on one New core, above the 60% and 85% limits.
-
-- Dreamcast DSF and miniDSF — [the same test](../tools/new-only/README.md) gave an estimated 112.1% median and 165.0% peak on one New core. The player still reads `.dsf` recordings in DSD.
-
 - VP9 — at [400×240 and 24 fps](../tools/new-only/README.md), the noisy test clip required an estimated 156.4% of two New cores, or 134.2% with the ARMv6 filter, even with perfect sharing.
-
-- PSF2 and miniPSF2 — [Highly Experimental](https://gitlab.com/kode54/highly_experimental/-/blob/0fa96d186e3c0437951732d0c50bf1da4e32970e/Core/Readme.txt) (2022, GPLv3) uses parts of Sony’s PS2 BIOS. We stopped before timing.
 
 ### Rare files
 
@@ -455,7 +527,7 @@ Added on 26 December 2026. Test files of FFmpeg and libsndfile were played to th
 | ADPCM of games | aud iss xa adp, in voc, wav | Westwood, ISS, Maxis XA, CD-ROM XA, DTK, Creative, OKI, Yamaha, Sanyo, Xbox, DK3, DK4, Rhetorex, Citrix: same | 1–7 % | 4-bit XA programmes separately |
 | Workstations · Amiga | nist sph pvf paf fap ircam htk avr 8svx 16sv svx wve | same; htk was compared with SoX | 1 % | NIST packed with Shorten. In packed 8SVX the upper four bits come first (FFmpeg takes them the other way round) |
 
-DFF packed with DST is refused: about 100 instructions for each bit are too many even for a New console (estimated). There is no free decoder for LDAC. Audible aa was left out.
+There is no free decoder for LDAC. Audible aa was left out.
 
 ### Recorded music in games
 
@@ -463,7 +535,7 @@ Open a bank like an album. In a playlist, `music.fsb*2` means its second recordi
 
 | Files | What opens | Limits |
 |---|---|---|
-| bcsar bfsar brsar bcwar bfwar rwar | Embedded stream and wave files, archive members, direct sound names where present | No sequences, loose companion streams or split wave bodies. A sound made from several waves need not have one name |
+| bcsar bfsar brsar bcwar bfwar rwar | Embedded streams, wave files, available sound names and some sequence and wave events in SAR | No external streams or unsupported bank structures and commands. A sound made from several waves need not have one name |
 | fsb 3/4/5, fev bank | Ordinary named samples, PCM, selected IMA, DSP, PS ADPCM, XMA and ATRAC9 layouts | No CELT, FMOD Vorbis or protected data. FEV needs an embedded bank |
 | acb awb afs aax | Embedded or same-stem AWB, names from direct cues or one synth level, AFS members, individual AAX segments | ACB event chains and a seamless AAX join are missing |
 | xwb xsb nus3bank sgd sgxd sgh sgb | XACT 35–46, simple cue names from a matching modern XSB, NUS3 tones and SGXD waves | Not every encoding, cue script or bank version |
@@ -535,7 +607,7 @@ One file is one album, without unpacking it first. With made-up files every song
 - Lyrics come from `song.lrc` or from the tags of the file, and follow the song if they have times.
 - CD+G reads a matching `.cdg` beside MP3, WAV, FLAC or OGG and beside a song inside a ZIP. The picture has 300×216 dots in 16 colours at 75 sectors per second. Checkpoints are at most five seconds of commands apart. A file longer than ten minutes, over 256 checkpoints or over 3 MiB of saved pictures leaves the song and text available. CUE tracks are excluded. Counting ARM11 instructions for a synthetic disc gives 7.05/2.35 ms (Old/New) to prepare the first picture, 0.04–0.06/0.01–0.02 ms to highlight one or two cells and 1.19/0.40 ms to jump back. These sample estimates exclude card reads and hardware upload time. Busy pictures can take longer.
 - NSF, GBS, SAP, SID, SDAT and the like open up into the songs inside, like an album. In a playlist they are written `game.nsf*3`.
-- `_lib` files (2SF, NCSF, GSF, PSF, miniUSF) and `song.sbnk`, `song.swar` (SSEQ) have to lie in the folder of the song.
+- `_lib` files (2SF, NCSF, GSF, PSF, miniUSF, miniQSF, miniSSF, miniDSF, miniPSF2) and `song.sbnk`, `song.swar` (SSEQ) have to lie in the folder of the song.
 
 ### Instruments for MIDI
 
@@ -550,7 +622,7 @@ With the same MIDI input on PC, the song-specific SF2 produced the same sound wi
 
 ### Films
 
-The shelf of films looks for mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3gp 3g2 dpg flv f4v ivf, and for wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv. It looks inside of wmv, asf, rm, rmvb, ts, mp4, mov, mkv and webm; those without a picture go to the music.
+The shelf of films looks for mp4 m4v mov mkv webm avi divx xvid mpg mpeg vob ts mts m2ts 3ga 3gp 3g2 dpg flv f4v ivf, and for wmv asf rm rmvb rv ogv ogm smk bik thp roq cin cpk film str xa mve vqa 4xm vmd anm rpl cmv mad tgq tgv tqi wve cdxl xl fli flc flx amv. It looks inside of wmv, asf, rm, rmvb, ts, mp4, mov, mkv and webm; those without a picture go to the music.
 
 | What | Plays | Left out |
 |---|---|---|

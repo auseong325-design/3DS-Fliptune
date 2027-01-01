@@ -164,10 +164,17 @@ pub fn format(s: &Song) -> String {
         }
         Some(Codec::Mp3) => "MP3".into(),
         Some(Codec::Aac) => "AAC".into(),
+        Some(Codec::Mpegh) => "MPEG-H".into(),
+        Some(Codec::Usac) => "xHE-AAC".into(),
+        Some(Codec::Xll) => "DTS-HD MA".into(),
         Some(Codec::Flac) => "FLAC".into(),
         Some(Codec::Opus) => "Opus".into(),
         Some(Codec::Vorbis) => "Vorbis".into(),
         Some(Codec::Alac) => "ALAC".into(),
+        Some(Codec::Render) if files::ext(s.file) == "minipsf2" => "miniPSF2".into(),
+        Some(Codec::Render) if files::ext(s.file) == "minidsf" => "miniDSF".into(),
+        Some(Codec::Render) if files::ext(s.file) == "minissf" => "miniSSF".into(),
+        Some(Codec::Render) if files::ext(s.file) == "miniqsf" => "miniQSF".into(),
         Some(Codec::Render) if files::ext(s.file) == "miniusf" => "miniUSF".into(),
         // these come in files of other kinds, too, whose endings say nothing about the sound
         Some(Codec::Ac3) => "AC3".into(),
@@ -187,6 +194,21 @@ pub fn format(s: &Song) -> String {
         (0, kbps) => format!("{name} {kbps}k"),
         (bits, _) => format!("{name} {bits}/{}", s.rate / 1000),
     }
+}
+
+/// Update once when the open decoder tells us more than the index can.
+pub fn active_format(text: &mut String, mode: ft_engine::AudioPath) -> bool {
+    use ft_engine::AudioPath::*;
+    match mode {
+        Corrected if text.starts_with("WV") && !text.starts_with("WV+WVC") => text.insert_str(2, "+WVC"),
+        Wv if text.starts_with("WV+WVC") => text.replace_range(2..6, ""),
+        DtsCore if text.starts_with("DTS-HD") => *text = "DTS core".into(),
+        Xll if !text.starts_with("DTS-HD MA") => *text = "DTS-HD MA".into(),
+        Dst if !text.starts_with("DST") => *text = "DST DSD64".into(),
+        Lc3Hr if !text.starts_with("LC3plus HR") => *text = "LC3plus HR".into(),
+        _ => return false,
+    }
+    true
 }
 
 /// For a song of which nobody knows how loud it is, so that it fits to those that are played softer: most of today's music
@@ -210,7 +232,11 @@ pub fn cost(codec: Option<Codec>, ending: &str, rate: u32, channels: u8, kbps: u
     match codec {
         // Counted (codec/render/README.md): programs of a Game Boy Advance or a PlayStation need up to 98. Most are light, but
         // nobody knows before it is too late: with the fast clock, and nothing is said. The others need less than half of it.
-        Some(Codec::Render) if matches!(render::kind(ending), Some(8 | 9 | render::USF)) => crate::MUCH,
+        Some(Codec::Render)
+            if matches!(render::kind(ending), Some(8 | 9)) || render::new_ending(ending) || ending == "dsf" =>
+        {
+            crate::MUCH
+        }
         Some(Codec::Render) => 50,
         _ => ft_media::work(codec, rate, channels, kbps),
     }
@@ -273,6 +299,23 @@ mod tests {
         assert_eq!(label("a.dff", Codec::DsdMsbf, 1, 768_000, 12_288), "DSD128");
     }
     #[test]
+    fn labels_follow_the_decoder_when_the_card_moves_between_consoles() {
+        use ft_engine::AudioPath::*;
+        let mut label = String::from("WV 24/96");
+        for (mode, expected) in [
+            (Corrected, "WV+WVC 24/96"),
+            (Wv, "WV 24/96"),
+            (Xll, "DTS-HD MA"),
+            (DtsCore, "DTS core"),
+            (Dst, "DST DSD64"),
+            (Lc3Hr, "LC3plus HR"),
+        ] {
+            assert!(active_format(&mut label, mode));
+            assert_eq!(label, expected);
+            assert!(!active_format(&mut label, mode));
+        }
+    }
+    #[test]
     fn heavy_ones_need_the_fast_clock() {
         for (codec, rate, ch, kbps) in
             [(Codec::Mp3, 44_100, 2, 320), (Codec::Flac, 96_000, 2, 3_000), (Codec::Aac, 48_000, 2, 48)]
@@ -285,6 +328,10 @@ mod tests {
             ("miniPSF", true),
             ("usf", true),
             ("miniUSF", true),
+            ("miniPSF2", true),
+            ("minissf", true),
+            ("dsf", true),
+            ("miniqsf", true),
             ("mod", false),
             ("spc", false),
             ("vgz", false),

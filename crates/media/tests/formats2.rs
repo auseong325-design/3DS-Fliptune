@@ -21,6 +21,11 @@ fn long_reference() {
         let name = path.to_str().unwrap();
         eprintln!("{name}");
         let mut file = Arc::new(fs::read(&path).unwrap());
+        if name.ends_with(".eac3") && !ft_media::Codec::Eac3.available() {
+            assert!(matches!(probe(&mut file, name), Err(ft_base::Error::Unsupported(_))));
+            assert!(matches!(open(Box::new(file), name), Err(ft_base::Error::Unsupported(_))));
+            continue;
+        }
         let info = probe(&mut file, name).unwrap();
         let mut d = open(Box::new(file), name).unwrap();
         assert_eq!(info.rate, d.stream().rate);

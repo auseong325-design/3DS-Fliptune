@@ -28,14 +28,15 @@ static inline uint32_t ft_divide(uint32_t n, uint32_t d, int steps) {
 /* The sum of c[i] * s[i] */
 int32_t ft_rka_taps(const int32_t *c, const int32_t *s, int n);
 /* Through a lattice from its far end: n more taps lie below k and state, x is what comes in, and each state moves one up. */
-int32_t ft_bonk_taps(const int32_t *k, int32_t *state, int n, int32_t x);
+_Static_assert(sizeof(int) == sizeof(int32_t), "Bonk taps use 32-bit int arrays");
+int32_t ft_bonk_taps(const int *k, int *state, int n, int32_t x);
 #ifndef __arm__
 static inline int32_t taps_of_rka(const int32_t *c, const int32_t *s, int n) {
     uint32_t sum = 0;
     for (int i = 0; i < n; i++) sum += (uint32_t)c[i] * s[i];
     return sum;
 }
-static inline int32_t taps_of_bonk(const int32_t *k, int32_t *state, int n, int32_t x) {
+static inline int32_t taps_of_bonk(const int *k, int *state, int n, int32_t x) {
     while (n--) {
         uint32_t by = *--k, was = *--state;
         int32_t down = by * was, up;

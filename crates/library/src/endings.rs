@@ -13,13 +13,50 @@ const ALL: &str = "tta wv ape mac mpc mp+ mpp tak ac3 eac3 ec3 amr awb spx dsf d
     lopus nop idsp hps bns mca str ads ss2 vgs msf xvag ktss kns rwsd brwsd fsb bank fev afs aax acb bcsar bfsar brsar rwar bcwar bfwar xwb sgxd sgd sgh sgb kvs nus3bank bnk pck wem brstm bcstm bfstm brwav bcwav bfwav bwav strm swav dsp adx vag ast \
     mp3 mp2 mp1 mpa m2a m1a aac adts alac m4a m4b m4r mp4 mov flac ogg oga opus wav wave aif aiff aifc mka mkv webm weba \
     mod xm s3m it mtm 669 med stm amf gdm ult uni asy imf okt stx far ptm dbm mmd mmd0 mmd1 mmd2 mmd3 nst wow psm mdl umx rtm liq sfx dsm mt2 ahx hvl ims digi dtm mptm mo3 plm c67 dmf ams gt2 j2b symmod fc fc13 fc14 smod hip hipc mdat tfx \
-    mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf usf miniusf";
+    mid midi rmi kar rcp r36 g36 g18 mus xmi hmi hmp nsf nsfe gbs spc hes ay sap kss vgm vgz gym s98 mdx ym vtx sndh sc68 pt3 psg pt1 pt2 stc stp asc as0 psc sqt ftc gtr rad hsc wlf lds a2m amd mad dfm rol d00 mkj ksm rix mkf xad dro cmf sid psid rsid sdat sseq ncsf minincsf 2sf mini2sf gsf minigsf psf minipsf usf miniusf qsf miniqsf ssf minissf minidsf psf2 minipsf2 \
+    mdsp ste mpdsp ddsp dspw iadp csmp g1l dtk svag kwa itl lstm mcadpcm ndp adpcmx wsd was isws trk switch_audio sad sadl bms \
+    3ga 3gp 3g2 dfpwm txtp mmf mld mfi bcseq cseq bfseq fseq brseq rseq bcwsd cwsd ssar latm loas oxm m15 stk ice st26 sfx2 mms pt36 mmcmp pp pp20 xpk cba etx gmc xmf gtk dsym itp puma 667 fmt rtttl rttl rtx imy imelody emy cmc cm3 cmr cms dmc dlt mpt mpd rmt tmc tm8 tm2 md1 md2";
 
 fn scan(card: &Card, old: &Arc<Library>) -> Arc<Library> {
     finish(Scan::new(old.clone()), card).unwrap()
 }
 fn le(words: &[(u32, usize)]) -> Vec<u8> {
     words.iter().flat_map(|&(x, n)| x.to_le_bytes().into_iter().take(n)).collect()
+}
+
+#[test]
+fn ringtones_and_short_lc3_survive_game_sound_filter_and_rescan() {
+    let card = Card::default();
+    card.mem.put("/Music/Test.RTTTL", b"Test:d=4,o=5,b=120:p,8p".to_vec());
+    // A single 10 ms LC3 packet, 60 samples plus 20 samples of decoder delay.
+    let mut lc = le(&[(0xcc1c, 2), (18, 2), (80, 2), (160, 2), (1, 2), (1000, 2), (0, 2), (60, 4), (20, 2)]);
+    lc.resize(40, 0);
+    card.mem.put("/Music/Probe.Lc3", lc);
+    for i in 0..5 {
+        let mut wav =
+            b"RIFF\x74\0\0\0WAVEfmt \x10\0\0\0\x01\0\x01\0\x40\x1f\0\0\x40\x1f\0\0\x01\0\x08\0dataP\0\0\0".to_vec();
+        wav.resize(124, 128);
+        card.mem.put(&format!("/Music/noise{i}.wav"), wav);
+    }
+    let mut lib = Arc::new(Library::empty());
+    for _ in 0..2 {
+        lib = scan(&card, &lib);
+        assert_eq!(lib.len(), 7);
+        assert_eq!(lib.songs().len(), 2);
+        for (file, codec) in [("/Music/Test.RTTTL", Codec::Pcm), ("/Music/Probe.Lc3", Codec::Lc3)] {
+            let id = lib.by_path(file).unwrap();
+            assert!(lib.row(id).is_some());
+            let song = lib.song(id);
+            if codec == Codec::Lc3 && !ft_media::ALL_CODECS {
+                // Keep the file address for saved lists even when this build
+                // has no decoder. Never present an unavailable codec as ready.
+                assert_eq!((song.broken, song.codec, song.ms), (true, None, 0), "{file}");
+            } else {
+                assert_eq!((song.broken, song.codec), (false, Some(codec)), "{file}");
+                assert!((1..5000).contains(&song.ms), "{file}");
+            }
+        }
+    }
 }
 
 #[test]
@@ -60,6 +97,44 @@ fn usf_follows_the_console_and_libraries_stay_hidden() {
                 let song = lib.song(id);
                 assert_eq!((song.title, song.artist, song.track, song.ms), ("Signal", "Tester", 2, ms));
                 assert_eq!(song.codec, Some(Codec::Render));
+            }
+        }
+    }
+}
+
+#[test]
+fn dsf_sharing_a_card_preserves_recordings() {
+    let card = Card::default();
+    let files = [
+        ("a.dsf", 0x12),
+        ("b.minidsf", 0x12),
+        ("c.ssf", 0x11),
+        ("d.minissf", 0x11),
+        ("x.psf2", 2),
+        ("y.minipsf2", 2),
+        ("z.psf2lib", 2),
+        ("e.qsf", 0x41),
+        ("f.miniqsf", 0x41),
+        ("a.dsflib", 0x12),
+        ("a.ssflib", 0x11),
+        ("a.qsflib", 0x41),
+    ];
+    for (file, id) in files {
+        let mut b = b"PSF!\0\0\0\0\0\0\0\0\0\0\0\0[TAG]length=0:01\ntitle=Signal\n".to_vec();
+        b[3] = id;
+        card.mem.put(&format!("/Music/{file}"), b);
+    }
+    card.mem.put("/Music/take.dsf", b"DSD \x1c\0\0\0".to_vec());
+    let mut lib = Arc::new(Library::empty());
+    for new in [true, true, false, false, true] {
+        lib = finish(Scan::for_console(lib, new), &card).unwrap();
+        assert!(lib.by_path("/Music/take.dsf").is_some());
+        for (file, _) in files {
+            let id = lib.by_path(&format!("/Music/{file}"));
+            assert_eq!(id.is_some(), new && !file.ends_with("lib"), "{file} on New={new}");
+            if let Some(id) = id {
+                let s = lib.song(id);
+                assert_eq!((s.codec, s.ms), (Some(Codec::Render), 1000));
             }
         }
     }
@@ -117,7 +192,10 @@ fn every_ending_comes_in() {
         card.mem.put(&format!("/Music/{ext}/LOUD.{}", ext.to_uppercase()), vec![]);
         count += 2;
     }
-    for other in ["txt", "jpg", "lrc", "wvc", "exe", "mp33"] {
+    for other in [
+        "txt", "jpg", "lrc", "wvc", "d8", "d15", "sbnk", "swar", "bcbnk", "ibnk", "wsys", "aw", "qsflib", "ssflib",
+        "dsflib", "psf2lib", "exe", "mp33",
+    ] {
         card.mem.put(&format!("/Music/other/a.{other}"), vec![0x55; 700]);
     }
     let lib = scan(&card, &Arc::new(Library::empty()));
@@ -171,6 +249,12 @@ fn files_of_others() {
     assert!(!all.is_empty());
     let lib = scan(&card, &Arc::new(Library::empty()));
     for path in &all {
+        if path.ends_with(".eac3") && !ft_media::Codec::Eac3.available() {
+            // The index preserves playlist addresses across builds.
+            let entry = lib.song(lib.by_path(path).unwrap());
+            assert_eq!((entry.broken, entry.codec, entry.ms), (true, None, 0), "{path}");
+            continue;
+        }
         let s = lib.song(lib.by_path(path).unwrap());
         println!("{path}: {:?}, {} Hz, {} ms, {:?}", s.codec, s.rate, s.ms, s.title);
         // `z-`: hand-made ones of a few packets, shorter than a millisecond or without a true length

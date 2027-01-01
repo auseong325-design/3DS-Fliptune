@@ -21,7 +21,9 @@ class Rights(unittest.TestCase):
         def missing(notices):
             return [s[len(prefix):] for s in rights.inventory(rights.ROOT, notices) if s.startswith(prefix)]
         self.assertEqual(missing(self.notices), [])
-        for key in ("HVL", "MDX", "vgmstream"):
+        self.assertIn("missing licence or reference Codec-127.md",
+                      list(rights.inventory(rights.ROOT, self.notices.replace("licenses/Codec-127.md", ""))))
+        for key in ("HVL", "MDX", "vgmstream", "ASAP", "QSound HLE", "libmpegh"):
             self.assertIn(key, missing(self.notices.replace(key, "")))
 
     def test_new_link_inputs(self):
@@ -60,6 +62,11 @@ class Rights(unittest.TestCase):
         (self.root / "assets/extra.fts").touch()
         issues = list(rights.inventory(self.root, self.notices))
         self.assertIn("unlisted crate ft-extra", issues)
+        self.assertIn("missing lazyusf2 source or input NOTICE.txt", issues)
+        self.assertIn("missing licence or reference lazyusf2.txt", issues)
+        self.assertIn("missing licence or reference Codec-127.md", issues)
+        for name in rights.AUDIO_NOTICES.values():
+            self.assertIn("check additional audio notice " + name, issues)
         self.assertIn("check art directory new-page", issues)
         self.assertIn("check asset assets/extra.fts", list(rights.assets(self.root, self.notices, None)))
 

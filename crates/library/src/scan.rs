@@ -11,7 +11,12 @@ use alloc::{
     sync::Arc,
     vec::Vec,
 };
+use core::sync::atomic::{AtomicBool, Ordering::Relaxed};
 use ft_base::{files, why, Entry, Error, Files, Res, Source};
+
+// The directory signature covers its direct members. Recheck a reference
+// that may depend on children, even if this directory is unchanged.
+const NESTED_REFERENCE: u16 = 1 << 15;
 use ft_media::{Info, Place};
 use ft_text::{fold::fold, Order, READ};
 
@@ -19,7 +24,7 @@ use ft_text::{fold::fold, Order, READ};
 pub const DEPTH: usize = 12;
 /// Many keep each single in a folder of its own.
 pub(crate) const MAX_DIRS: usize = 8_000;
-const MAX_LISTS: usize = 256;
+const MAX_LISTS: usize = crate::lists::MOST;
 pub(crate) const MAX_FILMS: usize = 2_000;
 const MAX_PICTURES: usize = 4_000;
 /// All paths and file names together. Leaves a megabyte for titles, artists, albums.
@@ -91,6 +96,10 @@ struct Folder {
     first_dir: usize,
     first_song: usize,
     pictures: [usize; 2],
+    // Only for this folder, including when a listing spans several pages.
+    references: Vec<(String, u64)>,
+    siblings: u32,
+    reference_bytes: usize,
 }
 enum Stage {
     /// Next folder
@@ -175,7 +184,7 @@ impl Scan {
         let mut scan = Self::new(old);
         scan.found.with_usf = new;
         if !new {
-            scan.reader.playable = |e| !ft_media::render::usf_ending(e) && ft_media::song_ending(e);
+            scan.reader.playable = |e| !ft_media::new_ending(e) && ft_media::song_ending(e);
         }
         scan
     }
@@ -543,6 +552,30 @@ impl Scan {
             .find(|o| o.0.eq_ignore_ascii_case(path));
         let mut each = |e: Entry| {
             if only.is_none_or(|o| e.dir && o.1.iter().any(|n| n.eq_ignore_ascii_case(e.name))) {
+                if !e.dir && !e.name.starts_with('.') {
+                    // FAT can list a bank before or after its sequence. Compute the
+                    // sum once in listing order, without opening any of its members.
+                    let h = mixed(more(start, e.name) ^ e.size);
+                    folder.siblings = folder.siblings.wrapping_add((h ^ (h >> 32)) as u32);
+                    if refers(e.name) && (self.reader.playable)(&files::ext(e.name)) {
+                        if self.progress.songs as usize + folder.references.len() >= MAX_SONGS
+                            || self.found.must + folder.reference_bytes + e.name.len() > MAX_NAMES
+                        {
+                            self.progress.over += 1;
+                            self.progress.full = true;
+                            return true;
+                        }
+                        let mut own = String::new();
+                        if own.try_reserve_exact(e.name.len()).is_err() {
+                            full = Err(Error::NoMemory);
+                            return false;
+                        }
+                        own.push_str(e.name);
+                        folder.reference_bytes += own.len();
+                        full = push(&mut folder.references, (own, e.size));
+                        return full.is_ok();
+                    }
+                }
                 full = self.entry(dir, start, e, &mut folder.pictures);
             }
             full.is_ok()
@@ -563,6 +596,14 @@ impl Scan {
             Err(Error::Missing) => false,
             Err(_) => true,
         };
+        if !folder.references.is_empty() {
+            let sum = &mut self.found.dirs[dir as usize].sheets;
+            sum[0] = sum[0].wrapping_add(folder.siblings as u16);
+            sum[1] = sum[1].wrapping_add((folder.siblings >> 16) as u16) & !NESTED_REFERENCE;
+            for (name, size) in folder.references {
+                self.song(dir, start, Entry { name: &name, dir: false, size })?;
+            }
+        }
         self.progress.skipped += unread as u32;
         if self.found.dirs[dir as usize].songs == 0 {
             self.empty_sheets(dir)?;
@@ -642,17 +683,23 @@ impl Scan {
                 self.spare -= e.name.len();
                 push(&mut self.sheets, put(&mut self.found.text, e.name)?)
             }
-            "avi" | "divx" | "xvid" | "m4v" | "3gp" | "3g2" | "mpg" | "mpeg" | "vob" | "mts" | "m2ts" | "dpg"
-            | "flv" | "f4v" | "ivf" | "ogv" | "ogm" | "rv" | "smk" | "bik" | "thp" | "moflex" | "mods" | "roq"
-            | "cin" | "cpk" | "film" | "vqa" | "mve" | "4xm" | "vmd" | "anm" | "rpl" | "cmv" | "tgq" | "tgv"
-            | "tqi" | "cdxl" | "xl" | "fli" | "flc" | "flx" | "amv" => self.film(dir, e.name, e.size as u32),
+            "avi" | "divx" | "xvid" | "m4v" | "mpg" | "mpeg" | "vob" | "mts" | "m2ts" | "dpg" | "flv" | "f4v"
+            | "ivf" | "ogv" | "ogm" | "rv" | "smk" | "bik" | "thp" | "moflex" | "mods" | "roq" | "cin" | "cpk"
+            | "film" | "vqa" | "mve" | "4xm" | "vmd" | "anm" | "rpl" | "cmv" | "tgq" | "tgv" | "tqi" | "cdxl"
+            | "xl" | "fli" | "flc" | "flx" | "amv" => self.film(dir, e.name, e.size as u32),
             // Only a look inside tells whether there is a picture beside the sound.
-            "mp4" | "mov" | "mkv" | "webm" | "ts" | "wmv" | "asf" | "rm" | "rmvb" | "str" | "xa" | "wve" | "mad" => {
+            "mp4" | "mov" | "3ga" | "3gp" | "3g2" | "ott" | "ftm" | "dsf" | "mkv" | "webm" | "ts" | "wmv" | "asf"
+            | "rm" | "rmvb" | "str" | "xa" | "wve" | "mad" => {
                 let path = files::join(&self.found.path(dir), e.name);
                 let size = e.size as u32;
-                if !self.retry && self.old.looked_at().any(|f| f == (&path, size)) {
+                if !self.retry
+                    && (ext != "dsf" || self.old.with_usf == self.found.with_usf)
+                    && self.old.looked_at().any(|f| f == (&path, size))
+                {
                     self.film(dir, e.name, size)
-                } else if self.old.by_path(&path).is_some_and(|id| self.old.rec(id).size == size) {
+                } else if (ext != "dsf" || self.old.with_usf == self.found.with_usf)
+                    && self.old.by_path(&path).is_some_and(|id| self.old.rec(id).size == size)
+                {
                     self.song(dir, start, e)
                 } else {
                     let name = put(&mut self.found.text, e.name)?;
@@ -686,11 +733,28 @@ impl Scan {
         if crate::holds(&name) {
             return self.contents(files, dir, &name, size);
         }
-        let info = match files.open(&files::join(&folder, &name)).and_then(|mut f| (self.reader.probe)(&mut *f, &name))
-        {
-            Ok(info) if info.film => return self.film(dir, &name, size),
-            Ok(info) => Some(info),
+        let read = files.open(&files::join(&folder, &name)).and_then(|mut f| {
+            // Ordinary Direct Stream Digital shares its ending with Dreamcast PSF.
+            if !self.found.with_usf && files::ext(&name) == "dsf" && f.len() >= 4 {
+                let mut head = [0; 4];
+                f.read_full(0, &mut head)?;
+                if &head == b"PSF\x12" {
+                    return Ok(None);
+                }
+            }
+            (self.reader.probe)(&mut *f, &name).map(Some)
+        });
+        let info = match read {
+            Ok(None) => return self.film(dir, &name, size),
+            Ok(Some(info)) if info.film => return self.film(dir, &name, size),
+            Ok(value) => value,
             Err(e @ (Error::Io(_) | Error::Missing)) if !alive(files) => return Err(e),
+            // OTT also means an OpenDocument template. FTM can be a different editor's project.
+            Err(Error::Bad(_) | Error::Short | Error::Unsupported(_) | Error::TooBig)
+                if matches!(files::ext(&name).as_str(), "ott" | "ftm") =>
+            {
+                return self.film(dir, &name, size)
+            }
             // Transport streams keep their place unless a ZX tracker header was recognized.
             Err(_) if name.rsplit_once('.').is_some_and(|(_, e)| e.eq_ignore_ascii_case("ts")) => {
                 return self.film(dir, &name, size);
@@ -743,7 +807,13 @@ impl Scan {
             return Ok(());
         }
         // A case-only rename keeps the mark, but a title made from the filename must change too.
-        let known = self.known(dir, more(start, e.name), e.size as u32);
+        // An instrument bank or the target of a TXTP may change independently.
+        let known = self.known(dir, more(start, e.name), e.size as u32).filter(|&id| {
+            !refers(e.name)
+                || !self.retry
+                    && self.old.with_usf == self.found.with_usf
+                    && self.old.dir(self.old.rec(id).folder).sheets == self.found.dirs[dir as usize].sheets
+        });
         if let Some(id) = known.filter(|&id| self.old.rec(id).is_part() || self.old.file(id) == e.name) {
             let old = self.old.clone();
             let all = if old.rec(id).by_itself() { old.beside_it(id) } else { &[id] };
@@ -852,12 +922,17 @@ impl Scan {
     }
 
     /// Opens a file and asks what is in it. Discs are read together with what lies beside them.
-    fn look(&mut self, files: &dyn Files, folder: &str, name: &str) -> Res<Info> {
+    fn look(&mut self, files: &dyn Files, dir: u16, folder: &str, name: &str) -> Res<Info> {
         let mut f = files.open(&files::join(folder, name))?;
         if ft_media::packed::known(&files::ext(name)) {
             return ft_media::packed::for_console(&mut *f, name, true, self.found.with_usf);
         }
-        ft_media::probe_with(&mut *f, name, &mut None, Some(&Near { files, folder }))
+        let near = Near { files, folder, new: self.found.with_usf, nested: AtomicBool::new(false) };
+        let info = ft_media::probe_with(&mut *f, name, &mut None, Some(&near));
+        if near.nested.load(Relaxed) && refers(name) {
+            self.found.dirs[dir as usize].sheets[1] |= NESTED_REFERENCE;
+        }
+        info
     }
     /// An image of a disc, or a packed file: an album if there is music in it. Otherwise it is noted down, and with its size
     /// unchanged nobody opens it again.
@@ -875,7 +950,7 @@ impl Scan {
                 .open(&files::join(&folder, name))
                 .and_then(|mut f| ft_media::packed::for_console(&mut *f, name, false, self.found.with_usf))
         } else {
-            self.look(files, &folder, name)
+            self.look(files, dir, &folder, name)
         };
         let info = match info {
             Ok(info) => info,
@@ -928,13 +1003,9 @@ impl Scan {
         }
         let name = r.file.of(&self.found.text);
         let path = files::join(&self.found.path(r.folder), name);
-        let look = || {
-            let name = String::from(name);
-            let folder = self.found.path(r.folder);
-            crate::holds(&name).then_some((folder, name))
-        };
-        let opened = match look() {
-            Some((folder, name)) => self.look(files, &folder, &name),
+        let look = (crate::holds(name) || refers(name)).then(|| String::from(name));
+        let opened = match look {
+            Some(name) => self.look(files, r.folder, files::folder(&path), &name),
             None => files.open(&path).and_then(|mut f| {
                 if let Some((dir, hint)) = &mut self.legacy {
                     if *dir != r.folder {
@@ -999,14 +1070,14 @@ impl Scan {
         let folder = found.dirs[r.folder as usize];
         let guess = names::guess(name, folder.numbered, folder.tail.of(&found.text));
         let (mut title, mut artist) = (tidy(&info.title), tidy(&info.artist));
-        // A USF set often has many short cues with only a title. They are deliberately
-        // packaged tracks and must not turn their whole music folder into a game folder.
+        // A whole folder of short ringtones or program cues can be intentional.
         if info.ms < SHORT
             && info.ms > 0
             && artist.is_empty()
             && tidy(&info.album).is_empty()
             && (title.is_empty() || title == name)
-            && !ft_media::render::usf_ending(&files::ext(&file))
+            && !ft_media::short_track(&files::ext(&file))
+            && !(info.codec == Some(ft_media::Codec::Render) && files::ext(&file) == "dsf")
         {
             r.flags |= SOUND;
         }
@@ -1071,12 +1142,27 @@ impl Scan {
     }
 }
 /// The files beside the one that is looked into
+fn refers(name: &str) -> bool {
+    name.rsplit_once('.').is_some_and(|(_, ext)| {
+        ["txtp", "bcseq", "cseq", "bfseq", "fseq", "brseq", "rseq", "bcwsd", "cwsd", "ssar", "bms"]
+            .iter()
+            .any(|e| ext.eq_ignore_ascii_case(e))
+    })
+}
 struct Near<'a> {
+    nested: AtomicBool,
+    new: bool,
     files: &'a dyn Files,
     folder: &'a str,
 }
 impl ft_media::render::Beside for Near<'_> {
+    fn new_console(&self) -> bool {
+        self.new
+    }
     fn open(&self, name: &str) -> Res<Box<dyn Source>> {
+        if name.contains(['/', '\\']) {
+            self.nested.store(true, Relaxed);
+        }
         self.files.open(&files::join(self.folder, name))
     }
 }

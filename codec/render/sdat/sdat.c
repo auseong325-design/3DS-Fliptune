@@ -249,6 +249,50 @@ static bool find_sequence(decoder_t *d, sdat_t *z, const uint8_t *seq, uint32_t 
     return false;
 }
 
+static bool side_bank(decoder_t *d, sdat_t *z, nds_source_t from)
+{
+    uint32_t n = from.size;
+    uint8_t *bank = n <= 1 << 20 ? nds_read_all(&from, 0, n) : NULL;
+    nds_source_close(&from);
+    if (!bank || !nds_set_bank(&z->song, bank, n)) return fail(d, "Damaged bank");
+    if (!neighbour(d, &z->src, NULL, ".swar")) return true;     // Squares and noise need none.
+    nds_waves_t *w = &z->song.waves[0];
+    w->size = z->src.size;
+    w->count = w->size > 0x3c ? (w->size - 0x3c) / 4 : 0;
+    if (w->count > 16384) w->count = 16384;
+    w->used = calloc(1, w->count / 8 + 1);
+    return w->used || fail(d, "Out of memory");
+}
+
+static bool open_ssar(decoder_t *d, sdat_t *z, nds_source_t *src, const nds_ssar_t *sel, bool embedded)
+{
+    nds_song_t *s = &z->song;
+    if (!sel->size) return fail(d, "No such SSAR entry");
+    s->shared = true;
+    s->file = s->seq = nds_read_all(src, sel->at, sel->size);
+    if (!s->file) return fail(d, "Cannot read SSAR commands");
+    s->bytes = s->seq_size = sel->size;
+    s->entry = sel->entry;
+    s->volume = sel->volume;
+    s->priority = sel->priority;
+    // The original bank IDs have meaning in SDAT. A single detached bank is
+    // safe to use only when every occupied row refers to the same bank.
+    if (!embedded)
+    {
+        if (!neighbour(d, &z->src, NULL, ".sdat"))
+        {
+            nds_source_t from;
+            if (!sel->several_banks && neighbour(d, &from, NULL, ".sbnk"))
+                return side_bank(d, z, from);
+            rnd_blame(RND_MISSING);
+            return fail(d, sel->several_banks ? "SSAR needs its SDAT" : "SSAR needs an SDAT or SBNK");
+        }
+        if (!nds_archive_open(&z->archive, &z->src)) return fail(d, "Damaged SSAR sound archive");
+    }
+    const char *why = NULL;
+    return nds_ssar_bank(s, &z->archive, sel, &why) || fail(d, why);
+}
+
 static bool open_sequence(decoder_t *d, sdat_t *z)
 {
     nds_source_t self = {.d = d, .size = d->file_size};
@@ -260,20 +304,7 @@ static bool open_sequence(decoder_t *d, sdat_t *z)
     z->song.volume = 127;
     z->song.priority = 64;
     nds_source_t from;
-    if (neighbour(d, &from, NULL, ".sbnk"))
-    {
-        uint32_t n = from.size;
-        uint8_t *bank = n <= 1 << 20 ? nds_read_all(&from, 0, n) : NULL;
-        nds_source_close(&from);
-        if (!bank || !nds_set_bank(&z->song, bank, n)) return fail(d, "Damaged bank");
-        if (!neighbour(d, &z->src, NULL, ".swar")) return true;     // Squares and noise need none.
-        nds_waves_t *w = &z->song.waves[0];
-        w->size = z->src.size;
-        w->count = w->size > 0x3c ? (w->size - 0x3c) / 4 : 0;
-        if (w->count > 16384) w->count = 16384;
-        w->used = calloc(1, w->count / 8 + 1);
-        return w->used || fail(d, "Out of memory");
-    }
+    if (neighbour(d, &from, NULL, ".sbnk")) return side_bank(d, z, from);
     // An archive with the same name, or any archive here that has this sequence.
     bool found = neighbour(d, &z->src, NULL, ".sdat") && find_sequence(d, z, file, size);
     for (int k = 0; !found && k < 4; k++)
@@ -322,6 +353,13 @@ static bool prepare(decoder_t *d, sdat_t *z)
         playing = nds_playing(p);
         looped = playing && nds_looped(p, SYNTH_LOOPS);
         if (p->s.tick % 128 == 0) go_on = decoder_continue();
+    }
+    if (z->song.shared && p->truncated) { free(loops); return fail(d, "Damaged SSAR commands"); }
+    if (z->song.shared && (p->missing || !p->sounded))
+    {
+        free(loops);
+        if (p->missing) rnd_blame(RND_MISSING);
+        return fail(d, p->missing ? "SSAR wave archive missing" : "No usable SSAR instruments");
     }
     uint32_t ticks = looped ? p->s.tick - 1 : playing ? SYNTH_SECONDS * SECOND : p->s.tick;
     if (!nds_load_waves(&z->song, &z->src, MEMORY)) { free(loops); return fail(d, "The file is incomplete"); }
@@ -386,7 +424,17 @@ static bool open_sdat(decoder_t *d, track_info_t *info)
     nds_read_raw(&self, 0, h, 4);
     const char *codec = "SDAT", *why = NULL;
     bool single = true;
-    if (!memcmp(h, "SSEQ", 4))
+    unsigned wanted = d->song ? d->song : 1;
+    if (!memcmp(h, "SSAR", 4))
+    {
+        codec = "SSAR";
+        nds_ssar_t sel = {0};
+        unsigned songs = 0;
+        if (!nds_ssar_find(&sel, &self, NULL, wanted, &songs)) return fail(d, "Cannot read SSAR index");
+        if (!open_ssar(d, z, &self, &sel, false)) return false;
+        info->songs = songs;
+    }
+    else if (!memcmp(h, "SSEQ", 4))
     {
         codec = "SSEQ";
         if (!open_sequence(d, z)) return false;
@@ -412,18 +460,31 @@ static bool open_sdat(decoder_t *d, track_info_t *info)
     {
         // Songs are the sequences without the empty entries. The streams of an archive count behind them, but are not
         // computed: crates/media reads them.
-        unsigned wanted = d->song ? d->song : 1, songs = 0, index = 0, count = nds_archive_count(&z->archive, NDS_SEQ);
+        unsigned songs = 0, index = 0, count = nds_archive_count(&z->archive, NDS_SEQ);
         for (unsigned i = 0; i < count; i++)
             if (nds_archive_entry(&z->archive, NDS_SEQ, i, 8) && ++songs == wanted) index = i;
-        if (!songs) return fail(d, "No songs in this archive");
+        if (wanted <= songs)
+        {
+            char name[TAG_LEN];
+            if (!z->src.unpack && nds_archive_name(&z->archive, NDS_SEQ, index, name, sizeof(name)))
+                format_tag(info, "TITLE", TEXT_SJIS, name, strlen(name));
+            z->sequence = index;
+        }
+        if (!z->src.unpack && nds_archive_count(&z->archive, NDS_SSAR))
+        {
+            // Do not renumber streams previously handled by the Rust reader.
+            count = nds_archive_count(&z->archive, NDS_STREAM);
+            for (unsigned i = 0; i < count; i++)
+                if (nds_archive_entry(&z->archive, NDS_STREAM, i, 8)) songs++;
+            nds_ssar_t sel = {0};
+            if (!nds_ssar_find(&sel, &z->src, &z->archive, wanted, &songs))
+                return fail(d, "Cannot read SSAR index");
+            if (sel.size && !open_ssar(d, z, &z->src, &sel, true)) return false;
+        }
+        if (z->sequence < 0 && !z->song.shared) return fail(d, "No such sequence in archive");
         info->songs = songs > 65535 ? 65535 : songs;
-        if (wanted > songs) return fail(d, "No such song");
-        char name[TAG_LEN];
-        if (!z->src.unpack && nds_archive_name(&z->archive, NDS_SEQ, index, name, sizeof(name)))
-            format_tag(info, "TITLE", TEXT_SJIS, name, strlen(name));
-        z->sequence = index;
     }
-    if (z->archive.info && !nds_load(&z->song, &z->archive, z->sequence, &why)) return fail(d, why);
+    if (z->archive.info && !z->song.shared && !nds_load(&z->song, &z->archive, z->sequence, &why)) return fail(d, why);
     if (!prepare(d, z)) return false;
     nds_archive_close(&z->archive);
     nds_source_close(&z->src);

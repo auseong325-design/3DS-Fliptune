@@ -224,8 +224,7 @@ fn track<S: Source>(w: &mut Window<S>, mut at: u64, end: u64) -> Res<Option<Trac
             Length::Ogg(ogg::vorbis(id, setup, s)?)
         }
         "A_FLAC" => {
-            let mut h = flac::Head::read(extra.get(8..).unwrap_or(&[]))?;
-            h.block = if h.block == 0 { 65535 } else { h.block };
+            let h = flac::Head::in_container(extra.get(8..).unwrap_or(&[]))?;
             *s = h.stream();
             Length::Ogg(ogg::Kind::Flac(h))
         }

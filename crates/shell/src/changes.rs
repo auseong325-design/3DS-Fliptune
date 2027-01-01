@@ -102,6 +102,11 @@ impl Changes {
     pub fn moved(self) -> Changes {
         Changes { heard: self.heard, ..Changes::default() }
     }
+    /// Resolve a final save against confirmed names. A refused change or an
+    /// untouched list keeps its previous identity.
+    pub fn final_mark(&self, key: u32, old: u64) -> u64 {
+        self.path(key).filter(|p| !p.2.is_empty()).map_or(old, |p| mark(&p.2))
+    }
     /// Where the list with this key is, if it was written here
     fn path(&self, key: u32) -> Option<&(u32, String, String)> {
         self.paths.iter().find(|p| p.0 == key)

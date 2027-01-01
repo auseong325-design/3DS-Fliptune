@@ -5,8 +5,18 @@ use crate::{art, skin::Theme};
 use alloc::boxed::Box;
 use core::sync::atomic::{AtomicBool, Ordering::Relaxed};
 
+#[macro_use]
+mod scenery;
+
 pub mod year2027;
 pub mod year2027n;
+pub mod aero;
+pub mod leopard;
+pub mod seven;
+pub mod snowleo;
+pub mod canyon;
+pub mod koi;
+pub mod catcher;
 pub mod amp;
 pub mod arcade;
 pub mod berry;
@@ -30,6 +40,7 @@ pub mod studio;
 pub mod tape;
 pub mod tube;
 pub mod wheel;
+pub mod wheelblack;
 
 pub struct Entry {
     pub id: &'static str,
@@ -68,8 +79,16 @@ pub const ALL: &[Entry] = &[
     // Themes introduced on 3DS
     Entry { id: "tube", name: ["유리관", "Glass Tube"], group: art::TUBE, make: tube::make },
     Entry { id: "clear", name: ["투명 케이스", "Clear Case"], group: art::CLEAR, make: clear::make },
+    Entry { id: "wheelblack", name: ["휠 블랙", "Wheel Black"], group: art::WHEELBLACK, make: wheelblack::make },
     Entry { id: "year2027", name: ["첫빛 2027", "Dawn 2027"], group: art::YEAR2027, make: year2027::make },
     Entry { id: "year2027n", name: ["눈밤 2027", "Snowfall 2027"], group: art::YEAR2027N, make: year2027n::make },
+    Entry { id: "aero", name: ["에어로 비스타", "Aero Vista"], group: art::AERO, make: aero::make },
+    Entry { id: "leopard", name: ["아쿠아 레퍼드", "Aqua Leopard"], group: art::LEOPARD, make: leopard::make },
+    Entry { id: "seven", name: ["에어로 7", "Aero 7"], group: art::SEVEN, make: seven::make },
+    Entry { id: "snowleo", name: ["스노 레퍼드", "Snow Leopard"], group: art::SNOWLEO, make: snowleo::make },
+    Entry { id: "canyon", name: ["캐니언 트레일", "Canyon Trail"], group: art::CANYON, make: canyon::make },
+    Entry { id: "koi", name: ["비단 연못", "Koi Pond"], group: art::KOI, make: koi::make },
+    Entry { id: "catcher", name: ["스타 캐처", "Star Catcher"], group: art::CATCHER, make: catcher::make },
 ];
 /// Pictures on the PC and tests show themes that are not finished as well; the app never does.
 static DRAFTS: AtomicBool = AtomicBool::new(false);

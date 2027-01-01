@@ -41,6 +41,22 @@ impl Head {
         }
         Ok(h)
     }
+    /// Ogg, Matroska and MP4 have their own framing. Without a declared
+    /// maximum there is no first native frame to consult here.
+    pub fn in_container(b: &[u8]) -> Res<Self> {
+        let mut h = Self::read(b)?;
+        if h.block == 0 {
+            h.block = 65535;
+        }
+        h.check_size()?;
+        Ok(h)
+    }
+    fn check_size(&self) -> Res<()> {
+        if self.packet_bytes() > 1 << 20 {
+            return Err(Error::Unsupported("such large FLAC frames"));
+        }
+        Ok(())
+    }
     /// The size of a frame that is not packed at all. No encoder writes larger ones, whatever STREAMINFO says.
     pub fn packet_bytes(&self) -> u32 {
         // One bit more for the difference of two channels, and the headers of frame and channels
@@ -304,9 +320,7 @@ impl<S: Source> Flac<S> {
             // The first one says nothing about the others. The usual encoders stay below this.
             head.block = head.block.max(16384);
         }
-        if head.packet_bytes() > 1 << 20 {
-            return Err(Error::Unsupported("such large FLAC frames"));
-        }
+        head.check_size()?;
         let fixed = written > 0 && head.raw[..2] == head.raw[2..4];
         let every = begin.filter(|_| !fixed).map_or(written, |f| f.block);
         let w = Window::new(src, READ + head.packet_bytes() as usize);
@@ -501,4 +515,15 @@ pub fn probe(src: &mut dyn Source, _name: &str) -> Res<Info> {
         }
     }
     Ok(tags.finish(&stream, bytes))
+}
+
+#[test]
+fn flac_size_bound_applies_after_resolving_unknown_block_size() {
+    let mut data = [0u8; 34];
+    for (block, channels, allowed) in [(0u16, 2u64, true), (4096, 8, true), (0, 8, false), (32639, 8, false)] {
+        data[2..4].copy_from_slice(&block.to_be_bytes());
+        let header = (96000u64 << 44) | ((channels - 1) << 41) | (31 << 36);
+        data[10..18].copy_from_slice(&header.to_be_bytes());
+        assert_eq!(Head::in_container(&data).is_ok(), allowed);
+    }
 }

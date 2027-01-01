@@ -119,9 +119,13 @@ fn size(len: usize) -> usize {
     HEAD + len.next_multiple_of(8)
 }
 impl Tx {
-    /// The longest packet that always fits into an empty ring
+    /// A packet that fits even when the empty ring straddles its end.
     pub fn longest(&self) -> usize {
-        self.r.cap() / 4
+        // A free area can split into two spans. Reserve four short records
+        // (including a possible Wrap), the packet header and room after it.
+        // For N returned here, 2*(size(N)+SPARE)+HEAD < cap-SPARE.
+        // Thus find() cannot reject both spans with just the preamble queued.
+        (self.r.cap() / 2 & !7).saturating_sub(2 * SPARE)
     }
     /// Is at least a quarter free?
     pub fn airy(&self) -> bool {
@@ -239,5 +243,49 @@ impl Gauge {
     /// Sound in the ring, in ms
     pub fn ms(&self) -> u32 {
         self.0.ms()
+    }
+}
+
+#[test]
+fn large_packets_fit_either_side_of_the_wrap_after_start() {
+    // Stereo 24-bit TTA at 192 kHz can exceed a quarter of the old system's
+    // 3 MiB ring, even when more than enough contiguous space is available.
+    let old = ring(3 << 20).unwrap().0.longest();
+    assert!(old >= 192000 * 256 / 245 * 6 + (64 << 10));
+    for cap in [4096usize, 4104, 12000] {
+        for at in (0..=cap - HEAD).step_by(8) {
+            let (mut tx, mut rx, _) = ring(cap).unwrap();
+            // Both cursors at the same valid boundary represent an empty ring.
+            tx.at = at;
+            rx.at = at;
+            tx.r.head.store(at as u32, Relaxed);
+            tx.r.tail.store(at as u32, Relaxed);
+            let n = tx.longest();
+            assert!(2 * (size(n) + SPARE) + HEAD < cap - SPARE);
+            assert!(tx.start(1, 0, 100));
+            tx.room(n).unwrap().fill(0x5a);
+            tx.put(Rec {
+                at: 0,
+                until: 0,
+                turn: 1,
+                len: n as u32,
+                frames: 100,
+                dur: 8,
+                kind: Kind::Packet,
+                warm_up: false,
+            });
+            assert!(tx.note(Kind::End, 1, 100, 0));
+            for expected in [Kind::Start, Kind::Run, Kind::Packet, Kind::End] {
+                let rec = rx.peek().unwrap();
+                assert_eq!(rec.kind, expected);
+                if expected == Kind::Packet {
+                    assert_eq!(rx.data(&rec).len(), n);
+                    assert!(rx.data(&rec).iter().all(|&b| b == 0x5a));
+                }
+                rx.next(&rec);
+            }
+            assert!(rx.peek().is_none());
+            assert!(tx.room(n).is_some());
+        }
     }
 }

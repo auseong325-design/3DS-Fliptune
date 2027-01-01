@@ -38,16 +38,17 @@ If you prefer to build entirely from the offline ZIP, follow its top-level `BUIL
 
 ## Test and build
 
-The default is `FT_CODECS=free`. See [formats](docs/FORMATS.md#public-and-full-builds) for the differences. For the full set of decoders, run `export FT_CODECS=all` before testing and building.
+The distribution uses `FT_CODECS=free`. Keep this selection for the checked-in sources. See [music formats](docs/FORMATS.md#public-and-full-builds) for model-specific limits.
 
 ```sh
-cargo test
+export FT_CODECS=free
+python3 -B tools/tests.py
 ./build-app.sh
 bash tools/cia/get.sh
 ./build-app.sh cia
 ```
 
-If rustup or Cargo stores its files outside your home directory, use these lines after `cargo test` and before either build. This keeps local paths out of diagnostic strings in the program.
+If rustup or Cargo stores its files outside your home directory, use these lines after the host tests and before either build. This keeps local paths out of diagnostic strings in the program.
 
 ```bash
 export CARGO_ENCODED_RUSTFLAGS="--remap-path-prefix=$PWD=."$'\x1f'"--remap-path-prefix=$HOME=~"$'\x1f'"--remap-path-prefix=$(rustup show home)=~/.rustup"$'\x1f'"--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=~/.cargo"

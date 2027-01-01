@@ -16,7 +16,8 @@ use ft_media::Gain;
 use ft_play::{Id, Names, Origin, Player};
 use ft_view::art;
 use ft_view::model::{
-    Album, Clock, Head, Info, Kind, Line, Note, Playing, Row, Seeing, Shot, Status, Wake, BANDS, BUTTONS, WAVE,
+    Album, Bookmark, Clock, Head, Info, Kind, Line, Note, Playing, Row, Seeing, Shot, Status, Wake, BANDS, BUTTONS,
+    WAVE,
 };
 use ft_view::{Model, Now, Setting, Shelf};
 
@@ -57,6 +58,8 @@ pub struct Shown {
     /// The newest first
     pub recent: Vec<Id>,
     pub lists: Lists,
+    /// Available to queue restore/save only, until the sorted playlists arrive.
+    pub resume_list: Option<(u64, Vec<Id>)>,
     /// They have been read once.
     pub listed: bool,
     /// Keys of the last queue save requested and the last one confirmed by the worker.
@@ -151,6 +154,7 @@ impl Shown {
             stars: Vec::new(),
             recent: Vec::new(),
             lists: Lists::default(),
+            resume_list: None,
             listed: false,
             queue_save: (0, 0),
             leaving: Vec::new(),
@@ -231,72 +235,71 @@ impl Shown {
             _ => return None,
         })
     }
-    /// The songs that are played from a row on: all of the list, the place of the row in them, and where they are from.
+    fn group(k: Kind) -> Option<Shelf> {
+        Some(match k {
+            Kind::Song(_) => return None,
+            Kind::Album(i) => Shelf::Album(i),
+            Kind::Artist(i) => Shelf::Artist(i),
+            Kind::Genre(i) => Shelf::Genre(i),
+            Kind::Folder(i) => Shelf::Folder(i),
+            Kind::List(i) => Shelf::List(i),
+            Kind::Stars => Shelf::Stars,
+            Kind::Recent => Shelf::Recent,
+        })
+    }
+    /// The songs on a shelf, the place of the chosen row, and the order to use when restoring them.
     pub fn play(&self, s: Shelf, row: u32) -> (Vec<Id>, usize, Origin) {
+        // Starting a group from its parent is Play All inside that group.
+        if let Some(group) = self.row(s, row).and_then(|r| Self::group(r.kind)) {
+            let (songs, from) = self.all(group);
+            return (songs, 0, from);
+        }
+        self.song_rows(s, row)
+    }
+    fn song_rows(&self, s: Shelf, row: u32) -> (Vec<Id>, usize, Origin) {
         let from = match s {
             Shelf::Album(i) => Origin::Album(self.lib.album(i).mark),
             Shelf::Artist(i) => Origin::Artist(self.lib.artist(i).mark),
             Shelf::Genre(i) => Origin::Genre(self.lib.genre(i).mark),
-            Shelf::Folder(i) => Origin::Folder(self.lib.folder(i).mark),
+            Shelf::Folder(i) => Origin::FolderRows(self.lib.folder(i).mark),
             Shelf::List(i) => Origin::List(self.lists.all.get(i as usize).map_or(0, |l| l.mark)),
             Shelf::Stars => Origin::Favourites,
             Shelf::Recent => Origin::Recent,
             Shelf::Found => Origin::Search,
             _ => Origin::Songs,
         };
-        // the songs of a row that is something larger than a song
-        let whole = self.row(s, row).and_then(|r| self.inside(r.kind));
         let row = row as usize;
         match s {
             Shelf::Folder(i) => {
                 let f = self.lib.folder(i);
                 match row.checked_sub(f.folders.len()) {
                     Some(at) => (self.gathered(self.in_folder(i)), at, from),
-                    None => (whole.unwrap_or_default(), 0, from),
+                    None => (Vec::new(), 0, from),
                 }
             }
-            Shelf::Found if whole.is_none() => {
+            Shelf::Found => {
                 let songs = |h: &Hit| if let Hit::Song(id) = *h { Some(id) } else { None };
                 let before = self.found.iter().take(row).filter_map(songs).count();
                 (self.gathered(self.found.iter().filter_map(songs)), before, from)
             }
-            _ => match (self.songs(s), whole) {
-                (Some(songs), _) => (self.copied(songs), row, from),
-                (_, Some(songs)) => (songs, 0, from),
-                _ => (Vec::new(), 0, from),
-            },
+            _ => (self.copied(self.songs(s).unwrap_or_default()), row, from),
         }
     }
     /// Everything on a shelf
     pub fn all(&self, s: Shelf) -> (Vec<Id>, Origin) {
-        let (songs, _, from) = self.play(s, u32::MAX);
         match s {
-            Shelf::Folder(i) => (self.copied(self.lib.inside(i)), from),
-            Shelf::Albums => {
-                let songs = (0..self.lib.albums() as u32).flat_map(|i| self.lib.album(i).songs);
-                (self.gathered(songs.copied()), Origin::Songs)
-            }
+            Shelf::Folder(i) => (self.copied(self.lib.inside(i)), Origin::Folder(self.lib.folder(i).mark)),
+            Shelf::Albums => (self.copied(self.lib.songs_by_album()), Origin::Albums),
             Shelf::Artists | Shelf::Genres | Shelf::Lists => (self.copied(self.lib.songs()), Origin::Songs),
-            _ => (songs, from),
+            _ => {
+                let (songs, _, from) = self.song_rows(s, 0);
+                (songs, from)
+            }
         }
     }
     /// All songs of something larger than a song
     pub fn inside(&self, k: Kind) -> Option<Vec<Id>> {
-        Some(match k {
-            Kind::Song(_) => return None,
-            Kind::Album(i) => self.copied(self.lib.album(i).songs),
-            Kind::Artist(i) => self.copied(self.lib.artist(i).songs),
-            Kind::Genre(i) => self.copied(self.lib.genre(i).songs),
-            Kind::Folder(i) => self.copied(self.lib.inside(i)),
-            Kind::List(_) | Kind::Stars | Kind::Recent => {
-                let shelf = match k {
-                    Kind::List(i) => Shelf::List(i),
-                    Kind::Stars => Shelf::Stars,
-                    _ => Shelf::Recent,
-                };
-                self.copied(self.songs(shelf)?)
-            }
-        })
+        Some(self.all(Self::group(k)?).0)
     }
     fn song_row(&self, id: Id) -> Row<'_> {
         let (name, note, _, ms) = self.names(id);
@@ -534,7 +537,8 @@ impl Model for Shown {
             Shelf::Lists => self.lists.all.len() as u32,
             Shelf::Folder(i) => {
                 let f = self.lib.folder(i);
-                (f.folders.len() + self.in_folder(i).count()) as u32
+                let songs = if self.leaving.is_empty() { f.songs.len() } else { self.in_folder(i).count() };
+                (f.folders.len() + songs) as u32
             }
             Shelf::Queue => self.player.queue.len() as u32,
             Shelf::Found => self.found.len() as u32,
@@ -564,6 +568,7 @@ impl Model for Shown {
                         let name = files::name(self.lib.folder(i).path);
                         self.group_row(Kind::Folder(i), name, "", self.lib.inside(i))
                     }
+                    None if self.leaving.is_empty() => self.song_row(*f.songs.get(k - f.folders.len())?),
                     None => self.song_row(self.in_folder(i).nth(k - f.folders.len())?),
                 }
             }
@@ -623,6 +628,54 @@ impl Model for Shown {
             cover: self.sleeves.cover(i, a.mark),
         })
     }
+    fn bookmark(&self, kind: Kind) -> Option<Bookmark> {
+        let lib = &self.lib;
+        Some(match kind {
+            Kind::Song(i) if (i as usize) < lib.len() => Bookmark::Song(lib.mark(i)),
+            Kind::Album(i) if (i as usize) < lib.albums() => Bookmark::Album(lib.album(i).mark),
+            Kind::Artist(i) if (i as usize) < lib.artists() => Bookmark::Artist(lib.artist(i).mark),
+            Kind::Genre(i) if (i as usize) < lib.genres() => Bookmark::Genre(lib.genre(i).mark),
+            Kind::Folder(i) if (i as usize) < lib.folders() => Bookmark::Folder(lib.folder(i).mark),
+            Kind::List(i) => Bookmark::List(self.lists.all.get(i as usize)?.mark),
+            _ => return None,
+        })
+    }
+    fn locate(&self, key: Bookmark) -> Option<Kind> {
+        let lib = &self.lib;
+        Some(match key {
+            Bookmark::Song(k) => Kind::Song(lib.by_mark(k)?),
+            Bookmark::Album(k) => Kind::Album(lib.album_by_mark(k)?),
+            Bookmark::Artist(k) => Kind::Artist(lib.artist_by_mark(k)?),
+            Bookmark::Genre(k) => Kind::Genre(lib.genre_by_mark(k)?),
+            Bookmark::Folder(k) => Kind::Folder(lib.folder_by_mark(k)?),
+            Bookmark::List(k) => Kind::List(self.lists.all.iter().position(|l| l.mark == k)? as u32),
+        })
+    }
+    fn folder_album(&self, i: u32) -> Option<u32> {
+        // The index already includes descendants. A folder may start with
+        // another folder or have no songs of its own.
+        let id = self.lib.inside(i).iter().copied().find(|id| !self.leaving.contains(id))?;
+        self.find(Shelf::Albums, Kind::Song(id))
+    }
+    fn queue_target(&self, from: u32, to: u32) -> Option<u32> {
+        self.player.queue.move_target(from as usize, to as usize).map(|i| i as u32)
+    }
+    fn find_near(&self, s: Shelf, k: Kind, at: u32) -> Option<u32> {
+        if let (Shelf::List(_), Kind::Song(id)) = (s, k) {
+            // Compare the numbers directly, without constructing or drawing each row.
+            let songs = self.songs(s)?;
+            if songs.get(at as usize) == Some(&id) {
+                return Some(at);
+            }
+            return songs
+                .iter()
+                .enumerate()
+                .filter(|(_, song)| **song == id)
+                .map(|(i, _)| i as u32)
+                .min_by_key(|i| i.abs_diff(at));
+        }
+        self.find(s, k)
+    }
     fn find(&self, s: Shelf, k: Kind) -> Option<u32> {
         match (s, k) {
             (Shelf::Queue, Kind::Song(id)) if self.song() == Some(id) => {
@@ -630,6 +683,13 @@ impl Model for Shown {
             }
             (_, Kind::Song(LAST)) => return None,
             (Shelf::Songs, Kind::Song(id)) => return self.lib.row(id),
+            (Shelf::Folder(i), Kind::Folder(child)) => {
+                return self.lib.folder(i).folders.iter().position(|&id| id == child).map(|at| at as u32)
+            }
+            (Shelf::Folder(i), Kind::Song(id)) => {
+                let folders = self.lib.folder(i).folders.len();
+                return self.in_folder(i).position(|song| song == id).map(|at| (folders + at) as u32);
+            }
             (Shelf::Albums, Kind::Song(id)) => return Some(self.lib.song(id).album).filter(|&a| a < self.rows(s)),
             (Shelf::Artists, Kind::Song(id)) => return Some(self.lib.song(id).performer).filter(|&a| a < self.rows(s)),
             (Shelf::Genres, Kind::Song(id)) => return Some(self.lib.song(id).genres[0]).filter(|&g| g < self.rows(s)),
@@ -816,18 +876,33 @@ impl Names for Real<'_> {
         self.0.lib.by_mark(mark)
     }
     fn list(&self, from: Origin) -> Option<Vec<Id>> {
+        Some(self.0.copied(self.indexed(from)?))
+    }
+    fn rows(&self, from: Origin) -> Option<alloc::borrow::Cow<'_, [Id]>> {
+        self.indexed(from).map(alloc::borrow::Cow::Borrowed)
+    }
+}
+impl Real<'_> {
+    fn indexed(&self, from: Origin) -> Option<&[Id]> {
         let (m, lib) = (self.0, &self.0.lib);
         let shelf = match from {
             Origin::Songs => Shelf::Songs,
+            Origin::Albums => return Some(lib.songs_by_album()),
             Origin::Album(mark) => Shelf::Album(lib.album_by_mark(mark)?),
             Origin::Artist(mark) => Shelf::Artist(lib.artist_by_mark(mark)?),
             Origin::Genre(mark) => Shelf::Genre(lib.genre_by_mark(mark)?),
-            Origin::Folder(mark) => Shelf::Folder(lib.folder_by_mark(mark)?),
-            Origin::List(mark) => Shelf::List(m.lists.all.iter().position(|l| l.mark == mark)? as u32),
+            Origin::Folder(mark) => return Some(lib.inside(lib.folder_by_mark(mark)?)),
+            Origin::FolderRows(mark) => return Some(lib.folder(lib.folder_by_mark(mark)?).songs),
+            Origin::List(mark) => {
+                if let Some((_, songs)) = m.resume_list.as_ref().filter(|(id, _)| *id == mark) {
+                    return Some(songs);
+                }
+                Shelf::List(m.lists.all.iter().position(|l| l.mark == mark)? as u32)
+            }
             Origin::Favourites => Shelf::Stars,
             Origin::Recent | Origin::Search | Origin::Tape => return None,
         };
-        Some(m.all(shelf).0)
+        m.songs(shelf)
     }
 }
 /// There is only the song of the last session.

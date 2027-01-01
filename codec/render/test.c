@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 #ifdef __arm__
-// QEMU only. Extra capacity for New 3DS USF. The renderer still enforces each format's budget.
+// QEMU only. Extra capacity for New 3DS emulators. The renderer still enforces each format's budget.
 static unsigned char heap[52<<20] __attribute__((aligned(4096)));
 static unsigned used, peak, heap_limit = 8u << 20;
 void *_sbrk_r(struct _reent *unused, int delta) {
@@ -101,7 +101,7 @@ int main(void)
     uint32_t h[5];
     transfer(0,h,sizeof h);
 #ifdef __arm__
-    if (h[0] == RND_USF) heap_limit = sizeof heap;
+    if (h[0] == RND_USF || h[0] == RND_DREAMCAST || h[0] == RND_PSF2) heap_limit = sizeof heap;
 #endif
     if (h[1] > sizeof data || h[4] > 16) return 1;
     transfer(0,data,h[1]);

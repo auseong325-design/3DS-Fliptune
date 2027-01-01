@@ -98,9 +98,16 @@ static int ice_load(struct module_data *m, HIO_HANDLE * f, const int start)
 	ih.magic = hio_read32b(f);
 
 	/* Sanity check */
-	if (ih.len > 128) {
+	if (!ih.len || ih.len > 128 || !ih.trk || hio_error(f)) {
 		return -1;
 	}
+	/* Track data and all PCM planes must fit before starting the player. */
+	long bytes = 256L * ih.trk;
+	for (i = 0; i < 31; ++i) {
+		if (ih.ins[i].volume > 64) return -1;
+		bytes += 2 * ih.ins[i].len;
+	}
+	if (bytes > hio_size(f) - hio_tell(f)) return -1;
 	for (i = 0; i < ih.len; i++) {
 		for (j = 0; j < 4; j++) {
 			if (ih.ord[i][j] >= ih.trk)
@@ -142,7 +149,7 @@ static int ice_load(struct module_data *m, HIO_HANDLE * f, const int start)
 		xxs->lpe = xxs->lps + 2 * ih.ins[i].loop_size;
 		xxs->flg = ih.ins[i].loop_size > 1 ? XMP_SAMPLE_LOOP : 0;
 		xxi->sub[0].vol = ih.ins[i].volume;
-		/* xxi->sub[0].fin = (int8)(ih.ins[i].finetune << 4); */
+		xxi->sub[0].fin = (int8)(ih.ins[i].finetune << 4);
 		xxi->sub[0].pan = XMP_INST_NO_DEFAULT_PAN;
 		xxi->sub[0].sid = i;
 
@@ -200,7 +207,7 @@ static int ice_load(struct module_data *m, HIO_HANDLE * f, const int start)
 	D_(D_INFO "Stored samples: %d", mod->smp);
 
 	for (i = 0; i < mod->ins; i++) {
-		if (mod->xxs[i].len <= 4)
+		if (!mod->xxs[i].len)
 			continue;
 		if (libxmp_load_sample(m, f, 0, &mod->xxs[i], NULL) < 0)
 			return -1;

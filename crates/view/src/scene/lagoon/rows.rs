@@ -189,7 +189,9 @@ fn queued(p: &mut Pen, at: Rect, row: &Row, feel: Feel) {
         put(p.list, &a::MARK_DOT, cx, cy, Rgba::WHITE.fade(if row.past { 0.5 } else { 1.0 }));
     }
     let grip = r.x + r.w - 32.0;
-    put(p.list, &a::MARK_GRIP, grip + 16.0, cy + 1.0, Rgba::WHITE);
+    if p.shelf != Shelf::Queue || !row.playing {
+        put(p.list, &a::MARK_GRIP, grip + 16.0, cy + 1.0, Rgba::WHITE);
+    }
     let mut end = tail(p, at, grip, row, None, faint, if faint { ink::FAINT } else { ink::SOFT });
     if row.pushed {
         let s = p.words.next;

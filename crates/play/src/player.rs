@@ -5,7 +5,7 @@
 //! difference, so nothing is ordered twice and nothing that is forbidden is ever ordered.
 use crate::{Id, Names, Origin, Queue, Repeat, Saved};
 use alloc::vec::Vec;
-use ft_base::{Rd, Res, Wr};
+use ft_base::{Error, Rd, Res, Wr};
 
 /// A plug that goes in is in when the contact has held for so long.
 const PLUG_MS: u64 = 1_000;
@@ -260,7 +260,18 @@ impl Player {
     pub fn restore(s: &Saved, n: &dyn Names) -> Res<Player> {
         let mut r = Rd::new(&s.data);
         let (ms, mark) = (r.u32le()?, r.u64le()?);
-        let mut p = Player::new(Queue::load(r.take(r.left())?, n)?);
+        let queue = match Queue::load(r.take(r.left())?, n) {
+            // If even the rows do not fit, the saved position still belongs to
+            // a known song. Report the shortage like any refused queue edit.
+            Err(Error::NoMemory) => {
+                let mut q = Queue::new(0);
+                q.append(&[n.id(mark).ok_or(Error::NoMemory)?]);
+                q.refused = true;
+                q
+            }
+            other => other?,
+        };
+        let mut p = Player::new(queue);
         if p.queue.now().is_some_and(|id| n.mark(id) == mark) {
             p.ms = ms;
         }
@@ -359,7 +370,9 @@ impl Player {
             Ask::Push(id) => {
                 if !self.queue.is_pushed(id) {
                     self.queue.push(id);
-                    self.tell.push(Notice::Pushed(id));
+                    if !self.queue.refused {
+                        self.tell.push(Notice::Pushed(id));
+                    }
                 }
             }
             Ask::Unpush(id) => {

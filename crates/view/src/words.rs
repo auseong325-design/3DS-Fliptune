@@ -704,6 +704,7 @@ impl Words {
             Note::CardFull => self.tr("카드 가득 참", "Card full").into(),
             Note::CardLocked => self.tr("카드에 쓸 수 없음", "Can't write to the card").into(),
             Note::CardGone => self.tr("카드 없음", "No card").into(),
+            Note::Scanned(0, 0) => format!("{} · {}", self.rescan, self.done),
             Note::Scanned(new, gone) => {
                 // tr: found on the card since the last time; {0}: how many
                 let new = (new > 0).then(|| self.trn("{0}곡 추가", "{0} song added|{0} songs added", new));
@@ -829,6 +830,15 @@ pub fn clock(d: &ft_base::Date) -> Short {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn a_rescan_without_additions_or_removals_still_has_a_label() {
+        let same = Note::Scanned(0, 0);
+        assert_eq!(KOREAN.note(&same), "다시 읽기 · 완료");
+        assert_eq!(ENGLISH.note(&same), "Rescan card · Done");
+        assert_eq!(KOREAN.note(&Note::Scanned(2, 0)), "2곡 추가");
+        assert_eq!(ENGLISH.note(&Note::Scanned(0, 1)), "1 song gone");
+    }
+
     #[test]
     fn numbers_and_times() {
         assert_eq!((&*time(0), &*time(200_999), &*time(3_723_000)), ("0:00", "3:20", "1:02:03"));

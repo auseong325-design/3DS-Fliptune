@@ -193,15 +193,14 @@ impl Book {
             return Ok(Place { chapter: chapter as u32, offset: 0 });
         }
         let mut found = None;
-        let r = self
-            .chapter(src, chapter, |p| {
-                if let Some(a) = p.anchors.iter().find(|a| a.title == id) {
-                    found = Some(a.place);
-                    return Err(Error::Stopped);
-                }
-                Ok(())
-            })
-            .await;
+        let anchors: &mut PieceSink<'_> = &mut |p| {
+            if let Some(a) = p.anchors.iter().find(|a| a.title == id) {
+                found = Some(a.place);
+                return Err(Error::Stopped);
+            }
+            Ok(())
+        };
+        let r = self.chapter(src, chapter, anchors).await;
         if let Some(place) = found {
             return Ok(place);
         }
@@ -217,24 +216,23 @@ impl Book {
         while chapter < self.chapters() {
             let mut result = None;
             let mut tail = String::new();
-            let r = self
-                .chapter(src, chapter, |p| {
-                    let base = p.start.offset.saturating_sub(tail.len() as u32);
-                    tail.try_reserve(p.text.len()).map_err(|_| Error::NoMemory)?;
-                    tail.push_str(&low(&p.text));
-                    for (i, _) in tail.match_indices(word) {
-                        let place = Place { chapter: chapter as u32, offset: base + i as u32 };
-                        if back && place < from {
-                            result = Some(place)
-                        } else if !back && place >= from {
-                            result = Some(place);
-                            return Err(Error::Stopped);
-                        }
+            let search: &mut PieceSink<'_> = &mut |p| {
+                let base = p.start.offset.saturating_sub(tail.len() as u32);
+                tail.try_reserve(p.text.len()).map_err(|_| Error::NoMemory)?;
+                tail.push_str(&low(&p.text));
+                for (i, _) in tail.match_indices(word) {
+                    let place = Place { chapter: chapter as u32, offset: base + i as u32 };
+                    if back && place < from {
+                        result = Some(place)
+                    } else if !back && place >= from {
+                        result = Some(place);
+                        return Err(Error::Stopped);
                     }
-                    tail.drain(..tail.ceil_char_boundary(tail.len().saturating_sub(word.len() - 1)));
-                    Ok(())
-                })
-                .await;
+                }
+                tail.drain(..tail.ceil_char_boundary(tail.len().saturating_sub(word.len() - 1)));
+                Ok(())
+            };
+            let r = self.chapter(src, chapter, search).await;
             if result.is_some() {
                 return Ok(result);
             }

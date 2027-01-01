@@ -8,6 +8,30 @@ use core::sync::atomic::Ordering::*;
 use ft_base::{sync::Tx, Error, Res, Step};
 use ft_media::{Codec, Demux, Stream};
 
+/// Frame counts, not encoded bytes. Only TTA's fixed 256/245 s block needs
+/// more space in the PCM buffer. The other two long formats decode in pieces.
+fn packet_frames_fit(codec: Codec, rate: u32, channels: u8, frames: u32) -> bool {
+    match codec {
+        Codec::Ape | Codec::Mpc8 => (1..=1 << 20).contains(&frames),
+        Codec::Tta if (1..=2).contains(&channels) && (1000..=192_000).contains(&rate) => frames == rate * 256 / 245,
+        _ => (1..=LONGEST).contains(&frames),
+    }
+}
+
+#[test]
+fn only_a_real_tta_block_may_exceed_the_single_output_limit() {
+    assert!(packet_frames_fit(Codec::Tta, 192_000, 2, 200_620));
+    assert!(packet_frames_fit(Codec::Tta, 176_400, 1, 184_320));
+    assert!(packet_frames_fit(Codec::Tta, 96_000, 2, 100_310));
+    assert!(!packet_frames_fit(Codec::Tta, 192_000, 2, 200_621));
+    assert!(!packet_frames_fit(Codec::Tta, 192_000, 6, 200_620));
+    assert!(!packet_frames_fit(Codec::Tta, 384_000, 2, 401_240));
+    assert!(!packet_frames_fit(Codec::WavPack, 192_000, 2, 160_000));
+    assert!(!packet_frames_fit(Codec::Mp3, 44_100, 2, LONGEST + 1));
+    assert!(!packet_frames_fit(Codec::Tta, 0, 2, 0));
+    assert!(packet_frames_fit(Codec::Ape, 44_100, 2, 1 << 20));
+}
+
 /// What Cook has to know about a song before its packets
 pub struct Start {
     pub turn: u32,
@@ -15,6 +39,9 @@ pub struct Start {
     pub jump: bool,
     /// The same number means the same open file, and the decoder can stay
     pub file: u32,
+    /// Some formats verify complete packet history on a seek. Only those can
+    /// resume after prefetching the next file closed the current demuxer.
+    pub history_path: Option<Arc<str>>,
     /// `None`: it could not be opened
     pub stream: Option<Arc<Stream>>,
     /// Decoded position of its first frame, the zero of its clock
@@ -238,11 +265,32 @@ impl Feeder {
             let sure = r.end < u64::MAX;
             let frames = if sure { r.end - r.first } else { s.length().saturating_sub(r.first - s.start as u64) };
             self.tell(News::Length((frames as u128 * 1000 / s.rate as u128) as u32, sure));
-            if let Some(share) = s.work() {
-                self.tell(News::Work(share));
+            use crate::AudioPath;
+            let path = match s.codec {
+                Codec::WavPack if s.extra.as_slice() == b"WVC" => AudioPath::Corrected,
+                Codec::WavPack => AudioPath::Wv,
+                Codec::Xll => AudioPath::Xll,
+                Codec::Dts => AudioPath::DtsCore,
+                Codec::DsdMsbfPlanar if s.extra.starts_with(b"DST1") => AudioPath::Dst,
+                Codec::Lc3 if s.extra.first() == Some(&1) => AudioPath::Lc3Hr,
+                _ => AudioPath::Usual,
+            };
+            let share = s.work();
+            if share.is_some() || path != AudioPath::Usual {
+                self.tell(News::Work(share, s.codec == Codec::Render && s.new_only(), path));
             }
         }
-        let s = Start { turn, jump, file: self.files, stream, first: r.first, gain: t.gain, measure: t.measure };
+        let history_path = stream.as_ref().filter(|s| s.codec == Codec::Usac).map(|_| t.path.clone());
+        let s = Start {
+            turn,
+            jump,
+            file: self.files,
+            history_path,
+            stream,
+            first: r.first,
+            gain: t.gain,
+            measure: t.measure,
+        };
         // no more than two are alive
         if self.starts[0].as_ref().is_none_or(|s| self.sh.dead(s.turn)) {
             self.starts.swap(0, 1);
@@ -260,12 +308,12 @@ impl Feeder {
             self.file = None; // gives its memory back first
             let demux = self.opener.open(t)?;
             let s = demux.stream();
-            if !(1000..=768_000).contains(&s.rate) {
+            if s.rate < 1000 || !ft_media::valid_rate(s.codec, s.rate) {
                 return Err(Error::Bad("sample rate"));
             }
-            // The packets of these two are far longer than all others. They are decoded in pieces.
-            let most = if matches!(s.codec, Codec::Ape | Codec::Mpc8) { 1 << 20 } else { LONGEST };
-            if s.packet_bytes as usize > self.ring.longest() || !(1..=most).contains(&s.packet_frames) {
+            if s.packet_bytes as usize > self.ring.longest()
+                || !packet_frames_fit(s.codec, s.rate, s.channels, s.packet_frames)
+            {
                 return Err(Error::TooBig);
             }
             self.files += 1;

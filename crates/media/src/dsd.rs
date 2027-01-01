@@ -38,6 +38,7 @@ pub(super) fn parse(s: File, mut info: Option<&mut Info>) -> Res<Track> {
         let mut p = 16;
         let mut end = size + 12;
         let mut prop = None;
+        let (mut compression, mut dst, mut index) = (None, None, None);
         let (mut ch, mut hz, mut data, mut size) = (0, 0, 0, 0);
         for _ in 0..512 {
             if p >= end {
@@ -62,7 +63,25 @@ pub(super) fn parse(s: File, mut info: Option<&mut Info>) -> Res<Track> {
                 }
                 b"FS  " if n == 4 => hz = u32::from_be_bytes(read(s, p)?),
                 b"CHNL" if n >= 2 => ch = u16::from_be_bytes(read(s, p)?) as u32,
-                b"CMPR" if n >= 4 && &read::<4>(s, p)? != b"DSD " => return Err(Error::Unsupported("DFF compression")),
+                b"CMPR" if n >= 4 => {
+                    let tag = read::<4>(s, p)?;
+                    if !matches!(&tag, b"DSD " | b"DST ") {
+                        return Err(Error::Unsupported("DFF compression"));
+                    }
+                    if compression.replace(tag).is_some() {
+                        return Err(Error::Bad("duplicate DFF compression"));
+                    }
+                }
+                b"DST " if prop.is_none() => {
+                    if dst.replace((p, n)).is_some() {
+                        return Err(Error::Bad("duplicate DFF DST"));
+                    }
+                }
+                b"DSTI" if prop.is_none() => {
+                    if index.replace((p, n)).is_some() {
+                        return Err(Error::Bad("duplicate DFF DST index"));
+                    }
+                }
                 b"ID3 " => {
                     if let Some(i) = info.as_deref_mut() {
                         crate::second::tags(s, p, i)?
@@ -76,19 +95,37 @@ pub(super) fn parse(s: File, mut info: Option<&mut Info>) -> Res<Track> {
             }
             p += n.next_multiple_of(2)
         }
+        if compression == Some(*b"DST ") {
+            if data != 0 {
+                return Err(Error::Bad("mixed DFF compression"));
+            }
+            return crate::dst::parse(s, ch, hz, dst.ok_or(Error::Bad("missing DFF DST"))?, index);
+        }
+        if dst.is_some() || index.is_some() {
+            return Err(Error::Bad("DFF compression mismatch"));
+        }
         if ch == 0 || size % ch as u64 != 0 {
             return Err(Error::Bad("DFF channels"));
         }
         (Codec::DsdMsbf, ch, hz, size / ch as u64, 4096, data, size)
     };
-    if !matches!(hz, 2822400 | 5644800) {
+    if !matches!(hz, 2822400 | 5644800)
+        && !(crate::ALL_CODECS && matches!(hz, 11_289_600 | 22_579_200) && matches!(ch, 1 | 2))
+    {
         return Err(Error::Unsupported("DSD rate"));
+    }
+    if hz > 5_644_800 && (block < 512 || block % 32 != 0) {
+        return Err(Error::Unsupported("DSD block size"));
     }
     if size > s.len().saturating_sub(data) || block == 0 || frames > size || ch > 8 {
         return Err(Error::Short);
     }
-    let padded = if codec == Codec::DsdMsbf { frames } else { frames.next_multiple_of(block as u64) };
-    if padded * ch as u64 > size {
+    let padded = if codec == Codec::DsdMsbf {
+        frames
+    } else {
+        frames.checked_next_multiple_of(block as u64).ok_or(Error::TooBig)?
+    };
+    if padded.checked_mul(ch as u64).ok_or(Error::TooBig)? > size {
         return Err(Error::Short);
     }
     let mut t = stream(codec, hz / 8, ch, 1, Some(frames), block, block.checked_mul(ch).ok_or(Error::TooBig)?)?;
@@ -130,4 +167,52 @@ fn planar_tail() {
     let mut b = [0; 4];
     d.next(&mut &b"AB--CD--"[..], &t, &mut b).unwrap();
     assert_eq!(&b, b"ABCD")
+}
+
+#[test]
+fn high_rate_planes_share_card_reads_and_survive_a_backward_seek() {
+    use alloc::{sync::Arc, vec};
+    use core::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+    struct Card(Vec<u8>, Arc<AtomicUsize>);
+    impl Source for Card {
+        fn len(&self) -> u64 {
+            self.0.len() as u64
+        }
+        fn read_at(&mut self, at: u64, out: &mut [u8]) -> Res<usize> {
+            assert!(out.len() <= 32_768);
+            self.1.fetch_add(1, Relaxed);
+            self.0.as_slice().read_at(at, out)
+        }
+    }
+    if !crate::ALL_CODECS {
+        return;
+    }
+    for (codec, rate, ch) in [
+        (Codec::DsdLsbfPlanar, 2_822_400, 1u32),
+        (Codec::DsdLsbfPlanar, 1_411_200, 2),
+        (Codec::DsdMsbf, 1_411_200, 2),
+    ] {
+        let block = 4096;
+        let bytes = block * ch;
+        let t = stream(codec, rate, ch, 1, Some(32 * block as u64), block, bytes).unwrap();
+        let count = Arc::new(AtomicUsize::new(0));
+        let size = bytes as usize;
+        let mut raw = vec![0; 92];
+        for i in 0..32 {
+            raw.extend(core::iter::repeat_n(i as u8, size));
+        }
+        let mut song = owned(Box::new(Card(raw, count.clone())), t, Box::new(Dsd { data: 92, at: 0 }));
+        let mut out = vec![0; size];
+        for i in 0..32 {
+            let p = song.next(&mut out).unwrap().unwrap();
+            assert_eq!((p.at, p.len), (i * 4096, size));
+            assert!(out.iter().all(|&v| v == i as u8));
+        }
+        assert!(song.next(&mut out).unwrap().is_none());
+        assert_eq!(count.load(Relaxed), 32 * size / 32_768);
+        let actual = song.seek(9 * 4096 + 7).unwrap();
+        let p = song.next(&mut out).unwrap().unwrap();
+        assert_eq!(p.at, actual);
+        assert!(out.iter().all(|&v| v as u64 == actual / 4096));
+    }
 }

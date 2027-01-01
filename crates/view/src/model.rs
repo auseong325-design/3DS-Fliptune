@@ -39,6 +39,16 @@ pub enum Kind {
     Stars,
     Recent,
 }
+/// A library identity which survives changes to the order of rows and folders.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Bookmark {
+    Song(u64),
+    Album(u64),
+    Artist(u64),
+    Genre(u64),
+    Folder(u64),
+    List(u64),
+}
 #[derive(Clone, Copy, Debug)]
 pub struct Row<'a> {
     pub kind: Kind,
@@ -265,8 +275,45 @@ pub trait Model {
     fn title(&self, s: Shelf) -> (&str, &str, u32);
     fn heads(&self, s: Shelf) -> &[Head];
     fn album(&self, i: u32) -> Option<Album<'_>>;
+    /// Stable references are optional. Old saves and simple models use name and position.
+    fn bookmark(&self, _kind: Kind) -> Option<Bookmark> {
+        None
+    }
+    fn locate(&self, _key: Bookmark) -> Option<Kind> {
+        None
+    }
+    /// The album represented by a folder. Indexed libraries can include descendants.
+    fn folder_album(&self, i: u32) -> Option<u32> {
+        match self.row(Shelf::Folder(i), 0)?.kind {
+            song @ Kind::Song(_) => self.find(Shelf::Albums, song),
+            _ => None,
+        }
+    }
     /// Where the row lies that plays, or that shows this kind of thing
     fn find(&self, s: Shelf, k: Kind) -> Option<u32>;
+    /// Restore a selection after a change. A playlist can contain the same song more than once.
+    fn find_near(&self, s: Shelf, k: Kind, at: u32) -> Option<u32> {
+        if matches!((s, k), (Shelf::List(_), Kind::Song(_))) {
+            return (0..self.rows(s))
+                .filter(|&i| self.row(s, i).is_some_and(|r| r.kind == k))
+                .min_by_key(|i| i.abs_diff(at));
+        }
+        self.find(s, k)
+    }
+    /// Where a drop in the queue will actually land. None means the row is fixed.
+    fn queue_target(&self, from: u32, to: u32) -> Option<u32> {
+        let n = self.rows(Shelf::Queue);
+        if from >= n {
+            return None;
+        }
+        let to = to.min(n - 1);
+        let Some(now) = self.find(Shelf::Queue, Kind::Song(self.now().id)) else { return Some(to) };
+        if now == from {
+            None
+        } else {
+            Some(to.max(now + (from > now) as u32))
+        }
+    }
     fn up(&self, s: Shelf) -> Option<Shelf>;
     /// What was typed in the search, as far as `Shelf::Found` belongs to it
     fn typed(&self) -> &str;

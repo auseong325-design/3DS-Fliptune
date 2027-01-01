@@ -114,8 +114,15 @@ impl Turn {
 pub struct Wheel {
     /// The ordinary lists were wanted instead
     pub away: bool,
+    /// The centre button reveals the wide scrubber and the three original keys.
+    pub controls: bool,
+    /// A turn on Now Playing belongs only to the track under the finger at touch-down.
+    pub scrub: Option<(u32, Option<u32>)>,
     /// From the kinds of lists inwards; the first one is always `None`. With the row that is chosen in each
     path: Vec<(Option<Shelf>, u32)>,
+    /// Before the library is ready, distinguish the index and main menu
+    /// from the songs inside an album. Zero is the legacy behaviour.
+    reopen: u8,
     /// The first line that is seen
     pub first: u32,
     turn: Turn,
@@ -147,9 +154,22 @@ impl Wheel {
     pub fn turning(&self) -> bool {
         self.turn.turns
     }
-    /// The shelves have got other numbers.
+    /// The shelves have got other numbers. Keep which level was open.
     pub fn forget(&mut self) {
+        self.reopen = self.level();
         self.path.clear();
+    }
+    pub(crate) fn level(&self) -> u8 {
+        match self.path.last() {
+            None => self.reopen,
+            Some((None, i)) => 2 + (*i).min(sheets::SHELVES.len() as u32) as u8,
+            Some((Some(Shelf::Albums), _)) => 1,
+            _ => 0,
+        }
+    }
+    pub(crate) fn reopen(&mut self, level: u8) {
+        self.path.clear();
+        self.reopen = level;
     }
     /// Lines of the outermost list: the kinds of shelves, and the song that plays
     fn kinds(m: &dyn Model) -> u32 {
@@ -192,6 +212,12 @@ impl Wheel {
 }
 impl Screens {
     /// The page behind the second tab
+    pub fn play_wheel(&self) -> bool {
+        self.page == Page::Play
+            && matches!(self.theme.group(), crate::art::WHEEL | crate::art::WHEELBLACK)
+            && !self.wheel.controls
+    }
+
     pub(super) fn lists_page(&self) -> Page {
         if self.theme.way() == Way::Wheel && !self.wheel.away && self.asked.is_none() {
             Page::Wheel
@@ -263,14 +289,21 @@ impl Screens {
     /// Every frame: the list may have become shorter.
     pub(super) fn fit_wheel(&mut self, m: &dyn Model) {
         if self.wheel.path.is_empty() {
-            let shelf = match self.shelf {
-                // the songs of the record in front
-                Shelf::Albums if self.kept.iter().any(|k| k.0 == Shelf::Album(self.crates.front())) => {
-                    Shelf::Album(self.crates.front())
-                }
-                s => s,
-            };
-            self.wheel_to(m, Some(shelf));
+            let level = core::mem::take(&mut self.wheel.reopen);
+            if level >= 2 {
+                self.wheel.path.push((None, u32::from(level - 2)));
+                self.settle_wheel(m);
+            } else {
+                let shelf = match self.shelf {
+                    Shelf::Albums if level == 1 => Shelf::Albums,
+                    // the songs of the record in front
+                    Shelf::Albums if self.kept.iter().any(|k| k.0 == Shelf::Album(self.crates.front())) => {
+                        Shelf::Album(self.crates.front())
+                    }
+                    s => s,
+                };
+                self.wheel_to(m, Some(shelf));
+            }
         }
         let n = self.wheel.len(m);
         self.wheel.fit(n);
@@ -283,11 +316,20 @@ impl Screens {
     pub(super) fn wheel_things(&self, f: &mut dyn FnMut(Thing, Rect)) {
         let ((x, y), r, _) = at::WHEEL;
         f(Thing::Wheel, Rect::new(x - r - 5.0, y - r - 5.0, 2.0 * r + 10.0, 2.0 * r + 10.0));
-        f(Thing::Show, at::SHOW);
+        if self.page == Page::Wheel {
+            f(Thing::Show, at::SHOW);
+        }
     }
     /// The finger comes down on the wheel, or beside it.
-    pub(super) fn take_wheel(&mut self, p: (f32, f32)) -> Thing {
+    pub(super) fn take_wheel(&mut self, m: &dyn Model, p: (f32, f32)) -> Thing {
         let Some((turn, key)) = Turn::take(p) else { return Thing::Nothing };
+        self.wheel.scrub = None;
+        if self.play_wheel() && key != MIDDLE {
+            let now = m.now();
+            if now.len_ms > 0 && matches!(now.state, Playing::Yes | Playing::Paused) {
+                self.wheel.scrub = Some((now.id, None));
+            }
+        }
         (self.wheel.turn, self.wheel.angle) = (turn, turn.at.unwrap_or(self.wheel.angle));
         Thing::Ring(key)
     }
@@ -301,7 +343,14 @@ impl Screens {
             }
         }
         if up {
-            if let Some(ms) = self.wheel.ms.take() {
+            if self.page == Page::Play {
+                if let Some((id, Some(ms))) = self.wheel.scrub.take() {
+                    let now = m.now();
+                    if id == now.id && ms < now.len_ms && matches!(now.state, Playing::Yes | Playing::Paused) {
+                        self.seek(m, ms, out);
+                    }
+                }
+            } else if let Some(ms) = self.wheel.ms.take() {
                 self.seek(m, ms, out);
             }
             (self.wheel.turn, self.wheel.quick) = (Turn::default(), 0);
@@ -314,6 +363,20 @@ impl Screens {
         }
         if let (Thing::Ring(key @ (NEXT | PREV)), true) = (h.thing, h.inside && f.ms >= LONG) {
             self.seeking(f.ms, dt, key == NEXT, out);
+        }
+        if self.page == Page::Play {
+            self.wheel.quiet = self.wheel.quiet.saturating_add(dt);
+            if let Some((id, preview)) = self.wheel.scrub {
+                let now = self.now(m);
+                if id != now.id || now.len_ms == 0 || !matches!(now.state, Playing::Yes | Playing::Paused) {
+                    self.wheel.scrub = None;
+                } else if steps != 0 {
+                    let ms = preview.unwrap_or(now.ms).saturating_add_signed(steps * SEEK);
+                    self.wheel.scrub = Some((id, Some(ms.min(now.len_ms.saturating_sub(1000)))));
+                    self.click();
+                }
+            }
+            return;
         }
         let fast = self.wheel.turn.speed > LETTERS.0;
         self.wheel.quick = if fast { self.wheel.quick.saturating_add(dt) } else { 0 };
@@ -382,11 +445,15 @@ impl Screens {
     }
     pub(super) fn press_wheel(&mut self, m: &dyn Model, key: u8, out: &mut Vec<Intent>) {
         match key {
+            MIDDLE if self.play_wheel() => {
+                self.wheel.controls = true;
+                self.sound(Touch::Open);
+            }
             MENU => self.back(m),
             NEXT => self.skip(Intent::Next, out),
             PREV => self.skip(Intent::Prev, out),
             // it is on the list already
-            PLAY if m.now().state == Playing::Nothing => self.sound(Touch::Stop),
+            PLAY if self.page == Page::Wheel && m.now().state == Playing::Nothing => self.sound(Touch::Stop),
             PLAY => self.toggle(m, out),
             _ => self.enter_level(m, out),
         }

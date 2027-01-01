@@ -16,6 +16,8 @@ struct Song {
     /// Its length, and whether that is certain
     len_ms: Option<(u32, bool)>,
     work: Option<u8>,
+    resident: bool,
+    audio: crate::AudioPath,
     /// `Began` went out, or never will because it failed
     told: bool,
     /// Where it breaks off, to be told when the ear gets there
@@ -25,7 +27,17 @@ struct Song {
 }
 impl Song {
     fn new(track: Track) -> Self {
-        Song { turn: 0, track, len_ms: None, work: None, told: false, breaks: None, moved: 0 }
+        Song {
+            turn: 0,
+            track,
+            len_ms: None,
+            work: None,
+            resident: false,
+            audio: crate::AudioPath::Usual,
+            told: false,
+            breaks: None,
+            moved: 0,
+        }
     }
     fn is(&self, t: &Track) -> bool {
         let s = &self.track;
@@ -283,6 +295,8 @@ impl Control {
                 .filter(|&p| p != HERE && state == State::Loading)
                 .map(|p| p as u8),
             work: s.work,
+            resident: s.resident,
+            audio: s.audio,
         };
         let paused = matches!(self.mode, Mode::Pause | Mode::Cut);
         let Some(s) = &self.now else {
@@ -346,7 +360,7 @@ impl Control {
                     self.events.push_back(Event::Length { id, ms });
                 }
             }
-            News::Work(share) => s.work = Some(share),
+            News::Work(share, resident, audio) => (s.work, s.resident, s.audio) = (share, resident, audio),
             News::Moved(ms) => s.moved = ms,
             News::Breaks(why, at_ms) => s.breaks = Some((why, at_ms)),
             News::Loud(is) => self.events.push_back(Event::Loud { id, is }),
